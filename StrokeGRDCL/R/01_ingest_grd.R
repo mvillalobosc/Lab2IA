@@ -18,18 +18,13 @@
 #
 # Why one file per year instead of a single in-memory table
 #   The six files total roughly 4 GB of text. Reading them all into a single
-#   data.table before writing (as the original script did) needs far more RAM
-#   than most machines have. Converting year by year keeps peak memory at the
+#   data.table before writing needs far more RAM than most machines have. Converting year by year keeps peak memory at the
 #   size of the largest single year.
 #
-# IMPORTANT - fixed bug
-#   The original script coerced PROCEDIMIENTO1..11 to numeric. ICD-9-CM
-#   procedure codes are not numbers: 99.10 (injection of thrombolytic agent)
-#   becomes 99.1 and 89.50 becomes 89.5 after a round trip through double
-#   precision, while the same codes stay intact in PROCEDIMIENTO12..30, which
-#   were left as text. The result is that a code with a trailing zero is split
-#   into two different strings depending on which column it landed in. Procedure
-#   codes are therefore kept as character here, everywhere. See README.
+# Procedure codes
+#   ICD-9-CM procedure codes are not numbers: 99.10 (injection of thrombolytic
+#   agent) would become 99.1 and 89.50 would become 89.5 after a round trip
+#   through double precision. Procedure codes are kept as character everywhere.
 # =============================================================================
 
 source("R/utils.R")

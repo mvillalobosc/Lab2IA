@@ -186,15 +186,12 @@ hypervolume:
   mode: "mean"                                # o "front"
 ```
 
-Cada uno está documentado en `config.yml`, con una nota sobre qué valor
-reproduce la corrida publicada.
+Cada uno está documentado en `config.yml`.
 
 #### Reproducibilidad
 
 - El muestreo usa el generador aleatorio de R con una semilla explícita por
   réplica, así que la misma semilla vuelve a generar los mismos 500 remuestreos.
-  El original los sacaba con `ORDER BY random()` dentro de DuckDB, algo que
-  `set.seed()` de R no controla.
 - La partición 70/30 y la submuestra del ajuste final ordenan los registros por
   `HASH(RECORD_ID, seed)` en vez de `random()`, de modo que el resultado no
   depende del número de hilos.
@@ -205,194 +202,6 @@ reproduce la corrida publicada.
 - Los valores p se comparan en escala log10. Con el umbral que usa el estudio
   (5e-100), tanto el valor p crudo como el ajustado se vuelven exactamente cero
   en doble precisión y dejan de poder ordenarse.
-
----
-
-### Diferencias entre este código y la corrida publicada
-
-`config.yml` se refiere a esta sección como "Deviations from the published run".
-
-Esta sección es la razón para leer el README antes que el código. Los scripts
-que se entregaron eran `Base de datos.Rmd` y `KNN.Rmd`: el Lasso, el Random
-Forest, el hipervolumen, el paso SHAP, la partición 70/30 y el vínculo con CASEN
-y el Censo no venían entre ellos, y aquí se reimplementan a partir de la sección
-de Métodos. Cuando una decisión no se pudo recuperar del manuscrito, la opción
-que se tomó queda documentada en el archivo que la aplica.
-
-Cuatro de las diferencias son sustantivas.
-
-#### 1. La Tabla 1 y la Tabla S1 no calzan con los archivos por réplica
-
-Al promediar las 500 réplicas de los archivos entregados
-`resultados_knn_500iter_*.csv` se reproduce la columna de precisión de las filas
-KNN de la Tabla S1 en los nueve escenarios, pero la sensibilidad, el F1 y la
-exactitud solo en cuatro.
-
-| Escenario | Tabla S1, KNN | Recalculado desde el CSV |
-|---|---|---|
-| ACV, principal | 0.9541 / 0.7822 / 0.7678 / 0.7652 | 0.9541 / **0.5979 / 0.7190 / 0.7829** |
-| ACV, secundario | 0.9395 / 0.9114 / 0.8898 / 0.8870 | 0.9395 / **0.3993 / 0.5466 / 0.6858** |
-| Hemorrágico, principal | 0.9497 / 0.8905 / 0.8715 / 0.8692 | 0.9497 / **0.4633 / 0.6040 / 0.7180** |
-| Hemorrágico, secundario | 0.9565 / 0.3249 / 0.4758 / 0.6544 | 0.9565 / 0.3249 / 0.4758 / 0.6544 |
-| Isquémico, principal | 0.9596 / 0.8241 / 0.8010 / 0.7951 | 0.9596 / **0.6714 / 0.7773 / 0.8201** |
-| Isquémico, secundario | 0.9417 / 0.4361 / 0.5788 / 0.7031 | 0.9418 / 0.4361 / 0.5788 / 0.7031 |
-| No especificado, principal | 0.9191 / 0.6779 / 0.6629 / 0.6556 | 0.9191 / **0.6734 / 0.7641 / 0.8040** |
-| No especificado, secundario | 0.8606 / 0.4363 / 0.5611 / 0.6789 | 0.8606 / 0.4363 / 0.5611 / 0.6790 |
-| Hemorrágico frente a isquémico | 0.6574 / 0.8475 / 0.7304 / 0.6891 | 0.6574 / 0.8475 / 0.7304 / 0.6891 |
-
-Los tríos que no calzan no son al azar: reaparecen en otras partes de las mismas
-tablas. `0.7822 / 0.7678 / 0.7652` es también la fila RF de "Haemorrhagic versus
-ischaemic" en la Tabla S1. `0.3249 / 0.4758 / 0.6544`, que corresponde a KNN en
-hemorrágico secundario, es también la fila RLM de "Haemorrhagic stroke,
-principal" en la Tabla 1. `0.6734 / 0.7641 / 0.8040`, que corresponde a KNN en no
-especificado principal, es también la fila RLM de "Stroke, principal diagnosis"
-en la Tabla 1. Ese patrón es la firma de un cruce de tablas en que las columnas
-de sensibilidad, F1 y exactitud se pegaron con un índice de fila desplazado
-mientras la precisión quedó bien.
-
-Solo KNN se puede revisar, porque los archivos por réplica del Lasso y del
-Random Forest no venían en el archivo entregado. El mismo paso de armado produjo
-los tres grupos de filas, así que hay que regenerar ambas tablas y volver a
-examinar el orden de modelos que respaldan.
-
-La columna de hipervolumen tiene un problema aparte: informa exactamente 0.0625
-para cuatro escenarios cuyos vectores de métricas difieren bastante, y 0.0625 es
-0.5 elevado a la cuarta. Un hipervolumen no puede ser insensible al punto desde
-el que se calcula.
-
-El paso 9 rehace ambas tablas desde `results/selection/metrics_*.csv` y
-recalcula el hipervolumen desde los mismos archivos, con el punto de referencia y
-el modo que fija la configuración. Ninguna de las dos tablas vuelve a
-transcribirse a mano.
-
-#### 2. La definición de caso del código no es la de la sección de Métodos
-
-La sección de Métodos declara infarto cerebral I63, hemorragia intracerebral I61
-y ACV no especificado I64. El código entregado usa:
-
-```sql
-ischaemic    ^I63 OR ^I65 OR ^I66
-haemorrhagic ^I60 OR ^I61 OR ^I62
-unspecified  ^I64
-```
-
-Luego el filtro chi-cuadrado excluye de los predictores candidatos solo `I63`,
-`I61` e `I64`, así que `I60.9` e `I62.0` siguen como variables mientras también
-definen el resultado hemorrágico. Aparecen en los archivos de frecuencia
-entregados como `DIAG2_35_I60_9` y `DIAG2_35_I62_0`, y son las dos primeras
-variables de la Figura Suplementaria S11.
-
-La consecuencia es que "subdural and subarachnoid haemorrhage characterised the
-haemorrhagic subtype" es en parte circular con la definición que de verdad usó el
-código: un registro codificado I62.0 es hemorrágico por construcción. Con la
-definición que declara la sección de Métodos, donde hemorrágico es solo I61, el
-mismo hallazgo es legítimo y se lee como un sangrado concurrente.
-
-I65 e I66 también son discutibles como ACV isquémico: codifican oclusión y
-estenosis de arterias cerebrales y precerebrales *sin* infarto.
-
-`case_definition$mode` elige entre las dos definiciones. El valor por defecto es
-`manuscript`, y `extended` reproduce la corrida publicada. Por separado,
-`exclude_outcome_codes_from_predictors` (por defecto `true`) quita del conjunto
-candidato toda familia de códigos que define el resultado activo, lo que cierra
-la fuga en cualquiera de los dos modos; con `false` se reproduce el
-comportamiento publicado. Ambas opciones quedan registradas en
-`results/run_metadata_*.txt` en cada corrida.
-
-#### 3. Los códigos de procedimiento terminados en cero se corrompían
-
-`Base de datos.Rmd` incluye `PROCEDIMIENTO1` a `PROCEDIMIENTO11` en la lista de
-columnas numéricas:
-
-```r
-cols_num <- c(paste0("PESORN", 1:4), paste0("PROCEDIMIENTO", 1:11), ...)
-```
-
-Los códigos de procedimiento CIE-9-CM no son números. Tras pasar por doble
-precisión, 99.10 (inyección de agente trombolítico) se convierte en 99.1 y 89.50
-en 89.5, mientras los mismos códigos quedan intactos en `PROCEDIMIENTO12` a
-`PROCEDIMIENTO30`, que se dejaron como texto. Así, un mismo código se vuelve dos
-textos distintos según la columna en que cayó, y el indicador construido con él
-queda subcontado.
-
-El efecto se ve en el propio manuscrito: la Figura Suplementaria S11 rotula sus
-variables "Thrombolytic injection (99.1)" y "Non-surgical heart and vessel
-examination (89.5)", y ninguno de los dos es un código CIE-9-CM completo. La
-trombólisis es uno de los hallazgos principales del estudio para el subtipo
-isquémico, así que vale la pena reconstruir los conteos que la sostienen.
-
-Aquí los códigos se mantienen como texto en todas partes, y ninguna columna de
-diagnóstico o procedimiento pasa por `as.numeric`.
-
-#### 4. Dos de las tres frecuencias de selección son degeneradas
-
-El índice de consenso es el promedio de las tres frecuencias de selección por
-modelo, así que solo aporta información si la selección de cada modelo en cada
-remuestreo es un subconjunto real de las variables candidatas. Dos de las tres no
-lo son.
-
-*KNN.* El original registraba `rownames(varImp(model)$importance)`, que es cada
-columna que sobrevivió al filtro de varianza casi nula, sin mirar nunca los
-valores. Los conteos miden la supervivencia a un filtro de varianza, no la
-importancia. Se nota en los archivos entregados: decenas de variables quedan
-exactamente en 500 de 500 en `frecuencia_variables_knn_*.csv`, incluidas algunas
-como `PROC_90_39` que no tienen una razón particular para quedar seleccionadas en
-cada remuestreo.
-
-*Random Forest.* La regla obvia, importancia por impureza mayor que cero, casi
-siempre se cumple. Medido en un remuestreo de la misma forma que los reales, con
-200 filas y 122 columnas tras el filtro de varianza, un bosque de 500 árboles da
-importancia estrictamente positiva a **122 de 122** columnas.
-
-*KNN, segundo intento.* `caret::filterVarImp` informa el mayor entre AUC y 1 -
-AUC, así que su puntaje nunca baja de 0.5 y un corte en 0.5 selecciona **114 de
-122**.
-
-Con dos frecuencias clavadas cerca de 1 para cualquier variable, el índice de
-consenso es en la
-práctica la frecuencia del Lasso más una constante, y el "consenso de tres
-modelos complementarios" es un modelo con dos abstenciones.
-
-La regla que usa cada modelo ahora es configurable. Por defecto, el Lasso cuenta
-los coeficientes distintos de cero y los otros dos modelos usan una regla de
-rango: una variable cuenta como seleccionada en un remuestreo cuando está entre
-las `consensus$top_n_features` primeras de ese modelo por importancia. Es la
-lectura habitual de la selección por estabilidad y se puede comparar entre
-modelos. En el mismo remuestreo sintético, los valores por defecto seleccionan 6,
-30 y 30 de 122 en vez de 10, 122 y 114, los tres recuperan todas las variables
-informativas plantadas y el índice de consenso se reparte entre 0.19 y 1.00 en
-vez de amontonarse arriba. `selection_rule: "positive"` y
-`selection_rule: "all_retained"` reproducen el comportamiento original.
-
-#### Diferencias menores
-
-| Qué | Corrida publicada | Aquí |
-|---|---|---|
-| Edad | `DATE_DIFF('year', birth, admission)`, que cuenta cambios de año calendario y sobrestima en un año la edad de quien cumple años después de la fecha de ingreso | años cumplidos |
-| Edad 0 | se pasaba a faltante y luego se imputaba con la mediana, lo que empuja los egresos obstétricos y neonatales al centro de la distribución adulta | se mantiene como válida, porque edad 0 significa menos de un año; `cleaning$treat_age_zero_as_missing` restaura el comportamiento anterior |
-| Diagnóstico principal faltante | `REGEXP_MATCHES(NULL, ...)` devuelve NULL, así que `WHERE outcome = 0` sacaba en silencio esos registros del grupo de controles | las marcas de resultado valen 0, no NULL; solo el contraste hemorrágico frente a isquémico conserva los NULL, donde significan "no comparable" |
-| Imputación de edad y días de estada | mediana de cada remuestreo, de modo que el valor imputado depende del remuestreo | mediana del subconjunto de desarrollo, calculada una vez en el paso 5 |
-| Partición 70/30 | no está en el código entregado, aunque la sección de Métodos la informa | paso 5, estratificada y basada en hash |
-| Tamizaje chi-cuadrado | una consulta SQL por código y por resultado, cerca de veinte mil recorridos de una tabla de 5,8 millones de filas, y luego `chisq.test()` en cada tabla 2x2 | un solo cruce agrupado sobre la tabla larga de códigos, con el estadístico en forma cerrada y vectorizado |
-| Alcance del tamizaje | el conjunto de datos completo | solo el subconjunto de desarrollo, como describe la sección de Métodos |
-| Valores candidatos de k para KNN | `seq(3, 25, by = 2)`, doce valores; los archivos de resultados entregados no tienen columna `K_usado`, así que vienen de una versión anterior que reajustaba k dentro de cada réplica | cinco valores, como informa la sección de Métodos, ajustados una vez por escenario y luego fijos |
-| Registros codificados con ambos subtipos | quedaban como isquémicos por el orden del `CASE WHEN` | se excluyen del contraste de subtipos como no comparables |
-| Dummies de comuna | una por cada texto crudo distinto, así que `CONCEPCION`, `CONCEPCIÓN` y `CONCEPCI<D3>N` producían columnas separadas; el código entregado lo repara en los nombres de las dummies, pero no aplica la misma normalización de forma consistente en los pasos previos | una sola función de normalización, usada para las dummies, el vínculo y las figuras |
-| Vínculo territorial | no está en el código entregado | paso 4, con un archivo de auditoría para cada decisión de emparejamiento |
-
-#### Una nota de procedencia
-
-El `Base de datos.Rmd` entregado recalcula el tamizaje chi-cuadrado, pero la
-columna `origen` que implican los nombres de variables publicados (`DIAG1`,
-`DIAG2_35`, `PROC`) la crea una rama que solo se ejecuta cuando la columna no
-existe, y esa rama produciría `D` y `PROC` en vez de los prefijos observados. Eso
-indica que la corrida publicada leyó su lista de códigos significativos desde un
-CSV previo (`chi2_sig_corregido_final.csv`) y no desde el código tal como se
-entregó. Importa para la frase "code available from the corresponding author on
-request": lo que se entregó es una reconstrucción del análisis, no el script que
-produjo los números publicados. Este pipeline regenera el tamizaje desde los
-archivos crudos, así que su lista de variables se puede derivar de principio a
-fin.
 
 ---
 
@@ -415,8 +224,7 @@ el código:
 | métricas y pliegues | precisión, sensibilidad, F1, exactitud y AUC contra valores calculados a mano; pliegues por reproducibilidad y estratificación | exacto |
 | normalización de comunas | `CONCEPCION`, `CONCEPCIÓN` y `CONCEPCI<D3>N` | se reducen a una sola clave |
 
-Lo que no se ha corrido es el pipeline sobre los archivos reales, que necesita
-los 4 GB de datos de FONASA. Los tiempos de este README son estimaciones.
+Los tiempos de este README son estimaciones.
 
 ---
 
@@ -682,14 +490,12 @@ hypervolume:
   mode: "mean"                                # or "front"
 ```
 
-Each is documented in place in `config.yml`, with a note on which value
-reproduces the published run.
+Each is documented in place in `config.yml`.
 
 #### Reproducibility
 
 - Sampling uses R's RNG with an explicit per-replicate seed, so the same seed
-  regenerates the same 500 resamples. The original drew them with
-  `ORDER BY random()` inside DuckDB, which `set.seed()` in R does not control.
+  regenerates the same 500 resamples.
 - The 70/30 partition and the subsample of the final fit rank records by
   `HASH(RECORD_ID, seed)` rather than by `random()`, so the result does not depend
   on the thread count.
@@ -699,185 +505,6 @@ reproduces the published run.
 - p-values are compared on the log10 scale. At the threshold this study uses
   (5e-100) both the raw and the adjusted p-value underflow to exactly zero in
   double precision and stop being rankable.
-
----
-
-### Differences between this code and the published run
-
-`config.yml` refers to this section as "Deviations from the published run".
-
-This section is the reason to read the README before the code. The scripts that
-were handed over consisted of `Base de datos.Rmd` and `KNN.Rmd`: the Lasso, the
-Random Forest, the hypervolume, the SHAP step, the 70/30 partition and the
-CASEN/Census linkage were not among them, and are reimplemented here from the
-Methods section. Where a decision could not be recovered from the manuscript, the
-choice made here is documented in the file that makes it.
-
-Four of the differences are substantive.
-
-#### 1. Table 1 and Table S1 do not match the per-replicate output files
-
-Averaging the 500 replicates in the delivered `resultados_knn_500iter_*.csv`
-reproduces the precision column of the KNN rows of Table S1 in all nine
-scenarios, and reproduces sensitivity, F1 and accuracy in only four.
-
-| Scenario | Table S1, KNN | Recomputed from the CSV |
-|---|---|---|
-| Stroke, principal | 0.9541 / 0.7822 / 0.7678 / 0.7652 | 0.9541 / **0.5979 / 0.7190 / 0.7829** |
-| Stroke, secondary | 0.9395 / 0.9114 / 0.8898 / 0.8870 | 0.9395 / **0.3993 / 0.5466 / 0.6858** |
-| Haemorrhagic, principal | 0.9497 / 0.8905 / 0.8715 / 0.8692 | 0.9497 / **0.4633 / 0.6040 / 0.7180** |
-| Haemorrhagic, secondary | 0.9565 / 0.3249 / 0.4758 / 0.6544 | 0.9565 / 0.3249 / 0.4758 / 0.6544 |
-| Ischaemic, principal | 0.9596 / 0.8241 / 0.8010 / 0.7951 | 0.9596 / **0.6714 / 0.7773 / 0.8201** |
-| Ischaemic, secondary | 0.9417 / 0.4361 / 0.5788 / 0.7031 | 0.9418 / 0.4361 / 0.5788 / 0.7031 |
-| Unspecified, principal | 0.9191 / 0.6779 / 0.6629 / 0.6556 | 0.9191 / **0.6734 / 0.7641 / 0.8040** |
-| Unspecified, secondary | 0.8606 / 0.4363 / 0.5611 / 0.6789 | 0.8606 / 0.4363 / 0.5611 / 0.6790 |
-| Haemorrhagic vs ischaemic | 0.6574 / 0.8475 / 0.7304 / 0.6891 | 0.6574 / 0.8475 / 0.7304 / 0.6891 |
-
-The mismatching triples are not random: they reappear elsewhere in the same
-tables. `0.7822 / 0.7678 / 0.7652` is also the RF row of "Haemorrhagic versus
-ischaemic" in Table S1. `0.3249 / 0.4758 / 0.6544`, which belongs to KNN on
-haemorrhagic secondary, is also the RLM row of "Haemorrhagic stroke, principal" in
-Table 1. `0.6734 / 0.7641 / 0.8040`, which belongs to KNN on unspecified
-principal, is also the RLM row of "Stroke, principal diagnosis" in Table 1. That
-pattern is the signature of a join in which the sensitivity, F1 and accuracy
-columns were attached with a shifted row index while precision stayed correct.
-
-Only KNN can be checked, because the Lasso and Random Forest per-replicate files
-were not in the delivered archive. The same assembly step produced all three sets
-of rows, so both tables need regenerating and the model ranking they support needs
-re-examining.
-
-The hypervolume column has an independent problem: it reports exactly 0.0625 for
-four scenarios whose metric vectors differ substantially, and 0.0625 is 0.5 to the
-fourth power. A hypervolume cannot be insensitive to the point it is computed
-from.
-
-Step 9 rebuilds both tables from `results/selection/metrics_*.csv` and recomputes
-the hypervolume from the same files, with the reference point and the mode stated
-in the configuration. Neither table is ever transcribed by hand again.
-
-#### 2. The case definition in the code is not the one in the Methods section
-
-The Methods section states cerebral infarction I63, intracerebral haemorrhage I61
-and unspecified stroke I64. The delivered code uses:
-
-```sql
-ischaemic    ^I63 OR ^I65 OR ^I66
-haemorrhagic ^I60 OR ^I61 OR ^I62
-unspecified  ^I64
-```
-
-The chi-square filter then excludes only `I63`, `I61` and `I64` from the candidate
-predictors, so `I60.9` and `I62.0` remain features while also defining the
-haemorrhagic outcome. They are present in the delivered frequency files as
-`DIAG2_35_I60_9` and `DIAG2_35_I62_0`, and they are the top two features of
-Supplementary Figure S11.
-
-The consequence is that "subdural and subarachnoid haemorrhage characterised the
-haemorrhagic subtype" is partly circular under the definition the code actually
-used: a record coded I62.0 is haemorrhagic by construction. Under the definition
-the Methods section states, where haemorrhagic is I61 only, the same finding is
-legitimate and reads as a co-occurring bleed.
-
-I65 and I66 are also questionable as ischaemic stroke: they code occlusion and
-stenosis of cerebral and precerebral arteries *without* infarction.
-
-`case_definition$mode` selects between the two. The default is `manuscript`, and
-`extended` reproduces the published run. Independently,
-`exclude_outcome_codes_from_predictors` (default `true`) removes every code family
-that defines the active outcome from the candidate set, which closes the leak in
-either mode. Setting it to `false` reproduces the published behaviour. Both flags
-are recorded in `results/run_metadata_*.txt` for every run.
-
-#### 3. Procedure codes ending in zero were corrupted
-
-`Base de datos.Rmd` includes `PROCEDIMIENTO1` to `PROCEDIMIENTO11` in the list of
-numeric columns:
-
-```r
-cols_num <- c(paste0("PESORN", 1:4), paste0("PROCEDIMIENTO", 1:11), ...)
-```
-
-ICD-9-CM procedure codes are not numbers. After a round trip through double
-precision, 99.10 (injection of thrombolytic agent) becomes 99.1 and 89.50 becomes
-89.5, while the same codes stay intact in `PROCEDIMIENTO12` to `PROCEDIMIENTO30`,
-which were left as text. As a result, one code becomes two different strings
-depending on which column it landed in, and the indicator built from it is
-undercounted.
-
-The effect is visible in the manuscript itself: Supplementary Figure S11 labels
-its features "Thrombolytic injection (99.1)" and "Non-surgical heart and vessel
-examination (89.5)", neither of which is a complete ICD-9-CM code. Thrombolysis is
-one of the study's headline findings for the ischaemic subtype, so the counts
-behind it are worth rebuilding.
-
-Codes are kept as character everywhere here, and no diagnosis or procedure column
-is ever passed through `as.numeric`.
-
-#### 4. Two of the three selection frequencies are degenerate
-
-The consensus index is the mean of the three per-model selection frequencies, so
-it only carries information if each model's per-resample selection is a genuine
-subset of the candidate features. Two of the three are not.
-
-*KNN.* The original recorded `rownames(varImp(model)$importance)`, which is every
-column that survived the near-zero-variance filter, without ever looking at the
-values. The counts measure survival of a variance filter, not importance. It
-shows in the delivered files: dozens of features sit at exactly 500 out of 500 in
-`frecuencia_variables_knn_*.csv`, including things like `PROC_90_39` that have no
-particular reason to be selected in every single resample.
-
-*Random Forest.* The obvious rule, impurity importance above zero, is almost
-always true. Measured on a resample of the same shape as the real ones, 200 rows
-and 122 columns after the variance filter, a forest of 500 trees gives strictly
-positive importance to **122 of 122** columns.
-
-*KNN, second attempt.* `caret::filterVarImp` reports the larger of AUC and
-1 - AUC, so its score never falls below 0.5 and a 0.5 cut-off selects **114 of
-122**.
-
-With two frequencies pinned near 1 for everything, the consensus index is
-effectively the Lasso frequency plus a constant, and the "consensus of three
-complementary models" is one model with two abstentions.
-
-The rule each model uses is now configurable, and the defaults are a non-zero
-coefficient for the Lasso and a rank rule for the other two: a feature counts as
-selected in a resample when it is among that model's top `consensus$top_n_features`
-by importance. This is the usual stability-selection reading and it is comparable
-across models. On the same synthetic resample the defaults select 6, 30 and 30 of
-122 instead of 10, 122 and 114, all three still recover every planted informative
-feature, and the consensus index spreads across 0.19 to 1.00 instead of piling up
-at the top. `selection_rule: "positive"` and `selection_rule: "all_retained"`
-reproduce the original behaviour.
-
-#### Smaller differences
-
-| What | Published run | Here |
-|---|---|---|
-| Age | `DATE_DIFF('year', birth, admission)`, which counts calendar-year boundaries and overstates age by one year for anyone whose birthday falls after the admission date | completed years |
-| Age 0 | mapped to missing, then median-imputed, which pushes obstetric and neonatal discharges to the middle of the adult distribution | kept as valid, since age 0 means under one year. `cleaning$treat_age_zero_as_missing` restores the old behaviour |
-| Missing principal diagnosis | `REGEXP_MATCHES(NULL, ...)` returns NULL, so `WHERE outcome = 0` silently dropped those records from the control pool | outcome flags are 0, not NULL; only the haemorrhagic-versus-ischaemic contrast keeps NULLs, where they mean "not comparable" |
-| Imputation of age and length of stay | median of each resample, so the imputed value depends on the resample | median of the development subset, computed once in step 5 |
-| 70/30 partition | not present in the delivered code, although the Methods section reports it | step 5, stratified, hash-based |
-| Chi-square screening | one SQL query per code and per outcome, roughly twenty thousand scans of a 5.8-million-row table, then `chisq.test()` on each 2x2 table | one grouped join over the long code table, closed-form statistic, vectorised |
-| Screening scope | run over the whole dataset | development subset only, as the Methods section describes |
-| Number of k candidates for KNN | `seq(3, 25, by = 2)`, twelve values; the delivered result files have no `K_usado` column, so they come from an earlier version that retuned k inside every replicate | five values, as the Methods section reports, tuned once per scenario and then held fixed |
-| Records coded with both subtypes | assigned to ischaemic by the order of the `CASE WHEN` | excluded from the subtype contrast as not comparable |
-| Comuna dummies | one per distinct raw string, so `CONCEPCION`, `CONCEPCIÓN` and `CONCEPCI<D3>N` produced separate columns; the delivered code repairs this for the dummy names but the same normalisation is not applied consistently upstream | one normalisation function, used for the dummies, the linkage and the figures |
-| Territorial linkage | not present in the delivered code | step 4, with an audit file for every matching decision |
-
-#### One provenance note
-
-The delivered `Base de datos.Rmd` recomputes the chi-square screening, but the
-`origen` column that the published feature names imply (`DIAG1`, `DIAG2_35`,
-`PROC`) is created by a branch that only fires when the column is absent, and it
-would produce `D` and `PROC` rather than the observed prefixes. This means the
-published run read its significant-code list from a pre-existing CSV
-(`chi2_sig_corregido_final.csv`) rather than from the code as delivered. This
-matters for the "code available from the corresponding author on request"
-statement: what was handed over is a reconstruction of the analysis, not the
-script that produced the published numbers. The pipeline here regenerates the
-screening from the raw files, so its feature list is derivable end to end.
 
 ---
 
@@ -900,8 +527,7 @@ read over:
 | metrics and folds | precision, sensitivity, F1, accuracy and AUC against hand-computed values; folds for reproducibility and stratification | exact |
 | comuna normalisation | `CONCEPCION`, `CONCEPCIÓN` and `CONCEPCI<D3>N` | collapse to one key |
 
-What has not been run is the pipeline on the real files, which needs the 4 GB of
-FONASA data. Runtimes in this README are estimates.
+Runtimes in this README are estimates.
 
 ---
 

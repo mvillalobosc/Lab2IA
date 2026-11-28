@@ -26,7 +26,7 @@
 #   Controlled by case_definition$mode in config.yml:
 #     manuscript  ischaemic I63*, haemorrhagic I61*, unspecified I64
 #     extended    ischaemic I63*/I65*/I66*, haemorrhagic I60*/I61*/I62*,
-#                 unspecified I64   <- what the original scripts ran
+#                 unspecified I64
 #   The two definitions produce different case counts. See README.
 #
 # Outcome columns
@@ -38,13 +38,11 @@
 #                                    are not comparable and must stay out of the
 #                                    sampling pool for that scenario
 #
-# IMPORTANT - fixed bug
-#   The original definition returned NULL rather than 0 when the diagnosis field
-#   was NULL, because REGEXP_MATCHES(NULL, ...) is NULL. Sampling controls with
-#   "WHERE outcome = 0" then silently dropped every record with a missing
-#   principal diagnosis from the control pool. Subtype and general flags are
-#   COALESCEd to 0 here; only the HEM_VS_ISQ contrast keeps its NULLs, where
-#   they are meaningful.
+# Missing diagnosis fields
+#   REGEXP_MATCHES(NULL, ...) returns NULL, so subtype and general flags are
+#   COALESCEd to 0 and records with a missing diagnosis stay in the control
+#   pool. Only the HEM_VS_ISQ contrast keeps its NULLs, where they are
+#   meaningful.
 # =============================================================================
 
 source("R/utils.R")

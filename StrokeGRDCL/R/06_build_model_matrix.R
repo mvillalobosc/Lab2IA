@@ -19,20 +19,19 @@
 #   D1_*, D2_*                                 the ten outcome columns
 #
 # Semantics of the code indicators
-#   With model_matrix$provenance_aware_indicators = false (the published
-#   behaviour) a column named DIAG1_I67_8 is 1 whenever the code I67.8 appears in
-#   any diagnosis or procedure field of the record. The prefix records where the
-#   code was discovered during screening, not where it is read. Setting the
-#   option to true makes each indicator respect its provenance, which is cleaner
-#   but produces different numbers.
+#   With model_matrix$provenance_aware_indicators = false, a column named
+#   DIAG1_I67_8 is 1 whenever the code I67.8 appears in any diagnosis or
+#   procedure field of the record. The prefix records where the code was
+#   discovered during screening, not where it is read. Setting the option to
+#   true makes each indicator respect its provenance, which is cleaner but
+#   produces different numbers.
 #
 # Missing values
 #   EDAD and DURACION_HOSPITAL are filled with the development-subset medians
 #   computed in step 5, so the imputed value no longer depends on which resample
 #   a record happens to fall into. SEXO_BINARIO keeps its missing values as
 #   NULL: it is a categorical field and imputing a sex would be an invention.
-#   Step 7 drops columns that still contain missing values inside a resample,
-#   exactly as the original did.
+#   Step 7 drops columns that still contain missing values inside a resample.
 # =============================================================================
 
 source("R/utils.R")

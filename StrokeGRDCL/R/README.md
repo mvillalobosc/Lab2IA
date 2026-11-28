@@ -6,7 +6,7 @@
 
 Esta carpeta tiene los nueve pasos del pipeline y las cuatro bibliotecas que
 comparten. El README del proyecto ([`../README.md`](../README.md)) explica el
-método, la configuración y las diferencias con la corrida publicada.
+método y la configuración.
 
 Cada paso es un script autónomo: carga `R/utils.R`, lee `config.yml` con
 `load_config()`, abre su registro en `results/logs/<paso>.log` y al terminar
@@ -62,8 +62,8 @@ muestra la llamada a `install.packages()` para instalarlo.
 ## English
 
 This folder holds the nine pipeline steps and the four libraries they share. The
-project README ([`../README.md`](../README.md)) explains the method, the
-configuration and the differences from the published run.
+project README ([`../README.md`](../README.md)) explains the method and the
+configuration.
 
 Every step is a standalone script: it sources `R/utils.R`, reads `config.yml`
 with `load_config()`, opens its log in `results/logs/<step>.log` and, when it

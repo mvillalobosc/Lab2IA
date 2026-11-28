@@ -407,7 +407,7 @@ sanitise_code <- function(x) {
 #'
 #' The prefix records where the code was found during screening, not where it is
 #' evaluated: a DIAG1_* column is 1 whenever the code appears in any diagnosis
-#' or procedure field of the record. This matches the published run.
+#' or procedure field of the record.
 feature_name <- function(code, origin) {
   paste0(origin, "_", sanitise_code(code))
 }

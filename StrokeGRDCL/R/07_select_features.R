@@ -18,7 +18,7 @@
 #   1. 500 balanced resamples are drawn, each with n_per_class cases and the same
 #      number of controls, without replacement inside a resample.
 #   2. Columns that are constant or near-constant in the resample are dropped
-#      (caret::nearZeroVar), as in the original.
+#      (caret::nearZeroVar).
 #   3. The three models are fitted on that same resample, with the same
 #      stratified 10-fold assignment, and evaluated with the same metric code.
 #   4. Metrics come from pooled out-of-fold predictions; the selected feature set
@@ -27,18 +27,15 @@
 # Design decisions worth knowing
 #
 #   Paired resamples. The three models see exactly the same 500 resamples and the
-#   same folds. In the original each model ran its own independent sampling, so
-#   part of the difference between models was sampling noise. Pairing removes it.
+#   same folds, so a difference between models cannot come from sampling noise.
 #
-#   Reproducible sampling. The original drew samples with ORDER BY random()
-#   inside DuckDB, which set.seed() in R does not control, so the resamples could
-#   not be regenerated. Here every draw comes from R's RNG with an explicit
-#   per-replicate seed, and the same seed gives the same 500 resamples.
+#   Reproducible sampling. Every draw comes from R's RNG with an explicit
+#   per-replicate seed, and the same seed gives the same 500 resamples (sampling
+#   with ORDER BY random() inside DuckDB would escape set.seed()).
 #
 #   One database read per scenario. All 500 resamples are drawn first, then the
-#   union of the rows they need is fetched in a single query and kept in memory.
-#   The original re-queried a 5.8-million-row table for every replicate, which is
-#   most of the 26 seconds per iteration visible in the published output files.
+#   union of the rows they need is fetched in a single query and kept in memory,
+#   instead of querying the 5.8-million-row table once per replicate.
 #
 #   Two selection frequencies are reported. A feature that the near-zero-variance
 #   filter removed from a resample was never offered to the models in that
@@ -156,7 +153,7 @@ fetch_rows <- function(con, ids, feature_cols) {
 #' Prepare the design of one resample: drop unusable columns.
 #'
 #' Columns with any missing value are dropped, then near-zero-variance columns,
-#' both inside the resample. This mirrors the original preparar_datos().
+#' both inside the resample.
 prepare_design <- function(X_rows, drop_nzv) {
   keep <- colSums(is.na(X_rows)) == 0
   X_rows <- X_rows[, keep, drop = FALSE]

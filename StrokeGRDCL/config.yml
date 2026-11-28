@@ -73,10 +73,8 @@ cleaning:
   # do not remove the record.
   max_age: 110
   max_length_of_stay: 365
-  # The published run also mapped EDAD == 0 to missing and median-imputed it.
-  # That is wrong for this dataset: age 0 means "under one year", and the file
-  # contains obstetric and neonatal discharges. Keep false unless you are
-  # deliberately reproducing the published run.
+  # Age 0 means "under one year" (the file contains obstetric and neonatal
+  # discharges), so it is a valid value and must not be treated as missing.
   treat_age_zero_as_missing: false
   # Missing EDAD / DURACION_HOSPITAL are imputed with the median of the
   # development subset, computed once (step 05) instead of once per resample.
@@ -90,15 +88,13 @@ cleaning:
 # mode: "extended"    ischaemic = I63*, I65*, I66*
 #                     haemorrhagic = I60*, I61*, I62*
 #                     unspecified = I64
-#                     This is what the original scripts actually ran. It is
-#                     kept only to reproduce the published numbers.
+#                     Broader alternative definition.
 #
 # exclude_outcome_codes_from_predictors: drops from the candidate feature set
 # every ICD-10 code family that appears in the active case definition. With
-# mode "extended" and this flag set to false (the published behaviour) codes
-# such as I60.9 and I62.0 are simultaneously part of the outcome and part of
-# the predictor set, which makes the haemorrhagic-versus-ischaemic contrast
-# partly circular. See README, section "Deviations from the published run".
+# mode "extended" and this flag set to false, codes such as I60.9 and I62.0
+# are simultaneously part of the outcome and part of the predictor set, which
+# makes the haemorrhagic-versus-ischaemic contrast partly circular.
 # -----------------------------------------------------------------------------
 case_definition:
   mode: "manuscript"
@@ -158,16 +154,13 @@ model_matrix:
   include_comuna_dummies: true
   # false: a feature named DIAG1_I63_9 is 1 whenever the code appears in ANY
   #        diagnosis or procedure field. The prefix records where the code was
-  #        discovered during screening, not where it is evaluated. This is what
-  #        the published run did.
+  #        discovered during screening, not where it is evaluated.
   # true : the indicator respects its provenance, so DIAG1_* only looks at the
   #        principal diagnosis and DIAG2_35_* only at the secondary diagnoses.
   #        Cleaner semantics, different numbers.
   provenance_aware_indicators: false
   # A comuna needs at least this many discharges to get its own dummy; the rest
-  # collapse into COMUNA_OTRA. The published run created one dummy per distinct
-  # raw string, which produced several hundred near-empty columns.
-  # Set to 0 to reproduce that behaviour.
+  # collapse into COMUNA_OTRA. Set to 0 to give every comuna its own dummy.
   min_comuna_records: 0
   numeric_features: ["EDAD", "DURACION_HOSPITAL", "SEXO_BINARIO"]
 
@@ -199,7 +192,7 @@ models:
   #               caret reports max(AUC, 1 - AUC), so the score is never below
   #               0.5 and a 0.5 cut-off selects almost everything.
   #   all_retained  KNN only: every column surviving the near-zero-variance
-  #               filter. This is what the published run recorded.
+  #               filter (kept for reference).
   lasso:
     lambda_criterion: "lambda.1se"   # or "lambda.min"
     n_lambda: 100

@@ -12,10 +12,7 @@
 #   selected(model, X, y)    returns the names of the columns the model selected
 #
 # Keeping the interface identical for the three models is what makes the
-# comparison fair: the same resample, the same folds, the same metric code. In
-# the original scripts each model was trained through its own caret call with its
-# own internal resampling, so a difference between models could come from the
-# model or from the harness, and there was no way to tell which.
+# comparison fair: the same resample, the same folds, the same metric code.
 #
 # The label convention is fixed everywhere: y is a factor with levels
 # c("control", "case") and "case" is the positive class. glmnet and ranger both
@@ -224,11 +221,8 @@ learner_knn <- function(cfg, k) {
       if (is.null(model)) return(character(0))
 
       if (identical(rule, "all_retained")) {
-        # Reproduces the published run: every column that survived the
-        # near-zero-variance filter counts as selected, because the original
-        # script recorded rownames(varImp(...)$importance) without looking at the
-        # values. In the delivered frequency files this puts dozens of features
-        # at exactly 500 out of 500. See README.
+        # Every column that survived the near-zero-variance filter counts as
+        # selected (kept for reference; it makes the frequency uninformative).
         return(colnames(X))
       }
 

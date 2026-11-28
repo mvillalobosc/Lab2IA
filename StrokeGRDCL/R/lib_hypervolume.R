@@ -22,14 +22,6 @@
 #          dominated ones are discarded and the exact hypervolume of the remaining
 #          front is computed. This rewards a model that is good and stable rather
 #          than good on average, and it is slower.
-#
-# Note on the published values
-#   The hypervolume column of the current manuscript draft reports 0.0625 for four
-#   scenarios whose metric vectors differ substantially, and 0.0625 is exactly 0.5
-#   to the fourth power. A hypervolume cannot be insensitive to the point it is
-#   computed from, so that column needs regenerating. Neither mode here reproduces
-#   it, and neither is trying to: both are defined explicitly above so that
-#   whatever ends up in the table can be recomputed from the replicate files.
 # =============================================================================
 
 

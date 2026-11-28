@@ -26,12 +26,11 @@
 #   data.
 #
 # Why the screening is one aggregation instead of a loop
-#   The original script ran one SQL query per candidate code and per outcome,
-#   which is roughly twenty thousand full scans of a 5.8-million-row table, and
-#   then called chisq.test() on each 2x2 table. Unpivoting the codes once
+#   One SQL query per candidate code and per outcome would mean roughly twenty
+#   thousand full scans of a 5.8-million-row table. Unpivoting the codes once
 #   (step 3) reduces the whole screening to a single grouped join, and the
 #   chi-square statistic for a 2x2 table is a closed-form expression that is
-#   computed here in vectorised form. Same numbers, minutes instead of days.
+#   computed here in vectorised form.
 #
 # Why log10(p) instead of p
 #   The threshold used by the study is 5e-100. Squared statistics of this size
@@ -136,11 +135,9 @@ db_exec(con, "
 # -----------------------------------------------------------------------------
 # 5.2  Imputation medians, computed once on the development subset
 #
-# The original imputed the median of EDAD and DURACION_HOSPITAL inside every one
-# of the 500 resamples, which makes the imputed value depend on the resample and
-# lets information from the resampled controls leak into the imputation. One
-# median per variable, taken from the development subset, is both simpler and
-# cleaner. Step 7 reads these values.
+# One median per variable, taken from the development subset, so the imputed
+# value does not depend on the resample and no information from the resampled
+# controls leaks into the imputation. Step 7 reads these values.
 # -----------------------------------------------------------------------------
 
 medians <- db_get(con, "
@@ -173,8 +170,8 @@ if (exclude_guard) {
   log_info("Outcome-defining codes excluded from the candidate set: ", guard_pattern)
 } else {
   log_warn("exclude_outcome_codes_from_predictors is FALSE: codes that define ",
-           "the outcome remain candidate predictors. This reproduces the ",
-           "published run but makes the subtype contrasts partly circular.")
+           "the outcome remain candidate predictors. This makes the subtype ",
+           "contrasts partly circular.")
 }
 
 #' Grouped counts for one outcome: how often each code co-occurs with it.
@@ -322,8 +319,8 @@ selected <- selected[order(selected$log10_p_adj), ]
 
 selected$feature <- feature_name(selected$code, selected$origin)
 
-# The three derived variables are always part of the model matrix, exactly as in
-# the published run. They are reported here for completeness.
+# The three derived variables are always part of the model matrix. They are
+# reported here for completeness.
 derived <- data.frame(
   outcome = NA_character_,
   origin = "DERIVED",

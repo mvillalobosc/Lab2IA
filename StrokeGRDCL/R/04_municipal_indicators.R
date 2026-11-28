@@ -30,8 +30,8 @@
 #      is matched silently: the audit file lists match_type for every comuna.
 #
 # The indicators are descriptive: they feed Table 2 and Supplementary Tables
-# S2-S4. They are not added to the model matrix, which is what the published run
-# did (the only territorial features in the models are comuna dummies).
+# S2-S4. They are not added to the model matrix (the only territorial features
+# in the models are comuna dummies).
 # =============================================================================
 
 source("R/utils.R")

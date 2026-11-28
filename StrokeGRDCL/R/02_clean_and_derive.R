@@ -22,12 +22,10 @@
 # Everything runs inside DuckDB over the parquet files, so R never materialises
 # the 5.8-million-row table.
 #
-# IMPORTANT - fixed bug
-#   The original script computed age as DATE_DIFF('year', birth, admission),
-#   which counts calendar-year boundaries rather than completed years and
-#   therefore overstates age by one year for every patient whose birthday falls
-#   after the admission date. Age is the single most prominent feature in the
-#   study, so it is computed exactly here.
+# Age
+#   Age is computed as completed years at admission. DATE_DIFF('year', birth,
+#   admission) would count calendar-year boundaries and overstate age by one
+#   year for every patient whose birthday falls after the admission date.
 # =============================================================================
 
 source("R/utils.R")

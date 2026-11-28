@@ -105,9 +105,8 @@ analfabetismo, discapacidad, acceso a internet, viviendas con hacinamiento,
 viviendas precarias, viviendas sin agua por cañería, viviendas sin saneamiento y
 viviendas sin electricidad.
 
-Estos indicadores son descriptivos. No entran a la matriz de modelos, y la
-corrida publicada tampoco los usaba ahí: las únicas variables territoriales que
-ven los modelos son las dummies de comuna.
+Estos indicadores son descriptivos. No entran a la matriz de modelos: las únicas
+variables territoriales que ven los modelos son las dummies de comuna.
 
 ### 3. Etiquetas de variables (opcional, cosmético)
 
@@ -230,9 +229,8 @@ illiteracy, disability, internet access, overcrowded dwellings, substandard
 housing, dwellings without piped water, dwellings without sanitation, dwellings
 without electricity.
 
-These indicators are descriptive. They are not added to the model matrix, and
-the published run did not add them either: the only territorial features the
-models see are the comuna dummies.
+These indicators are descriptive. They are not added to the model matrix: the
+only territorial features the models see are the comuna dummies.
 
 ### 3. Feature labels (optional, cosmetic)
 

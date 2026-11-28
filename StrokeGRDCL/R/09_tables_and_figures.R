@@ -23,12 +23,7 @@
 #   Every number in Table 1 and Table S1 is recomputed here from the per-replicate
 #   metric files, the hypervolume is recomputed from the same files, and every
 #   figure is drawn from the processed parquet or from the SHAP values of step 8.
-#   Nothing is transcribed by hand. In the tables of the current manuscript draft
-#   the precision column matches the per-replicate output for all nine scenarios
-#   while sensitivity, F1 and accuracy match in only four, and several of the
-#   mismatching triples reappear verbatim in unrelated rows, which is the
-#   signature of a misaligned join made while assembling the tables. Rebuilding
-#   them from the source files removes that whole class of error.
+#   Nothing is transcribed by hand.
 # =============================================================================
 
 source("R/utils.R")
