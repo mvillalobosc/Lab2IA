@@ -99,7 +99,7 @@ indicator_exprs <- vapply(seq_len(nrow(codes)), function(i) {
   } else {
     sprintf("CODE = %s", sql_str(code))
   }
-  sprintf("MAX(CASE WHEN %s THEN 1 ELSE 0 END) AS %s", cond, sql_id(codes$feature[i]))
+  sprintf("CAST(BOOL_OR(%s) AS UTINYINT) AS %s", cond, sql_id(codes$feature[i]))
 }, character(1))
 
 # Restricting the long table to the selected codes before grouping keeps the
@@ -107,18 +107,24 @@ indicator_exprs <- vapply(seq_len(nrow(codes)), function(i) {
 # contribute to a column.
 codes_in_sql <- paste(sql_str(unique(codes$code)), collapse = ", ")
 
-db_exec(con, sprintf("
-  CREATE OR REPLACE VIEW code_indicators AS
-  SELECT RECORD_ID,
-         %s
-  FROM code_long
-  WHERE CODE IN (%s)
-  GROUP BY RECORD_ID
-", paste(indicator_exprs, collapse = ",\n         "), codes_in_sql))
+# The matrix is built in blocks of records. With several hundred indicators
+# over 5.8 million records, a single grouping-and-join statement needs tens of
+# gigabytes of temporary space; block by block, and with one-byte indicators,
+# peak usage stays small. The blocks are concatenated at the end.
+db_exec(con, "PRAGMA preserve_insertion_order = false")
+indicator_block_sql <- function(lo, hi) {
+  sprintf("
+    SELECT RECORD_ID,
+           %s
+    FROM code_long
+    WHERE RECORD_ID BETWEEN %d AND %d AND CODE IN (%s)
+    GROUP BY RECORD_ID",
+    paste(indicator_exprs, collapse = ",\n           "), lo, hi, codes_in_sql)
+}
 
 # A record with none of the selected codes has no row in code_indicators, so the
 # LEFT JOIN below produces NULL and COALESCE turns it into 0.
-indicator_select <- paste(sprintf("COALESCE(i.%s, 0) AS %s",
+indicator_select <- paste(sprintf("COALESCE(i.%s, 0::UTINYINT) AS %s",
                                   sql_id(codes$feature), sql_id(codes$feature)),
                           collapse = ",\n    ")
 
@@ -148,7 +154,7 @@ if (isTRUE(cfg$model_matrix$include_comuna_dummies)) {
   dummy_names <- make.unique(paste0("COMUNA_", gsub(" ", "_", comunas$COMUNA_KEY)), sep = "_DUP")
 
   dummy_exprs <- sprintf(
-    "CASE WHEN d.COMUNA_KEY = %s THEN 1 ELSE 0 END AS %s",
+    "CAST(COALESCE(d.COMUNA_KEY = %s, FALSE) AS UTINYINT) AS %s",
     sql_str(comunas$COMUNA_KEY), sql_id(dummy_names)
   )
 
@@ -186,29 +192,49 @@ outcome_select <- paste(sprintf("d.%s", sql_id(outcome_cols)), collapse = ",\n  
 
 matrix_path <- cfg_path(cfg, "processed", "model_matrix.parquet")
 
-sql_matrix <- sprintf("
-COPY (
-  SELECT
-    d.RECORD_ID,
-    s.SPLIT,
-    COALESCE(CAST(d.EDAD AS DOUBLE), %.6f)              AS EDAD,
-    COALESCE(CAST(d.DURACION_HOSPITAL AS DOUBLE), %.6f) AS DURACION_HOSPITAL,
-    CAST(d.SEXO_BINARIO AS INTEGER)                     AS SEXO_BINARIO,
-    %s%s,
-    %s
-  FROM discharges AS d
-  JOIN split_assignment AS s ON s.RECORD_ID = d.RECORD_ID
-  LEFT JOIN code_indicators AS i ON i.RECORD_ID = d.RECORD_ID
-)
-TO '%s' (FORMAT PARQUET, COMPRESSION ZSTD);
-",
-  median_of("EDAD"), median_of("DURACION_HOSPITAL"),
-  comuna_select, indicator_select, outcome_select,
-  sql_path(matrix_path)
-)
+block_size <- as.integer(cfg$model_matrix$block_size %||% 500000L)
+id_range <- db_get(con, "SELECT MIN(RECORD_ID) AS lo, MAX(RECORD_ID) AS hi FROM discharges")
+starts <- seq(id_range$lo, id_range$hi, by = block_size)
+parts_dir <- cfg_path(cfg, "interim", "model_matrix_parts")
+unlink(parts_dir, recursive = TRUE)
+ensure_dir(parts_dir)
 
-log_info("Writing ", basename(matrix_path))
-db_exec(con, sql_matrix)
+log_info("Writing ", basename(matrix_path), " in ", length(starts), " blocks of ",
+         format(block_size, big.mark = " "), " records")
+
+for (k in seq_along(starts)) {
+  lo <- starts[k]
+  hi <- min(lo + block_size - 1L, id_range$hi)
+  part_path <- file.path(parts_dir, sprintf("part_%04d.parquet", k))
+  db_exec(con, sprintf("
+  COPY (
+    SELECT
+      d.RECORD_ID,
+      s.SPLIT,
+      COALESCE(CAST(d.EDAD AS DOUBLE), %.6f)              AS EDAD,
+      COALESCE(CAST(d.DURACION_HOSPITAL AS DOUBLE), %.6f) AS DURACION_HOSPITAL,
+      CAST(d.SEXO_BINARIO AS INTEGER)                     AS SEXO_BINARIO,
+      %s%s,
+      %s
+    FROM discharges AS d
+    JOIN split_assignment AS s ON s.RECORD_ID = d.RECORD_ID
+    LEFT JOIN (%s) AS i ON i.RECORD_ID = d.RECORD_ID
+    WHERE d.RECORD_ID BETWEEN %d AND %d
+  )
+  TO '%s' (FORMAT PARQUET, COMPRESSION ZSTD);
+  ",
+    median_of("EDAD"), median_of("DURACION_HOSPITAL"),
+    comuna_select, indicator_select, outcome_select,
+    indicator_block_sql(lo, hi), lo, hi,
+    sql_path(part_path)
+  ))
+}
+
+part_files <- list.files(parts_dir, pattern = "\\.parquet$", full.names = TRUE)
+db_exec(con, sprintf(
+  "COPY (SELECT * FROM read_parquet([%s])) TO '%s' (FORMAT PARQUET, COMPRESSION ZSTD)",
+  paste(sql_str(sql_path(part_files)), collapse = ", "), sql_path(matrix_path)))
+unlink(parts_dir, recursive = TRUE)
 
 matrix_cols <- parquet_columns(con, matrix_path)
 n_rows <- parquet_nrow(con, matrix_path)

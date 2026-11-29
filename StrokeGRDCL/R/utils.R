@@ -88,6 +88,8 @@ load_config <- function(path = NULL) {
 
   cfg <- yaml::read_yaml(path)
 
+  ensure_utf8_locale()
+
   cfg$screening$p_threshold <- as.numeric(cfg$screening$p_threshold)
   cfg$split$development_fraction <- as.numeric(cfg$split$development_fraction)
   cfg$hypervolume$reference_point <- as.numeric(
@@ -103,6 +105,24 @@ load_config <- function(path = NULL) {
   ensure_dir(cfg$duckdb$temp_directory)
 
   cfg
+}
+
+
+#' Make sure R is working in a UTF-8 locale.
+#'
+#' The discharge files hold accented text (comunas, services) in several
+#' encodings, and step 1 converts all of it to UTF-8. In a non-UTF-8 locale, such
+#' as the bare "C" locale of some servers and containers, R would mangle those
+#' strings while reading them. The function switches the character type of the
+#' session to a UTF-8 locale and stops if none is available.
+ensure_utf8_locale <- function() {
+  if (isTRUE(l10n_info()[["UTF-8"]])) return(invisible(TRUE))
+  for (loc in c("C.UTF-8", "en_US.UTF-8", "es_CL.UTF-8", "UTF-8")) {
+    ok <- suppressWarnings(Sys.setlocale("LC_CTYPE", loc))
+    if (nzchar(ok) && isTRUE(l10n_info()[["UTF-8"]])) return(invisible(TRUE))
+  }
+  fail("R is not running in a UTF-8 locale and none could be set.\n",
+       "Start R with a UTF-8 locale, for example:  LANG=C.UTF-8 Rscript run_all.R")
 }
 
 

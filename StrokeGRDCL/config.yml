@@ -179,6 +179,9 @@ model_matrix:
   # A comuna needs at least this many discharges to get its own dummy; the rest
   # collapse into COMUNA_OTRA. Set to 0 to give every comuna its own dummy.
   min_comuna_records: 0
+  # Records per block when the matrix is written. Smaller blocks need less
+  # temporary disk space.
+  block_size: 500000
   numeric_features: ["EDAD", "DURACION_HOSPITAL", "SEXO_BINARIO"]
 
 # -----------------------------------------------------------------------------
