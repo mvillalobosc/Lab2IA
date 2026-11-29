@@ -48,7 +48,9 @@ require_pkgs("glmnet", attach = FALSE)
 log_start(cfg, "08_consensus")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 matrix_path <- cfg_path(cfg, "processed", "model_matrix.parquet")
 if (!file.exists(matrix_path)) {
@@ -59,6 +61,9 @@ db_exec(con, sprintf("CREATE OR REPLACE VIEW model_matrix AS SELECT * FROM read_
 
 scen <- scenario_table(cfg)
 args <- commandArgs(trailingOnly = TRUE)
+# Flags meant for run_all.R (--from 5, --only 7, ...) reach this script too
+# when it runs inside the runner; they are not scenario names.
+args <- args[!grepl("^--", args) & !grepl("^[0-9]+$", args)]
 if (length(args) > 0L) {
   keep <- scen$name %in% args
   if (!any(keep)) fail("Unknown scenario(s): ", paste(args, collapse = ", "))
@@ -340,5 +345,6 @@ if (length(consensus_all) > 0L) {
            length(unique(combined$scenario)), " scenarios")
 }
 
+db_close(con)
 save_run_metadata(cfg, "08_consensus", "glmnet")
 log_end()

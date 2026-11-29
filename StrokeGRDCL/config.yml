@@ -45,12 +45,29 @@ duckdb:
 # -----------------------------------------------------------------------------
 ingest:
   years: [2019, 2020, 2021, 2022, 2023, 2024]
-  file_pattern: "GRD_PUBLICO_{year}.txt"
+  # Raw file of each year, as published. Names are tried in order; if none
+  # exists, step 1 takes the only .txt in the folder whose name has the year.
+  files:
+    "2019": ["GRD_PUBLICO_2019.txt"]
+    "2020": ["GRD_PUBLICO_2020.txt"]
+    "2021": ["GRD_PUBLICO_2021.txt"]
+    "2022": ["GRD_PUBLICO_EXTERNO_2022.txt", "GRD_PUBLICO_2022.txt"]
+    "2023": ["GRD_PUBLICO_2023.txt"]
+    "2024": ["GRD_PUBLICO_2024.txt"]
   delimiter: "|"
-  # Encodings are tried in this order. The published files are inconsistent:
-  # some years are UTF-8, some Latin-1, some UTF-16.
-  encodings: ["UTF-8", "latin1", "UTF-16"]
-  # Columns parsed as dates (ymd). Anything not listed here or in numeric_columns
+  # The encoding is detected per file (UTF-8, UTF-8 with BOM, UTF-16 or
+  # Windows-1252). Lines with exactly one field too many are repaired by joining
+  # this column with the next one; lines with any other field count are dropped
+  # and counted, and step 1 stops if they exceed this share of the file.
+  repair_extra_delimiter_in: "HOSPPROCEDENCIA"
+  max_dropped_line_share: 0.001
+  # Text found in diagnosis or procedure cells instead of a code.
+  code_placeholders: ["DESCONOCIDO", "DESCONOCIDA", "NO APLICA", "SIN INFORMACION", "0"]
+  # Same content, different column name in some years.
+  rename_columns:
+    ID_BENEFICIARIO: "CIP_ENCRIPTADO"
+  # Columns parsed as dates (YYYY-MM-DD or DD-MM-YYYY, detected per value).
+  # Anything not listed here or in numeric_columns
   # is kept as trimmed upper-case text, which guarantees an identical schema
   # across years.
   date_columns:

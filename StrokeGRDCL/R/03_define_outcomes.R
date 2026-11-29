@@ -51,7 +51,9 @@ cfg <- load_config()
 log_start(cfg, "03_define_outcomes")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 clean_path <- cfg_path(cfg, "interim", "grd_clean.parquet")
 if (!file.exists(clean_path)) {
@@ -271,5 +273,6 @@ record_flow_append(
   paste0("case definition mode: ", cfg$case_definition$mode)
 )
 
+db_close(con)
 save_run_metadata(cfg, "03_define_outcomes")
 log_end()

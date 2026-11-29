@@ -34,7 +34,9 @@ cfg <- load_config()
 log_start(cfg, "02_clean_and_derive")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 
 # -----------------------------------------------------------------------------
@@ -235,5 +237,6 @@ log_info("Derived variables: median age ", summ$edad_median,
          ", median length of stay ", summ$los_median,
          ", female share ", summ$female_share)
 
+db_close(con)
 save_run_metadata(cfg, "02_clean_and_derive")
 log_end()

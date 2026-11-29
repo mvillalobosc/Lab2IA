@@ -45,7 +45,9 @@ cfg <- load_config()
 log_start(cfg, "05_split_and_screen")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 discharges_path <- cfg_path(cfg, "processed", "discharges.parquet")
 code_long_path <- cfg_path(cfg, "interim", "code_long.parquet")
@@ -348,5 +350,6 @@ log_info("  by provenance: ",
          paste(sprintf("%s = %d", names(table(selected$origin)),
                        as.integer(table(selected$origin))), collapse = ", "))
 
+db_close(con)
 save_run_metadata(cfg, "05_split_and_screen")
 log_end()

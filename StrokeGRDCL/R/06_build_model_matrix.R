@@ -40,7 +40,9 @@ cfg <- load_config()
 log_start(cfg, "06_build_model_matrix")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 discharges_path <- cfg_path(cfg, "processed", "discharges.parquet")
 code_long_path <- cfg_path(cfg, "interim", "code_long.parquet")
@@ -235,5 +237,6 @@ log_info("Columns by type: ",
          paste(sprintf("%s = %d", names(table(col_type)), as.integer(table(col_type))),
                collapse = ", "))
 
+db_close(con)
 save_run_metadata(cfg, "06_build_model_matrix")
 log_end()

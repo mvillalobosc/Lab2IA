@@ -49,11 +49,14 @@ StrokeGRDCL/                       stroke-drg-chile en config.yml y CITATION.cff
 │   ├── 09_tables_and_figures.R    tablas del manuscrito y todas las figuras
 │   ├── lib_hypervolume.R          indicador de hipervolumen
 │   └── lib_shap.R                 valores SHAP exactos y sus figuras
-└── data/                          sin datos versionados, ver data/README.md
-    ├── README.md
-    └── external/
-        ├── README.md
-        └── feature_labels.example.csv
+├── data/                          sin datos versionados, ver data/README.md
+│   ├── README.md
+│   └── external/
+│       ├── README.md
+│       └── feature_labels.example.csv
+└── tests/
+    ├── make_synthetic_grd.R       archivos GRD sintéticos con los formatos publicados
+    └── config_synthetic.yml       configuración reducida para la prueba de punta a punta
 ```
 
 La carpeta [`R/`](R/README.md) tiene la descripción de cada script, y
@@ -131,7 +134,7 @@ El `.gitignore` de la raíz del repositorio deja fuera de git `data/raw/`,
 
 | Paso | Qué hace | Salida principal |
 |---|---|---|
-| 1 | lee cada año detectando su codificación, interpreta fechas y columnas numéricas y conserva los códigos como texto | `data/interim/grd_<año>.parquet` |
+| 1 | lee cada año detectando su codificación, repara las líneas con un campo de más, interpreta cada fecha según su formato y conserva los códigos como texto | `data/interim/grd_<año>.parquet` |
 | 2 | elimina filas vacías y fechas inconsistentes, deduplica y deriva edad, días de estada y sexo binario | `data/interim/grd_clean.parquet` |
 | 3 | aplica la definición de caso CIE-10 y despivota todas las columnas de códigos en una tabla larga | `data/processed/discharges.parquet`, `data/interim/code_long.parquet` |
 | 4 | vincula los indicadores comunales por nombre normalizado más distancia de Levenshtein | `data/processed/municipal_indicators.parquet` |
@@ -207,22 +210,24 @@ Cada uno está documentado en `config.yml`.
 
 ### Qué se verificó
 
-El núcleo numérico se revisó contra referencias independientes, no solo leyendo
-el código:
+Todo lo de esta tabla se corrió con R 4.4.3 y DuckDB 1.5.5. La prueba de punta a
+punta usa datos sintéticos (`tests/make_synthetic_grd.R`, con la configuración
+`tests/config_synthetic.yml`) que reproducen los formatos de los archivos
+publicados: UTF-8, UTF-8 con BOM, UTF-16 con líneas que traen un campo de más,
+fechas DD-MM-AAAA en 2023 y Windows-1252.
 
 | Componente | Prueba | Resultado |
 |---|---|---|
-| tamizaje chi-cuadrado | estadístico, valor p y conteo esperado mínimo contra `chisq.test(correct = FALSE)` en 300 tablas 2x2 al azar | coincide hasta 1e-8 |
-| valores p en escala log | una tabla del tamaño que produce este estudio | chi-cuadrado 4 019 873, log10(p) = -872 908, cuando el valor p crudo es exactamente 0 en doble precisión |
-| desborde de enteros | el producto de los cuatro marginales con entradas enteras | se detectó y se corrigió; la función convierte primero a doble precisión |
-| hipervolumen | 2, 3 y 4 dimensiones contra valores calculados por inclusión y exclusión, más un punto de referencia distinto del origen y puntos bajo la referencia | exacto |
-| aditividad SHAP | valor base más contribuciones contra el predictor lineal | error máximo 1.8e-15, y el script se niega a escribir resultados sobre 1e-8 |
-| partición 70/30 | la misma partición recalculada con 1 y con 8 hilos de DuckDB | conjuntos de registros idénticos |
-| dialecto SQL | cada sentencia generada se corrió contra DuckDB 1.5.5 sobre una tabla sintética: `union_by_name`, deduplicación con `QUALIFY` sobre todas las columnas de contenido, orden por `HASH`, `DATE_DIFF` con `STRFTIME`, el despivote, `REGEXP_MATCHES`, la cadena de normalización de comunas, `* EXCLUDE`, `COPY ... COMPRESSION ZSTD` | todas se ejecutan |
-| figura SHAP | estructura del gráfico construido: dos cajas por variable, ambos colores de grupo, línea de cero, orden y qué filas se reducen a marcas planas | 14 cajas para 7 variables, 10 de ellas planas, justo los indicadores binarios |
-| los tres modelos | se ajustaron en remuestreos sintéticos con la forma real y tres variables informativas plantadas | los tres las recuperan; Lasso y Random Forest se reproducen exactamente desde una semilla |
-| métricas y pliegues | precisión, sensibilidad, F1, exactitud y AUC contra valores calculados a mano; pliegues por reproducibilidad y estratificación | exacto |
-| normalización de comunas | `CONCEPCION`, `CONCEPCIÓN` y `CONCEPCI<D3>N` | se reducen a una sola clave |
+| pipeline completo | `Rscript run_all.R` con los nueve pasos sobre 72 090 egresos sintéticos | corre de principio a fin |
+| lectura de los archivos | codificación detectada en cada año, líneas con un `|` dentro de `HOSPPROCEDENCIA` y fechas DD-MM-AAAA | las 1 459 líneas largas se reparan sin desplazar columnas y las fechas de 2023 se leen todas |
+| edad y días de estada | contra un cálculo independiente en R sobre los 72 000 registros que quedan tras la limpieza | 0 diferencias |
+| definición de caso | conteos de ACV en diagnóstico principal contra los casos plantados | idénticos (381 hemorrágicos, 1 317 isquémicos, 431 no especificados) |
+| selección multimodelo | variables plantadas en los casos sintéticos | edad, días de estada, 87.03, 88.91, I10, I48.9 y R13 encabezan el consenso, y 99.10 encabeza el contraste hemorrágico versus isquémico |
+| tamizaje chi-cuadrado | estadístico y valor p contra `chisq.test(correct = FALSE)` en 300 tablas 2x2 al azar | diferencias menores que 1e-13 |
+| valores p en escala log | una tabla del tamaño que produce este estudio | chi-cuadrado 5 699 332 y log10(p) = -1 237 598, cuando el valor p crudo es 0 en doble precisión |
+| hipervolumen | 2 y 3 dimensiones contra inclusión y exclusión | exacto |
+| aditividad SHAP | valor base más contribuciones contra el predictor lineal, en cada escenario | error máximo 5.3e-15; el script se niega a escribir resultados sobre 1e-8 |
+| normalización de comunas | `Maipu` contra `MAIPÚ` y `Nunoa` contra `ÑUÑOA` | se emparejan de forma exacta |
 
 Los tiempos de este README son estimaciones.
 
@@ -353,11 +358,14 @@ StrokeGRDCL/                       stroke-drg-chile in config.yml and CITATION.c
 │   ├── 09_tables_and_figures.R    manuscript tables and all figures
 │   ├── lib_hypervolume.R          hypervolume indicator
 │   └── lib_shap.R                 exact SHAP values and the SHAP figures
-└── data/                          no data committed, see data/README.md
-    ├── README.md
-    └── external/
-        ├── README.md
-        └── feature_labels.example.csv
+├── data/                          no data committed, see data/README.md
+│   ├── README.md
+│   └── external/
+│       ├── README.md
+│       └── feature_labels.example.csv
+└── tests/
+    ├── make_synthetic_grd.R       synthetic DRG files with the published formats
+    └── config_synthetic.yml       reduced configuration for the end-to-end test
 ```
 
 The [`R/`](R/README.md) folder describes each script, and [`data/`](data/README.md)
@@ -435,7 +443,7 @@ and `results/` out of git.
 
 | Step | Does | Main output |
 |---|---|---|
-| 1 | reads each year with encoding detection, parses dates and numerics, keeps codes as text | `data/interim/grd_<year>.parquet` |
+| 1 | reads each year with encoding detection, repairs lines with one field too many, parses each date by its format, keeps codes as text | `data/interim/grd_<year>.parquet` |
 | 2 | drops empty rows and inconsistent dates, deduplicates, derives age, length of stay and binary sex | `data/interim/grd_clean.parquet` |
 | 3 | applies the ICD-10 case definition, unpivots all code columns into a long table | `data/processed/discharges.parquet`, `data/interim/code_long.parquet` |
 | 4 | links municipal indicators by normalised name plus Levenshtein distance | `data/processed/municipal_indicators.parquet` |
@@ -510,22 +518,24 @@ Each is documented in place in `config.yml`.
 
 ### What has been verified
 
-The numerical core was checked against independent references rather than only
-read over:
+Everything in this table was run with R 4.4.3 and DuckDB 1.5.5. The end-to-end
+test uses synthetic data (`tests/make_synthetic_grd.R`, with the configuration
+`tests/config_synthetic.yml`) that reproduce the formats of the published files:
+UTF-8, UTF-8 with a BOM, UTF-16 with lines carrying one field too many,
+DD-MM-YYYY dates in 2023, and Windows-1252.
 
 | Component | Check | Result |
 |---|---|---|
-| chi-square screening | statistic, p-value and minimum expected count against `chisq.test(correct = FALSE)` on 300 random 2x2 tables | agrees to 1e-8 |
-| log-scale p-values | a table of the size this study produces | chi-square 4 019 873, log10(p) = -872 908, where the raw p-value is exactly 0 in double precision |
-| integer overflow | the product of the four marginals with integer inputs | caught and fixed; the function coerces to double first |
-| hypervolume | 2, 3 and 4 dimensions against values computed by inclusion and exclusion, plus a non-origin reference point and points below the reference | exact |
-| SHAP additivity | base value plus contributions against the linear predictor | maximum error 1.8e-15, and the script refuses to write output above 1e-8 |
-| 70/30 partition | the same split recomputed with 1 and with 8 DuckDB threads | identical record sets |
-| SQL dialect | every generated statement run against DuckDB 1.5.5 on a synthetic table: `union_by_name`, `QUALIFY` deduplication over all payload columns, `HASH` ranking, `DATE_DIFF` with `STRFTIME`, the unpivot, `REGEXP_MATCHES`, the comuna normalisation chain, `* EXCLUDE`, `COPY ... COMPRESSION ZSTD` | all execute |
-| SHAP figure | structure of the built plot object: two boxes per feature, both group colours, zero line, ordering, and which rows collapse to flat markers | 14 boxes for 7 features, 10 of them flat, exactly the binary indicators |
-| the three models | fitted on synthetic resamples of the real shape, with three informative features planted | all three recover them; Lasso and Random Forest reproduce exactly from a seed |
-| metrics and folds | precision, sensitivity, F1, accuracy and AUC against hand-computed values; folds for reproducibility and stratification | exact |
-| comuna normalisation | `CONCEPCION`, `CONCEPCIÓN` and `CONCEPCI<D3>N` | collapse to one key |
+| whole pipeline | `Rscript run_all.R` with the nine steps on 72 090 synthetic discharges | runs from start to end |
+| file reading | encoding detected per year, lines with a `|` inside `HOSPPROCEDENCIA`, and DD-MM-YYYY dates | the 1 459 long lines are repaired without shifting columns and every 2023 date is read |
+| age and length of stay | against an independent computation in R on the 72 000 records left after cleaning | 0 differences |
+| case definition | stroke counts in the principal diagnosis against the planted cases | identical (381 haemorrhagic, 1 317 ischaemic, 431 unspecified) |
+| multimodel selection | features planted in the synthetic cases | age, length of stay, 87.03, 88.91, I10, I48.9 and R13 lead the consensus, and 99.10 leads the haemorrhagic versus ischaemic contrast |
+| chi-square screening | statistic and p-value against `chisq.test(correct = FALSE)` on 300 random 2x2 tables | differences below 1e-13 |
+| log-scale p-values | a table of the size this study produces | chi-square 5 699 332 and log10(p) = -1 237 598, where the raw p-value is 0 in double precision |
+| hypervolume | 2 and 3 dimensions against inclusion and exclusion | exact |
+| SHAP additivity | base value plus contributions against the linear predictor, in every scenario | maximum error 5.3e-15; the script refuses to write output above 1e-8 |
+| comuna normalisation | `Maipu` against `MAIPÚ` and `Nunoa` against `ÑUÑOA` | exact match |
 
 Runtimes in this README are estimates.
 

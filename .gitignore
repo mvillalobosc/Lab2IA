@@ -98,6 +98,7 @@ StrokeGRDCL/data/processed/
 StrokeGRDCL/data/external/municipal_indicators.csv
 StrokeGRDCL/data/external/feature_labels.csv
 StrokeGRDCL/results/
+StrokeGRDCL/tests/synthetic/
 
 # YeastForest_code: datos de entrada, resultados y temporales del bosque, salidas de la app y figuras
 YeastForest_code/Bosque_*/DATA/

@@ -36,14 +36,23 @@ Descargue los archivos GRD anuales de 2019 a 2024 y déjelos, sin comprimir, en
 data/raw/grd/GRD_PUBLICO_2019.txt
 data/raw/grd/GRD_PUBLICO_2020.txt
 data/raw/grd/GRD_PUBLICO_2021.txt
-data/raw/grd/GRD_PUBLICO_2022.txt
+data/raw/grd/GRD_PUBLICO_EXTERNO_2022.txt
 data/raw/grd/GRD_PUBLICO_2023.txt
 data/raw/grd/GRD_PUBLICO_2024.txt
 ```
 
-Suman unos 4 GB de texto. Los archivos están delimitados por `|`, traen una fila
-de encabezado y cerca de 129 columnas. Su codificación no es la misma todos los
-años, por eso el paso 1 la detecta archivo por archivo en vez de suponer una.
+Suman unos 4 GB de texto y 5,8 millones de egresos. Los archivos están
+delimitados por `|`, traen una fila de encabezado y 129 columnas, pero no
+comparten formato: la codificación cambia de un año a otro (UTF-8, UTF-8 con
+BOM, UTF-16 o Windows-1252), en 2022 hay líneas con un `|` dentro de
+`HOSPPROCEDENCIA` que les agrega un campo, y en 2023 las fechas de ingreso, alta,
+traslado e intervención vienen como DD-MM-AAAA mientras la de nacimiento sigue
+como AAAA-MM-DD. El paso 1 detecta la codificación archivo por archivo, repara
+las líneas con un campo de más uniendo ese campo con el siguiente, interpreta
+cada fecha según el formato que trae y deja en `ingest_summary.csv` el SHA-256
+de cada archivo, su codificación y cuántas líneas reparó o descartó. Si los
+nombres no coinciden con los de arriba, el paso toma el único `.txt` de la
+carpeta que tenga el año en el nombre.
 
 Las columnas que el pipeline lee de verdad:
 
@@ -162,14 +171,22 @@ Download the yearly DRG files for 2019 to 2024 and place them, uncompressed, in
 data/raw/grd/GRD_PUBLICO_2019.txt
 data/raw/grd/GRD_PUBLICO_2020.txt
 data/raw/grd/GRD_PUBLICO_2021.txt
-data/raw/grd/GRD_PUBLICO_2022.txt
+data/raw/grd/GRD_PUBLICO_EXTERNO_2022.txt
 data/raw/grd/GRD_PUBLICO_2023.txt
 data/raw/grd/GRD_PUBLICO_2024.txt
 ```
 
-Roughly 4 GB of text in total. The files are pipe-delimited with a header row and
-about 129 columns. Their encoding is not consistent across years, which is why
-step 1 detects it per file rather than assuming one.
+Roughly 4 GB of text and 5.8 million discharges. The files are pipe-delimited
+with a header row and 129 columns, but they do not share one format: the encoding
+changes from year to year (UTF-8, UTF-8 with a BOM, UTF-16 or Windows-1252), in
+2022 some lines carry a `|` inside `HOSPPROCEDENCIA` that gives them one field
+too many, and in 2023 the admission, discharge, transfer and surgery dates are
+written DD-MM-YYYY while the birth date stays YYYY-MM-DD. Step 1 detects the
+encoding per file, repairs the lines with one field too many by joining that
+field with the next one, parses every date by the format it actually has, and
+writes to `ingest_summary.csv` the SHA-256 of each file, its encoding and how
+many lines it repaired or dropped. If the names differ from the ones above, the
+step takes the only `.txt` in the folder whose name contains the year.
 
 The columns the pipeline actually reads:
 

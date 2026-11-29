@@ -36,7 +36,9 @@ require_pkgs("ggplot2", attach = TRUE)
 log_start(cfg, "09_tables_and_figures")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 scen <- scenario_table(cfg)
 fig_ext <- cfg$reporting$figure_format %||% "pdf"
@@ -477,5 +479,6 @@ if (file.exists(flow_path)) {
   log_info("Wrote record_flow.tex")
 }
 
+db_close(con)
 save_run_metadata(cfg, "09_tables_and_figures", "ggplot2")
 log_end()

@@ -54,7 +54,9 @@ require_pkgs("caret", attach = FALSE)
 log_start(cfg, "07_select_features")
 
 con <- db_connect(cfg)
-on.exit(db_close(con), add = TRUE)
+# The connection is closed explicitly at the end of the script: run_all.R
+# runs each step with sys.source(), where a top-level on.exit() would fire
+# right after this line and close the connection before it is used.
 
 matrix_path <- cfg_path(cfg, "processed", "model_matrix.parquet")
 inventory_path <- cfg_path(cfg, "tables", "model_matrix_columns.csv")
@@ -73,6 +75,9 @@ log_info("Candidate features: ", length(feature_cols))
 
 # Optional scenario filter from the command line.
 args <- commandArgs(trailingOnly = TRUE)
+# Flags meant for run_all.R (--from 5, --only 7, ...) reach this script too
+# when it runs inside the runner; they are not scenario names.
+args <- args[!grepl("^--", args) & !grepl("^[0-9]+$", args)]
 scen <- scenario_table(cfg)
 if (length(args) > 0L) {
   keep <- scen$name %in% args
@@ -386,5 +391,6 @@ if (nrow(k_records) > 0L) {
   write_csv_utf8(k_records, k_path)
 }
 
+db_close(con)
 save_run_metadata(cfg, "07_select_features", c("glmnet", "ranger", "caret"))
 log_end()
