@@ -80,7 +80,7 @@ en el repositorio (`data/external/municipal_indicators.csv`, armado por
 ```csv
 comuna,indicator,value_pct,source
 Puente Alto,Public health system coverage,80.32,CASEN 2022
-Puente Alto,Prevalence of hypertension,9.94,CASEN 2022
+Puente Alto,Treatment for hypertension,9.94,CASEN 2022
 Puente Alto,Population aged 65 or older,11.72,Census 2024
 Coquimbo,Public health system coverage,89.27,CASEN 2022
 ...
@@ -106,9 +106,10 @@ de Población y Vivienda 2024 (<https://www.ine.gob.cl>), agregados a nivel de
 comuna como proporciones:
 
 *De CASEN 2022 (11):* cobertura del sistema público de salud, cobertura de
-seguro de salud privado, tramos A, B, C y D de Fonasa, hipertensión, diabetes
-mellitus, infarto agudo al miocardio, cataratas y ACV isquémico, como porcentaje
-de las personas encuestadas de la comuna, sin factores de expansión.
+seguro de salud privado, tramos A, B, C y D de Fonasa, y tratamiento médico en
+los últimos 12 meses por hipertensión, diabetes, infarto agudo al miocardio,
+cataratas y accidente cerebral isquémico (pregunta s28), como porcentaje de las
+personas encuestadas de la comuna, sin factores de expansión.
 
 *Del Censo 2024 (12):* población de 65 años o más, mujeres, baja escolaridad,
 analfabetismo, discapacidad, hogares que arriendan, acceso a internet, viviendas
@@ -216,7 +217,7 @@ repository (`data/external/municipal_indicators.csv`, built by
 ```csv
 comuna,indicator,value_pct,source
 Puente Alto,Public health system coverage,80.32,CASEN 2022
-Puente Alto,Prevalence of hypertension,9.94,CASEN 2022
+Puente Alto,Treatment for hypertension,9.94,CASEN 2022
 Puente Alto,Population aged 65 or older,11.72,Census 2024
 Coquimbo,Public health system coverage,89.27,CASEN 2022
 ...
@@ -240,9 +241,10 @@ The indicators reported in the manuscript, from the health module of the CASEN
 comuna level as proportions:
 
 *From CASEN 2022 (11):* public health system coverage, private health insurance
-coverage, Fonasa groups A, B, C and D, hypertension, diabetes mellitus, acute
-myocardial infarction, cataracts and ischaemic stroke, as the percentage of the
-survey respondents of the municipality, without expansion factors.
+coverage, Fonasa groups A, B, C and D, and medical treatment in the last 12
+months for hypertension, diabetes, acute myocardial infarction, cataracts and
+ischaemic stroke (question s28), as the percentage of the survey respondents of
+the municipality, without expansion factors.
 
 *From the 2024 Census (12):* population aged 65 or older, women, low schooling,
 illiteracy, disability, rented households, internet access, overcrowded

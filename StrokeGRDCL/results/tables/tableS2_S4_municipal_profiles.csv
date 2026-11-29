@@ -8,8 +8,6 @@
 "Low schooling",11.93,12.2,14.23
 "Overcrowded dwellings",0.31,0.27,0.24
 "Population aged 65 or older",11.72,13.06,17.03
-"Prevalence of diabetes mellitus",4.99,5.95,8.67
-"Prevalence of hypertension",9.94,9.29,12.14
 "Private insurance (Isapre) coverage",13.53,5.58,3.24
 "Public health system coverage",80.32,89.27,93.76
 "Public insurance, group A",17.36,25.33,29.36
@@ -20,5 +18,7 @@
 "Substandard housing",19.88,35.29,7.16
 "Treatment for acute myocardial infarction",0.11,0.51,0.23
 "Treatment for cataracts",0.28,0.09,0.58
+"Treatment for diabetes mellitus",4.99,5.95,8.67
+"Treatment for hypertension",9.94,9.29,12.14
 "Treatment for ischaemic stroke",0.18,0.14,0.23
 "Women",51.78,51.49,52.11

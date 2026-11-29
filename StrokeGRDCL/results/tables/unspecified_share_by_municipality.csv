@@ -78,8 +78,8 @@
 "PEMUCO","Pemuco",70,2,2.86
 "HUALQUI","Hualqui",178,5,2.81
 "EL BOSQUE","El Bosque",1000,28,2.8
-"CANETE","Cañete",72,2,2.78
 "SANTA BARBARA","Santa Bárbara",72,2,2.78
+"CANETE","Cañete",72,2,2.78
 "MACUL","Macul",650,18,2.77
 "LOS MUERMOS","Los Muermos",146,4,2.74
 "ERCILLA","Ercilla",73,2,2.74
@@ -110,10 +110,10 @@
 "PUTAENDO","Putaendo",157,3,1.91
 "RIO NEGRO","Río Negro",158,3,1.9
 "MARIA PINTO","María Pinto",53,1,1.89
+"POZO ALMONTE","Pozo Almonte",54,1,1.85
 "LONQUIMAY","Lonquimay",54,1,1.85
 "QUILLECO","Quilleco",54,1,1.85
 "ARAUCO","Arauco",54,1,1.85
-"POZO ALMONTE","Pozo Almonte",54,1,1.85
 "ANGOL","Angol",545,10,1.83
 "TALAGANTE","Talagante",167,3,1.8
 "VALPARAISO","Valparaíso",2346,42,1.79
@@ -122,8 +122,8 @@
 "SANTIAGO","Santiago",1522,26,1.71
 "LOS ANDES","Los Andes",296,5,1.69
 "SAN FERNANDO","San Fernando",653,11,1.68
-"PUYEHUE","Puyehue",119,2,1.68
 "LIMACHE","Limache",119,2,1.68
+"PUYEHUE","Puyehue",119,2,1.68
 "COIHUECO","Coihueco",241,4,1.66
 "LONGAVI","Longaví",182,3,1.65
 "CHILLAN","Chillán",2075,34,1.64
@@ -156,8 +156,8 @@
 "MOLINA","Molina",257,3,1.17
 "PUERTO VARAS","Puerto Varas",258,3,1.16
 "PADRE LAS CASAS","Padre Las Casas",260,3,1.15
-"PICHILEMU","Pichilemu",89,1,1.12
 "EL QUISCO","El Quisco",89,1,1.12
+"PICHILEMU","Pichilemu",89,1,1.12
 "SAN JUAN DE LA COSTA","San Juan de la Costa",91,1,1.1
 "INDEPENDENCIA","Independencia",551,6,1.09
 "RENCA","Renca",872,9,1.03
@@ -222,20 +222,20 @@
 "MARIQUINA","Mariquina",94,0,0
 "SAN PABLO","San Pablo",93,0,0
 "CHILLAN VIEJO","Chillán Viejo",81,0,0
-"CHONCHI","Chonchi",80,0,0
 "NATALES","Natales",80,0,0
+"CHONCHI","Chonchi",80,0,0
 "LA CRUZ","La Cruz",78,0,0
 "SAN JOSE DE MAIPO","San José de Maipo",77,0,0
 "TILTIL","Tiltil",76,0,0
-"VILLA ALEGRE","Villa Alegre",71,0,0
 "LANCO","Lanco",71,0,0
 "QUELLON","Quellón",71,0,0
-"FUTRONO","Futrono",69,0,0
-"PERALILLO","Peralillo",69,0,0
+"VILLA ALEGRE","Villa Alegre",71,0,0
 "PUCHUNCAVI","Puchuncaví",69,0,0
+"PERALILLO","Peralillo",69,0,0
+"FUTRONO","Futrono",69,0,0
 "EL CARMEN","El Carmen",68,0,0
-"RAUCO","Rauco",67,0,0
 "CALLE LARGA","Calle Larga",67,0,0
+"RAUCO","Rauco",67,0,0
 "LOLOL","Lolol",64,0,0
 "ALGARROBO","Algarrobo",62,0,0
 "TALTAL","Taltal",59,0,0

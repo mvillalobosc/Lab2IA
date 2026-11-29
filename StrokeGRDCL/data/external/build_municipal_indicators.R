@@ -6,9 +6,10 @@
 # for the study:
 #
 #   metricas_con_porcentajes.csv            CASEN 2022, one row per comuna.
-#       Unweighted percentages of survey respondents: treatment for chronic
-#       conditions in the last 12 months (question s28) and health insurance
-#       (questions s13 and s13_fonasa).
+#       Unweighted percentages of survey respondents: medical treatment in the
+#       last 12 months for hypertension, diabetes, acute myocardial infarction,
+#       cataracts and ischaemic stroke (question s28, options 1, 3, 5, 6 and
+#       17) and health insurance (questions s13 and s13_fonasa).
 #   CENSO_2024_METRICAS_COMUNALES.parquet   2024 Population and Housing Census,
 #       one row per comuna. Proportions of persons, households and dwellings.
 #
@@ -35,8 +36,8 @@ casen_map <- c(
   prop_fonasa_B                  = "Public insurance, group B",
   prop_fonasa_C                  = "Public insurance, group C",
   prop_fonasa_D                  = "Public insurance, group D",
-  prev_s28_1_HIPERTENSION        = "Prevalence of hypertension",
-  prev_s28_3_DIABETES            = "Prevalence of diabetes mellitus",
+  prev_s28_1_HIPERTENSION        = "Treatment for hypertension",
+  prev_s28_3_DIABETES            = "Treatment for diabetes mellitus",
   prev_s28_5_IBFARTO_AG_MIOCARDIO = "Treatment for acute myocardial infarction",
   prev_s28_6_CATARATAS           = "Treatment for cataracts",
   prev_s28_17_ACV_ISQUEMICO      = "Treatment for ischaemic stroke"

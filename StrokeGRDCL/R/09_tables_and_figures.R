@@ -353,20 +353,22 @@ if (n_shap_figures == 0L) {
 # -----------------------------------------------------------------------------
 
 wf <- data.frame(
-  step = 1:6,
+  step = 1:7,
   title = c("National DRG records",
             "Data preparation and territorial linkage",
             "Partition and feature screening",
             "Balanced repeated sampling",
             "Three complementary models",
-            "Consensus and interpretation"),
+            "Consensus and interpretation",
+            "Evaluation in the reserved subset"),
   detail = c("Public hospital discharges, 2019 to 2024",
              "Cleaning, derived variables and municipal indicators",
              "70/30 partition, chi-square screening in the development subset",
              "500 samples with equal record categories",
              "Lasso, Random Forest and K-nearest neighbours",
-             "Consensus index, class-weighted Lasso and SHAP"),
-  fill = c("#DCEBFA", "#DFF3E4", "#FDF0CF", "#E8E2F7", "#D9ECEF", "#F9E0E0"),
+             "Consensus index, class-weighted Lasso and SHAP",
+             "Sensitivity, specificity and AUC of the final models"),
+  fill = c("#DCEBFA", "#DFF3E4", "#FDF0CF", "#E8E2F7", "#D9ECEF", "#F9E0E0", "#FBE6D4"),
   stringsAsFactors = FALSE
 )
 wf$y <- rev(seq_len(nrow(wf))) * 1.25
@@ -387,7 +389,7 @@ p1 <- ggplot(wf) +
   theme_void()
 
 fig1_path <- cfg_path(cfg, "figures", paste0("figure1_workflow.", fig_ext))
-save_figure(fig1_path, p1, width = 5.2, height = 5.0)
+save_figure(fig1_path, p1, width = 5.2, height = 5.8)
 log_info("Wrote ", basename(fig1_path))
 
 
@@ -415,6 +417,23 @@ if (!file.exists(discharges_path)) {
     GROUP BY COMUNA_KEY
     ORDER BY episodes_principal DESC
   ", sql_path(discharges_path)))
+
+  # Records with a stroke code in both positions. The two hierarchies are not
+  # exclusive: a record can have stroke as the principal diagnosis and another
+  # stroke code among its secondary diagnoses.
+  overlap <- db_get(con, sprintf("
+    SELECT
+      SUM(D1_ACV_GENERAL)                                             AS stroke_principal,
+      SUM(D2_ACV_GENERAL)                                             AS stroke_secondary,
+      SUM(CASE WHEN D1_ACV_GENERAL = 1 AND D2_ACV_GENERAL = 1 THEN 1 ELSE 0 END) AS stroke_both_positions,
+      SUM(CASE WHEN D1_ACV_GENERAL = 0 AND D2_ACV_GENERAL = 1 THEN 1 ELSE 0 END) AS stroke_secondary_only
+    FROM read_parquet('%s')
+  ", sql_path(discharges_path)))
+  overlap$pct_secondary_also_principal <-
+    round(100 * overlap$stroke_both_positions / overlap$stroke_secondary, 1)
+  write_csv_utf8(overlap, cfg_path(cfg, "tables", "stroke_position_overlap.csv"))
+  log_info("Stroke in both positions: ", overlap$stroke_both_positions, " of ",
+           overlap$stroke_secondary, " records with stroke as a secondary diagnosis")
 
   by_muni$comuna_display <- display_names(by_muni$COMUNA_KEY, by_muni$comuna_display)
   write_csv_utf8(by_muni, cfg_path(cfg, "tables", "episodes_by_municipality.csv"))

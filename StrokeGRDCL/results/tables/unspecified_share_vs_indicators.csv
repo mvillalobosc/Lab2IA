@@ -12,10 +12,10 @@
 "Women","Census 2024",244,0.0797,0.215
 "Substandard housing","Census 2024",244,-0.079,0.219
 "Treatment for cataracts","CASEN 2022",244,-0.0762,0.236
-"Prevalence of hypertension","CASEN 2022",244,0.0675,0.294
+"Treatment for hypertension","CASEN 2022",244,0.0675,0.294
 "Dwellings without electricity","Census 2024",244,0.0659,0.305
 "Public insurance, group B","CASEN 2022",244,0.0607,0.345
-"Prevalence of diabetes mellitus","CASEN 2022",244,0.0596,0.354
+"Treatment for diabetes mellitus","CASEN 2022",244,0.0596,0.354
 "Overcrowded dwellings","Census 2024",244,-0.0512,0.426
 "Treatment for ischaemic stroke","CASEN 2022",244,-0.0505,0.432
 "Dwellings without piped water","Census 2024",244,0.0406,0.528

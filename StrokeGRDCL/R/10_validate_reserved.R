@@ -25,7 +25,8 @@
 #   auc                    area under the ROC curve (Mann-Whitney statistic)
 #
 # Records with a missing value in a feature of the model (only SEXO_BINARIO can
-# be missing) are left out, as in the final fit.
+# be missing) are left out, as in the final fit. n_reserved_cases keeps the
+# number of cases of the scenario before that exclusion.
 # =============================================================================
 
 source("R/utils.R")
@@ -81,6 +82,13 @@ for (i in seq_len(nrow(scen))) {
     FROM ranked
   ", sql_id(outcome), lp, sql_id(outcome), complete))
 
+  # Cases of the scenario in the whole reserved subset, before leaving out the
+  # records with a missing value in a feature of the model.
+  n_reserved_cases <- as.numeric(db_scalar(con, sprintf("
+    SELECT SUM(CASE WHEN CAST(%s AS INTEGER) = 1 THEN 1 ELSE 0 END)
+    FROM model_matrix WHERE SPLIT = 'reserved' AND %s IS NOT NULL
+  ", sql_id(outcome), sql_id(outcome))))
+
   n1 <- as.numeric(res$n_cases); n0 <- as.numeric(res$n_controls)
   tp <- as.numeric(res$tp); fn <- as.numeric(res$fn)
   fp <- as.numeric(res$fp); tn <- as.numeric(res$tn)
@@ -91,7 +99,8 @@ for (i in seq_len(nrow(scen))) {
 
   out[[outcome]] <- data.frame(
     scenario = outcome, label = scen$label[i],
-    n_features = nrow(cf), n_cases = n1, n_controls = n0,
+    n_features = nrow(cf), n_reserved_cases = n_reserved_cases,
+    n_cases = n1, n_controls = n0,
     tp = tp, fn = fn, fp = fp, tn = tn,
     sensitivity = round(sens, 4), specificity = round(spec, 4),
     precision = round(prec, 4),
