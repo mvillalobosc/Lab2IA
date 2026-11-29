@@ -95,9 +95,8 @@ StrokeAccessCL/isocronas_progreso.json
 StrokeGRDCL/data/raw/
 StrokeGRDCL/data/interim/
 StrokeGRDCL/data/processed/
-StrokeGRDCL/data/external/municipal_indicators.csv
-StrokeGRDCL/data/external/feature_labels.csv
-StrokeGRDCL/results/
+StrokeGRDCL/results/final_model/*_shap_values.csv
+StrokeGRDCL/results/final_model/*_shap_features.csv
 StrokeGRDCL/tests/synthetic/
 
 # YeastForest_code: datos de entrada, resultados y temporales del bosque, salidas de la app y figuras

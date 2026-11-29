@@ -192,6 +192,17 @@ for (s in seq_len(nrow(scen))) {
   # --- final class-weighted Lasso -------------------------------------------
   dev <- fetch_development(con, outcome, top_features,
                            max_rows, as.integer(cfg$split$seed))
+  # Records with a missing value in a retained feature are left out of the final
+  # fit. Only SEXO_BINARIO can be missing at this point (EDAD and
+  # DURACION_HOSPITAL were imputed in step 6, the indicators are never missing),
+  # and without this filter its standard deviation is NA and the whole column
+  # would be discarded as if it were constant.
+  complete <- stats::complete.cases(dev[, top_features, drop = FALSE])
+  if (any(!complete)) {
+    log_info("  ", sum(!complete), " record(s) with a missing value in a retained ",
+             "feature left out of the final fit")
+    dev <- dev[complete, , drop = FALSE]
+  }
   y_int <- as.integer(dev$Y)
   X <- as.matrix(dev[, top_features, drop = FALSE])
   storage.mode(X) <- "double"

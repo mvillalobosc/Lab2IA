@@ -1,0 +1,10 @@
+"scenario","label","k","tuning_auc","tuning_n"
+"D2_ACV_GENERAL","Stroke, secondary diagnosis",13,0.9044625,2000
+"D2_ACV_HEMORRAGICO","Haemorrhagic stroke, secondary",13,0.9207165,2000
+"D2_ACV_ISQUEMICO","Ischaemic stroke, secondary",13,0.922705,2000
+"D2_ACV_NOESPECIFICADO","Unspecified stroke, secondary",13,0.848556707317073,1820
+"D1_ACV_GENERAL","Stroke, principal diagnosis",13,0.97261,2000
+"D1_ACV_HEMORRAGICO","Haemorrhagic stroke, principal",13,0.9450775,2000
+"D1_ACV_ISQUEMICO","Ischaemic stroke, principal",13,0.9776795,2000
+"D1_ACV_NOESPECIFICADO","Unspecified stroke, principal",13,0.9485565,2000
+"D1_HEM_VS_ISQ","Haemorrhagic versus ischaemic",13,0.751154,2000

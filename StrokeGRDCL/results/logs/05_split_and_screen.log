@@ -1,0 +1,21 @@
+[23:16:00] ==============================================================================
+[23:16:00] Step: 05_split_and_screen
+[23:16:00] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[23:16:00] Case definition mode: manuscript
+[23:16:00] Started: 2026-11-28 23:16:00
+[23:16:00] ==============================================================================
+[23:16:00] Partitioning 70% / 30% stratified by D1_ACV_GENERAL x D2_ACV_GENERAL (seed 20250913)
+[23:16:03]   development: 4 063 293 | reserved: 1 741 413
+[23:16:04] Imputation medians (development subset): EDAD = 44, DURACION_HOSPITAL = 3
+[23:16:04] Screening against: D1_ACV_GENERAL, D2_ACV_GENERAL
+[23:16:04] Outcome-defining codes excluded from the candidate set: ^I63|^I61|^I64
+[23:16:08]   D1_ACV_GENERAL: 29623 candidate (code, provenance) pairs, 63 766 cases in 4 063 293 development records
+[23:16:11]   D2_ACV_GENERAL: 29623 candidate (code, provenance) pairs, 13 317 cases in 4 063 293 development records
+[23:16:11] Significance threshold: p_adj < 5e-100  (log10 p_adj < -99.301)
+[23:16:12]   candidates tested       : 59246
+[23:16:12]   discarded, expected < 5  : 51130
+[23:16:12]   discarded, outcome code : 76
+[23:16:12]   above threshold         : 583
+[23:16:12] Selected features: 412 codes + 3 derived variables
+[23:16:12]   by provenance: DIAG1 = 9, DIAG2_35 = 229, PROC = 174
+[23:16:12] Finished '05_split_and_screen' in 0.2 minutes

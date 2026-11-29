@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Record flow from the published files to the analysis dataset.}
+\label{tab:flow}
+\begin{tabular}{llp{7cm}}
+\toprule
+stage & n\_records & note \\
+\midrule
+01\_raw\_ingested & 5 808 536 & union of 6 yearly files, before cleaning; 1 lines repaired, 0 dropped \\
+02\_empty\_rows\_removed & 0 & every payload column NULL or empty \\
+02\_inconsistent\_dates\_removed & 12 & discharge date earlier than admission date \\
+02\_duplicates\_removed & 3 818 & identical on every payload column \\
+02\_analysis\_records & 5 804 706 & denominator reported in the manuscript \\
+03\_outcomes\_defined & 5 804 706 & case definition mode: manuscript \\
+05\_development\_subset & 4 063 293 & used for screening and selection \\
+05\_reserved\_subset & 1 741 413 & held out, untouched \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,5 @@
+"step","script","minutes","status"
+3,"R/03_define_outcomes.R",0.79,"ok"
+4,"R/04_municipal_indicators.R",0,"failed"
+5,"R/05_split_and_screen.R",0.2,"ok"
+6,"R/06_build_model_matrix.R",1.07,"failed"

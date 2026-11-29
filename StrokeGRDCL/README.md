@@ -101,10 +101,11 @@ Rscript R/09_tables_and_figures.R # hipervolumen, tablas, todas las figuras
 ```
 
 `run_all.R` también acepta `--from N`, `--to N` y `--only N`. Se detiene en el
-primer paso que falla, salvo en el paso 4, que es opcional: si falta
-`data/external/municipal_indicators.csv`, el paso 4 falla, `run_all.R` sigue con
-el paso 5 y el paso 9 omite la Tabla 2 y las Tablas S2 a S4 con un aviso en su
-registro.
+primer paso que falla, salvo en el paso 4, que es opcional. El repositorio trae
+`data/external/municipal_indicators.csv`, así que el paso 4 corre tal cual; si
+se borra ese archivo, el paso 4 falla, `run_all.R` sigue con el paso 5 y el paso
+9 omite la Tabla 2, los perfiles comunales y la correlación de la codificación
+no especificada con un aviso en su registro.
 
 Los pasos 7 y 8 aceptan el nombre de un escenario, así que una corrida larga se
 puede repartir entre sesiones o máquinas:
@@ -125,8 +126,10 @@ a 40 minutos para los pasos 2 a 6 y 3 a 6 horas para el paso 7 en una máquina d
 cuatro núcleos. Los pasos 8 y 9 toman minutos.
 
 El `.gitignore` de la raíz del repositorio deja fuera de git `data/raw/`,
-`data/interim/`, `data/processed/`, los dos archivos que usted crea en
-`data/external/` y `results/`.
+`data/interim/`, `data/processed/` y, dentro de `results/`, los valores SHAP por
+registro (`results/final_model/*_shap_values.csv` y `*_shap_features.csv`), que
+el paso 8 vuelve a generar. El resto de `results/` está versionado y corresponde
+a la corrida que informa el manuscrito.
 
 ---
 
@@ -151,12 +154,13 @@ de DuckDB, así que R nunca carga en memoria la tabla de 5,8 millones de filas.
 
 | Elemento del manuscrito | Lo produce |
 |---|---|
-| Flujo de registros (5 808 542 a 5 801 438) | `results/tables/record_flow.csv`, que el paso 9 pasa a `record_flow.tex` |
+| Flujo de registros (5 808 536 a 5 804 706) | `results/tables/record_flow.csv`, que el paso 9 pasa a `record_flow.tex` |
 | Tabla 1, comparación de modelos | paso 9, `table1_model_comparison.csv` / `.tex` |
 | Tabla 2, indicadores comunales | paso 9, `table2_municipal_indicators.csv` / `.tex` |
 | Tabla S1, los tres modelos | paso 9, `tableS1_all_models.csv` / `.tex` |
 | Tablas S2 a S4, perfiles comunales | paso 9, `tableS2_S4_municipal_profiles.csv` |
-| Figura 1, flujo de trabajo | se dibujó a mano, no se genera |
+| Figura 1, flujo de trabajo | paso 9, `figure1_workflow.pdf` |
+| Codificación no especificada por comuna y su correlación con los indicadores | paso 9, `unspecified_share_by_municipality.csv` y `unspecified_share_vs_indicators.csv` |
 | Figura 2 y Figuras S4 a S11, SHAP | el paso 8 calcula y el paso 9 dibuja un `figure_shap_<escenario>.pdf` por escenario; el código no registra qué escenario corresponde a cada número de figura |
 | Figura 3, episodios por comuna | paso 9, `figure3_episodes_by_municipality.pdf` |
 | Figuras S1 a S3, subtipo por comuna | paso 9, `figureS1_subtype_puente_alto.pdf`, `figureS2_subtype_coquimbo.pdf` y `figureS3_subtype_san_carlos.pdf`, en el orden de `reporting$focus_municipalities` |
@@ -410,10 +414,11 @@ Rscript R/09_tables_and_figures.R # hypervolume, tables, all figures
 ```
 
 `run_all.R` also accepts `--from N`, `--to N` and `--only N`. It stops at the
-first failing step except step 4, which is optional: without
-`data/external/municipal_indicators.csv` step 4 fails, `run_all.R` carries on
-with step 5 and step 9 skips Table 2 and Tables S2 to S4 with a warning in its
-log.
+first failing step except step 4, which is optional. The repository ships
+`data/external/municipal_indicators.csv`, so step 4 runs as is; if that file is
+removed, step 4 fails, `run_all.R` carries on with step 5 and step 9 skips
+Table 2, the municipal profiles and the correlation of unspecified coding with
+a warning in its log.
 
 Steps 7 and 8 accept a scenario name, so a long run can be split across sessions
 or machines:
@@ -434,8 +439,10 @@ minutes for steps 2 to 6, and 3 to 6 hours for step 7 on a four-core machine.
 Steps 8 and 9 take minutes.
 
 The `.gitignore` at the root of the repository keeps `data/raw/`,
-`data/interim/`, `data/processed/`, the two files you create in `data/external/`
-and `results/` out of git.
+`data/interim/`, `data/processed/` and, inside `results/`, the per-record SHAP
+values (`results/final_model/*_shap_values.csv` and `*_shap_features.csv`), which
+step 8 regenerates, out of git. The rest of `results/` is tracked and corresponds
+to the run reported in the manuscript.
 
 ---
 
@@ -460,12 +467,13 @@ so R never holds the 5.8-million-row table in memory.
 
 | Manuscript element | Produced by |
 |---|---|
-| Record flow (5 808 542 to 5 801 438) | `results/tables/record_flow.csv`, which step 9 turns into `record_flow.tex` |
+| Record flow (5 808 536 to 5 804 706) | `results/tables/record_flow.csv`, which step 9 turns into `record_flow.tex` |
 | Table 1, model comparison | step 9, `table1_model_comparison.csv` / `.tex` |
 | Table 2, municipal indicators | step 9, `table2_municipal_indicators.csv` / `.tex` |
 | Table S1, all three models | step 9, `tableS1_all_models.csv` / `.tex` |
 | Tables S2 to S4, municipal profiles | step 9, `tableS2_S4_municipal_profiles.csv` |
-| Figure 1, workflow | drawn by hand, not generated |
+| Figure 1, workflow | step 9, `figure1_workflow.pdf` |
+| Unspecified coding by municipality and its correlation with the indicators | step 9, `unspecified_share_by_municipality.csv` and `unspecified_share_vs_indicators.csv` |
 | Figure 2 and Figures S4 to S11, SHAP | step 8 computes, step 9 draws one `figure_shap_<scenario>.pdf` per scenario; the code does not record which scenario is which figure number |
 | Figure 3, episodes by municipality | step 9, `figure3_episodes_by_municipality.pdf` |
 | Figures S1 to S3, subtype by municipality | step 9, `figureS1_subtype_puente_alto.pdf`, `figureS2_subtype_coquimbo.pdf` and `figureS3_subtype_san_carlos.pdf`, in the order of `reporting$focus_municipalities` |

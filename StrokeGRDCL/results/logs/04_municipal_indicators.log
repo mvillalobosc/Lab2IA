@@ -1,0 +1,12 @@
+[01:59:53] ==============================================================================
+[01:59:53] Step: 04_municipal_indicators
+[01:59:53] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[01:59:53] Case definition mode: manuscript
+[01:59:53] Started: 2026-11-29 01:59:53
+[01:59:53] ==============================================================================
+[01:59:54] External file: 7837 rows, 347 comunas, 23 indicators
+[01:59:54] Comunas in the discharge data: 347
+[01:59:54] Matching: 342 exact, 4 by Levenshtein distance, 1 unmatched
+[01:59:54] WARNING: 1 comunas without indicators, covering 0.02% of discharges. Largest: DESCONOCIDO
+[01:59:54] Wrote municipal_indicators.parquet: 7825 comuna-indicator rows
+[01:59:54] Finished '04_municipal_indicators' in 0.01 minutes

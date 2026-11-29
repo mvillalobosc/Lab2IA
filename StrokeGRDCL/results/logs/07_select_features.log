@@ -1,0 +1,282 @@
+[23:31:14] ==============================================================================
+[23:31:14] Step: 07_select_features
+[23:31:14] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[23:31:14] Case definition mode: manuscript
+[23:31:14] Started: 2026-11-28 23:31:14
+[23:31:14] ==============================================================================
+[23:31:14] Candidate features: 763
+[23:31:14] Scenarios to run: 4
+[23:31:14] Candidate features: 763
+[23:31:14] Scenarios to run: 5
+[23:31:14] ------------------------------------------------------------------------------
+[23:31:14] Scenario 1/4: D2_ACV_GENERAL  (Stroke, secondary diagnosis)
+[23:31:14] ------------------------------------------------------------------------------
+[23:31:14] Scenario 1/5: D1_ACV_GENERAL  (Stroke, principal diagnosis)
+[23:31:15]   development pool: 63 766 cases / 3 999 527 controls
+[23:31:15]   development pool: 13 317 cases / 4 049 976 controls
+[23:31:29]   k tuning on 2000 rows: k=5 AUC=0.958, k=7 AUC=0.966, k=9 AUC=0.968, k=11 AUC=0.971, k=13 AUC=0.973
+[23:31:29]   k fixed at 13
+[23:31:29]   k tuning on 2000 rows: k=5 AUC=0.889, k=7 AUC=0.896, k=9 AUC=0.899, k=11 AUC=0.904, k=13 AUC=0.904
+[23:31:29]   k fixed at 13
+[23:31:30]   distinct records needed across 500 resamples: 84 389 (~491 MB in memory)
+[23:31:30]   distinct records needed across 500 resamples: 62 730 (~365 MB in memory)
+[23:32:40]   replicate 25/500 - 0.9 min elapsed, 17.7 min left
+[23:32:54]   replicate 25/500 - 1.2 min elapsed, 22.2 min left
+[23:33:28]   replicate 50/500 - 1.7 min elapsed, 15.5 min left
+[23:34:05]   replicate 50/500 - 2.4 min elapsed, 21.2 min left
+[23:34:20]   replicate 75/500 - 2.6 min elapsed, 14.7 min left
+[23:35:13]   replicate 100/500 - 3.5 min elapsed, 13.9 min left
+[23:35:14]   replicate 75/500 - 3.5 min elapsed, 19.9 min left
+[23:36:02]   replicate 125/500 - 4.3 min elapsed, 12.9 min left
+[23:36:27]   replicate 100/500 - 4.7 min elapsed, 18.8 min left
+[23:36:53]   replicate 150/500 - 5.1 min elapsed, 12 min left
+[23:37:33]   replicate 125/500 - 5.8 min elapsed, 17.5 min left
+[23:37:45]   replicate 175/500 - 6 min elapsed, 11.2 min left
+[23:38:36]   replicate 200/500 - 6.9 min elapsed, 10.3 min left
+[23:38:39]   replicate 150/500 - 6.9 min elapsed, 16.2 min left
+[23:39:26]   replicate 225/500 - 7.7 min elapsed, 9.4 min left
+[23:39:46]   replicate 175/500 - 8 min elapsed, 14.9 min left
+[23:40:16]   replicate 250/500 - 8.5 min elapsed, 8.5 min left
+[23:40:55]   replicate 200/500 - 9.2 min elapsed, 13.8 min left
+[23:41:07]   replicate 275/500 - 9.4 min elapsed, 7.7 min left
+[23:41:58]   replicate 300/500 - 10.2 min elapsed, 6.8 min left
+[23:42:02]   replicate 225/500 - 10.3 min elapsed, 12.6 min left
+[23:42:50]   replicate 325/500 - 11.1 min elapsed, 6 min left
+[23:43:10]   replicate 250/500 - 11.4 min elapsed, 11.4 min left
+[23:43:42]   replicate 350/500 - 12 min elapsed, 5.1 min left
+[23:44:14]   replicate 275/500 - 12.5 min elapsed, 10.2 min left
+[23:44:37]   replicate 375/500 - 12.9 min elapsed, 4.3 min left
+[23:45:27]   replicate 400/500 - 13.7 min elapsed, 3.4 min left
+[23:45:30]   replicate 300/500 - 13.8 min elapsed, 9.2 min left
+[23:46:18]   replicate 425/500 - 14.6 min elapsed, 2.6 min left
+[23:46:37]   replicate 325/500 - 14.9 min elapsed, 8 min left
+[23:47:11]   replicate 450/500 - 15.4 min elapsed, 1.7 min left
+[23:47:49]   replicate 350/500 - 16.1 min elapsed, 6.9 min left
+[23:48:07]   replicate 475/500 - 16.4 min elapsed, 0.9 min left
+[23:49:01]   replicate 500/500 - 17.3 min elapsed, 0 min left
+[23:49:01]   lasso: precision 0.9298 | sensitivity 0.9301 | F1 0.9297 | accuracy 0.9297 | AUC 0.9522
+[23:49:01]   random_forest: precision 0.9266 | sensitivity 0.9521 | F1 0.939 | accuracy 0.9381 | AUC 0.976
+[23:49:01]   knn: precision 0.9575 | sensitivity 0.5204 | F1 0.67 | accuracy 0.7485 | AUC 0.9361
+[23:49:01]   wrote 1500 metric rows and 459 frequency rows in 17.3 minutes
+[23:49:01] ------------------------------------------------------------------------------
+[23:49:01] Scenario 2/5: D1_ACV_HEMORRAGICO  (Haemorrhagic stroke, principal)
+[23:49:01]   development pool: 12 193 cases / 4 051 100 controls
+[23:49:04]   replicate 375/500 - 17.3 min elapsed, 5.8 min left
+[23:49:15]   k tuning on 2000 rows: k=5 AUC=0.933, k=7 AUC=0.937, k=9 AUC=0.941, k=11 AUC=0.944, k=13 AUC=0.945
+[23:49:15]   k fixed at 13
+[23:49:16]   distinct records needed across 500 resamples: 61 722 (~359 MB in memory)
+[23:50:17]   replicate 400/500 - 18.5 min elapsed, 4.6 min left
+[23:50:29]   replicate 25/500 - 1 min elapsed, 18.6 min left
+[23:51:31]   replicate 425/500 - 19.8 min elapsed, 3.5 min left
+[23:51:33]   replicate 50/500 - 2 min elapsed, 18.4 min left
+[23:52:32]   replicate 75/500 - 3 min elapsed, 17.2 min left
+[23:52:42]   replicate 450/500 - 21 min elapsed, 2.3 min left
+[23:53:31]   replicate 100/500 - 4 min elapsed, 16.1 min left
+[23:53:52]   replicate 475/500 - 22.1 min elapsed, 1.2 min left
+[23:54:30]   replicate 125/500 - 5 min elapsed, 15 min left
+[23:55:02]   replicate 500/500 - 23.3 min elapsed, 0 min left
+[23:55:02]   lasso: precision 0.9054 | sensitivity 0.8244 | F1 0.8625 | accuracy 0.8687 | AUC 0.9077
+[23:55:02]   random_forest: precision 0.8644 | sensitivity 0.8925 | F1 0.878 | accuracy 0.876 | AUC 0.9379
+[23:55:02]   knn: precision 0.9477 | sensitivity 0.2785 | F1 0.4272 | accuracy 0.6314 | AUC 0.8664
+[23:55:02]   wrote 1500 metric rows and 588 frequency rows in 23.3 minutes
+[23:55:02] ------------------------------------------------------------------------------
+[23:55:02] Scenario 2/4: D2_ACV_HEMORRAGICO  (Haemorrhagic stroke, secondary)
+[23:55:03]   development pool: 4 349 cases / 4 058 944 controls
+[23:55:17]   k tuning on 2000 rows: k=5 AUC=0.903, k=7 AUC=0.912, k=9 AUC=0.915, k=11 AUC=0.918, k=13 AUC=0.921
+[23:55:17]   k fixed at 13
+[23:55:19]   distinct records needed across 500 resamples: 54 070 (~315 MB in memory)
+[23:55:29]   replicate 150/500 - 6 min elapsed, 14 min left
+[23:56:27]   replicate 175/500 - 6.9 min elapsed, 12.9 min left
+[23:56:48]   replicate 25/500 - 1.3 min elapsed, 23.8 min left
+[23:57:26]   replicate 200/500 - 7.9 min elapsed, 11.9 min left
+[23:58:00]   replicate 50/500 - 2.5 min elapsed, 22.1 min left
+[23:58:28]   replicate 225/500 - 9 min elapsed, 11 min left
+[23:59:09]   replicate 75/500 - 3.6 min elapsed, 20.4 min left
+[23:59:30]   replicate 250/500 - 10 min elapsed, 10 min left
+[00:00:13]   replicate 100/500 - 4.7 min elapsed, 18.7 min left
+[00:00:24]   replicate 275/500 - 10.9 min elapsed, 8.9 min left
+[00:01:17]   replicate 125/500 - 5.7 min elapsed, 17.2 min left
+[00:01:21]   replicate 300/500 - 11.8 min elapsed, 7.9 min left
+[00:02:18]   replicate 325/500 - 12.8 min elapsed, 6.9 min left
+[00:02:28]   replicate 150/500 - 6.9 min elapsed, 16.2 min left
+[00:03:19]   replicate 350/500 - 13.8 min elapsed, 5.9 min left
+[00:03:37]   replicate 175/500 - 8.1 min elapsed, 15 min left
+[00:04:22]   replicate 375/500 - 14.9 min elapsed, 5 min left
+[00:04:49]   replicate 200/500 - 9.3 min elapsed, 13.9 min left
+[00:05:17]   replicate 400/500 - 15.8 min elapsed, 3.9 min left
+[00:05:55]   replicate 225/500 - 10.4 min elapsed, 12.7 min left
+[00:06:14]   replicate 425/500 - 16.7 min elapsed, 3 min left
+[00:07:01]   replicate 250/500 - 11.5 min elapsed, 11.5 min left
+[00:07:08]   replicate 450/500 - 17.6 min elapsed, 2 min left
+[00:08:05]   replicate 475/500 - 18.6 min elapsed, 1 min left
+[00:08:13]   replicate 275/500 - 12.7 min elapsed, 10.4 min left
+[00:09:03]   replicate 500/500 - 19.5 min elapsed, 0 min left
+[00:09:03]   lasso: precision 0.9194 | sensitivity 0.923 | F1 0.9209 | accuracy 0.9207 | AUC 0.9338
+[00:09:03]   random_forest: precision 0.9074 | sensitivity 0.9429 | F1 0.9246 | accuracy 0.923 | AUC 0.9637
+[00:09:03]   knn: precision 0.9422 | sensitivity 0.4457 | F1 0.6011 | accuracy 0.709 | AUC 0.9151
+[00:09:03]   wrote 1500 metric rows and 483 frequency rows in 19.5 minutes
+[00:09:03] ------------------------------------------------------------------------------
+[00:09:03] Scenario 3/5: D1_ACV_ISQUEMICO  (Ischaemic stroke, principal)
+[00:09:04]   development pool: 50 065 cases / 4 013 228 controls
+[00:09:18]   k tuning on 2000 rows: k=5 AUC=0.971, k=7 AUC=0.975, k=9 AUC=0.976, k=11 AUC=0.977, k=13 AUC=0.978
+[00:09:18]   k fixed at 13
+[00:09:18]   replicate 300/500 - 13.8 min elapsed, 9.2 min left
+[00:09:20]   distinct records needed across 500 resamples: 81 311 (~473 MB in memory)
+[00:10:27]   replicate 25/500 - 0.9 min elapsed, 16.8 min left
+[00:10:29]   replicate 325/500 - 14.9 min elapsed, 8 min left
+[00:11:22]   replicate 50/500 - 1.8 min elapsed, 16.3 min left
+[00:11:44]   replicate 350/500 - 16.2 min elapsed, 6.9 min left
+[00:12:13]   replicate 75/500 - 2.6 min elapsed, 15 min left
+[00:12:49]   replicate 375/500 - 17.3 min elapsed, 5.8 min left
+[00:13:01]   replicate 100/500 - 3.4 min elapsed, 13.8 min left
+[00:13:52]   replicate 125/500 - 4.3 min elapsed, 12.9 min left
+[00:13:59]   replicate 400/500 - 18.4 min elapsed, 4.6 min left
+[00:14:43]   replicate 150/500 - 5.1 min elapsed, 12 min left
+[00:15:05]   replicate 425/500 - 19.5 min elapsed, 3.4 min left
+[00:15:34]   replicate 175/500 - 6 min elapsed, 11.1 min left
+[00:16:15]   replicate 450/500 - 20.7 min elapsed, 2.3 min left
+[00:16:23]   replicate 200/500 - 6.8 min elapsed, 10.2 min left
+[00:17:12]   replicate 225/500 - 7.6 min elapsed, 9.3 min left
+[00:17:29]   replicate 475/500 - 21.9 min elapsed, 1.2 min left
+[00:18:04]   replicate 250/500 - 8.5 min elapsed, 8.5 min left
+[00:18:40]   replicate 500/500 - 23.1 min elapsed, 0 min left
+[00:18:40]   lasso: precision 0.9084 | sensitivity 0.8528 | F1 0.8793 | accuracy 0.8831 | AUC 0.9097
+[00:18:40]   random_forest: precision 0.8788 | sensitivity 0.9135 | F1 0.8956 | accuracy 0.8935 | AUC 0.9451
+[00:18:40]   knn: precision 0.9495 | sensitivity 0.2839 | F1 0.4345 | accuracy 0.6343 | AUC 0.8738
+[00:18:40]   wrote 1500 metric rows and 567 frequency rows in 23.1 minutes
+[00:18:40] ------------------------------------------------------------------------------
+[00:18:40] Scenario 3/4: D2_ACV_ISQUEMICO  (Ischaemic stroke, secondary)
+[00:18:41]   development pool: 8 516 cases / 4 054 777 controls
+[00:18:54]   k tuning on 2000 rows: k=5 AUC=0.906, k=7 AUC=0.917, k=9 AUC=0.919, k=11 AUC=0.920, k=13 AUC=0.923
+[00:18:54]   k fixed at 13
+[00:18:56]   distinct records needed across 500 resamples: 58 180 (~339 MB in memory)
+[00:18:56]   replicate 275/500 - 9.4 min elapsed, 7.7 min left
+[00:19:47]   replicate 300/500 - 10.2 min elapsed, 6.8 min left
+[00:20:19]   replicate 25/500 - 1.1 min elapsed, 21.7 min left
+[00:20:33]   replicate 325/500 - 11 min elapsed, 5.9 min left
+[00:21:24]   replicate 350/500 - 11.8 min elapsed, 5.1 min left
+[00:21:27]   replicate 50/500 - 2.3 min elapsed, 20.6 min left
+[00:22:11]   replicate 375/500 - 12.6 min elapsed, 4.2 min left
+[00:22:42]   replicate 75/500 - 3.5 min elapsed, 20.1 min left
+[00:23:03]   replicate 400/500 - 13.5 min elapsed, 3.4 min left
+[00:23:50]   replicate 100/500 - 4.7 min elapsed, 18.7 min left
+[00:23:53]   replicate 425/500 - 14.3 min elapsed, 2.5 min left
+[00:24:42]   replicate 450/500 - 15.1 min elapsed, 1.7 min left
+[00:25:02]   replicate 125/500 - 5.9 min elapsed, 17.6 min left
+[00:25:33]   replicate 475/500 - 16 min elapsed, 0.8 min left
+[00:26:10]   replicate 150/500 - 7 min elapsed, 16.3 min left
+[00:26:23]   replicate 500/500 - 16.8 min elapsed, 0 min left
+[00:26:23]   lasso: precision 0.93 | sensitivity 0.9373 | F1 0.9334 | accuracy 0.9331 | AUC 0.9589
+[00:26:23]   random_forest: precision 0.9313 | sensitivity 0.9608 | F1 0.9457 | accuracy 0.9447 | AUC 0.98
+[00:26:23]   knn: precision 0.9638 | sensitivity 0.5634 | F1 0.7074 | accuracy 0.7709 | AUC 0.9472
+[00:26:23]   wrote 1500 metric rows and 471 frequency rows in 16.8 minutes
+[00:26:23] ------------------------------------------------------------------------------
+[00:26:23] Scenario 4/5: D1_ACV_NOESPECIFICADO  (Unspecified stroke, principal)
+[00:26:23]   development pool: 1 508 cases / 4 061 785 controls
+[00:26:37]   k tuning on 2000 rows: k=5 AUC=0.938, k=7 AUC=0.943, k=9 AUC=0.946, k=11 AUC=0.947, k=13 AUC=0.949
+[00:26:37]   k fixed at 13
+[00:26:38]   distinct records needed across 500 resamples: 51 177 (~298 MB in memory)
+[00:27:21]   replicate 175/500 - 8.2 min elapsed, 15.2 min left
+[00:28:04]   replicate 25/500 - 1.2 min elapsed, 23 min left
+[00:28:24]   replicate 200/500 - 9.2 min elapsed, 13.9 min left
+[00:29:24]   replicate 50/500 - 2.5 min elapsed, 22.9 min left
+[00:29:30]   replicate 225/500 - 10.3 min elapsed, 12.6 min left
+[00:30:39]   replicate 250/500 - 11.5 min elapsed, 11.5 min left
+[00:30:43]   replicate 75/500 - 3.9 min elapsed, 21.9 min left
+[00:31:43]   replicate 275/500 - 12.5 min elapsed, 10.3 min left
+[00:32:03]   replicate 100/500 - 5.2 min elapsed, 20.8 min left
+[00:32:51]   replicate 300/500 - 13.7 min elapsed, 9.1 min left
+[00:33:09]   replicate 125/500 - 6.3 min elapsed, 18.9 min left
+[00:34:00]   replicate 325/500 - 14.8 min elapsed, 8 min left
+[00:34:30]   replicate 150/500 - 7.6 min elapsed, 17.8 min left
+[00:35:10]   replicate 350/500 - 16 min elapsed, 6.9 min left
+[00:35:45]   replicate 175/500 - 8.9 min elapsed, 16.5 min left
+[00:36:18]   replicate 375/500 - 17.1 min elapsed, 5.7 min left
+[00:37:05]   replicate 200/500 - 10.2 min elapsed, 15.3 min left
+[00:37:28]   replicate 400/500 - 18.3 min elapsed, 4.6 min left
+[00:38:20]   replicate 225/500 - 11.5 min elapsed, 14 min left
+[00:38:32]   replicate 425/500 - 19.4 min elapsed, 3.4 min left
+[00:39:33]   replicate 450/500 - 20.4 min elapsed, 2.3 min left
+[00:39:47]   replicate 250/500 - 12.9 min elapsed, 12.9 min left
+[00:40:40]   replicate 475/500 - 21.5 min elapsed, 1.1 min left
+[00:41:03]   replicate 275/500 - 14.2 min elapsed, 11.6 min left
+[00:41:48]   replicate 500/500 - 22.6 min elapsed, 0 min left
+[00:41:48]   lasso: precision 0.9025 | sensitivity 0.8308 | F1 0.8647 | accuracy 0.8702 | AUC 0.915
+[00:41:48]   random_forest: precision 0.8676 | sensitivity 0.8982 | F1 0.8824 | accuracy 0.8802 | AUC 0.9426
+[00:41:48]   knn: precision 0.9523 | sensitivity 0.2705 | F1 0.4181 | accuracy 0.6284 | AUC 0.8748
+[00:41:48]   wrote 1500 metric rows and 573 frequency rows in 22.6 minutes
+[00:41:48] ------------------------------------------------------------------------------
+[00:41:48] Scenario 4/4: D2_ACV_NOESPECIFICADO  (Unspecified stroke, secondary)
+[00:41:48]   development pool: 820 cases / 4 062 473 controls
+[00:42:02]   k tuning on 1820 rows: k=5 AUC=0.833, k=7 AUC=0.844, k=9 AUC=0.847, k=11 AUC=0.848, k=13 AUC=0.849
+[00:42:02]   k fixed at 13
+[00:42:03]   distinct records needed across 500 resamples: 50 528 (~294 MB in memory)
+[00:42:21]   replicate 300/500 - 15.5 min elapsed, 10.3 min left
+[00:43:39]   replicate 325/500 - 16.8 min elapsed, 9 min left
+[00:44:34]   replicate 25/500 - 2.3 min elapsed, 43.6 min left
+[00:44:55]   replicate 350/500 - 18.1 min elapsed, 7.7 min left
+[00:46:06]   replicate 375/500 - 19.2 min elapsed, 6.4 min left
+[00:47:00]   replicate 50/500 - 4.7 min elapsed, 42.4 min left
+[00:47:24]   replicate 400/500 - 20.5 min elapsed, 5.1 min left
+[00:48:35]   replicate 425/500 - 21.7 min elapsed, 3.8 min left
+[00:49:11]   replicate 75/500 - 6.9 min elapsed, 39.1 min left
+[00:49:44]   replicate 450/500 - 22.9 min elapsed, 2.5 min left
+[00:51:00]   replicate 475/500 - 24.1 min elapsed, 1.3 min left
+[00:51:22]   replicate 100/500 - 9.1 min elapsed, 36.3 min left
+[00:52:12]   replicate 500/500 - 25.3 min elapsed, 0 min left
+[00:52:12]   lasso: precision 0.9095 | sensitivity 0.8621 | F1 0.8848 | accuracy 0.8879 | AUC 0.9335
+[00:52:12]   random_forest: precision 0.8908 | sensitivity 0.917 | F1 0.9035 | accuracy 0.902 | AUC 0.9527
+[00:52:12]   knn: precision 0.9207 | sensitivity 0.5854 | F1 0.7115 | accuracy 0.767 | AUC 0.9102
+[00:52:12]   wrote 1500 metric rows and 399 frequency rows in 25.3 minutes
+[00:52:12] ------------------------------------------------------------------------------
+[00:52:12] Scenario 5/5: D1_HEM_VS_ISQ  (Haemorrhagic versus ischaemic)
+[00:52:13]   development pool: 50 065 cases / 12 193 controls
+[00:52:27]   k tuning on 2000 rows: k=5 AUC=0.718, k=7 AUC=0.737, k=9 AUC=0.741, k=11 AUC=0.750, k=13 AUC=0.751
+[00:52:27]   k fixed at 13
+[00:52:27]   distinct records needed across 500 resamples: 43 641 (~254 MB in memory)
+[00:53:38]   replicate 125/500 - 11.4 min elapsed, 34.1 min left
+[00:54:44]   replicate 25/500 - 2.1 min elapsed, 39.1 min left
+[00:56:06]   replicate 150/500 - 13.8 min elapsed, 32.3 min left
+[00:57:13]   replicate 50/500 - 4.5 min elapsed, 40.9 min left
+[00:58:06]   replicate 175/500 - 15.8 min elapsed, 29.4 min left
+[00:59:44]   replicate 75/500 - 7.1 min elapsed, 40 min left
+[01:00:29]   replicate 200/500 - 18.2 min elapsed, 27.3 min left
+[01:02:00]   replicate 100/500 - 9.3 min elapsed, 37.3 min left
+[01:02:41]   replicate 225/500 - 20.4 min elapsed, 24.9 min left
+[01:04:09]   replicate 125/500 - 11.5 min elapsed, 34.4 min left
+[01:04:53]   replicate 250/500 - 22.6 min elapsed, 22.6 min left
+[01:06:13]   replicate 150/500 - 13.5 min elapsed, 31.6 min left
+[01:07:01]   replicate 275/500 - 24.7 min elapsed, 20.2 min left
+[01:08:50]   replicate 175/500 - 16.2 min elapsed, 30 min left
+[01:09:48]   replicate 300/500 - 27.5 min elapsed, 18.3 min left
+[01:11:16]   replicate 200/500 - 18.6 min elapsed, 27.9 min left
+[01:11:44]   replicate 325/500 - 29.5 min elapsed, 15.9 min left
+[01:13:31]   replicate 225/500 - 20.8 min elapsed, 25.5 min left
+[01:13:53]   replicate 350/500 - 31.6 min elapsed, 13.5 min left
+[01:15:27]   replicate 250/500 - 22.8 min elapsed, 22.8 min left
+[01:16:25]   replicate 375/500 - 34.1 min elapsed, 11.4 min left
+[01:17:38]   replicate 275/500 - 25 min elapsed, 20.4 min left
+[01:18:28]   replicate 400/500 - 36.2 min elapsed, 9 min left
+[01:19:53]   replicate 300/500 - 27.2 min elapsed, 18.1 min left
+[01:20:37]   replicate 425/500 - 38.3 min elapsed, 6.8 min left
+[01:21:53]   replicate 325/500 - 29.2 min elapsed, 15.7 min left
+[01:22:54]   replicate 450/500 - 40.6 min elapsed, 4.5 min left
+[01:23:50]   replicate 350/500 - 31.2 min elapsed, 13.4 min left
+[01:25:08]   replicate 475/500 - 42.9 min elapsed, 2.3 min left
+[01:26:23]   replicate 375/500 - 33.7 min elapsed, 11.2 min left
+[01:27:18]   replicate 500/500 - 45 min elapsed, 0 min left
+[01:27:18]   lasso: precision 0.8217 | sensitivity 0.72 | F1 0.7652 | accuracy 0.7802 | AUC 0.8622
+[01:27:18]   random_forest: precision 0.778 | sensitivity 0.8289 | F1 0.8023 | accuracy 0.7957 | AUC 0.8749
+[01:27:18]   knn: precision 0.8661 | sensitivity 0.3457 | F1 0.4891 | accuracy 0.6452 | AUC 0.8214
+[01:27:18]   wrote 1500 metric rows and 495 frequency rows in 45 minutes
+[01:27:18] Finished '07_select_features' in 116.08 minutes
+[01:28:37]   replicate 400/500 - 36 min elapsed, 9 min left
+[01:31:03]   replicate 425/500 - 38.4 min elapsed, 6.8 min left
+[01:33:33]   replicate 450/500 - 40.9 min elapsed, 4.5 min left
+[01:35:35]   replicate 475/500 - 42.9 min elapsed, 2.3 min left
+[01:37:34]   replicate 500/500 - 44.9 min elapsed, 0 min left
+[01:37:34]   lasso: precision 0.7192 | sensitivity 0.6833 | F1 0.6972 | accuracy 0.7048 | AUC 0.7604
+[01:37:34]   random_forest: precision 0.7298 | sensitivity 0.7238 | F1 0.7264 | accuracy 0.7274 | AUC 0.7975
+[01:37:34]   knn: precision 0.6436 | sensitivity 0.7088 | F1 0.662 | accuracy 0.6477 | AUC 0.7147
+[01:37:34]   wrote 1500 metric rows and 495 frequency rows in 44.9 minutes
+[01:37:34] Finished '07_select_features' in 126.35 minutes

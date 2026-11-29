@@ -1,0 +1,13 @@
+[23:24:49] ==============================================================================
+[23:24:49] Step: 06_build_model_matrix
+[23:24:49] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[23:24:49] Case definition mode: manuscript
+[23:24:49] Started: 2026-11-28 23:24:49
+[23:24:49] ==============================================================================
+[23:24:49] Code indicators: 412
+[23:24:49] Provenance-aware indicators: FALSE
+[23:24:49] Comuna dummies: 347 comunas with at least 0 discharges
+[23:24:49] Writing model_matrix.parquet in 12 blocks of 500 000 records
+[23:29:08] model_matrix.parquet: 5 804 706 rows x 775 columns (97.3 MB)
+[23:29:08] Columns by type: code_indicator = 412, comuna_dummy = 348, derived = 3, identifier = 2, outcome = 10
+[23:29:09] Finished '06_build_model_matrix' in 4.34 minutes

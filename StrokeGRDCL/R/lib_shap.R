@@ -35,8 +35,8 @@
 # =============================================================================
 
 SHAP_TOLERANCE <- 1e-8
-SHAP_COLOUR_HIGH <- "#2CA089"   # high feature value
-SHAP_COLOUR_LOW <- "#E8B93D"    # low feature value
+SHAP_COLOUR_HIGH <- "#8FC9B9"   # high feature value
+SHAP_COLOUR_LOW <- "#F3D98B"    # low feature value
 
 
 #' Exact SHAP values of a linear model.
@@ -203,7 +203,12 @@ shap_plot <- function(phi, X, summary, title, top_n = 10L, label_table = NULL) {
   ggplot(long, aes(x = feature, y = shap, fill = group)) +
     geom_hline(yintercept = 0, colour = "grey60") +
     geom_boxplot(outlier.shape = NA, width = 0.7, position = position_dodge(width = 0.75),
-                 colour = "black") +
+                 colour = "grey25", linewidth = 0.3) +
+    # A binary feature has a single SHAP value in each group, so its box
+    # collapses into a line. The median point keeps the two groups visible.
+    stat_summary(fun = stats::median, geom = "point", shape = 21, size = 2,
+                 colour = "grey25", stroke = 0.3,
+                 position = position_dodge(width = 0.75), show.legend = FALSE) +
     coord_flip() +
     scale_fill_manual(values = c("High feature value" = SHAP_COLOUR_HIGH,
                                  "Low feature value" = SHAP_COLOUR_LOW),

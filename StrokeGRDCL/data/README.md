@@ -12,17 +12,15 @@ portal abierto o lo produce el propio pipeline. El README del proyecto está en
 data/
 ├── README.md
 ├── raw/grd/        GRD_PUBLICO_2019.txt ... GRD_PUBLICO_2024.txt   (usted los descarga)
-├── external/       municipal_indicators.csv, feature_labels.csv     (usted los prepara)
+├── external/       municipal_indicators.csv, feature_labels.csv     (vienen en el repositorio)
 ├── interim/        lo rehacen los pasos 1 a 3, se puede borrar
 └── processed/      lo rehacen los pasos 3 a 6, se puede borrar
 ```
 
 `load_config()` crea `interim/` y `processed/` (y las carpetas de `results/`),
 pero no `raw/grd/`: esa carpeta hay que crearla a mano antes de copiar los
-archivos. En el repositorio solo están `README.md`, `external/README.md` y
-`external/feature_labels.example.csv`; el `.gitignore` de la raíz deja fuera de
-git `raw/`, `interim/`, `processed/` y los dos archivos que usted crea en
-`external/`.
+archivos. En el repositorio están `README.md` y la carpeta `external/` completa;
+el `.gitignore` de la raíz deja fuera de git `raw/`, `interim/` y `processed/`.
 
 ### 1. Registros de egresos hospitalarios (obligatorio)
 
@@ -75,8 +73,9 @@ Si cambian los nombres de archivo o el rango de años, edite `ingest` en
 
 El paso 4 no extrae los indicadores de los archivos crudos de las encuestas:
 consume un CSV ordenado ya tabulado y se encarga de la parte que tiene que ser
-auditable, que es emparejar los nombres de comuna entre fuentes. Guárdelo como
-`data/external/municipal_indicators.csv`:
+auditable, que es emparejar los nombres de comuna entre fuentes. El archivo viene
+en el repositorio (`data/external/municipal_indicators.csv`, armado por
+`data/external/build_municipal_indicators.R`) y tiene este formato:
 
 ```csv
 comuna,indicator,value_pct,source
@@ -106,14 +105,15 @@ CASEN 2022 (<https://observatorio.ministeriodesarrollosocial.gob.cl>) y del Cens
 de Población y Vivienda 2024 (<https://www.ine.gob.cl>), agregados a nivel de
 comuna como proporciones:
 
-*De CASEN 2022:* cobertura del sistema público de salud, cobertura de seguro de
-salud privado, hipertensión, diabetes mellitus, infarto agudo al miocardio,
-cataratas y ACV isquémico autoinformado.
+*De CASEN 2022 (11):* cobertura del sistema público de salud, cobertura de
+seguro de salud privado, tramos A, B, C y D de Fonasa, hipertensión, diabetes
+mellitus, infarto agudo al miocardio, cataratas y ACV isquémico, como porcentaje
+de las personas encuestadas de la comuna, sin factores de expansión.
 
-*Del Censo 2024:* población de 65 años o más, mujeres, baja escolaridad,
-analfabetismo, discapacidad, acceso a internet, viviendas con hacinamiento,
-viviendas precarias, viviendas sin agua por cañería, viviendas sin saneamiento y
-viviendas sin electricidad.
+*Del Censo 2024 (12):* población de 65 años o más, mujeres, baja escolaridad,
+analfabetismo, discapacidad, hogares que arriendan, acceso a internet, viviendas
+con hacinamiento, viviendas precarias, viviendas sin agua por cañería, viviendas
+sin saneamiento y viviendas sin electricidad.
 
 Estos indicadores son descriptivos. No entran a la matriz de modelos: las únicas
 variables territoriales que ven los modelos son las dummies de comuna.
@@ -124,7 +124,7 @@ variables territoriales que ven los modelos son las dummies de comuna.
 nombres legibles en las figuras SHAP que dibuja el paso 9, para que `PROC_87_03`
 aparezca como `Head CT (87.03)`.
 
-Copie `feature_labels.example.csv` a `feature_labels.csv` y amplíelo. Las filas
+El repositorio trae `feature_labels.csv`; amplíelo si aparecen códigos nuevos. Las filas
 pueden usar el nombre completo de la columna (`PROC_87_03`) o el código solo
 (`87.03`), que suele ser más fácil porque el prefijo de una columna depende de
 dónde se encontró el código durante el tamizaje. Lo que no aparezca conserva su
@@ -149,16 +149,15 @@ README is [`../README.md`](../README.md).
 data/
 ├── README.md
 ├── raw/grd/        GRD_PUBLICO_2019.txt ... GRD_PUBLICO_2024.txt   (you download)
-├── external/       municipal_indicators.csv, feature_labels.csv     (you provide)
+├── external/       municipal_indicators.csv, feature_labels.csv     (shipped with the repository)
 ├── interim/        rebuilt by steps 1 to 3, safe to delete
 └── processed/      rebuilt by steps 3 to 6, safe to delete
 ```
 
 `load_config()` creates `interim/` and `processed/` (and the `results/` folders),
 but not `raw/grd/`: create that folder by hand before copying the files. The
-repository only tracks `README.md`, `external/README.md` and
-`external/feature_labels.example.csv`; the root `.gitignore` keeps `raw/`,
-`interim/`, `processed/` and the two files you create in `external/` out of git.
+repository tracks `README.md` and the whole `external/` folder; the root
+`.gitignore` keeps `raw/`, `interim/` and `processed/` out of git.
 
 ### 1. Hospital discharge records (required)
 
@@ -210,8 +209,9 @@ of the scripts.
 
 Step 4 does not extract the indicators from the raw survey files: it consumes an
 already tabulated tidy CSV and takes care of the part that has to be auditable,
-namely matching comuna names between sources. Save it as
-`data/external/municipal_indicators.csv`:
+namely matching comuna names between sources. The file is shipped with the
+repository (`data/external/municipal_indicators.csv`, built by
+`data/external/build_municipal_indicators.R`) and has this format:
 
 ```csv
 comuna,indicator,value_pct,source
@@ -239,14 +239,15 @@ The indicators reported in the manuscript, from the health module of the CASEN
 2024 Population and Housing Census (<https://www.ine.gob.cl>), aggregated to
 comuna level as proportions:
 
-*From CASEN 2022:* public health system coverage, private health insurance
-coverage, hypertension, diabetes mellitus, acute myocardial infarction,
-cataracts, self-reported ischaemic stroke.
+*From CASEN 2022 (11):* public health system coverage, private health insurance
+coverage, Fonasa groups A, B, C and D, hypertension, diabetes mellitus, acute
+myocardial infarction, cataracts and ischaemic stroke, as the percentage of the
+survey respondents of the municipality, without expansion factors.
 
-*From the 2024 Census:* population aged 65 or older, women, low schooling,
-illiteracy, disability, internet access, overcrowded dwellings, substandard
-housing, dwellings without piped water, dwellings without sanitation, dwellings
-without electricity.
+*From the 2024 Census (12):* population aged 65 or older, women, low schooling,
+illiteracy, disability, rented households, internet access, overcrowded
+dwellings, substandard housing, dwellings without piped water, dwellings without
+sanitation and dwellings without electricity.
 
 These indicators are descriptive. They are not added to the model matrix: the
 only territorial features the models see are the comuna dummies.
@@ -256,7 +257,7 @@ only territorial features the models see are the comuna dummies.
 `data/external/feature_labels.csv` turns raw column names into readable ones in
 the SHAP figures drawn by step 9, so that `PROC_87_03` prints as `Head CT (87.03)`.
 
-Copy `feature_labels.example.csv` to `feature_labels.csv` and extend it. Rows can
+The repository ships `feature_labels.csv`; extend it if new codes appear. Rows can
 be keyed either by the full column name (`PROC_87_03`) or by the bare code
 (`87.03`), which is usually easier because the prefix of a column depends on
 where the code was found during screening. Anything not listed keeps its raw

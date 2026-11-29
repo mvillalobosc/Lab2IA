@@ -282,5 +282,7 @@ reporting:
   # Municipalities described in Table 2 and Supplementary Tables S2-S4.
   focus_municipalities: ["PUENTE ALTO", "COQUIMBO", "SAN CARLOS"]
   top_municipalities_figure: 15   # bars in Figure 3
+  min_episodes_specificity: 50    # municipalities kept in the unspecified-share analysis
   figure_format: "pdf"
   figure_dpi: 300
+  figure_titles: false          # journals want the title in the caption, not in the image

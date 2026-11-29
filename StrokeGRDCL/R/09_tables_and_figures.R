@@ -43,6 +43,42 @@ con <- db_connect(cfg)
 scen <- scenario_table(cfg)
 fig_ext <- cfg$reporting$figure_format %||% "pdf"
 
+# Journals ask for figures without a title inside the image: the caption carries
+# it. reporting$figure_titles = true puts the titles back.
+show_titles <- isTRUE(cfg$reporting$figure_titles)
+fig_title <- function(x) if (show_titles) x else NULL
+
+# cairo_pdf embeds the fonts and keeps hyphens as hyphens; the default pdf
+# device draws them as minus signs.
+fig_device <- if (identical(fig_ext, "pdf") && isTRUE(capabilities("cairo"))) {
+  grDevices::cairo_pdf
+} else {
+  NULL
+}
+save_figure <- function(path, plot, width, height) {
+  args <- list(filename = path, plot = plot, width = width, height = height,
+               dpi = as.integer(cfg$reporting$figure_dpi), bg = "white")
+  if (!is.null(fig_device)) args$device <- fig_device
+  do.call(ggsave, args)
+}
+
+# Municipality names for the figures: the spelling of the indicator file when
+# there is one (it carries the accents), title case otherwise.
+display_names <- local({
+  path <- cfg_path(cfg, "external", cfg$linkage$indicator_file %||% "municipal_indicators.csv")
+  map <- character(0)
+  if (file.exists(path)) {
+    nm <- unique(as.character(read_csv_utf8(path)$comuna))
+    map <- stats::setNames(nm, normalise_place(nm))
+  }
+  function(key, fallback) {
+    out <- unname(map[key])
+    miss <- is.na(out)
+    out[miss] <- tools::toTitleCase(tolower(as.character(fallback[miss])))
+    out
+  }
+})
+
 METRIC_COLS <- c("precision", "sensitivity", "f1", "accuracy")
 MODEL_LABELS <- c(lasso = "RLM", random_forest = "RF", knn = "KNN")
 
@@ -292,13 +328,13 @@ for (i in seq_len(nrow(scen))) {
   }
 
   p <- shap_plot(phi[, common, drop = FALSE], X_shap[, common, drop = FALSE],
-                 summ[summ$feature %in% common, ], scen$label[i],
+                 summ[summ$feature %in% common, ], fig_title(scen$label[i]),
                  top_n = top_n_plot, label_table = label_table)
   if (is.null(p)) next
 
   height <- max(2.8, 0.42 * min(top_n_plot, length(common)) + 1.4)
   out <- cfg_path(cfg, "figures", paste0("figure_shap_", outcome, ".", fig_ext))
-  ggsave(out, p, width = 7.4, height = height, dpi = as.integer(cfg$reporting$figure_dpi), bg = "white")
+  save_figure(out, p, width = 7.4, height = height)
   n_shap_figures <- n_shap_figures + 1L
   log_info("Wrote ", basename(out), " (", min(top_n_plot, length(common)), " features, ",
            nrow(phi), " records)")
@@ -307,6 +343,52 @@ for (i in seq_len(nrow(scen))) {
 if (n_shap_figures == 0L) {
   log_warn("No SHAP figures drawn. Run: Rscript R/08_consensus.R")
 }
+
+
+# -----------------------------------------------------------------------------
+# 9.2b  Figure 1 - analytical workflow
+#
+# A diagram, not a data figure: six boxes with the stages of the workflow. It
+# is drawn here so that every figure of the manuscript comes from this script.
+# -----------------------------------------------------------------------------
+
+wf <- data.frame(
+  step = 1:6,
+  title = c("National DRG records",
+            "Data preparation and territorial linkage",
+            "Partition and feature screening",
+            "Balanced repeated sampling",
+            "Three complementary models",
+            "Consensus and interpretation"),
+  detail = c("Public hospital discharges, 2019 to 2024",
+             "Cleaning, derived variables and municipal indicators",
+             "70/30 partition, chi-square screening in the development subset",
+             "500 samples with equal record categories",
+             "Lasso, Random Forest and K-nearest neighbours",
+             "Consensus index, class-weighted Lasso and SHAP"),
+  fill = c("#DCEBFA", "#DFF3E4", "#FDF0CF", "#E8E2F7", "#D9ECEF", "#F9E0E0"),
+  stringsAsFactors = FALSE
+)
+wf$y <- rev(seq_len(nrow(wf))) * 1.25
+
+p1 <- ggplot(wf) +
+  geom_rect(aes(xmin = 0, xmax = 10, ymin = y - 0.45, ymax = y + 0.45, fill = fill),
+            colour = "grey35", linewidth = 0.35) +
+  geom_point(aes(x = 0.6, y = y), size = 7, colour = "#4A6FA5") +
+  geom_text(aes(x = 0.6, y = y, label = step), colour = "white", fontface = "bold", size = 3.4) +
+  geom_text(aes(x = 1.3, y = y + 0.14, label = title), hjust = 0, fontface = "bold", size = 3.5) +
+  geom_text(aes(x = 1.3, y = y - 0.19, label = detail), hjust = 0, size = 2.9, colour = "grey25") +
+  geom_segment(data = wf[-nrow(wf), ],
+               aes(x = 5, xend = 5, y = y - 0.47, yend = y - 0.78),
+               arrow = grid::arrow(length = grid::unit(0.12, "cm"), type = "closed"),
+               colour = "grey35", linewidth = 0.4) +
+  scale_fill_identity() +
+  coord_cartesian(xlim = c(-0.1, 10.1), ylim = c(0.7, max(wf$y) + 0.55), expand = FALSE) +
+  theme_void()
+
+fig1_path <- cfg_path(cfg, "figures", paste0("figure1_workflow.", fig_ext))
+save_figure(fig1_path, p1, width = 5.2, height = 5.0)
+log_info("Wrote ", basename(fig1_path))
 
 
 # -----------------------------------------------------------------------------
@@ -334,6 +416,7 @@ if (!file.exists(discharges_path)) {
     ORDER BY episodes_principal DESC
   ", sql_path(discharges_path)))
 
+  by_muni$comuna_display <- display_names(by_muni$COMUNA_KEY, by_muni$comuna_display)
   write_csv_utf8(by_muni, cfg_path(cfg, "tables", "episodes_by_municipality.csv"))
   log_info("Municipalities with at least one stroke episode: ",
            sum(by_muni$episodes_principal > 0))
@@ -343,13 +426,13 @@ if (!file.exists(discharges_path)) {
                                levels = rev(top$comuna_display))
 
   p3 <- ggplot(top, aes(x = comuna_display, y = episodes_principal)) +
-    geom_col(fill = "#2C6E9B", width = 0.75) +
+    geom_col(fill = "#A7C7E7", colour = "grey35", linewidth = 0.25, width = 0.75) +
     geom_text(aes(label = format(episodes_principal, big.mark = ",")),
               hjust = -0.12, size = 2.6) +
     coord_flip() +
     scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
     labs(
-      title = "Hospitalised stroke episodes by municipality of residence",
+      title = fig_title("Hospitalised stroke episodes by municipality of residence"),
       x = "Municipality", y = "Number of episodes"
     ) +
     theme_minimal(base_size = 10) +
@@ -360,7 +443,7 @@ if (!file.exists(discharges_path)) {
     )
 
   fig3_path <- cfg_path(cfg, "figures", paste0("figure3_episodes_by_municipality.", fig_ext))
-  ggsave(fig3_path, p3, width = 7.2, height = 4.6, dpi = as.integer(cfg$reporting$figure_dpi), bg = "white")
+  save_figure(fig3_path, p3, width = 7.2, height = 4.6)
   log_info("Wrote ", basename(fig3_path))
 
   # ---------------------------------------------------------------------------
@@ -386,12 +469,12 @@ if (!file.exists(discharges_path)) {
       geom_col(width = 0.6, colour = "grey20") +
       geom_text(aes(label = format(episodes, big.mark = ",")),
                 vjust = -0.6, size = 3, fontface = "bold") +
-      scale_fill_manual(values = c(Haemorrhagic = "#C0504D",
-                                   Ischaemic = "#2C6E9B",
-                                   Unspecified = "#E8A33D"), guide = "none") +
+      scale_fill_manual(values = c(Haemorrhagic = "#F4B6B0",
+                                   Ischaemic = "#A7C7E7",
+                                   Unspecified = "#F6D8A8"), guide = "none") +
       scale_y_continuous(expand = expansion(mult = c(0, 0.14))) +
       labs(
-        title = paste0("Stroke episodes by subtype: ", row$comuna_display[1]),
+        title = fig_title(paste0("Stroke episodes by subtype: ", row$comuna_display[1])),
         x = NULL, y = "Number of episodes"
       ) +
       theme_minimal(base_size = 10) +
@@ -404,7 +487,7 @@ if (!file.exists(discharges_path)) {
     fname <- sprintf("figureS%d_subtype_%s.%s", i,
                      tolower(gsub(" ", "_", key)), fig_ext)
     out <- cfg_path(cfg, "figures", fname)
-    ggsave(out, p, width = 5.4, height = 4.2, dpi = as.integer(cfg$reporting$figure_dpi), bg = "white")
+    save_figure(out, p, width = 5.4, height = 4.2)
     log_info("Wrote ", basename(out), " (",
              sum(sub$episodes), " episodes: ",
              paste(sprintf("%s %d", sub$subtype, sub$episodes), collapse = ", "), ")")
@@ -477,6 +560,51 @@ if (file.exists(flow_path)) {
     align = "llp{7cm}"
   )
   log_info("Wrote record_flow.tex")
+}
+
+# -----------------------------------------------------------------------------
+# 9.7  Unspecified coding and dependence on the public health system
+#
+# For every municipality with at least reporting$min_episodes_specificity
+# principal-diagnosis stroke episodes, the share coded as unspecified (I64) is
+# set against each municipal indicator with a Spearman rank correlation. The
+# manuscript sentence on public health system coverage is read from this file.
+# -----------------------------------------------------------------------------
+
+muni_path <- cfg_path(cfg, "tables", "episodes_by_municipality.csv")
+if (file.exists(muni_path) && file.exists(ind_path)) {
+  min_ep <- as.integer(cfg$reporting$min_episodes_specificity %||% 50L)
+  bm <- read_csv_utf8(muni_path)
+  bm <- bm[bm$episodes_principal >= min_ep, ]
+  bm$unspecified_share_pct <- round(100 * bm$unspecified / bm$episodes_principal, 2)
+
+  ind_all <- db_get(con, sprintf("
+    SELECT COMUNA_KEY, indicator, value_pct, source
+    FROM read_parquet('%s')
+  ", sql_path(ind_path)))
+
+  rows <- lapply(split(ind_all, ind_all$indicator), function(d) {
+    m <- merge(bm[, c("COMUNA_KEY", "unspecified_share_pct")],
+               d[, c("COMUNA_KEY", "value_pct")], by = "COMUNA_KEY")
+    m <- m[stats::complete.cases(m), ]
+    if (nrow(m) < 10L) return(NULL)
+    ct <- suppressWarnings(stats::cor.test(m$unspecified_share_pct, m$value_pct,
+                                           method = "spearman"))
+    data.frame(indicator = d$indicator[1], source = d$source[1],
+               n_municipalities = nrow(m),
+               spearman_rho = round(unname(ct$estimate), 4),
+               p_value = signif(ct$p.value, 3), stringsAsFactors = FALSE)
+  })
+  spec <- do.call(rbind, rows)
+  spec <- spec[order(-abs(spec$spearman_rho)), ]
+  rownames(spec) <- NULL
+  write_csv_utf8(spec, cfg_path(cfg, "tables", "unspecified_share_vs_indicators.csv"))
+  write_csv_utf8(bm[order(-bm$unspecified_share_pct),
+                    c("COMUNA_KEY", "comuna_display", "episodes_principal",
+                      "unspecified", "unspecified_share_pct")],
+                 cfg_path(cfg, "tables", "unspecified_share_by_municipality.csv"))
+  log_info("Unspecified share against ", nrow(spec), " indicators in ",
+           nrow(bm), " municipalities with at least ", min_ep, " episodes")
 }
 
 db_close(con)

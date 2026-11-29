@@ -1,0 +1,17 @@
+[23:09:12] ==============================================================================
+[23:09:12] Step: 02_clean_and_derive
+[23:09:12] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[23:09:12] Case definition mode: manuscript
+[23:09:12] Started: 2026-11-28 23:09:12
+[23:09:12] ==============================================================================
+[23:09:14] Columns: 129 payload + 2 identity
+[23:09:14] Counting records affected by each cleaning rule (single pass)
+[23:09:16]   ingested            : 5 808 536
+[23:09:16]   empty rows          : 0
+[23:09:16]   discharge < admission: 12
+[23:09:16] Writing grd_clean.parquet (filter + deduplicate + derive)
+[23:13:22]   after filters : 5 808 524
+[23:13:22]   duplicates    : 3 818
+[23:13:22]   final records : 5 804 706
+[23:13:23] Derived variables: median age 44, median length of stay 3, female share 0.5883
+[23:13:23] Finished '02_clean_and_derive' in 4.18 minutes

@@ -1,0 +1,28 @@
+[23:15:12] ==============================================================================
+[23:15:12] Step: 03_define_outcomes
+[23:15:12] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[23:15:12] Case definition mode: manuscript
+[23:15:12] Started: 2026-11-28 23:15:12
+[23:15:12] ==============================================================================
+[23:15:13] Discharges available: 5 804 706
+[23:15:13] Unpivoting 65 code columns into a long table
+[23:15:42] code_long.parquet: 76 908 488 rows
+[23:15:43]   DIAG1: 5 793 311 rows, 9711 distinct codes
+[23:15:43]   DIAG2_35: 24 798 992 rows, 17376 distinct codes
+[23:15:43]   PROC: 46 316 185 rows, 3800 distinct codes
+[23:15:43] Case definition mode 'manuscript':
+[23:15:43]   ischaemic    : ^I63
+[23:15:43]   haemorrhagic : ^I61
+[23:15:43]   unspecified  : ^I64
+[23:15:43] Writing discharges.parquet
+[23:16:00]   D1_ACV_GENERAL: 91 096 cases / 5 713 610 controls
+[23:16:00]   D2_ACV_GENERAL: 19 025 cases / 5 785 681 controls
+[23:16:00]   D1_ACV_HEMORRAGICO: 17 296 cases / 5 787 410 controls
+[23:16:00]   D2_ACV_HEMORRAGICO: 6 219 cases / 5 798 487 controls
+[23:16:00]   D1_ACV_ISQUEMICO: 71 666 cases / 5 733 040 controls
+[23:16:00]   D2_ACV_ISQUEMICO: 12 194 cases / 5 792 512 controls
+[23:16:00]   D1_ACV_NOESPECIFICADO: 2 134 cases / 5 802 572 controls
+[23:16:00]   D2_ACV_NOESPECIFICADO: 1 148 cases / 5 803 558 controls
+[23:16:00]   D1_HEM_VS_ISQ: 71 666 cases / 17 296 controls / 5 715 744 not comparable
+[23:16:00]   D2_HEM_VS_ISQ: 11 684 cases / 5 709 controls / 5 787 313 not comparable
+[23:16:00] Finished '03_define_outcomes' in 0.79 minutes

@@ -1,0 +1,110 @@
+[22:59:54] ==============================================================================
+[22:59:54] Step: 01_ingest_grd
+[22:59:54] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[22:59:54] Case definition mode: manuscript
+[22:59:54] Started: 2026-11-28 22:59:54
+[22:59:54] ==============================================================================
+[22:59:54] Reading GRD_PUBLICO_2019.txt (0.53 GB)
+[23:00:26]   encoding UTF-8: 129 columns, 1 151 475 data lines, 0 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:01:30]   FECHA_NACIMIENTO: 1151459 YYYY-MM-DD, 0 DD-MM-YYYY, 16 unparsed
+[23:01:30]   FECHA_INGRESO: 1151456 YYYY-MM-DD, 0 DD-MM-YYYY, 19 unparsed
+[23:01:30]   FECHAALTA: 1151457 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHATRASLADO1: 166344 YYYY-MM-DD, 0 DD-MM-YYYY, 18 unparsed
+[23:01:30]   FECHATRASLADO2: 53691 YYYY-MM-DD, 0 DD-MM-YYYY, 8 unparsed
+[23:01:30]   FECHATRASLADO3: 16231 YYYY-MM-DD, 0 DD-MM-YYYY, 1 unparsed
+[23:01:30]   FECHATRASLADO4: 5638 YYYY-MM-DD, 0 DD-MM-YYYY, 1 unparsed
+[23:01:30]   FECHATRASLADO5: 1920 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHATRASLADO6: 836 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHATRASLADO7: 412 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHATRASLADO8: 223 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHATRASLADO9: 127 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   FECHAINTERV1: 589190 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:01:30]   placeholder text removed from code fields: 22668
+[23:01:36]   wrote grd_2019.parquet: 1 151 475 rows x 131 columns
+[23:01:37] Reading GRD_PUBLICO_2020.txt (0.37 GB)
+[23:01:57]   encoding UTF-8: 129 columns, 781 912 data lines, 0 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:02:39]   FECHA_NACIMIENTO: 781911 YYYY-MM-DD, 0 DD-MM-YYYY, 1 unparsed
+[23:02:39]   FECHA_INGRESO: 781912 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHAALTA: 781912 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO1: 164312 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO2: 57774 YYYY-MM-DD, 0 DD-MM-YYYY, 1 unparsed
+[23:02:39]   FECHATRASLADO3: 18991 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO4: 6544 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO5: 2362 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO6: 1065 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO7: 497 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO8: 258 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHATRASLADO9: 150 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   FECHAINTERV1: 396057 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:02:39]   placeholder text removed from code fields: 6266
+[23:02:44]   wrote grd_2020.parquet: 781 912 rows x 131 columns
+[23:02:44] Reading GRD_PUBLICO_2021.txt (0.4 GB)
+[23:03:06]   encoding UTF-8-BOM: 129 columns, 816 909 data lines, 0 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:03:52]   FECHA_NACIMIENTO: 816909 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHA_INGRESO: 816909 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHAALTA: 816909 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO1: 168272 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO2: 58160 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO3: 19222 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO4: 7264 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO5: 2549 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO6: 1093 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO7: 553 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO8: 295 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHATRASLADO9: 169 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   FECHAINTERV1: 406876 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:03:52]   placeholder text removed from code fields: 6821
+[23:03:57]   wrote grd_2021.parquet: 816 909 rows x 131 columns
+[23:03:57] Reading GRD_PUBLICO_EXTERNO_2022.txt (0.89 GB)
+[23:04:21]   encoding UTF-16LE: 129 columns, 932 840 data lines, 1 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:05:11]   FECHA_NACIMIENTO: 932833 YYYY-MM-DD, 0 DD-MM-YYYY, 7 unparsed
+[23:05:11]   FECHA_INGRESO: 932840 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHAALTA: 932840 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO1: 161972 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO2: 51546 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO3: 15790 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO4: 5740 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO5: 2164 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO6: 1036 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO7: 517 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO8: 297 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHATRASLADO9: 171 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   FECHAINTERV1: 465237 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:05:11]   placeholder text removed from code fields: 26559
+[23:05:16]   wrote grd_2022.parquet: 932 840 rows x 131 columns
+[23:05:17] Reading GRD_PUBLICO_2023.txt (1 GB)
+[23:05:44]   encoding UTF-16LE: 129 columns, 1 039 587 data lines, 0 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:06:42]   FECHA_NACIMIENTO: 1039577 YYYY-MM-DD, 0 DD-MM-YYYY, 10 unparsed
+[23:06:42]   FECHA_INGRESO: 0 YYYY-MM-DD, 1039587 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHAALTA: 0 YYYY-MM-DD, 1039587 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO1: 0 YYYY-MM-DD, 166839 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO2: 0 YYYY-MM-DD, 55092 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO3: 0 YYYY-MM-DD, 16253 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO4: 0 YYYY-MM-DD, 5820 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO5: 0 YYYY-MM-DD, 2279 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO6: 0 YYYY-MM-DD, 1021 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO7: 0 YYYY-MM-DD, 513 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO8: 0 YYYY-MM-DD, 302 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHATRASLADO9: 0 YYYY-MM-DD, 179 DD-MM-YYYY, 0 unparsed
+[23:06:42]   FECHAINTERV1: 0 YYYY-MM-DD, 528813 DD-MM-YYYY, 0 unparsed
+[23:06:42]   placeholder text removed from code fields: 9728
+[23:06:47]   wrote grd_2023.parquet: 1 039 587 rows x 131 columns
+[23:06:49] Reading GRD_PUBLICO_2024.txt (0.53 GB)
+[23:07:17]   encoding CP1252: 129 columns, 1 085 813 data lines, 0 repaired (extra '|' in HOSPPROCEDENCIA), 0 dropped
+[23:08:14]   FECHA_NACIMIENTO: 1085810 YYYY-MM-DD, 0 DD-MM-YYYY, 3 unparsed
+[23:08:14]   FECHA_INGRESO: 1085761 YYYY-MM-DD, 0 DD-MM-YYYY, 52 unparsed
+[23:08:14]   FECHAALTA: 1085813 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO1: 173260 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO2: 57094 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO3: 17130 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO4: 6341 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO5: 2476 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO6: 1149 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO7: 581 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO8: 318 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHATRASLADO9: 177 YYYY-MM-DD, 0 DD-MM-YYYY, 0 unparsed
+[23:08:14]   FECHAINTERV1: 528824 YYYY-MM-DD, 0 DD-MM-YYYY, 19669 unparsed
+[23:08:14]   placeholder text removed from code fields: 11366
+[23:08:20]   wrote grd_2024.parquet: 1 085 813 rows x 131 columns
+[23:08:21] Total rows ingested: 5 808 536
+[23:08:21] Finished '01_ingest_grd' in 8.44 minutes
