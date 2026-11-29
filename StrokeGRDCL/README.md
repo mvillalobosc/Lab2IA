@@ -34,7 +34,7 @@ StrokeGRDCL/                       stroke-drg-chile en config.yml y CITATION.cff
 ├── LICENSE                        licencia MIT del código
 ├── CITATION.cff                   metadatos de cita
 ├── config.yml                     todas las rutas, umbrales y parámetros
-├── run_all.R                      ordena los nueve pasos en R
+├── run_all.R                      ordena los diez pasos en R
 ├── R/                             ver R/README.md
 │   ├── utils.R                    configuración, registro, DuckDB, métricas
 │   ├── lib_learners.R             los tres modelos detrás de una sola interfaz
@@ -47,6 +47,7 @@ StrokeGRDCL/                       stroke-drg-chile en config.yml y CITATION.cff
 │   ├── 07_select_features.R       remuestreo y selección multimodelo
 │   ├── 08_consensus.R             índice de consenso, Lasso final, valores SHAP
 │   ├── 09_tables_and_figures.R    tablas del manuscrito y todas las figuras
+│   ├── 10_validate_reserved.R     evaluación de los modelos finales en el subconjunto reservado
 │   ├── lib_hypervolume.R          indicador de hipervolumen
 │   └── lib_shap.R                 valores SHAP exactos y sus figuras
 ├── data/                          sin datos versionados, ver data/README.md
@@ -88,7 +89,7 @@ variable de entorno `STROKE_DRG_CONFIG`).
 
 ```bash
 Rscript run_all.R --list          # muestra los pasos
-Rscript run_all.R                 # el pipeline completo, pasos 1 a 9
+Rscript run_all.R                 # el pipeline completo, pasos 1 a 10
 ```
 
 o paso a paso, que es lo recomendable la primera vez:
@@ -98,6 +99,7 @@ Rscript run_all.R --to 6          # de la ingesta a la matriz de modelos
 Rscript R/07_select_features.R    # selección, el paso largo
 Rscript R/08_consensus.R          # consenso, Lasso final, valores SHAP
 Rscript R/09_tables_and_figures.R # hipervolumen, tablas, todas las figuras
+Rscript R/10_validate_reserved.R  # sensibilidad, especificidad y AUC en el 30 % reservado
 ```
 
 `run_all.R` también acepta `--from N`, `--to N` y `--only N`. Se detiene en el
@@ -222,7 +224,7 @@ fechas DD-MM-AAAA en 2023 y Windows-1252.
 
 | Componente | Prueba | Resultado |
 |---|---|---|
-| pipeline completo | `Rscript run_all.R` con los nueve pasos sobre 72 090 egresos sintéticos | corre de principio a fin |
+| pipeline completo | `Rscript run_all.R` con los diez pasos sobre 72 090 egresos sintéticos | corre de principio a fin |
 | lectura de los archivos | codificación detectada en cada año, líneas con un `|` dentro de `HOSPPROCEDENCIA` y fechas DD-MM-AAAA | las 1 459 líneas largas se reparan sin desplazar columnas y las fechas de 2023 se leen todas |
 | edad y días de estada | contra un cálculo independiente en R sobre los 72 000 registros que quedan tras la limpieza | 0 diferencias |
 | definición de caso | conteos de ACV en diagnóstico principal contra los casos plantados | idénticos (381 hemorrágicos, 1 317 isquémicos, 431 no especificados) |
@@ -360,6 +362,7 @@ StrokeGRDCL/                       stroke-drg-chile in config.yml and CITATION.c
 │   ├── 07_select_features.R       resampling and multimodel selection
 │   ├── 08_consensus.R             consensus index, final Lasso, SHAP values
 │   ├── 09_tables_and_figures.R    manuscript tables and all figures
+│   ├── 10_validate_reserved.R     evaluation of the final models in the reserved subset
 │   ├── lib_hypervolume.R          hypervolume indicator
 │   └── lib_shap.R                 exact SHAP values and the SHAP figures
 ├── data/                          no data committed, see data/README.md
@@ -401,7 +404,7 @@ folder, not that one) and download the six yearly files into it. See
 
 ```bash
 Rscript run_all.R --list          # what the steps are
-Rscript run_all.R                 # the whole pipeline, steps 1 to 9
+Rscript run_all.R                 # the whole pipeline, steps 1 to 10
 ```
 
 or step by step, which is what you want the first time:
@@ -411,6 +414,7 @@ Rscript run_all.R --to 6          # ingestion through model matrix
 Rscript R/07_select_features.R    # selection, the long step
 Rscript R/08_consensus.R          # consensus, final Lasso, SHAP values
 Rscript R/09_tables_and_figures.R # hypervolume, tables, all figures
+Rscript R/10_validate_reserved.R  # sensitivity, specificity and AUC in the reserved 30%
 ```
 
 `run_all.R` also accepts `--from N`, `--to N` and `--only N`. It stops at the
@@ -534,7 +538,7 @@ DD-MM-YYYY dates in 2023, and Windows-1252.
 
 | Component | Check | Result |
 |---|---|---|
-| whole pipeline | `Rscript run_all.R` with the nine steps on 72 090 synthetic discharges | runs from start to end |
+| whole pipeline | `Rscript run_all.R` with the ten steps on 72 090 synthetic discharges | runs from start to end |
 | file reading | encoding detected per year, lines with a `|` inside `HOSPPROCEDENCIA`, and DD-MM-YYYY dates | the 1 459 long lines are repaired without shifting columns and every 2023 date is read |
 | age and length of stay | against an independent computation in R on the 72 000 records left after cleaning | 0 differences |
 | case definition | stroke counts in the principal diagnosis against the planted cases | identical (381 haemorrhagic, 1 317 ischaemic, 431 unspecified) |

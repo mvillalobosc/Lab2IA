@@ -25,7 +25,7 @@
 source("R/utils.R")
 
 STEPS <- data.frame(
-  number = 1:9,
+  number = 1:10,
   script = c(
     "R/01_ingest_grd.R",
     "R/02_clean_and_derive.R",
@@ -35,7 +35,8 @@ STEPS <- data.frame(
     "R/06_build_model_matrix.R",
     "R/07_select_features.R",
     "R/08_consensus.R",
-    "R/09_tables_and_figures.R"
+    "R/09_tables_and_figures.R",
+    "R/10_validate_reserved.R"
   ),
   description = c(
     "read the yearly DRG files into parquet",
@@ -46,9 +47,10 @@ STEPS <- data.frame(
     "build the model matrix",
     "balanced resampling and multimodel selection",
     "consensus index, final Lasso and SHAP values",
-    "hypervolume, manuscript tables and all figures"
+    "hypervolume, manuscript tables and all figures",
+    "evaluation of the final models in the reserved subset"
   ),
-  optional = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE),
+  optional = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE),
   stringsAsFactors = FALSE
 )
 
@@ -76,7 +78,7 @@ if ("--list" %in% args) {
 
 only <- get_arg("--only")
 from <- if (!is.na(only)) only else get_arg("--from", 1L)
-to <- if (!is.na(only)) only else get_arg("--to", 9L)
+to <- if (!is.na(only)) only else get_arg("--to", 10L)
 
 selected <- STEPS[STEPS$number >= from & STEPS$number <= to, ]
 if (nrow(selected) == 0L) {

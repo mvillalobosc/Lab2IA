@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta tiene los nueve pasos del pipeline y las cuatro bibliotecas que
+Esta carpeta tiene los diez pasos del pipeline y las cuatro bibliotecas que
 comparten. El README del proyecto ([`../README.md`](../README.md)) explica el
 método y la configuración.
 
