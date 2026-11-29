@@ -1,12 +1,12 @@
-[02:43:22] ==============================================================================
-[02:43:22] Step: 04_municipal_indicators
-[02:43:22] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
-[02:43:22] Case definition mode: manuscript
-[02:43:22] Started: 2026-11-29 02:43:22
-[02:43:22] ==============================================================================
-[02:43:23] External file: 7837 rows, 347 comunas, 23 indicators
-[02:43:23] Comunas in the discharge data: 347
-[02:43:23] Matching: 342 exact, 4 by Levenshtein distance, 1 unmatched
-[02:43:23] WARNING: 1 comunas without indicators, covering 0.02% of discharges. Largest: DESCONOCIDO
-[02:43:23] Wrote municipal_indicators.parquet: 7825 comuna-indicator rows
-[02:43:23] Finished '04_municipal_indicators' in 0.01 minutes
+[18:45:16] ==============================================================================
+[18:45:16] Step: 04_municipal_indicators
+[18:45:16] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[18:45:16] Case definition mode: manuscript
+[18:45:16] Started: 2026-11-29 18:45:16
+[18:45:16] ==============================================================================
+[18:45:17] External file: 7837 rows, 346 comunas, 23 indicators
+[18:45:17] Comunas in the discharge data: 347
+[18:45:17] Matching: 342 exact, 4 by Levenshtein distance, 1 unmatched
+[18:45:17] WARNING: 1 comunas without indicators, covering 0.02% of discharges. Largest: DESCONOCIDO
+[18:45:17] Wrote municipal_indicators.parquet: 7837 comuna-indicator rows
+[18:45:17] Finished '04_municipal_indicators' in 0.02 minutes

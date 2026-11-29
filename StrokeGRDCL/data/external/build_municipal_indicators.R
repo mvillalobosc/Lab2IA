@@ -63,6 +63,11 @@ censo_map <- c(
 stopifnot(all(names(casen_map) %in% names(casen)),
           all(names(censo_map) %in% names(censo)))
 
+# The Census spells one comuna differently from CASEN and from the discharge
+# records (Paihuano and Paiguano). Without this line its Census indicators and
+# its population stay under a name that no discharge carries.
+censo$comuna_nombre[censo$comuna_nombre %in% "Paihuano"] <- "Paiguano"
+
 tidy <- function(d, name_col, map, scale, source) {
   do.call(rbind, lapply(names(map), function(cl) {
     data.frame(comuna = as.character(d[[name_col]]),
