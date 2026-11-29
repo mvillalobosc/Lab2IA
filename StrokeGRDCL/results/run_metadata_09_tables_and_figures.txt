@@ -1,5 +1,5 @@
 step: 09_tables_and_figures
-timestamp: 2026-11-29 02:43:34 -03
+timestamp: 2026-11-29 06:02:23 -03
 R version: R version 4.4.3 (2025-02-28)
 platform: x86_64-conda-linux-gnu
 case_definition_mode: manuscript

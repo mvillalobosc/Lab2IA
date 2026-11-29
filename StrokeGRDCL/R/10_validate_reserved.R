@@ -30,6 +30,7 @@
 # =============================================================================
 
 source("R/utils.R")
+source("R/lib_final_model.R")
 
 cfg <- load_config()
 log_start(cfg, "10_validate_reserved")
@@ -53,64 +54,15 @@ for (i in seq_len(nrow(scen))) {
     next
   }
   cf <- read_csv_utf8(coef_path)
-  intercept <- cf$coefficient[cf$feature == "(Intercept)"]
-  cf <- cf[cf$feature != "(Intercept)" & cf$coefficient != 0, ]
+  res <- evaluate_linear_reserved(con, outcome, cf)
 
-  lp <- paste(c(sprintf("%.15g", intercept),
-                sprintf("(%.15g) * CAST(%s AS DOUBLE)", cf$coefficient, sql_id(cf$feature))),
-              collapse = " + ")
-  complete <- paste(sprintf("%s IS NOT NULL", sql_id(cf$feature)), collapse = " AND ")
-
-  res <- db_get(con, sprintf("
-    WITH scored AS (
-      SELECT CAST(%s AS INTEGER) AS Y, %s AS LP
-      FROM model_matrix
-      WHERE SPLIT = 'reserved' AND %s IS NOT NULL AND %s
-    ),
-    ranked AS (
-      SELECT Y, LP, RANK() OVER (ORDER BY LP) AS R_MIN, COUNT(*) OVER (PARTITION BY LP) AS TIES
-      FROM scored
-    )
-    SELECT
-      SUM(CASE WHEN Y = 1 THEN 1 ELSE 0 END)              AS n_cases,
-      SUM(CASE WHEN Y = 0 THEN 1 ELSE 0 END)              AS n_controls,
-      SUM(CASE WHEN Y = 1 AND LP > 0 THEN 1 ELSE 0 END)   AS tp,
-      SUM(CASE WHEN Y = 1 AND LP <= 0 THEN 1 ELSE 0 END)  AS fn,
-      SUM(CASE WHEN Y = 0 AND LP > 0 THEN 1 ELSE 0 END)   AS fp,
-      SUM(CASE WHEN Y = 0 AND LP <= 0 THEN 1 ELSE 0 END)  AS tn,
-      SUM(CASE WHEN Y = 1 THEN R_MIN + (TIES - 1) / 2.0 ELSE 0 END) AS rank_sum_cases
-    FROM ranked
-  ", sql_id(outcome), lp, sql_id(outcome), complete))
-
-  # Cases of the scenario in the whole reserved subset, before leaving out the
-  # records with a missing value in a feature of the model.
-  n_reserved_cases <- as.numeric(db_scalar(con, sprintf("
-    SELECT SUM(CASE WHEN CAST(%s AS INTEGER) = 1 THEN 1 ELSE 0 END)
-    FROM model_matrix WHERE SPLIT = 'reserved' AND %s IS NOT NULL
-  ", sql_id(outcome), sql_id(outcome))))
-
-  n1 <- as.numeric(res$n_cases); n0 <- as.numeric(res$n_controls)
-  tp <- as.numeric(res$tp); fn <- as.numeric(res$fn)
-  fp <- as.numeric(res$fp); tn <- as.numeric(res$tn)
-  sens <- tp / (tp + fn)
-  spec <- tn / (tn + fp)
-  prec <- tp / (tp + fp)
-  auc <- (as.numeric(res$rank_sum_cases) - n1 * (n1 + 1) / 2) / (n1 * n0)
-
-  out[[outcome]] <- data.frame(
-    scenario = outcome, label = scen$label[i],
-    n_features = nrow(cf), n_reserved_cases = n_reserved_cases,
-    n_cases = n1, n_controls = n0,
-    tp = tp, fn = fn, fp = fp, tn = tn,
-    sensitivity = round(sens, 4), specificity = round(spec, 4),
-    precision = round(prec, 4),
-    balanced_precision = round(sens / (sens + 1 - spec), 4),
-    f1 = round(2 * prec * sens / (prec + sens), 4),
-    auc = round(auc, 4), stringsAsFactors = FALSE
+  out[[outcome]] <- cbind(
+    data.frame(scenario = outcome, label = scen$label[i], stringsAsFactors = FALSE),
+    res
   )
-  log_info("  ", outcome, ": ", format(n1, big.mark = " "), " cases / ",
-           format(n0, big.mark = " "), " controls | sensitivity ", round(sens, 4),
-           " | specificity ", round(spec, 4), " | AUC ", round(auc, 4))
+  log_info("  ", outcome, ": ", format(res$n_cases, big.mark = " "), " cases / ",
+           format(res$n_controls, big.mark = " "), " controls | sensitivity ", res$sensitivity,
+           " | specificity ", res$specificity, " | AUC ", res$auc)
 }
 
 if (length(out) > 0L) {

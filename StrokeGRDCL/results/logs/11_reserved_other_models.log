@@ -1,0 +1,14 @@
+[07:17:53] ==============================================================================
+[07:17:53] Step: 11_reserved_other_models
+[07:17:53] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[07:17:53] Case definition mode: manuscript
+[07:17:53] Started: 2026-11-29 07:17:53
+[07:17:53] ==============================================================================
+[07:17:54] ------------------------------------------------------------------------------
+[07:17:54] Scenario 1/1: D1_HEM_VS_ISQ
+[07:17:55]   fitting sample: 5000 cases / 5000 controls, 30 consensus features
+[07:18:15]   reserved subset: 21 601 cases / 5 103 controls in 26 576 combinations of feature values
+[07:18:15]   random_forest: sensitivity 0.7377 | specificity 0.7729 | AUC 0.8341 (0.2 min)
+[07:18:15]   knn: sensitivity 0.7458 | specificity 0.7151 | AUC 0.8024 (0.1 min)
+[07:18:15] Wrote reserved_validation_models.csv with 18 rows across 9 scenarios
+[07:18:15] Finished '11_reserved_other_models' in 0.36 minutes

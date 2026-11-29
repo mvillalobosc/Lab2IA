@@ -415,7 +415,7 @@ if (!file.exists(discharges_path)) {
     FROM read_parquet('%s')
     WHERE COMUNA_KEY IS NOT NULL AND COMUNA_KEY <> ''
     GROUP BY COMUNA_KEY
-    ORDER BY episodes_principal DESC
+    ORDER BY episodes_principal DESC, COMUNA_KEY
   ", sql_path(discharges_path)))
 
   # Records with a stroke code in both positions. The two hierarchies are not
@@ -615,10 +615,12 @@ if (file.exists(muni_path) && file.exists(ind_path)) {
                p_value = signif(ct$p.value, 3), stringsAsFactors = FALSE)
   })
   spec <- do.call(rbind, rows)
-  spec <- spec[order(-abs(spec$spearman_rho)), ]
+  # Ties are broken by name, byte by byte, so the order of the rows does not
+  # change between runs or between locales.
+  spec <- spec[order(-abs(spec$spearman_rho), spec$indicator, method = "radix"), ]
   rownames(spec) <- NULL
   write_csv_utf8(spec, cfg_path(cfg, "tables", "unspecified_share_vs_indicators.csv"))
-  write_csv_utf8(bm[order(-bm$unspecified_share_pct),
+  write_csv_utf8(bm[order(-bm$unspecified_share_pct, bm$COMUNA_KEY, method = "radix"),
                     c("COMUNA_KEY", "comuna_display", "episodes_principal",
                       "unspecified", "unspecified_share_pct")],
                  cfg_path(cfg, "tables", "unspecified_share_by_municipality.csv"))

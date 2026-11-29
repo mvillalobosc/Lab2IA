@@ -1,18 +1,18 @@
-[02:12:51] ==============================================================================
-[02:12:51] Step: 08_consensus
-[02:12:51] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
-[02:12:51] Case definition mode: manuscript
-[02:12:51] Started: 2026-11-29 02:12:51
-[02:12:51] ==============================================================================
-[02:12:52] ------------------------------------------------------------------------------
-[02:12:52] Scenario 1/1: D2_ACV_NOESPECIFICADO
-[02:12:52]   models with selection output: knn, lasso, random_forest
-[02:12:52]   top 30 consensus features, index from 1 down to 0.297
-[02:12:52]   first five: PROC_87_03, EDAD, DIAG2_35_I10, PROC_93_18, DURACION_HOSPITAL
-[02:12:55]   105 record(s) with a missing value in a retained feature left out of the final fit
-[02:12:57]   final fit on 1 000 513 records (820 cases / 999 693 controls), 30 features
-[02:16:48]   lambda (lambda.1se) = 0.01673, non-zero coefficients: 19/30
-[02:16:48]   SHAP on 5000 records, base value -1.1082, additivity error 1.8e-15
-[02:16:48]   top five by mean |SHAP|: EDAD, PROC_87_03, DIAG2_35_I10, SEXO_BINARIO, DURACION_HOSPITAL
-[02:16:48] Combined consensus table: 270 rows across 9 scenarios
-[02:16:48] Finished '08_consensus' in 3.95 minutes
+[05:53:43] ==============================================================================
+[05:53:43] Step: 08_consensus
+[05:53:43] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[05:53:43] Case definition mode: manuscript
+[05:53:43] Started: 2026-11-29 05:53:43
+[05:53:43] ==============================================================================
+[05:53:44] ------------------------------------------------------------------------------
+[05:53:44] Scenario 1/1: D1_ACV_GENERAL
+[05:53:44]   models with selection output: knn, lasso, random_forest
+[05:53:44]   top 30 consensus features, index from 1 down to 0.246
+[05:53:44]   first five: PROC_87_03, EDAD, DIAG2_35_I10, PROC_89_13, PROC_88_41
+[05:53:51]   106 record(s) with a missing value in a retained feature left out of the final fit
+[05:53:53]   final fit on 1 047 966 records (63 765 cases / 984 201 controls), 30 features
+[06:00:17]   lambda (lambda.1se) = 0.001472, non-zero coefficients: 27/30
+[06:00:18]   SHAP on 5000 records, base value -3.0215, additivity error 4.4e-15
+[06:00:18]   top five by mean |SHAP|: PROC_87_03, EDAD, PROC_99_21, DIAG2_35_I10, PROC_89_13
+[06:00:18] Combined consensus table: 270 rows across 9 scenarios
+[06:00:18] Finished '08_consensus' in 6.58 minutes

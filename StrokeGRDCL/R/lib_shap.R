@@ -104,7 +104,7 @@ shap_summary <- function(phi, X, beta, background) {
     stringsAsFactors = FALSE
   )
   out$is_binary <- out$n_distinct_values <= 2L
-  out <- out[order(-out$mean_abs_shap, out$feature), ]
+  out <- out[order(-out$mean_abs_shap, out$feature, method = "radix"), ]
   out$rank <- seq_len(nrow(out))
   rownames(out) <- NULL
   out

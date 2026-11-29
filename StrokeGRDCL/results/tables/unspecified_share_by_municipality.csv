@@ -50,20 +50,20 @@
 "PARRAL","Parral",382,15,3.93
 "SANTA MARIA","Santa María",103,4,3.88
 "ISLA DE MAIPO","Isla de Maipo",80,3,3.75
-"TOME","Tomé",353,13,3.68
 "REQUINOA","Requínoa",163,6,3.68
+"TOME","Tomé",353,13,3.68
 "LO ESPEJO","Lo Espejo",577,21,3.64
 "MULCHEN","Mulchén",165,6,3.64
 "LA SERENA","La Serena",1162,42,3.61
-"LLAILLAY","Llaillay",168,6,3.57
 "CATEMU","Catemu",112,4,3.57
+"LLAILLAY","Llaillay",168,6,3.57
 "SAN PEDRO DE LA PAZ","San Pedro de La paz",738,26,3.52
 "CORONEL","Coronel",882,31,3.51
 "LLANQUIHUE","Llanquihue",144,5,3.47
 "LAS CONDES","Las Condes",323,11,3.41
 "CAUQUENES","Cauquenes",180,6,3.33
-"RANCAGUA","Rancagua",1689,56,3.32
 "CURANILAHUE","Curanilahue",331,11,3.32
+"RANCAGUA","Rancagua",1689,56,3.32
 "NACIMIENTO","Nacimiento",91,3,3.3
 "MEJILLONES","Mejillones",61,2,3.28
 "CALERA DE TANGO","Calera de Tango",63,2,3.17
@@ -78,17 +78,17 @@
 "PEMUCO","Pemuco",70,2,2.86
 "HUALQUI","Hualqui",178,5,2.81
 "EL BOSQUE","El Bosque",1000,28,2.8
-"SANTA BARBARA","Santa Bárbara",72,2,2.78
 "CANETE","Cañete",72,2,2.78
+"SANTA BARBARA","Santa Bárbara",72,2,2.78
 "MACUL","Macul",650,18,2.77
-"LOS MUERMOS","Los Muermos",146,4,2.74
 "ERCILLA","Ercilla",73,2,2.74
-"RETIRO","Retiro",189,5,2.65
+"LOS MUERMOS","Los Muermos",146,4,2.74
 "CALERA","Calera",113,3,2.65
+"RETIRO","Retiro",189,5,2.65
 "FREIRE","Freire",115,3,2.61
 "OLIVAR","Olivar",77,2,2.6
-"TEMUCO","Temuco",928,24,2.59
 "QUILLOTA","Quillota",347,9,2.59
+"TEMUCO","Temuco",928,24,2.59
 "QUILLON","Quillón",117,3,2.56
 "SAN RAFAEL","San Rafael",79,2,2.53
 "CARTAGENA","Cartagena",161,4,2.48
@@ -110,20 +110,20 @@
 "PUTAENDO","Putaendo",157,3,1.91
 "RIO NEGRO","Río Negro",158,3,1.9
 "MARIA PINTO","María Pinto",53,1,1.89
-"POZO ALMONTE","Pozo Almonte",54,1,1.85
-"LONQUIMAY","Lonquimay",54,1,1.85
-"QUILLECO","Quilleco",54,1,1.85
 "ARAUCO","Arauco",54,1,1.85
+"LONQUIMAY","Lonquimay",54,1,1.85
+"POZO ALMONTE","Pozo Almonte",54,1,1.85
+"QUILLECO","Quilleco",54,1,1.85
 "ANGOL","Angol",545,10,1.83
 "TALAGANTE","Talagante",167,3,1.8
-"VALPARAISO","Valparaíso",2346,42,1.79
 "LAGO RANCO","Lago Ranco",56,1,1.79
+"VALPARAISO","Valparaíso",2346,42,1.79
 "SAN VICENTE","San Vicente",116,2,1.72
 "SANTIAGO","Santiago",1522,26,1.71
 "LOS ANDES","Los Andes",296,5,1.69
-"SAN FERNANDO","San Fernando",653,11,1.68
 "LIMACHE","Limache",119,2,1.68
 "PUYEHUE","Puyehue",119,2,1.68
+"SAN FERNANDO","San Fernando",653,11,1.68
 "COIHUECO","Coihueco",241,4,1.66
 "LONGAVI","Longaví",182,3,1.65
 "CHILLAN","Chillán",2075,34,1.64
@@ -147,9 +147,9 @@
 "CASTRO","Castro",311,4,1.29
 "OSORNO","Osorno",1573,20,1.27
 "QUINTA NORMAL","Quinta Normal",714,9,1.26
+"ANCUD","Ancud",80,1,1.25
 "CERRO NAVIA","Cerro Navia",1037,13,1.25
 "MAULE","Maule",240,3,1.25
-"ANCUD","Ancud",80,1,1.25
 "MOSTAZAL","Mostazal",162,2,1.23
 "ANTOFAGASTA","Antofagasta",1484,18,1.21
 "SAN ANTONIO","San Antonio",828,10,1.21
@@ -164,13 +164,13 @@
 "CASABLANCA","Casablanca",197,2,1.02
 "PUERTO OCTAY","Puerto Octay",98,1,1.02
 "QUINTERO","Quintero",99,1,1.01
-"PUERTO MONTT","Puerto Montt",1598,16,1
-"LA GRANJA","La Granja",697,7,1
 "FRESIA","Fresia",100,1,1
+"LA GRANJA","La Granja",697,7,1
+"PUERTO MONTT","Puerto Montt",1598,16,1
 "CALAMA","Calama",506,5,0.99
 "QUILICURA","Quilicura",522,5,0.96
-"PUENTE ALTO","Puente Alto",2848,27,0.95
 "ALTO HOSPICIO","Alto Hospicio",420,4,0.95
+"PUENTE ALTO","Puente Alto",2848,27,0.95
 "HUECHURABA","Huechuraba",318,3,0.94
 "YUNGAY","Yungay",106,1,0.94
 "EL TABO","El Tabo",107,1,0.93
@@ -186,11 +186,11 @@
 "TOCOPILLA","Tocopilla",133,1,0.75
 "CONSTITUCION","Constitución",137,1,0.73
 "TENO","Teno",153,1,0.65
-"SAN RAMON","San Ramón",658,4,0.61
 "CON CON","Con Con",165,1,0.61
 "SAN JAVIER","San Javier",164,1,0.61
-"RIO BUENO","Río Bueno",182,1,0.55
+"SAN RAMON","San Ramón",658,4,0.61
 "PURRANQUE","Purranque",181,1,0.55
+"RIO BUENO","Río Bueno",182,1,0.55
 "COLINA","Colina",370,2,0.54
 "MAIPU","Maipú",2487,13,0.52
 "LO PRADO","Lo Prado",607,3,0.49
@@ -206,40 +206,40 @@
 "ARICA","Arica",1832,4,0.22
 "VINA DEL MAR","Viña del Mar",1696,3,0.18
 "PUNTA ARENAS","Punta Arenas",968,1,0.1
-"VALDIVIA","Valdivia",1287,0,0
-"MACHALI","Machalí",201,0,0
-"CURACAVI","Curacaví",197,0,0
-"LA UNION","La Unión",154,0,0
-"PANGUIPULLI","Panguipulli",147,0,0
+"ALGARROBO","Algarrobo",62,0,0
 "BULNES","Bulnes",137,0,0
-"PIRQUE","Pirque",132,0,0
-"RENGO","Rengo",131,0,0
-"PAILLACO","Paillaco",125,0,0
-"LOS LAGOS","Los Lagos",125,0,0
+"CALLE LARGA","Calle Larga",67,0,0
 "CHEPICA","Chépica",113,0,0
+"CHILLAN VIEJO","Chillán Viejo",81,0,0
+"CHONCHI","Chonchi",80,0,0
+"CURACAVI","Curacaví",197,0,0
+"EL CARMEN","El Carmen",68,0,0
+"FUTRONO","Futrono",69,0,0
+"LA CRUZ","La Cruz",78,0,0
+"LA UNION","La Unión",154,0,0
+"LANCO","Lanco",71,0,0
+"LEBU","Lebu",56,0,0
+"LOLOL","Lolol",64,0,0
+"LOS LAGOS","Los Lagos",125,0,0
+"MACHALI","Machalí",201,0,0
+"MARIQUINA","Mariquina",94,0,0
+"NATALES","Natales",80,0,0
+"PAILLACO","Paillaco",125,0,0
+"PANGUIPULLI","Panguipulli",147,0,0
+"PERALILLO","Peralillo",69,0,0
+"PICHIDEGUA","Pichidegua",53,0,0
+"PIRQUE","Pirque",132,0,0
+"PUCHUNCAVI","Puchuncaví",69,0,0
+"QUELLON","Quellón",71,0,0
+"RAUCO","Rauco",67,0,0
+"RENGO","Rengo",131,0,0
 "RIO CLARO","Río Claro",108,0,0
 "ROMERAL","Romeral",100,0,0
-"MARIQUINA","Mariquina",94,0,0
-"SAN PABLO","San Pablo",93,0,0
-"CHILLAN VIEJO","Chillán Viejo",81,0,0
-"NATALES","Natales",80,0,0
-"CHONCHI","Chonchi",80,0,0
-"LA CRUZ","La Cruz",78,0,0
 "SAN JOSE DE MAIPO","San José de Maipo",77,0,0
-"TILTIL","Tiltil",76,0,0
-"LANCO","Lanco",71,0,0
-"QUELLON","Quellón",71,0,0
-"VILLA ALEGRE","Villa Alegre",71,0,0
-"PUCHUNCAVI","Puchuncaví",69,0,0
-"PERALILLO","Peralillo",69,0,0
-"FUTRONO","Futrono",69,0,0
-"EL CARMEN","El Carmen",68,0,0
-"CALLE LARGA","Calle Larga",67,0,0
-"RAUCO","Rauco",67,0,0
-"LOLOL","Lolol",64,0,0
-"ALGARROBO","Algarrobo",62,0,0
-"TALTAL","Taltal",59,0,0
+"SAN PABLO","San Pablo",93,0,0
 "SAN PEDRO","San Pedro",58,0,0
-"LEBU","Lebu",56,0,0
-"PICHIDEGUA","Pichidegua",53,0,0
+"TALTAL","Taltal",59,0,0
+"TILTIL","Tiltil",76,0,0
+"VALDIVIA","Valdivia",1287,0,0
 "VILCUN","Vilcún",51,0,0
+"VILLA ALEGRE","Villa Alegre",71,0,0

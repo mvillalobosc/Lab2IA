@@ -27,6 +27,7 @@ paths:
   figures:      "results/figures"
   selection:    "results/selection"   # per-replicate metrics and selection frequencies
   final_model:  "results/final_model" # coefficients + design matrix exported for SHAP
+  sensitivity:  "results/sensitivity" # selection and final models under the alternative limits
   logs:         "results/logs"
   duckdb_tmp:   "data/interim/duckdb_tmp.db"
 
@@ -245,6 +246,27 @@ consensus:
   # the consensus features, and exported for the SHAP step.
   final_fit_max_rows: 1000000    # stratified subsample if the subset is larger
   shap_sample_rows: 5000         # rows exported for the SHAP figures
+
+# -----------------------------------------------------------------------------
+# Step 11 - Random Forest and KNN with the consensus features, evaluated in the
+# reserved subset. Both are fitted on a balanced sample of the development
+# subset: n_per_class cases and the same number of controls, or every case and
+# as many controls when the scenario has fewer cases.
+# -----------------------------------------------------------------------------
+reserved_models:
+  n_per_class: 5000
+  seed: 54321
+  predict_chunk: 50000           # feature patterns of the reserved subset predicted per block
+
+# -----------------------------------------------------------------------------
+# Steps 12 and 13 - sensitivity of the results to the number of features
+# retained. Each alternative replaces consensus$top_n_features, both as the limit
+# of the Random Forest and KNN rankings in every resample and as the size of the
+# consensus set.
+# -----------------------------------------------------------------------------
+sensitivity:
+  top_n_alternatives: [20, 40]
+  replay_batch: 50               # resamples read from the database at a time in step 12
 
 # -----------------------------------------------------------------------------
 # Analytical scenarios. name = column in the model matrix, label = wording used

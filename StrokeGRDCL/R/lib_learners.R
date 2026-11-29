@@ -42,11 +42,15 @@
 # -----------------------------------------------------------------------------
 
 #' Names of the k highest scores, ties broken by name for determinism.
+#'
+#' The radix method compares the names byte by byte, so the order of tied
+#' features does not depend on the locale of the session (the default method
+#' follows the collation of the locale, which differs between systems).
 top_k_names <- function(score, k) {
   score <- score[is.finite(score)]
   if (length(score) == 0L) return(character(0))
   k <- min(as.integer(k), length(score))
-  ord <- order(-score, names(score))
+  ord <- order(-score, names(score), method = "radix")
   names(score)[ord[seq_len(k)]]
 }
 

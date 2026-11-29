@@ -17,15 +17,16 @@
 # R/lib_hypervolume.R and R/lib_shap.R, called by steps 9 and 8 respectively.
 #
 # Expect the full run to take hours, dominated by step 1 (reading roughly 4 GB of
-# text) and step 7 (500 resamples times three models times nine scenarios). Step 7
-# accepts a scenario name, so it can be split across several sessions or machines:
+# text), step 7 (500 resamples times three models times nine scenarios) and step
+# 13 (two more final models per scenario). Steps 7, 8, 11, 12 and 13 accept
+# scenario names, so they can be split across several sessions or machines:
 #   Rscript R/07_select_features.R D1_ACV_GENERAL
 # =============================================================================
 
 source("R/utils.R")
 
 STEPS <- data.frame(
-  number = 1:10,
+  number = 1:13,
   script = c(
     "R/01_ingest_grd.R",
     "R/02_clean_and_derive.R",
@@ -36,7 +37,10 @@ STEPS <- data.frame(
     "R/07_select_features.R",
     "R/08_consensus.R",
     "R/09_tables_and_figures.R",
-    "R/10_validate_reserved.R"
+    "R/10_validate_reserved.R",
+    "R/11_reserved_other_models.R",
+    "R/12_sensitivity_selection.R",
+    "R/13_sensitivity_final_models.R"
   ),
   description = c(
     "read the yearly DRG files into parquet",
@@ -48,9 +52,13 @@ STEPS <- data.frame(
     "balanced resampling and multimodel selection",
     "consensus index, final Lasso and SHAP values",
     "hypervolume, manuscript tables and all figures",
-    "evaluation of the final models in the reserved subset"
+    "evaluation of the final models in the reserved subset",
+    "Random Forest and KNN with the consensus features in the reserved subset",
+    "sensitivity of the consensus to the number of features retained",
+    "final models and reserved-subset evaluation under the alternative limits"
   ),
-  optional = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE),
+  optional = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
+               FALSE, FALSE, FALSE),
   stringsAsFactors = FALSE
 )
 
@@ -70,7 +78,7 @@ get_arg <- function(flag, default = NA_integer_) {
 if ("--list" %in% args) {
   cat("Pipeline steps\n\n")
   for (i in seq_len(nrow(STEPS))) {
-    cat(sprintf("  %d  %-28s %s%s\n", STEPS$number[i], basename(STEPS$script[i]),
+    cat(sprintf("  %2d  %-30s %s%s\n", STEPS$number[i], basename(STEPS$script[i]),
                 STEPS$description[i], if (STEPS$optional[i]) "  (optional)" else ""))
   }
   quit(save = "no", status = 0)
@@ -78,7 +86,7 @@ if ("--list" %in% args) {
 
 only <- get_arg("--only")
 from <- if (!is.na(only)) only else get_arg("--from", 1L)
-to <- if (!is.na(only)) only else get_arg("--to", 10L)
+to <- if (!is.na(only)) only else get_arg("--to", 13L)
 
 selected <- STEPS[STEPS$number >= from & STEPS$number <= to, ]
 if (nrow(selected) == 0L) {

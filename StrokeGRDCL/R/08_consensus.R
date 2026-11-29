@@ -41,6 +41,7 @@
 
 source("R/utils.R")
 source("R/lib_shap.R")
+source("R/lib_final_model.R")
 
 cfg <- load_config()
 require_pkgs("glmnet", attach = FALSE)
@@ -76,82 +77,6 @@ shap_rows <- as.integer(cfg$consensus$shap_sample_rows)
 lambda_criterion <- cfg$models$lasso$lambda_criterion %||% "lambda.1se"
 
 consensus_all <- list()
-
-
-# -----------------------------------------------------------------------------
-# Helpers
-# -----------------------------------------------------------------------------
-
-#' Consensus table for one scenario.
-#'
-#' The consensus index is the plain mean of the per-model selection frequencies.
-#' A feature that a model never saw (because the near-zero-variance filter
-#' removed it from every resample) contributes a frequency of zero, not a missing
-#' value: it was available to the workflow and was not selected.
-build_consensus <- function(freq, models_expected) {
-  wide <- stats::reshape(
-    freq[, c("feature", "model", "selection_frequency")],
-    idvar = "feature", timevar = "model", direction = "wide"
-  )
-  names(wide) <- sub("^selection_frequency\\.", "freq_", names(wide))
-
-  for (m in models_expected) {
-    cl <- paste0("freq_", m)
-    if (!cl %in% names(wide)) wide[[cl]] <- 0
-    wide[[cl]][is.na(wide[[cl]])] <- 0
-  }
-
-  freq_cols <- paste0("freq_", models_expected)
-  wide$consensus_index <- rowMeans(wide[, freq_cols, drop = FALSE])
-  wide$n_models_selecting <- rowSums(wide[, freq_cols, drop = FALSE] > 0)
-
-  wide <- wide[order(-wide$consensus_index, wide$feature), ]
-  wide$rank <- seq_len(nrow(wide))
-  rownames(wide) <- NULL
-  wide
-}
-
-
-#' Fetch the development subset restricted to a set of feature columns.
-#'
-#' Large scenarios are subsampled in a stratified way so the fit stays within
-#' final_fit_max_rows. The subsample is deterministic: records are ranked by
-#' HASH(RECORD_ID, seed) inside each class, exactly like the 70/30 partition.
-fetch_development <- function(con, outcome, features, max_rows, seed) {
-  n_avail <- as.numeric(db_scalar(con, sprintf("
-    SELECT COUNT(*) FROM model_matrix
-    WHERE SPLIT = 'development' AND %s IS NOT NULL
-  ", sql_id(outcome))))
-
-  cols <- paste(c("RECORD_ID", sprintf("CAST(%s AS INTEGER) AS Y", sql_id(outcome)),
-                  sql_id(features)), collapse = ", ")
-
-  if (n_avail <= max_rows) {
-    return(db_get(con, sprintf("
-      SELECT %s FROM model_matrix
-      WHERE SPLIT = 'development' AND %s IS NOT NULL
-    ", cols, sql_id(outcome))))
-  }
-
-  # Keep every case and take a deterministic share of the controls, so that the
-  # rare class is never thinned.
-  db_get(con, sprintf("
-    WITH pool AS (
-      SELECT %s,
-             HASH(CAST(RECORD_ID AS VARCHAR) || '_' || CAST(%d AS VARCHAR)) AS H
-      FROM model_matrix
-      WHERE SPLIT = 'development' AND %s IS NOT NULL
-    ),
-    ranked AS (
-      SELECT *, ROW_NUMBER() OVER (PARTITION BY Y ORDER BY H, RECORD_ID) AS RN,
-                COUNT(*)     OVER (PARTITION BY Y)                       AS N_CLASS
-      FROM pool
-    )
-    SELECT * EXCLUDE (H, RN, N_CLASS)
-    FROM ranked
-    WHERE Y = 1 OR RN <= CAST(FLOOR(N_CLASS * %.10f) AS BIGINT)
-  ", cols, seed, sql_id(outcome), min(1, max_rows / n_avail)))
-}
 
 
 # -----------------------------------------------------------------------------
@@ -192,58 +117,16 @@ for (s in seq_len(nrow(scen))) {
   # --- final class-weighted Lasso -------------------------------------------
   dev <- fetch_development(con, outcome, top_features,
                            max_rows, as.integer(cfg$split$seed))
-  # Records with a missing value in a retained feature are left out of the final
-  # fit. Only SEXO_BINARIO can be missing at this point (EDAD and
-  # DURACION_HOSPITAL were imputed in step 6, the indicators are never missing),
-  # and without this filter its standard deviation is NA and the whole column
-  # would be discarded as if it were constant.
-  complete <- stats::complete.cases(dev[, top_features, drop = FALSE])
-  if (any(!complete)) {
-    log_info("  ", sum(!complete), " record(s) with a missing value in a retained ",
-             "feature left out of the final fit")
-    dev <- dev[complete, , drop = FALSE]
-  }
-  y_int <- as.integer(dev$Y)
-  X <- as.matrix(dev[, top_features, drop = FALSE])
-  storage.mode(X) <- "double"
-
-  # Columns that are constant in the development subset carry no information and
-  # break the standardisation inside glmnet.
-  sds <- apply(X, 2, stats::sd)
-  keep <- is.finite(sds) & sds > 0
-  if (any(!keep)) {
-    log_warn("  dropping ", sum(!keep), " constant column(s) from the final fit: ",
-             paste(colnames(X)[!keep], collapse = ", "))
-    X <- X[, keep, drop = FALSE]
-  }
-
-  n_case <- sum(y_int == 1L)
-  n_ctrl <- sum(y_int == 0L)
-  log_info("  final fit on ", format(nrow(X), big.mark = " "), " records (",
-           format(n_case, big.mark = " "), " cases / ",
-           format(n_ctrl, big.mark = " "), " controls), ",
-           ncol(X), " features")
-
-  if (n_case < 2L || n_ctrl < 2L) {
-    log_warn("  not enough records in one class; final fit skipped")
-    next
-  }
-
-  # Class weights: each class receives half of the total weight, so neither side
-  # dominates the likelihood.
-  w <- ifelse(y_int == 1L, nrow(X) / (2 * n_case), nrow(X) / (2 * n_ctrl))
-  y_fac <- factor(ifelse(y_int == 1L, "case", "control"), levels = c("control", "case"))
-
-  set.seed(as.integer(cfg$resampling$seed))
-  fit <- glmnet::cv.glmnet(
-    x = X, y = y_fac, family = "binomial", alpha = 1,
-    weights = w,
-    nfolds = as.integer(cfg$resampling$cv_folds),
-    type.measure = "deviance"
-  )
-
-  cf <- as.matrix(stats::coef(fit, s = lambda_criterion))
-  lambda_used <- if (identical(lambda_criterion, "lambda.min")) fit$lambda.min else fit$lambda.1se
+  fm <- fit_final_lasso(dev, top_features, cfg)
+  if (is.null(fm)) next
+  dev <- fm$dev
+  X <- fm$X
+  y_int <- fm$y_int
+  n_case <- fm$n_case
+  n_ctrl <- fm$n_ctrl
+  cf <- fm$cf
+  lambda_used <- fm$lambda_used
+  rm(fm)
 
   # Background means: the expectation used by the SHAP decomposition. They come
   # from the same rows the model was fitted on, which is what makes the

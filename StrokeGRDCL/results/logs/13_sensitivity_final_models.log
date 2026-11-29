@@ -1,0 +1,20 @@
+[07:41:19] ==============================================================================
+[07:41:19] Step: 13_sensitivity_final_models
+[07:41:19] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[07:41:19] Case definition mode: manuscript
+[07:41:19] Started: 2026-11-29 07:41:19
+[07:41:19] ==============================================================================
+[07:41:19] ------------------------------------------------------------------------------
+[07:41:19] Scenario 1/1: D2_ACV_GENERAL
+[07:41:19]   limit 20: 20 consensus features
+[07:41:24]   final fit on 1 010 039 records (13 317 cases / 996 722 controls), 20 features
+[07:45:42]   lambda (lambda.1se) = 0.00736, non-zero coefficients: 15/20
+[07:45:42]   limit 40: 40 consensus features
+[07:45:47]   106 record(s) with a missing value in a retained feature left out of the final fit
+[07:45:49]   final fit on 1 009 933 records (13 316 cases / 996 617 controls), 40 features
+[07:53:08]   lambda (lambda.1se) = 0.003496, non-zero coefficients: 31/40
+[07:53:10]   D2_ACV_GENERAL, limit 20: sensitivity 0.8746 | specificity 0.9091 | AUC 0.9478
+[07:53:10]   D2_ACV_GENERAL, limit 30: sensitivity 0.88 | specificity 0.9094 | AUC 0.9504
+[07:53:12]   D2_ACV_GENERAL, limit 40: sensitivity 0.8802 | specificity 0.9095 | AUC 0.9522
+[07:53:12] Wrote sensitivity_reserved.csv with 27 rows across 9 scenarios
+[07:53:12] Finished '13_sensitivity_final_models' in 11.88 minutes

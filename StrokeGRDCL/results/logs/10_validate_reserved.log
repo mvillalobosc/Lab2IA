@@ -1,17 +1,17 @@
-[02:39:40] ==============================================================================
-[02:39:40] Step: 10_validate_reserved
-[02:39:40] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
-[02:39:40] Case definition mode: manuscript
-[02:39:40] Started: 2026-11-29 02:39:40
-[02:39:40] ==============================================================================
-[02:39:42]   D1_ACV_GENERAL: 27 329 cases / 1 713 911 controls | sensitivity 0.9493 | specificity 0.9468 | AUC 0.9823
-[02:39:43]   D2_ACV_GENERAL: 5 708 cases / 1 735 532 controls | sensitivity 0.88 | specificity 0.9094 | AUC 0.9504
-[02:39:44]   D1_ACV_HEMORRAGICO: 5 103 cases / 1 736 137 controls | sensitivity 0.9357 | specificity 0.9247 | AUC 0.9695
-[02:39:45]   D2_ACV_HEMORRAGICO: 1 870 cases / 1 739 370 controls | sensitivity 0.9005 | specificity 0.9045 | AUC 0.9544
-[02:39:46]   D1_ACV_ISQUEMICO: 21 601 cases / 1 719 639 controls | sensitivity 0.9541 | specificity 0.9489 | AUC 0.9843
-[02:39:47]   D2_ACV_ISQUEMICO: 3 678 cases / 1 737 562 controls | sensitivity 0.8858 | specificity 0.9126 | AUC 0.9532
-[02:39:48]   D1_ACV_NOESPECIFICADO: 625 cases / 1 740 615 controls | sensitivity 0.8784 | specificity 0.924 | AUC 0.9572
-[02:39:49]   D2_ACV_NOESPECIFICADO: 328 cases / 1 740 912 controls | sensitivity 0.8171 | specificity 0.8238 | AUC 0.9121
-[02:39:49]   D1_HEM_VS_ISQ: 21 601 cases / 5 103 controls | sensitivity 0.7277 | specificity 0.7699 | AUC 0.8242
-[02:39:49] Wrote reserved_validation.csv with 9 scenarios
-[02:39:49] Finished '10_validate_reserved' in 0.16 minutes
+[06:00:35] ==============================================================================
+[06:00:35] Step: 10_validate_reserved
+[06:00:35] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[06:00:35] Case definition mode: manuscript
+[06:00:35] Started: 2026-11-29 06:00:35
+[06:00:35] ==============================================================================
+[06:00:38]   D1_ACV_GENERAL: 27 329 cases / 1 713 911 controls | sensitivity 0.9493 | specificity 0.9468 | AUC 0.9823
+[06:00:39]   D2_ACV_GENERAL: 5 708 cases / 1 735 532 controls | sensitivity 0.88 | specificity 0.9094 | AUC 0.9504
+[06:00:40]   D1_ACV_HEMORRAGICO: 5 103 cases / 1 736 137 controls | sensitivity 0.9367 | specificity 0.9251 | AUC 0.9697
+[06:00:42]   D2_ACV_HEMORRAGICO: 1 870 cases / 1 739 370 controls | sensitivity 0.9 | specificity 0.9047 | AUC 0.9544
+[06:00:44]   D1_ACV_ISQUEMICO: 21 601 cases / 1 719 639 controls | sensitivity 0.9544 | specificity 0.9491 | AUC 0.9844
+[06:00:45]   D2_ACV_ISQUEMICO: 3 678 cases / 1 737 562 controls | sensitivity 0.8855 | specificity 0.9127 | AUC 0.9531
+[06:00:47]   D1_ACV_NOESPECIFICADO: 625 cases / 1 740 615 controls | sensitivity 0.88 | specificity 0.9241 | AUC 0.9573
+[06:00:48]   D2_ACV_NOESPECIFICADO: 328 cases / 1 740 912 controls | sensitivity 0.8171 | specificity 0.8238 | AUC 0.9121
+[06:00:49]   D1_HEM_VS_ISQ: 21 601 cases / 5 103 controls | sensitivity 0.7264 | specificity 0.7701 | AUC 0.8241
+[06:00:49] Wrote reserved_validation.csv with 9 scenarios
+[06:00:49] Finished '10_validate_reserved' in 0.23 minutes

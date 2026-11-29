@@ -1,0 +1,109 @@
+[05:22:21] ==============================================================================
+[05:22:21] Step: 12_sensitivity_selection
+[05:22:21] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[05:22:21] Case definition mode: manuscript
+[05:22:21] Started: 2026-11-29 05:22:21
+[05:22:21] ==============================================================================
+[05:22:21] Limit of the main analysis: 30 | alternatives: 20, 40
+[05:22:21] Scenarios to run: 9
+[05:22:21] ------------------------------------------------------------------------------
+[05:22:21] Scenario 1/9: D1_ACV_GENERAL  (Stroke, principal diagnosis)
+[05:23:18]   replicate 100/500 - 0.9 min elapsed
+[05:24:10]   replicate 200/500 - 1.7 min elapsed
+[05:25:00]   replicate 300/500 - 2.6 min elapsed
+[05:25:55]   replicate 400/500 - 3.5 min elapsed
+[05:26:52]   replicate 500/500 - 4.4 min elapsed
+[05:26:52]   replay of 500 resamples reproduces the selection counts of step 7
+[05:26:52]   limit 20: 20 of 20 features shared with the main consensus (28 of 30 when the consensus keeps its size)
+[05:26:52]   limit 40: 30 of 30 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:26:52]   finished in 4.5 minutes
+[05:26:52] ------------------------------------------------------------------------------
+[05:26:52] Scenario 2/9: D2_ACV_GENERAL  (Stroke, secondary diagnosis)
+[05:27:45]   replicate 100/500 - 0.9 min elapsed
+[05:28:40]   replicate 200/500 - 1.8 min elapsed
+[05:29:34]   replicate 300/500 - 2.7 min elapsed
+[05:30:28]   replicate 400/500 - 3.6 min elapsed
+[05:31:21]   replicate 500/500 - 4.4 min elapsed
+[05:31:21]   replay of 500 resamples reproduces the selection counts of step 7
+[05:31:21]   limit 20: 20 of 20 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:31:21]   limit 40: 30 of 30 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:31:21]   finished in 4.4 minutes
+[05:31:22] ------------------------------------------------------------------------------
+[05:31:22] Scenario 3/9: D1_ACV_HEMORRAGICO  (Haemorrhagic stroke, principal)
+[05:32:19]   replicate 100/500 - 0.9 min elapsed
+[05:33:15]   replicate 200/500 - 1.9 min elapsed
+[05:34:14]   replicate 300/500 - 2.8 min elapsed
+[05:35:15]   replicate 400/500 - 3.9 min elapsed
+[05:36:12]   replicate 500/500 - 4.8 min elapsed
+[05:36:13]   replay of 500 resamples reproduces the selection counts of step 7
+[05:36:13]   limit 20: 20 of 20 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:36:13]   limit 40: 30 of 30 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:36:13]   finished in 4.8 minutes
+[05:36:13] ------------------------------------------------------------------------------
+[05:36:13] Scenario 4/9: D2_ACV_HEMORRAGICO  (Haemorrhagic stroke, secondary)
+[05:37:08]   replicate 100/500 - 0.9 min elapsed
+[05:38:01]   replicate 200/500 - 1.8 min elapsed
+[05:38:57]   replicate 300/500 - 2.7 min elapsed
+[05:39:53]   replicate 400/500 - 3.6 min elapsed
+[05:40:46]   replicate 500/500 - 4.5 min elapsed
+[05:40:46]   replay of 500 resamples reproduces the selection counts of step 7
+[05:40:46]   limit 20: 20 of 20 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:40:46]   limit 40: 30 of 30 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:40:46]   finished in 4.5 minutes
+[05:40:46] ------------------------------------------------------------------------------
+[05:40:46] Scenario 5/9: D1_ACV_ISQUEMICO  (Ischaemic stroke, principal)
+[05:41:43]   replicate 100/500 - 0.9 min elapsed
+[05:42:38]   replicate 200/500 - 1.8 min elapsed
+[05:43:32]   replicate 300/500 - 2.7 min elapsed
+[05:44:26]   replicate 400/500 - 3.6 min elapsed
+[05:45:17]   replicate 500/500 - 4.5 min elapsed
+[05:45:17]   replay of 500 resamples reproduces the selection counts of step 7
+[05:45:17]   limit 20: 20 of 20 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:45:17]   limit 40: 30 of 30 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:45:17]   finished in 4.5 minutes
+[05:45:17] ------------------------------------------------------------------------------
+[05:45:17] Scenario 6/9: D2_ACV_ISQUEMICO  (Ischaemic stroke, secondary)
+[05:46:14]   replicate 100/500 - 0.9 min elapsed
+[05:47:10]   replicate 200/500 - 1.8 min elapsed
+[05:48:07]   replicate 300/500 - 2.8 min elapsed
+[05:48:59]   replicate 400/500 - 3.7 min elapsed
+[05:49:50]   replicate 500/500 - 4.5 min elapsed
+[05:49:51]   replay of 500 resamples reproduces the selection counts of step 7
+[05:49:51]   limit 20: 20 of 20 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:49:51]   limit 40: 30 of 30 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:49:51]   finished in 4.5 minutes
+[05:49:51] ------------------------------------------------------------------------------
+[05:49:51] Scenario 7/9: D1_ACV_NOESPECIFICADO  (Unspecified stroke, principal)
+[05:50:43]   replicate 100/500 - 0.8 min elapsed
+[05:51:32]   replicate 200/500 - 1.7 min elapsed
+[05:52:24]   replicate 300/500 - 2.5 min elapsed
+[05:53:13]   replicate 400/500 - 3.3 min elapsed
+[05:54:01]   replicate 500/500 - 4.1 min elapsed
+[05:54:02]   replay of 500 resamples reproduces the selection counts of step 7
+[05:54:02]   limit 20: 20 of 20 features shared with the main consensus (28 of 30 when the consensus keeps its size)
+[05:54:02]   limit 40: 30 of 30 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:54:02]   finished in 4.1 minutes
+[05:54:02] ------------------------------------------------------------------------------
+[05:54:02] Scenario 8/9: D2_ACV_NOESPECIFICADO  (Unspecified stroke, secondary)
+[05:54:53]   replicate 100/500 - 0.8 min elapsed
+[05:55:45]   replicate 200/500 - 1.7 min elapsed
+[05:56:39]   replicate 300/500 - 2.6 min elapsed
+[05:57:32]   replicate 400/500 - 3.5 min elapsed
+[05:58:24]   replicate 500/500 - 4.3 min elapsed
+[05:58:24]   replay of 500 resamples reproduces the selection counts of step 7
+[05:58:24]   limit 20: 20 of 20 features shared with the main consensus (30 of 30 when the consensus keeps its size)
+[05:58:24]   limit 40: 30 of 30 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[05:58:24]   finished in 4.3 minutes
+[05:58:24] ------------------------------------------------------------------------------
+[05:58:24] Scenario 9/9: D1_HEM_VS_ISQ  (Haemorrhagic versus ischaemic)
+[05:59:16]   replicate 100/500 - 0.9 min elapsed
+[06:00:09]   replicate 200/500 - 1.7 min elapsed
+[06:01:05]   replicate 300/500 - 2.7 min elapsed
+[06:02:01]   replicate 400/500 - 3.6 min elapsed
+[06:03:01]   replicate 500/500 - 4.6 min elapsed
+[06:03:01]   replay of 500 resamples reproduces the selection counts of step 7
+[06:03:01]   limit 20: 20 of 20 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[06:03:01]   limit 40: 30 of 30 features shared with the main consensus (29 of 30 when the consensus keeps its size)
+[06:03:01]   finished in 4.6 minutes
+[06:03:01] Wrote sensitivity_consensus.csv with 27 rows across 9 scenarios
+[06:03:01] Finished '12_sensitivity_selection' in 40.68 minutes
