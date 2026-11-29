@@ -182,7 +182,7 @@ de DuckDB, así que R nunca carga en memoria la tabla de 5,8 millones de filas.
 | Figura 1, flujo de trabajo | paso 9, `figure1_workflow.pdf` |
 | Codificación no especificada por comuna y su correlación con los indicadores | paso 9, `unspecified_share_by_municipality.csv` y `unspecified_share_vs_indicators.csv` |
 | Figura 2 y Figuras 4 a 11 (apéndice), SHAP | el paso 8 calcula y el paso 9 dibuja un `figure_shap_<escenario>.pdf` por escenario; la Figura 2 es `D1_ACV_GENERAL` y las Figuras 4 a 11 siguen el orden en que el texto cita los demás escenarios |
-| Figura 3, episodios por comuna | paso 9, `figure3_episodes_by_municipality.pdf` |
+| Figura 3, episodios y tasa cruda por 100.000 habitantes por comuna | paso 9, `figure3_episodes_by_municipality.pdf` y `stroke_rate_by_municipality.csv` (población del Censo 2024 en `data/external/municipal_population.csv`) |
 
 El paso 9 también escribe `hypervolume.csv`, `table1_model_comparison.csv`, con
 el modelo de mayor hipervolumen de cada escenario, y las figuras `figureS1` a
@@ -547,7 +547,7 @@ so R never holds the 5.8-million-row table in memory.
 | Figure 1, workflow | step 9, `figure1_workflow.pdf` |
 | Unspecified coding by municipality and its correlation with the indicators | step 9, `unspecified_share_by_municipality.csv` and `unspecified_share_vs_indicators.csv` |
 | Figure 2 and Figures 4 to 11 (appendix), SHAP | step 8 computes, step 9 draws one `figure_shap_<scenario>.pdf` per scenario; Figure 2 is `D1_ACV_GENERAL` and Figures 4 to 11 follow the order in which the text cites the other scenarios |
-| Figure 3, episodes by municipality | step 9, `figure3_episodes_by_municipality.pdf` |
+| Figure 3, episodes and crude rate per 100,000 inhabitants by municipality | step 9, `figure3_episodes_by_municipality.pdf` and `stroke_rate_by_municipality.csv` (2024 Census population in `data/external/municipal_population.csv`) |
 
 Step 9 also writes `hypervolume.csv`, `table1_model_comparison.csv`, with the
 model of largest hypervolume in each scenario, and the figures `figureS1` to

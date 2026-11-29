@@ -18,7 +18,9 @@
 #
 # Nothing is recalculated here: each value is copied, the Census proportions
 # are multiplied by 100 so every indicator is a percentage, and the columns are
-# renamed to the labels used in the manuscript.
+# renamed to the labels used in the manuscript. The script also writes
+# data/external/municipal_population.csv with the Census population of each
+# comuna, used only as the denominator of the rates of Figure 3.
 # =============================================================================
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -78,5 +80,15 @@ out <- out[order(out$comuna, out$source, out$indicator), ]
 
 dest <- file.path("data", "external", "municipal_indicators.csv")
 utils::write.csv(out, dest, row.names = FALSE, fileEncoding = "UTF-8")
+
+# Census population of each comuna, the denominator of the crude stroke rates of
+# Figure 3 (step 9). It is a count, not a percentage, so it goes in its own file
+# and never enters the 23 indicators of step 4.
+pop <- censo[!is.na(censo$comuna_nombre), c("comuna_nombre", "censo_2024_pob_total")]
+names(pop) <- c("comuna", "population")
+pop$source <- "Census 2024"
+pop <- pop[order(pop$comuna), ]
+utils::write.csv(pop, file.path("data", "external", "municipal_population.csv"),
+                 row.names = FALSE, fileEncoding = "UTF-8")
 cat(sprintf("%s: %d rows, %d comunas, %d indicators\n", dest, nrow(out),
             length(unique(out$comuna)), length(unique(out$indicator))))

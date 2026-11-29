@@ -436,33 +436,97 @@ if (!file.exists(discharges_path)) {
            overlap$stroke_secondary, " records with stroke as a secondary diagnosis")
 
   by_muni$comuna_display <- display_names(by_muni$COMUNA_KEY, by_muni$comuna_display)
+
+  # Crude annual rate of stroke episodes (principal diagnosis) per 100,000
+  # inhabitants: episodes / years of data / 2024 Census population. The Census
+  # names are matched to the discharge keys through the audit of step 4, so
+  # the four municipalities matched by Levenshtein distance keep their match.
+  # The rate is crude (no age standardisation) and its denominator is the whole
+  # population, not only the beneficiaries of the public system.
+  n_years <- db_get(con, sprintf(
+    "SELECT COUNT(DISTINCT SOURCE_YEAR) AS n FROM read_parquet('%s')",
+    sql_path(discharges_path)))$n
+  pop_path <- cfg_path(cfg, "external", "municipal_population.csv")
+  audit_path <- cfg_path(cfg, "tables", "comuna_match_audit.csv")
+  by_muni$population <- NA_real_
+  if (file.exists(pop_path) && file.exists(audit_path)) {
+    pop <- read_csv_utf8(pop_path)
+    pop_map <- stats::setNames(as.numeric(pop$population), normalise_place(pop$comuna))
+    audit <- read_csv_utf8(audit_path)
+    ind_key <- audit$matched_key[match(by_muni$COMUNA_KEY, audit$COMUNA_KEY)]
+    by_muni$population <- unname(pop_map[ind_key])
+    # A comuna whose indicator name came only from CASEN can be spelled
+    # differently in the Census (Paiguano and Paihuano). Same rule as step 4:
+    # Levenshtein distance of at most two to a single Census name.
+    for (i in which(is.na(by_muni$population) & !is.na(ind_key))) {
+      d <- utils::adist(ind_key[i], names(pop_map))[1, ]
+      best <- which(d == min(d))
+      if (min(d) <= 2 && length(best) == 1L) by_muni$population[i] <- unname(pop_map[best])
+    }
+  } else {
+    log_warn("Missing ", pop_path, " or ", audit_path, "; Figure 3 shows counts only")
+  }
+  by_muni$years <- n_years
+  by_muni$rate_per_100k_year <- round(1e5 * by_muni$episodes_principal /
+                                        n_years / by_muni$population, 1)
   write_csv_utf8(by_muni, cfg_path(cfg, "tables", "episodes_by_municipality.csv"))
+  log_info("Municipalities with a Census population: ", sum(!is.na(by_muni$population)),
+           " of ", nrow(by_muni), " (", n_years, " years of data)")
   log_info("Municipalities with at least one stroke episode: ",
            sum(by_muni$episodes_principal > 0))
 
-  top <- utils::head(by_muni[order(-by_muni$episodes_principal), ], top_n_muni)
-  top$comuna_display <- factor(top$comuna_display,
-                               levels = rev(top$comuna_display))
+  # Panel a: the municipalities with the most episodes (counts). Panel b: the
+  # highest crude rates among the municipalities with at least
+  # reporting$min_episodes_specificity episodes, the same threshold as the
+  # unspecified-share analysis, so that small populations do not dominate.
+  min_ep_rate <- as.integer(cfg$reporting$min_episodes_specificity %||% 50L)
+  top_n_tbl <- utils::head(by_muni[order(-by_muni$episodes_principal, by_muni$COMUNA_KEY,
+                                         method = "radix"), ], top_n_muni)
+  rated <- by_muni[!is.na(by_muni$rate_per_100k_year) &
+                     by_muni$episodes_principal >= min_ep_rate, ]
+  top_r_tbl <- utils::head(rated[order(-rated$rate_per_100k_year, rated$COMUNA_KEY,
+                                       method = "radix"), ], top_n_muni)
+  write_csv_utf8(rated[order(-rated$rate_per_100k_year, rated$COMUNA_KEY, method = "radix"),
+                       c("COMUNA_KEY", "comuna_display", "episodes_principal", "population",
+                         "years", "rate_per_100k_year")],
+                 cfg_path(cfg, "tables", "stroke_rate_by_municipality.csv"))
+  log_info("Rates for ", nrow(rated), " municipalities with at least ", min_ep_rate, " episodes")
 
-  p3 <- ggplot(top, aes(x = comuna_display, y = episodes_principal)) +
-    geom_col(fill = "#A7C7E7", colour = "grey35", linewidth = 0.25, width = 0.75) +
-    geom_text(aes(label = format(episodes_principal, big.mark = ",")),
-              hjust = -0.12, size = 2.6) +
+  panel_a <- "a) Number of episodes"
+  panel_b <- "b) Episodes per 100,000 inhabitants per year"
+  mk <- function(d, value, panel, digits) {
+    data.frame(panel = panel, comuna = d$comuna_display, value = d[[value]],
+               label = formatC(d[[value]], format = "f", digits = digits, big.mark = ","),
+               key = paste0(d$comuna_display, "___", panel), stringsAsFactors = FALSE)
+  }
+  pa <- mk(top_n_tbl, "episodes_principal", panel_a, 0)
+  pb <- mk(top_r_tbl, "rate_per_100k_year", panel_b, 1)
+  top <- rbind(pa, pb)
+  top$panel <- factor(top$panel, levels = c(panel_a, panel_b))
+  top$key <- factor(top$key, levels = rev(c(pa$key, pb$key)))
+
+  p3 <- ggplot(top, aes(x = key, y = value, fill = panel)) +
+    geom_col(colour = "grey35", linewidth = 0.25, width = 0.75, show.legend = FALSE) +
+    geom_text(aes(label = label), hjust = -0.12, size = 2.4) +
     coord_flip() +
-    scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+    facet_wrap(~ panel, scales = "free", ncol = 2) +
+    scale_x_discrete(labels = function(x) sub("___.*$", "", x)) +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.18))) +
+    scale_fill_manual(values = stats::setNames(c("#A7C7E7", "#F4C2C2"), c(panel_a, panel_b))) +
     labs(
       title = fig_title("Hospitalised stroke episodes by municipality of residence"),
-      x = "Municipality", y = "Number of episodes"
+      x = NULL, y = NULL
     ) +
     theme_minimal(base_size = 10) +
     theme(
       panel.grid.major.y = element_blank(),
       panel.grid.minor = element_blank(),
+      strip.text = element_text(face = "bold", hjust = 0),
       plot.title = element_text(face = "bold", size = 11, hjust = 0.5)
     )
 
   fig3_path <- cfg_path(cfg, "figures", paste0("figure3_episodes_by_municipality.", fig_ext))
-  save_figure(fig3_path, p3, width = 7.2, height = 4.6)
+  save_figure(fig3_path, p3, width = 7.2, height = 4.4)
   log_info("Wrote ", basename(fig3_path))
 
   # ---------------------------------------------------------------------------

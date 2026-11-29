@@ -1,31 +1,33 @@
-[06:02:07] ==============================================================================
-[06:02:07] Step: 09_tables_and_figures
-[06:02:07] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
-[06:02:07] Case definition mode: manuscript
-[06:02:07] Started: 2026-11-29 06:02:07
-[06:02:07] ==============================================================================
-[06:02:08] Loaded 13500 replicate-model rows from 9 scenarios
-[06:02:08] Hypervolume (mode 'mean') computed for 27 scenario-model pairs
-[06:02:08] Table 1 model per scenario: D1_ACV_GENERAL=RF, D2_ACV_GENERAL=RF, D1_ACV_HEMORRAGICO=RF, D2_ACV_HEMORRAGICO=RF, D1_ACV_ISQUEMICO=RF, D2_ACV_ISQUEMICO=RF, D1_ACV_NOESPECIFICADO=RF, D2_ACV_NOESPECIFICADO=RF, D1_HEM_VS_ISQ=RF
-[06:02:08] The same model wins every scenario (RF)
-[06:02:08] Feature labels loaded: 52 entries
-[06:02:10] Wrote figure_shap_D1_ACV_GENERAL.pdf (10 features, 5000 records)
-[06:02:11] Wrote figure_shap_D2_ACV_GENERAL.pdf (10 features, 5000 records)
-[06:02:12] Wrote figure_shap_D1_ACV_HEMORRAGICO.pdf (10 features, 5000 records)
-[06:02:14] Wrote figure_shap_D2_ACV_HEMORRAGICO.pdf (10 features, 5000 records)
-[06:02:15] Wrote figure_shap_D1_ACV_ISQUEMICO.pdf (10 features, 5000 records)
-[06:02:16] Wrote figure_shap_D2_ACV_ISQUEMICO.pdf (10 features, 5000 records)
-[06:02:17] Wrote figure_shap_D1_ACV_NOESPECIFICADO.pdf (10 features, 5000 records)
-[06:02:19] Wrote figure_shap_D2_ACV_NOESPECIFICADO.pdf (10 features, 5000 records)
-[06:02:20] Wrote figure_shap_D1_HEM_VS_ISQ.pdf (10 features, 5000 records)
-[06:02:21] Wrote figure1_workflow.pdf
-[06:02:21] Stroke in both positions: 3995 of 19025 records with stroke as a secondary diagnosis
-[06:02:21] Municipalities with at least one stroke episode: 339
-[06:02:22] Wrote figure3_episodes_by_municipality.pdf
-[06:02:22] Wrote figureS1_subtype_puente_alto.pdf (2848 episodes: Haemorrhagic 389, Ischaemic 2432, Unspecified 27)
-[06:02:22] Wrote figureS2_subtype_coquimbo.pdf (1206 episodes: Haemorrhagic 218, Ischaemic 862, Unspecified 126)
-[06:02:22] Wrote figureS3_subtype_san_carlos.pdf (546 episodes: Haemorrhagic 130, Ischaemic 282, Unspecified 134)
-[06:02:22] Wrote Table 2 with 23 indicators for 3 municipalities
-[06:02:23] Wrote record_flow.tex
-[06:02:23] Unspecified share against 23 indicators in 244 municipalities with at least 50 episodes
-[06:02:23] Finished '09_tables_and_figures' in 0.26 minutes
+[18:24:59] ==============================================================================
+[18:24:59] Step: 09_tables_and_figures
+[18:24:59] Project: Stroke characterisation from Chilean DRG discharge records, 2019-2024
+[18:24:59] Case definition mode: manuscript
+[18:24:59] Started: 2026-11-29 18:24:59
+[18:24:59] ==============================================================================
+[18:24:59] Loaded 13500 replicate-model rows from 9 scenarios
+[18:24:59] Hypervolume (mode 'mean') computed for 27 scenario-model pairs
+[18:24:59] Table 1 model per scenario: D1_ACV_GENERAL=RF, D2_ACV_GENERAL=RF, D1_ACV_HEMORRAGICO=RF, D2_ACV_HEMORRAGICO=RF, D1_ACV_ISQUEMICO=RF, D2_ACV_ISQUEMICO=RF, D1_ACV_NOESPECIFICADO=RF, D2_ACV_NOESPECIFICADO=RF, D1_HEM_VS_ISQ=RF
+[18:24:59] The same model wins every scenario (RF)
+[18:24:59] Feature labels loaded: 52 entries
+[18:25:00] Wrote figure_shap_D1_ACV_GENERAL.pdf (10 features, 5000 records)
+[18:25:01] Wrote figure_shap_D2_ACV_GENERAL.pdf (10 features, 5000 records)
+[18:25:01] Wrote figure_shap_D1_ACV_HEMORRAGICO.pdf (10 features, 5000 records)
+[18:25:02] Wrote figure_shap_D2_ACV_HEMORRAGICO.pdf (10 features, 5000 records)
+[18:25:03] Wrote figure_shap_D1_ACV_ISQUEMICO.pdf (10 features, 5000 records)
+[18:25:03] Wrote figure_shap_D2_ACV_ISQUEMICO.pdf (10 features, 5000 records)
+[18:25:04] Wrote figure_shap_D1_ACV_NOESPECIFICADO.pdf (10 features, 5000 records)
+[18:25:05] Wrote figure_shap_D2_ACV_NOESPECIFICADO.pdf (10 features, 5000 records)
+[18:25:05] Wrote figure_shap_D1_HEM_VS_ISQ.pdf (10 features, 5000 records)
+[18:25:05] Wrote figure1_workflow.pdf
+[18:25:06] Stroke in both positions: 3995 of 19025 records with stroke as a secondary diagnosis
+[18:25:06] Municipalities with a Census population: 346 of 347 (6 years of data)
+[18:25:06] Municipalities with at least one stroke episode: 339
+[18:25:06] Rates for 244 municipalities with at least 50 episodes
+[18:25:06] Wrote figure3_episodes_by_municipality.pdf
+[18:25:06] Wrote figureS1_subtype_puente_alto.pdf (2848 episodes: Haemorrhagic 389, Ischaemic 2432, Unspecified 27)
+[18:25:06] Wrote figureS2_subtype_coquimbo.pdf (1206 episodes: Haemorrhagic 218, Ischaemic 862, Unspecified 126)
+[18:25:07] Wrote figureS3_subtype_san_carlos.pdf (546 episodes: Haemorrhagic 130, Ischaemic 282, Unspecified 134)
+[18:25:07] Wrote Table 2 with 23 indicators for 3 municipalities
+[18:25:07] Wrote record_flow.tex
+[18:25:07] Unspecified share against 23 indicators in 244 municipalities with at least 50 episodes
+[18:25:07] Finished '09_tables_and_figures' in 0.13 minutes
