@@ -1,0 +1,8 @@
+anio,codificacion,filas_archivo,filas_mal_formadas,episodios_leidos,diagnostico_principal_C00_C97,excluidos_tipo_alta_desconocido,excluidos_severidad_invalida,excluidos_peso_invalido,excluidos_edad_invalida,cohorte_final
+2019,UTF-8,1151475,0,1151475,46241,0,0,0,1,46240
+2020,UTF-8,781912,0,781912,35294,1,0,0,0,35293
+2021,UTF-8,816909,0,816909,38836,0,0,0,1,38835
+2022,UTF-16,932840,1,932839,44827,0,1,0,0,44826
+2023,UTF-16,1039587,0,1039587,51784,0,0,0,0,51784
+2024,LATIN1,1085813,0,1085813,55111,0,2,0,1,55108
+,TOTAL,5808536,1,5808535,272093,1,3,0,3,272086
