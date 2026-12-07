@@ -1,52 +1,36 @@
 'use strict';
 /* =====================================================================
-   Accesibilidad ACV Chile — visor HTML/JS autosuficiente
+   Accesibilidad ACV Chile: visor HTML/JS autosuficiente
    Basado en la memoria de título de I. Guajardo (DIINF-USACH, 2025).
 
    Comportamiento:
-   - Al abrir, el mapa muestra TODO: los 93 establecimientos y sus
-     isócronas de 30/45/60 min, que vienen precalculadas en
-     data/isocronas.js. Si al archivo le falta algún establecimiento,
-     sus isócronas se calculan con OpenRouteService (driving-car,
-     método de la tesis), quedan guardadas en el navegador y se van
-     pintando a medida que llegan.
-   - Desde ahí el usuario filtra: apaga tiempos, elige región/comuna,
+   - Al abrir, el mapa muestra los 93 establecimientos y sus isócronas de
+     30/45/60 min (las tres encendidas), precalculadas en data/isocronas.js.
+     Si al archivo le falta algún establecimiento, sus isócronas se calculan
+     con OpenRouteService (driving-car, método de la tesis), quedan guardadas
+     en el navegador y se van pintando a medida que llegan.
+   - La cobertura de población y territorio viene de data/cobertura.js:
+     Censo 2024 (manzanas censales) cruzado con esas isócronas por
+     intersección proporcional, el método de la tesis, que usaba el Censo 2017.
+     Está calculada para el país, cada región, cada comuna y cada establecimiento.
+   - Desde ahí el usuario filtra: apaga tiempos, elige región o comuna,
      o pincha un hospital para destacar su cobertura.
    ===================================================================== */
 
-/* ---------- resultados de la tesis (Tabla 5.1: cobertura a 45 min) ---------- */
-const COBERTURA_REGIONAL = { // codregion: {pob %, ter %}
-  15:{pob:98.94,ter:2.30}, 1:{pob:97.34,ter:0.54}, 2:{pob:89.23,ter:0.53},
-  3:{pob:81.08,ter:1.09}, 4:{pob:83.97,ter:4.85}, 5:{pob:94.69,ter:16.94},
-  13:{pob:99.79,ter:25.68}, 6:{pob:94.31,ter:17.39}, 7:{pob:86.95,ter:15.93},
-  16:{pob:85.15,ter:23.75}, 8:{pob:90.44,ter:13.74}, 9:{pob:93.26,ter:21.33},
-  14:{pob:72.53,ter:3.11}, 10:{pob:87.75,ter:8.32}, 11:{pob:60.91,ter:0.41},
-  12:{pob:81.76,ter:0.16}
-};
-/* población cubierta por región (Tabla 5.2, intersección proporcional) */
-const POB_CUBIERTA = {13:6809145,5:1539971,8:1238288,7:661421,6:638452,9:627008,
-  10:532111,4:511854,2:502970,1:298132,16:283033,3:209871,15:202680,14:198211,
-  12:122881,11:49427};
-/* indicadores de salud regionales CASEN 2022 (Tabla A.6) */
-const SALUD_REGIONAL = {
-  1:{hta:4.73,dm:3.84,m60:12.44}, 2:{hta:5.69,dm:4.57,m60:15.88},
-  3:{hta:6.43,dm:3.94,m60:17.40}, 4:{hta:9.77,dm:5.11,m60:20.41},
-  5:{hta:9.49,dm:4.81,m60:19.83}, 6:{hta:11.35,dm:5.86,m60:21.46},
-  7:{hta:9.76,dm:6.34,m60:18.57}, 8:{hta:9.23,dm:6.46,m60:19.94},
-  9:{hta:8.84,dm:5.68,m60:18.22}, 10:{hta:8.41,dm:5.24,m60:20.85},
-  11:{hta:5.02,dm:3.56,m60:13.71}, 12:{hta:8.76,dm:7.15,m60:22.60},
-  13:{hta:8.97,dm:5.25,m60:18.77}, 14:{hta:8.78,dm:5.88,m60:19.09},
-  15:{hta:5.54,dm:3.93,m60:16.10}, 16:{hta:11.47,dm:6.84,m60:19.99}
-};
-
 const TIERS = [30,45,60];
-const TIER_COLOR = {30:'#00A499',45:'#EAAA00',60:'#EA7600'};
+/* validados para daltonismo (validate_palette): 45 y 60 se distinguen también con visión normal */
+const TIER_COLOR = {30:'#00A499',45:'#EAAA00',60:'#D35400'};
+const COLOR_FUERA = '#77838C';            // más de 60 minutos
 const ORS_URL = 'https://api.openrouteservice.org/v2/isochrones/driving-car';
 const CHILE_BOUNDS = [[-56.2,-76.8],[-17.4,-66.2]];
 
 const $ = id => document.getElementById(id);
 const ESTS = window.ESTABLISHMENTS;
 const REG = window.REGIONES, COM = window.COMUNAS;
+/* cobertura recalculada con el Censo 2024 (data/cobertura.js) */
+const COB = window.COBERTURA || {nacional:null, regiones:{}, comunas:{}, establecimientos:{}};
+const PROVINCIA_DE = {};                 // cod_comuna -> provincia, para agrupar el selector
+COM.features.forEach(f=>{ PROVINCIA_DE[f.properties.cod_comuna]=f.properties.Provincia; });
 
 /* =====================================================================
    Estado
@@ -54,7 +38,7 @@ const REG = window.REGIONES, COM = window.COMUNAS;
 const S = {
   region:'', comuna:'',
   filtroHosp:new Set(),   // ids elegidos en el buscador (si hay, mandan)
-  activos:{30:false,45:false,60:false},
+  activos:{30:true,45:true,60:true},  // las tres parten encendidas: la cobertura se ve al abrir
   iso:{},              // id -> {30:geom,45:geom,60:geom}
   capas:{},            // id -> {30:L.GeoJSON,45:…,60:…} dibujadas
   sel:null,            // id del hospital destacado
@@ -62,8 +46,10 @@ const S = {
   puntoModo:false,
   simModo:false,
   sim:null,             // {marker, capas:[], lat, lon}
-  nacional:null, nacionalSalud:null,
-  ultimoPunto:null     // {lat,lon,esEmergencia} del último punto consultado
+  nacionalSalud:null,
+  ultimoPunto:null,    // {lat,lon,esEmergencia} del último punto consultado
+  contorno:null,       // L.GeoJSON del área elegida (región o comuna)
+  capasSel:null        // copias de las isócronas del establecimiento destacado
 };
 
 /* =====================================================================
@@ -72,9 +58,16 @@ const S = {
 const norm = s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const tr = (k,p)=>window.I18N.t(k,p);
 const fmt = (n,d=1)=>n.toLocaleString(window.I18N.locale(),{minimumFractionDigits:d,maximumFractionDigits:d});
-/* "Región de X" según idioma */
-const regionLabel = name=>tr('regionPrefix',{name:nombreCorto(name)});
-const nombreCorto = n=>(n||'').replace(/^Región (de la |del |de )?/i,'')
+/* nombre de la región con su artículo según idioma: «Región de Atacama», «Región del Maule»,
+   «Región Metropolitana» */
+const regionLabel = name=>{
+  const c=nombreCorto(name);
+  if(c==='Metropolitana') return tr('regionMetro');
+  if(c==='Maule'||c==='Biobío') return tr('regionPrefixDel',{name:c});
+  return tr('regionPrefix',{name:c});
+};
+const nombreCorto = n=>(n||'').replace(/^Región (del |de )?/i,'')
+  .replace('Bío-Bío','Biobío')
   .replace("Libertador Bernardo O'Higgins","O'Higgins")
   .replace('Metropolitana de Santiago','Metropolitana')
   .replace('Aysén del Gral.Ibañez del Campo','Aysén')
@@ -132,13 +125,24 @@ function areaGeomKm2(geom){
 ===================================================================== */
 let map, capaIso, capaHosp, marcadores={}, puntoMarker=null;
 
+/* Isócronas por grupos de capas. Dentro de un grupo los rellenos son opacos y se tapan entre sí,
+   con 30 min arriba, 45 al medio y 60 abajo, y la transparencia se aplica al grupo completo (CSS).
+   Así cada lugar toma el color del menor tiempo que lo alcanza, como dice la leyenda, y la
+   superposición de muchos hospitales no oscurece ni mezcla los colores. */
+function crearGrupo(nombre,z){
+  const g=map.createPane(nombre); g.style.zIndex=z;
+  TIERS.forEach((t,i)=>{ map.createPane(nombre+t,g).style.zIndex=TIERS.length-i; });
+}
 function initMap(){
   map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:4,maxZoom:18});
   L.control.zoom({position:'topright'}).addTo(map);
-  L.control.scale({position:'bottomleft',imperial:false}).addTo(map);
+  L.control.scale({position:matchMedia('(max-width:820px)').matches?'topleft':'bottomleft',imperial:false}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     {maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   map.fitBounds(CHILE_BOUNDS,{paddingTopLeft:[10,10]});
+  crearGrupo('isoBase',380);     // todas las isócronas
+  crearGrupo('isoSel',390);      // el establecimiento destacado
+  crearGrupo('isoSim',395);      // el establecimiento simulado
   capaIso=L.layerGroup().addTo(map);
   dibujarHospitales();
   map.on('click',clicEnMapa);
@@ -163,7 +167,7 @@ function dibujarHospitales(){
 }
 
 /* =====================================================================
-   Selección de hospital: se destaca TODA su cobertura
+   Selección de hospital: su cobertura se dibuja encima y el resto se atenúa
 ===================================================================== */
 function seleccionarHospital(id){
   if(S.sel===id){ deseleccionarHospital(); return; }
@@ -171,10 +175,12 @@ function seleccionarHospital(id){
   const e=ESTS.find(x=>x.id===id);
   Object.values(marcadores).forEach(m=>m.setIcon(iconoHosp(false)));
   marcadores[id].setIcon(iconoHosp(true));
-  restilarIsocronas();
+  destacar();
+  const alc=COB.establecimientos[id];
   marcadores[id].bindPopup(
     `<div class="pop-n">${e.name}</div>
-     <div class="pop-c">${e.comuna} · ${regionLabel(e.region)}</div>
+     <div class="pop-c">${e.comuna}, ${regionLabel(e.region)}</div>
+     ${alc?`<div class="pop-c" style="margin-top:5px;color:var(--ink)">${tr('pop.reach',{n:fmt(alc.c30,0)})}</div>`:''}
      <div class="pop-c" style="margin-top:5px">${tr('pop.covHighlight')}</div>`
   ).openPopup();
   aviso(tr('aviso.covHighlight',{name:e.name}),{ocultarEn:5000});
@@ -184,7 +190,7 @@ function deseleccionarHospital(){
   if(S.sel===null) return;
   if(marcadores[S.sel]){ marcadores[S.sel].closePopup(); marcadores[S.sel].setIcon(iconoHosp(false)); }
   S.sel=null;
-  restilarIsocronas();
+  destacar();
   actualizarCobertura();
 }
 
@@ -214,8 +220,16 @@ function aviso(txt,{error=false,ocultarEn=0}={}){
 /* =====================================================================
    Isócronas: carga nacional automática al abrir (con caché local)
 ===================================================================== */
-/* si el navegador bloquea localStorage, vale la clave escrita en la ayuda durante esta visita */
-function orsKey(){ try{ return (localStorage.getItem('acv_key')||'').trim(); }catch(e){ const campo=$('inpKey'); return campo?(campo.value||'').trim():''; } }
+/* Clave de OpenRouteService: la que escribió la persona en la ayuda (guardada en el navegador o,
+   si el navegador bloquea localStorage, la del campo durante esta visita) o, si no hay, la del
+   proyecto (js/clave.js; en el repositorio público va vacía). */
+function claveProyecto(){ return (window.ORS_KEY_PROYECTO||'').trim(); }
+function orsKey(){
+  let propia='';
+  try{ propia=(localStorage.getItem('acv_key')||'').trim(); }
+  catch(e){ const campo=$('inpKey'); propia=campo?(campo.value||'').trim():''; }
+  return propia || claveProyecto();
+}
 function cacheGet(code){ try{const v=localStorage.getItem('iso_'+code);return v?JSON.parse(v):null;}catch(e){return null;} }
 function cacheSet(code,obj){
   try{ localStorage.setItem('iso_'+code,JSON.stringify(obj)); }
@@ -229,12 +243,19 @@ function cacheSet(code,obj){
 const redondear=geom=>({type:geom.type,coordinates:JSON.parse(JSON.stringify(geom.coordinates,
   (k,v)=>typeof v==='number'?Math.round(v*1e4)/1e4:v))});
 
-/* pinta (o repinta) las isócronas de un establecimiento */
+/* Con una región o comuna elegida se siguen viendo todos los establecimientos y sus isócronas:
+   la cobertura de data/cobertura.js usa la unión de los 93, así que un área cercana al límite
+   también cuenta los hospitales de la región vecina, y el mapa debe mostrar lo mismo. Solo el
+   buscador por establecimiento deja a la vista los que se eligen. */
 function esVisible(e){
   if(S.filtroHosp.size) return S.filtroHosp.has(e.id);
-  if(S.comuna) return e.cod_comuna===+S.comuna;
-  if(S.region) return e.codregion===+S.region;
   return true;
+}
+/* contorno del área elegida, para que se vea dónde termina */
+function dibujarContorno(feature){
+  if(S.contorno){ map.removeLayer(S.contorno); S.contorno=null; }
+  if(!feature) return;
+  S.contorno=L.geoJSON(feature,{interactive:false,style:{color:'#1F2A33',weight:2,opacity:.85,dashArray:'6,5',fill:false}}).addTo(map);
 }
 function refrescarVisibles(){
   capaHosp.clearLayers();
@@ -249,45 +270,50 @@ function refrescarVisibles(){
   });
   if(S.sel!==null){ const e=ESTS.find(x=>x.id===S.sel); if(e && !esVisible(e)) deseleccionarHospital(); }
 }
+/* las isócronas no responden al clic: con decenas de hospitales superpuestos, el clic elegía uno
+   cualquiera. Un establecimiento se elige con su pin o desde las listas del panel. */
 function pintarHospital(e){
   if(S.capas[e.id]) Object.values(S.capas[e.id]).forEach(l=>capaIso.removeLayer(l));
   S.capas[e.id]={};
   if(!S.iso[e.id]) return;
-  for(const t of [60,45,30]){                 // grande abajo, chico arriba
+  for(const t of TIERS){
     const g=S.iso[e.id][t];
     if(!g) continue;
-    const capa=L.geoJSON({type:'Feature',geometry:g},{style:estiloIso(e.id,t)})
-      .bindTooltip(tr('tooltip.reachIn',{name:e.name,t}),{sticky:true})
-      .on('click',ev=>{
-        if(S.puntoModo||S.simModo) return;           // deja pasar el clic al mapa
-        L.DomEvent.stopPropagation(ev); seleccionarHospital(e.id);
-      });
+    const capa=L.geoJSON({type:'Feature',geometry:g},{pane:'isoBase'+t,interactive:false,
+      style:{color:TIER_COLOR[t],fillColor:TIER_COLOR[t],weight:.8,opacity:1,fillOpacity:1}});
     if(S.activos[t] && esVisible(e)) capa.addTo(capaIso);
     S.capas[e.id][t]=capa;
   }
+  if(S.sel===e.id) destacar();
 }
-function estiloIso(id,t){
-  const base={color:TIER_COLOR[t],fillColor:TIER_COLOR[t]};
-  if(S.sel===null)   return {...base,weight:1.1,opacity:.6,fillOpacity:.16};
-  if(S.sel===id)   return {...base,weight:2.6,opacity:1,fillOpacity:.32};
-  return {...base,weight:.7,opacity:.2,fillOpacity:.04}; // atenuadas
+/* el establecimiento destacado se dibuja aparte, encima y con borde oscuro; el resto se atenúa */
+function destacar(){
+  if(S.capasSel){ S.capasSel.forEach(l=>map.removeLayer(l)); S.capasSel=null; }
+  $('map').classList.toggle('con-sel',S.sel!==null);
+  if(S.sel===null || !S.iso[S.sel]) return;
+  S.capasSel=TIERS.filter(t=>S.activos[t] && S.iso[S.sel][t]).map(t=>
+    L.geoJSON({type:'Feature',geometry:S.iso[S.sel][t]},{pane:'isoSel'+t,interactive:false,
+      style:{color:'#1F2A33',weight:1.6,opacity:1,fillColor:TIER_COLOR[t],fillOpacity:1}}).addTo(map));
 }
-function restilarIsocronas(){
-  for(const e of ESTS){
-    const capas=S.capas[e.id]; if(!capas) continue;
-    for(const t of TIERS){
-      if(!capas[t]) continue;
-      capas[t].setStyle(estiloIso(e.id,t));
-      if(S.sel===e.id) capas[t].bringToFront();
-    }
-  }
+/* la leyenda sigue a los tiempos encendidos: cada color dice desde y hasta cuántos minutos */
+function actualizarLeyenda(){
+  let previo=null;
+  TIERS.forEach(t=>{
+    const fila=$('ley'+t), on=S.activos[t];
+    fila.hidden=!on;
+    if(!on) return;
+    fila.querySelector('.ley-txt').textContent = previo===null? tr('legend.upTo',{t}) : tr('legend.between',{a:previo,b:t});
+    previo=t;
+  });
+  $('leyFuera').hidden = previo===null;
+  if(previo!==null) $('leyFuera').querySelector('.ley-txt').textContent=tr('legend.beyond',{t:previo});
 }
 function alternarTier(t){
   S.activos[t]=!S.activos[t];
   if(S.activos[t] && !Object.keys(S.iso).length && S.cargando)
     aviso(tr('load.preparing'),{ocultarEn:4000});
   $('t'+t).setAttribute('aria-pressed',S.activos[t]);
-  refrescarVisibles();
+  refrescarVisibles(); destacar(); actualizarLeyenda();
 }
 
 async function cargarCoberturaNacional(){
@@ -303,8 +329,7 @@ async function cargarCoberturaNacional(){
       if(e && !S.iso[e.id]){ S.iso[e.id]=window.ISOCRONAS[id]; pintarHospital(e); n++; }
     }
     if(Object.keys(S.iso).length>=ESTS.length){
-      actualizarCobertura();
-      aviso(sinTiemposActivos()? tr('load.fromFileOn') : tr('load.fromFile'),{ocultarEn:7000});
+      actualizarCobertura();          // vienen del archivo: se ven al instante, sin aviso
       refrescarVeredictoPendiente();
       return;
     }
@@ -322,10 +347,10 @@ async function cargarCoberturaNacional(){
   actualizarCobertura();
   if(!pendientes.length){
     if(!window.ISOCRONAS){
-      aviso(tr('load.cacheNoFile'),{ocultarEn:0});
+      aviso(tr('load.cacheNoFile',{total:ESTS.length}),{ocultarEn:0});
       $('avisoDescargar').onclick=descargarIsocronas;
     }else{
-      aviso(sinTiemposActivos()? tr('load.readyOn') : tr('load.ready'),{ocultarEn:7000});
+      aviso(tr('load.ready'),{ocultarEn:7000});
     }
     refrescarVeredictoPendiente();
     return;
@@ -390,10 +415,10 @@ async function cargarCoberturaNacional(){
     $('avisoRetry').onclick=cargarCoberturaNacional;
   }else{
     if(!window.ISOCRONAS){
-      aviso(sinTiemposActivos()? tr('load.doneNoFileOn') : tr('load.doneNoFile'),{ocultarEn:0});
+      aviso(tr('load.doneNoFile'),{ocultarEn:0});
       $('avisoDescargar').onclick=descargarIsocronas;
     }else{
-      aviso(sinTiemposActivos()? tr('load.readyOn') : tr('load.ready'),{ocultarEn:7000});
+      aviso(tr('load.ready'),{ocultarEn:7000});
     }
   }
   refrescarVeredictoPendiente();
@@ -405,36 +430,44 @@ async function cargarCoberturaNacional(){
 function poblarRegiones(){
   const selReg=$('selRegion');
   const prev=selReg.value;
+  selReg.querySelector('option[value=""]').textContent=tr('p1.regionAll',{total:ESTS.length});
   /* quita opciones ya agregadas (conserva el placeholder "Todo Chile") */
   [...selReg.querySelectorAll('option')].forEach(o=>{ if(o.value!=='') o.remove(); });
   const porRegion={};
   ESTS.forEach(e=>porRegion[e.codregion]=(porRegion[e.codregion]||0)+1);
-  const feats=[...REG.features].sort((a,b)=>a.properties.codregion-b.properties.codregion);
+  /* de norte a sur, como se nombran en Chile (no por código) */
+  const NS=[15,1,2,3,4,5,13,6,7,16,8,9,14,10,11,12];
+  const feats=[...REG.features].sort((a,b)=>NS.indexOf(a.properties.codregion)-NS.indexOf(b.properties.codregion));
   for(const f of feats){
     const cod=f.properties.codregion, n=porRegion[cod]||0;
     const o=document.createElement('option');
     o.value=cod;
     const est = n===1 ? tr('est.one') : tr('est.many');
-    o.textContent = n? tr('regionOpt',{name:nombreCorto(f.properties.Region),n,est})
-                      : tr('regionOptNone',{name:nombreCorto(f.properties.Region),est});
+    o.textContent = n? tr('regionOpt',{region:regionLabel(f.properties.Region),n,est})
+                      : tr('regionOptNone',{region:regionLabel(f.properties.Region),est});
     selReg.appendChild(o);
   }
   if(prev) selReg.value=prev;
 }
+/* todas las comunas de la región, agrupadas por provincia: la cobertura está calculada para
+   cada una, tenga o no un establecimiento */
 function poblarComunas(cod){
   const sel=$('selComuna');
   sel.innerHTML='';
-  const lista=ESTS.filter(e=>e.codregion===+cod);
-  if(!lista.length){ sel.disabled=true; sel.innerHTML=`<option value="">${tr('comunaNone')}</option>`; return; }
+  const comunas=COM.features.filter(f=>f.properties.codregion===+cod);
+  if(!comunas.length){ sel.disabled=true; sel.innerHTML=`<option value="">${tr('comunaNone')}</option>`; return; }
   sel.disabled=false;
   sel.innerHTML=`<option value="">${tr('comunaAll')}</option>`;
+  const conEst=new Set(ESTS.map(e=>e.cod_comuna));
   const porProv={};
-  lista.forEach(e=>{ porProv[e.provincia]=porProv[e.provincia]||new Map();
-    porProv[e.provincia].set(e.cod_comuna,e.comuna); });
-  Object.keys(porProv).sort().forEach(p=>{
+  comunas.forEach(f=>{ const p=f.properties.Provincia||''; (porProv[p]=porProv[p]||[]).push(f.properties); });
+  Object.keys(porProv).sort((a,b)=>a.localeCompare(b,'es')).forEach(p=>{
     const g=document.createElement('optgroup'); g.label=tr('provincia',{name:p});
-    [...porProv[p].entries()].sort((a,b)=>a[1].localeCompare(b[1]))
-      .forEach(([id,nom])=>{const o=document.createElement('option');o.value=id;o.textContent=nom;g.appendChild(o);});
+    porProv[p].sort((a,b)=>a.Comuna.localeCompare(b.Comuna,'es')).forEach(c=>{
+      const o=document.createElement('option'); o.value=c.cod_comuna;
+      o.textContent=conEst.has(c.cod_comuna)? tr('comunaConEst',{name:c.Comuna}) : c.Comuna;
+      g.appendChild(o);
+    });
     sel.appendChild(g);
   });
 }
@@ -446,12 +479,14 @@ function irARegion(cod){
   if(!cod){
     $('selComuna').disabled=true;
     $('selComuna').innerHTML=`<option value="">${tr('p1.comunaFirst')}</option>`;
+    dibujarContorno(null);
     map.flyToBounds(CHILE_BOUNDS,{duration:.8});
     refrescarVisibles(); actualizarCobertura();
     return;
   }
   poblarComunas(cod);
   const f=REG.features.find(x=>x.properties.codregion===+cod);
+  dibujarContorno(f);
   if(f) map.flyToBounds(L.geoJSON(f).getBounds().pad(.06),{duration:.8});
   refrescarVisibles(); actualizarCobertura();
 }
@@ -460,6 +495,7 @@ function irAComuna(id){
   deseleccionarHospital(); limpiarPunto();
   if(!id){ irARegion(S.region); return; }
   const f=COM.features.find(x=>x.properties.cod_comuna===+id);
+  dibujarContorno(f);
   if(f) map.flyToBounds(L.geoJSON(f).getBounds().pad(.12),{duration:.7});
   refrescarVisibles(); actualizarCobertura();
 }
@@ -483,6 +519,7 @@ function renderHospChips(){
   const lim=$('chipLimpiar');
   if(lim) lim.onclick=()=>{ S.filtroHosp.clear(); renderHospChips(); refrescarVisibles();
     aviso(tr('chip.clearedAll'),{ocultarEn:4000}); };
+  actualizarCobertura();          // la tarjeta sigue a los establecimientos elegidos
 }
 function encuadrarSeleccion(){
   const sel=[...S.filtroHosp].map(id=>ESTS.find(e=>e.id===id));
@@ -510,151 +547,205 @@ function renderHospSug(q){
 }
 
 /* =====================================================================
-   Paso 3: cuadro de cobertura (nacional / regional / comunal)
+   Paso 3: tarjeta de cobertura (país, región, comuna, establecimiento)
+   Datos: data/cobertura.js (Censo 2024, manzanas censales).
+   Cada área trae: per (personas en manzanas), c30/c45/c60 (personas a ese
+   tiempo o menos), ter30/ter45/ter60 (% de superficie), pob_total (Censo
+   completo), p60 (personas de 60 años o más en manzanas).
 ===================================================================== */
+const pct=(a,b)=>b>0? a/b*100 : 0;
+const fmtPct=v=>`${fmt(v)}%`;
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+/* promedios nacionales de los indicadores de salud, para comparar cada región */
 function calcularNacional(){
-  let pobCub=0,pobTot=0,terPond=0,areaTot=0;
-  let hta=0,dm=0,m60=0;
-  for(const f of REG.features){
-    const cod=f.properties.codregion, c=COBERTURA_REGIONAL[cod];
-    if(!c) continue;
-    const cub=POB_CUBIERTA[cod]||0;
-    const tot=c.pob>0? cub/(c.pob/100):0;
-    pobCub+=cub; pobTot+=tot;
-    const a=areaGeomKm2(f.geometry);
-    terPond+=c.ter*a; areaTot+=a;
-    const sr=SALUD_REGIONAL[cod];
-    if(sr){ hta+=sr.hta*tot; dm+=sr.dm*tot; m60+=sr.m60*tot; }
-  }
-  S.nacional={pob:pobCub/pobTot*100, ter:terPond/areaTot};
-  S.nacionalSalud={hta:hta/pobTot, dm:dm/pobTot, m60:m60/pobTot};
-}
-function gaugeHTML(lbl,val,nac,nota){
-  return `<div class="gauge">
-    <div class="g-top"><span class="g-lbl">${lbl}</span><span class="g-val">${fmt(val)}%</span></div>
-    <div class="g-track"><span class="g-fill" style="width:${Math.min(100,val)}%"></span>
-      ${nac!=null?`<span class="g-nac" style="left:${Math.min(100,nac)}%" title="${tr('gauge.nacAvg',{v:fmt(nac)})}"></span>`:''}</div>
-    ${nota?`<div class="g-foot">${nota}</div>`:''}
-  </div>`;
+  let w=0,hta=0,dm=0;
+  Object.values(COB.regiones).forEach(r=>{ const p=r.pob_total||0; w+=p; hta+=r.hta*p; dm+=r.dm*p; });
+  const n=COB.nacional||{};
+  S.nacionalSalud={hta:w?hta/w:0, dm:w?dm/w:0, m60:pct(n.p60||0,n.per||0)};
 }
 
-function deltaPP(v,n){
-  const d=v-n, sig=d>=0?'+':'−';
-  return `<small style="color:${d>=0?'#C8102E':'#00A499'};font-weight:700"> ${sig}${fmt(Math.abs(d))} pp</small>`;
+/* bandas excluyentes de una población: hasta 30, de 30 a 45, de 45 a 60 y más de 60 */
+function bandasPob(d){
+  const per=d.per||0;
+  return {per, b30:pct(d.c30,per), b45:pct(d.c45-d.c30,per), b60:pct(d.c60-d.c45,per), bf:pct(per-d.c60,per),
+          h30:pct(d.c30,per), h45:pct(d.c45,per), h60:pct(d.c60,per)};
+}
+function segbarHTML(b,clase=''){
+  return `<div class="segbar ${clase}" aria-hidden="true">
+    ${b.b30>0?`<span class="b30" style="width:${b.b30}%"></span>`:''}${b.b45>0?`<span class="b45" style="width:${b.b45}%"></span>`:''}${b.b60>0?`<span class="b60" style="width:${b.b60}%"></span>`:''}${b.bf>0?`<span class="bfuera" style="width:${b.bf}%"></span>`:''}
+  </div>`;
+}
+/* población: barra por bandas y leyenda con valores acumulados (hasta 30, hasta 45, hasta 60) */
+/* «de» trae el área con su preposición y artículo: «de Chile», «de la Región de Atacama» */
+function bloquePoblacion(d,de){
+  const b=bandasPob(d);
+  const filas=[[30,TIER_COLOR[30],b.h30,d.c30],[45,TIER_COLOR[45],b.h45,d.c45],[60,TIER_COLOR[60],b.h60,d.c60]];
+  const resumen=tr('cob.pobAria',{a:fmtPct(b.h30),b:fmtPct(b.h45),c:fmtPct(b.h60)});
+  let nota='';
+  if(d.pob_total){
+    const p=pct(d.per,d.pob_total);
+    nota=`<p class="cob-nota">${tr('cob.enManzanas',{p:fmt(p),de:esc(de),n:fmt(d.per,0),tot:fmt(d.pob_total,0)})}</p>`;
+  }
+  return `<div class="cob-sec">
+    <h4>${tr('cob.pobTitle')}<small>${tr('cob.pobSub')}</small></h4>
+    <div role="img" aria-label="${esc(resumen)}">${segbarHTML(b)}</div>
+    <div class="seg-leyenda">
+      ${filas.map(([t,c,v,n])=>`<span class="sw" style="background:${c}"></span><span>${tr('cob.hasta',{t})}</span><span class="v">${fmtPct(v)}</span>
+        <span class="p">${tr('cob.personas',{n:fmt(n,0)})}</span>`).join('')}
+      <span class="sw" style="background:#C9D1D6"></span><span>${tr('cob.mas60')}</span><span class="v">${fmtPct(b.bf)}</span>
+      <span class="p">${tr('cob.personas',{n:fmt(b.per-d.c60,0)})}</span>
+    </div>${nota}
+  </div>`;
+}
+function bloqueTerritorio(d,de){
+  return `<div class="cob-sec">
+    <h4>${tr('cob.terTitle')}<small>${tr('cob.terSub',{de:esc(de)})}</small></h4>
+    <div class="ter-fila">${TIERS.map(t=>`<div><b><i style="background:${TIER_COLOR[t]}"></i>${fmtPct(d['ter'+t])}</b><span>${tr('cob.hasta',{t})}</span></div>`).join('')}</div>
+  </div>`;
+}
+function deltaTxt(v,n){
+  const d=v-n;
+  if(Math.abs(d)<0.05) return tr('risk.igual');
+  return tr(d>0?'risk.sobre':'risk.bajo',{v:fmt(Math.abs(d))});
+}
+/* hipertensión y diabetes en tratamiento (CASEN 2022) y 60+ (Censo 2024) de una región */
+function bloqueSalud(cod,titulo){
+  const r=COB.regiones[cod], ns=S.nacionalSalud;
+  if(!r) return '';
+  const m60=pct(r.p60,r.per);
+  const item=(v,n,lbl)=>`<div class="rk"><b>${fmtPct(v)}</b><span>${lbl}</span><span class="delta">${deltaTxt(v,n)}</span></div>`;
+  return `<div class="cob-sec riesgo">
+    <h4>${titulo}<small>${tr('risk.fuente')}</small></h4>
+    <div class="fila">${item(r.hta,ns.hta,tr('risk.hta'))}${item(r.dm,ns.dm,tr('risk.dm'))}${item(m60,ns.m60,tr('risk.m60'))}</div>
+  </div>`;
+}
+function cabecera(nombre,ambito){
+  return `<div class="cob-head"><div class="nom">${esc(nombre)}<span class="amb">${ambito}</span></div><span class="fuente-chip">${tr('cob.censo')}</span></div>`;
+}
+function nEstTxt(n){ return n===1? tr('cob.nEst1') : n? tr('cob.nEst',{n}) : tr('cob.nEst0'); }
+
+/* ranking de regiones por población a 45 minutos o menos; un clic lleva a la región */
+function bloqueRanking(){
+  const filas=REG.features.map(f=>{ const cod=f.properties.codregion, r=COB.regiones[cod];
+      return r? {cod, nombre:nombreCorto(f.properties.Region), b:bandasPob(r)} : null; })
+    .filter(Boolean).sort((a,b)=>b.b.h45-a.b.h45);
+  return `<div class="cob-sec">
+    <h4>${tr('cob.rankTitle')}<small>${tr('cob.rankSub')}</small></h4>
+    <div class="ranking">${filas.map(x=>`<button class="rk-fila${+S.region===x.cod?' sel':''}" data-region="${x.cod}"
+        aria-label="${esc(tr('cob.rankAria',{name:x.nombre,v:fmtPct(x.b.h45)}))}">
+        <span class="n" title="${esc(x.nombre)}">${esc(x.nombre)}</span>${segbarHTML(x.b,'fina')}<span class="v">${fmtPct(x.b.h45)}</span></button>`).join('')}</div>
+  </div>`;
+}
+/* comunas de la región con más personas a más de 60 minutos */
+function bloquePeores(cod){
+  const filas=COM.features.filter(f=>f.properties.codregion===cod).map(f=>{
+      const c=COB.comunas[f.properties.cod_comuna]; return c&&c.per>0? {id:f.properties.cod_comuna, nombre:f.properties.Comuna, fuera:c.per-c.c60, p:pct(c.per-c.c60,c.per)} : null; })
+    .filter(x=>x && x.fuera>=1).sort((a,b)=>b.fuera-a.fuera).slice(0,5);
+  return `<div class="cob-sec">
+    <h4>${tr('cob.peoresTitle')}</h4>
+    ${filas.length? filas.map(x=>`<div class="hosp-item"><span class="nm">${esc(x.nombre)}<small>${tr('cob.peoresDet',{n:fmt(x.fuera,0),p:fmtPct(x.p)})}</small></span>
+        <a href="#" data-comuna="${x.id}">${tr('cob.see')}</a></div>`).join('')
+      : `<p class="hint" style="margin:0">${tr('cob.peoresVacio')}</p>`}
+  </div>`;
+}
+function bloqueEstablecimientos(lista,titulo,vacio){
+  return `<div class="cob-sec">
+    <h4>${titulo}</h4>
+    ${lista.length? lista.map(h=>{ const a=COB.establecimientos[h.id];
+        return `<div class="hosp-item"><span class="nm">${esc(h.name)}${a?`<small>${tr('cob.alcance',{a:fmt(a.c30,0),b:fmt(a.c45,0),c:fmt(a.c60,0)})}</small>`:''}</span>
+          <a href="#" data-vuela="${h.id}">${tr('cob.see')}</a></div>`; }).join('')
+      : `<p class="hint" style="margin:0">${vacio}</p>`}
+  </div>`;
 }
 
 function actualizarCobertura(){
   const card=$('cobCard');
+  if(!COB.nacional){ card.innerHTML=`<div class="cob-empty">${tr('cob.sinDatos')}</div>`; return; }
 
-  /* hospital destacado: características de su población regional */
+  /* establecimiento destacado: personas que alcanza con sus propias isócronas */
   if(S.sel!==null){
-    const e=ESTS.find(x=>x.id===S.sel);
-    const c=COBERTURA_REGIONAL[e.codregion], sr=SALUD_REGIONAL[e.codregion], ns=S.nacionalSalud;
-    card.innerHTML=`
-      <div class="cob-head"><div class="amb">${tr('cob.destacado')}</div>
-        <div class="nom">${e.name}</div></div>
-      <div class="cob-body">
-        <div class="g-top" style="margin-bottom:2px"><span class="g-lbl">${tr('cob.comuna')}</span><span style="font-weight:700">${e.comuna}</span></div>
-        <div class="g-top" style="margin-bottom:10px"><span class="g-lbl">${tr('cob.region')}</span><span style="font-weight:700">${nombreCorto(e.region)}</span></div>
-        ${c?gaugeHTML(tr('gauge.regPobCub'),c.pob,S.nacional.pob,tr('cob.vsNac',{v:fmt(S.nacional.pob)})):''}
-      </div>
-      ${sr?`<div class="riesgo"><h4 title="${tr('risk.regTitle.title')}">${tr('risk.regTitle')}</h4>
-        <div class="fila">
-          <div class="rk"><b>${fmt(sr.hta)}%</b><span>${tr('risk.hta')}${deltaPP(sr.hta,ns.hta)}</span></div>
-          <div class="rk"><b>${fmt(sr.dm)}%</b><span>${tr('risk.dm')}${deltaPP(sr.dm,ns.dm)}</span></div>
-          <div class="rk"><b>${fmt(sr.m60)}%</b><span>${tr('risk.m60')}${deltaPP(sr.m60,ns.m60)}</span></div>
-        </div>
-        <p class="hint" style="margin:8px 0 0">${tr('risk.arrowNote')}</p></div>`:''}
-      <div class="cob-note" style="display:flex;gap:8px;align-items:center;justify-content:space-between">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener" style="color:var(--mar-2);font-weight:700;text-decoration:none">${tr('cob.route')}</a>
-        <button id="btnSoltar" style="color:var(--gris);font-weight:600;font-size:12px">${tr('cob.drop')}</button>
+    const e=ESTS.find(x=>x.id===S.sel), a=COB.establecimientos[e.id];
+    card.innerHTML=`${cabecera(e.name,`${esc(e.comuna)}, ${esc(regionLabel(e.region))}`)}
+      ${a?`<div class="cob-sec"><h4>${tr('cob.hospTitle')}<small>${tr('cob.hospSub')}</small></h4>
+        <div class="seg-leyenda">${TIERS.map(t=>`<span class="sw" style="background:${TIER_COLOR[t]}"></span><span>${tr('cob.hasta',{t})}</span><span class="v">${fmt(a['c'+t],0)}</span>
+          <span class="p">${tr('cob.km2',{v:fmt(a['km2_'+t],0)})}</span>`).join('')}</div></div>`:''}
+      ${bloqueSalud(e.codregion,tr('risk.regTitle'))}
+      <div class="cob-acciones">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener">${tr('cob.route')}</a>
+        <button id="btnSoltar">${tr('cob.drop')}</button>
       </div>`;
     $('btnSoltar').onclick=deseleccionarHospital;
     return;
   }
 
-  /* nacional (por defecto) */
+  /* establecimientos elegidos en el buscador */
+  if(S.filtroHosp.size){
+    const lista=[...S.filtroHosp].map(id=>ESTS.find(e=>e.id===id)).filter(Boolean);
+    card.innerHTML=`${cabecera(tr('cob.selTitle'),tr('cob.selSub'))}${bloqueEstablecimientos(lista,tr('cob.selLista'),'')}`;
+    enlazarTarjeta(card); return;
+  }
+
+  /* país */
   if(!S.region){
-    card.innerHTML=`
-      <div class="cob-head"><div class="amb">${tr('cob.headThesis')}</div>
-        <div class="nom">${tr('cob.chile93')}</div></div>
-      <div class="cob-body">
-        ${gaugeHTML(tr('gauge.pobCub'),S.nacional.pob,null)}
-        ${gaugeHTML(tr('gauge.terCub'),S.nacional.ter,null)}
-      </div>
-      <div class="cob-note">${tr('cob.nacNote')}</div>`;
-    return;
+    const n=COB.nacional;
+    const de=tr('de.pais');
+    card.innerHTML=`${cabecera(tr('cob.pais'),nEstTxt(ESTS.length))}
+      ${bloquePoblacion(n,de)}${bloqueTerritorio(n,de)}${bloqueRanking()}`;
+    enlazarTarjeta(card); return;
   }
 
   const cod=+S.region;
   const reg=REG.features.find(f=>f.properties.codregion===cod);
-  const c=COBERTURA_REGIONAL[cod];
-  const s=SALUD_REGIONAL[cod];
+  const nombreReg=regionLabel(reg.properties.Region);
+  const r=COB.regiones[cod];
 
+  /* región */
   if(!S.comuna){
-    card.innerHTML=`
-      <div class="cob-head"><div class="amb">${tr('cob.headThesis')}</div>
-        <div class="nom">${regionLabel(reg.properties.Region)}</div></div>
-      <div class="cob-body">
-        ${gaugeHTML(tr('gauge.pobCub'),c.pob,S.nacional.pob,tr('cob.vsNac',{v:fmt(S.nacional.pob)}))}
-        ${gaugeHTML(tr('gauge.terCub'),c.ter,S.nacional.ter,tr('cob.vsNac',{v:fmt(S.nacional.ter)}))}
-      </div>
-      <div class="cob-note">${tr('cob.regNote')}</div>
-      ${s?`<div class="riesgo"><h4 title="${tr('risk.factTitle.title')}">${tr('risk.factTitle')}</h4>
-        <div class="fila">
-          <div class="rk"><b>${fmt(s.hta)}%</b><span>${tr('risk.hta')}</span></div>
-          <div class="rk"><b>${fmt(s.dm)}%</b><span>${tr('risk.dm')}</span></div>
-          <div class="rk"><b>${fmt(s.m60)}%</b><span>${tr('risk.m60')}</span></div>
-        </div></div>`:''}`;
-    return;
+    const de=tr('de.region',{region:nombreReg});
+    card.innerHTML=`${cabecera(nombreReg,nEstTxt(r?r.n_est:0))}
+      ${r?bloquePoblacion(r,de)+bloqueTerritorio(r,de):''}
+      ${bloqueSalud(cod,tr('risk.factTitle'))}${bloquePeores(cod)}`;
+    enlazarTarjeta(card); return;
   }
 
   /* comuna */
   const fCom=COM.features.find(x=>x.properties.cod_comuna===+S.comuna);
+  const c=COB.comunas[+S.comuna];
+  const nombreCom=fCom?fCom.properties.Comuna:'';
   const hosps=ESTS.filter(e=>e.cod_comuna===+S.comuna);
-  const est=estimarCoberturaComuna(fCom);
-  const cuerpo = est==null
-    ? `<div class="cob-note" style="padding-top:13px">${tr('cob.comPending')}</div>`
-    : `<div class="cob-body">${gaugeHTML(tr('gauge.terComCub'),est,c.ter,
-        tr('cob.vsReg',{v:fmt(c.ter)}))}</div>
-       <div class="cob-note">${tr('cob.comNote')}</div>`;
-  card.innerHTML=`
-    <div class="cob-head"><div class="amb">${tr('cob.comHead')}</div>
-      <div class="nom">${fCom?fCom.properties.Comuna:''}</div></div>
-    ${cuerpo}
-    <div class="riesgo"><h4>${hosps.length? tr('cob.comHosps'):tr('cob.comNoHosps')}</h4>
-      ${hosps.map(h=>`<div class="hosp-item"><span class="nm">${h.name}</span>
-        <a href="#" data-vuela="${h.id}">${tr('cob.see')}</a></div>`).join('')||
-        `<p class="hint" style="margin:0">${tr('cob.comVecinas')}</p>`}
-    </div>`;
+  const de=tr('de.comuna',{name:nombreCom});
+  let pobl='';
+  if(c && c.per>0) pobl=bloquePoblacion(c,de);
+  else if(c) pobl=`<div class="cob-sec"><p class="cob-nota" style="margin:0">${tr('cob.sinManzanas',{tot:fmt(c.pob_total||0,0)})}</p></div>`;
+  card.innerHTML=`${cabecera(nombreCom,`${tr('cob.comunaDe',{region:esc(nombreReg)})}`)}
+    ${pobl}${c?bloqueTerritorio(c,de):''}
+    ${bloqueEstablecimientos(hosps,hosps.length?tr('cob.comHosps'):tr('cob.comNoHosps'),tr('cob.comVecinas'))}`;
+  enlazarTarjeta(card);
+}
+/* si el comienzo de la tarjeta quedó fuera de la vista (se eligió algo al final de una lista
+   larga), se sube hasta el título del paso 3 */
+function verTarjeta(){
+  const sec=$('cobCard').closest('.paso');
+  if(sec.getBoundingClientRect().top < document.querySelector('header.top').getBoundingClientRect().bottom)
+    sec.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+/* clics dentro de la tarjeta: región del ranking, comuna de la lista o establecimiento */
+function enlazarTarjeta(card){
+  card.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{
+    $('selRegion').value=b.dataset.region; irARegion(b.dataset.region); verTarjeta();
+  });
+  card.querySelectorAll('[data-comuna]').forEach(a=>a.onclick=ev=>{
+    ev.preventDefault(); $('selComuna').value=a.dataset.comuna; irAComuna(a.dataset.comuna); verTarjeta();
+  });
   card.querySelectorAll('[data-vuela]').forEach(a=>a.onclick=ev=>{
     ev.preventDefault();
-    const e=ESTS.find(x=>x.id===+a.dataset.vuela);
-    map.flyTo([e.lat,e.lon],12,{duration:.7});
-    seleccionarHospital(e.id);
+    const e=ESTS.find(x=>x.id===+a.dataset.vuela), g=S.iso[e.id]&&S.iso[e.id][30];
+    /* encuadra su área de 30 minutos, que es la que resume el popup */
+    if(g) map.flyToBounds(L.geoJSON(g).getBounds().pad(.08),{duration:.7,maxZoom:12});
+    else map.flyTo([e.lat,e.lon],12,{duration:.7});
+    seleccionarHospital(e.id); verTarjeta();
   });
-}
-
-function estimarCoberturaComuna(fCom){
-  if(!fCom) return null;
-  const codR=fCom.properties.codregion;
-  const polys=[];
-  ESTS.filter(e=>e.codregion===codR).forEach(e=>{
-    const g=S.iso[e.id] && S.iso[e.id][45];
-    if(g) polys.push(g);
-  });
-  if(!polys.length) return null;
-  const bb=bboxDeGeom(fCom.geometry);
-  let dentroComuna=0,cubiertos=0,intentos=0;
-  while(dentroComuna<420 && intentos<4200){
-    intentos++;
-    const p=[bb.w+Math.random()*(bb.e-bb.w), bb.s+Math.random()*(bb.n-bb.s)];
-    if(!dentroDeGeom(p,fCom.geometry)) continue;
-    dentroComuna++;
-    if(polys.some(g=>dentroDeGeom(p,g))) cubiertos++;
-  }
-  if(dentroComuna<40) return null;
-  return cubiertos/dentroComuna*100;
 }
 
 /* =====================================================================
@@ -746,21 +837,21 @@ function evaluarPunto(lat,lon,esEmergencia,silencioso=false){
 
   const box=$('puntoRes'); box.classList.add('on');
   let veredicto;
+  /* texto oscuro sobre un fondo suave del color del tiempo: se lee bien también en amarillo */
   if(mejor!==null){
-    veredicto=`<div class="veredicto" style="background:${TIER_COLOR[mejor]}">
-      <span class="big">≤ ${mejor} min</span> ${tr('ver.reach')}</div>`;
+    veredicto=`<div class="veredicto" style="--c:${TIER_COLOR[mejor]}">
+      <span class="big">≤ ${mejor} min</span><span>${tr('ver.reach')}</span></div>`;
   }else if(algunaCargada){
-    veredicto=`<div class="veredicto" style="background:#C8102E">
-      <span class="big">&gt; 60 min</span> ${tr('ver.out')}</div>`;
+    veredicto=`<div class="veredicto" style="--c:${COLOR_FUERA}">
+      <span class="big">&gt; 60 min</span><span>${tr('ver.out')}</span></div>`;
   }else{
-    veredicto=`<div class="veredicto" style="background:var(--gris)">
-      ${tr('ver.pending')}</div>`;
+    veredicto=`<div class="veredicto" style="--c:${COLOR_FUERA}"><span>${tr('ver.pending')}</span></div>`;
   }
   box.innerHTML=`
-    <div class="pr-head"><b>${esEmergencia?tr('pr.myLoc'):tr('pr.point')}${fCom?` · ${fCom.properties.Comuna}`:''}</b>
+    <div class="pr-head"><b>${esEmergencia?tr('pr.myLoc'):tr('pr.point')}${fCom?`, ${fCom.properties.Comuna}`:''}</b>
       <button id="prCerrar">${tr('pr.remove')}</button></div>
     ${veredicto}
-    <div style="font-size:11px;color:var(--gris);margin-bottom:4px">${tr('pr.nearest')}</div>
+    <div class="sub-lbl">${tr('pr.nearest')}</div>
     ${cercanos.map(({e,d})=>`<div class="hosp-item">
       <span class="km">${fmt(d)} km</span>
       <span class="nm">${e.name}<small>${e.comuna}</small></span>
@@ -811,7 +902,7 @@ async function colocarSim(lat,lon){
     marker:L.marker([lat,lon],{icon:iconoSim(),title:tr('sim.markerTitle')}).addTo(map)};
   $('leySim').hidden=false;
   const caja=$('simRes'); caja.classList.add('on');
-  caja.innerHTML=`<div class="pr-head"><b>${tr('sim.name')}${fCom?` · ${fCom.properties.Comuna}`:''}</b>
+  caja.innerHTML=`<div class="pr-head"><b>${tr('sim.name')}${fCom?`, ${fCom.properties.Comuna}`:''}</b>
       <button id="simQuitar">${tr('pr.remove')}</button></div>
     <p class="hint" style="margin:0">${tr('sim.calc')}</p>`;
   $('simQuitar').onclick=quitarSim;
@@ -828,16 +919,16 @@ async function colocarSim(lat,lon){
       const min=Math.round(f.properties.value/60);
       if(!TIERS.includes(min)) return;
       areas[min]=areaGeomKm2(f.geometry);
-      const capa=L.geoJSON(f,{style:{color:TIER_COLOR[min],weight:2.2,dashArray:'7,6',opacity:.95,
-        fillColor:TIER_COLOR[min],fillOpacity:.14}})
+      const capa=L.geoJSON(f,{pane:'isoSim'+min,style:{color:SIM_COLOR,weight:2.2,dashArray:'7,6',opacity:1,
+        fillColor:TIER_COLOR[min],fillOpacity:1}})
         .bindTooltip(tr('sim.tooltip',{t:min}),{sticky:true}).addTo(map);
       S.sim.capas.push(capa);
     });
-    caja.innerHTML=`<div class="pr-head"><b>${tr('sim.name')}${fCom?` · ${fCom.properties.Comuna}`:''}</b>
+    caja.innerHTML=`<div class="pr-head"><b>${tr('sim.name')}${fCom?`, ${fCom.properties.Comuna}`:''}</b>
         <button id="simQuitar">${tr('pr.remove')}</button></div>
-      <div class="veredicto" style="background:${SIM_COLOR}">${tr('sim.ready')}</div>
+      <div class="veredicto" style="--c:${SIM_COLOR}"><span>${tr('sim.ready')}</span></div>
       ${[30,45,60].map(t=>areas[t]!=null?`<div class="hosp-item">
-        <span style="width:11px;height:11px;border-radius:50%;background:${TIER_COLOR[t]};flex:none"></span>
+        <span style="width:12px;height:12px;border-radius:3px;background:${TIER_COLOR[t]};flex:none"></span>
         <span class="km">≤ ${t} min</span>
         <span class="nm">${tr('sim.cover',{v:fmt(areas[t],0)})}</span></div>`:'').join('')}
       <p class="hint" style="margin:8px 0 0">${tr('sim.tempNote')}</p>
@@ -851,7 +942,7 @@ async function colocarSim(lat,lon){
   }catch(err){
     if(!S.sim) return;
     caja.innerHTML=`<div class="pr-head"><b>${tr('sim.name')}</b><button id="simQuitar">${tr('pr.remove')}</button></div>
-      <div class="veredicto" style="background:#C8102E">${tr('sim.err')}</div>
+      <div class="veredicto" style="--c:#C8102E"><span>${tr('sim.err')}</span></div>
       <div class="punto-btns"><button class="pbtn" id="simReintentar">${tr('sim.retry')}</button>
       <button class="pbtn" id="simQuitar2">${tr('pr.remove')}</button></div>`;
     $('simQuitar').onclick=quitarSim; $('simQuitar2').onclick=quitarSim;
@@ -871,13 +962,17 @@ function quitarSim(){
 /* =====================================================================
    Ayudas: bienvenida, modal, popovers “?”
 ===================================================================== */
+function abrirAyuda(){
+  try{ $('inpKey').value=localStorage.getItem('acv_key')||''; }catch(e){}
+  $('veloAyuda').classList.add('on');
+  setTimeout(()=>$('ayudaCerrar').focus(),30);
+}
 function wireAyudas(){
   const bienv=$('veloBienv'), ayuda=$('veloAyuda');
   try{ if(!localStorage.getItem('acv_bienv')) bienv.classList.add('on'); }catch(e){ bienv.classList.add('on'); }
   $('btnEmpezar').onclick=()=>{ if($('chkNoMostrar').checked) try{localStorage.setItem('acv_bienv','1');}catch(e){}
     bienv.classList.remove('on'); };
   $('btnGuia').onclick=()=>bienv.classList.add('on');
-  const abrirAyuda=()=>{ try{ $('inpKey').value=localStorage.getItem('acv_key')||''; }catch(e){} ayuda.classList.add('on'); };
   $('btnAyuda').onclick=abrirAyuda;
   $('linkAyudaFoot').onclick=ev=>{ev.preventDefault();abrirAyuda();};
   $('ayudaCerrar').onclick=()=>ayuda.classList.remove('on');
@@ -885,8 +980,11 @@ function wireAyudas(){
   document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){bienv.classList.remove('on');ayuda.classList.remove('on');$('popQ').classList.remove('on');
     if(S.puntoModo) activarPunto();
     if(S.simModo) desarmarSim(); } });
-  $('inpKey').addEventListener('change',ev=>{ try{localStorage.setItem('acv_key',ev.target.value.trim());}catch(e){} });
+  $('inpKey').addEventListener('change',ev=>{ try{localStorage.setItem('acv_key',ev.target.value.trim());}catch(e){} actualizarEstadoSim(); });
+  $('inpKey').addEventListener('input',actualizarEstadoSim);
+  document.addEventListener('click',ev=>{ const a=ev.target.closest('[data-abre-ayuda]'); if(a){ ev.preventDefault(); abrirAyuda(); } });
   $('btnCSV').onclick=ev=>{ ev.preventDefault(); descargarCSV(); };
+  $('btnCSVCom').onclick=ev=>{ ev.preventDefault(); descargarCSVComunas(); };
   $('btnExpIso').onclick=ev=>{ ev.preventDefault(); descargarIsocronas(); };
 
   const pop=$('popQ');
@@ -906,10 +1004,10 @@ function wireAyudas(){
 function descargarIsocronas(){
   const faltan=ESTS.length-Object.keys(S.iso).length;
   if(faltan>0){
-    aviso(tr('exp.missing',{n:faltan}),{error:true,ocultarEn:7000});
+    aviso(tr('exp.missing',{n:faltan,total:ESTS.length}),{error:true,ocultarEn:7000});
     return;
   }
-  const contenido='// Coberturas precalculadas (93 establecimientos x 30/45/60 min).\n'+
+  const contenido='// Coberturas precalculadas ('+ESTS.length+' establecimientos x 30/45/60 min).\n'+
     '// Generado desde la app · método: OpenRouteService driving-car (tesis I. Guajardo, DIINF-USACH).\n'+
     'window.ISOCRONAS='+JSON.stringify(S.iso)+';';
   const blob=new Blob([contenido],{type:'text/javascript;charset=utf-8'});
@@ -917,6 +1015,38 @@ function descargarIsocronas(){
   a.download='isocronas.js';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   aviso(tr('exp.done'),{ocultarEn:9000});
+}
+/* textos de la ayuda que dependen de los datos o de si la app trae clave del proyecto */
+function textosDinamicos(){
+  $('txtQue').innerHTML=tr('ayuda.p.que',{total:ESTS.length});
+  $('txtDatos').innerHTML=tr('ayuda.p.datos',{total:ESTS.length});
+  const n=COB.nacional;
+  if(n) $('txtCob').innerHTML=tr('ayuda.p.cob',{p:fmt(pct(n.per,n.pob_total))});
+  $('txtClave').innerHTML=tr(claveProyecto()?'ayuda.box.iso':'ayuda.box.isoSinClave');
+  actualizarEstadoSim();
+}
+/* sin ninguna clave de OpenRouteService no se puede simular: se avisa en vez de fallar después */
+function actualizarEstadoSim(){
+  const hay=!!orsKey();
+  $('simSinClave').hidden=hay; $('btnSim').disabled=!hay;
+}
+function descargarCSVComunas(){
+  const cols=['cod_comuna','comuna','provincia','region','poblacion_censo2024','personas_en_manzanas',
+    'personas_hasta_30min','personas_hasta_45min','personas_hasta_60min','pct_hasta_30min','pct_hasta_45min','pct_hasta_60min',
+    'pct_superficie_30min','pct_superficie_45min','pct_superficie_60min','superficie_km2','establecimientos'];
+  const regNom={}; REG.features.forEach(f=>regNom[f.properties.codregion]=f.properties.Region);
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const p2=(a,b)=>b>0? (a/b*100).toFixed(2) : '';
+  const filas=[cols.join(',')];
+  COM.features.slice().sort((a,b)=>a.properties.cod_comuna-b.properties.cod_comuna).forEach(f=>{
+    const pr=f.properties, c=COB.comunas[pr.cod_comuna]; if(!c) return;
+    filas.push([pr.cod_comuna,q(pr.Comuna),q(pr.Provincia||''),q(regNom[pr.codregion]||''),c.pob_total??'',c.per,
+      c.c30,c.c45,c.c60,p2(c.c30,c.per),p2(c.c45,c.per),p2(c.c60,c.per),c.ter30,c.ter45,c.ter60,c.area_km2,c.n_est].join(','));
+  });
+  const blob=new Blob(['\ufeff'+filas.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='cobertura_comunas_censo2024.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 function descargarCSV(){
   const filas=[['id','codigo','nombre','comuna','provincia','region','lat','lon'].join(',')];
@@ -931,8 +1061,6 @@ function descargarCSV(){
 /* =====================================================================
    Eventos y arranque
 ===================================================================== */
-function sinTiemposActivos(){ return !TIERS.some(t=>S.activos[t]); }
-
 function setModo(hosp){
   $('modoHosp').classList.toggle('on',hosp);  $('modoHosp').setAttribute('aria-pressed',hosp);
   $('modoTerr').classList.toggle('on',!hosp); $('modoTerr').setAttribute('aria-pressed',!hosp);
@@ -968,6 +1096,7 @@ function wire(){
   };
   TIERS.forEach(t=>$('t'+t).addEventListener('click',()=>alternarTier(t)));
   $('leyenda').querySelector('h4').addEventListener('click',()=>$('leyenda').classList.toggle('abierta'));
+  $('leyenda').querySelector('h4').setAttribute('role','button');
   $('btnPunto').onclick=activarPunto;
   $('btnGPS').onclick=usarGPS;
   $('inpHosp').addEventListener('input',ev=>renderHospSug(ev.target.value));
@@ -982,7 +1111,7 @@ function wire(){
 }
 
 /* =====================================================================
-   i18n: banderitas del header y re-render en vivo al cambiar idioma
+   i18n: selector ES/EN/PT del header y re-render en vivo al cambiar idioma
 ===================================================================== */
 function wireIdioma(){
   document.querySelectorAll('.lang-btn').forEach(b=>{
@@ -997,6 +1126,9 @@ function wireIdioma(){
     renderHospChips();
     if($('inpHosp')===document.activeElement) renderHospSug($('inpHosp').value);
     actualizarCobertura();
+    textosDinamicos();
+    actualizarLeyenda();
+    if(S.sel!==null && marcadores[S.sel]){ const id=S.sel; S.sel=null; seleccionarHospital(id); }
     refrescarVeredictoPendiente();
     /* si hay una simulación en curso, se recalcula su tarjeta reubicándola */
     if(S.sim){ const {lat,lon}=S.sim; quitarSim(); colocarSim(lat,lon); }
@@ -1009,5 +1141,7 @@ initMap();
 poblarRegiones();
 wire();
 wireAyudas();
+textosDinamicos();
+actualizarLeyenda();
 actualizarCobertura();
 cargarCoberturaNacional();

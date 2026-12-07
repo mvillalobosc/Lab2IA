@@ -3,10 +3,16 @@
    generar_isocronas.mjs: se corre UNA VEZ para dejar las coberturas
    precalculadas dentro de la app (data/isocronas.js).
 
-   Uso (desde la carpeta de la app, requiere Node 18+ y una clave propia de
-   OpenRouteService, gratis en openrouteservice.org):
+   Uso (desde la carpeta de la app, requiere Node 18+):
 
-       ORS_KEY=tu_clave node generar_isocronas.mjs
+       node generar_isocronas.mjs
+
+   La clave de OpenRouteService se toma de la variable ORS_KEY o, si no está,
+   de js/clave.js (la clave del proyecto). Sin ninguna de las dos, crea una
+   gratis en openrouteservice.org y corre: ORS_KEY=tu_clave node generar_isocronas.mjs
+
+   Ojo: después de cambiar data/isocronas.js hay que recalcular la cobertura de
+   población (data/cobertura.js) con el Censo 2024, porque sale de estas isócronas.
 
    Qué hace: consulta OpenRouteService (driving-car, 1800/2700/3600 s,
    el método de la tesis) para los 93 establecimientos, respetando el
@@ -21,7 +27,15 @@ import {fileURLToPath} from 'url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const ORS_URL = process.env.ORS_URL || 'https://api.openrouteservice.org/v2/isochrones/driving-car';
-const ORS_KEY = process.env.ORS_KEY || '';
+/* la clave del proyecto vive en js/clave.js (window.ORS_KEY_PROYECTO = '...') */
+function claveDelProyecto(){
+  try {
+    const txt = fs.readFileSync(path.join(AQUI,'js','clave.js'),'utf8');
+    const m = txt.match(/ORS_KEY_PROYECTO\s*=\s*['"]([^'"]*)['"]/);
+    return m ? m[1].trim() : '';
+  } catch (e) { return ''; }
+}
+const ORS_KEY = process.env.ORS_KEY || claveDelProyecto();
 if (!ORS_KEY) {
   console.error('Falta la clave de OpenRouteService. Crea una gratis en openrouteservice.org y corre:\n'+
     '    ORS_KEY=tu_clave node generar_isocronas.mjs');

@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use StrokeAccessCL, please cite this work."
 title: "StrokeAccessCL: visualisation system for stroke-care accessibility in Chile"
 type: software
-version: "1.0.0"
+version: "1.1.0"
+date-released: "2026-12-07"
 authors:
   - family-names: "Guajardo Arias"
     given-names: "Iván Alejandro"

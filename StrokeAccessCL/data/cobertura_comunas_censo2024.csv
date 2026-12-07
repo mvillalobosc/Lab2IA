@@ -1,0 +1,346 @@
+﻿cod_comuna,comuna,provincia,region,poblacion_censo2024,personas_en_manzanas,personas_hasta_30min,personas_hasta_45min,personas_hasta_60min,pct_hasta_30min,pct_hasta_45min,pct_hasta_60min,pct_superficie_30min,pct_superficie_45min,pct_superficie_60min,superficie_km2,establecimientos
+1101,"Iquique","Iquique","Región de Tarapacá",199587,191796,189844,190214,191016,98.98,99.18,99.59,1.76,2.4,3.18,2300.6,1
+1107,"Alto Hospicio","Iquique","Región de Tarapacá",142086,136835,136773,136773,136773,99.95,99.95,99.95,16.84,20.88,21.49,577.8,0
+1401,"Pozo Almonte","Tamarugal","Región de Tarapacá",16878,12865,0,7238,10621,0.00,56.26,82.56,0.01,0.34,1.02,13754.9,0
+1402,"Camiña","Tamarugal","Región de Tarapacá",1335,459,0,0,0,0.00,0.00,0.00,0,0,0,2201,0
+1403,"Colchane","Tamarugal","Región de Tarapacá",790,0,0,0,0,,,,0,0,0,3989,0
+1404,"Huara","Tamarugal","Región de Tarapacá",2858,1272,0,0,1199,0.00,0.00,94.26,0,0.01,0.27,10486.7,0
+1405,"Pica","Tamarugal","Región de Tarapacá",6272,4068,0,0,0,0.00,0.00,0.00,0,0,0,9001.4,0
+2101,"Antofagasta","Antofagasta","Región de Antofagasta",401096,389032,384439,384724,384724,98.82,98.89,98.89,0.46,0.79,1.01,30701.1,1
+2102,"Mejillones","Antofagasta","Región de Antofagasta",14084,13104,0,0,12267,0.00,0.00,93.61,0,0.05,0.88,3580.1,0
+2103,"Sierra Gorda","Antofagasta","Región de Antofagasta",1472,1377,0,0,1132,0.00,0.00,82.21,0.02,0.11,0.58,12904,0
+2104,"Taltal","Antofagasta","Región de Antofagasta",12097,11120,0,0,0,0.00,0.00,0.00,0,0,0,20434.9,0
+2201,"Calama","El Loa","Región de Antofagasta",166334,157265,157189,157189,157189,99.95,99.95,99.95,1.96,2.7,3.28,15528.1,1
+2202,"Ollagüe","El Loa","Región de Antofagasta",256,0,0,0,0,,,,0,0,0,2930.7,0
+2203,"San Pedro de Atacama","El Loa","Región de Antofagasta",9843,6034,0,0,0,0.00,0.00,0.00,0,0,0.04,23617.7,0
+2301,"Tocopilla","Tocopilla","Región de Antofagasta",25400,23765,0,0,0,0.00,0.00,0.00,0,0,0,4098.9,0
+2302,"María Elena","Tocopilla","Región de Antofagasta",4834,4483,0,0,0,0.00,0.00,0.00,0,0.07,0.19,12348.3,0
+3101,"Copiapó","Copiapó","Región de Atacama",168831,161420,159180,159180,159180,98.61,98.61,98.61,1.4,2.3,3.04,17761,1
+3102,"Caldera","Copiapó","Región de Atacama",18805,17113,0,0,12298,0.00,0.00,71.86,0,0.15,1.35,3700,0
+3103,"Tierra Amarilla","Copiapó","Región de Atacama",11846,10447,9050,9050,9050,86.63,86.63,86.63,0.2,0.4,0.68,11265.8,0
+3201,"Chañaral","Chañaral","Región de Atacama",12345,11278,0,0,0,0.00,0.00,0.00,0,0,0,5763.8,0
+3202,"Diego de Almagro","Chañaral","Región de Atacama",11397,10583,0,0,0,0.00,0.00,0.00,0,0,0,19001,0
+3301,"Vallenar","Huasco","Región de Atacama",54222,45638,44875,44876,45638,98.33,98.33,100.00,3.14,4.48,5.58,7226.9,1
+3302,"Alto del Carmen","Huasco","Región de Atacama",4788,953,0,0,505,0.00,0.00,52.99,0,0.1,0.29,6164.4,0
+3303,"Freirina","Huasco","Región de Atacama",7577,5035,1888,4991,4991,37.50,99.13,99.13,0.64,1.96,2.79,3210.6,0
+3304,"Huasco","Huasco","Región de Atacama",9369,7636,0,1247,7549,0.00,16.33,98.86,0.03,1.63,5.57,1600.9,0
+4101,"La Serena","Elqui","Región de Coquimbo",250141,226824,224645,225181,225212,99.04,99.28,99.29,14.57,18.06,22.4,1903.6,1
+4102,"Coquimbo","Elqui","Región de Coquimbo",263719,242608,233358,241090,241450,96.19,99.37,99.52,12.9,43.18,53.24,1429.3,1
+4103,"Andacollo","Elqui","Región de Coquimbo",11566,9580,0,0,9575,0.00,0.00,99.95,0.36,4.6,13.34,512.8,0
+4104,"La Higuera","Elqui","Región de Coquimbo",4335,3229,0,811,1907,0.00,25.12,59.06,0.05,0.68,1.71,4158.4,0
+4105,"Paihuano","Elqui","Región de Coquimbo",4649,1867,0,0,0,0.00,0.00,0.00,0,0,0,1517,0
+4106,"Vicuña","Elqui","Región de Coquimbo",28047,21410,0,1659,2938,0.00,7.75,13.72,0,0.37,0.87,7571.3,0
+4201,"Illapel","Choapa","Región de Coquimbo",32009,21624,0,0,0,0.00,0.00,0.00,0,0,0,2633.4,0
+4202,"Canela","Choapa","Región de Coquimbo",9639,4448,0,0,0,0.00,0.00,0.00,0,0,0,2194.3,0
+4203,"Los Vilos","Choapa","Región de Coquimbo",22879,18980,0,0,0,0.00,0.00,0.00,0,0,0,1850.5,0
+4204,"Salamanca","Choapa","Región de Coquimbo",27823,19054,0,0,0,0.00,0.00,0.00,0,0,0,3443,0
+4301,"Ovalle","Limarí","Región de Coquimbo",118696,93820,91877,93808,93808,97.93,99.99,99.99,12.24,21.73,26.99,3546.7,1
+4302,"Combarbalá","Limarí","Región de Coquimbo",12954,7455,0,0,0,0.00,0.00,0.00,0,0,0.9,2291.7,0
+4303,"Monte Patria","Limarí","Región de Coquimbo",29997,18285,0,7780,14598,0.00,42.55,79.84,0.12,1.03,2.99,4219.4,0
+4304,"Punitaqui","Limarí","Región de Coquimbo",12076,6323,2438,6323,6323,38.56,100.00,100.00,3.22,10.81,19.62,1088.5,0
+4305,"Río Hurtado","Limarí","Región de Coquimbo",4334,1215,0,0,231,0.00,0.00,19.01,0.07,0.4,1.28,2199.2,0
+5101,"Valparaíso","Valparaíso","Región de Valparaíso",284938,277116,274620,276657,276986,99.10,99.83,99.95,40.18,76.57,79.82,310.5,2
+5102,"Casablanca","Valparaíso","Región de Valparaíso",29876,21093,18352,20345,20999,87.01,96.45,99.55,4.46,16.67,36.12,949.4,0
+5103,"Concón","Valparaíso","Región de Valparaíso",48294,45305,45008,45303,45303,99.34,100.00,100.00,58.69,99.49,99.49,74.5,0
+5104,"Juan Fernández","Valparaíso","Región de Valparaíso",904,773,0,0,0,0.00,0.00,0.00,0,0,0,103.3,0
+5105,"Puchuncaví","Valparaíso","Región de Valparaíso",22539,18620,0,4964,18062,0.00,26.66,97.00,0,9.03,96.97,303.5,0
+5107,"Quintero","Valparaíso","Región de Valparaíso",35754,29638,623,1290,28835,2.10,4.35,97.29,6.53,33.96,92.37,146.9,0
+5109,"Viña del Mar","Valparaíso","Región de Valparaíso",334871,330109,330029,330109,330109,99.98,100.00,100.00,73.71,99.93,99.93,119.9,3
+5201,"Isla de Pascua","Isla de Pascua","Región de Valparaíso",4800,3827,0,0,0,0.00,0.00,0.00,0,0,0,163.3,0
+5301,"Los Andes","Los Andes","Región de Valparaíso",63440,61359,60600,60970,60973,98.76,99.37,99.37,2.99,4.05,4.92,1234.1,1
+5302,"Calle Larga","Los Andes","Región de Valparaíso",16597,12990,12990,12990,12990,100.00,100.00,100.00,17.53,18,18.24,320.8,0
+5303,"Rinconada","Los Andes","Región de Valparaíso",11855,8952,8952,8952,8952,100.00,100.00,100.00,33.45,34.35,90.67,123.4,0
+5304,"San Esteban","Los Andes","Región de Valparaíso",20112,13970,13893,13893,13893,99.45,99.45,99.45,5.53,6.86,7.07,1374.5,0
+5401,"La Ligua","Petorca","Región de Valparaíso",39270,30311,0,0,26943,0.00,0.00,88.89,0,0.33,5.88,1168.8,0
+5402,"Cabildo","Petorca","Región de Valparaíso",20015,13024,0,0,0,0.00,0.00,0.00,0,0.03,0.62,1453.6,0
+5403,"Papudo","Petorca","Región de Valparaíso",7561,6451,0,0,2314,0.00,0.00,35.87,0,0,17.31,167.2,0
+5404,"Petorca","Petorca","Región de Valparaíso",10206,6697,0,0,0,0.00,0.00,0.00,0,0,0,1516.9,0
+5405,"Zapallar","Petorca","Región de Valparaíso",7980,4829,0,2246,2778,0.00,46.51,57.53,0,5.84,53.73,287,0
+5501,"Quillota","Quillota","Región de Valparaíso",96753,83929,83929,83929,83929,100.00,100.00,100.00,38.81,41.37,71.66,304.7,1
+5502,"Calera","Quillota","Región de Valparaíso",50631,48606,48260,48271,48592,99.29,99.31,99.97,44.65,44.91,49.17,58,0
+5503,"Hijuelas","Quillota","Región de Valparaíso",19286,15181,12359,14484,14708,81.41,95.41,96.88,13.1,23.55,25.53,268.6,0
+5504,"La Cruz","Quillota","Región de Valparaíso",24939,21443,21412,21415,21443,99.86,99.87,100.00,47.05,48.63,83.12,77,0
+5506,"Nogales","Quillota","Región de Valparaíso",22136,17755,15706,17461,17685,88.46,98.34,99.61,9.69,17.52,45.62,403.1,0
+5601,"San Antonio","San Antonio","Región de Valparaíso",96770,91760,91105,91362,91405,99.29,99.57,99.61,19.57,60.75,90.26,400.3,1
+5602,"Algarrobo","San Antonio","Región de Valparaíso",16076,11408,0,8860,11249,0.00,77.66,98.61,0,13.91,57.04,176.9,0
+5603,"Cartagena","San Antonio","Región de Valparaíso",24599,22672,22622,22651,22651,99.78,99.91,99.91,26.9,29.94,31.53,244.7,0
+5604,"El Quisco","San Antonio","Región de Valparaíso",18971,16967,0,16205,16807,0.00,95.51,99.06,2.59,83.03,83.66,50.3,0
+5605,"El Tabo","San Antonio","Región de Valparaíso",16260,15185,8870,14443,14603,58.41,95.11,96.17,57.79,66.02,67.87,98.2,0
+5606,"Santo Domingo","San Antonio","Región de Valparaíso",13171,6696,6422,6422,6479,95.91,95.91,96.76,4.75,10.71,24.52,531.7,0
+5701,"San Felipe","San Felipe","Región de Valparaíso",80413,71348,71251,71251,71251,99.86,99.86,99.86,47.7,47.82,56.43,189.1,1
+5702,"Catemu","San Felipe","Región de Valparaíso",13760,10974,104,9542,10711,0.95,86.95,97.60,0.88,15.39,21.98,363.5,0
+5703,"Llaillay","San Felipe","Región de Valparaíso",25484,20025,0,19487,19792,0.00,97.31,98.84,0.98,16.88,48.68,347.6,0
+5704,"Panquehue","San Felipe","Región de Valparaíso",7269,5407,5329,5400,5407,98.56,99.87,100.00,26.17,37.14,99.89,117.6,0
+5705,"Putaendo","San Felipe","Región de Valparaíso",17336,11254,11137,11137,11137,98.96,98.96,98.96,4.92,6.46,6.9,1455.2,0
+5706,"Santa María","San Felipe","Región de Valparaíso",15134,12188,11933,11933,11933,97.91,97.91,97.91,35.16,35.47,35.8,168,0
+5801,"Quilpué","Marga Marga","Región de Valparaíso",162559,157024,156774,157024,157024,99.84,100.00,100.00,13.69,37.4,39.97,533.4,1
+5802,"Limache","Marga Marga","Región de Valparaíso",56145,45535,44584,45402,45409,97.91,99.71,99.72,38.91,60.63,61.91,297.7,0
+5803,"Olmué","Marga Marga","Región de Valparaíso",19778,13333,486,13077,13145,3.65,98.08,98.59,0.35,15.92,37.01,229.4,0
+5804,"Villa Alemana","Marga Marga","Región de Valparaíso",139571,137121,136957,137121,137121,99.88,100.00,100.00,71.72,75.98,75.98,95.3,0
+6101,"Rancagua","Cachapoal","Región del Libertador Bernardo O'Higgins",257744,248407,248407,248407,248407,100.00,100.00,100.00,56.39,59.48,60.55,261.3,1
+6102,"Codegua","Cachapoal","Región del Libertador Bernardo O'Higgins",13955,9182,9179,9179,9182,99.97,99.97,100.00,23.4,30.33,31.99,281.9,0
+6103,"Coinco","Cachapoal","Región del Libertador Bernardo O'Higgins",7916,4615,0,4428,4615,0.00,95.95,100.00,5.24,64.78,100,96.9,0
+6104,"Coltauco","Cachapoal","Región del Libertador Bernardo O'Higgins",21373,14744,0,12814,14369,0.00,86.91,97.46,0,31.23,48.35,222.2,0
+6105,"Doñihue","Cachapoal","Región del Libertador Bernardo O'Higgins",21925,18780,13802,18554,18619,73.49,98.80,99.14,29.33,46.91,53.2,81.3,0
+6106,"Graneros","Cachapoal","Región del Libertador Bernardo O'Higgins",35938,31964,31964,31964,31964,100.00,100.00,100.00,63.98,64.89,66.46,113.6,0
+6107,"Las Cabras","Cachapoal","Región del Libertador Bernardo O'Higgins",27554,13292,0,0,10459,0.00,0.00,78.69,0,0,7.85,750,0
+6108,"Machalí","Cachapoal","Región del Libertador Bernardo O'Higgins",60875,59273,56651,58393,58504,95.58,98.52,98.70,2.51,3.71,4.68,2597.5,0
+6109,"Malloa","Cachapoal","Región del Libertador Bernardo O'Higgins",13882,8607,7939,8603,8603,92.24,99.95,99.95,35.18,52.66,53.06,217.9,0
+6110,"Mostazal","Cachapoal","Región del Libertador Bernardo O'Higgins",27394,22283,21979,22203,22273,98.64,99.64,99.96,11.83,19.44,20.35,526,0
+6111,"Olivar","Cachapoal","Región del Libertador Bernardo O'Higgins",13901,10806,10293,10806,10806,95.25,100.00,100.00,73.26,100,100,45.4,0
+6112,"Peumo","Cachapoal","Región del Libertador Bernardo O'Higgins",14243,11975,0,8632,11975,0.00,72.08,100.00,0,9.54,47.35,152.6,0
+6113,"Pichidegua","Cachapoal","Región del Libertador Bernardo O'Higgins",20363,13582,562,8931,13446,4.14,65.76,99.00,0.69,24.17,72.83,322.6,0
+6114,"Quinta de Tilcoco","Cachapoal","Región del Libertador Bernardo O'Higgins",13558,8994,0,8931,8994,0.00,99.30,100.00,0,85,100,85.1,0
+6115,"Rengo","Cachapoal","Región del Libertador Bernardo O'Higgins",63620,55918,54286,55884,55899,97.08,99.94,99.97,14.71,31.41,32.11,587.2,0
+6116,"Requínoa","Cachapoal","Región del Libertador Bernardo O'Higgins",29508,22919,21537,22736,22736,93.97,99.20,99.20,18.97,24.08,24.39,675,0
+6117,"San Vicente","Cachapoal","Región del Libertador Bernardo O'Higgins",49559,33476,8278,33189,33469,24.73,99.14,99.98,6.51,36.56,54.68,485.6,0
+6201,"Pichilemu","Cardenal Caro","Región del Libertador Bernardo O'Higgins",19847,15805,0,0,0,0.00,0.00,0.00,0,0,0,716.7,0
+6202,"La Estrella","Cardenal Caro","Región del Libertador Bernardo O'Higgins",4609,1295,0,0,0,0.00,0.00,0.00,0,0,3.84,428.3,0
+6203,"Litueche","Cardenal Caro","Región del Libertador Bernardo O'Higgins",8852,3360,0,0,0,0.00,0.00,0.00,0,0,0.62,617.8,0
+6204,"Marchigüe","Cardenal Caro","Región del Libertador Bernardo O'Higgins",8715,3200,0,2266,3174,0.00,70.81,99.19,0,3.46,26.16,657.7,0
+6205,"Navidad","Cardenal Caro","Región del Libertador Bernardo O'Higgins",8885,3458,0,0,0,0.00,0.00,0.00,0,0,0,302.5,0
+6206,"Paredones","Cardenal Caro","Región del Libertador Bernardo O'Higgins",7228,2817,0,0,0,0.00,0.00,0.00,0,0,0.88,572,0
+6301,"San Fernando","Colchagua","Región del Libertador Bernardo O'Higgins",75585,67617,67177,67305,67406,99.35,99.54,99.69,6.06,7.15,8.54,2322.6,1
+6302,"Chépica","Colchagua","Región del Libertador Bernardo O'Higgins",15668,10559,7636,10483,10559,72.32,99.28,100.00,15.2,28.64,61.09,479.4,0
+6303,"Chimbarongo","Colchagua","Región del Libertador Bernardo O'Higgins",37258,27466,26010,27359,27413,94.70,99.61,99.81,25.24,49.67,65.02,508.3,0
+6304,"Lolol","Colchagua","Región del Libertador Bernardo O'Higgins",7791,2419,0,2207,2291,0.00,91.24,94.71,1.86,8.51,29.55,596.2,0
+6305,"Nancagua","Colchagua","Región del Libertador Bernardo O'Higgins",18723,14079,13905,14044,14044,98.76,99.75,99.75,41.67,76.28,76.34,151.7,0
+6306,"Palmilla","Colchagua","Región del Libertador Bernardo O'Higgins",13060,7353,6365,6687,6898,86.56,90.94,93.81,33.26,44.8,53.22,235.1,0
+6307,"Peralillo","Colchagua","Región del Libertador Bernardo O'Higgins",12493,6323,5953,6268,6323,94.15,99.13,100.00,13.55,29.76,64.32,281.7,0
+6308,"Placilla","Colchagua","Región del Libertador Bernardo O'Higgins",9438,4301,4293,4301,4301,99.81,100.00,100.00,45.68,71.24,71.32,143.1,0
+6309,"Pumanque","Colchagua","Región del Libertador Bernardo O'Higgins",4559,1245,0,0,1209,0.00,0.00,97.11,0,4.06,48.55,442.6,0
+6310,"Santa Cruz","Colchagua","Región del Libertador Bernardo O'Higgins",41209,33165,33107,33107,33133,99.83,99.83,99.90,34.3,36.91,71.9,392.2,1
+7101,"Talca","Talca","Región del Maule",232131,220899,220808,220899,220899,99.96,100.00,100.00,93.77,94.88,95.28,231.6,1
+7102,"Constitución","Talca","Región del Maule",47004,39646,0,0,0,0.00,0.00,0.00,0,0,0,1342.7,0
+7103,"Curepto","Talca","Región del Maule",9519,4167,0,0,596,0.00,0.00,14.30,0,0,0.63,1068.7,0
+7104,"Empedrado","Talca","Región del Maule",3990,2668,0,0,0,0.00,0.00,0.00,0,0,0,567.8,0
+7105,"Maule","Talca","Región del Maule",61081,49972,49831,49839,49839,99.72,99.73,99.73,60.55,65.83,73.16,239.2,0
+7106,"Pelarco","Talca","Región del Maule",9229,2934,2934,2934,2934,100.00,100.00,100.00,21.77,45.01,65.09,329,0
+7107,"Pencahue","Talca","Región del Maule",9181,3778,3245,3778,3778,85.89,100.00,100.00,7.24,20.31,27.53,957.4,0
+7108,"Río Claro","Talca","Región del Maule",14276,7755,1284,7179,7728,16.56,92.57,99.65,7.87,61.24,68.95,439.4,0
+7109,"San Clemente","Talca","Región del Maule",47380,29499,5961,28655,29364,20.21,97.14,99.54,1.14,6.68,10.7,4503.6,0
+7110,"San Rafael","Talca","Región del Maule",11230,5973,5965,5965,5965,99.87,99.87,99.87,44.88,72.14,74.01,258.9,0
+7201,"Cauquenes","Cauquenes","Región del Maule",42798,34417,303,347,33146,0.88,1.01,96.31,0.18,2.84,8.84,2120.9,0
+7202,"Chanco","Cauquenes","Región del Maule",9446,4742,0,0,0,0.00,0.00,0.00,0,0,0,524.4,0
+7203,"Pelluhue","Cauquenes","Región del Maule",8578,4737,0,0,0,0.00,0.00,0.00,0,0,0,370.7,0
+7301,"Curicó","Curicó","Región del Maule",159968,145763,145302,145535,145538,99.68,99.84,99.85,16.13,19.69,20.88,1331.8,1
+7302,"Hualañé","Curicó","Región del Maule",10775,6513,0,0,830,0.00,0.00,12.74,0,0,1.51,626.3,0
+7303,"Licantén","Curicó","Región del Maule",6892,5005,0,0,0,0.00,0.00,0.00,0,0,0,274.4,0
+7304,"Molina","Curicó","Región del Maule",48949,41106,40804,41029,41029,99.27,99.81,99.81,7.47,11.03,11.75,1521.1,0
+7305,"Rauco","Curicó","Región del Maule",11266,6482,6463,6463,6463,99.71,99.71,99.71,14.86,21.91,27.7,309,0
+7306,"Romeral","Curicó","Región del Maule",17233,9876,9807,9871,9872,99.30,99.95,99.96,3.64,6.72,7.45,1602.8,0
+7307,"Sagrada Familia","Curicó","Región del Maule",19427,14215,8725,10950,13333,61.38,77.03,93.80,12.3,19.6,25.53,550.7,0
+7308,"Teno","Curicó","Región del Maule",30113,15418,14335,15378,15418,92.98,99.74,100.00,23.33,39.34,55.81,619.6,0
+7309,"Vichuquén","Curicó","Región del Maule",4716,1744,0,0,0,0.00,0.00,0.00,0,0,0,454.3,0
+7401,"Linares","Linares","Región del Maule",96744,78403,78172,78387,78403,99.71,99.98,100.00,20.4,25.35,40.82,1468.9,1
+7402,"Colbún","Linares","Región del Maule",22637,12521,2210,12261,12266,17.65,97.92,97.96,2.12,5.8,7.47,2925.5,0
+7403,"Longaví","Linares","Región del Maule",33299,11483,10858,11481,11483,94.56,99.98,100.00,12.91,28.01,38.9,1452.7,0
+7404,"Parral","Linares","Región del Maule",45323,33140,32536,33140,33140,98.18,100.00,100.00,20.34,35.71,42.3,1637.2,1
+7405,"Retiro","Linares","Región del Maule",22310,9177,8374,9175,9177,91.25,99.98,100.00,26.95,41.64,79.4,826.1,0
+7406,"San Javier","Linares","Región del Maule",49559,39475,36356,39251,39373,92.10,99.43,99.74,5.74,16.58,24.64,1315.5,0
+7407,"Villa Alegre","Linares","Región del Maule",17919,12746,12746,12746,12746,100.00,100.00,100.00,90.77,100,100,185.2,0
+7408,"Yerbas Buenas","Linares","Región del Maule",20035,10781,6149,10757,10781,57.04,99.78,100.00,61.38,92.32,100,258.5,0
+8101,"Concepción","Concepción","Región del Bío-Bío",230375,226016,222433,223328,226016,98.41,98.81,100.00,50.06,72.8,100,220.7,3
+8102,"Coronel","Concepción","Región del Bío-Bío",123648,120767,118359,118836,118860,98.01,98.40,98.42,29.68,72.38,73.43,277.5,1
+8103,"Chiguayante","Concepción","Región del Bío-Bío",85822,85668,82361,83404,85668,96.14,97.36,100.00,40.01,47.87,100,73.3,0
+8104,"Florida","Concepción","Región del Bío-Bío",12958,5416,0,697,5290,0.00,12.87,97.67,0,17.07,69.13,602.9,0
+8105,"Hualqui","Concepción","Región del Bío-Bío",25795,22455,265,20256,20913,1.18,90.21,93.13,0.95,15.93,46.26,544.1,0
+8106,"Lota","Concepción","Región del Bío-Bío",39980,39610,39092,39092,39312,98.69,98.69,99.25,18.59,20.17,20.34,115.6,0
+8107,"Penco","Concepción","Región del Bío-Bío",48971,48159,47585,47764,47764,98.81,99.18,99.18,47.46,90.64,98.11,109.3,0
+8108,"San Pedro de la Paz","Concepción","Región del Bío-Bío",150992,150512,149300,150208,150208,99.19,99.80,99.80,53.24,97.03,97.03,110.4,0
+8109,"Santa Juana","Concepción","Región del Bío-Bío",14947,10028,0,9807,9885,0.00,97.80,98.57,0.2,3.1,13.22,770.8,0
+8110,"Talcahuano","Concepción","Región del Bío-Bío",147322,145379,144010,144213,144217,99.06,99.20,99.20,65.11,65.8,65.92,90.5,2
+8111,"Tomé","Concepción","Región del Bío-Bío",56907,51373,14,34945,50539,0.03,68.02,98.38,2.69,35.63,69.39,494.9,0
+8112,"Hualpén","Concepción","Región del Bío-Bío",87731,87097,86814,87097,87097,99.68,100.00,100.00,78.01,86.1,86.78,53.5,1
+8201,"Lebu","Arauco","Región del Bío-Bío",25246,22652,0,0,2528,0.00,0.00,11.16,0.04,1.28,11.16,566.6,0
+8202,"Arauco","Arauco","Región del Bío-Bío",37163,31221,2020,21385,27704,6.47,68.50,88.74,1.66,12.06,28.33,959.6,0
+8203,"Cañete","Arauco","Región del Bío-Bío",34640,18454,0,0,2140,0.00,0.00,11.60,0,0,3.65,1089.4,0
+8204,"Contulmo","Arauco","Región del Bío-Bío",5905,3149,0,0,0,0.00,0.00,0.00,0,0,0,635.6,0
+8205,"Curanilahue","Arauco","Región del Bío-Bío",31119,29292,29220,29220,29220,99.75,99.75,99.75,11.83,16.27,23.46,994.3,1
+8206,"Los Álamos","Arauco","Región del Bío-Bío",21950,18397,381,17927,18174,2.07,97.45,98.79,1.39,6.9,12.43,600.6,0
+8207,"Tirúa","Arauco","Región del Bío-Bío",10208,3356,0,0,0,0.00,0.00,0.00,0,0,0,624,0
+8301,"Los Ángeles","Biobío","Región del Bío-Bío",219441,158766,157361,158698,158766,99.12,99.96,100.00,44.7,70.56,80.81,1748.8,1
+8302,"Antuco","Biobío","Región del Bío-Bío",4373,2111,0,0,2066,0.00,0.00,97.87,0,0,0.74,1958.8,0
+8303,"Cabrero","Biobío","Región del Bío-Bío",31256,22423,0,20738,22423,0.00,92.49,100.00,0.34,16.77,73.56,657.1,0
+8304,"Laja","Biobío","Región del Bío-Bío",23706,15880,0,320,15682,0.00,2.02,98.75,0.87,15.18,94.15,344.6,0
+8305,"Mulchén","Biobío","Región del Bío-Bío",29036,22755,116,22721,22721,0.51,99.85,99.85,1.29,10.22,32.82,1919.2,0
+8306,"Nacimiento","Biobío","Región del Bío-Bío",26140,22358,0,22299,22358,0.00,99.74,100.00,0.03,4.83,20.52,912.7,0
+8307,"Negrete","Biobío","Región del Bío-Bío",10723,6083,4834,5914,6083,79.47,97.22,100.00,28.72,61.65,77.61,156.1,0
+8308,"Quilaco","Biobío","Región del Bío-Bío",4440,1998,0,0,1976,0.00,0.00,98.90,0,0.06,4.41,1128.1,0
+8309,"Quilleco","Biobío","Región del Bío-Bío",9700,6593,3009,6317,6317,45.64,95.81,95.81,2.07,12.66,15.52,1124.2,0
+8310,"San Rosendo","Biobío","Región del Bío-Bío",3575,2902,0,0,2902,0.00,0.00,100.00,0,0,17.65,91,0
+8311,"Santa Bárbara","Biobío","Región del Bío-Bío",14075,7602,0,7453,7600,0.00,98.04,99.97,0,4.16,9.32,1247.4,0
+8312,"Tucapel","Biobío","Región del Bío-Bío",15729,13918,0,1884,11991,0.00,13.54,86.15,0,0.28,7.75,907.8,0
+8313,"Yumbel","Biobío","Región del Bío-Bío",23170,14476,0,710,13540,0.00,4.90,93.53,0,2.75,28.33,725.9,0
+8314,"Alto Biobío","Biobío","Región del Bío-Bío",6016,929,0,0,0,0.00,0.00,0.00,0,0,0,2119.2,0
+9101,"Temuco","Cautín","Región de La Araucanía",292518,270216,270136,270153,270216,99.97,99.98,100.00,59.61,70.98,92.94,465.9,1
+9102,"Carahue","Cautín","Región de La Araucanía",24957,13138,10710,10909,13050,81.52,83.03,99.33,2.93,15.49,32.2,1339.4,0
+9103,"Cunco","Cautín","Región de La Araucanía",19177,10251,0,1890,10104,0.00,18.44,98.57,0.07,4,19.65,1887.9,0
+9104,"Curarrehue","Cautín","Región de La Araucanía",7733,2384,0,0,468,0.00,0.00,19.63,0,0,0.46,1161.7,0
+9105,"Freire","Cautín","Región de La Araucanía",26164,7838,7788,7811,7838,99.36,99.66,100.00,31.28,50.82,100,875.3,0
+9106,"Galvarino","Cautín","Región de La Araucanía",12710,4224,0,4224,4224,0.00,100.00,100.00,1.02,15.39,49.87,564,0
+9107,"Gorbea","Cautín","Región de La Araucanía",14148,9899,9138,9765,9899,92.31,98.65,100.00,14.9,57.48,59.97,690.2,0
+9108,"Lautaro","Cautín","Región de La Araucanía",41936,28642,28642,28642,28642,100.00,100.00,100.00,47.47,57.41,64.09,905.7,1
+9109,"Loncoche","Cautín","Región de La Araucanía",25158,16352,2304,16352,16352,14.09,100.00,100.00,9,40.17,59.21,971.4,0
+9110,"Melipeuco","Cautín","Región de La Araucanía",6796,2733,0,0,0,0.00,0.00,0.00,0,0,0,1105.7,0
+9111,"Nueva Imperial","Cautín","Región de La Araucanía",33988,17374,17374,17374,17374,100.00,100.00,100.00,64.26,77.22,87.04,729.8,1
+9112,"Padre Las Casas","Cautín","Región de La Araucanía",80656,44457,41632,44457,44457,93.65,100.00,100.00,72,94.13,97.78,461.5,0
+9113,"Perquenco","Cautín","Región de La Araucanía",7438,3654,3654,3654,3654,100.00,100.00,100.00,39.65,52.71,56.83,331.4,0
+9114,"Pitrufquén","Cautín","Región de La Araucanía",27041,16991,16581,16991,16991,97.59,100.00,100.00,43.62,77.07,82.96,579.9,1
+9115,"Pucón","Cautín","Región de La Araucanía",32321,18065,722,17568,17862,4.00,97.25,98.88,1.81,6.71,15.74,1246.7,0
+9116,"Saavedra","Cautín","Región de La Araucanía",12877,2976,0,0,2947,0.00,0.00,99.03,0,5.07,44.76,396.5,0
+9117,"Teodoro Schmidt","Cautín","Región de La Araucanía",15639,6058,0,860,3607,0.00,14.20,59.54,2.04,22.9,44.54,653.5,0
+9118,"Toltén","Cautín","Región de La Araucanía",10041,4285,0,0,0,0.00,0.00,0.00,0,1,6.64,849.5,0
+9119,"Vilcún","Cautín","Región de La Araucanía",31575,17545,8252,14550,17485,47.03,82.93,99.66,7.28,20.25,32.5,1414.8,0
+9120,"Villarrica","Cautín","Región de La Araucanía",67737,38723,38263,38613,38630,98.81,99.72,99.76,34.06,44.51,45.96,1293,1
+9121,"Cholchol","Cautín","Región de La Araucanía",13167,4316,4185,4316,4316,96.96,100.00,100.00,18.96,55.56,68.92,428.3,0
+9201,"Angol","Malleco","Región de La Araucanía",53022,48148,47706,47706,47897,99.08,99.08,99.48,15.12,26.72,35.92,1197.2,1
+9202,"Collipulli","Malleco","Región de La Araucanía",24303,17640,15462,17639,17640,87.65,99.99,100.00,1.91,20.55,32.47,1312,0
+9203,"Curacautín","Malleco","Región de La Araucanía",18536,13334,0,12603,12737,0.00,94.52,95.52,0.8,6.26,13.89,1657.8,0
+9204,"Ercilla","Malleco","Región de La Araucanía",7730,4193,4103,4103,4187,97.85,97.85,99.86,12.91,26.76,52.8,494.5,0
+9205,"Lonquimay","Malleco","Región de La Araucanía",10247,3677,0,0,0,0.00,0.00,0.00,0,0,0,3930.5,0
+9206,"Los Sauces","Malleco","Región de La Araucanía",7348,4311,140,4277,4279,3.25,99.21,99.26,2.45,12.28,20.5,849.3,0
+9207,"Lumaco","Malleco","Región de La Araucanía",9253,3687,0,0,1401,0.00,0.00,38.00,0,0.16,5.63,1113.1,0
+9208,"Purén","Malleco","Región de La Araucanía",12184,7498,0,0,7370,0.00,0.00,98.29,0,0.84,12.54,462.8,0
+9209,"Renaico","Malleco","Región de La Araucanía",10686,8394,8318,8318,8394,99.09,99.09,100.00,18.04,26.98,72.27,262.4,0
+9210,"Traiguén","Malleco","Región de La Araucanía",18873,14281,14247,14247,14273,99.76,99.76,99.94,4.66,19.81,42.7,899,0
+9211,"Victoria","Malleco","Región de La Araucanía",34464,25889,25809,25860,25889,99.69,99.89,100.00,26.08,47.37,60.76,1262.5,1
+10101,"Puerto Montt","Llanquihue","Región de Los Lagos",277040,233302,232148,232158,232540,99.51,99.51,99.67,21.28,37.03,45.47,1666.7,1
+10102,"Calbuco","Llanquihue","Región de Los Lagos",36474,17295,0,8056,17033,0.00,46.58,98.49,1.78,41.67,69.23,575.3,0
+10103,"Cochamó","Llanquihue","Región de Los Lagos",4199,550,0,0,0,0.00,0.00,0.00,0,0,0,3918,0
+10104,"Fresia","Llanquihue","Región de Los Lagos",12320,7979,0,0,7642,0.00,0.00,95.78,0,0.38,11.23,1278.2,0
+10105,"Frutillar","Llanquihue","Región de Los Lagos",22554,15981,13669,15974,15978,85.53,99.96,99.98,1.49,17.72,62.79,830.2,0
+10106,"Los Muermos","Llanquihue","Región de Los Lagos",17162,8440,0,0,8403,0.00,0.00,99.56,0,1.2,17.4,1213.4,0
+10107,"Llanquihue","Llanquihue","Región de Los Lagos",18088,14203,14078,14078,14156,99.12,99.12,99.67,14.82,26.32,84.7,435.5,0
+10108,"Maullín","Llanquihue","Región de Los Lagos",15063,8426,0,0,4967,0.00,0.00,58.95,1.67,13.79,36.37,806.3,0
+10109,"Puerto Varas","Llanquihue","Región de Los Lagos",52942,34787,34005,34553,34553,97.75,99.33,99.33,2.72,7.76,11.51,4032.3,0
+10201,"Castro","Chiloé","Región de Los Lagos",46997,34415,34328,34415,34415,99.75,100.00,100.00,30.28,46.95,46.95,468.5,1
+10202,"Ancud","Chiloé","Región de Los Lagos",40949,27420,26077,26438,26438,95.10,96.42,96.42,9.15,34.27,45.09,1767,2
+10203,"Chonchi","Chiloé","Región de Los Lagos",16078,5938,510,5848,5868,8.59,98.48,98.82,3.94,11.97,16.63,1364.2,0
+10204,"Curaco de Vélez","Chiloé","Región de Los Lagos",3662,854,0,854,854,0.00,100.00,100.00,0,33.02,69.44,79.2,0
+10205,"Dalcahue","Chiloé","Región de Los Lagos",14894,6631,6563,6574,6574,98.97,99.14,99.14,2.73,11.49,27.59,1229.9,0
+10206,"Puqueldón","Chiloé","Región de Los Lagos",4048,714,0,0,0,0.00,0.00,0.00,0,0,0.85,94.7,0
+10207,"Queilén","Chiloé","Región de Los Lagos",5690,2343,0,0,0,0.00,0.00,0.00,0,0,11.58,327.5,0
+10208,"Quellón","Chiloé","Región de Los Lagos",28460,17647,0,0,0,0.00,0.00,0.00,0,0,0,3328.9,0
+10209,"Quemchi","Chiloé","Región de Los Lagos",8409,2500,0,0,0,0.00,0.00,0.00,0,0,6.49,429.9,0
+10210,"Quinchao","Chiloé","Región de Los Lagos",7678,3285,0,0,3272,0.00,0.00,99.60,0,0,11.49,150.7,0
+10301,"Osorno","Osorno","Región de Los Lagos",166455,146631,145862,146000,146440,99.48,99.57,99.87,28.86,50.75,62.47,953.9,1
+10302,"Puerto Octay","Osorno","Región de Los Lagos",8865,3641,0,2532,3518,0.00,69.54,96.62,0.62,5.81,17.91,1798.1,0
+10303,"Purranque","Osorno","Región de Los Lagos",19542,13620,8233,13588,13588,60.45,99.77,99.77,0.54,10.8,29.29,1450.7,0
+10304,"Puyehue","Osorno","Región de Los Lagos",11712,5590,0,0,1266,0.00,0.00,22.65,0,2.13,6.54,1620.1,0
+10305,"Río Negro","Osorno","Región de Los Lagos",13874,7564,6762,7564,7564,89.40,100.00,100.00,12.12,28.62,46.9,1277.9,0
+10306,"San Juan de la Costa","Osorno","Región de Los Lagos",7776,1084,0,337,1078,0.00,31.09,99.45,0.3,7.96,21.74,1504.1,0
+10307,"San Pablo","Osorno","Región de Los Lagos",10883,5279,5173,5173,5173,97.99,97.99,97.99,16.88,24.76,30.06,631.2,0
+10401,"Chaitén","Palena","Región de Los Lagos",4025,1741,0,0,0,0.00,0.00,0.00,0,0,0,8236.6,0
+10402,"Futaleufú","Palena","Región de Los Lagos",3062,1991,0,0,0,0.00,0.00,0.00,0,0,0,1238.7,0
+10403,"Hualaihué","Palena","Región de Los Lagos",9480,4458,0,0,0,0.00,0.00,0.00,0,0,0,2875,0
+10404,"Palena","Palena","Región de Los Lagos",1903,1062,0,0,0,0.00,0.00,0.00,0,0,0,2651.1,0
+11101,"Coyhaique","Coyhaique","Región de Aysén del Gral.Ibañez del Campo",57823,46371,45519,46045,46045,98.16,99.30,99.30,3.2,4.76,6.5,7266.7,1
+11102,"Lago Verde","Coyhaique","Región de Aysén del Gral.Ibañez del Campo",779,0,0,0,0,,,,0,0,0,5429.2,0
+11201,"Aysén","Aysén","Región de Aysén del Gral.Ibañez del Campo",23170,19778,0,0,36,0.00,0.00,0.18,0.03,0.07,0.19,29736.4,0
+11202,"Cisnes","Aysén","Región de Aysén del Gral.Ibañez del Campo",5137,3794,0,0,0,0.00,0.00,0.00,0,0,0,15266.1,0
+11203,"Guaitecas","Aysén","Región de Aysén del Gral.Ibañez del Campo",1598,1442,0,0,0,0.00,0.00,0.00,0,0,0,577.4,0
+11301,"Cochrane","Capitán Prat","Región de Aysén del Gral.Ibañez del Campo",3458,2636,0,0,0,0.00,0.00,0.00,0,0,0,8634.8,0
+11302,"O'Higgins","Capitán Prat","Región de Aysén del Gral.Ibañez del Campo",647,481,0,0,0,0.00,0.00,0.00,0,0,0,8124.1,0
+11303,"Tortel","Capitán Prat","Región de Aysén del Gral.Ibañez del Campo",505,437,0,0,0,0.00,0.00,0.00,0,0,0,19827.4,0
+11401,"Chile Chico","General Carrera","Región de Aysén del Gral.Ibañez del Campo",4905,3512,0,0,0,0.00,0.00,0.00,0,0,0,5723.6,0
+11402,"Río Ibáñez","General Carrera","Región de Aysén del Gral.Ibañez del Campo",2723,1617,0,0,0,0.00,0.00,0.00,0,0,0.01,6029.9,0
+12101,"Punta Arenas","Magallanes","Región de Magallanes y Antártica Chilena",132363,125026,124805,124805,124805,99.82,99.82,99.82,0.81,1.12,1.54,17792.5,1
+12102,"Laguna Blanca","Magallanes","Región de Magallanes y Antártica Chilena",269,0,0,0,0,,,,0,0.19,0.56,3506.8,0
+12103,"Río Verde","Magallanes","Región de Magallanes y Antártica Chilena",102,0,0,0,0,,,,0,0,0,9164,0
+12104,"San Gregorio","Magallanes","Región de Magallanes y Antártica Chilena",241,0,0,0,0,,,,0,0.04,0.21,6713,0
+12201,"Cabo de Hornos","Antártica Chilena","Región de Magallanes y Antártica Chilena",1750,1608,0,0,0,0.00,0.00,0.00,0,0,0,15988.5,0
+12301,"Porvenir","Tierra del Fuego","Región de Magallanes y Antártica Chilena",6809,5893,0,0,0,0.00,0.00,0.00,0,0,0,7216.6,0
+12302,"Primavera","Tierra del Fuego","Región de Magallanes y Antártica Chilena",431,0,0,0,0,,,,0,0,0,4253,0
+12303,"Timaukel","Tierra del Fuego","Región de Magallanes y Antártica Chilena",157,0,0,0,0,,,,0,0,0,10886.9,0
+12401,"Natales","Última Esperanza","Región de Magallanes y Antártica Chilena",24152,21152,20952,20952,20952,99.05,99.05,99.05,0.19,0.27,0.38,51594.8,1
+12402,"Torres del Paine","Última Esperanza","Región de Magallanes y Antártica Chilena",203,0,0,0,0,,,,0,0.01,0.15,6097.1,0
+13101,"Santiago","Santiago","Región Metropolitana de Santiago",438856,432081,432081,432081,432081,100.00,100.00,100.00,100,100,100,23.3,4
+13102,"Cerrillos","Santiago","Región Metropolitana de Santiago",85041,81648,81648,81648,81648,100.00,100.00,100.00,100,100,100,16.6,0
+13103,"Cerro Navia","Santiago","Región Metropolitana de Santiago",127250,124888,124888,124888,124888,100.00,100.00,100.00,100,100,100,11.1,0
+13104,"Conchalí","Santiago","Región Metropolitana de Santiago",121587,120365,120365,120365,120365,100.00,100.00,100.00,100,100,100,10.1,0
+13105,"El Bosque","Santiago","Región Metropolitana de Santiago",155257,151990,151990,151990,151990,100.00,100.00,100.00,100,100,100,14.1,0
+13106,"Estación Central","Santiago","Región Metropolitana de Santiago",181049,179223,179223,179223,179223,100.00,100.00,100.00,100,100,100,15,2
+13107,"Huechuraba","Santiago","Región Metropolitana de Santiago",101808,100606,100606,100606,100606,100.00,100.00,100.00,100,100,100,45.6,0
+13108,"Independencia","Santiago","Región Metropolitana de Santiago",116943,115162,115162,115162,115162,100.00,100.00,100.00,100,100,100,7,3
+13109,"La Cisterna","Santiago","Región Metropolitana de Santiago",103157,101845,101845,101845,101845,100.00,100.00,100.00,100,100,100,10.2,0
+13110,"La Florida","Santiago","Región Metropolitana de Santiago",374836,371110,369280,369342,369342,99.51,99.52,99.52,58.49,58.67,58.67,73.3,3
+13111,"La Granja","Santiago","Región Metropolitana de Santiago",112022,110812,110812,110812,110812,100.00,100.00,100.00,100,100,100,9.5,0
+13112,"La Pintana","Santiago","Región Metropolitana de Santiago",175421,173448,173448,173448,173448,100.00,100.00,100.00,100,100,100,30.5,0
+13113,"La Reina","Santiago","Región Metropolitana de Santiago",89870,89300,89237,89240,89240,99.93,99.93,99.93,85.11,85.23,85.23,23.1,1
+13114,"Las Condes","Santiago","Región Metropolitana de Santiago",296134,292863,292304,292391,292393,99.81,99.84,99.84,47.59,48.86,48.86,96.9,3
+13115,"Lo Barnechea","Santiago","Región Metropolitana de Santiago",112620,108782,106342,106969,106983,97.76,98.33,98.35,7.29,9.7,10.36,1026.2,1
+13116,"Lo Espejo","Santiago","Región Metropolitana de Santiago",87295,85958,85958,85958,85958,100.00,100.00,100.00,100,100,100,8.1,0
+13117,"Lo Prado","Santiago","Región Metropolitana de Santiago",91290,90079,90079,90079,90079,100.00,100.00,100.00,100,100,100,6,0
+13118,"Macul","Santiago","Región Metropolitana de Santiago",123800,122712,122712,122712,122712,100.00,100.00,100.00,100,100,100,13.1,0
+13119,"Maipú","Santiago","Región Metropolitana de Santiago",503635,496347,496347,496347,496347,100.00,100.00,100.00,64.69,100,100,137.7,2
+13120,"Ñuñoa","Santiago","Región Metropolitana de Santiago",241467,239730,239730,239730,239730,100.00,100.00,100.00,100,100,100,17.3,0
+13121,"Pedro Aguirre Cerda","Santiago","Región Metropolitana de Santiago",96062,94610,94610,94610,94610,100.00,100.00,100.00,100,100,100,8.4,0
+13122,"Peñalolén","Santiago","Región Metropolitana de Santiago",236478,232654,232011,232177,232177,99.72,99.79,99.79,63.11,64.08,64.08,54.1,1
+13123,"Providencia","Santiago","Región Metropolitana de Santiago",143974,142742,142742,142742,142742,100.00,100.00,100.00,100,100,100,13.9,6
+13124,"Pudahuel","Santiago","Región Metropolitana de Santiago",227820,221269,220956,221269,221269,99.86,100.00,100.00,56.61,68.56,69.7,199.7,0
+13125,"Quilicura","Santiago","Región Metropolitana de Santiago",205624,203166,203166,203166,203166,100.00,100.00,100.00,100,100,100,56.8,0
+13126,"Quinta Normal","Santiago","Región Metropolitana de Santiago",129351,127669,127669,127669,127669,100.00,100.00,100.00,100,100,100,11.6,1
+13127,"Recoleta","Santiago","Región Metropolitana de Santiago",154615,150729,150729,150729,150729,100.00,100.00,100.00,100,100,100,15.4,2
+13128,"Renca","Santiago","Región Metropolitana de Santiago",143622,142305,142305,142305,142305,100.00,100.00,100.00,100,100,100,24.1,0
+13129,"San Joaquín","Santiago","Región Metropolitana de Santiago",95602,94824,94824,94824,94824,100.00,100.00,100.00,100,100,100,9.8,0
+13130,"San Miguel","Santiago","Región Metropolitana de Santiago",150829,149778,149778,149778,149778,100.00,100.00,100.00,100,100,100,9.7,2
+13131,"San Ramón","Santiago","Región Metropolitana de Santiago",76002,74802,74802,74802,74802,100.00,100.00,100.00,100,100,100,6.4,1
+13132,"Vitacura","Santiago","Región Metropolitana de Santiago",86420,85380,85380,85380,85380,100.00,100.00,100.00,100,100,100,27.9,2
+13201,"Puente Alto","Cordillera","Región Metropolitana de Santiago",568086,560695,560695,560695,560695,100.00,100.00,100.00,89.21,89.66,89.77,85.5,1
+13202,"Pirque","Cordillera","Región Metropolitana de Santiago",29060,15565,14685,15471,15519,94.35,99.40,99.70,21.68,23.52,23.94,442.6,0
+13203,"San José de Maipo","Cordillera","Región Metropolitana de Santiago",17441,11414,2987,8328,10332,26.17,72.96,90.52,0.2,0.61,1,4986,0
+13301,"Colina","Chacabuco","Región Metropolitana de Santiago",173293,144642,143164,143586,143897,98.98,99.27,99.48,31.63,33.4,39.45,972,1
+13302,"Lampa","Chacabuco","Región Metropolitana de Santiago",145160,120044,82294,119981,120044,68.55,99.95,100.00,29.89,46.43,58.9,448.9,0
+13303,"Tiltil","Chacabuco","Región Metropolitana de Santiago",19742,16301,7602,10848,16301,46.64,66.55,100.00,8.82,20.87,69.69,653.7,0
+13401,"San Bernardo","Maipo","Región Metropolitana de Santiago",306371,296664,296664,296664,296664,100.00,100.00,100.00,100,100,100,154.1,1
+13402,"Buin","Maipo","Región Metropolitana de Santiago",116969,104291,104276,104286,104286,99.99,100.00,100.00,83.2,83.38,83.39,217.5,1
+13403,"Calera de Tango","Maipo","Región Metropolitana de Santiago",25491,13307,13307,13307,13307,100.00,100.00,100.00,100,100,100,73.3,0
+13404,"Paine","Maipo","Región Metropolitana de Santiago",78828,52475,51052,52253,52355,97.29,99.58,99.77,30.29,38.95,40.59,680.9,0
+13501,"Melipilla","Melipilla","Región Metropolitana de Santiago",136325,94282,91408,93991,94268,96.95,99.69,99.99,22.04,43.2,59.19,1349.8,1
+13502,"Alhué","Melipilla","Región Metropolitana de Santiago",7768,5458,0,0,706,0.00,0.00,12.94,0,0,0.69,844.1,0
+13503,"Curacaví","Melipilla","Región Metropolitana de Santiago",35165,22971,16355,22894,22941,71.20,99.66,99.87,4.29,25.66,31.41,696.9,0
+13504,"María Pinto","Melipilla","Región Metropolitana de Santiago",15352,9005,626,8793,8929,6.95,97.65,99.16,1.18,19.2,44.64,395.4,0
+13505,"San Pedro","Melipilla","Región Metropolitana de Santiago",11108,933,0,532,933,0.00,57.02,100.00,0,8.54,42.79,783.8,0
+13601,"Talagante","Talagante","Región Metropolitana de Santiago",76429,59646,59125,59234,59646,99.13,99.31,100.00,96.04,96.38,99.06,128.8,1
+13602,"El Monte","Talagante","Región Metropolitana de Santiago",37497,31600,31247,31299,31376,98.88,99.05,99.29,40.48,49.15,89.7,115.3,0
+13603,"Isla de Maipo","Talagante","Región Metropolitana de Santiago",39274,30363,30278,30304,30313,99.72,99.81,99.84,54.18,57.22,58.67,186.2,0
+13604,"Padre Hurtado","Talagante","Región Metropolitana de Santiago",81243,74836,74830,74830,74836,99.99,99.99,100.00,68.79,78.59,100,79.4,0
+13605,"Peñaflor","Talagante","Región Metropolitana de Santiago",94402,85671,85671,85671,85671,100.00,100.00,100.00,70.28,70.75,100,68.4,0
+14101,"Valdivia","Valdivia","Región de Los Ríos",170043,151399,145886,149941,149941,96.36,99.04,99.04,16.88,32.95,42.95,952.4,1
+14102,"Corral","Valdivia","Región de Los Ríos",5501,3236,0,0,0,0.00,0.00,0.00,0.13,1.3,3.16,709.2,0
+14103,"Lanco","Valdivia","Región de Los Ríos",16876,10674,0,2540,7496,0.00,23.80,70.23,0,1.41,12.47,530.2,0
+14104,"Los Lagos","Valdivia","Región de Los Ríos",21431,10730,0,0,1977,0.00,0.00,18.42,0,0.03,1.52,1786.1,0
+14105,"Máfil","Valdivia","Región de Los Ríos",8074,4518,0,0,4518,0.00,0.00,100.00,0,2.77,37.55,585.7,0
+14106,"Mariquina","Valdivia","Región de Los Ríos",22973,13389,0,771,12068,0.00,5.76,90.13,0,1.18,10.31,1301.3,0
+14107,"Paillaco","Ranco","Región de Los Ríos",19802,11545,0,1203,11545,0.00,10.42,100.00,0.05,5.08,26.6,900.8,0
+14108,"Panguipulli","Valdivia","Región de Los Ríos",35098,16706,0,0,1675,0.00,0.00,10.03,0.07,1.11,3.31,3296,0
+14201,"La Unión","Ranco","Región de Los Ríos",38907,25338,0,24395,25208,0.00,96.28,99.49,0.27,6.29,17.14,2134.4,0
+14202,"Futrono","Ranco","Región de Los Ríos",15635,8716,0,0,0,0.00,0.00,0.00,0,0,0,2090.9,0
+14203,"Lago Ranco","Ranco","Región de Los Ríos",10527,2457,0,0,0,0.00,0.00,0.00,0,0,0,1762.6,0
+14204,"Río Bueno","Ranco","Región de Los Ríos",33363,18778,1447,18078,18595,7.71,96.27,99.03,0.57,2.82,11.89,2177,0
+15101,"Arica","Arica","Región de Arica y Parinacota",241653,216950,216083,216083,216083,99.60,99.60,99.60,5.49,8.11,9.64,4799.9,1
+15102,"Camarones","Arica","Región de Arica y Parinacota",861,0,0,0,0,,,,0,0,0.13,3928.2,0
+15201,"Putre","Parinacota","Región de Arica y Parinacota",1547,932,0,0,0,0.00,0.00,0.00,0,0,0,5887.8,0
+15202,"General Lagos","Parinacota","Región de Arica y Parinacota",508,0,0,0,0,,,,0,0,0,2260.2,0
+16101,"Chillán","Diguillín","Región de Ñuble",190382,170964,170580,170964,170964,99.78,100.00,100.00,53.23,83.04,100,473.7,1
+16102,"Bulnes","Diguillín","Región de Ñuble",23863,14910,12797,14910,14910,85.83,100.00,100.00,8.85,81.59,97.16,425.2,0
+16103,"Chillán Viejo","Diguillín","Región de Ñuble",32688,28252,28252,28252,28252,100.00,100.00,100.00,46.28,100,100,266,0
+16104,"El Carmen","Diguillín","Región de Ñuble",13186,5609,0,0,5609,0.00,0.00,100.00,0,0,12.85,667.2,0
+16105,"Pemuco","Diguillín","Región de Ñuble",8930,5481,0,1051,5375,0.00,19.18,98.07,0,3.33,19.71,562.4,0
+16106,"Pinto","Diguillín","Región de Ñuble",12502,6884,4558,5241,6810,66.21,76.13,98.93,3.63,12.94,19.26,1101.3,0
+16107,"Quillón","Diguillín","Región de Ñuble",19165,11243,0,10986,11243,0.00,97.71,100.00,0,12.13,48.96,413.1,0
+16108,"San Ignacio","Diguillín","Región de Ñuble",17405,7088,0,6966,6984,0.00,98.28,98.53,1.72,38.03,85.24,362.1,0
+16109,"Yungay","Diguillín","Región de Ñuble",18680,13515,0,0,2197,0.00,0.00,16.26,0,0,3.02,820.8,0
+16201,"Quirihue","Itata","Región de Ñuble",11746,9365,0,0,0,0.00,0.00,0.00,0,0,0.19,585.3,0
+16202,"Cobquecura","Itata","Región de Ñuble",5495,2382,0,0,0,0.00,0.00,0.00,0,0,0,573,0
+16203,"Coelemu","Itata","Región de Ñuble",15895,10772,0,1072,6862,0.00,9.95,63.70,0,4.08,36.12,340.2,0
+16204,"Ninhue","Itata","Región de Ñuble",5763,1609,0,121,1609,0.00,7.52,100.00,0,3.81,32.25,403.9,0
+16205,"Portezuelo","Itata","Región de Ñuble",5203,1983,0,1978,1983,0.00,99.75,100.00,0.06,9.04,76.57,290.5,0
+16206,"Ranquil","Itata","Región de Ñuble",6508,2423,309,2411,2423,12.75,99.50,100.00,1.07,21.25,54.01,248.2,0
+16207,"Treguaco","Itata","Región de Ñuble",6124,3335,0,0,0,0.00,0.00,0.00,0,0,0,316.8,0
+16301,"San Carlos","Punilla","Región de Ñuble",55847,36115,36076,36113,36115,99.89,99.99,100.00,54.5,65.64,74.18,876.2,1
+16302,"Coihueco","Punilla","Región de Ñuble",29766,13101,9702,12256,13042,74.06,93.55,99.55,6.21,20.7,23.26,1774.3,0
+16303,"Ñiquén","Punilla","Región de Ñuble",12797,1409,1409,1409,1409,100.00,100.00,100.00,44.29,48.79,56.88,494.2,0
+16304,"San Fabián","Punilla","Región de Ñuble",5245,1952,0,0,1951,0.00,0.00,99.95,0,0.75,3.29,1538.4,0
+16305,"San Nicolás","Punilla","Región de Ñuble",15099,5578,5461,5578,5578,97.90,100.00,100.00,21.72,77.65,88.22,561.9,0

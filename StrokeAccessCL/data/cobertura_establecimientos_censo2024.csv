@@ -1,0 +1,94 @@
+﻿id,codigo,nombre,comuna,region,personas_hasta_30min,personas_hasta_45min,personas_hasta_60min,km2_30min,km2_45min,km2_60min
+1,101100,Hospital Dr Juan Noé Crevanni (Arica),Arica,Región de Arica y Parinacota,216083,216083,216083,291.6,575.4,1094.9
+2,102100,Hospital Dr Ernesto Torres Galdames (Iquique),Iquique,Región de Tarapacá,326617,334224,339609,142.2,227.0,371.1
+3,103101,Hospital Dr Carlos Cisternas (Calama),Calama,Región de Antofagasta,157189,157189,157697,306.3,441.4,605.5
+4,103100,Hospital Dr Leonardo Guzmán (Antofagasta),Antofagasta,Región de Antofagasta,384439,384724,397615,145.4,247.9,358.7
+5,104100,Hospital San José del Carmen (Copiapó),Copiapó,Región de Atacama,168229,168229,180527,272.2,458.6,652.8
+6,104103,Hospital Provincial del Huasco Monseñor Fernando Ariztía Ruiz (Vallenar),Vallenar,Región de Atacama,46763,51113,58683,247.9,420.6,627.2
+7,105100,Hospital San Juan de Dios (La Serena),La Serena,Región de Coquimbo,455011,462515,480650,414.5,890.2,1206.7
+8,105101,Hospital San Pablo (Coquimbo),Coquimbo,Región de Coquimbo,450453,463516,479615,282.1,886.7,1405.9
+9,105102,Hospital Dr Antonio Tirado Lanas (Ovalle),Ovalle,Región de Coquimbo,94314,107911,116819,475.9,948.3,1427.0
+10,108100,Hospital de San Camilo (San Felipe),San Felipe,Región de Valparaíso,195529,230710,350433,427.0,633.1,1176.7
+11,108101,Hospital San Juan de Dios (Los Andes),Los Andes,Región de Valparaíso,181887,236462,440112,369.1,578.7,1617.9
+12,107101,Hospital San Martín (Quillota),Quillota,Región de Valparaíso,344494,867419,1287452,387.5,974.2,2082.2
+13,,Hospital Naval Almirante Nef (Viña del Mar),Viña del Mar,Región de Valparaíso,926241,1052850,1235232,314.7,996.8,1441.9
+14,105109,Hospital Clínico de Viña del Mar (Viña del Mar),Viña del Mar,Región de Valparaíso,956655,1142982,1251641,366.4,880.1,1305.0
+15,107100,Hospital Dr Gustavo Fricke (Viña del Mar),Viña del Mar,Región de Valparaíso,954430,1139664,1250813,365.2,877.4,1299.4
+16,106100,Hospital Carlos Van Buren (Valparaíso),Valparaíso,Región de Valparaíso,715160,1001649,1185513,252.5,822.3,1404.4
+17,107102,Hospital de Quilpué,Quilpué,Región de Valparaíso,774186,1163755,1225313,371.9,862.7,1235.2
+18,106102,Hospital Dr Eduardo Pereira Ramírez (Valparaíso),Valparaíso,Región de Valparaíso,585754,968436,1157028,217.5,766.0,1484.2
+19,,Clínica Alemana Chicureo (Santiago),Colina,Región Metropolitana de Santiago,2652302,5615708,6914567,807.6,1484.3,2514.4
+20,112527,Clínica Alemana La Dehesa (Santiago),Lo Barnechea,Región Metropolitana de Santiago,3396831,6193639,6858605,596.1,1417.0,2314.3
+21,109117,Hospital Clínico Fach (Santiago),Las Condes,Región Metropolitana de Santiago,2894703,6024391,6832125,450.5,1171.1,2189.4
+22,,Clínica Las Condes (Santiago),Las Condes,Región Metropolitana de Santiago,3401018,6203185,6859588,568.3,1399.3,2303.1
+23,,Clínica RedSalud Vitacura (Santiago),Vitacura,Región Metropolitana de Santiago,5093691,6637391,6930748,902.0,1772.7,2751.5
+24,112200,Clínica Alemana (Santiago),Vitacura,Región Metropolitana de Santiago,4807986,6597935,6912039,740.7,1673.3,2786.5
+25,,Clínica Universidad de los Andes (Santiago),Las Condes,Región Metropolitana de Santiago,2376659,5989339,6799719,318.1,1067.4,2132.7
+26,110120,"Hospital Dr Félix Bulnes Cerda (Santiago, Quinta Normal)",Quinta Normal,Región Metropolitana de Santiago,5434040,6838440,7107272,1023.5,2238.6,3242.6
+27,109101,"Hospital Clínico de Niños Dr Roberto del Río (Santiago, Independencia)",Independencia,Región Metropolitana de Santiago,5119311,6743675,7057035,945.8,1934.8,3045.4
+28,,Hospital Clínico U. de Chile (Santiago),Independencia,Región Metropolitana de Santiago,5119311,6743675,7057035,945.8,1934.8,3045.4
+29,109100,"Complejo Hospitalario San José (Santiago, Independencia)",Independencia,Región Metropolitana de Santiago,5041748,6736407,7054285,917.3,1912.6,3017.4
+30,,Clínica Indisa (Santiago),Providencia,Región Metropolitana de Santiago,5349637,6759220,7004985,901.5,1899.1,2919.7
+31,109102,Hospital Clínico UC Christus (Santiago),Recoleta,Región Metropolitana de Santiago,5120526,6746274,7056536,936.4,1943.9,3034.0
+32,,Clínica Dávila (Santiago),Recoleta,Región Metropolitana de Santiago,5369559,6783329,7048393,962.9,2010.6,2868.9
+33,112102,"Hospital de Niños Dr Luis Calvo Mackenna (Santiago, Providencia)",Providencia,Región Metropolitana de Santiago,5432491,6774881,7018154,883.5,1971.0,2969.2
+34,,Clínica Santa María (Santiago),Providencia,Región Metropolitana de Santiago,5437151,6793017,7045363,963.6,2062.9,3039.6
+35,112100,"Hospital Del Salvador (Santiago, Providencia)",Providencia,Región Metropolitana de Santiago,5663486,6826591,7053470,949.7,2093.8,2908.0
+36,112104,Instituto de Neurocirugía Dr Alfonso Asenjo,Providencia,Región Metropolitana de Santiago,5671730,6820427,7047574,898.4,2028.2,3007.9
+37,112103,Instituto Nacional de Enfermedades Respiratorias y Cirugía Torácica,Providencia,Región Metropolitana de Santiago,5714675,6827689,7052256,908.4,2100.9,3094.8
+38,,Clínica UC Christus (Santiago),Santiago,Región Metropolitana de Santiago,5668830,6826048,7052408,960.2,2093.0,2988.2
+39,110100,"Hospital San Juan de Dios (Santiago, Santiago)",Santiago,Región Metropolitana de Santiago,5891384,6878767,7127808,1096.3,2419.8,3280.3
+40,111195,"Hospital de Urgencia Asistencia Pública Dr Alejandro del Río (Santiago, Santiago)",Santiago,Región Metropolitana de Santiago,5884864,6854302,7061380,989.7,2158.3,3170.4
+41,109105,Hospital Militar (Santiago),La Reina,Región Metropolitana de Santiago,4884873,6629455,6962546,591.1,1596.2,2675.0
+42,,Clínica Hospital del Profesor (Santiago),Estación Central,Región Metropolitana de Santiago,6092938,6905758,7169017,1182.4,2544.4,3389.4
+43,,Clínica RedSalud Santiago (Santiago),Estación Central,Región Metropolitana de Santiago,6072466,6904308,7164012,1168.7,2537.5,3386.2
+44,111100,"Hospital Clínico San Borja-Arriarán (Santiago, Santiago)",Santiago,Región Metropolitana de Santiago,6063328,6851184,7064943,945.2,2141.5,3235.6
+45,,Clínica Indisa Maipú,Maipú,Región Metropolitana de Santiago,6332216,7014986,7349658,1388.3,2801.2,4165.1
+46,113130,"Hospital Dr Exequiel González Cortés (Santiago, San Miguel)",San Miguel,Región Metropolitana de Santiago,6211190,6893298,7125826,984.9,2093.4,3223.1
+47,113100,"Hospital Barros Luco Trudeau (Santiago, San Miguel)",San Miguel,Región Metropolitana de Santiago,6125867,6864979,7115111,894.2,2024.5,3065.3
+48,112101,"Hospital Dr Luis Tisné B (Santiago, Peñalolén)",Peñalolén,Región Metropolitana de Santiago,5958477,6727778,7291392,883.2,1896.3,3221.7
+49,111101,Hospital Clínico Metropolitano El Carmen,Maipú,Región Metropolitana de Santiago,5739135,6951127,7156773,1096.2,2399.5,3522.8
+50,,Clínica Bupa Santiago (Santiago),La Florida,Región Metropolitana de Santiago,6022506,6721742,7325316,939.5,1975.8,3212.7
+51,114105,Hospital Clinico Metropolitano La Florida,La Florida,Región Metropolitana de Santiago,6164029,6762520,7346486,1002.1,2073.2,3246.4
+52,,Clínica Dávila Vespucio (Santiago),La Florida,Región Metropolitana de Santiago,6173567,6770849,7346087,988.8,2077.0,3247.9
+53,114103,Hospital Padre Alberto Hurtado (San Ramón),San Ramón,Región Metropolitana de Santiago,6141513,6818503,7349267,1062.3,2121.6,3464.0
+54,114101,"Complejo Hospitalario Dr Sótero del Río (Santiago, Puente Alto)",Puente Alto,Región Metropolitana de Santiago,4608233,6589635,7285303,815.8,1750.2,3051.3
+55,113180,"Hospital El Pino (Santiago, San Bernardo)",San Bernardo,Región Metropolitana de Santiago,5184737,6621427,7336567,922.6,1964.2,3200.5
+56,106103,Hospital Claudio Vicuña (San Antonio),San Antonio,Región de Valparaíso,131167,255401,500018,247.6,663.6,1865.0
+57,110130,Hospital Adalberto Steeger (Talagante),Talagante,Región Metropolitana de Santiago,1560488,6194689,7277723,677.1,1967.1,3556.8
+58,110150,Hospital San José (Melipilla),Melipilla,Región Metropolitana de Santiago,177479,1017279,5590167,395.8,1270.9,3432.3
+59,113150,Hospital San Luis (Buin),Buin,Región Metropolitana de Santiago,3117882,6723627,7483095,1139.1,2224.5,3563.4
+60,115100,Hospital Regional de Rancagua,Rancagua,Región del Libertador Bernardo O'Higgins,468977,733463,2912808,667.7,1664.8,2746.5
+61,115107,Hospital San Juan de Dios (San Fernando),San Fernando,Región del Libertador Bernardo O'Higgins,175964,556508,951830,541.8,1634.4,2933.8
+62,115110,Hospital de Santa Cruz,Santa Cruz,Región del Libertador Bernardo O'Higgins,69758,89848,226852,414.3,775.0,2568.7
+63,116100,Hospital San Juan de Dios (Curicó),Curicó,Región del Maule,252467,514537,783509,752.1,1635.5,3198.4
+64,116105,Hospital Dr César Garavagno Burotto (Talca),Talca,Región del Maule,338111,592660,741926,845.1,2262.2,3871.2
+65,116108,Hospital Presidente Carlos Ibáñez del Campo (Linares),Linares,Región del Maule,150555,467374,551063,970.1,2180.7,3842.9
+66,116110,Hospital San José (Parral),Parral,Región del Maule,107841,283722,699304,974.7,2450.1,4517.1
+67,117102,Hospital de San Carlos,San Carlos,Región de Ñuble,262854,318946,454827,1014.0,2519.7,4866.1
+68,117101,Hospital Clínico Herminda Martín (Chillán),Chillán,Región de Ñuble,262357,301776,382670,697.9,2594.3,4771.9
+69,119100,Hospital Las Higueras (Talcahuano),Talcahuano,Región del Bío-Bío,647589,796220,971065,255.5,639.7,1588.5
+70,,Clínica BioBío (Concepción-Talcahuano),Talcahuano,Región del Bío-Bío,684755,851760,976217,301.1,727.0,1699.5
+71,,Clínica Andes Salud (Concepción-Talcahuano),Hualpén,Región del Bío-Bío,702746,870432,969219,240.3,635.0,1514.5
+72,118100,Hospital Clínico Regional Dr Guillermo Grant Benavente (Concepción),Concepción,Región del Bío-Bío,716832,839173,974718,305.9,752.3,1813.5
+73,,Hospital San Francisco (Concepción-Talcahuano),Concepción,Región del Bío-Bío,715611,843057,973566,302.6,727.2,1815.3
+74,,Clínica Sanatorio Alemán (Concepción-Talcahuano),Concepción,Región del Bío-Bío,693303,838438,974619,254.2,661.0,1774.5
+75,118105,Hospital San José (Coronel),Coronel,Región del Bío-Bío,241997,480684,851074,117.3,405.5,667.3
+76,120101,Complejo Asistencial Dr Víctor Ríos Ruiz (Los Angeles),Los Ángeles,Región del Bío-Bío,161732,257935,377328,848.2,1966.6,4147.3
+77,128109,Hospital Provincial Dr Rafael Avaría (Curanilahue),Curanilahue,Región del Bío-Bío,31621,68441,82293,142.1,326.6,685.0
+78,129100,Hospital Dr Mauricio Heyermann (Angol),Angol,Región de La Araucanía,62176,136542,325631,310.1,1026.6,2866.0
+79,129106,Hospital San José (Victoria),Victoria,Región de La Araucanía,78522,101187,373268,541.1,1446.0,3151.0
+80,121110,Hospital Dr Abraham Godoy (Lautaro),Lautaro,Región de La Araucanía,100263,350097,476901,747.7,1593.1,3235.5
+81,121109,Hospital Dr Hernán Henríquez Aravena (Temuco),Temuco,Región de La Araucanía,332519,414479,469754,733.2,1648.4,3749.1
+82,121114,Hospital de Intercultura (Nueva Imperial),Nueva Imperial,Región de La Araucanía,69393,327298,407367,753.5,1734.4,3238.5
+83,121117,Hospital de Pitrufquén,Pitrufquén,Región de La Araucanía,99231,357227,491958,692.9,2205.8,4524.7
+84,121121,Hospital de Villarrica,Villarrica,Región de La Araucanía,40176,76871,121807,595.4,1129.3,2213.6
+85,122100,Hospital Clínico Regional (Valdivia),Valdivia,Región de Los Ríos,145886,150754,178847,167.6,390.3,931.3
+86,123100,Hospital Base de Osorno,Osorno,Región de Los Lagos,167477,221625,269912,578.3,1673.0,3803.1
+87,124105,Hospital de Puerto Montt,Puerto Montt,Región de Los Lagos,293901,318603,358033,581.8,1610.7,3370.4
+88,911027,Hospital San Francisco (Pucón),Ancud,Región de Los Lagos,26077,26438,26438,145.6,599.2,708.0
+89,124100,Hospital de Ancud (Ancud),Ancud,Región de Los Lagos,26077,26438,26438,159.8,539.7,769.9
+90,133150,Hospital de Castro,Castro,Región de Los Lagos,41401,47692,50982,237.0,581.7,957.3
+91,125100,Hospital Regional de Coyhaique,Coyhaique,Región de Aysén del Gral.Ibañez del Campo,45519,46045,46082,240.5,366.5,542.8
+92,,Hospital Puerto Natales (Puerto Natales),Natales,Región de Magallanes y Antártica Chilena,20952,20952,20952,111.7,185.8,399.6
+93,126100,Hospital Dr Lautaro Navarro Avaria (Punta Arenas),Punta Arenas,Región de Magallanes y Antártica Chilena,124805,124805,124805,155.4,220.1,320.2

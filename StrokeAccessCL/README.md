@@ -29,7 +29,7 @@
 
 **StrokeAccessCL** es una aplicación web estática para visualizar la accesibilidad geográfica a los establecimientos que atienden el ataque cerebrovascular (ACV) en Chile. La interfaz permite explorar establecimientos, regiones, comunas, coberturas según el tiempo de traslado e información contextual a través de un mapa interactivo.
 
-La aplicación está implementada como un sitio web del lado del cliente. No requiere un backend propio para visualizar los datos ya incluidos en el repositorio. El navegador carga archivos JavaScript locales con establecimientos, límites administrativos e isócronas precalculadas, y usa Leaflet para dibujar el mapa.
+La aplicación está implementada como un sitio web del lado del cliente. No requiere un backend propio para visualizar los datos ya incluidos en el repositorio. El navegador carga archivos JavaScript locales con establecimientos, límites administrativos, isócronas precalculadas y la cobertura de población calculada con el Censo 2024, y usa Leaflet para dibujar el mapa.
 
 Despliegue público actual: [https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/](https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/)
 
@@ -38,13 +38,14 @@ El proyecto hermano [StrokeAccessRM](../StrokeAccessRM/) trabaja a escala de zon
 ### 2. Funcionalidades principales
 
 - Visualiza **93 establecimientos** con atención ACV georreferenciados en Chile.
-- Permite filtrar por **región**, **comuna con establecimiento** o **establecimiento específico**.
-- Muestra coberturas de viaje en auto para **30, 45 y 60 minutos**.
+- Permite filtrar por **región**, por cualquiera de las **345 comunas** del mapa o por **establecimiento específico**.
+- Muestra coberturas de viaje en auto para **30, 45 y 60 minutos**: cada lugar toma el color del menor tiempo que lo alcanza y la leyenda sigue a los tiempos encendidos.
+- Calcula cuántas personas (**Censo 2024**) y cuánta superficie quedan a cada tiempo en el país, cada región, cada comuna y cada establecimiento (`data/cobertura.js`).
 - Usa isócronas precalculadas desde `data/isocronas.js` cuando estén disponibles.
 - Permite consultar un punto mediante clic en el mapa, la búsqueda de direcciones o la geolocalización del navegador.
 - Informa de hospitales cercanos al punto consultado y entrega enlaces de ruta en Google Maps.
 - Incluye una función avanzada para simular un nuevo establecimiento con OpenRouteService.
-- Permite descargar los establecimientos en formato CSV y las coberturas en formato `isocronas.js`.
+- Permite descargar los establecimientos y la cobertura por comuna en formato CSV, y las coberturas en formato `isocronas.js`.
 - Soporta las interfaces en **español**, **inglés** y **portugués** mediante `js/i18n.js`.
 
 ### 3. Estructura del repositorio
@@ -69,17 +70,29 @@ Dentro del repositorio Lab2IA, la aplicación vive en la carpeta `StrokeAccessCL
 │   └── logo.svg
 ├── css/
 │   ├── README.md
-│   └── estilos.css
+│   ├── estilos.css
+│   └── fonts/
+│       ├── atkinson-next-400.woff2
+│       ├── atkinson-next-400-italic.woff2
+│       ├── atkinson-next-700.woff2
+│       └── atkinson-next-800.woff2
+├── img/
+│   └── logo-diinf.png
 ├── js/
 │   ├── README.md
 │   ├── app.js
-│   └── i18n.js
+│   ├── i18n.js
+│   └── clave.js
 ├── data/
 │   ├── README.md
 │   ├── establecimientos.js
 │   ├── regiones.js
 │   ├── comunas.js
-│   └── isocronas.js
+│   ├── isocronas.js
+│   ├── cobertura.js
+│   ├── cobertura_regiones_censo2024.csv
+│   ├── cobertura_comunas_censo2024.csv
+│   └── cobertura_establecimientos_censo2024.csv
 └── vendor/
     ├── README.md
     ├── leaflet.css
@@ -90,14 +103,19 @@ Dentro del repositorio Lab2IA, la aplicación vive en la carpeta `StrokeAccessCL
 
 | Archivo o carpeta | Rol |
 |---|---|
-| `index.html` | Define la estructura de la interfaz: encabezado, panel lateral, mapa, bienvenida y ayuda. |
-| `css/estilos.css` | Contiene el diseño visual, los colores, las tarjetas, el panel lateral, los modales y la respuesta móvil. |
-| `js/app.js` | Contiene la lógica principal: estado, mapa Leaflet, filtros, isócronas, consulta de puntos, simulación y descargas. |
-| `js/i18n.js` | Diccionario multilingüe usado por la interfaz, con 187 claves en cada idioma. |
+| `index.html` | Define la estructura de la interfaz: encabezado con idiomas, panel lateral de cuatro pasos, mapa, leyenda, bienvenida y ayuda. |
+| `css/estilos.css` | Contiene el diseño visual, los colores, las tarjetas, el panel lateral, los modales y la versión para teléfono (mapa arriba y panel debajo). |
+| `css/fonts/` | Letra Atkinson Hyperlegible Next, pensada para lectura fácil, guardada en la carpeta para que la app no dependa de internet. |
+| `img/logo-diinf.png` | Logo del Departamento de Ingeniería Informática que muestra el encabezado. |
+| `js/app.js` | Contiene la lógica principal: estado, mapa Leaflet, filtros, isócronas, tarjetas de cobertura, consulta de puntos, simulación y descargas. |
+| `js/i18n.js` | Diccionario multilingüe usado por la interfaz, con 207 claves en cada idioma. |
+| `js/clave.js` | Clave de OpenRouteService del proyecto. En el repositorio va vacía (sección 10). |
 | `data/establecimientos.js` | Lista de establecimientos con coordenadas, región, comuna, código e identificador interno. |
 | `data/regiones.js` | Capa GeoJSON de regiones usada para filtros y encuadre del mapa. |
 | `data/comunas.js` | Capa GeoJSON de comunas usada para filtros y consulta territorial. |
 | `data/isocronas.js` | Coberturas precalculadas para 30, 45 y 60 minutos por establecimiento. |
+| `data/cobertura.js` | Población y superficie a 30, 45 y 60 minutos para el país, las regiones, las comunas y los establecimientos, calculadas con el Censo 2024 (sección 13.4). |
+| `data/cobertura_*_censo2024.csv` | Las mismas cifras en tablas, para revisarlas fuera de la app; la tabla regional trae la comparación con la memoria. La app no las carga. |
 | `vendor/` | Dependencias locales de Leaflet y MarkerCluster. |
 | `generar_isocronas.mjs` | Script de Node 18 o superior que pide las isócronas a OpenRouteService y escribe `data/isocronas.js` (sección 13.3). |
 | `package.json` | Define `npm run start` y `npm run start:py`, que levantan un servidor estático con Python; no declara dependencias. |
@@ -111,15 +129,15 @@ El repositorio Lab2IA tiene un `.gitignore` en su raíz que ignora `StrokeAccess
 
 ### 4. Capturas / Screenshots / Capturas
 
-| Vista principal | Región con isócronas |
+| Región Metropolitana | Establecimiento destacado |
 |---|---|
-| ![Vista principal](assets/screenshot-main.png) | ![Región seleccionada](assets/screenshot-region.png) |
+| ![Región Metropolitana con las tres bandas de tiempo](assets/screenshot-main.png) | ![Hospital Guillermo Grant Benavente destacado](assets/screenshot-region.png) |
 
 | Ayuda de la aplicación | Flujo de ejecución |
 |---|---|
 | ![Ayuda y metodología](assets/screenshot-help.png) | ![Pipeline de ejecución](assets/pipeline-code.png) |
 
-Las imágenes de este README se prepararon desde los archivos reales de la aplicación entregada: `index.html`, `css/`, `js/` y `data/`. No se usaron capturas ni figuras de la memoria escrita.
+Las capturas se tomaron en diciembre de 2026 con la aplicación de este repositorio abierta sin conexión: como las teselas de OpenStreetMap no cargan sin internet, el fondo del mapa son los límites comunales de `data/comunas.js` sobre color de mar. Los diagramas se dibujaron a partir del código. No se usaron capturas ni figuras de la memoria escrita.
 
 ### 5. Manual de uso
 
@@ -129,31 +147,34 @@ El panel lateral permite trabajar en dos modos:
 
 | Modo | Uso |
 |---|---|
-| **Por región / comuna** | Filtra el mapa por región y luego por comuna que contiene al menos un establecimiento. |
+| **Por región / comuna** | Filtra el mapa por región y luego por cualquier comuna de esa región; las comunas van agrupadas por provincia y las que tienen establecimiento lo indican. |
 | **Por establecimiento** | Permite buscar establecimientos por nombre o comuna y mostrar solo los seleccionados. |
 
-Al elegir una región, la aplicación centra el mapa sobre el territorio correspondiente y actualiza el panel de cobertura.
+Al elegir una región o una comuna, la aplicación centra el mapa, dibuja el contorno del área con línea punteada y actualiza el panel de cobertura. Los 93 establecimientos y sus isócronas siguen a la vista, porque la cobertura de un área también cuenta los hospitales de las regiones vecinas. Las regiones aparecen de norte a sur.
 
 #### 5.2 Activar tiempos de traslado
 
-Los botones **30 min**, **45 min** y **60 min** activan o desactivan las capas de isócronas. Cada isócrona representa el área desde la cual se alcanza un establecimiento con atención ACV en ese tiempo de viaje en auto.
+Los botones **30 min**, **45 min** y **60 min** activan o desactivan las capas de isócronas; los tres parten encendidos. Cada isócrona representa el área desde la cual se alcanza un establecimiento con atención ACV en ese tiempo de viaje en auto.
 
 | Tiempo | Color usado por la app | Uso principal |
 |---|---|---|
-| 30 minutos | Verde azulado `#00A499` | Cobertura cercana. |
-| 45 minutos | Amarillo `#EAAA00` | Tiempo de referencia principal usado en el panel. |
-| 60 minutos | Naranjo `#EA7600` | Cobertura ampliada. |
+| 30 minutos o menos | Verde azulado `#00A499` | Cobertura cercana. |
+| Entre 30 y 45 minutos | Amarillo `#EAAA00` | Tiempo de referencia principal usado en el ranking de regiones. |
+| Entre 45 y 60 minutos | Naranjo oscuro `#D35400` | Cobertura ampliada. |
+| Más de 60 minutos | Sin color | Fuera de las tres coberturas. |
+
+Cada tiempo se dibuja en su propia capa, con 30 minutos arriba y 60 abajo, y la transparencia se aplica a la capa completa y no a cada polígono. Así cada lugar toma el color del menor tiempo que lo alcanza, como dice la leyenda, y la superposición de muchos hospitales no oscurece ni mezcla los colores. Si se apaga un tiempo, la leyenda se ajusta: sin 30 minutos, el amarillo pasa a ser «45 minutos o menos». Los tres colores pasaron la revisión para daltonismo (protanopía, deuteranopía y tritanopía) y el de 60 minutos es más oscuro que en la versión anterior para distinguirlo del de 45. Con un establecimiento destacado, sus isócronas se dibujan encima con borde oscuro y las demás se atenúan.
 
 #### 5.3 Ver cobertura del área
 
 El paso 3 del panel muestra tarjetas de cobertura. El contenido cambia según el contexto:
 
-- Si no hay región seleccionada, muestra el resumen nacional.
-- Si hay región seleccionada, muestra cobertura regional.
-- Si hay comuna seleccionada, estima cobertura comunal con las geometrías disponibles.
-- Si hay un establecimiento destacado, muestra información del establecimiento, comuna, región y cobertura asociada.
+- Si no hay región seleccionada, muestra el resumen nacional y el ranking de regiones por población a 45 minutos o menos; un clic en una región la elige.
+- Si hay región seleccionada, muestra su población y superficie a cada tiempo, los factores de riesgo de la región y las comunas con más personas a más de 60 minutos.
+- Si hay comuna seleccionada, muestra su población y superficie a cada tiempo y sus establecimientos. Las 11 comunas sin manzanas censales muestran solo la superficie.
+- Si hay un establecimiento destacado, muestra a cuántas personas alcanza con sus propias isócronas y los indicadores de su región.
 
-Los porcentajes regionales y los indicadores de salud regionales son resultados de la memoria de título que están escritos en `js/app.js`: las constantes `COBERTURA_REGIONAL`, `POB_CUBIERTA` y `SALUD_REGIONAL` corresponden a las tablas 5.1, 5.2 y A.6, esta última con datos de CASEN 2022. La cifra nacional se obtiene ponderando esas tablas por población y superficie, y la aplicación no recalcula ninguna de ellas a partir de las isócronas. La cifra comunal sí se calcula en el navegador: la aplicación sortea hasta 420 puntos al azar dentro de la comuna y cuenta cuántos caen en alguna isócrona de 45 minutos de los establecimientos de su región, así que el resultado puede variar levemente entre una consulta y otra.
+La población de cada tarjeta es la del **Censo de Población y Vivienda 2024** que vive en manzanas censales, el 87,6 % del país (16.185.953 de 18.480.432 personas). La barra divide a esas personas en bandas excluyentes (hasta 30, de 30 a 45, de 45 a 60 y más de 60 minutos) y la leyenda da los valores acumulados. A nivel nacional, el 89,5 % de esas personas vive a 30 minutos o menos de un establecimiento, el 93,8 % a 45 minutos o menos y el 96,4 % a 60 minutos o menos; en superficie, esas coberturas abarcan el 2,7 %, el 5,0 % y el 7,8 % del país. La hipertensión y la diabetes en tratamiento por región siguen siendo las de CASEN 2022 (tabla A.6 de la memoria); la proporción de personas de 60 años o más viene del Censo 2024. La sección 13.4 explica el cálculo y su comparación con la memoria.
 
 #### 5.4 Consultar un punto
 
@@ -163,7 +184,7 @@ La aplicación permite consultar un punto de tres formas:
 2. Usar el botón **Mi ubicación**.
 3. Usar **Marcar en el mapa** y hacer clic sobre el punto de interés.
 
-Luego, la aplicación revisa si el punto cae dentro de alguna isócrona activa o cargada y lista los hospitales más cercanos usando distancia en línea recta. Para navegación práctica, entrega enlaces a Google Maps.
+Luego, la aplicación revisa si el punto cae dentro de alguna isócrona cargada, dice el menor tiempo que lo alcanza (30, 45, 60 o más de 60 minutos) y lista los hospitales más cercanos usando distancia en línea recta. Para navegación práctica, entrega enlaces a Google Maps. Un clic sobre las manchas de color no elige un hospital: con decenas de hospitales superpuestos, elegía uno cualquiera; los establecimientos se eligen con su pin o desde las listas del panel.
 
 #### 5.5 Simular un establecimiento nuevo
 
@@ -174,7 +195,7 @@ Esta simulación:
 - No se guarda en `data/establecimientos.js`.
 - No modifica las isócronas reales.
 - Usa línea punteada y colores por tiempo.
-- Usa la clave de OpenRouteService que el usuario ingresó en la ayuda (sección 10).
+- Usa la clave de OpenRouteService que el usuario ingresó en la ayuda o, si no hay, la del proyecto en `js/clave.js` (sección 10). Sin ninguna clave, el botón queda desactivado y un aviso lleva a la ayuda.
 
 ### 6. Arquitectura técnica / Technical architecture / Arquitetura técnica
 
@@ -203,17 +224,22 @@ Browser
   ├── js/i18n.js
   │     └── ES / EN / PT interface strings
   │
+  ├── js/clave.js
+  │     └── project OpenRouteService key (empty in the repository)
+  │
   ├── data/*.js
   │     ├── establishments
   │     ├── regions
   │     ├── comunas
-  │     └── precomputed isochrones
+  │     ├── precomputed isochrones
+  │     └── 2024 Census coverage (cobertura.js)
   │
   └── js/app.js
         ├── application state
         ├── Leaflet map setup
         ├── marker clustering
-        ├── isochrone drawing
+        ├── isochrone layer groups (30 / 45 / 60)
+        ├── coverage cards
         ├── region/comuna/facility filters
         ├── point evaluation
         ├── simulated facility mode
@@ -229,7 +255,7 @@ const S = {
   region: '',
   comuna: '',
   filtroHosp: new Set(),
-  activos: {30: false, 45: false, 60: false},
+  activos: {30: true, 45: true, 60: true},
   iso: {},
   capas: {},
   sel: null,
@@ -237,13 +263,14 @@ const S = {
   puntoModo: false,
   simModo: false,
   sim: null,
-  nacional: null,
   nacionalSalud: null,
-  ultimoPunto: null
+  ultimoPunto: null,
+  contorno: null,
+  capasSel: null
 };
 ```
 
-Este estado separa filtros territoriales, tiempos activos, geometrías de isócronas, capas dibujadas, establecimiento destacado, modo de consulta por punto, modo de simulación y el último punto consultado (`ultimoPunto`), que la aplicación vuelve a evaluar cuando cambian las coberturas o el idioma.
+Este estado separa filtros territoriales, tiempos activos, geometrías de isócronas, capas dibujadas, establecimiento destacado, modo de consulta por punto, modo de simulación, el último punto consultado (`ultimoPunto`), que la aplicación vuelve a evaluar cuando cambian las coberturas o el idioma, el contorno del área elegida (`contorno`) y las copias de las isócronas del establecimiento destacado (`capasSel`). Las cifras de cobertura no van en el estado: se leen de `data/cobertura.js` (`window.COBERTURA`).
 
 ### 8. Flujo de datos
 
@@ -261,6 +288,8 @@ Cargar Leaflet, MarkerCluster, i18n y data/*.js
 Inicializar mapa y marcadores
   ↓
 Leer isócronas precalculadas desde data/isocronas.js
+  ↓
+Leer la cobertura del Censo 2024 desde data/cobertura.js
   ↓
 Aplicar filtros por región, comuna o establecimiento
   ↓
@@ -283,14 +312,13 @@ La aplicación guarda en `localStorage` estas claves: `acv_key` (clave propia de
 | OpenRouteService | Cálculo de isócronas para coberturas y simulaciones. | `js/app.js`, `generar_isocronas.mjs` |
 | Nominatim / OpenStreetMap | Búsqueda de direcciones en Chile. | `js/app.js` |
 | Google Maps | Enlaces externos de ruta. | `js/app.js` |
-| Google Fonts | Tipografía Bebas Neue de los títulos; sin conexión, el navegador usa una tipografía de reemplazo. | `index.html` |
-| Sitio del DIINF (`informatica.usach.cl`) | Logo del encabezado; si no carga, la página lo oculta. | `index.html` |
+| Sitio del DIINF (`informatica.usach.cl`) | Destino del enlace del logo del encabezado; el logo va en `img/` y la letra en `css/fonts/`, así que la página no pide tipografías ni imágenes a internet. | `index.html` |
 
 ### 10. Clave de OpenRouteService
 
-El código no trae ninguna clave de OpenRouteService. La aplicación usa la clave que cada usuario ingresa en la ayuda y la guarda en su navegador (`acv_key` en `localStorage`); sin clave, o si la clave agota su límite diario, OpenRouteService rechaza la petición y la aplicación muestra un aviso que pide ingresar una. `generar_isocronas.mjs` lee la clave de la variable de entorno `ORS_KEY` y se detiene con un mensaje si no está definida.
+El código de este repositorio no trae ninguna clave de OpenRouteService: `js/clave.js` define `window.ORS_KEY_PROYECTO = ''`. La aplicación usa, en este orden, la clave que la persona ingresa en la ayuda, guardada en su navegador (`acv_key` en `localStorage`), o la del proyecto en `js/clave.js`. La clave del proyecto va cifrada en [`claves.zip`](../claves.zip), en la raíz del repositorio, y se escribe en `js/clave.js` solo en la copia que se publica en el servidor; quien abra ese sitio puede leerla, así que conviene que tenga su propia cuota. Sin ninguna clave, la simulación queda desactivada con un aviso que lleva a la ayuda; si una clave agota su límite diario, OpenRouteService rechaza la petición y la aplicación lo avisa. `generar_isocronas.mjs` usa la variable de entorno `ORS_KEY` o, si no está definida, la clave de `js/clave.js`, y se detiene con un mensaje si no encuentra ninguna.
 
-La visualización normal funciona con `data/isocronas.js` y no consulta OpenRouteService. Para recalcular coberturas o usar la simulación de establecimientos hay que ingresar una clave propia (se obtiene gratis en openrouteservice.org) en:
+La visualización normal funciona con `data/isocronas.js` y `data/cobertura.js` y no consulta OpenRouteService. Para recalcular coberturas o usar la simulación de establecimientos sin la clave del proyecto hay que ingresar una clave propia (se obtiene gratis en openrouteservice.org) en:
 
 ```text
 Ayuda y metodología → OpenRouteService key
@@ -373,7 +401,7 @@ Reglas prácticas:
 - `cod_comuna` debe coincidir con `data/comunas.js`.
 - Si agregas un establecimiento, también debes generar sus isócronas.
 
-Si cambia la cantidad de establecimientos, también hay que corregir a mano la cifra 93, que aparece escrita en 18 textos de `js/i18n.js` (6 por idioma), en 3 textos de `index.html` y en el encabezado que `descargarIsocronas` escribe en `js/app.js`. Las tablas de resultados de la memoria (`COBERTURA_REGIONAL`, `POB_CUBIERTA` y `SALUD_REGIONAL` en `js/app.js`) no cambian al agregar establecimientos: si los resultados regionales cambian, hay que editarlas.
+La cifra de establecimientos ya no está escrita en los textos: la aplicación la toma de `data/establecimientos.js`. Si cambia la cantidad de establecimientos o se mueve alguno, además de generar sus isócronas hay que recalcular `data/cobertura.js` (sección 13.4), porque guarda la población alcanzada con las isócronas vigentes.
 
 #### 13.2 Actualizar límites territoriales
 
@@ -408,21 +436,36 @@ window.ISOCRONAS = {
 
 Para regenerarlas puedes usar la app o el script `generar_isocronas.mjs`. Si usas la app, al terminar la preparación descarga `isocronas.js` desde la ventana de ayuda y súbelo a `data/`. El archivo que trae hoy el repositorio se descargó así: su encabezado dice «Generado desde la app».
 
-El script necesita Node 18 o superior y una clave propia de OpenRouteService en la variable `ORS_KEY` (la del proyecto va cifrada en [`claves.zip`](../claves.zip), en la raíz del repositorio), y se corre desde la carpeta `StrokeAccessCL/`:
+El script necesita Node 18 o superior y una clave de OpenRouteService en la variable `ORS_KEY` o en `js/clave.js` (la del proyecto va cifrada en [`claves.zip`](../claves.zip), en la raíz del repositorio), y se corre desde la carpeta `StrokeAccessCL/`:
 
 ```bash
 ORS_KEY=tu_clave node generar_isocronas.mjs
 ```
 
-El script lee `data/establecimientos.js`, pide a OpenRouteService (perfil `driving-car`, rangos de 1800, 2700 y 3600 segundos) las coberturas de tres establecimientos por petición y espera entre lotes para no pasar el límite por minuto; si la API responde 429, espera 25 segundos y reintenta. La variable `ORS_URL` permite apuntar a otro servidor de OpenRouteService. Después de cada lote guarda el avance en `isocronas_progreso.json`, de modo que si se corta basta con volver a correrlo para que retome. Al terminar escribe `data/isocronas.js` con la fecha en el encabezado, avisa qué establecimientos quedaron sin los tres tiempos y borra el archivo de avance.
+El script lee `data/establecimientos.js`, pide a OpenRouteService (perfil `driving-car`, rangos de 1800, 2700 y 3600 segundos) las coberturas de tres establecimientos por petición y espera entre lotes para no pasar el límite por minuto; si la API responde 429, espera 25 segundos y reintenta. La variable `ORS_URL` permite apuntar a otro servidor de OpenRouteService. Después de cada lote guarda el avance en `isocronas_progreso.json`, de modo que si se corta basta con volver a correrlo para que retome. Al terminar escribe `data/isocronas.js` con la fecha en el encabezado, avisa qué establecimientos quedaron sin los tres tiempos y borra el archivo de avance. Si cambian las isócronas, también hay que recalcular `data/cobertura.js`.
+
+#### 13.4 Cobertura de población con el Censo 2024
+
+`data/cobertura.js` define `window.COBERTURA` con cuatro niveles: `nacional`, `regiones` (por `codregion`), `comunas` (por `cod_comuna`) y `establecimientos` (por `id`). Cada área trae `pob_total` (población total del Censo 2024), `per` (personas que viven en manzanas censales), `p60` (de ellas, las de 60 años o más), `area_km2`, `n_est`, `c30`, `c45` y `c60` (personas a ese tiempo o menos) y `ter30`, `ter45` y `ter60` (porcentaje de la superficie a ese tiempo o menos); las regiones agregan `hta` y `dm` (CASEN 2022) y los establecimientos traen `c30` a `c60` y `km2_30` a `km2_60`, calculados solo con sus propias isócronas.
+
+El cálculo (diciembre de 2026) siguió el método de la memoria, que usaba el Censo 2017:
+
+1. Las manzanas censales con su población y su geometría vienen de la base a nivel de manzana y la cartografía del Censo 2024 que el INE publicó el 16 de diciembre de 2025, leídas desde el volcado PostgreSQL que preparó Mauricio Vargas Sepúlveda (pacha.dev, 21 de diciembre de 2025).
+2. Para cada tiempo se unen las isócronas de los 93 establecimientos de `data/isocronas.js`, de forma acumulada: la cobertura de 45 minutos incluye la de 30 y la de 60 incluye la de 45.
+3. Cada manzana aporta sus personas en proporción a la parte de su superficie que cae dentro de cada cobertura (intersección proporcional). La población de 60 años o más se reparte igual.
+4. La superficie a cada tiempo se mide en una proyección de áreas iguales (Lambert azimutal centrada en Chile) y se divide por la superficie de cada región o comuna de `data/comunas.js`.
+5. La población total de cada comuna viene de `../StrokeGRDCL/data/external/municipal_population.csv` (Censo 2024); los totales de Magallanes y del país suman la comuna de Antártica (60 personas), que no tiene polígono en el mapa, para cuadrar con el total oficial de 18.480.432 personas.
+
+Las tablas `data/cobertura_regiones_censo2024.csv`, `data/cobertura_comunas_censo2024.csv` y `data/cobertura_establecimientos_censo2024.csv` traen las mismas cifras; la regional agrega `tesis_pob45` y `tesis_ter45`, los valores de la tabla 5.2 de la memoria. En 14 de las 16 regiones, la población a 45 minutos difiere en 1,6 puntos o menos de la memoria. Aysén baja de 60,9 % a 57,5 % y Magallanes sube de 81,8 % a 94,8 %: con solo el establecimiento de Punta Arenas, Magallanes daría 81,2 %, así que la diferencia corresponde a la cobertura del Hospital de Puerto Natales, que la tabla de la memoria probablemente no contó. El código del cálculo no está en esta carpeta: se corrió en Python (pgdumplib, shapely y pyproj) en un cuaderno de análisis aparte.
 
 ### 14. Checklist antes de publicar
 
 - [ ] `index.html` abre correctamente.
 - [ ] `README.md` se ve en GitHub con las imágenes de `assets/`.
-- [ ] El código no trae claves de OpenRouteService ni de otros servicios.
+- [ ] `js/clave.js` va vacío y el código no trae claves de OpenRouteService ni de otros servicios.
 - [ ] `data/establecimientos.js` carga 93 establecimientos o el número actualizado esperado.
 - [ ] `data/isocronas.js` contiene coberturas para los establecimientos vigentes.
+- [ ] `data/cobertura.js` se calculó con esas mismas isócronas.
 - [ ] Los filtros de región y comuna funcionan.
 - [ ] Los botones 30/45/60 dibujan coberturas.
 - [ ] El buscador de dirección responde con conexión a internet.
@@ -434,7 +477,10 @@ El script lee `data/establecimientos.js`, pide a OpenRouteService (perfil `drivi
 - Las isócronas dependen de la red vial y del servicio OpenRouteService cuando se recalculan.
 - El GPS del navegador requiere `https` o `localhost`.
 - La búsqueda de direcciones depende de Nominatim y de conexión a internet.
-- La cobertura comunal en línea se estima con un muestreo aleatorio de puntos: puede cambiar levemente entre consultas y no reemplaza una estimación censal completa.
+- La población cubierta considera solo a quienes viven en manzanas censales (87,6 % del país): la población rural dispersa queda fuera, y las 11 comunas sin manzanas muestran solo la superficie.
+- La intersección proporcional supone que las personas de una manzana se reparten de forma pareja en su superficie.
+- Las isócronas de `data/isocronas.js` no se recalcularon en esta actualización; la red vial puede haber cambiado desde que se generaron.
+- La hipertensión y la diabetes en tratamiento siguen siendo de CASEN 2022.
 - Si se agregan nuevos establecimientos, deben actualizarse también las coberturas.
 - En árboles de datos muy pesados o muchas geometrías activas, el navegador puede tardar más en renderizar.
 
@@ -456,7 +502,7 @@ Autores reconocidos en la cita del proyecto:
 | Manuel José Villalobos Cid | Profesor guía / colaboración académica. |
 | Juan Giglio Gutiérrez | Profesor co-guía / colaboración académica. |
 
-Nota de preparación del repositorio: este paquete fue organizado con apoyo de ChatGPT para dejar una estructura publicable en GitHub. Además de este README, cada carpeta (`assets/`, `css/`, `data/`, `js/` y `vendor/`) tiene un `README.md` que describe sus archivos.
+Nota de preparación del repositorio: este paquete fue organizado con apoyo de ChatGPT para dejar una estructura publicable en GitHub. La actualización de diciembre de 2026 (diseño, cobertura con el Censo 2024 y esta documentación) se preparó con apoyo de Claude. Además de este README, cada carpeta (`assets/`, `css/`, `data/`, `js/` y `vendor/`) tiene un `README.md` que describe sus archivos.
 
 ### 18. Licencia
 
@@ -470,7 +516,7 @@ El archivo `LICENSE` no es una licencia de código abierto estándar. Dice que, 
 
 **StrokeAccessCL** is a static web application for visualising geographic accessibility to facilities that provide stroke care in Chile. Its interface allows users to explore facilities, regions, communes, travel-time coverage and contextual information through an interactive map.
 
-The application is implemented as a client-side website. It does not require a dedicated backend to display the data already included in the repository. The browser loads local JavaScript files containing facilities, administrative boundaries and precomputed isochrones, and uses Leaflet to render the map.
+The application is implemented as a client-side website. It does not require a dedicated backend to display the data already included in the repository. The browser loads local JavaScript files containing facilities, administrative boundaries, precomputed isochrones and the population coverage computed with the 2024 Census, and uses Leaflet to render the map.
 
 Current public deployment: [https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/](https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/)
 
@@ -479,13 +525,14 @@ The sibling project [StrokeAccessRM](../StrokeAccessRM/) works at census-zone le
 ### 2. Main features
 
 - Displays **93 georeferenced stroke-care facilities** in Chile.
-- Allows filtering by **region**, **commune with at least one facility**, or **specific facility**.
-- Shows car travel-time coverage for **30, 45 and 60 minutes**.
+- Allows filtering by **region**, by any of the **345 communes** on the map, or by **specific facility**.
+- Shows car travel-time coverage for **30, 45 and 60 minutes**: each place takes the colour of the shortest time that reaches it, and the legend follows the times that are switched on.
+- Computes how many people (**2024 Census**) and how much land lie within each time for the country, each region, each commune and each facility (`data/cobertura.js`).
 - Uses precomputed isochrones from `data/isocronas.js` when available.
 - Allows users to query a point by clicking on the map, searching for an address or using browser geolocation.
 - Reports hospitals near the queried point and provides route links in Google Maps.
 - Includes an advanced function for simulating a new facility with OpenRouteService.
-- Allows facilities to be downloaded in CSV format and coverage data in `isocronas.js` format.
+- Allows facilities and coverage by commune to be downloaded in CSV format, and coverage areas in `isocronas.js` format.
 - Supports **Spanish**, **English** and **Portuguese** interfaces through `js/i18n.js`.
 
 ### 3. Repository structure
@@ -510,17 +557,29 @@ Inside the Lab2IA repository, the application lives in the `StrokeAccessCL/` fol
 │   └── logo.svg
 ├── css/
 │   ├── README.md
-│   └── estilos.css
+│   ├── estilos.css
+│   └── fonts/
+│       ├── atkinson-next-400.woff2
+│       ├── atkinson-next-400-italic.woff2
+│       ├── atkinson-next-700.woff2
+│       └── atkinson-next-800.woff2
+├── img/
+│   └── logo-diinf.png
 ├── js/
 │   ├── README.md
 │   ├── app.js
-│   └── i18n.js
+│   ├── i18n.js
+│   └── clave.js
 ├── data/
 │   ├── README.md
 │   ├── establecimientos.js
 │   ├── regiones.js
 │   ├── comunas.js
-│   └── isocronas.js
+│   ├── isocronas.js
+│   ├── cobertura.js
+│   ├── cobertura_regiones_censo2024.csv
+│   ├── cobertura_comunas_censo2024.csv
+│   └── cobertura_establecimientos_censo2024.csv
 └── vendor/
     ├── README.md
     ├── leaflet.css
@@ -531,14 +590,19 @@ Inside the Lab2IA repository, the application lives in the `StrokeAccessCL/` fol
 
 | File or directory | Role |
 |---|---|
-| `index.html` | Defines the interface structure: header, sidebar, map, welcome screen and help panel. |
-| `css/estilos.css` | Contains the visual design, colours, cards, sidebar, modals and responsive behaviour. |
-| `js/app.js` | Contains the main logic: state, Leaflet map, filters, isochrones, point queries, simulation and downloads. |
-| `js/i18n.js` | Multilingual dictionary used by the interface, with 187 keys per language. |
+| `index.html` | Defines the interface structure: header with languages, four-step sidebar, map, legend, welcome screen and help panel. |
+| `css/estilos.css` | Contains the visual design, colours, cards, sidebar, modals and the phone layout (map on top, sidebar below). |
+| `css/fonts/` | Atkinson Hyperlegible Next typeface, designed for easy reading, stored in the folder so the application does not depend on the internet. |
+| `img/logo-diinf.png` | Logo of the Department of Computer Science shown in the header. |
+| `js/app.js` | Contains the main logic: state, Leaflet map, filters, isochrones, coverage cards, point queries, simulation and downloads. |
+| `js/i18n.js` | Multilingual dictionary used by the interface, with 207 keys per language. |
+| `js/clave.js` | Project OpenRouteService key. It is empty in the repository (section 10). |
 | `data/establecimientos.js` | List of facilities with coordinates, region, commune, code and internal identifier. |
 | `data/regiones.js` | GeoJSON region layer used for filtering and map framing. |
 | `data/comunas.js` | GeoJSON commune layer used for filtering and territorial queries. |
 | `data/isocronas.js` | Precomputed 30, 45 and 60 minute coverage for each facility. |
+| `data/cobertura.js` | Population and land within 30, 45 and 60 minutes for the country, regions, communes and facilities, computed with the 2024 Census (section 13.4). |
+| `data/cobertura_*_censo2024.csv` | The same figures as tables, to check them outside the application; the regional table includes the comparison with the thesis. The application does not load them. |
 | `vendor/` | Local Leaflet and MarkerCluster dependencies. |
 | `generar_isocronas.mjs` | Node 18 (or newer) script that requests the isochrones from OpenRouteService and writes `data/isocronas.js` (section 13.3). |
 | `package.json` | Defines `npm run start` and `npm run start:py`, which start a static server with Python; it declares no dependencies. |
@@ -552,15 +616,15 @@ The Lab2IA repository has a `.gitignore` at its root that ignores `StrokeAccessC
 
 ### 4. Screenshots
 
-| Main view | Region with isochrones |
+| Santiago Metropolitan Region | Highlighted facility |
 |---|---|
-| ![Main view](assets/screenshot-main.png) | ![Selected region](assets/screenshot-region.png) |
+| ![Santiago Metropolitan Region with the three time bands](assets/screenshot-main.png) | ![Guillermo Grant Benavente hospital highlighted](assets/screenshot-region.png) |
 
 | Application help | Runtime flow |
 |---|---|
 | ![Help and methodology](assets/screenshot-help.png) | ![Runtime pipeline](assets/pipeline-code.png) |
 
-The images in this README were prepared from the actual application files provided: `index.html`, `css/`, `js/` and `data/`. No screenshots or figures from the written thesis were used.
+The screenshots were taken in December 2026 with the application in this repository opened offline: since OpenStreetMap tiles do not load without internet, the map background shows the commune boundaries from `data/comunas.js` over a sea colour. The diagrams were drawn from the code. No screenshots or figures from the written thesis were used.
 
 ### 5. User guide
 
@@ -570,31 +634,34 @@ The sidebar supports two working modes:
 
 | Mode | Use |
 |---|---|
-| **By region / commune** | Filters the map first by region and then by a commune containing at least one facility. |
+| **By region / commune** | Filters the map first by region and then by any commune of that region; communes are grouped by province and those with a facility say so. |
 | **By facility** | Allows facilities to be searched by name or commune and displays only the selected facilities. |
 
-When a region is selected, the application centres the map on the corresponding territory and updates the coverage panel.
+When a region or commune is selected, the application centres the map, draws the outline of the area with a dashed line and updates the coverage panel. The 93 facilities and their isochrones stay visible, because the coverage of an area also counts hospitals in neighbouring regions. Regions are listed from north to south.
 
 #### 5.2 Activate travel times
 
-The **30 min**, **45 min** and **60 min** buttons enable or disable the isochrone layers. Each isochrone represents the area from which a stroke-care facility can be reached within that car travel time.
+The **30 min**, **45 min** and **60 min** buttons enable or disable the isochrone layers; all three start switched on. Each isochrone represents the area from which a stroke-care facility can be reached within that car travel time.
 
 | Time | Colour used by the app | Main use |
 |---|---|---|
-| 30 minutes | Teal `#00A499` | Nearby coverage. |
-| 45 minutes | Yellow `#EAAA00` | Main reference time used in the panel. |
-| 60 minutes | Orange `#EA7600` | Extended coverage. |
+| 30 minutes or less | Teal `#00A499` | Nearby coverage. |
+| Between 30 and 45 minutes | Yellow `#EAAA00` | Main reference time used in the region ranking. |
+| Between 45 and 60 minutes | Dark orange `#D35400` | Extended coverage. |
+| More than 60 minutes | No colour | Outside the three coverages. |
+
+Each time is drawn in its own layer, with 30 minutes on top and 60 at the bottom, and the transparency applies to the whole layer rather than to each polygon. Each place therefore takes the colour of the shortest time that reaches it, as the legend says, and the overlap of many hospitals neither darkens nor mixes the colours. When a time is switched off, the legend adapts: without 30 minutes, yellow becomes "45 minutes or less". The three colours passed the colour-blindness check (protanopia, deuteranopia and tritanopia), and the 60 minute colour is darker than in the previous version to tell it apart from the 45 minute one. When a facility is highlighted, its isochrones are drawn on top with a dark outline and the rest are dimmed.
 
 #### 5.3 View area coverage
 
 Step 3 of the sidebar displays coverage cards. Their content changes according to the current context:
 
-- If no region is selected, it displays the national summary.
-- If a region is selected, it displays regional coverage.
-- If a commune is selected, it estimates commune-level coverage using the available geometries.
-- If a facility is highlighted, it displays information about the facility, commune, region and associated coverage.
+- If no region is selected, it displays the national summary and the ranking of regions by population within 45 minutes; clicking a region selects it.
+- If a region is selected, it displays its population and land within each time, the region's risk factors and the communes with the most people beyond 60 minutes.
+- If a commune is selected, it displays its population and land within each time and its facilities. The 11 communes without census blocks show land only.
+- If a facility is highlighted, it displays how many people it reaches with its own isochrones and the indicators of its region.
 
-The regional percentages and the regional health indicators are results of the undergraduate thesis written into `js/app.js`: the constants `COBERTURA_REGIONAL`, `POB_CUBIERTA` and `SALUD_REGIONAL` correspond to tables 5.1, 5.2 and A.6, the last one with CASEN 2022 data. The national figure is obtained by weighting those tables by population and area, and the application does not recompute any of them from the isochrones. The commune figure is computed in the browser: the application draws up to 420 random points inside the commune and counts how many fall within any 45 minute isochrone of the facilities in its region, so the result can vary slightly from one query to the next.
+The population on each card is that of the **2024 Population and Housing Census** living in census blocks, 87.6% of the country (16,185,953 of 18,480,432 people). The bar splits those people into exclusive bands (up to 30, 30 to 45, 45 to 60 and more than 60 minutes) and the legend gives the cumulative values. Nationally, 89.5% of those people live within 30 minutes of a facility, 93.8% within 45 minutes and 96.4% within 60 minutes; in land, those coverages span 2.7%, 5.0% and 7.8% of the country. Hypertension and diabetes under treatment by region are still those of CASEN 2022 (table A.6 of the thesis); the share of people aged 60 or older comes from the 2024 Census. Section 13.4 explains the calculation and its comparison with the thesis.
 
 #### 5.4 Query a point
 
@@ -604,7 +671,7 @@ The application allows a point to be queried in three ways:
 2. Use the **My location** button.
 3. Use **Mark on map** and click the point of interest.
 
-The application then checks whether the point falls inside any active or loaded isochrone and lists the nearest hospitals using straight-line distance. For practical navigation, it provides links to Google Maps.
+The application then checks whether the point falls inside any loaded isochrone, states the shortest time that reaches it (30, 45, 60 or more than 60 minutes) and lists the nearest hospitals using straight-line distance. For practical navigation, it provides links to Google Maps. A click on the coloured areas does not select a hospital: with dozens of overlapping hospitals it used to pick an arbitrary one; facilities are selected with their pin or from the lists in the sidebar.
 
 #### 5.5 Simulate a new facility
 
@@ -615,7 +682,7 @@ This simulation:
 - Is not saved in `data/establecimientos.js`.
 - Does not modify the real isochrones.
 - Uses dashed lines and time-specific colours.
-- Uses the OpenRouteService key that the user entered in the help window (section 10).
+- Uses the OpenRouteService key that the user entered in the help window or, if there is none, the project key in `js/clave.js` (section 10). Without any key, the button is disabled and a notice leads to the help window.
 
 ### 6. Technical architecture
 
@@ -644,17 +711,22 @@ Browser
   ├── js/i18n.js
   │     └── ES / EN / PT interface strings
   │
+  ├── js/clave.js
+  │     └── project OpenRouteService key (empty in the repository)
+  │
   ├── data/*.js
   │     ├── establishments
   │     ├── regions
   │     ├── communes
-  │     └── precomputed isochrones
+  │     ├── precomputed isochrones
+  │     └── 2024 Census coverage (cobertura.js)
   │
   └── js/app.js
         ├── application state
         ├── Leaflet map setup
         ├── marker clustering
-        ├── isochrone drawing
+        ├── isochrone layer groups (30 / 45 / 60)
+        ├── coverage cards
         ├── region/commune/facility filters
         ├── point evaluation
         ├── simulated facility mode
@@ -670,7 +742,7 @@ const S = {
   region: '',
   comuna: '',
   filtroHosp: new Set(),
-  activos: {30: false, 45: false, 60: false},
+  activos: {30: true, 45: true, 60: true},
   iso: {},
   capas: {},
   sel: null,
@@ -678,13 +750,14 @@ const S = {
   puntoModo: false,
   simModo: false,
   sim: null,
-  nacional: null,
   nacionalSalud: null,
-  ultimoPunto: null
+  ultimoPunto: null,
+  contorno: null,
+  capasSel: null
 };
 ```
 
-This state separates territorial filters, active travel times, isochrone geometries, rendered layers, the highlighted facility, point-query mode, simulation mode and the last queried point (`ultimoPunto`), which the application evaluates again when the coverage or the language changes.
+This state separates territorial filters, active travel times, isochrone geometries, rendered layers, the highlighted facility, point-query mode, simulation mode, the last queried point (`ultimoPunto`), which the application evaluates again when the coverage or the language changes, the outline of the selected area (`contorno`) and the copies of the highlighted facility's isochrones (`capasSel`). Coverage figures are not part of the state: they are read from `data/cobertura.js` (`window.COBERTURA`).
 
 ### 8. Data flow
 
@@ -702,6 +775,8 @@ Load Leaflet, MarkerCluster, i18n and data/*.js
 Initialise the map and markers
   ↓
 Read precomputed isochrones from data/isocronas.js
+  ↓
+Read the 2024 Census coverage from data/cobertura.js
   ↓
 Apply filters by region, commune or facility
   ↓
@@ -724,14 +799,13 @@ The application stores these keys in `localStorage`: `acv_key` (the user's own O
 | OpenRouteService | Isochrone calculation for coverage and simulations. | `js/app.js`, `generar_isocronas.mjs` |
 | Nominatim / OpenStreetMap | Address search in Chile. | `js/app.js` |
 | Google Maps | External route links. | `js/app.js` |
-| Google Fonts | Bebas Neue typeface for headings; without a connection the browser uses a fallback typeface. | `index.html` |
-| DIINF website (`informatica.usach.cl`) | Header logo; if it does not load, the page hides it. | `index.html` |
+| DIINF website (`informatica.usach.cl`) | Target of the header logo link; the logo is in `img/` and the typeface in `css/fonts/`, so the page requests no fonts or images from the internet. | `index.html` |
 
 ### 10. OpenRouteService key
 
-The code does not ship any OpenRouteService key. The application uses the key each user enters in the help window and stores it in their browser (`acv_key` in `localStorage`); without a key, or when the key reaches its daily limit, OpenRouteService rejects the request and the application shows a notice asking for one. `generar_isocronas.mjs` reads the key from the `ORS_KEY` environment variable and stops with a message when it is not set.
+The code in this repository ships no OpenRouteService key: `js/clave.js` defines `window.ORS_KEY_PROYECTO = ''`. The application uses, in this order, the key the user enters in the help window, stored in their browser (`acv_key` in `localStorage`), or the project key in `js/clave.js`. The project key is stored encrypted in [`claves.zip`](../claves.zip), at the root of the repository, and is written into `js/clave.js` only in the copy published on the server; anyone who opens that site can read it, so it should have its own quota. Without any key, simulation is disabled with a notice that leads to the help window; when a key reaches its daily limit, OpenRouteService rejects the request and the application says so. `generar_isocronas.mjs` uses the `ORS_KEY` environment variable or, if it is not set, the key in `js/clave.js`, and stops with a message when it finds none.
 
-Normal visualisation works with `data/isocronas.js` and does not query OpenRouteService. To recalculate coverage or use facility simulation, you need to enter your own key (free at openrouteservice.org) under:
+Normal visualisation works with `data/isocronas.js` and `data/cobertura.js` and does not query OpenRouteService. To recalculate coverage or use facility simulation without the project key, you need to enter your own key (free at openrouteservice.org) under:
 
 ```text
 Help and methodology → OpenRouteService key
@@ -814,7 +888,7 @@ Practical rules:
 - `cod_comuna` must match `data/comunas.js`.
 - When a facility is added, its isochrones must also be generated.
 
-If the number of facilities changes, the figure 93 must also be edited by hand: it is written in 18 strings of `js/i18n.js` (6 per language), in 3 strings of `index.html` and in the header that `descargarIsocronas` writes in `js/app.js`. The thesis result tables (`COBERTURA_REGIONAL`, `POB_CUBIERTA` and `SALUD_REGIONAL` in `js/app.js`) do not change when facilities are added: if the regional results change, those tables must be edited.
+The number of facilities is no longer written in the texts: the application takes it from `data/establecimientos.js`. If the number of facilities changes or one of them moves, besides generating its isochrones, `data/cobertura.js` must be recomputed (section 13.4), because it stores the population reached with the current isochrones.
 
 #### 13.2 Update territorial boundaries
 
@@ -849,21 +923,36 @@ window.ISOCRONAS = {
 
 Isochrones can be regenerated using the application or the `generar_isocronas.mjs` script. When using the application, download `isocronas.js` from the help window after preparation is complete and upload it to `data/`. The file currently in the repository was produced that way: its header says "Generado desde la app".
 
-The script needs Node 18 or newer and your own OpenRouteService key in the `ORS_KEY` variable (the project key is stored encrypted in [`claves.zip`](../claves.zip), at the root of the repository), and it runs from the `StrokeAccessCL/` folder:
+The script needs Node 18 or newer and an OpenRouteService key in the `ORS_KEY` variable or in `js/clave.js` (the project key is stored encrypted in [`claves.zip`](../claves.zip), at the root of the repository), and it runs from the `StrokeAccessCL/` folder:
 
 ```bash
 ORS_KEY=your_key node generar_isocronas.mjs
 ```
 
-The script reads `data/establecimientos.js`, asks OpenRouteService (`driving-car` profile, ranges of 1800, 2700 and 3600 seconds) for the coverage of three facilities per request and waits between batches to stay under the per-minute limit; if the API answers 429, it waits 25 seconds and retries. The `ORS_URL` variable points the script to another OpenRouteService server. After each batch it saves its progress in `isocronas_progreso.json`, so if it stops, running it again resumes the work. At the end it writes `data/isocronas.js` with the date in its header, warns about facilities left without all three times and deletes the progress file.
+The script reads `data/establecimientos.js`, asks OpenRouteService (`driving-car` profile, ranges of 1800, 2700 and 3600 seconds) for the coverage of three facilities per request and waits between batches to stay under the per-minute limit; if the API answers 429, it waits 25 seconds and retries. The `ORS_URL` variable points the script to another OpenRouteService server. After each batch it saves its progress in `isocronas_progreso.json`, so if it stops, running it again resumes the work. At the end it writes `data/isocronas.js` with the date in its header, warns about facilities left without all three times and deletes the progress file. If the isochrones change, `data/cobertura.js` must also be recomputed.
+
+#### 13.4 Population coverage with the 2024 Census
+
+`data/cobertura.js` defines `window.COBERTURA` with four levels: `nacional`, `regiones` (by `codregion`), `comunas` (by `cod_comuna`) and `establecimientos` (by `id`). Each area carries `pob_total` (total 2024 Census population), `per` (people living in census blocks), `p60` (those aged 60 or older among them), `area_km2`, `n_est`, `c30`, `c45` and `c60` (people within that time) and `ter30`, `ter45` and `ter60` (percentage of the land within that time); regions add `hta` and `dm` (CASEN 2022), and facilities carry `c30` to `c60` and `km2_30` to `km2_60`, computed with their own isochrones only.
+
+The calculation (December 2026) followed the method of the thesis, which used the 2017 Census:
+
+1. Census blocks with their population and geometry come from the block-level database and the 2024 Census cartography published by INE on 16 December 2025, read from the PostgreSQL dump prepared by Mauricio Vargas Sepúlveda (pacha.dev, 21 December 2025).
+2. For each time, the isochrones of the 93 facilities in `data/isocronas.js` are merged cumulatively: the 45 minute coverage includes the 30 minute one and the 60 minute coverage includes the 45 minute one.
+3. Each block contributes its people in proportion to the share of its surface that falls inside each coverage (proportional intersection). The population aged 60 or older is split the same way.
+4. The land within each time is measured in an equal-area projection (Lambert azimuthal centred on Chile) and divided by the area of each region or commune in `data/comunas.js`.
+5. The total population of each commune comes from `../StrokeGRDCL/data/external/municipal_population.csv` (2024 Census); the totals for Magallanes and the country add the Antártica commune (60 people), which has no polygon on the map, to match the official total of 18,480,432 people.
+
+The tables `data/cobertura_regiones_censo2024.csv`, `data/cobertura_comunas_censo2024.csv` and `data/cobertura_establecimientos_censo2024.csv` hold the same figures; the regional one adds `tesis_pob45` and `tesis_ter45`, the values of table 5.2 of the thesis. In 14 of the 16 regions, the population within 45 minutes differs from the thesis by 1.6 points or less. Aysén drops from 60.9% to 57.5% and Magallanes rises from 81.8% to 94.8%: with the Punta Arenas facility alone, Magallanes would reach 81.2%, so the difference corresponds to the coverage of the Puerto Natales hospital, which the thesis table probably did not count. The calculation code is not in this folder: it ran in Python (pgdumplib, shapely and pyproj) in a separate analysis notebook.
 
 ### 14. Checklist before publication
 
 - [ ] `index.html` opens correctly.
 - [ ] `README.md` is displayed on GitHub with the images from `assets/`.
-- [ ] The code carries no OpenRouteService key or any other service key.
+- [ ] `js/clave.js` is empty and the code carries no OpenRouteService key or any other service key.
 - [ ] `data/establecimientos.js` loads 93 facilities or the expected updated number.
 - [ ] `data/isocronas.js` contains coverage for all current facilities.
+- [ ] `data/cobertura.js` was computed with those same isochrones.
 - [ ] Region and commune filters work correctly.
 - [ ] The 30/45/60 buttons draw the coverage layers.
 - [ ] The address search works when an internet connection is available.
@@ -875,7 +964,10 @@ The script reads `data/establecimientos.js`, asks OpenRouteService (`driving-car
 - Isochrones depend on the road network and on OpenRouteService when recalculated.
 - Browser GPS requires `https` or `localhost`.
 - Address search depends on Nominatim and an internet connection.
-- Online commune-level coverage is estimated by random point sampling: it can change slightly between queries and does not replace a complete census-based estimate.
+- Covered population counts only those living in census blocks (87.6% of the country): the scattered rural population is left out, and the 11 communes without blocks show land only.
+- Proportional intersection assumes that the people of a block are spread evenly over its surface.
+- The isochrones in `data/isocronas.js` were not recomputed in this update; the road network may have changed since they were generated.
+- Hypertension and diabetes under treatment are still from CASEN 2022.
 - When new facilities are added, their coverage data must also be updated.
 - With very large data trees or many active geometries, the browser may take longer to render the map.
 
@@ -897,7 +989,7 @@ Authors acknowledged in the project citation:
 | Manuel José Villalobos Cid | Supervisor / academic collaboration. |
 | Juan Giglio Gutiérrez | Co-supervisor / academic collaboration. |
 
-Repository preparation note: this package was organised with support from ChatGPT to provide a GitHub-ready structure. Besides this README, each folder (`assets/`, `css/`, `data/`, `js/` and `vendor/`) has a `README.md` that describes its files.
+Repository preparation note: this package was organised with support from ChatGPT to provide a GitHub-ready structure. The December 2026 update (design, 2024 Census coverage and this documentation) was prepared with support from Claude. Besides this README, each folder (`assets/`, `css/`, `data/`, `js/` and `vendor/`) has a `README.md` that describes its files.
 
 ### 18. Licence
 
@@ -911,7 +1003,7 @@ The `LICENSE` file is not a standard open-source licence. It states that, until 
 
 **StrokeAccessCL** é uma aplicação web estática para visualizar a acessibilidade geográfica aos estabelecimentos que oferecem atendimento ao acidente vascular cerebral (AVC) no Chile. A interface permite explorar estabelecimentos, regiões, comunas, coberturas conforme o tempo de deslocamento e informações contextuais por meio de um mapa interativo.
 
-A aplicação foi implementada como um site do lado do cliente. Ela não requer um backend próprio para visualizar os dados já incluídos no repositório. O navegador carrega arquivos JavaScript locais com estabelecimentos, limites administrativos e isócronas pré-calculadas, e utiliza o Leaflet para desenhar o mapa.
+A aplicação foi implementada como um site do lado do cliente. Ela não requer um backend próprio para visualizar os dados já incluídos no repositório. O navegador carrega arquivos JavaScript locais com estabelecimentos, limites administrativos, isócronas pré-calculadas e a cobertura de população calculada com o Censo 2024, e utiliza o Leaflet para desenhar o mapa.
 
 Implantação pública atual: [https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/](https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/)
 
@@ -920,13 +1012,14 @@ O projeto irmão [StrokeAccessRM](../StrokeAccessRM/) trabalha no nível de zona
 ### 2. Funcionalidades principais
 
 - Exibe **93 estabelecimentos georreferenciados** com atendimento ao AVC no Chile.
-- Permite filtrar por **região**, **comuna com estabelecimento** ou **estabelecimento específico**.
-- Mostra coberturas de viagem de carro para **30, 45 e 60 minutos**.
+- Permite filtrar por **região**, por qualquer uma das **345 comunas** do mapa ou por **estabelecimento específico**.
+- Mostra coberturas de viagem de carro para **30, 45 e 60 minutos**: cada lugar recebe a cor do menor tempo que o alcança e a legenda acompanha os tempos ligados.
+- Calcula quantas pessoas (**Censo 2024**) e quanta superfície ficam a cada tempo no país, em cada região, em cada comuna e em cada estabelecimento (`data/cobertura.js`).
 - Utiliza isócronas pré-calculadas de `data/isocronas.js` quando disponíveis.
 - Permite consultar um ponto por clique no mapa, busca de endereço ou geolocalização do navegador.
 - Informa os hospitais próximos ao ponto consultado e fornece links de rota no Google Maps.
 - Inclui uma função avançada para simular um novo estabelecimento com o OpenRouteService.
-- Permite baixar os estabelecimentos em formato CSV e as coberturas no formato `isocronas.js`.
+- Permite baixar os estabelecimentos e a cobertura por comuna em formato CSV, e as coberturas no formato `isocronas.js`.
 - Oferece interfaces em **espanhol**, **inglês** e **português** por meio de `js/i18n.js`.
 
 ### 3. Estrutura do repositório
@@ -951,17 +1044,29 @@ Dentro do repositório Lab2IA, a aplicação fica na pasta `StrokeAccessCL/` e t
 │   └── logo.svg
 ├── css/
 │   ├── README.md
-│   └── estilos.css
+│   ├── estilos.css
+│   └── fonts/
+│       ├── atkinson-next-400.woff2
+│       ├── atkinson-next-400-italic.woff2
+│       ├── atkinson-next-700.woff2
+│       └── atkinson-next-800.woff2
+├── img/
+│   └── logo-diinf.png
 ├── js/
 │   ├── README.md
 │   ├── app.js
-│   └── i18n.js
+│   ├── i18n.js
+│   └── clave.js
 ├── data/
 │   ├── README.md
 │   ├── establecimientos.js
 │   ├── regiones.js
 │   ├── comunas.js
-│   └── isocronas.js
+│   ├── isocronas.js
+│   ├── cobertura.js
+│   ├── cobertura_regiones_censo2024.csv
+│   ├── cobertura_comunas_censo2024.csv
+│   └── cobertura_establecimientos_censo2024.csv
 └── vendor/
     ├── README.md
     ├── leaflet.css
@@ -972,14 +1077,19 @@ Dentro do repositório Lab2IA, a aplicação fica na pasta `StrokeAccessCL/` e t
 
 | Arquivo ou pasta | Função |
 |---|---|
-| `index.html` | Define a estrutura da interface: cabeçalho, painel lateral, mapa, boas-vindas e ajuda. |
-| `css/estilos.css` | Contém o design visual, as cores, os cartões, o painel lateral, os modais e o comportamento responsivo. |
-| `js/app.js` | Contém a lógica principal: estado, mapa Leaflet, filtros, isócronas, consulta de pontos, simulação e downloads. |
-| `js/i18n.js` | Dicionário multilíngue utilizado pela interface, com 187 chaves em cada idioma. |
+| `index.html` | Define a estrutura da interface: cabeçalho com idiomas, painel lateral de quatro etapas, mapa, legenda, boas-vindas e ajuda. |
+| `css/estilos.css` | Contém o design visual, as cores, os cartões, o painel lateral, os modais e a versão para celular (mapa em cima e painel embaixo). |
+| `css/fonts/` | Fonte Atkinson Hyperlegible Next, pensada para leitura fácil, guardada na pasta para que a aplicação não dependa da internet. |
+| `img/logo-diinf.png` | Logo do Departamento de Engenharia Informática exibido no cabeçalho. |
+| `js/app.js` | Contém a lógica principal: estado, mapa Leaflet, filtros, isócronas, cartões de cobertura, consulta de pontos, simulação e downloads. |
+| `js/i18n.js` | Dicionário multilíngue utilizado pela interface, com 207 chaves em cada idioma. |
+| `js/clave.js` | Chave do OpenRouteService do projeto. No repositório fica vazia (seção 10). |
 | `data/establecimientos.js` | Lista de estabelecimentos com coordenadas, região, comuna, código e identificador interno. |
 | `data/regiones.js` | Camada GeoJSON de regiões utilizada para filtros e enquadramento do mapa. |
 | `data/comunas.js` | Camada GeoJSON de comunas utilizada para filtros e consultas territoriais. |
 | `data/isocronas.js` | Coberturas pré-calculadas de 30, 45 e 60 minutos para cada estabelecimento. |
+| `data/cobertura.js` | População e superfície a 30, 45 e 60 minutos para o país, as regiões, as comunas e os estabelecimentos, calculadas com o Censo 2024 (seção 13.4). |
+| `data/cobertura_*_censo2024.csv` | Os mesmos números em tabelas, para conferi-los fora da aplicação; a tabela regional traz a comparação com a dissertação. A aplicação não os carrega. |
 | `vendor/` | Dependências locais do Leaflet e do MarkerCluster. |
 | `generar_isocronas.mjs` | Script para Node 18 ou superior que pede as isócronas ao OpenRouteService e grava `data/isocronas.js` (seção 13.3). |
 | `package.json` | Define `npm run start` e `npm run start:py`, que iniciam um servidor estático com Python; não declara dependências. |
@@ -993,15 +1103,15 @@ O repositório Lab2IA tem um `.gitignore` na raiz que ignora `StrokeAccessCL/iso
 
 ### 4. Capturas de tela
 
-| Visão principal | Região com isócronas |
+| Região Metropolitana | Estabelecimento destacado |
 |---|---|
-| ![Visão principal](assets/screenshot-main.png) | ![Região selecionada](assets/screenshot-region.png) |
+| ![Região Metropolitana com as três faixas de tempo](assets/screenshot-main.png) | ![Hospital Guillermo Grant Benavente destacado](assets/screenshot-region.png) |
 
 | Ajuda da aplicação | Fluxo de execução |
 |---|---|
 | ![Ajuda e metodologia](assets/screenshot-help.png) | ![Pipeline de execução](assets/pipeline-code.png) |
 
-As imagens deste README foram preparadas a partir dos arquivos reais da aplicação fornecida: `index.html`, `css/`, `js/` e `data/`. Não foram utilizadas capturas nem figuras da dissertação escrita.
+As capturas foram feitas em dezembro de 2026 com a aplicação deste repositório aberta sem conexão: como os blocos do OpenStreetMap não carregam sem internet, o fundo do mapa mostra os limites comunais de `data/comunas.js` sobre cor de mar. Os diagramas foram desenhados a partir do código. Não foram utilizadas capturas nem figuras da dissertação escrita.
 
 ### 5. Manual de uso
 
@@ -1011,31 +1121,34 @@ O painel lateral permite trabalhar em dois modos:
 
 | Modo | Uso |
 |---|---|
-| **Por região / comuna** | Filtra o mapa por região e depois por uma comuna que contenha pelo menos um estabelecimento. |
+| **Por região / comuna** | Filtra o mapa por região e depois por qualquer comuna dessa região; as comunas vêm agrupadas por província e as que têm estabelecimento o indicam. |
 | **Por estabelecimento** | Permite buscar estabelecimentos por nome ou comuna e mostrar apenas os selecionados. |
 
-Ao selecionar uma região, a aplicação centraliza o mapa no território correspondente e atualiza o painel de cobertura.
+Ao selecionar uma região ou uma comuna, a aplicação centraliza o mapa, desenha o contorno da área com linha tracejada e atualiza o painel de cobertura. Os 93 estabelecimentos e suas isócronas continuam visíveis, porque a cobertura de uma área também conta os hospitais das regiões vizinhas. As regiões aparecem de norte a sul.
 
 #### 5.2 Ativar tempos de deslocamento
 
-Os botões **30 min**, **45 min** e **60 min** ativam ou desativam as camadas de isócronas. Cada isócrona representa a área a partir da qual é possível chegar a um estabelecimento com atendimento ao AVC dentro daquele tempo de viagem de carro.
+Os botões **30 min**, **45 min** e **60 min** ativam ou desativam as camadas de isócronas; os três começam ligados. Cada isócrona representa a área a partir da qual é possível chegar a um estabelecimento com atendimento ao AVC dentro daquele tempo de viagem de carro.
 
 | Tempo | Cor utilizada pela aplicação | Uso principal |
 |---|---|---|
-| 30 minutos | Verde-azulado `#00A499` | Cobertura próxima. |
-| 45 minutos | Amarelo `#EAAA00` | Principal tempo de referência utilizado no painel. |
-| 60 minutos | Laranja `#EA7600` | Cobertura ampliada. |
+| 30 minutos ou menos | Verde-azulado `#00A499` | Cobertura próxima. |
+| Entre 30 e 45 minutos | Amarelo `#EAAA00` | Principal tempo de referência utilizado no ranking de regiões. |
+| Entre 45 e 60 minutos | Laranja-escuro `#D35400` | Cobertura ampliada. |
+| Mais de 60 minutos | Sem cor | Fora das três coberturas. |
+
+Cada tempo é desenhado em sua própria camada, com 30 minutos em cima e 60 embaixo, e a transparência se aplica à camada inteira, não a cada polígono. Assim cada lugar recebe a cor do menor tempo que o alcança, como diz a legenda, e a sobreposição de muitos hospitais não escurece nem mistura as cores. Se um tempo for desligado, a legenda se ajusta: sem 30 minutos, o amarelo passa a ser “45 minutos ou menos”. As três cores passaram na verificação para daltonismo (protanopia, deuteranopia e tritanopia), e a de 60 minutos é mais escura que na versão anterior para distingui-la da de 45. Com um estabelecimento destacado, suas isócronas são desenhadas por cima com borda escura e as demais ficam atenuadas.
 
 #### 5.3 Visualizar a cobertura da área
 
 A etapa 3 do painel mostra cartões de cobertura. O conteúdo muda conforme o contexto:
 
-- Se nenhuma região estiver selecionada, mostra o resumo nacional.
-- Se uma região estiver selecionada, mostra a cobertura regional.
-- Se uma comuna estiver selecionada, estima a cobertura comunal com as geometrias disponíveis.
-- Se um estabelecimento estiver destacado, mostra informações sobre o estabelecimento, a comuna, a região e a cobertura associada.
+- Se nenhuma região estiver selecionada, mostra o resumo nacional e o ranking de regiões por população a 45 minutos ou menos; um clique numa região a seleciona.
+- Se uma região estiver selecionada, mostra sua população e superfície a cada tempo, os fatores de risco da região e as comunas com mais pessoas a mais de 60 minutos.
+- Se uma comuna estiver selecionada, mostra sua população e superfície a cada tempo e seus estabelecimentos. As 11 comunas sem quarteirões censitários mostram apenas a superfície.
+- Se um estabelecimento estiver destacado, mostra quantas pessoas ele alcança com suas próprias isócronas e os indicadores de sua região.
 
-As porcentagens regionais e os indicadores de saúde regionais são resultados da dissertação de graduação escritos em `js/app.js`: as constantes `COBERTURA_REGIONAL`, `POB_CUBIERTA` e `SALUD_REGIONAL` correspondem às tabelas 5.1, 5.2 e A.6, esta última com dados da CASEN 2022. O valor nacional é obtido ponderando essas tabelas por população e superfície, e a aplicação não recalcula nenhuma delas a partir das isócronas. O valor comunal é calculado no navegador: a aplicação sorteia até 420 pontos ao acaso dentro da comuna e conta quantos caem em alguma isócrona de 45 minutos dos estabelecimentos de sua região, por isso o resultado pode variar um pouco de uma consulta para outra.
+A população de cada cartão é a do **Censo de População e Moradia 2024** que vive em quarteirões censitários, 87,6% do país (16.185.953 de 18.480.432 pessoas). A barra divide essas pessoas em faixas excludentes (até 30, de 30 a 45, de 45 a 60 e mais de 60 minutos) e a legenda mostra os valores acumulados. No país, 89,5% dessas pessoas vivem a 30 minutos ou menos de um estabelecimento, 93,8% a 45 minutos ou menos e 96,4% a 60 minutos ou menos; em superfície, essas coberturas abrangem 2,7%, 5,0% e 7,8% do país. A hipertensão e o diabetes em tratamento por região continuam sendo os da CASEN 2022 (tabela A.6 da dissertação); a proporção de pessoas de 60 anos ou mais vem do Censo 2024. A seção 13.4 explica o cálculo e sua comparação com a dissertação.
 
 #### 5.4 Consultar um ponto
 
@@ -1045,7 +1158,7 @@ A aplicação permite consultar um ponto de três formas:
 2. Utilizar o botão **Minha localização**.
 3. Utilizar **Marcar no mapa** e clicar no ponto de interesse.
 
-Em seguida, a aplicação verifica se o ponto está dentro de alguma isócrona ativa ou carregada e lista os hospitais mais próximos utilizando distância em linha reta. Para navegação prática, fornece links para o Google Maps.
+Em seguida, a aplicação verifica se o ponto está dentro de alguma isócrona carregada, informa o menor tempo que o alcança (30, 45, 60 ou mais de 60 minutos) e lista os hospitais mais próximos utilizando distância em linha reta. Para navegação prática, fornece links para o Google Maps. Um clique sobre as manchas coloridas não seleciona um hospital: com dezenas de hospitais sobrepostos, escolhia um qualquer; os estabelecimentos são selecionados pelo pino ou pelas listas do painel.
 
 #### 5.5 Simular um novo estabelecimento
 
@@ -1056,7 +1169,7 @@ Essa simulação:
 - Não é salva em `data/establecimientos.js`.
 - Não modifica as isócronas reais.
 - Utiliza linha tracejada e cores específicas para cada tempo.
-- Usa a chave do OpenRouteService que o usuário informou na ajuda (seção 10).
+- Usa a chave do OpenRouteService que o usuário informou na ajuda ou, se não houver, a do projeto em `js/clave.js` (seção 10). Sem nenhuma chave, o botão fica desativado e um aviso leva à ajuda.
 
 ### 6. Arquitetura técnica
 
@@ -1085,17 +1198,22 @@ Navegador
   ├── js/i18n.js
   │     └── textos da interface em ES / EN / PT
   │
+  ├── js/clave.js
+  │     └── chave do OpenRouteService do projeto (vazia no repositório)
+  │
   ├── data/*.js
   │     ├── estabelecimentos
   │     ├── regiões
   │     ├── comunas
-  │     └── isócronas pré-calculadas
+  │     ├── isócronas pré-calculadas
+  │     └── cobertura com o Censo 2024 (cobertura.js)
   │
   └── js/app.js
         ├── estado da aplicação
         ├── configuração do mapa Leaflet
         ├── agrupamento de marcadores
-        ├── desenho das isócronas
+        ├── grupos de camadas de isócronas (30 / 45 / 60)
+        ├── cartões de cobertura
         ├── filtros de região/comuna/estabelecimento
         ├── avaliação de pontos
         ├── modo de estabelecimento simulado
@@ -1111,7 +1229,7 @@ const S = {
   region: '',
   comuna: '',
   filtroHosp: new Set(),
-  activos: {30: false, 45: false, 60: false},
+  activos: {30: true, 45: true, 60: true},
   iso: {},
   capas: {},
   sel: null,
@@ -1119,13 +1237,14 @@ const S = {
   puntoModo: false,
   simModo: false,
   sim: null,
-  nacional: null,
   nacionalSalud: null,
-  ultimoPunto: null
+  ultimoPunto: null,
+  contorno: null,
+  capasSel: null
 };
 ```
 
-Esse estado separa os filtros territoriais, os tempos ativos, as geometrias das isócronas, as camadas desenhadas, o estabelecimento destacado, o modo de consulta por ponto, o modo de simulação e o último ponto consultado (`ultimoPunto`), que a aplicação avalia de novo quando mudam as coberturas ou o idioma.
+Esse estado separa os filtros territoriais, os tempos ativos, as geometrias das isócronas, as camadas desenhadas, o estabelecimento destacado, o modo de consulta por ponto, o modo de simulação, o último ponto consultado (`ultimoPunto`), que a aplicação avalia de novo quando mudam as coberturas ou o idioma, o contorno da área escolhida (`contorno`) e as cópias das isócronas do estabelecimento destacado (`capasSel`). Os números de cobertura não ficam no estado: são lidos de `data/cobertura.js` (`window.COBERTURA`).
 
 ### 8. Fluxo de dados
 
@@ -1143,6 +1262,8 @@ Carregar Leaflet, MarkerCluster, i18n e data/*.js
 Inicializar o mapa e os marcadores
   ↓
 Ler as isócronas pré-calculadas de data/isocronas.js
+  ↓
+Ler a cobertura do Censo 2024 de data/cobertura.js
   ↓
 Aplicar filtros por região, comuna ou estabelecimento
   ↓
@@ -1165,14 +1286,13 @@ A aplicação guarda estas chaves em `localStorage`: `acv_key` (chave própria d
 | OpenRouteService | Cálculo de isócronas para coberturas e simulações. | `js/app.js`, `generar_isocronas.mjs` |
 | Nominatim / OpenStreetMap | Busca de endereços no Chile. | `js/app.js` |
 | Google Maps | Links externos de rota. | `js/app.js` |
-| Google Fonts | Fonte Bebas Neue dos títulos; sem conexão, o navegador usa uma fonte substituta. | `index.html` |
-| Site do DIINF (`informatica.usach.cl`) | Logo do cabeçalho; se não carregar, a página o oculta. | `index.html` |
+| Site do DIINF (`informatica.usach.cl`) | Destino do link do logo do cabeçalho; o logo fica em `img/` e a fonte em `css/fonts/`, por isso a página não pede fontes nem imagens à internet. | `index.html` |
 
 ### 10. Chave do OpenRouteService
 
-O código não traz nenhuma chave do OpenRouteService. A aplicação usa a chave que cada usuário informa na ajuda e a guarda no navegador (`acv_key` em `localStorage`); sem chave, ou se a chave esgotar o limite diário, o OpenRouteService recusa a requisição e a aplicação mostra um aviso pedindo uma. `generar_isocronas.mjs` lê a chave da variável de ambiente `ORS_KEY` e para com uma mensagem quando ela não está definida.
+O código deste repositório não traz nenhuma chave do OpenRouteService: `js/clave.js` define `window.ORS_KEY_PROYECTO = ''`. A aplicação usa, nesta ordem, a chave que a pessoa informa na ajuda, guardada no navegador (`acv_key` em `localStorage`), ou a do projeto em `js/clave.js`. A chave do projeto vai cifrada em [`claves.zip`](../claves.zip), na raiz do repositório, e só é escrita em `js/clave.js` na cópia publicada no servidor; quem abrir esse site pode lê-la, por isso convém que ela tenha cota própria. Sem nenhuma chave, a simulação fica desativada com um aviso que leva à ajuda; se uma chave esgotar o limite diário, o OpenRouteService recusa a requisição e a aplicação avisa. `generar_isocronas.mjs` usa a variável de ambiente `ORS_KEY` ou, se ela não estiver definida, a chave de `js/clave.js`, e para com uma mensagem se não encontrar nenhuma.
 
-A visualização normal funciona com `data/isocronas.js` e não consulta o OpenRouteService. Para recalcular coberturas ou utilizar a simulação de estabelecimentos, é preciso informar sua própria chave (gratuita em openrouteservice.org) em:
+A visualização normal funciona com `data/isocronas.js` e `data/cobertura.js` e não consulta o OpenRouteService. Para recalcular coberturas ou utilizar a simulação de estabelecimentos sem a chave do projeto, é preciso informar sua própria chave (gratuita em openrouteservice.org) em:
 
 ```text
 Ajuda e metodologia → OpenRouteService key
@@ -1255,7 +1375,7 @@ Regras práticas:
 - `cod_comuna` deve coincidir com `data/comunas.js`.
 - Ao adicionar um estabelecimento, também é necessário gerar suas isócronas.
 
-Se a quantidade de estabelecimentos mudar, também é preciso corrigir à mão o número 93, que aparece escrito em 18 textos de `js/i18n.js` (6 por idioma), em 3 textos de `index.html` e no cabeçalho que `descargarIsocronas` grava em `js/app.js`. As tabelas de resultados da dissertação (`COBERTURA_REGIONAL`, `POB_CUBIERTA` e `SALUD_REGIONAL` em `js/app.js`) não mudam ao adicionar estabelecimentos: se os resultados regionais mudarem, é preciso editá-las.
+O número de estabelecimentos não está mais escrito nos textos: a aplicação o obtém de `data/establecimientos.js`. Se a quantidade de estabelecimentos mudar ou algum deles mudar de lugar, além de gerar suas isócronas é preciso recalcular `data/cobertura.js` (seção 13.4), porque ele guarda a população alcançada com as isócronas vigentes.
 
 #### 13.2 Atualizar limites territoriais
 
@@ -1290,21 +1410,36 @@ window.ISOCRONAS = {
 
 Para regenerá-las, é possível utilizar a aplicação ou o script `generar_isocronas.mjs`. Ao utilizar a aplicação, depois que a preparação for concluída, baixe `isocronas.js` na janela de ajuda e envie o arquivo para `data/`. O arquivo que o repositório traz hoje foi obtido assim: seu cabeçalho diz «Generado desde la app».
 
-O script precisa do Node 18 ou superior e de uma chave própria do OpenRouteService na variável `ORS_KEY` (a do projeto vai cifrada em [`claves.zip`](../claves.zip), na raiz do repositório), e é executado a partir da pasta `StrokeAccessCL/`:
+O script precisa do Node 18 ou superior e de uma chave do OpenRouteService na variável `ORS_KEY` ou em `js/clave.js` (a do projeto vai cifrada em [`claves.zip`](../claves.zip), na raiz do repositório), e é executado a partir da pasta `StrokeAccessCL/`:
 
 ```bash
 ORS_KEY=sua_chave node generar_isocronas.mjs
 ```
 
-O script lê `data/establecimientos.js`, pede ao OpenRouteService (perfil `driving-car`, faixas de 1800, 2700 e 3600 segundos) as coberturas de três estabelecimentos por requisição e espera entre os lotes para não passar do limite por minuto; se a API responder 429, espera 25 segundos e tenta de novo. A variável `ORS_URL` permite apontar para outro servidor do OpenRouteService. Depois de cada lote, o script guarda o progresso em `isocronas_progreso.json`, de modo que, se for interrompido, basta executá-lo de novo para que continue. No final, grava `data/isocronas.js` com a data no cabeçalho, avisa quais estabelecimentos ficaram sem os três tempos e apaga o arquivo de progresso.
+O script lê `data/establecimientos.js`, pede ao OpenRouteService (perfil `driving-car`, faixas de 1800, 2700 e 3600 segundos) as coberturas de três estabelecimentos por requisição e espera entre os lotes para não passar do limite por minuto; se a API responder 429, espera 25 segundos e tenta de novo. A variável `ORS_URL` permite apontar para outro servidor do OpenRouteService. Depois de cada lote, o script guarda o progresso em `isocronas_progreso.json`, de modo que, se for interrompido, basta executá-lo de novo para que continue. No final, grava `data/isocronas.js` com a data no cabeçalho, avisa quais estabelecimentos ficaram sem os três tempos e apaga o arquivo de progresso. Se as isócronas mudarem, também é preciso recalcular `data/cobertura.js`.
+
+#### 13.4 Cobertura de população com o Censo 2024
+
+`data/cobertura.js` define `window.COBERTURA` com quatro níveis: `nacional`, `regiones` (por `codregion`), `comunas` (por `cod_comuna`) e `establecimientos` (por `id`). Cada área traz `pob_total` (população total do Censo 2024), `per` (pessoas que vivem em quarteirões censitários), `p60` (entre elas, as de 60 anos ou mais), `area_km2`, `n_est`, `c30`, `c45` e `c60` (pessoas a esse tempo ou menos) e `ter30`, `ter45` e `ter60` (porcentagem da superfície a esse tempo ou menos); as regiões acrescentam `hta` e `dm` (CASEN 2022) e os estabelecimentos trazem `c30` a `c60` e `km2_30` a `km2_60`, calculados só com suas próprias isócronas.
+
+O cálculo (dezembro de 2026) seguiu o método da dissertação, que usava o Censo 2017:
+
+1. Os quarteirões censitários com sua população e sua geometria vêm da base por quarteirão e da cartografia do Censo 2024 que o INE publicou em 16 de dezembro de 2025, lidas a partir do dump PostgreSQL preparado por Mauricio Vargas Sepúlveda (pacha.dev, 21 de dezembro de 2025).
+2. Para cada tempo, as isócronas dos 93 estabelecimentos de `data/isocronas.js` são unidas de forma acumulada: a cobertura de 45 minutos inclui a de 30 e a de 60 inclui a de 45.
+3. Cada quarteirão contribui com suas pessoas na proporção da parte de sua superfície que cai dentro de cada cobertura (interseção proporcional). A população de 60 anos ou mais é repartida do mesmo modo.
+4. A superfície a cada tempo é medida numa projeção de áreas iguais (Lambert azimutal centrada no Chile) e dividida pela superfície de cada região ou comuna de `data/comunas.js`.
+5. A população total de cada comuna vem de `../StrokeGRDCL/data/external/municipal_population.csv` (Censo 2024); os totais de Magallanes e do país somam a comuna de Antártica (60 pessoas), que não tem polígono no mapa, para coincidir com o total oficial de 18.480.432 pessoas.
+
+As tabelas `data/cobertura_regiones_censo2024.csv`, `data/cobertura_comunas_censo2024.csv` e `data/cobertura_establecimientos_censo2024.csv` trazem os mesmos números; a regional acrescenta `tesis_pob45` e `tesis_ter45`, os valores da tabela 5.2 da dissertação. Em 14 das 16 regiões, a população a 45 minutos difere da dissertação em 1,6 ponto ou menos. Aysén cai de 60,9% para 57,5% e Magallanes sobe de 81,8% para 94,8%: só com o estabelecimento de Punta Arenas, Magallanes daria 81,2%, então a diferença corresponde à cobertura do Hospital de Puerto Natales, que a tabela da dissertação provavelmente não contou. O código do cálculo não está nesta pasta: foi executado em Python (pgdumplib, shapely e pyproj) num caderno de análise à parte.
 
 ### 14. Checklist antes da publicação
 
 - [ ] `index.html` abre corretamente.
 - [ ] `README.md` é exibido no GitHub com as imagens de `assets/`.
-- [ ] O código não traz chaves do OpenRouteService nem de outros serviços.
+- [ ] `js/clave.js` está vazio e o código não traz chaves do OpenRouteService nem de outros serviços.
 - [ ] `data/establecimientos.js` carrega 93 estabelecimentos ou o número atualizado esperado.
 - [ ] `data/isocronas.js` contém coberturas para todos os estabelecimentos vigentes.
+- [ ] `data/cobertura.js` foi calculado com essas mesmas isócronas.
 - [ ] Os filtros de região e comuna funcionam corretamente.
 - [ ] Os botões 30/45/60 desenham as camadas de cobertura.
 - [ ] A busca de endereço funciona com conexão à internet.
@@ -1316,7 +1451,10 @@ O script lê `data/establecimientos.js`, pede ao OpenRouteService (perfil `drivi
 - As isócronas dependem da rede viária e do serviço OpenRouteService quando são recalculadas.
 - O GPS do navegador requer `https` ou `localhost`.
 - A busca de endereços depende do Nominatim e de conexão à internet.
-- A cobertura comunal on-line é estimada por amostragem aleatória de pontos: pode mudar um pouco entre consultas e não substitui uma estimativa censitária completa.
+- A população coberta considera apenas quem vive em quarteirões censitários (87,6% do país): a população rural dispersa fica de fora, e as 11 comunas sem quarteirões mostram apenas a superfície.
+- A interseção proporcional supõe que as pessoas de um quarteirão se distribuem de forma homogênea em sua superfície.
+- As isócronas de `data/isocronas.js` não foram recalculadas nesta atualização; a rede viária pode ter mudado desde que foram geradas.
+- A hipertensão e o diabetes em tratamento continuam sendo da CASEN 2022.
 - Ao adicionar novos estabelecimentos, também é necessário atualizar suas coberturas.
 - Com árvores de dados muito grandes ou muitas geometrias ativas, o navegador pode levar mais tempo para renderizar o mapa.
 
@@ -1338,7 +1476,7 @@ Autores reconhecidos na citação do projeto:
 | Manuel José Villalobos Cid | Professor orientador / colaboração acadêmica. |
 | Juan Giglio Gutiérrez | Professor coorientador / colaboração acadêmica. |
 
-Nota de preparação do repositório: este pacote foi organizado com apoio do ChatGPT para oferecer uma estrutura pronta para publicação no GitHub. Além deste README, cada pasta (`assets/`, `css/`, `data/`, `js/` e `vendor/`) tem um `README.md` que descreve seus arquivos.
+Nota de preparação do repositório: este pacote foi organizado com apoio do ChatGPT para oferecer uma estrutura pronta para publicação no GitHub. A atualização de dezembro de 2026 (design, cobertura com o Censo 2024 e esta documentação) foi preparada com apoio do Claude. Além deste README, cada pasta (`assets/`, `css/`, `data/`, `js/` e `vendor/`) tem um `README.md` que descreve seus arquivos.
 
 ### 18. Licença
 

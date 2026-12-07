@@ -24,7 +24,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 
 | Proyecto | Qué hace | Tipo |
 | --- | --- | --- |
-| [StrokeAccessCL](StrokeAccessCL/) | Muestra en un mapa los 93 establecimientos de Chile que atienden el ataque cerebrovascular y sus coberturas de traslado a 30, 45 y 60 minutos. | App web |
+| [StrokeAccessCL](StrokeAccessCL/) | Muestra en un mapa los 93 establecimientos de Chile que atienden el ataque cerebrovascular, sus coberturas de traslado a 30, 45 y 60 minutos y cuántas personas viven en ellas según el Censo 2024. | App web |
 | [StrokeAccessRM](StrokeAccessRM/) | Muestra, por zona censal de la Región Metropolitana, indicadores de riesgo de ACV, el tiempo al hospital y la red de establecimientos. | App web |
 | [StrokeGRDCL](StrokeGRDCL/) | Caracteriza el ACV en Chile con los egresos GRD de Fonasa de 2019 a 2024, seleccionando variables con un consenso de tres modelos de aprendizaje automático. | Pipeline R |
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repite un análisis ingenuo del signo zodiacal frente a los registros GRD de Fonasa y prueba si las variables que retiene predicen el signo en datos que no usó. | Pipeline R |
@@ -167,7 +167,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 
 | Project | What it does | Type |
 | --- | --- | --- |
-| [StrokeAccessCL](StrokeAccessCL/) | Maps the 93 facilities in Chile that treat stroke and their 30, 45 and 60 minute travel coverage. | Web app |
+| [StrokeAccessCL](StrokeAccessCL/) | Maps the 93 facilities in Chile that treat stroke, their 30, 45 and 60 minute travel coverage and how many people live within it according to the 2024 Census. | Web app |
 | [StrokeAccessRM](StrokeAccessRM/) | Shows, for each census zone of the Santiago Metropolitan Region, stroke risk indicators, the travel time to hospital and the network of facilities. | Web app |
 | [StrokeGRDCL](StrokeGRDCL/) | Characterises stroke in Chile with the FONASA DRG discharge records from 2019 to 2024, selecting variables through a consensus of three machine learning models. | R pipeline |
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repeats a naive analysis of zodiac sign against the FONASA DRG records and tests whether the variables it keeps predict the sign on data it did not use. | R pipeline |
