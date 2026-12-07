@@ -31,7 +31,7 @@
 |---|---|
 | ![Phyli phylogenetic network](assets/screenshot-network.png) | ![Phyli distance measurement](assets/screenshot-distance.png) |
 
-| Export panel / Panel de exportación |
+| Export menu / Menú de exportación |
 |---|
 | ![Phyli export tools](assets/screenshot-export.png) |
 
@@ -43,54 +43,68 @@
 
 ## 1. About Phyli
 
-**Phyli** is a static, client-side web application for loading, exploring, editing, and exporting **phylogenetic trees and phylogenetic networks**. It supports classic **Newick**, **extended Newick**, and Phyli **JSON projects**.
+**Phyli** is a static, client-side web application for loading, exploring, editing and exporting **phylogenetic trees and phylogenetic networks**. It reads **Newick**, **extended Newick**, **NEXUS**, **PhyloXML** and **JSON**, including the annotations written by BEAST, MrBayes, IQ-TREE and NHX.
 
-The application runs almost entirely from a single `index.html` file. Parsing, layout, interaction, rerooting, distance calculation, network reconstruction, and export are performed in the browser. No application backend, database, account, or server-side computation is required.
+The whole application is a single `index.html` file that opens with a double click, with no server, installation or internet connection. Parsing, layout, editing, rooting, distances, network reconstruction and export run in the browser. The typeface (Atkinson Hyperlegible Next) is embedded in the page, so the application makes no request to third parties.
 
-When the application opens without an encoded tree in the URL, it automatically loads the embedded **Tree of Life** example containing 191 taxa.
+When the page opens without a tree in its address, it shows the embedded **Tree of Life** example (191 taxa) in radial layout, with the three domains coloured.
 
 **Public deployment:** <https://mvillalobosc.diinf.usach.cl/Phyli/>
 
-## 2. Current capabilities
+## 2. What changed in the December 2026 version
 
-| Area | Implemented behaviour |
+The application was rewritten from scratch. The most visible changes are:
+
+1. **One way to open trees.** The **Open** button gathers the file picker, a drop area, a text box for pasting a tree or a link, the examples and the recent trees. While you paste, Phyli says which format it recognised and how many taxa it found; if the text has an error, it gives the line, the column and the fragment with a marker under the character that fails. Files can also be dropped anywhere on the window, and a tree can be pasted with Ctrl+V without opening anything.
+2. **More formats.** NEXUS (with `TRANSLATE` and several trees), PhyloXML, nested JSON, files with several trees (with a selector in the top bar), NHX comments, BEAST and MrBayes annotations, and IQ-TREE support labels such as `98.5/100`.
+3. **Editing with undo.** The node menu now rotates, reroots on that branch, shows only that clade, removes it, renames it, copies it in Newick and measures distances from it. Every edit can be undone and redone (up to 40 steps).
+4. **Colour by data.** A CSV or TSV table colours the tips by a column (categorical or numeric), with the legend in the information card and in the exported figure.
+5. **New layout and exports.** Unrooted layout (equal angle), NEXUS export, PNG at 1×, 2× or 4×, copy the image to the clipboard, and SVG figures with the embedded typeface, the scale bar and the data legend.
+6. **Projects and links that keep everything.** The Phyli project (`.phyli.json`) and the share link keep collapsed clades, clade colours and the data table, which the previous version lost. Links made with the previous version still open.
+7. **Readable first view.** Large rectangular trees open at a size where the names can be read; the view avoids the information card and the zoom controls.
+8. **Fixes.** A zero-length branch no longer counts as a step in distances, the support value travels with its branch when rerooting, the colours of the clades that do not change are kept after rerooting, and the `htaccess` file no longer carries a directive that Apache rejects inside `.htaccess`.
+9. **New interface.** USACH palette, legible typeface embedded in the page, three panels (View, Style, Analysis) with help on each option, and a layout that adapts to tablets and phones.
+
+## 3. Current capabilities
+
+| Area | Behaviour |
 |---|---|
-| Trees | Classic Newick parsing with tip names, internal clade names, branch lengths, bracketed support, and numeric internal support labels. |
-| Networks | Extended-Newick parsing with repeated hybrid tags, reticulation edges, hybrid nodes, support values, and inheritance probabilities `γ`. |
-| Data input | Local files, pasted Newick/eNewick/JSON, remote URLs, URL fragments, path-based input on Apache, compressed share links, and embedded examples. |
-| Search | Searchable tip selector using complete or partial taxon names, with viewport recentring and expansion of hidden collapsed paths. |
-| Rooting | Reroot by a selected terminal taxon or by midpoint. Rooting is disabled for networks to preserve hybrid relationships. |
-| Distance | Path distance between two terminal taxa using branch lengths when available, otherwise topological steps. The selected path can remain highlighted while the rest of the tree is dimmed. |
-| Layout | Step, curved, straight, radial, and radial-step layouts. |
-| Scale | Phylogram and cladogram modes, optional aligned tips, branch ordering, radial fan angle, and adjustable taxon spacing. |
-| Editing | Collapse or expand clades, focus a clade, assign a clade colour, remove a clade colour, and reset the viewport or styles. |
-| Styling | Branch width and colour, internal-node radius and colour, label size and colour, guide lines, support markers, internal labels, reticulation edges, and `γ` labels. |
-| Export | SVG, high-resolution PNG at 2×, Newick/extended Newick, JSON project, and compressed share URL. |
-| Interface | Spanish, English, and Portuguese interface translation, contextual help, tooltips, responsive sidebar, zoom, pan, and fit-to-view controls. |
+| Trees | Tip names, internal clade names, branch lengths, support as an internal label, between brackets or as the second field of a branch, quoted names, and underscores shown as spaces. |
+| Networks | Extended Newick with hybrid tags `#H`, `#LGT` and `#R`, reticulation edges, hybrid nodes, support and inheritance probabilities `γ`. |
+| Formats | Newick, extended Newick, NEXUS (`TREES` block with `TRANSLATE`), PhyloXML, JSON (Phyli projects, the earlier project format and nested trees), several trees per file. |
+| Loading | **Open** dialog (file, drop area, pasted text or link, examples, recent trees), drop anywhere, Ctrl+V anywhere, remote links, trees in the address (`#`, `#nwk=`, `#z=`, `#src=`, query string and Apache path). |
+| Errors | Message in plain language with line, column and the failing fragment. |
+| Search | Ranked matches (exact name, names that start with the text, words that start with it, any match), every match marked on the tree, collapsed clades opened to show the result. |
+| Node menu | Collapse or expand, focus, rotate, reroot here, show only this clade, remove from the tree, rename, copy in Newick, measure distance from here, clade colour (8 colours or any other) and remove colour. |
+| Undo | Up to 40 steps with buttons or Ctrl+Z and Ctrl+Shift+Z. |
+| Rooting | By outgroup taxon or by midpoint. Disabled for networks. |
+| Distance | Between two tips, with branch lengths or counting branches when the tree has none; the path stays highlighted and the view frames it. |
+| Layouts | Step, curved, straight, radial, radial step and unrooted. |
+| Scale | Phylogram (with editable unit for the scale bar) or cladogram (with optional tips at the same level). |
+| Order | Original, small clades first or large clades first; a manual rotation keeps its order. |
+| Style | Branch width and colour, name size and colour, italics, names aligned with guide lines, clade names, branch lengths, internal node markers, support as dots, numbers, both or hidden, reticulation edges and `γ` labels. |
+| Data | CSV or TSV table (comma, semicolon or tab), matched to the tips without regard to case, spaces or underscores; categorical or numeric colouring. |
+| Summary | Taxa, internal nodes, maximum depth, total length, root-to-tip range, ultrametric, binary or number of polytomies, support range, reticulations, hybrid nodes, and warnings (negative lengths, several trees). |
+| Export | SVG, PNG (1×, 2×, 4×), copy image, Newick or extended Newick, NEXUS, Phyli project and share link. |
+| Interface | Spanish, English and Portuguese, help next to each option, guide, keyboard shortcuts, tablet and phone layout. |
 
-## 3. Quick start
+## 4. Quick start
 
-### 3.1 Open directly
+### 4.1 Open directly
 
-Open `index.html` in a modern browser. Most functions work directly because the application code is embedded in the page.
+Double-click `index.html`. Everything works from the local file, including the examples, editing and exports. The only functions that need a connection are the two remote examples and any link to a file published on the web.
 
-### 3.2 Run with a local server
+### 4.2 Run with a local server (optional)
 
-A local server is preferable during development and when testing remote or relative resources.
+A server is only needed to try the trees written in the URL path (section 6) or to imitate the public deployment:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open:
+Then open `http://localhost:8000/`.
 
-```text
-http://localhost:8000/
-```
-
-### 3.3 Repository contents
-
-The application lives in a single file; the rest of the folder holds documentation, licence, screenshots and example trees:
+### 4.3 Repository contents
 
 ```text
 Phyli/
@@ -124,28 +138,20 @@ Phyli/
 
 | Item | Purpose |
 |---|---|
-| `index.html` | Complete application: HTML interface, CSS, parser, rendering, interaction, internationalisation, and export logic. |
-| `htaccess` | Apache rewrite configuration supplied without the leading dot. Rename it to `.htaccess` when deploying it as an Apache configuration file. |
-| `README.md` | Project documentation for GitHub or another repository browser. |
+| `index.html` | Complete application: interface, styles, embedded typeface, parsers, layout, rendering, editing, translations and export. The code is readable and organised in commented sections. |
+| `htaccess` | Apache rewrite rules supplied without the leading dot. Rename it to `.htaccess` when deploying under Apache (section 12). |
+| `README.md` | This documentation. |
 | `LICENSE.md` | Licence of the project, CC BY-SA 4.0. |
 | `CITATION.cff` | Citation metadata of the web version. |
-| [`assets/`](assets/README.md) | Screenshots used by this README. `screenshot-home.png` and `flags/` are not used by the README or by the application, which draws its own flags inline. |
+| [`assets/`](assets/README.md) | Screenshots used by this README. `screenshot-home.png` and `flags/` belong to earlier versions and are not used by the README or by the application. |
 | [`docs/`](docs/README.md) | Short documentation page that points back to this README. |
-| [`examples/`](examples/README.md) | Four example trees to load by hand as local files; the interface does not list them. |
+| [`examples/`](examples/README.md) | Four example trees to open as local files. `vertebrates.nwk` is also one of the embedded examples. |
 
-## 4. Input formats
+## 5. Input formats
 
-### 4.1 Supported local file extensions
+Phyli recognises the format by the content, not by the extension. The file picker suggests `.nwk`, `.newick`, `.tre`, `.tree`, `.trees`, `.treefile`, `.new`, `.enwk`, `.enw`, `.net`, `.networks`, `.nex`, `.nexus`, `.nxs`, `.con`, `.xml`, `.phyloxml`, `.json`, `.txt`, `.ph`, `.phb` and `.dnd`, and files up to 60 MB.
 
-| Extension | Intended content |
-|---|---|
-| `.nwk`, `.new`, `.tre`, `.tree`, `.txt` | Classic Newick trees. |
-| `.enwk`, `.enw`, `.net` | Extended-Newick phylogenetic networks. |
-| `.json` | Phyli project files or compatible legacy project structures. |
-
-The parser determines whether the input is a tree or a network from its content rather than relying only on the extension.
-
-### 4.2 Classic Newick
+### 5.1 Newick
 
 ```newick
 ((Homo_sapiens:0.10,Pan_troglodytes:0.10)95:0.20,
@@ -153,58 +159,70 @@ The parser determines whether the input is a tree or a network from its content 
  Canis_lupus:0.30);
 ```
 
-Phyli recognises:
-
 | Syntax | Meaning |
 |---|---|
-| `(A,B)` | Internal grouping or clade. |
-| `Taxon_name` | Terminal or internal label. Underscores are displayed as spaces. |
+| `(A,B)` | Internal group or clade. |
+| `Taxon_name` | Tip or internal label. Without quotes, underscores are shown as spaces. |
+| `'Homo sapiens'` | Quoted name; it keeps spaces, underscores and symbols as written. |
 | `:0.25` | Branch length. |
-| `[95]` | Support value stored as a bracket annotation. |
-| `)95:0.1` | Numeric internal label interpreted as support. |
-| `;` | End of the Newick expression. |
+| `)95:0.1` | Numeric internal label read as support. |
+| `)98.5/100:0.1` | IQ-TREE label with several supports; the last value is used for the colour and the full text is kept. |
+| `[95]` | Support between brackets. |
+| `[&&NHX:B=95:S=human]` | NHX comment; `B` is read as support and the other keys appear in the tooltip. |
+| `[&posterior=0.98,height=1.2]` | BEAST or MrBayes annotation; `posterior`, `prob`, `support`, `bootstrap` or `confidence` are read as support. |
+| `:0.1:85` | Support in the second field of a branch. |
+| `tree name = (...);` | Name prefix written by PAUP or MrBayes; it becomes the tree name. |
+| `[&R] (...);` | Comments before the tree are ignored. |
+| `;` | End of a tree. A file can contain several trees, one per semicolon. |
 
-### 4.3 Extended Newick
+Support values up to 1 are read as probabilities (thresholds 0.95 and 0.70); larger values as percentages (thresholds 95 and 70).
 
-A hybrid node is represented by repeating the same hybrid identifier. The current parser recognises tags such as `#H`, `#LGT`, and `#R`.
+### 5.2 Extended Newick
+
+A hybrid node is written once for each parent, with the same tag. The tag type can be `H` (hybridisation), `LGT` (lateral gene transfer) or `R` (recombination).
 
 ```newick
 ((A:1,(B:1)#H1:0.5::0.7)x:1,
  (#H1:0.5::0.3,C:1)y:1)root;
 ```
 
-The branch annotation model is:
+The branch fields are `:length:support:gamma`, and the empty ones can be skipped, so `:0.5::0.7` is a length of 0.5 with no support and `γ = 0.7`. Phyli draws a base tree in which each hybrid hangs from its parent with the largest `γ` (or from the occurrence that carries its subtree) and adds the other parents as dashed arrows. A `#` tag that appears only once is not a reticulation, so the node keeps its full name.
+
+### 5.3 NEXUS
+
+Phyli reads every `TREES` block, its `TRANSLATE` table and all the `TREE` lines; comments such as `[&R]`, `[&U]` or `[&lnP=...]` before a tree are accepted. Other blocks (taxa, characters, assumptions) are ignored.
 
 ```text
-:length:support:gamma
+#NEXUS
+BEGIN TREES;
+  TRANSLATE 1 Homo_sapiens, 2 'Pan paniscus', 3 Gorilla;
+  TREE t1 = [&R] ((1:0.1,2:0.2)[&posterior=0.93]:0.3,3:0.5);
+END;
 ```
 
-Empty intermediate values are allowed, so `:0.5::0.7` represents a branch length of `0.5`, no support value, and an inheritance probability `γ = 0.7`.
+### 5.4 PhyloXML
 
-When repeated hybrid tags are found, Phyli folds the repeated occurrences into:
+Each `phylogeny` becomes a tree. Phyli reads the clade names (or `scientific_name`, `code` or `common_name` from `taxonomy`), the branch lengths (attribute or element) and the `confidence` values. Other PhyloXML annotations are not drawn.
 
-1. A base rooted tree.
-2. One or more reticulation edges.
-3. Diamond-shaped hybrid nodes.
-4. Optional support and inheritance-probability labels.
+### 5.5 JSON
 
-### 4.4 JSON projects
-
-The current JSON export stores the original Newick or extended-Newick representation together with visual state. This includes layout, scale mode, alignment, ordering, radial angle, taxon spacing, style properties, visibility toggles, and project metadata.
-
-Phyli also recognises an earlier JSON structure containing a nested `tree` object and converts it back to Newick during import.
-
-## 5. Loading data
-
-| Method | Procedure and behaviour |
+| Structure | Reading |
 |---|---|
-| Local file | Drag a supported file into the upload area or use the file picker. Processing remains in the browser. |
-| Embedded example | Select **Tree of Life** or **Phylogenetic network**. |
-| Pasted content | Paste Newick, extended Newick, or JSON into the URL/input field and select **Load**. |
-| Remote file | Paste an `http://` or `https://` address. The remote server must permit browser access through CORS. Raw GitHub URLs normally work. |
-| URL fragment | Put the tree after `#`, use `#nwk=...`, or open a compressed `#z=...` link generated by Phyli. |
-| Remote source parameter | Use `#src=https://.../tree.nwk` or the equivalent extended-Newick file. |
-| Apache path | With the supplied rewrite rule enabled, place Newick directly in the route. Hybrid `#` characters must be encoded as `%23`. |
+| Phyli project (`"format": "phyli"`, with `newick`) | Tree, view, style, collapsed clades, clade colours and data table. |
+| Earlier project format, with a `tree` object | Tree and the main view settings. |
+| Nested tree with `name` and `children` (or `branchset`) | Lengths from `length`, `branch_length`, `len`, `distance` or `dist`; support from `support`, `bootstrap` or `confidence`. |
+| Array of nested trees | One tree per element, with the selector in the top bar. |
+
+## 6. Loading data
+
+| Method | Behaviour |
+|---|---|
+| **Open** dialog | Choose a file, drop it on the area, paste text or a link, open an example (Tree of Life, *Saccharomyces* network, Vertebrates), one of the two remote examples from GitHub, or one of the last six trees opened. |
+| Drop anywhere | A file dropped on any part of the window opens directly. |
+| Paste anywhere | Ctrl+V with a tree (or a link) in the clipboard opens it, as long as the cursor is not in a text field. |
+| Remote file | An `http://` or `https://` link. The server must allow CORS; GitHub "raw" links do. |
+| Address | `#(A:1,B:1);`, `#nwk=...`, the compressed `#z=...` made by **Copy link**, or `#src=https://.../tree.nwk`. The same forms work after `?`. |
+| Apache path | With the rewrite rules, `.../Phyli/(A:1,(B:1,C:1));`. In a network the `#` is written `%23`; names with `/` are accepted. |
 
 Examples:
 
@@ -215,295 +233,224 @@ https://example.org/Phyli/#src=https://example.org/data/network.enwk
 https://example.org/Phyli/(A:1,(B:1,C:1));
 ```
 
-The compressed `#z=` form is produced by **Share link** and can preserve the tree or network together with relevant view settings.
+When a file has several trees, the arrows and the list next to the tree name move from one to the other. The details window (click on the tree name) shows the format, the file, the origin and the counts, and lets you change the title and the description.
 
-## 6. Working with trees
+## 7. Working with trees
 
-### 6.1 Search and navigation
-
-The taxon search field uses the current tip list. It accepts exact and partial names. Selecting a result highlights the taxon, recentres the viewport, and expands any collapsed ancestors required to make the result visible.
-
-The stage supports:
+### 7.1 Navigation
 
 | Action | Result |
 |---|---|
-| Mouse wheel or zoom buttons | Zoom around the current view. |
-| Drag on the stage | Pan the tree or network. |
-| Fit button | Fit the complete visualisation into the viewport. |
-| Reset button | Restore the default styles and visual settings. |
-| Hover | Show taxon, branch length, support, descendant count, or reticulation information. |
-| Click an internal node | Open actions for collapse/expand, focus, clade colour, and colour removal. |
+| Mouse wheel, pinch or + and − | Zoom on the cursor or the centre. |
+| Drag | Pan. On touch screens two fingers zoom and pan. |
+| Fit button, F or 0 | Fit the whole tree in the view. |
+| Hover | Name, branch length, distance to the root, depth, support and annotations. |
+| Click on a tip or a node | Node menu. |
+| / | Go to the search box. |
+| Esc | Close menus and dialogs. |
 
-### 6.2 Rooting by taxon
+When the window changes size, the tree is fitted again unless you have moved the view.
 
-Phyli converts the current tree to an undirected weighted graph, finds the edge connected to the selected terminal taxon, inserts a new artificial root on that edge, and reconstructs the directed tree from the new root.
+### 7.2 Node menu and undo
 
-When branch lengths exist, the selected edge is divided into two parts so that its total length is preserved.
-
-### 6.3 Midpoint rooting
-
-Midpoint rooting follows the weighted diameter of the tree:
-
-1. Start from an arbitrary leaf and find the farthest leaf `A`.
-2. Traverse again from `A` and find the farthest leaf `B`.
-3. Reconstruct the path between `A` and `B`.
-4. Place the root at half of the total path distance.
-5. Split the edge containing that midpoint and rebuild the rooted tree.
-
-For a tree-shaped input, the traversal and reconstruction are linear in the number of nodes.
-
-### 6.4 Distance between two taxa
-
-The distance tool finds the path between two terminal nodes in the current rooted base tree.
-
-| Input state | Reported unit |
+| Action | Effect |
 |---|---|
-| Branch lengths available | Sum of branch lengths, displayed as substitutions per site. |
-| No usable branch lengths | Number of topological steps. |
+| Collapse or expand | Shows the clade as a triangle with its colour. |
+| Focus | Frames the clade. |
+| Rotate | Reverses the order of the children; the order switches to "Original" so the rotation stays. |
+| Reroot here | Places the root at the middle of the branch above the node. |
+| Show only this clade | Keeps the subtree as a new tree (undo brings back the whole tree). |
+| Remove from the tree | Removes a tip or a clade; a parent left with one child is suppressed and its two branches are added. |
+| Rename | Changes the name of a tip or a node. |
+| Copy in Newick | Copies the clade to the clipboard. |
+| Measure distance from here | Opens Analysis with this tip as taxon A. |
+| Colour | Colours the clade with one of 8 colours or any other. |
 
-The tool stores the selected node identifiers, the path edge set, and the path node set. When **Dim the rest of the tree** is enabled, the path and both selected taxa remain emphasised while unrelated elements are faded.
+Every edit can be undone and redone, up to 40 steps.
 
-## 7. Working with phylogenetic networks
+### 7.3 Rooting
 
-Network mode is activated automatically when repeated extended-Newick hybrid tags are detected.
+Rooting by outgroup places the root at the middle of the branch of the chosen tip. Midpoint rooting finds the two most distant tips and places the root halfway along the path between them. In both cases the support value travels with its branch (it describes a bipartition, not a node), an old root left with two branches is suppressed by joining them, and the colours and collapsed states of the clades that do not change are kept. Rooting is disabled for networks, because the reticulations already fix the root.
 
-### 7.1 Visual encoding
+### 7.4 Distance between two tips
 
-| Element | Rendering |
+The distance adds the branch lengths along the path through the most recent common ancestor (as they come in the file), or counts branches when the tree has no lengths. The path and both tips stay highlighted; with **Dim the rest** the other elements fade. The view frames the clade of the common ancestor and the result appears under the **Measure** button. In a network the distance follows the base tree.
+
+## 8. Working with phylogenetic networks
+
+| Element | Drawing |
 |---|---|
-| Base-tree branch | Standard solid branch. |
-| Reticulation edge | Curved, dashed purple arrow. |
-| Hybrid node | Diamond marker. |
-| Inheritance probability | `γ` label placed near the reticulation edge. |
-| Network summary | Taxa, nodes, maximum depth, number of reticulations, and maximum distance. |
+| Base tree | Solid branches. |
+| Reticulation edge | Dashed purple arrow from a small circle on the donor lineage to the hybrid node; it is not drawn to scale. |
+| Hybrid node | White diamond with a purple border. |
+| Inheritance probability | `γ` label in a white box next to the arrow, placed where it does not cover other nodes. |
 
-### 7.2 Network-specific rules
-
-| Function | Behaviour in network mode |
+| Function | Behaviour in a network |
 |---|---|
-| Root by taxon | Disabled. |
-| Midpoint rooting | Disabled. |
-| Taxon distance | Calculated on the base tree; reticulation edges are not included in the path. |
-| Reticulation visibility | Can be switched on or off from the Design panel. |
-| `γ` visibility | Can be switched on or off independently. |
-| Newick export | Serialises the current network back to extended Newick with repeated hybrid tags and edge annotations. |
+| Rooting, removing, showing only a clade | Disabled, to keep the reticulations valid. |
+| Collapsing, rotating, renaming, colouring | Available. |
+| Distance | Measured on the base tree. |
+| Reticulations and `γ` | Each can be hidden from the Style panel. |
+| Newick export | Extended Newick with the hybrid tags and the `:length:support:gamma` fields. |
 
-Rooting is deliberately disabled because rebuilding a network as a simple rooted tree would orphan or invalidate its reticulation edges.
+## 9. Layout, style and colour by data
 
-## 8. Layout and visual design
-
-### 8.1 Layouts
+### 9.1 Layouts and scale
 
 | Layout | Description |
 |---|---|
-| Step | Rectangular phylogeny with horizontal and vertical segments. |
-| Curved | Smooth parent-child transitions. |
-| Straight | Direct diagonal segments. |
-| Radial | Polar projection suitable for large trees. |
-| Radial step | Polar projection with stepped branch geometry. |
+| Step | Rectangular tree with right angles. |
+| Curved | Smooth curves between parent and child. |
+| Straight | Diagonal segments. |
+| Radial | Circle or fan; the fan angle goes from 30° to 360°. |
+| Radial step | Radial with arcs and radial segments. |
+| Unrooted | Equal-angle layout, for trees without a defined root. |
 
-### 8.2 Scale modes
+In a **phylogram** the depth is proportional to the branch lengths and the scale bar shows a round value with the unit you write (by default subst./site). In a **cladogram** the lengths are ignored, and **Tips at the same level** ends all the leaves on one line. Trees without lengths are drawn as cladograms. **Taxon spacing** (10 to 48 px) and **Tree width** (200 to 2000 px) adjust the drawing.
 
-| Mode | Coordinate rule |
-|---|---|
-| Phylogram | Horizontal or radial depth is proportional to accumulated branch length. A scale bar is shown. |
-| Cladogram | Branch lengths are ignored and depth is determined by topological level. |
+### 9.2 Style
 
-**Align tips** projects terminal nodes to a common outer coordinate. **Order branches** places smaller clades first to create a ladderised view. Radial layouts also provide a configurable fan angle from 30° to 360°.
+The Style panel sets the branch width (0.25 to 10) and colour, the name size (6 to 40) and colour, italics for species names, names aligned in a column with dotted guide lines, clade names, branch lengths on each branch, internal node markers, and the support display (dots, numbers, both or hidden). Support dots use three levels: teal from 95 (or 0.95), yellow from 70 to 94 and red below 70. **Reset style** returns these values to their defaults and keeps the clade colours.
 
-### 8.3 Styling controls
+### 9.3 Colour by data
 
-The Design panel controls:
+Load a CSV or TSV table with one column of tip names and choose another column to colour. Phyli detects the separator, matches the names without regard to case, spaces or underscores, and looks for the name column on its own if the first one does not match. A column of numbers with more than 8 different values or with decimals is drawn with a teal ramp; any other column with up to 8 categorical colours (checked for colour-vision deficiency) and "Others" for the rest. A small coloured square appears before each name, the legend appears in the information card and in the exported figure, and the table is saved in the Phyli project.
 
-1. Branch width and colour.
-2. Internal-node radius and colour.
-3. Label size and colour.
-4. Tip guide lines.
-5. Bootstrap/support markers.
-6. Internal clade labels.
-7. Reticulation edges in network mode.
-8. Inheritance-probability labels in network mode.
-
-Support markers use qualitative colour classes for high, medium, and low support. The exact support value remains available through interaction.
-
-## 9. Export and reproducibility
+## 10. Export and reproducibility
 
 | Export | Result |
 |---|---|
-| SVG | Standalone vector figure preserving branches, labels, support markers, colours, reticulations, and collapsed-clade symbols. |
-| PNG | Raster export rendered from SVG through Canvas at 2× resolution. |
-| Newick | Current rooted tree topology or current extended-Newick network. |
-| JSON | Reopenable Phyli project containing data and visual settings. |
-| Share link | Compressed URL containing the tree/network and relevant view state. |
+| SVG image | Vector figure with the embedded typeface, the scale bar and the data legend, ready to edit in Inkscape, Illustrator or Figma. |
+| PNG image | 1×, 2× or 4×. If the image exceeds the browser limits (16,000 px per side or 140 megapixels), Phyli reduces the scale and says so. |
+| Copy image | PNG to the clipboard, where the browser allows it. |
+| Newick | The tree as it is shown, with your edits; extended Newick for a network. |
+| NEXUS | `TAXA` block and `TREES` block with `TRANSLATE` and annotations. |
+| Phyli project | `.phyli.json` file with the tree in its own order, the view, the style, collapsed clades, colours and the data table (up to 20,000 rows). |
+| Copy link | Puts the tree in the address: readable (`#nwk=`) when the style is the default one and the tree is short, compressed (`#z=`) otherwise, with style, colours and collapsed clades. Links from the previous version still open. |
 
-SVG is the preferred format for manuscripts and later editing in Inkscape, Illustrator, or Figma. PNG is suitable for slides and reports. JSON is safer than a share URL for very large or sensitive projects.
+SVG is the best format for manuscripts. The project file is safer than a link for large or private trees.
 
-## 10. Software architecture
+## 11. Software architecture
 
-Phyli is a framework-free single-page application.
+Phyli is a framework-free single page. The script inside `index.html` is organised in sections, in this order:
 
 ```mermaid
 flowchart LR
-    A[Local file, pasted text, URL, hash, example] --> B[Input detection]
-    B --> C[Newick or JSON parser]
-    C --> D[Tree normalisation and annotation]
-    D --> E{Repeated hybrid tags?}
-    E -- No --> F[Tree state]
-    E -- Yes --> G[Base tree + reticulation graph]
-    F --> H[Layout engine]
-    G --> H
-    H --> I[SVG renderer]
-    I --> J[Search, pan, zoom, node actions]
-    I --> K[SVG, PNG, Newick, JSON, share URL]
+    A[File, drop, paste, link, address, example] --> B[Format detection]
+    B --> C[Newick, NEXUS, PhyloXML or JSON reader]
+    C --> D{Repeated hybrid tags?}
+    D -- No --> E[Tree]
+    D -- Yes --> F[Base tree + reticulations]
+    E --> G[Statistics and clade order]
+    F --> G
+    G --> H[Layout]
+    H --> I[SVG drawing]
+    I --> J[Search, menus, editing with undo]
+    I --> K[SVG, PNG, Newick, NEXUS, project, link]
 ```
 
-### 10.1 Main internal modules
-
-| Module | Responsibility |
+| Section | Responsibility |
 |---|---|
-| Input layer | FileReader, pasted content, remote fetch, URL decoding, compressed URL decoding, and example loading. |
-| Parser | Tokenisation of Newick delimiters, labels, bracket annotations, branch fields, and hybrid tags. |
-| Network extraction | Merges repeated hybrid occurrences and constructs reticulation edges. |
-| Annotation | Parent references, depth, accumulated distance, leaf count, descendant maxima, and summary statistics. |
-| Rooting | Graph conversion, selected-edge rerooting, weighted midpoint rooting, and reconstruction. |
-| Distance | Base-tree path discovery, edge/node highlighting, and distance accumulation. |
-| Layout | Rectangular across/depth assignment and polar conversion for radial views. |
-| Rendering | Layered SVG groups for guides, branches, reticulations, wedges, support, nodes, and labels. |
-| Interaction | Tooltips, node menus, search, collapsed-path expansion, zoom, pan, and viewport fitting. |
-| Export | SVG serialisation, PNG Canvas conversion, recursive Newick/eNewick serialisation, JSON state, and LZString URL compression. |
-| Internationalisation | Runtime translation of text nodes and attributes into Spanish, English, or Portuguese. |
+| Utilities | DOM helpers, number format, safe storage, clipboard, icons. |
+| Reader | Format detection, iterative Newick parser with error positions, annotations, NEXUS, PhyloXML and JSON. |
+| Tree operations | Network folding, statistics, clade order, Newick and NEXUS writers, rerooting, midpoint, distances, removing, extracting, rotating and snapshots for undo. |
+| Data table | CSV and TSV reader, name matching and colour scales. |
+| Layout | Rectangular, radial and unrooted coordinates, collapsed clades and label placement. |
+| Drawing | SVG layers (guides, branches, reticulations, collapsed clades, support, nodes, lengths, path, names, marks) and the scale bar. |
+| View | Zoom, pan, fit (avoiding the card and the controls), focus and centring. |
+| Application | State, opening, multiple trees, undo and redo, and the editing actions. |
+| Interface | Panels, controls, card, tooltips, node menu, lists of taxa, search, dialogs, help, languages and shortcuts. |
+| Export and address | SVG, PNG, Newick, NEXUS, project, share links and reading trees from the address, compatible with the previous version. |
+| Translations | Spanish, English and Portuguese texts, including the guide. |
 
-### 10.2 Runtime dependencies
+The page embeds LZString 1.4.4 (MIT licence) for compressed links and Atkinson Hyperlegible Next (SIL Open Font License 1.1).
 
-The application does not require a JavaScript framework or package manager. LZString is embedded in `index.html` for compressed URLs. The display font is requested from Google Fonts when an internet connection is available; application logic and the remaining interface are embedded locally.
+## 12. Deployment
 
-## 11. Deployment
+### 12.1 Static hosting
 
-### 11.1 Generic static hosting
+Copy `index.html` to any web folder. The trees in the address after `#` and the share links work without server rules.
 
-Upload `index.html` and any documentation assets to a static web directory. Hash-based Newick and `#z=` share links work without server rewrite rules.
+### 12.2 GitHub Pages
 
-### 11.2 GitHub Pages
+GitHub Pages serves the page directly. Use the forms with `#`, because GitHub Pages does not apply the Apache rules. When the application is published from its own repository, add an empty `.nojekyll` file.
 
-GitHub Pages can serve the application directly. Keep links hash-based because GitHub Pages does not apply the supplied Apache rewrite file.
+### 12.3 Apache under `/Phyli/`
 
-Recommended repository root:
-
-```text
-index.html
-README.md
-.nojekyll
-assets/
-```
-
-This folder does not include `.nojekyll`; create that empty file when the application is published from its own repository.
-
-### 11.3 Apache under `/Phyli/`
-
-The supplied `htaccess` file contains rules for direct path input. Before deployment:
+The `htaccess` file sends any path that is not a real file to `index.html`, so a tree can be written in the path:
 
 1. Rename `htaccess` to `.htaccess`.
-2. Confirm that `mod_rewrite` is enabled.
-3. Keep `RewriteBase /Phyli/` only when the application is actually installed under `/Phyli/`.
-4. Change `RewriteBase` when using another subdirectory.
-5. If a route must carry an encoded slash (`%2F`), add `AllowEncodedSlashes NoDecode` to the server or virtual host configuration, because Apache does not accept that directive in `.htaccess`.
+2. Check that `mod_rewrite` is enabled and that the folder allows `AllowOverride FileInfo` (or `All`).
+3. Keep `RewriteBase /Phyli/` if the application lives in `/Phyli/`; change it otherwise.
+4. In a network written in the path, write `#` as `%23`.
 
-The rewrite sends non-existent paths to `index.html`, allowing routes such as:
+`AllowEncodedSlashes NoDecode` is not valid inside `.htaccess` (Apache answers with an internal server error). Phyli does not need it; if a deployment ever needs encoded slashes, the directive goes in the virtual host configuration.
 
-```text
-https://example.org/Phyli/(A:1,(B:1,C:1));
-```
+## 13. Privacy and data handling
 
-In extended Newick placed in the path, encode hybrid markers as `%23`.
+Files are read in the browser and are not sent anywhere: there is no backend. The page makes no request to third parties; the only network requests are the remote files that the user opens. The browser keeps, in its local storage, the chosen language and the text of the last six trees opened (up to 400,000 characters each), which can be deleted from **Open** with **Clear list**. A share link carries the tree inside the address, so it should not be used for private trees.
 
-## 12. Privacy and data handling
+## 14. Performance
 
-Local files are read with `FileReader` and are not uploaded to a Phyli backend because no such backend exists. Remote loading sends a request only to the URL supplied by the user. Share links place compressed project data in the URL, so they should not be used for private or sensitive trees unless exposure through the address is acceptable. Every time the page opens, the browser also requests the Bebas Neue display font from `fonts.googleapis.com` and `fonts.gstatic.com`, so Google receives the visitor's IP address; without a connection, the interface uses the fallback font.
+Reading, statistics, layout and drawing are linear in the number of nodes, and the parser does not use recursion, so comb-shaped trees with thousands of levels do not exhaust the stack. In Chrome on a current computer, a tree with 5,000 tips opens in about one second and one with 20,000 tips in about two. Above 3,000 tips Phyli drops the invisible layer that widens the click targets, to keep the drawing light. Very large trees still produce many SVG elements, and their names are only readable when zooming in.
 
-## 13. Performance
+## 15. Browser compatibility
 
-Most core operations are linear for a tree with `n` nodes.
+Phyli uses standard browser features (SVG, Canvas, Blob, File, Fetch, `dialog`, Clipboard where available and local storage). It is meant for current versions of Chrome, Edge, Firefox and Safari on computers, tablets and phones. This version was tested in Chrome.
 
-| Operation | Expected complexity |
-|---|---|
-| Parse and annotation | `O(n)` |
-| Rectangular layout | `O(n)` |
-| Radial projection | `O(n)` |
-| SVG construction | `O(n)` visible elements |
-| Midpoint rooting | `O(n)` for a tree |
-| Taxon search | `O(number of leaves)` |
+## 16. Known limitations
 
-Very large trees may become slow because every visible branch, label, support marker, interaction target, and reticulation is represented by an SVG/DOM element.
+1. Newick dialects vary; uncommon annotations may need cleaning before loading.
+2. PhyloXML: only names, branch lengths and `confidence` values are read. NEXUS: only the `TREES` blocks.
+3. Rooting, removing and showing only a clade are not available for networks, and distances follow the base tree.
+4. Very large trees are heavy to draw and their names overlap until you zoom in.
+5. Remote loading depends on the CORS policy of the server that publishes the file.
+6. Share links have the practical length limits of browsers and servers.
+7. Trees written in the path need the Apache rules; the forms with `#` do not.
+8. The two remote examples come from third-party GitHub repositories (`veg/phylotree.js` and `JuliaPhylo/PhyloNetworks.jl`, branch `master`); they need a connection and stop working if those files move.
+9. Copying the image to the clipboard depends on the browser.
 
-## 14. Browser compatibility
+## 17. Validation checklist
 
-Phyli uses standard browser APIs: SVG, Canvas, Blob URLs, FileReader, Fetch, DOM events, Clipboard where available, and localStorage for the selected language.
+### Data
 
-The target environment is a current desktop version of:
+- [ ] Open the three embedded examples and the two remote ones.
+- [ ] Open `.nwk`, `.nex`, `.xml` and `.json` files, by the dialog and by dropping them on the window.
+- [ ] Paste a tree with Ctrl+V outside any text field.
+- [ ] Paste a Newick with an error and check the line, column and fragment.
+- [ ] Open a file with several trees and move between them.
 
-1. Chrome or Chromium.
-2. Microsoft Edge.
-3. Firefox.
-4. Safari.
+### Trees
 
-## 15. Known limitations
+- [ ] Search a taxon inside a collapsed clade.
+- [ ] Collapse, rotate, reroot, show only a clade, remove, rename, copy and colour from the node menu, and undo each step.
+- [ ] Root by outgroup and by midpoint.
+- [ ] Measure a distance with and without branch lengths.
+- [ ] Colour the tips with a CSV table (categorical and numeric column).
 
-1. Newick and extended-Newick dialects vary; uncommon annotations may require preprocessing.
-2. Very large trees can produce dense labels and expensive SVG output.
-3. Remote loading depends on the source server's CORS policy.
-4. Share URLs are subject to practical browser and server URL-length limits.
-5. Network distance currently follows only the base tree and excludes reticulation edges.
-6. Rooting is intentionally unavailable for networks.
-7. Path-based Newick requires server-side rewrite support; hash-based input does not.
-8. The two remote examples, **Remote tree** and **Remote network**, load files from third-party GitHub repositories (`veg/phylotree.js` and `JuliaPhylo/PhyloNetworks.jl`, `master` branch); they need an internet connection and stop working if those files are moved or renamed.
+### Networks
 
-## 16. Validation checklist
+- [ ] Check reticulations, hybrid nodes and `γ` labels.
+- [ ] Hide and show reticulations and `γ`.
+- [ ] Export and reopen the extended Newick.
 
-### Data and parsing
+### Views and export
 
-- [ ] Open the embedded Tree of Life example.
-- [ ] Open the embedded Saccharomyces network.
-- [ ] Load local `.nwk`, `.enwk`, and `.json` files.
-- [ ] Paste classic Newick, extended Newick, and JSON.
-- [ ] Test a remote raw URL with CORS enabled.
-- [ ] Confirm that invalid Newick produces a readable error.
+- [ ] Try the six layouts, phylogram and cladogram, the three orders and the size controls.
+- [ ] Export SVG, PNG at 1×, 2× and 4×, Newick, NEXUS and the project, and reopen the project.
+- [ ] Open a share link in another tab and a link made with the previous version.
+- [ ] Switch between Spanish, English and Portuguese with a tree open.
+- [ ] Open the page on a phone.
 
-### Tree operations
-
-- [ ] Search for a visible taxon.
-- [ ] Search for a taxon inside a collapsed clade.
-- [ ] Root by a terminal taxon.
-- [ ] Root by midpoint.
-- [ ] Calculate a distance with branch lengths.
-- [ ] Calculate a distance without branch lengths.
-
-### Network operations
-
-- [ ] Confirm reticulation count and hybrid markers.
-- [ ] Toggle reticulation edges.
-- [ ] Toggle `γ` labels.
-- [ ] Export and reopen extended Newick.
-- [ ] Confirm rooting controls remain disabled.
-
-### Visualisation and export
-
-- [ ] Test all five layouts.
-- [ ] Test phylogram and cladogram modes.
-- [ ] Test aligned tips, branch ordering, radial angle, and spacing.
-- [ ] Collapse, expand, focus, colour, and reset a clade.
-- [ ] Export SVG, PNG, Newick, and JSON.
-- [ ] Open a generated share link in another tab.
-- [ ] Switch between Spanish, English, and Portuguese after loading data.
-
-## 17. Citation, licence, and credits
+## 18. Citation, licence and credits
 
 The application includes the following original-work citation:
 
 > Mardones Aguilar, R. I. N., Villalobos Cid, M. J., & Universidad de Santiago de Chile, Facultad de Ingeniería, Departamento de Ingeniería Informática. (2006). *Desarrollo de aplicación en línea para la interacción y visualización de árboles filogenéticos*. Universidad de Santiago de Chile.
 
-The About panel states that the base project is distributed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. The repository states the same licence in [`LICENSE.md`](LICENSE.md), and [`CITATION.cff`](CITATION.cff) gives the citation metadata of the web version (Mardones Aguilar, Villalobos Cid and Kessi-Pérez, 2026), asking users to acknowledge the original 2006 work as well.
+The About panel states that the project is distributed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. The repository states the same licence in [`LICENSE.md`](LICENSE.md), and [`CITATION.cff`](CITATION.cff) gives the citation metadata of the web version (Mardones Aguilar, Villalobos Cid and Kessi-Pérez, 2026), asking users to acknowledge the original 2006 work as well.
 
-Current continuity, documentation, and web-development credits:
+Current continuity, documentation and web-development credits:
 
 | Contributor | Contact |
 |---|---|
@@ -521,54 +468,68 @@ Institutional context: Universidad de Santiago de Chile, Facultad de Ingeniería
 
 ## 1. Acerca de Phyli
 
-**Phyli** es una aplicación web estática del lado del cliente para cargar, explorar, editar y exportar **árboles filogenéticos y redes filogenéticas**. Admite **Newick** clásico, **Newick extendido** y proyectos **JSON** de Phyli.
+**Phyli** es una aplicación web estática, del lado del cliente, para cargar, explorar, editar y exportar **árboles y redes filogenéticas**. Lee **Newick**, **Newick extendido**, **NEXUS**, **PhyloXML** y **JSON**, incluidas las anotaciones que escriben BEAST, MrBayes, IQ-TREE y NHX.
 
-La aplicación funciona casi por completo desde un único archivo `index.html`. El parseo, el trazado, las interacciones, el enraizamiento, el cálculo de distancias, la reconstrucción de redes y las exportaciones se ejecutan en el navegador. No requiere backend de aplicación, base de datos, cuenta de usuario ni procesamiento en el servidor.
+Toda la aplicación es un solo archivo `index.html` que se abre con doble clic, sin servidor, instalación ni conexión a internet. La lectura, el trazado, la edición, el enraizamiento, las distancias, la reconstrucción de redes y las exportaciones se ejecutan en el navegador. La letra (Atkinson Hyperlegible Next) va incrustada en la página, así que la aplicación no hace pedidos a terceros.
 
-Cuando la aplicación se abre sin un árbol codificado en la URL, carga automáticamente el ejemplo integrado **Árbol de la vida**, que contiene 191 taxones.
+Cuando la página se abre sin un árbol en la dirección, muestra el ejemplo integrado **Árbol de la vida** (191 taxones) en trazado radial, con los tres dominios coloreados.
 
 **Despliegue público:** <https://mvillalobosc.diinf.usach.cl/Phyli/>
 
-## 2. Funcionalidades actuales
+## 2. Qué cambió en la versión de diciembre de 2026
 
-| Área | Comportamiento implementado |
+La aplicación se reescribió desde cero. Los cambios más visibles son:
+
+1. **Una sola forma de abrir árboles.** El botón **Abrir** reúne el selector de archivos, un área para soltar, un cuadro para pegar un árbol o un enlace, los ejemplos y los árboles recientes. Mientras pegas, Phyli dice qué formato reconoció y cuántos taxones encontró; si el texto tiene un error, indica la línea, la columna y el fragmento con una marca bajo el carácter que falla. Los archivos también se pueden soltar en cualquier parte de la ventana y un árbol se puede pegar con Ctrl+V sin abrir nada.
+2. **Más formatos.** NEXUS (con `TRANSLATE` y varios árboles), PhyloXML, JSON anidado, archivos con varios árboles (con un selector en la barra superior), comentarios NHX, anotaciones de BEAST y MrBayes, y etiquetas de soporte de IQ-TREE como `98.5/100`.
+3. **Edición con deshacer.** El menú de un nodo ahora rota, enraíza en esa rama, muestra solo ese clado, lo quita, lo renombra, lo copia en Newick y mide distancias desde él. Cada cambio se puede deshacer y rehacer (hasta 40 pasos).
+4. **Colorear por datos.** Una tabla CSV o TSV colorea las puntas según una columna (categórica o numérica), con la leyenda en la ficha y en la figura exportada.
+5. **Nuevo trazado y nuevas exportaciones.** Trazado sin raíz (ángulos iguales), exportación NEXUS, PNG a 1×, 2× o 4×, copiar la imagen al portapapeles y figuras SVG con la letra incrustada, la barra de escala y la leyenda de los datos.
+6. **Proyectos y enlaces que lo guardan todo.** El proyecto de Phyli (`.phyli.json`) y el enlace para compartir guardan los clados colapsados, los colores de los clados y la tabla de datos, que la versión anterior perdía. Los enlaces hechos con la versión anterior se siguen abriendo.
+7. **Primera vista legible.** Los árboles rectangulares grandes se abren a un tamaño en que los nombres se leen; la vista esquiva la ficha y los controles de zoom.
+8. **Correcciones.** Una rama de largo cero ya no cuenta como un paso en las distancias, el soporte viaja con su rama al enraizar, se conservan los colores de los clados que no cambian al enraizar y el archivo `htaccess` ya no trae una directiva que Apache rechaza dentro de `.htaccess`.
+9. **Interfaz nueva.** Paleta USACH, letra legible incrustada en la página, tres paneles (Vista, Estilo y Análisis) con ayuda en cada opción y una disposición que se adapta a tabletas y teléfonos.
+
+## 3. Funcionalidades actuales
+
+| Área | Comportamiento |
 |---|---|
-| Árboles | Parseo de Newick clásico con nombres de puntas, nombres de clados internos, longitudes de rama, soporte entre corchetes y etiquetas internas numéricas interpretadas como soporte. |
-| Redes | Parseo de Newick extendido con etiquetas híbridas repetidas, aristas de reticulación, nodos híbridos, valores de soporte y probabilidades de herencia `γ`. |
-| Entrada de datos | Archivos locales, Newick/eNewick/JSON pegado, URLs remotas, fragmentos de URL, entrada en la ruta con Apache, enlaces compartidos comprimidos y ejemplos integrados. |
-| Búsqueda | Selector buscable de puntas mediante nombres completos o parciales, recentrado de la vista y expansión de rutas ocultas por clados colapsados. |
-| Enraizamiento | Enraizamiento mediante un taxón terminal seleccionado o por punto medio. Se desactiva en redes para preservar las relaciones híbridas. |
-| Distancia | Distancia entre dos taxones terminales usando longitudes de rama cuando existen o pasos topológicos en caso contrario. El camino puede mantenerse resaltado mientras el resto del árbol se atenúa. |
-| Trazados | Escalón, curvo, recto, radial y radial escalonado. |
-| Escala | Modos filograma y cladograma, alineación opcional de puntas, ordenamiento de ramas, ángulo del abanico radial y separación ajustable entre taxones. |
-| Edición | Colapsar o expandir clados, enfocar un clado, asignar color, quitar color y restablecer la vista o los estilos. |
-| Diseño | Grosor y color de ramas, radio y color de nodos internos, tamaño y color de etiquetas, líneas guía, marcadores de soporte, nombres internos, aristas reticuladas y etiquetas `γ`. |
-| Exportación | SVG, PNG de alta resolución a 2×, Newick/Newick extendido, proyecto JSON y URL compartible comprimida. |
-| Interfaz | Traducción al español, inglés y portugués, ayudas contextuales, tooltips, barra lateral responsive, zoom, desplazamiento y ajuste a la vista. |
+| Árboles | Nombres de puntas, nombres de clados internos, largos de rama, soporte como etiqueta interna, entre corchetes o en el segundo campo de una rama, nombres entre comillas y guiones bajos mostrados como espacios. |
+| Redes | Newick extendido con etiquetas híbridas `#H`, `#LGT` y `#R`, aristas reticuladas, nodos híbridos, soporte y probabilidades de herencia `γ`. |
+| Formatos | Newick, Newick extendido, NEXUS (bloque `TREES` con `TRANSLATE`), PhyloXML, JSON (proyectos de Phyli, el formato de proyecto anterior y árboles anidados) y varios árboles por archivo. |
+| Carga | Diálogo **Abrir** (archivo, área para soltar, texto o enlace pegado, ejemplos y árboles recientes), soltar en cualquier parte, Ctrl+V en cualquier parte, enlaces remotos y árboles en la dirección (`#`, `#nwk=`, `#z=`, `#src=`, consulta y ruta en Apache). |
+| Errores | Mensaje en lenguaje simple con línea, columna y el fragmento que falla. |
+| Búsqueda | Coincidencias ordenadas (nombre exacto, nombres que empiezan con lo escrito, palabras que empiezan así y cualquier coincidencia), todas marcadas en el árbol, y los clados colapsados se abren para mostrar el resultado. |
+| Menú de nodo | Colapsar o expandir, enfocar, rotar, enraizar aquí, ver solo este clado, quitar del árbol, renombrar, copiar en Newick, medir distancia desde aquí, color del clado (8 colores u otro cualquiera) y quitar color. |
+| Deshacer | Hasta 40 pasos con los botones o con Ctrl+Z y Ctrl+Shift+Z. |
+| Enraizamiento | Por taxón como grupo externo o por punto medio. Desactivado en redes. |
+| Distancia | Entre dos puntas, con largos de rama o contando ramas si el árbol no los trae; el camino queda resaltado y la vista lo encuadra. |
+| Trazados | Escalón, curvo, recto, radial, radial escalonado y sin raíz. |
+| Escala | Filograma (con unidad editable para la barra de escala) o cladograma (con la opción de dejar las puntas al mismo nivel). |
+| Orden | Original, clados pequeños arriba o grandes arriba; una rotación manual conserva su orden. |
+| Estilo | Grosor y color de las ramas, tamaño y color de los nombres, cursiva, nombres alineados con líneas guía, nombres de clado, largos de rama, marcas en los nodos internos, soporte en puntos, números, ambos u oculto, aristas reticuladas y etiquetas `γ`. |
+| Datos | Tabla CSV o TSV (coma, punto y coma o tabulación), cruzada con las puntas sin distinguir mayúsculas, espacios ni guiones bajos; colores categóricos o numéricos. |
+| Resumen | Taxones, nodos internos, profundidad máxima, largo total, rango de raíz a las puntas, ultramétrico, binario o número de politomías, rango del soporte, reticulaciones, nodos híbridos y avisos (largos negativos, varios árboles). |
+| Exportar | SVG, PNG (1×, 2×, 4×), copiar imagen, Newick o Newick extendido, NEXUS, proyecto de Phyli y enlace para compartir. |
+| Interfaz | Español, inglés y portugués, ayuda junto a cada opción, guía, atajos de teclado y disposición para tabletas y teléfonos. |
 
-## 3. Inicio rápido
+## 4. Inicio rápido
 
-### 3.1 Apertura directa
+### 4.1 Abrir directamente
 
-Abre `index.html` en un navegador moderno. La mayoría de las funciones opera directamente porque el código de la aplicación está integrado en la página.
+Haz doble clic en `index.html`. Todo funciona desde el archivo local, incluidos los ejemplos, la edición y las exportaciones. Solo necesitan conexión los dos ejemplos remotos y los enlaces a archivos publicados en la web.
 
-### 3.2 Servidor local
+### 4.2 Servidor local (opcional)
 
-Se recomienda un servidor local durante el desarrollo y para probar recursos remotos o rutas relativas.
+Un servidor solo hace falta para probar los árboles escritos en la ruta de la dirección (sección 6) o para imitar el despliegue público:
 
 ```bash
 python -m http.server 8000
 ```
 
-Luego abre:
+Luego abre `http://localhost:8000/`.
 
-```text
-http://localhost:8000/
-```
-
-### 3.3 Contenido del repositorio
-
-La aplicación vive en un solo archivo; el resto de la carpeta guarda la documentación, la licencia, las capturas y árboles de ejemplo:
+### 4.3 Contenido del repositorio
 
 ```text
 Phyli/
@@ -602,28 +563,20 @@ Phyli/
 
 | Elemento | Propósito |
 |---|---|
-| `index.html` | Aplicación completa: interfaz HTML, CSS, parser, renderizado, interacción, internacionalización y exportación. |
-| `htaccess` | Configuración de reescritura para Apache entregada sin el punto inicial. Debe renombrarse como `.htaccess` al desplegarla como configuración de Apache. |
-| `README.md` | Documentación del proyecto para GitHub u otro visor de repositorios. |
+| `index.html` | Aplicación completa: interfaz, estilos, letra incrustada, lectores, trazado, dibujo, edición, traducciones y exportación. El código es legible y está ordenado en secciones comentadas. |
+| `htaccess` | Reglas de reescritura de Apache entregadas sin el punto inicial. Se renombra como `.htaccess` al desplegar en Apache (sección 12). |
+| `README.md` | Esta documentación. |
 | `LICENSE.md` | Licencia del proyecto, CC BY-SA 4.0. |
 | `CITATION.cff` | Metadatos de citación de la versión web. |
-| [`assets/`](assets/README.md) | Capturas que usa este README. `screenshot-home.png` y `flags/` no los usa ni el README ni la aplicación, que dibuja sus propias banderas dentro de la página. |
+| [`assets/`](assets/README.md) | Capturas que usa este README. `screenshot-home.png` y `flags/` son de versiones anteriores y no los usan ni el README ni la aplicación. |
 | [`docs/`](docs/README.md) | Página breve de documentación que remite a este README. |
-| [`examples/`](examples/README.md) | Cuatro árboles de ejemplo para cargar a mano como archivos locales; la interfaz no los ofrece en su lista. |
+| [`examples/`](examples/README.md) | Cuatro árboles de ejemplo para abrir como archivos locales. `vertebrates.nwk` también es uno de los ejemplos integrados. |
 
-## 4. Formatos de entrada
+## 5. Formatos de entrada
 
-### 4.1 Extensiones admitidas para archivos locales
+Phyli reconoce el formato por el contenido, no por la extensión. El selector de archivos sugiere `.nwk`, `.newick`, `.tre`, `.tree`, `.trees`, `.treefile`, `.new`, `.enwk`, `.enw`, `.net`, `.networks`, `.nex`, `.nexus`, `.nxs`, `.con`, `.xml`, `.phyloxml`, `.json`, `.txt`, `.ph`, `.phb` y `.dnd`, y acepta archivos de hasta 60 MB.
 
-| Extensión | Contenido esperado |
-|---|---|
-| `.nwk`, `.new`, `.tre`, `.tree`, `.txt` | Árboles en Newick clásico. |
-| `.enwk`, `.enw`, `.net` | Redes filogenéticas en Newick extendido. |
-| `.json` | Proyectos de Phyli o estructuras antiguas compatibles. |
-
-El parser determina si la entrada es un árbol o una red a partir del contenido y no únicamente de la extensión.
-
-### 4.2 Newick clásico
+### 5.1 Newick
 
 ```newick
 ((Homo_sapiens:0.10,Pan_troglodytes:0.10)95:0.20,
@@ -631,58 +584,70 @@ El parser determina si la entrada es un árbol o una red a partir del contenido 
  Canis_lupus:0.30);
 ```
 
-Phyli reconoce:
-
 | Sintaxis | Significado |
 |---|---|
-| `(A,B)` | Agrupación interna o clado. |
-| `Nombre_taxon` | Etiqueta terminal o interna. Los guiones bajos se muestran como espacios. |
-| `:0.25` | Longitud de rama. |
-| `[95]` | Valor de soporte almacenado como anotación entre corchetes. |
-| `)95:0.1` | Etiqueta interna numérica interpretada como soporte. |
-| `;` | Fin de la expresión Newick. |
+| `(A,B)` | Grupo interno o clado. |
+| `Nombre_taxon` | Etiqueta de una punta o de un nodo interno. Sin comillas, los guiones bajos se muestran como espacios. |
+| `'Homo sapiens'` | Nombre entre comillas; conserva espacios, guiones bajos y símbolos tal como se escribieron. |
+| `:0.25` | Largo de rama. |
+| `)95:0.1` | Etiqueta interna numérica leída como soporte. |
+| `)98.5/100:0.1` | Etiqueta de IQ-TREE con varios soportes; el último valor define el color y se guarda el texto completo. |
+| `[95]` | Soporte entre corchetes. |
+| `[&&NHX:B=95:S=human]` | Comentario NHX; `B` se lee como soporte y las demás claves aparecen en la descripción emergente. |
+| `[&posterior=0.98,height=1.2]` | Anotación de BEAST o MrBayes; `posterior`, `prob`, `support`, `bootstrap` o `confidence` se leen como soporte. |
+| `:0.1:85` | Soporte en el segundo campo de una rama. |
+| `tree nombre = (...);` | Prefijo con nombre que escriben PAUP o MrBayes; pasa a ser el nombre del árbol. |
+| `[&R] (...);` | Los comentarios antes del árbol se ignoran. |
+| `;` | Fin de un árbol. Un archivo puede traer varios árboles, uno por cada punto y coma. |
 
-### 4.3 Newick extendido
+Los soportes de hasta 1 se leen como probabilidades (umbrales 0,95 y 0,70); los mayores, como porcentajes (umbrales 95 y 70).
 
-Un nodo híbrido se representa repitiendo el mismo identificador híbrido. El parser actual reconoce etiquetas como `#H`, `#LGT` y `#R`.
+### 5.2 Newick extendido
+
+Un nodo híbrido se escribe una vez por cada progenitor, con la misma etiqueta. El tipo de la etiqueta puede ser `H` (hibridación), `LGT` (transferencia horizontal) o `R` (recombinación).
 
 ```newick
 ((A:1,(B:1)#H1:0.5::0.7)x:1,
  (#H1:0.5::0.3,C:1)y:1)root;
 ```
 
-El modelo de anotación de una rama es:
+Los campos de una rama son `:largo:soporte:gamma` y los vacíos se pueden saltar, así que `:0.5::0.7` es un largo de 0,5 sin soporte y con `γ = 0.7`. Phyli dibuja un árbol de base en que cada híbrido cuelga de su progenitor con mayor `γ` (o de la aparición que trae su subárbol) y agrega los demás progenitores como flechas punteadas. Una etiqueta `#` que aparece una sola vez no es una reticulación, así que el nodo conserva su nombre completo.
+
+### 5.3 NEXUS
+
+Phyli lee todos los bloques `TREES`, su tabla `TRANSLATE` y todas las líneas `TREE`; acepta comentarios como `[&R]`, `[&U]` o `[&lnP=...]` antes de un árbol. Los demás bloques (taxa, caracteres, supuestos) se ignoran.
 
 ```text
-:length:support:gamma
+#NEXUS
+BEGIN TREES;
+  TRANSLATE 1 Homo_sapiens, 2 'Pan paniscus', 3 Gorilla;
+  TREE t1 = [&R] ((1:0.1,2:0.2)[&posterior=0.93]:0.3,3:0.5);
+END;
 ```
 
-Se permiten valores intermedios vacíos. Por tanto, `:0.5::0.7` representa una longitud de rama de `0.5`, sin valor de soporte y con una probabilidad de herencia `γ = 0.7`.
+### 5.4 PhyloXML
 
-Cuando se encuentran etiquetas híbridas repetidas, Phyli combina sus apariciones para construir:
+Cada `phylogeny` es un árbol. Phyli lee los nombres de los clados (o `scientific_name`, `code` o `common_name` de `taxonomy`), los largos de rama (atributo o elemento) y los valores `confidence`. Las demás anotaciones de PhyloXML no se dibujan.
 
-1. Un árbol base enraizado.
-2. Una o más aristas de reticulación.
-3. Nodos híbridos con forma de rombo.
-4. Etiquetas opcionales de soporte y probabilidad de herencia.
+### 5.5 JSON
 
-### 4.4 Proyectos JSON
-
-La exportación JSON actual guarda la representación Newick o Newick extendido original junto con el estado visual. Esto incluye trazado, modo de escala, alineación, ordenamiento, ángulo radial, separación entre taxones, propiedades de estilo, controles de visibilidad y metadatos del proyecto.
-
-Phyli también reconoce una estructura JSON anterior que contiene un objeto `tree` anidado y lo convierte nuevamente a Newick durante la importación.
-
-## 5. Carga de datos
-
-| Método | Procedimiento y comportamiento |
+| Estructura | Lectura |
 |---|---|
-| Archivo local | Arrastra un archivo admitido al área de carga o usa el selector. El procesamiento permanece en el navegador. |
-| Ejemplo integrado | Selecciona **Árbol de la vida** o **Red filogenética**. |
-| Contenido pegado | Pega Newick, Newick extendido o JSON en el campo de entrada y selecciona **Cargar**. |
-| Archivo remoto | Pega una dirección `http://` o `https://`. El servidor remoto debe permitir el acceso del navegador mediante CORS. Las URLs raw de GitHub normalmente funcionan. |
-| Fragmento de URL | Coloca el árbol después de `#`, usa `#nwk=...` o abre un enlace comprimido `#z=...` generado por Phyli. |
-| Parámetro de fuente remota | Usa `#src=https://.../tree.nwk` o un archivo equivalente en Newick extendido. |
-| Ruta en Apache | Con la regla de reescritura habilitada, coloca Newick directamente en la ruta. Los caracteres híbridos `#` deben codificarse como `%23`. |
+| Proyecto de Phyli (`"format": "phyli"`, con `newick`) | Árbol, vista, estilo, clados colapsados, colores de los clados y tabla de datos. |
+| Formato de proyecto anterior, con un objeto `tree` | Árbol y los ajustes principales de la vista. |
+| Árbol anidado con `name` y `children` (o `branchset`) | Largos desde `length`, `branch_length`, `len`, `distance` o `dist`; soporte desde `support`, `bootstrap` o `confidence`. |
+| Lista de árboles anidados | Un árbol por elemento, con el selector en la barra superior. |
+
+## 6. Cargar datos
+
+| Método | Comportamiento |
+|---|---|
+| Diálogo **Abrir** | Elegir un archivo, soltarlo en el área, pegar texto o un enlace, abrir un ejemplo (Árbol de la vida, red de *Saccharomyces*, Vertebrados), uno de los dos ejemplos remotos de GitHub o uno de los seis últimos árboles abiertos. |
+| Soltar en cualquier parte | Un archivo soltado en cualquier parte de la ventana se abre de inmediato. |
+| Pegar en cualquier parte | Ctrl+V con un árbol (o un enlace) en el portapapeles lo abre, siempre que el cursor no esté en un campo de texto. |
+| Archivo remoto | Un enlace `http://` o `https://`. El servidor debe permitir CORS; los enlaces «raw» de GitHub lo hacen. |
+| Dirección | `#(A:1,B:1);`, `#nwk=...`, el `#z=...` comprimido que genera **Copiar enlace** o `#src=https://.../arbol.nwk`. Las mismas formas sirven después de `?`. |
+| Ruta en Apache | Con las reglas de reescritura, `.../Phyli/(A:1,(B:1,C:1));`. En una red el `#` se escribe `%23`; se aceptan nombres con `/`. |
 
 Ejemplos:
 
@@ -693,297 +658,226 @@ https://example.org/Phyli/#src=https://example.org/data/network.enwk
 https://example.org/Phyli/(A:1,(B:1,C:1));
 ```
 
-La forma comprimida `#z=` es generada por **Compartir enlace** y puede conservar el árbol o la red junto con los ajustes relevantes de la vista.
+Cuando un archivo trae varios árboles, las flechas y la lista junto al nombre del árbol pasan de uno a otro. La ventana de detalles (clic en el nombre del árbol) muestra el formato, el archivo, el origen y los conteos, y permite cambiar el título y la descripción.
 
-## 6. Trabajo con árboles
+## 7. Trabajar con árboles
 
-### 6.1 Búsqueda y navegación
-
-El buscador de taxones utiliza la lista de puntas del árbol actual. Acepta nombres exactos o parciales. Al seleccionar un resultado, resalta el taxón, recentra la vista y expande los ancestros colapsados necesarios para hacerlo visible.
-
-El visor admite:
+### 7.1 Navegación
 
 | Acción | Resultado |
 |---|---|
-| Rueda del mouse o botones de zoom | Acercar o alejar la vista. |
-| Arrastrar sobre el visor | Desplazar el árbol o la red. |
-| Botón de ajuste | Encajar la visualización completa en el visor. |
-| Botón de restablecimiento | Recuperar los estilos y ajustes visuales predeterminados. |
-| Pasar el cursor | Mostrar información del taxón, longitud de rama, soporte, descendientes o reticulación. |
-| Clic en un nodo interno | Abrir acciones para colapsar/expandir, enfocar, colorear el clado y quitar su color. |
+| Rueda del mouse, pellizco o + y − | Acerca o aleja en el cursor o en el centro. |
+| Arrastrar | Desplaza. En pantallas táctiles, dos dedos acercan y desplazan. |
+| Botón de ajustar, F o 0 | Ajusta todo el árbol a la vista. |
+| Pasar el cursor | Nombre, largo de rama, distancia a la raíz, profundidad, soporte y anotaciones. |
+| Clic en una punta o en un nodo | Menú del nodo. |
+| / | Va al cuadro de búsqueda. |
+| Esc | Cierra menús y diálogos. |
 
-### 6.2 Enraizamiento por taxón
+Cuando la ventana cambia de tamaño, el árbol se vuelve a encuadrar, salvo que hayas movido la vista.
 
-Phyli convierte el árbol actual en un grafo no dirigido y ponderado, encuentra la arista conectada al taxón terminal seleccionado, inserta una raíz artificial en esa arista y reconstruye el árbol dirigido desde la nueva raíz.
+### 7.2 Menú de nodo y deshacer
 
-Cuando existen longitudes de rama, la arista seleccionada se divide en dos partes y conserva su longitud total.
-
-### 6.3 Enraizamiento por punto medio
-
-El enraizamiento por punto medio sigue el diámetro ponderado del árbol:
-
-1. Parte desde una hoja arbitraria y encuentra la hoja más lejana `A`.
-2. Recorre nuevamente desde `A` y encuentra la hoja más lejana `B`.
-3. Reconstruye el camino entre `A` y `B`.
-4. Ubica la raíz a la mitad de la distancia total.
-5. Divide la arista que contiene ese punto medio y reconstruye el árbol enraizado.
-
-Para una entrada con estructura de árbol, el recorrido y la reconstrucción son lineales respecto del número de nodos.
-
-### 6.4 Distancia entre dos taxones
-
-La herramienta de distancia encuentra el camino entre dos nodos terminales del árbol base enraizado actual.
-
-| Estado de la entrada | Unidad informada |
+| Acción | Efecto |
 |---|---|
-| Existen longitudes de rama | Suma de longitudes de rama, mostrada como sustituciones por sitio. |
-| No existen longitudes utilizables | Número de pasos topológicos. |
+| Colapsar o expandir | Muestra el clado como un triángulo con su color. |
+| Enfocar | Encuadra el clado. |
+| Rotar | Invierte el orden de los hijos; el orden pasa a «Original» para que la rotación se mantenga. |
+| Enraizar aquí | Ubica la raíz a la mitad de la rama que llega al nodo. |
+| Ver solo este clado | Deja el subárbol como árbol nuevo (deshacer devuelve el árbol completo). |
+| Quitar del árbol | Quita una punta o un clado; un padre que queda con un solo hijo se suprime y sus dos ramas se suman. |
+| Renombrar | Cambia el nombre de una punta o de un nodo. |
+| Copiar en Newick | Copia el clado al portapapeles. |
+| Medir distancia desde aquí | Abre Análisis con esta punta como taxón A. |
+| Color | Colorea el clado con uno de 8 colores u otro cualquiera. |
 
-La herramienta guarda los identificadores seleccionados y los conjuntos de aristas y nodos del camino. Cuando se activa **Atenuar el resto del árbol**, el camino y ambos taxones permanecen destacados mientras los elementos no relacionados pierden opacidad.
+Cada cambio se puede deshacer y rehacer, hasta 40 pasos.
 
-## 7. Trabajo con redes filogenéticas
+### 7.3 Enraizamiento
 
-El modo de red se activa automáticamente cuando se detectan etiquetas híbridas repetidas en Newick extendido.
+Enraizar por grupo externo ubica la raíz a la mitad de la rama de la punta elegida. Enraizar en el punto medio busca las dos puntas más distantes y ubica la raíz a medio camino entre ellas. En ambos casos el soporte viaja con su rama (describe una bipartición, no un nodo), una raíz antigua que queda con dos ramas se suprime uniéndolas y se conservan los colores y colapsos de los clados que no cambian. En las redes el enraizamiento está desactivado, porque las reticulaciones ya fijan la raíz.
 
-### 7.1 Codificación visual
+### 7.4 Distancia entre dos puntas
 
-| Elemento | Renderizado |
+La distancia suma los largos de rama del camino que pasa por el ancestro común más reciente (tal como vienen en el archivo), o cuenta ramas si el árbol no trae largos. El camino y las dos puntas quedan resaltados; con **Atenuar el resto** los demás elementos se aclaran. La vista encuadra el clado del ancestro común y el resultado aparece bajo el botón **Medir**. En una red la distancia sigue el árbol de base.
+
+## 8. Trabajar con redes filogenéticas
+
+| Elemento | Dibujo |
 |---|---|
-| Rama del árbol base | Rama sólida estándar. |
-| Arista de reticulación | Flecha curva, segmentada y morada. |
-| Nodo híbrido | Marcador con forma de rombo. |
-| Probabilidad de herencia | Etiqueta `γ` cercana a la arista reticulada. |
-| Resumen de la red | Taxones, nodos, profundidad máxima, número de reticulaciones y distancia máxima. |
+| Árbol de base | Ramas continuas. |
+| Arista reticulada | Flecha morada punteada desde un pequeño círculo sobre el linaje donante hasta el nodo híbrido; no se dibuja a escala. |
+| Nodo híbrido | Rombo blanco con borde morado. |
+| Probabilidad de herencia | Etiqueta `γ` en un recuadro blanco junto a la flecha, ubicada donde no tapa otros nodos. |
 
-### 7.2 Reglas específicas para redes
-
-| Función | Comportamiento en modo de red |
+| Función | Comportamiento en una red |
 |---|---|
-| Enraizar por taxón | Desactivado. |
-| Enraizar por punto medio | Desactivado. |
-| Distancia entre taxones | Se calcula sobre el árbol base; las aristas reticuladas no se incluyen en el camino. |
-| Visibilidad de reticulaciones | Puede activarse o desactivarse desde el panel Diseño. |
-| Visibilidad de `γ` | Puede activarse o desactivarse de forma independiente. |
-| Exportación Newick | Serializa la red actual nuevamente como Newick extendido, con etiquetas híbridas repetidas y anotaciones de arista. |
+| Enraizar, quitar y ver solo un clado | Desactivados, para que las reticulaciones sigan siendo válidas. |
+| Colapsar, rotar, renombrar y colorear | Disponibles. |
+| Distancia | Se mide sobre el árbol de base. |
+| Reticulaciones y `γ` | Cada una se puede ocultar desde el panel Estilo. |
+| Exportar Newick | Newick extendido con las etiquetas híbridas y los campos `:largo:soporte:gamma`. |
 
-El enraizamiento se desactiva deliberadamente porque reconstruir una red como un árbol simple podría dejar huérfanas o invalidar sus aristas de reticulación.
+## 9. Trazado, estilo y color por datos
 
-## 8. Trazado y diseño visual
-
-### 8.1 Trazados
+### 9.1 Trazados y escala
 
 | Trazado | Descripción |
 |---|---|
-| Escalón | Filogenia rectangular con segmentos horizontales y verticales. |
-| Curvo | Transiciones suaves entre padre e hijo. |
-| Recto | Segmentos diagonales directos. |
-| Radial | Proyección polar adecuada para árboles grandes. |
-| Radial escalonado | Proyección polar con geometría escalonada. |
+| Escalón | Árbol rectangular con ángulos rectos. |
+| Curvo | Curvas suaves entre padre e hijo. |
+| Recto | Segmentos diagonales. |
+| Radial | Círculo o abanico; el ángulo del abanico va de 30° a 360°. |
+| Radial escalonado | Radial con arcos y tramos radiales. |
+| Sin raíz | Trazado de ángulos iguales, para árboles sin raíz definida. |
 
-### 8.2 Modos de escala
+En un **filograma** la profundidad es proporcional a los largos de rama y la barra de escala muestra un valor redondo con la unidad que escribas (por defecto sust./sitio). En un **cladograma** los largos se ignoran y **Puntas al mismo nivel** termina todas las hojas en una misma línea. Los árboles sin largos se dibujan como cladogramas. **Separación entre taxones** (10 a 48 px) y **Ancho del árbol** (200 a 2000 px) ajustan el dibujo.
 
-| Modo | Regla de coordenadas |
-|---|---|
-| Filograma | La profundidad horizontal o radial es proporcional a la longitud de rama acumulada. Se muestra una barra de escala. |
-| Cladograma | Se ignoran las longitudes de rama y la profundidad se determina por el nivel topológico. |
+### 9.2 Estilo
 
-**Alinear las puntas** proyecta los nodos terminales hacia una coordenada externa común. **Ordenar ramas** coloca primero los clados pequeños para generar una vista escalonada. Los trazados radiales también permiten configurar el ángulo del abanico entre 30° y 360°.
+El panel Estilo fija el grosor (0,25 a 10) y el color de las ramas, el tamaño (6 a 40) y el color de los nombres, la cursiva para nombres de especies, los nombres alineados en una columna con líneas guía punteadas, los nombres de clado, los largos sobre cada rama, las marcas de los nodos internos y la forma de mostrar el soporte (puntos, números, ambos u oculto). Los puntos de soporte usan tres niveles: verde azulado desde 95 (o 0,95), amarillo de 70 a 94 y rojo bajo 70. **Restablecer estilo** devuelve estos valores a los de partida y conserva los colores de los clados.
 
-### 8.3 Controles de estilo
+### 9.3 Colorear por datos
 
-El panel Diseño permite modificar:
+Carga una tabla CSV o TSV con una columna de nombres de puntas y elige otra columna para colorear. Phyli detecta el separador, cruza los nombres sin distinguir mayúsculas, espacios ni guiones bajos, y busca sola la columna de nombres si la primera no coincide. Una columna de números con más de 8 valores distintos o con decimales se dibuja con una rampa verde azulada; cualquier otra, con hasta 8 colores categóricos (revisados para distintos tipos de visión del color) y «Otros» para el resto. Antes de cada nombre aparece un cuadrado de color, la leyenda aparece en la ficha y en la figura exportada, y la tabla se guarda en el proyecto de Phyli.
 
-1. Grosor y color de las ramas.
-2. Radio y color de los nodos internos.
-3. Tamaño y color de las etiquetas.
-4. Líneas guía de las puntas.
-5. Marcadores de bootstrap/soporte.
-6. Nombres de clados internos.
-7. Aristas de reticulación en modo de red.
-8. Etiquetas de probabilidad de herencia en modo de red.
-
-Los marcadores de soporte usan categorías cromáticas cualitativas para soporte alto, medio y bajo. El valor exacto permanece disponible mediante la interacción.
-
-## 9. Exportación y reproducibilidad
+## 10. Exportación y reproducibilidad
 
 | Exportación | Resultado |
 |---|---|
-| SVG | Figura vectorial independiente que conserva ramas, etiquetas, soporte, colores, reticulaciones y símbolos de clados colapsados. |
-| PNG | Exportación ráster construida desde SVG mediante Canvas a resolución 2×. |
-| Newick | Topología enraizada actual o red actual en Newick extendido. |
-| JSON | Proyecto de Phyli reabrible con datos y ajustes visuales. |
-| Enlace compartido | URL comprimida que contiene el árbol o red y el estado relevante de la vista. |
+| Imagen SVG | Figura vectorial con la letra incrustada, la barra de escala y la leyenda de los datos, lista para editar en Inkscape, Illustrator o Figma. |
+| Imagen PNG | 1×, 2× o 4×. Si la imagen supera los límites del navegador (16.000 px por lado o 140 megapíxeles), Phyli baja la escala y lo avisa. |
+| Copiar imagen | PNG al portapapeles, donde el navegador lo permite. |
+| Newick | El árbol como se ve, con tus cambios; Newick extendido si es una red. |
+| NEXUS | Bloque `TAXA` y bloque `TREES` con `TRANSLATE` y anotaciones. |
+| Proyecto de Phyli | Archivo `.phyli.json` con el árbol en su orden propio, la vista, el estilo, los clados colapsados, los colores y la tabla de datos (hasta 20.000 filas). |
+| Copiar enlace | Pone el árbol en la dirección: legible (`#nwk=`) cuando el estilo es el de partida y el árbol es corto, comprimido (`#z=`) en los demás casos, con estilo, colores y clados colapsados. Los enlaces de la versión anterior se siguen abriendo. |
 
-SVG es el formato recomendado para manuscritos y edición posterior en Inkscape, Illustrator o Figma. PNG sirve para diapositivas e informes. JSON es más seguro que una URL compartida para proyectos muy grandes o sensibles.
+El SVG es el mejor formato para manuscritos. El proyecto es más seguro que un enlace para árboles grandes o privados.
 
-## 10. Arquitectura del software
+## 11. Arquitectura del software
 
-Phyli es una aplicación de una sola página sin frameworks.
+Phyli es una página única sin frameworks. El código dentro de `index.html` está ordenado en secciones, en este orden:
 
 ```mermaid
 flowchart LR
-    A[Archivo local, texto, URL, hash o ejemplo] --> B[Detección de entrada]
-    B --> C[Parser Newick o JSON]
-    C --> D[Normalización y anotación]
-    D --> E{¿Etiquetas híbridas repetidas?}
-    E -- No --> F[Estado de árbol]
-    E -- Sí --> G[Árbol base + grafo de reticulación]
-    F --> H[Motor de trazado]
-    G --> H
-    H --> I[Renderizador SVG]
-    I --> J[Búsqueda, pan, zoom y acciones de nodo]
-    I --> K[SVG, PNG, Newick, JSON y URL]
+    A[Archivo, soltar, pegar, enlace, dirección, ejemplo] --> B[Detección del formato]
+    B --> C[Lector de Newick, NEXUS, PhyloXML o JSON]
+    C --> D{¿Etiquetas híbridas repetidas?}
+    D -- No --> E[Árbol]
+    D -- Sí --> F[Árbol de base + reticulaciones]
+    E --> G[Estadísticas y orden de los clados]
+    F --> G
+    G --> H[Trazado]
+    H --> I[Dibujo SVG]
+    I --> J[Búsqueda, menús y edición con deshacer]
+    I --> K[SVG, PNG, Newick, NEXUS, proyecto y enlace]
 ```
 
-### 10.1 Módulos internos principales
-
-| Módulo | Responsabilidad |
+| Sección | Responsabilidad |
 |---|---|
-| Capa de entrada | FileReader, contenido pegado, fetch remoto, decodificación de URL, descompresión de URL y carga de ejemplos. |
-| Parser | Tokenización de delimitadores Newick, etiquetas, anotaciones entre corchetes, campos de rama y etiquetas híbridas. |
-| Extracción de redes | Combina apariciones híbridas repetidas y construye aristas de reticulación. |
-| Anotación | Referencias al padre, profundidad, distancia acumulada, número de hojas, máximos descendentes y estadísticas. |
-| Enraizamiento | Conversión a grafo, enraizamiento en una arista, punto medio ponderado y reconstrucción. |
-| Distancia | Descubrimiento del camino en el árbol base, resaltado de nodos/aristas y acumulación de distancia. |
-| Trazado | Asignación rectangular de coordenadas y conversión polar para vistas radiales. |
-| Renderizado | Grupos SVG por capas para guías, ramas, reticulaciones, cuñas, soporte, nodos y etiquetas. |
-| Interacción | Tooltips, menú de nodos, búsqueda, expansión de rutas colapsadas, zoom, desplazamiento y ajuste del visor. |
-| Exportación | Serialización SVG, conversión PNG con Canvas, serialización recursiva Newick/eNewick, estado JSON y compresión URL con LZString. |
-| Internacionalización | Traducción en tiempo de ejecución de nodos de texto y atributos al español, inglés o portugués. |
+| Utilidades | Funciones del DOM, formato de números, almacenamiento seguro, portapapeles e íconos. |
+| Lectura | Detección del formato, lector de Newick sin recursión con la posición de los errores, anotaciones, NEXUS, PhyloXML y JSON. |
+| Operaciones del árbol | Pliegue de redes, estadísticas, orden de los clados, escritura en Newick y NEXUS, enraizamiento, punto medio, distancias, quitar, extraer, rotar y copias para deshacer. |
+| Tabla de datos | Lectura de CSV y TSV, cruce de nombres y escalas de color. |
+| Trazado | Coordenadas rectangulares, radiales y sin raíz, clados colapsados y ubicación de las etiquetas. |
+| Dibujo | Capas SVG (guías, ramas, reticulaciones, clados colapsados, soporte, nodos, largos, camino, nombres y marcas) y barra de escala. |
+| Vista | Zoom, desplazamiento, ajuste (esquivando la ficha y los controles), enfoque y centrado. |
+| Aplicación | Estado, apertura, varios árboles, deshacer y rehacer, y las acciones de edición. |
+| Interfaz | Paneles, controles, ficha, descripciones emergentes, menú de nodo, listas de taxones, búsqueda, diálogos, ayudas, idiomas y atajos. |
+| Exportación y dirección | SVG, PNG, Newick, NEXUS, proyecto, enlaces para compartir y lectura de árboles desde la dirección, compatible con la versión anterior. |
+| Traducciones | Textos en español, inglés y portugués, incluida la guía. |
 
-### 10.2 Dependencias de ejecución
+La página incluye LZString 1.4.4 (licencia MIT) para los enlaces comprimidos y Atkinson Hyperlegible Next (SIL Open Font License 1.1).
 
-La aplicación no requiere framework JavaScript ni gestor de paquetes. LZString está integrado en `index.html` para generar URLs comprimidas. La tipografía de presentación se solicita desde Google Fonts cuando hay conexión a Internet; la lógica de la aplicación y el resto de la interfaz permanecen integrados localmente.
+## 12. Despliegue
 
-## 11. Despliegue
+### 12.1 Alojamiento estático
 
-### 11.1 Hosting estático genérico
+Copia `index.html` en cualquier carpeta web. Los árboles en la dirección después de `#` y los enlaces para compartir funcionan sin reglas en el servidor.
 
-Sube `index.html` y los recursos de documentación a un directorio web estático. Los árboles mediante hash y los enlaces compartidos `#z=` funcionan sin reglas de reescritura del servidor.
+### 12.2 GitHub Pages
 
-### 11.2 GitHub Pages
+GitHub Pages sirve la página directamente. Usa las formas con `#`, porque GitHub Pages no aplica las reglas de Apache. Si la aplicación se publica desde su propio repositorio, agrega un archivo vacío `.nojekyll`.
 
-GitHub Pages puede servir la aplicación directamente. Mantén los enlaces basados en hash porque GitHub Pages no aplica el archivo de reescritura para Apache.
+### 12.3 Apache bajo `/Phyli/`
 
-Raíz recomendada del repositorio:
-
-```text
-index.html
-README.md
-.nojekyll
-assets/
-```
-
-Esta carpeta no incluye `.nojekyll`; crea ese archivo vacío cuando publiques la aplicación desde un repositorio propio.
-
-### 11.3 Apache bajo `/Phyli/`
-
-El archivo `htaccess` entregado contiene reglas para recibir Newick directamente en la ruta. Antes del despliegue:
+El archivo `htaccess` envía a `index.html` toda ruta que no sea un archivo real, así un árbol se puede escribir en la ruta:
 
 1. Renombra `htaccess` como `.htaccess`.
-2. Confirma que `mod_rewrite` esté habilitado.
-3. Conserva `RewriteBase /Phyli/` únicamente cuando la aplicación esté instalada realmente bajo `/Phyli/`.
-4. Cambia `RewriteBase` al usar otro subdirectorio.
-5. Si una ruta debe llevar una barra codificada (`%2F`), agrega `AllowEncodedSlashes NoDecode` a la configuración del servidor o del VirtualHost, porque Apache no acepta esa directiva en `.htaccess`.
+2. Revisa que `mod_rewrite` esté activo y que la carpeta permita `AllowOverride FileInfo` (o `All`).
+3. Mantén `RewriteBase /Phyli/` si la aplicación vive en `/Phyli/`; si no, cámbialo.
+4. En una red escrita en la ruta, escribe `#` como `%23`.
 
-La regla envía las rutas inexistentes a `index.html`, permitiendo direcciones como:
+`AllowEncodedSlashes NoDecode` no es válida dentro de `.htaccess` (Apache responde con un error interno del servidor). Phyli no la necesita; si algún despliegue requiere barras codificadas, la directiva va en la configuración del servidor virtual.
 
-```text
-https://example.org/Phyli/(A:1,(B:1,C:1));
-```
+## 13. Privacidad y manejo de datos
 
-En Newick extendido incluido en la ruta, las marcas híbridas deben codificarse como `%23`.
+Los archivos se leen en el navegador y no se envían a ninguna parte: no hay backend. La página no hace pedidos a terceros; los únicos pedidos de red son los archivos remotos que la persona abre. El navegador guarda, en su almacenamiento local, el idioma elegido y el texto de los seis últimos árboles abiertos (hasta 400.000 caracteres cada uno), que se borran desde **Abrir** con **Borrar lista**. Un enlace para compartir lleva el árbol dentro de la dirección, así que no conviene usarlo con árboles privados.
 
-## 12. Privacidad y manejo de datos
+## 14. Rendimiento
 
-Los archivos locales se leen mediante `FileReader` y no se suben a un backend de Phyli porque dicho backend no existe. La carga remota envía una solicitud únicamente a la URL indicada por el usuario. Los enlaces compartidos colocan datos comprimidos del proyecto dentro de la URL, por lo que no deben utilizarse con árboles privados o sensibles si su exposición en la dirección no es aceptable. Cada vez que se abre la página, el navegador pide además la tipografía Bebas Neue a `fonts.googleapis.com` y `fonts.gstatic.com`, así que Google recibe la dirección IP de quien la visita; sin conexión, la interfaz usa la tipografía de reserva.
+La lectura, las estadísticas, el trazado y el dibujo son lineales en el número de nodos, y el lector no usa recursión, así que los árboles en peine de miles de niveles no agotan la pila. En Chrome, en un computador actual, un árbol de 5.000 puntas se abre en cerca de un segundo y uno de 20.000 puntas en cerca de dos. Sobre 3.000 puntas, Phyli omite la capa invisible que agranda las zonas de clic, para aliviar el dibujo. Los árboles muy grandes igual generan muchos elementos SVG y sus nombres solo se leen al acercar.
 
-## 13. Rendimiento
+## 15. Compatibilidad con navegadores
 
-La mayoría de las operaciones centrales es lineal para un árbol con `n` nodos.
+Phyli usa funciones estándar del navegador (SVG, Canvas, Blob, File, Fetch, `dialog`, portapapeles donde está disponible y almacenamiento local). Está pensada para versiones actuales de Chrome, Edge, Firefox y Safari en computadores, tabletas y teléfonos. Esta versión se probó en Chrome.
 
-| Operación | Complejidad esperada |
-|---|---|
-| Parseo y anotación | `O(n)` |
-| Trazado rectangular | `O(n)` |
-| Proyección radial | `O(n)` |
-| Construcción SVG | `O(n)` elementos visibles |
-| Enraizamiento por punto medio | `O(n)` para un árbol |
-| Búsqueda de taxones | `O(número de hojas)` |
+## 16. Limitaciones conocidas
 
-Los árboles muy grandes pueden volverse lentos porque cada rama, etiqueta, marcador de soporte, área interactiva y reticulación visible se representa mediante un elemento SVG/DOM.
+1. Los dialectos de Newick varían; algunas anotaciones poco comunes pueden requerir limpieza antes de cargar.
+2. PhyloXML: solo se leen nombres, largos de rama y valores `confidence`. NEXUS: solo los bloques `TREES`.
+3. Enraizar, quitar y ver solo un clado no están disponibles en redes, y las distancias siguen el árbol de base.
+4. Los árboles muy grandes son pesados de dibujar y sus nombres se superponen hasta acercar.
+5. La carga remota depende de la política CORS del servidor que publica el archivo.
+6. Los enlaces para compartir tienen los límites prácticos de largo de navegadores y servidores.
+7. Los árboles escritos en la ruta necesitan las reglas de Apache; las formas con `#` no.
+8. Los dos ejemplos remotos vienen de repositorios de GitHub de terceros (`veg/phylotree.js` y `JuliaPhylo/PhyloNetworks.jl`, rama `master`); necesitan conexión y dejan de funcionar si esos archivos se mueven.
+9. Copiar la imagen al portapapeles depende del navegador.
 
-## 14. Compatibilidad de navegadores
+## 17. Lista de validación
 
-Phyli usa APIs web estándar: SVG, Canvas, Blob URLs, FileReader, Fetch, eventos DOM, portapapeles cuando está disponible y localStorage para recordar el idioma seleccionado.
+### Datos
 
-El entorno objetivo corresponde a versiones actuales de escritorio de:
+- [ ] Abrir los tres ejemplos integrados y los dos remotos.
+- [ ] Abrir archivos `.nwk`, `.nex`, `.xml` y `.json`, desde el diálogo y soltándolos en la ventana.
+- [ ] Pegar un árbol con Ctrl+V fuera de cualquier campo de texto.
+- [ ] Pegar un Newick con un error y revisar la línea, la columna y el fragmento.
+- [ ] Abrir un archivo con varios árboles y pasar de uno a otro.
 
-1. Chrome o Chromium.
-2. Microsoft Edge.
-3. Firefox.
-4. Safari.
+### Árboles
 
-## 15. Limitaciones conocidas
-
-1. Los dialectos Newick y Newick extendido varían; algunas anotaciones poco comunes pueden requerir preprocesamiento.
-2. Los árboles muy grandes pueden generar etiquetas densas y una salida SVG costosa.
-3. La carga remota depende de la política CORS del servidor de origen.
-4. Las URLs compartidas están limitadas por la longitud práctica admitida por el navegador y el servidor.
-5. La distancia en redes sigue actualmente solo el árbol base y excluye las aristas de reticulación.
-6. El enraizamiento se encuentra deshabilitado intencionalmente para las redes.
-7. Newick incluido directamente en la ruta requiere reescritura en el servidor; la entrada mediante hash no la requiere.
-8. Los dos ejemplos remotos, **Árbol remoto** y **Red remota**, cargan archivos de repositorios de GitHub ajenos (`veg/phylotree.js` y `JuliaPhylo/PhyloNetworks.jl`, rama `master`); necesitan conexión a Internet y dejan de funcionar si esos archivos cambian de lugar o de nombre.
-
-## 16. Checklist de validación
-
-### Datos y parseo
-
-- [ ] Abrir el ejemplo integrado Árbol de la vida.
-- [ ] Abrir la red integrada de Saccharomyces.
-- [ ] Cargar archivos locales `.nwk`, `.enwk` y `.json`.
-- [ ] Pegar Newick clásico, Newick extendido y JSON.
-- [ ] Probar una URL raw remota con CORS habilitado.
-- [ ] Confirmar que un Newick inválido produzca un error legible.
-
-### Operaciones con árboles
-
-- [ ] Buscar un taxón visible.
 - [ ] Buscar un taxón dentro de un clado colapsado.
-- [ ] Enraizar mediante un taxón terminal.
-- [ ] Enraizar por punto medio.
-- [ ] Calcular una distancia con longitudes de rama.
-- [ ] Calcular una distancia sin longitudes de rama.
+- [ ] Colapsar, rotar, enraizar, ver solo un clado, quitar, renombrar, copiar y colorear desde el menú de un nodo, y deshacer cada paso.
+- [ ] Enraizar por grupo externo y por punto medio.
+- [ ] Medir una distancia con y sin largos de rama.
+- [ ] Colorear las puntas con una tabla CSV (columna categórica y numérica).
 
-### Operaciones con redes
+### Redes
 
-- [ ] Confirmar el número de reticulaciones y los marcadores híbridos.
-- [ ] Activar y desactivar las aristas reticuladas.
-- [ ] Activar y desactivar las etiquetas `γ`.
-- [ ] Exportar y reabrir Newick extendido.
-- [ ] Confirmar que los controles de enraizamiento permanezcan deshabilitados.
+- [ ] Revisar reticulaciones, nodos híbridos y etiquetas `γ`.
+- [ ] Ocultar y mostrar reticulaciones y `γ`.
+- [ ] Exportar y volver a abrir el Newick extendido.
 
-### Visualización y exportación
+### Vistas y exportación
 
-- [ ] Probar los cinco trazados.
-- [ ] Probar filograma y cladograma.
-- [ ] Probar alineación de puntas, ordenamiento, ángulo radial y separación.
-- [ ] Colapsar, expandir, enfocar, colorear y restablecer un clado.
-- [ ] Exportar SVG, PNG, Newick y JSON.
-- [ ] Abrir un enlace compartido en otra pestaña.
-- [ ] Cambiar entre español, inglés y portugués después de cargar los datos.
+- [ ] Probar los seis trazados, filograma y cladograma, los tres órdenes y los controles de tamaño.
+- [ ] Exportar SVG, PNG a 1×, 2× y 4×, Newick, NEXUS y el proyecto, y volver a abrir el proyecto.
+- [ ] Abrir un enlace para compartir en otra pestaña y un enlace hecho con la versión anterior.
+- [ ] Cambiar entre español, inglés y portugués con un árbol abierto.
+- [ ] Abrir la página en un teléfono.
 
-## 17. Citación, licencia y créditos
+## 18. Cita, licencia y créditos
 
 La aplicación incluye la siguiente cita del trabajo original:
 
 > Mardones Aguilar, R. I. N., Villalobos Cid, M. J., & Universidad de Santiago de Chile, Facultad de Ingeniería, Departamento de Ingeniería Informática. (2006). *Desarrollo de aplicación en línea para la interacción y visualización de árboles filogenéticos*. Universidad de Santiago de Chile.
 
-El panel Acerca de declara que el proyecto base se distribuye bajo **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. El repositorio declara la misma licencia en [`LICENSE.md`](LICENSE.md), y [`CITATION.cff`](CITATION.cff) entrega los metadatos de citación de la versión web (Mardones Aguilar, Villalobos Cid y Kessi-Pérez, 2026), además de pedir que se reconozca el trabajo original de 2006.
+El panel Acerca de indica que el proyecto se distribuye bajo **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. El repositorio declara la misma licencia en [`LICENSE.md`](LICENSE.md), y [`CITATION.cff`](CITATION.cff) entrega los metadatos de citación de la versión web (Mardones Aguilar, Villalobos Cid y Kessi-Pérez, 2026), y pide reconocer también el trabajo original de 2006.
 
 Créditos actuales de continuidad, documentación y desarrollo web:
 
-| Colaborador | Contacto |
+| Persona | Contacto |
 |---|---|
 | Manuel Villalobos Cid | [manuel.villalobos@usach.cl](mailto:manuel.villalobos@usach.cl) |
 | Rodrigo Mardones Aguilar | [rodrigo.mardones.a@usach.cl](mailto:rodrigo.mardones.a@usach.cl) |

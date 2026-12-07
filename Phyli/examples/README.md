@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta trae cuatro árboles de prueba para [Phyli](../README.md). La aplicación no los ofrece en su lista de ejemplos (sus ejemplos integrados son el árbol de la vida y la red de *Saccharomyces*, que viven dentro de `index.html`), así que se cargan a mano: con el botón para abrir un archivo local, arrastrándolos a la página o pegando su contenido. El selector de archivos acepta, entre otras, las extensiones `.nwk` y `.tree`.
+Esta carpeta trae cuatro árboles de prueba para [Phyli](../README.md). La aplicación integra tres ejemplos dentro de `index.html` (el árbol de la vida, la red de *Saccharomyces* y Vertebrados, que es el mismo árbol de `vertebrates.nwk`); los demás archivos se abren a mano: con el botón **Abrir**, soltándolos en cualquier parte de la página o pegando su contenido. El selector de archivos acepta, entre otras, las extensiones `.nwk` y `.tree`.
 
 | Archivo | Contenido |
 |---|---|
@@ -17,7 +17,7 @@ Los cuatro archivos son árboles; ninguno trae nodos híbridos de Newick extendi
 
 ## English
 
-This folder holds four test trees for [Phyli](../README.md). The application does not list them among its examples (its embedded examples are the tree of life and the *Saccharomyces* network, which live inside `index.html`), so they are loaded by hand: through the button that opens a local file, by dragging them onto the page or by pasting their contents. The file selector accepts, among others, the `.nwk` and `.tree` extensions.
+This folder holds four test trees for [Phyli](../README.md). The application embeds three examples inside `index.html` (the tree of life, the *Saccharomyces* network and Vertebrates, which is the same tree as `vertebrates.nwk`); the other files are opened by hand: with the **Open** button, by dropping them anywhere on the page or by pasting their contents. The file selector accepts, among others, the `.nwk` and `.tree` extensions.
 
 | File | Contents |
 |---|---|

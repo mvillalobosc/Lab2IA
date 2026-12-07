@@ -18,7 +18,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | [MOPhyloKmer](MOPhyloKmer/) | Compara NSGA-II, un recocido simulado multiobjetivo y una búsqueda aleatoria para inferir árboles filogenéticos desde distancias de k-meros. | Experimentos en R |
 | [PhyloOptReview_code](PhyloOptReview_code/) | Reúne el código, los datos codificados y los resultados de una revisión sistemática de 2.557 estudios sobre la inferencia filogenética como problema de optimización, con sus matrices de métodos y el árbol de la literatura. | Datos y código R de un artículo |
 | [PaleoForest](PaleoForest/) | Busca árboles más parsimoniosos en matrices morfológicas TNT y explora el conjunto de topologías con clustering, medoides y escala de tiempo geológico. | App web |
-| [Phyli](Phyli/) | Dibuja árboles y redes filogenéticas en el navegador a partir de Newick o Newick extendido y los exporta a SVG, PNG, Newick o JSON. | App web |
+| [Phyli](Phyli/) | Dibuja y edita árboles y redes filogenéticas en el navegador a partir de Newick, Newick extendido, NEXUS, PhyloXML o JSON, y los exporta a SVG, PNG, Newick, NEXUS o JSON. | App web |
 
 **Salud y registros clínicos**
 
@@ -154,7 +154,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | [MOPhyloKmer](MOPhyloKmer/) | Compares NSGA-II, a multi-objective simulated annealing and a random search for inferring phylogenetic trees from k-mer distances. | R experiments |
 | [PhyloOptReview_code](PhyloOptReview_code/) | Gathers the code, coded data and results of a systematic review of 2,557 studies on phylogenetic inference as an optimisation problem, with its methods matrices and literature tree. | Data and R code of a paper |
 | [PaleoForest](PaleoForest/) | Searches for most parsimonious trees in TNT morphological matrices and explores the set of topologies with clustering, medoids and a geological time scale. | Web app |
-| [Phyli](Phyli/) | Draws phylogenetic trees and networks in the browser from Newick or extended Newick and exports them to SVG, PNG, Newick or JSON. | Web app |
+| [Phyli](Phyli/) | Draws and edits phylogenetic trees and networks in the browser from Newick, extended Newick, NEXUS, PhyloXML or JSON, and exports them to SVG, PNG, Newick, NEXUS or JSON. | Web app |
 
 **Health and clinical records**
 
