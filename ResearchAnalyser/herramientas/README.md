@@ -4,7 +4,7 @@
 
 ## Español
 
-Estas herramientas de [ResearchAnalyser](../README.md) arman y corrigen las bases que leen los módulos. Cada HTML es autónomo: trae su propio CSS y JavaScript, no carga nada de `lib/` ni de `shared/`, se abre con doble clic y lee los Excel por su cuenta, sin librerías. Las dos páginas escriben en una carpeta del disco con la File System Access API (Chrome o Edge); en otros navegadores entregan los resultados como descargas.
+Estas herramientas de [ResearchAnalyser](../README.md) arman y corrigen las bases que leen los módulos. Cada HTML es autónomo: trae su propio CSS y JavaScript, no carga nada de `publicaciones/lib/` ni de los archivos comunes de la app, se abre con doble clic y lee los Excel por su cuenta, sin librerías. Las dos páginas escriben en una carpeta del disco con la File System Access API (Chrome o Edge); en otros navegadores entregan los resultados como descargas.
 
 | Archivo | Qué hace |
 |---|---|
@@ -49,7 +49,7 @@ Las dos páginas se abren desde el disco, y Ollama rechaza esas peticiones mient
 
 ## English
 
-These [ResearchAnalyser](../README.md) tools build and correct the databases that the modules read. Each HTML file is self-contained: it carries its own CSS and JavaScript, loads nothing from `lib/` or `shared/`, opens with a double click and reads Excel files on its own, without libraries. Both pages write into a folder on disk through the File System Access API (Chrome or Edge); in other browsers they deliver the results as downloads.
+These [ResearchAnalyser](../README.md) tools build and correct the databases that the modules read. Each HTML file is self-contained: it carries its own CSS and JavaScript, loads nothing from `publicaciones/lib/` or from the app's shared files, opens with a double click and reads Excel files on its own, without libraries. Both pages write into a folder on disk through the File System Access API (Chrome or Edge); in other browsers they deliver the results as downloads.
 
 | File | What it does |
 |---|---|

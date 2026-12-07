@@ -15,6 +15,7 @@ const PLAYOUT = { plot_bgcolor: 'rgba(0,0,0,0)', paper_bgcolor: 'rgba(0,0,0,0)',
 
 const DT_LANG = {
   es: {
+    decimal: ',', thousands: '.',
     emptyTable: 'Sin datos', info: '_START_–_END_ de _TOTAL_', infoEmpty: '0 registros',
     infoFiltered: '(de _MAX_)', lengthMenu: 'Ver _MENU_', loadingRecords: 'Cargando…',
     processing: 'Procesando…', search: '', searchPlaceholder: 'Buscar…', zeroRecords: 'Sin resultados',
@@ -27,6 +28,7 @@ const DT_LANG = {
     paginate: { first: '«', last: '»', next: '›', previous: '‹' }
   },
   pt: {
+    decimal: ',', thousands: '.',
     emptyTable: 'Sem dados', info: '_START_–_END_ de _TOTAL_', infoEmpty: '0 registros',
     infoFiltered: '(de _MAX_)', lengthMenu: 'Ver _MENU_', loadingRecords: 'Carregando…',
     processing: 'Processando…', search: '', searchPlaceholder: 'Buscar…', zeroRecords: 'Sem resultados',
@@ -636,7 +638,7 @@ const TEXT_HELP = {
   'Tipo de documento': ['Tipo de documento', 'Filtra el análisis de dominio por todas las publicaciones, Web of Science o Scopus.'],
   'Término': ['Término', 'Elige la palabra, área o subárea que quieres seguir en el tiempo.'],
   'Frecuencia anual de publicaciones': ['Frecuencia anual', 'Muestra cuántas publicaciones hay por año dentro del filtro activo.'],
-  'Trayectoria académica': ['Trayectoria académica', 'Combina publicaciones anuales y citas acumuladas para ver evolución en el tiempo.'],
+  'Trayectoria académica': ['Trayectoria académica', 'Suma, año a año, las citas de las publicaciones de cada año. Las publicaciones por año están en el gráfico de frecuencia anual.'],
   'Distribución': ['Distribución', 'Resume el perfil por cuartil de revista y tipo de documento.'],
   'Principales coautores(as)': ['Principales coautores(as)', 'Muestra las personas que más aparecen como coautoras en las publicaciones del perfil.'],
   'Publicaciones': ['Publicaciones', 'Lista las publicaciones del perfil; si hay DOI o enlace, puedes abrir el registro.'],
@@ -965,10 +967,13 @@ function llave(r) {
 }
 const unicas = rows => uniq(rows.map(llave)).length;
 // Formato numérico: enteros sin decimales, el resto con UNA cifra decimal.
+// Coma decimal en español y portugués, punto en inglés; sin separador de miles para que
+// las tablas (DataTables, con language.decimal) sigan ordenando bien estas columnas.
 const nf = v => {
   if (typeof v !== 'number' || !isFinite(v)) return v;
   const r = Math.round(v * 10) / 10;
-  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  if (Number.isInteger(r)) return String(r);
+  return S.lang === 'en' ? r.toFixed(1) : r.toFixed(1).replace('.', ',');
 };
 const fmt = v => nf(v);
 const fmtVal = (label, v) => {

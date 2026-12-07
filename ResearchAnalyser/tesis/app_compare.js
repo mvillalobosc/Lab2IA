@@ -12,7 +12,7 @@ const CMP_VARS = {
   AREA_APLICACION:   {label: "Áreas de aplicación",   get: r => { const v = cleanDomain(r.AREA_APLICACION);   return v ? [v] : []; }},
   AREA_SWEBOK:       {label: "Áreas del SWEBOK",       get: r => { const v = cleanDomain(r.AREA_SWEBOK);       return v ? [v] : []; }},
   KEYWORDS:          {label: "Palabras clave",         get: r => cmpKwTerms(r)},
-  PROGRAMA:          {label: "Programa",               get: r => programsOf(r)}
+  PROGRAMA:          {label: "Programa",               get: r => programsOf(r).map(shortProgram)}
 };
 
 function cmpKwTerms(row){
@@ -171,7 +171,7 @@ function renderCompare(){
     }
   ], plotLayout({
     margin:{t:16, r:16, b:46, l:200}, barmode:"overlay", showlegend:false,
-    xaxis:{title:"residuo estandarizado (A)", zeroline:true, zerolinecolor:C.gray, gridcolor:"#F0EAF3"},
+    xaxis:{title:"residuo estandarizado (A)", zeroline:true, zerolinecolor:C.gray, gridcolor:"#ECF0F2"},
     yaxis:{automargin:true, gridcolor:"rgba(0,0,0,0)"}
   }), plotConfig());
 

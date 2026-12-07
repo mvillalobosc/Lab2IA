@@ -245,7 +245,7 @@ function runChiCompare(){
   document.getElementById('ana_compare_summary').innerHTML = `
     <div class="mini-stat"><b>${chatEsc(labelA)}</b><span>${anaPubs(ra).length} pubs únicas</span></div>
     <div class="mini-stat"><b>${chatEsc(labelB)}</b><span>${anaPubs(rb).length} pubs únicas</span></div>
-    <div class="mini-stat"><b>χ²=${chi.toFixed(2)}</b><span>gl=${df} · p≈${p.toFixed(3)}</span></div>
+    <div class="mini-stat"><b>χ²=${chi.toLocaleString(S.lang === 'en' ? 'en-GB' : S.lang === 'pt' ? 'pt-BR' : 'es-CL', { minimumFractionDigits:2, maximumFractionDigits:2 })}</b><span>gl=${df} · p≈${p.toLocaleString(S.lang === 'en' ? 'en-GB' : S.lang === 'pt' ? 'pt-BR' : 'es-CL', { minimumFractionDigits:3, maximumFractionDigits:3 })}</span></div>
     <div class="mini-stat"><b>${ANA_FIELDS[field]?.label || field}</b><span>variable comparada</span></div>`;
   const legend = document.getElementById('ana_chi_legend');
   if (legend) legend.innerHTML = `
@@ -269,7 +269,7 @@ function runChiCompare(){
   ], Object.assign({}, PLAYOUT, {
     margin:{t:36,r:16,b:48,l:230},
     barmode:'overlay',
-    showlegend:true,
+    showlegend:false, // la leyenda va una sola vez, en el texto sobre el gráfico
     legend:{orientation:'h', y:1.12, x:0, font:{size:11, color:C.muted}},
     xaxis:{title:'residuo estandarizado para A', zeroline:true, zerolinecolor:C.muted, gridcolor:C.line},
     yaxis:{automargin:true}
@@ -282,7 +282,9 @@ function drawAnaTable(rows){
   if ($.fn.DataTable.isDataTable(sel)) $(sel).DataTable().destroy();
   $(sel).empty();
   if (!rows.length) return;
-  const cols = Object.keys(rows[0]).map(k => ({ title:k, data:k }));
+  const loc = S.lang === 'es' ? 'es-CL' : S.lang === 'pt' ? 'pt-BR' : 'en-GB';
+  // Los valores siguen siendo números (para ordenar); solo su presentación usa la coma o el punto del idioma.
+  const cols = Object.keys(rows[0]).map(k => ({ title:k, data:k, render:(d, type) => (type === 'display' && typeof d === 'number' && !Number.isInteger(d)) ? d.toLocaleString(loc, { maximumFractionDigits:2 }) : d }));
   $(sel).DataTable({ data:rows, columns:cols, dom:'Bfrtip',
     buttons:[{ extend:'csv', text:'↓ CSV', className:'dt-button', filename: () => nombreExport('tabla') }],
     pageLength:10, order:[[4,'desc']], language:dtLang(), scrollX:true });

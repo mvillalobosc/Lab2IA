@@ -50,7 +50,10 @@ function syncSlider(){
   const lo=+mn.min, hi=+mn.max, span=hi-lo||1;
   const a=(S.yMin-lo)/span*100, b=(S.yMax-lo)/span*100;
   const fill=document.getElementById('y_fill');
-  fill.style.left=a+'%'; fill.style.width=(b-a)+'%';
+  // El relleno va de centro a centro de los tiradores (20 px de ancho), no de borde a borde
+  fill.style.left='calc(10px + (100% - 20px) * '+(a/100)+')'; fill.style.width='calc((100% - 20px) * '+((b-a)/100)+')';
+  // Si los tiradores quedan juntos, arriba va el que todavía puede moverse hacia el centro
+  mn.style.zIndex=(S.yMin===S.yMax&&S.yMax>lo+span/2)?'3':'';
 }
 
 
@@ -322,7 +325,8 @@ function wire(){
     document.getElementById('filters_2').classList.toggle('open', !abierto);
   };
   const mn=document.getElementById('y_min'), mx=document.getElementById('y_max');
-  const onY=()=>{ let a=int0(mn.value), b=int0(mx.value); if(a>b)[a,b]=[b,a];
+  // Los dos tiradores comparten la barra: el de inicio no pasa al de término ni al revés
+  const onY=e=>{ let a=int0(mn.value), b=int0(mx.value); if(a>b){ if(e&&e.target===mn)a=b; else b=a; }
     S.yMin=a; S.yMax=b; mn.value=a; mx.value=b; syncSlider(); refreshAutor(); poblarFiltros2(); rebuild(true); };
   mn.oninput=mx.oninput=onY;
 

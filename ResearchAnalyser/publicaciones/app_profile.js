@@ -162,19 +162,24 @@ function plotPerfilTrayectoria(dv) {
   if (!years.length) { el.innerHTML = '<div class="empty">Sin datos temporales.</div>'; return; }
   const pubs = years.map(y => yc[y]);
   let acc = 0; const citAcc = years.map(y => (acc += cc[y]));
+  // Una sola escala: las publicaciones por año ya están en el gráfico de frecuencia anual de arriba,
+  // así que aquí va solo la suma de citas, sin un segundo eje que mezcle dos magnitudes.
+  const loc = S.lang === 'es' ? 'es-CL' : S.lang === 'pt' ? 'pt-BR' : 'en-GB';
   Plotly.newPlot('perfil_trayectoria', [
-    { type: 'bar', x: years, y: pubs, name: T('Publicaciones'), marker: { color: C.emerald }, yaxis: 'y', hovertemplate: '%{x}: %{y} pub.<extra></extra>' },
-    { type: 'scatter', mode: 'lines+markers', x: years, y: citAcc, name: T('Citas acumuladas'), line: { color: C.amber, width: 3 }, marker: { size: 7, color: C.amber }, yaxis: 'y2', hovertemplate: '%{x}: %{y} citas acum.<extra></extra>' }
+    { type: 'scatter', mode: 'lines+markers', x: years, y: citAcc, name: T('Citas acumuladas'), line: { color: C.emerald, width: 2.5, shape: 'linear' },
+      marker: { size: 9, color: C.emerald, line: { color: '#FFFFFF', width: 2 } }, cliponaxis: false,
+      customdata: years.map((y, i) => [pubs[i], cc[y]]),
+      hovertemplate: '<b>%{x}</b><br>' + T('Citas acumuladas') + ': %{y:,}<br>' + T('Publicaciones') + ': %{customdata[0]}<extra></extra>' }
   ], Object.assign({}, PLAYOUT, {
-    margin: { t: 16, r: 54, b: 44, l: 46 },
-    xaxis: { dtick: 1, tickangle: -45, gridcolor: 'rgba(0,0,0,0)' },
-    yaxis: { title: T('publicaciones'), gridcolor: C.line, zeroline: false },
-    yaxis2: { title: T('citas acumuladas'), overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', zeroline: false },
-    legend: { orientation: 'h', y: 1.14, x: 0, font: { size: 11 } }, bargap: 0.45
+    separators: loc === 'en-GB' ? '.,' : ',.',
+    margin: { t: 16, r: 24, b: 44, l: 56 },
+    xaxis: { dtick: years.length <= 14 ? 1 : undefined, tickangle: 0, gridcolor: 'rgba(0,0,0,0)', type: 'category' },
+    yaxis: { title: T('citas acumuladas'), gridcolor: C.line, zeroline: false, rangemode: 'tozero' },
+    showlegend: false
   }), PCFG);
 }
 
-/* ---------- E. Distribución cuartil + tipo (dos donas) ---------- */
+/* ---------- E. Distribución por cuartil y tipo (barras segmentadas) ---------- */
 function plotPerfilDist(dv) {
   const el = document.getElementById('perfil_dist'); if (!el) return;
   const arts = dv.filter(r => r.TIPO_DOCUMENTO === 'Article');
@@ -184,22 +189,21 @@ function plotPerfilDist(dv) {
   const nArt = dv.filter(r => r.TIPO_DOCUMENTO === 'Article').length;
   const nConf = dv.filter(r => r.TIPO_DOCUMENTO === 'Conference paper').length;
   const nOtr = dv.length - nArt - nConf;
-  Plotly.newPlot('perfil_dist', [
-    { type: 'pie', hole: 0.62, domain: { column: 0 }, name: T('Cuartil'),
-      labels: ['Q1', 'Q2', 'Q3', 'Q4', T('Sin Q')], values: [q.Q1, q.Q2, q.Q3, q.Q4, sinQ],
-      marker: { colors: ['#00A499', '#55b9b0', '#9bd3ce', '#c9e7e4', '#e4e7ea'] },
-      textinfo: 'label+value', textfont: { size: 11 }, sort: false, hoverinfo: 'label+value+percent' },
-    { type: 'pie', hole: 0.62, domain: { column: 1 }, name: T('Tipo'),
-      labels: [T('Revistas'), T('Conferencias'), T('Otros')], values: [nArt, nConf, nOtr],
-      marker: { colors: ['#00A499', '#EA7600', '#9aa0a6'] },
-      textinfo: 'label+value', textfont: { size: 11 }, sort: false, hoverinfo: 'label+value+percent' }
-  ], Object.assign({}, PLAYOUT, {
-    grid: { rows: 1, columns: 2 }, margin: { t: 30, r: 10, b: 10, l: 10 }, showlegend: false,
-    annotations: [
-      { text: T('CUARTIL'), x: 0.16, y: 1.08, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 10, color: C.muted } },
-      { text: T('TIPO'), x: 0.84, y: 1.08, xref: 'paper', yref: 'paper', showarrow: false, font: { size: 10, color: C.muted } }
-    ]
-  }), PCFG);
+  // Dos barras segmentadas en vez de dos donas: las proporciones se comparan mejor en una misma línea.
+  try { Plotly.purge(el); } catch (e) {}
+  const loc = S.lang === 'es' ? 'es-CL' : S.lang === 'pt' ? 'pt-BR' : 'en-GB';
+  const number = v => new Intl.NumberFormat(loc).format(v);
+  const percent = (v, d) => new Intl.NumberFormat(loc, { minimumFractionDigits: d ?? 1, maximumFractionDigits: d ?? 1 }).format(v) + '%';
+  const seg = (label, parts, keepZeros) => ResearchAcademicTools.segmented({ label, parts, number, percent, keepZeros, empty: T('Sin datos.') });
+  // Los cuartiles son un orden (Q1 mejor que Q4): una escala de turquesa de oscuro a claro.
+  el.innerHTML = '<div class="profile-dist">' +
+    '<div class="profile-dist-item"><h5>' + T('Cuartil') + ' <span>(' + T('artículos') + ')</span></h5>' + seg(T('Cuartil'), [
+      { name: 'Q1', value: q.Q1, color: '#00756D' }, { name: 'Q2', value: q.Q2, color: '#00A499' },
+      { name: 'Q3', value: q.Q3, color: '#7FCFC7', light: true }, { name: 'Q4', value: q.Q4, color: '#BFE7E3', light: true },
+      { name: T('Sin Q'), value: sinQ, color: '#DDE3E7', light: true }], true) + '</div>' +
+    '<div class="profile-dist-item"><h5>' + T('Tipo de documento') + '</h5>' + seg(T('Tipo de documento'), [
+      { name: T('Revistas'), value: nArt, color: '#00A499' }, { name: T('Actas'), value: nConf, color: '#E77500' },
+      { name: T('Otros'), value: nOtr, color: '#C9D1D6', light: true }]) + '</div></div>';
 }
 
 /* ---------- F. Revistas donde publica ---------- */

@@ -19,7 +19,6 @@ Esta carpeta guarda las librerías de terceros que usa [ResearchAnalyser](../../
 
 `images/` tiene los cinco íconos de Leaflet (`layers.png`, `layers-2x.png`, `marker-icon.png`, `marker-icon-2x.png` y `marker-shadow.png`) que piden `leaflet.css` y los marcadores por defecto de Leaflet. Las tipografías de Font Awesome que nombra `fa.min.css` están en `../webfonts/`.
 
-`../../shared/lib/` guarda una copia de esta carpeta (más `pako.min.js`) que ninguna página carga; lo explica [shared/](../../shared/).
 
 ## English
 
@@ -38,4 +37,3 @@ This folder holds the third-party libraries used by [ResearchAnalyser](../../REA
 
 `images/` holds the five Leaflet icons (`layers.png`, `layers-2x.png`, `marker-icon.png`, `marker-icon-2x.png` and `marker-shadow.png`) requested by `leaflet.css` and by Leaflet's default markers. The Font Awesome fonts named in `fa.min.css` are in `../webfonts/`.
 
-`../../shared/lib/` keeps a copy of this folder (plus `pako.min.js`) that no page loads; [shared/](../../shared/) explains it.

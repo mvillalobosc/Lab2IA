@@ -11,17 +11,17 @@ function currentProfileRows(){
 function renderProfileCard(rows){
   const selected = el("perf_academico").value;
   const total = rows.length;
-  const pre = countWhere(rows, r => valid(r.PREGRADO));
-  const pos = countWhere(rows, r => valid(r.POSGRADO));
+  const pre = countWhere(rows, esPregrado);
+  const pos = countWhere(rows, esPosgrado);
   const co = state.profileMode === "academico" ? countWhere(state.filtered, r => clean(r["PROFESOR COGUIA"]) === selected) : countWhere(rows, r => valid(r["PROFESOR COGUIA"]));
   const info = state.academics.find(a => clean(a.ACADEMICO) === selected);
   const isDept = state.profileMode === "departamento";
-  const img = isDept ? "IMG/logo2.png" : (info?.IMAGEN || "IMG/logo2.png");
-  const name = isDept ? "Departamento de Ingeniería Informática" : compactName(selected);
-  const mail = isDept ? "Trabajos de título del periodo activo" : clean(info?.CORREO || "Sin correo informado");
+  const img = isDept ? "../assets/logo2.png" : (info?.IMAGEN || "../assets/logo2.png");
+  const name = isDept ? prettyOrg(el("f_departamento").value) || tt("pcard.dept", "Departamento de Ingeniería Informática") : compactName(selected);
+  const mail = isDept ? tt("pcard.deptSub", "Trabajos de título del periodo activo") : clean(info?.CORREO || tt("pcard.noMail", "Sin correo informado"));
 
   el("profile_card").innerHTML = `
-    <img class="profile-avatar" src="${img}" alt="${name}" onerror="this.src='IMG/logo2.png'">
+    <img class="profile-avatar${isDept ? " is-logo" : ""}" src="${img}" alt="${name}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../assets/logo2.png';this.classList.add('is-logo')">
     <div class="profile-name">${name}</div>
     <div class="profile-mail">${mail}</div>
     <div class="profile-stats">
@@ -33,26 +33,37 @@ function renderProfileCard(rows){
   `;
 }
 
+/* Muestra la tarjeta Guía / co-guía solo con un académico elegido. En modo Departamento Programas usa todo
+   el ancho. Se llama antes de dibujar Programas; si el ancho de la fila cambia, los gráficos se ajustan. */
+function guideCardLayout(){
+  const box = el("perfil_guia_coguia"); if(!box) return false;
+  const card = box.closest(".viz"), grid = card ? card.parentElement : null;
+  const show = state.profileMode === "academico" && !!el("perf_academico").value;
+  const changed = !!card && card.hidden === show;
+  if(card) card.hidden = !show;
+  if(grid) grid.classList.toggle("is-single", !show);
+  if(changed && grid) requestAnimationFrame(() => grid.querySelectorAll(".js-plotly-plot").forEach(p => { try { Plotly.Plots.resize(p); } catch(e){} }));
+  return show;
+}
+
 function renderGuidePie(){
   const selected = el("perf_academico").value;
-  if(state.profileMode !== "academico" || !selected){
-    Plotly.react("perfil_guia_coguia", [], plotLayout({
-      annotations: [{text:"Elige un académico(a) para ver guía/co-guía", showarrow:false, x:.5, y:.5, xref:"paper", yref:"paper", xanchor:"center", font:{size:15, color:C.gray}}],
-      xaxis:{visible:false}, yaxis:{visible:false}
-    }), plotConfig());
-    return;
-  }
+  const box = el("perfil_guia_coguia"); if(!box) return;
+  const show = guideCardLayout();
+  try { Plotly.purge(box); } catch(e){}
+  box.style.height = "auto";
+  if(!show){ box.innerHTML = ""; return; }
   const guia = countWhere(state.filtered, r => clean(r["PROFESOR GUIA"]) === selected);
   const co = countWhere(state.filtered, r => clean(r["PROFESOR COGUIA"]) === selected);
-  Plotly.react("perfil_guia_coguia", [{
-    type: "pie",
-    labels: ["Guía", "Co-guía"],
-    values: [guia, co],
-    hole: .55,
-    marker: {colors: [C.purple, C.orange]},
-    textinfo: "label+percent",
-    hovertemplate: "%{label}<br>%{value} trabajos<extra></extra>"
-  }], plotLayout({margin:{l:10,r:10,t:10,b:10}, showlegend:false}), plotConfig());
+  // Barra segmentada en vez de dona: dos partes de un mismo total, con sus cantidades en la leyenda.
+  box.innerHTML = ResearchAcademicTools.segmented({
+    label: tt("perfiles.gcTitle", "Guía / co-guía"),
+    parts: [{name: tt("gc.asGuide", "Como guía"), value: guia, color: "#E77500"}, {name: tt("gc.asCoguide", "Como co-guía"), value: co, color: "#00A499"}],
+    number: fmt,
+    percent: (v, d) => v.toLocaleString(numLocale(), {minimumFractionDigits: d ?? 1, maximumFractionDigits: d ?? 1}) + "%",
+    keepZeros: true,
+    empty: tt("card.sub.noData", "Sin datos")
+  });
 }
 
 function renderSankey(rows){
@@ -63,7 +74,7 @@ function renderSankey(rows){
     const apl = cleanDomain(row.AREA_APLICACION) || "Sin aplicación";
     type.set(esp, "esp"); type.set(apl, "apl");
     // Una tesis puede pertenecer a varios programas (pregrado y posgrado): un flujo por cada uno.
-    programsOf(row).forEach(p => {
+    programsOf(row).map(shortProgram).forEach(p => {
       type.set(p, "prog");
       const k = `${p}|||${esp}`;
       links.set(k, (links.get(k) || 0) + 1);
@@ -240,7 +251,8 @@ function renderProfile(){
   const rows = currentProfileRows();
   renderProfileCard(rows);
   renderAnnualChart("perfil_anios", rows);
-  renderBar("perfil_programas", rows, programsOf, "h", 10, shortProgram);
+  guideCardLayout();
+  renderBar("perfil_programas", rows, programsOf, "h", 10, shortProgram, programName);
   renderGuidePie();
   renderSankey(rows);
   renderNetwork(state.profileMode === "academico" ? state.filtered.filter(r => clean(r["PROFESOR GUIA"]) === el("perf_academico").value || clean(r["PROFESOR COGUIA"]) === el("perf_academico").value) : state.filtered);

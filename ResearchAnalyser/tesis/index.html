@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ResearchAnalyser · Tesis y memorias · USACH</title>
-  <link rel="icon" href="IMG/logo2.png" type="image/png">
+  <link rel="icon" href="../assets/logo2.png" type="image/png">
   <link rel="stylesheet" href="../publicaciones/lib/fa.min.css">
   <link rel="stylesheet" href="../publicaciones/lib/datatables.min.css">
-  <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="../publicaciones/interface.css?v=20261011-usach"><link rel="stylesheet" href="interface.css?v=20261011-usach"><link rel="stylesheet" href="../shared/institutional.css?v=20261011-usach"><link rel="stylesheet" href="../shared/academic-tools.css?v=20261011-comparaciones"><link rel="stylesheet" href="../shared/theme.css?v=20261012-asistente"></head>
+  <link rel="stylesheet" href="styles.css?v=20261207">
+<link rel="stylesheet" href="../publicaciones/interface.css?v=20261207"><link rel="stylesheet" href="interface.css?v=20261011-usach"><link rel="stylesheet" href="../institutional.css?v=20261011-usach"><link rel="stylesheet" href="../academic-tools.css?v=20261011-comparaciones"><link rel="stylesheet" href="../theme.css?v=20261207f"></head>
 <body data-module="tesis">
   <div id="overlay" class="overlay">
     <div class="ov-card">
@@ -29,7 +29,7 @@
 
   <header class="masthead"><div class="brand-row">
         <div class="brand-left">
-          <img src="IMG/logo.png" class="brand-logo" alt="USACH · DIINF">
+          <img src="../assets/logo.png" class="brand-logo" alt="USACH · DIINF">
           <div class="brand-rule"></div>
           <div class="brand-titles">
             <div class="brand-kicker" data-i18n="brand.kicker">Universidad de Santiago de Chile</div>
@@ -37,7 +37,7 @@
             <div class="brand-sub" data-i18n="ui.moduleTheses">Tesis y memorias</div>
           </div>
         </div>
-        <div class="brand-actions"><nav class="module-switcher" aria-label="Módulos"><a href="../publicaciones/index.html#resumen" class="module-pill module-publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Publicaciones</a><a href="../tesis/index.html#resumen" aria-current="page" class="module-pill module-theses"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="ui.moduleTheses">Tesis y memorias</span></a></nav>
+        <div class="brand-actions"><nav class="module-switcher" aria-label="Módulos"><a href="../publicaciones/index.html#resumen" class="module-pill module-publications"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span data-i18n="ui.modulePublications">Publicaciones</span></a><a href="../tesis/index.html#resumen" aria-current="page" class="module-pill module-theses"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="ui.moduleTheses">Tesis y memorias</span></a></nav>
           
           <div class="lang-switch" id="lang_switch" aria-label="Idioma">
             <button type="button" data-lang="es" class="on"><span class="flag flag-cl"></span><span>ESP</span></button>
@@ -45,11 +45,11 @@
             <button type="button" data-lang="en"><span class="flag flag-en"></span><span>ENG</span></button>
           </div>
           
-        <button class="btn btn-ghost" type="button" id="assistant_link"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="ui.assistant">Asistente</span></button><button class="icon-btn" type="button" id="directory_open" aria-label="Todas las herramientas"><i class="fa-solid fa-compass" aria-hidden="true"></i></button></div>
-      </div></header><div class="workspace-shell"><aside class="workspace-sidebar"><a class="module-home" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-i18n="ui.allModules">Módulos y herramientas</span></a><div class="nav-caption" data-i18n="ui.training">Formación e investigación</div><nav id="main_nav" aria-label="Navegación principal"><button type="button" class="nav-link" data-route="resumen"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span data-i18n="ui.summary">Resumen</span></button><button type="button" class="nav-link" data-route="registros"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="ui.records">Tesis y memorias</span></button><button type="button" class="nav-link" data-route="perfiles"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="ui.people">Académicos y unidad</span></button><button type="button" class="nav-link" data-tool-route="analisis" data-tool-view="comparison"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span data-i18n="ui.compareAcademics">Comparar académicos</span></button><button type="button" class="nav-link" data-tool-route="analisis" data-tool-view="domain"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span data-i18n="ui.areaAccess">Áreas y evolución</span></button><button type="button" class="nav-link" data-route="analisis"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="ui.analysis">Análisis</span></button><button type="button" class="nav-link" data-route="informes"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="ui.reports">Informes</span></button></nav><div class="sidebar-bottom"><button class="nav-link" type="button" id="directory_side"><i class="fa-solid fa-compass" aria-hidden="true"></i><span data-i18n="ui.allTools">Todas las herramientas</span></button><button class="nav-link" type="button" onclick="descargarBaseDatos()"><i class="fa-solid fa-database" aria-hidden="true"></i><span data-i18n="ui.fullData">Base completa</span></button></div></aside><div class="workspace-area"><div class="context-bar"><div class="context-copy"><span class="context-label" data-i18n="ui.currentScope">Consulta activa</span><div id="scope_chips" aria-live="polite"></div></div><button class="btn btn-ghost" type="button" id="scope_open"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span data-i18n="ui.editFilters">Cambiar filtros</span></button></div><main class="workspace-content"><nav id="analysis_nav" class="subnav" aria-label="Herramientas de análisis" hidden><button type="button" class="subnav-button" data-analysis-view="indicators" data-i18n="tab.indicators">Indicadores</button><button type="button" class="subnav-button" data-analysis-view="insights" data-i18n="ui.insights">Hallazgos</button><button type="button" class="subnav-button" data-analysis-view="comparison" data-i18n="ui.comparison">Comparaciones</button><button type="button" class="subnav-button" data-analysis-view="domain" data-i18n="ui.areas">Áreas</button><button type="button" class="subnav-button" data-analysis-view="opportunities" data-i18n="ui.collaborationSearch">Colaboración y búsqueda</button></nav>
+        <button class="btn btn-ghost" type="button" id="assistant_link"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="ui.assistant">Asistente</span></button></div>
+      </div></header><div class="workspace-shell"><aside class="workspace-sidebar"><a class="module-home" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-i18n="ui.allModules">Módulos y herramientas</span></a><div class="nav-caption" data-i18n="ui.training">Formación e investigación</div><nav id="main_nav" aria-label="Navegación principal"><button type="button" class="nav-link" data-route="resumen"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span data-i18n="ui.summary">Resumen</span></button><button type="button" class="nav-link" data-route="registros"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="ui.records">Tesis y memorias</span></button><button type="button" class="nav-link" data-route="perfiles"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="ui.people">Académicos y unidad</span></button><button type="button" class="nav-link" data-tool-route="analisis" data-tool-view="comparison"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span data-i18n="ui.compareAcademics">Comparar académicos</span></button><button type="button" class="nav-link" data-tool-route="analisis" data-tool-view="domain"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span data-i18n="ui.areaAccess">Áreas y evolución</span></button><button type="button" class="nav-link" data-route="analisis"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="ui.analysis">Análisis</span></button><button type="button" class="nav-link" data-route="informes"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="ui.reports">Informes</span></button></nav><div class="sidebar-bottom"><button class="nav-link" type="button" id="directory_side"><i class="fa-solid fa-compass" aria-hidden="true"></i><span data-i18n="ui.allTools">Todas las herramientas</span></button><button class="nav-link" type="button" onclick="descargarBaseDatos()"><i class="fa-solid fa-database" aria-hidden="true"></i><span data-i18n="ui.fullData">Base completa</span></button></div></aside><div class="workspace-area"><div class="context-bar"><div class="context-copy"><span class="context-label" data-i18n="ui.currentScope">Consulta activa</span><div id="scope_chips" aria-live="polite"></div></div><button class="btn btn-ghost" type="button" id="scope_open"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span data-i18n="ui.editFilters">Cambiar filtros</span></button></div><main class="workspace-content"><nav id="analysis_nav" class="subnav" aria-label="Herramientas de análisis" hidden><button type="button" class="subnav-button" data-analysis-view="indicators" data-i18n="tab.indicators">Indicadores</button><button type="button" class="subnav-button" data-analysis-view="insights" data-i18n="ui.insights">Hallazgos</button><button type="button" class="subnav-button" data-analysis-view="opportunities" data-i18n="ui.collaborationSearch">Colaboración y búsqueda</button></nav>
     <section id="p-resumen" class="panel active">
       <div class="panel-head overview-topline">
-        <div><span class="overview-breadcrumb" data-i18n="ui.training">Formación e investigación</span><span class="overview-breadcrumb-divider" aria-hidden="true">/</span><span class="overview-breadcrumb-current" data-i18n="ui.summary">Resumen</span></div>
+        <div><h2 class="panel-title" data-i18n="ui.summary">Resumen</h2><p class="panel-desc" data-i18n="ui.summaryLead">Trabajos de título, programas y áreas de la consulta activa.</p></div>
         <div class="export-group">
           <button class="btn btn-primary" onclick="exportarInforme(&#x27;Resumen&#x27;)"><i class="fa-solid fa-file-lines"></i> <span data-i18n="report.html">Reporte HTML</span></button>
           <button class="btn btn-ghost" onclick="exportarInformeCSV(&#x27;Resumen&#x27;)"><i class="fa-solid fa-file-csv"></i> CSV</button>
@@ -146,7 +146,7 @@
           <div id="perfil_programas" class="plot"></div>
         </div>
         <div class="viz">
-          <div class="viz-head"><h4 data-i18n="perfiles.gcTitle">Guía / co-guía</h4><span class="hint" data-i18n="perfiles.gcHint">solo cuando se elige académico(a)</span></div>
+          <div class="viz-head"><h4 data-i18n="perfiles.gcTitle">Guía / co-guía</h4><span class="hint" data-i18n="perfiles.gcHint">trabajos según su rol</span></div>
           <div id="perfil_guia_coguia" class="plot"></div>
         </div>
       </div>
@@ -242,7 +242,7 @@
       <div class="chat-shell">
         <aside class="chat-side">
           <div class="chat-illo">
-            
+            <img class="chat-leo" src="../assets/leo.webp" alt="" width="640" height="480">
             <div>
               <b data-i18n="chat.advisor">Asistente de memorias</b>
               <span data-i18n="chat.leoDesc">Pregunta por académicos(as), áreas, temas, co-guías o años.</span>
@@ -303,8 +303,7 @@
       </div>
     </section>
 
-  <section id="p-registros" class="panel"><div class="panel-head"><div><div class="panel-kicker" data-i18n="ui.catalogueKicker">Colección académica</div><h2 class="panel-title" data-i18n="ui.records">Tesis y memorias</h2><p class="panel-desc" data-i18n="ui.catalogueDesc">Encuentra un trabajo por título, estudiante, guía, resumen o área. Abre su ficha para consultar todos los campos.</p></div><div class="export-group"><button class="btn btn-ghost" id="catalogue_csv" type="button"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV</button></div></div><label class="catalogue-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only" data-i18n="ui.searchRecords">Buscar trabajos</span><input type="search" id="catalogue_search" autocomplete="off" data-i18n-placeholder="ui.searchPlaceholder" placeholder="Título, estudiante, guía, tema…"></label><div class="catalogue-toolbar" id="catalogue_filters"><div class="control"><label for="catalogue_program" data-i18n="ui.program">Programa</label><select id="catalogue_program"></select></div><div class="control"><label for="catalogue_years" data-i18n="ui.yearScope">Año del trabajo</label><select id="catalogue_years"><option value="period" data-i18n="ui.activePeriod">Periodo activo</option><option value="undated" data-i18n="ui.undated">Sin año registrado</option><option value="all" data-i18n="ui.withUndated">Periodo activo + sin año</option></select></div><div class="control"><label for="catalogue_sort" data-i18n="ui.sort">Orden</label><select id="catalogue_sort"><option value="recent" data-i18n="ui.recent">Más recientes</option><option value="old" data-i18n="ui.oldest">Más antiguos</option><option value="title" data-i18n="ui.byTitle">Por título</option></select></div><div class="control"><label data-i18n="ui.view">Vista</label><div id="catalogue_view" class="seg"><button type="button" class="on" data-cat-view="list" data-i18n="ui.list">Listado</button><button type="button" data-cat-view="table" data-i18n="ui.table">Tabla</button></div></div></div><div id="catalogue_status" class="catalogue-status" aria-live="polite"></div><div id="catalogue_list" class="catalogue-papers thesis-catalogue"></div><div class="catalogue-table-wrap table-scroll" id="catalogue_table_wrap" hidden><table id="catalogue_table" class="detail-table"></table></div><div id="catalogue_pager" class="catalogue-pager"></div></section><section id="p-informes" class="panel"><div class="panel-head"><div><div class="panel-kicker" data-i18n="ui.export">Exportación</div><h2 class="panel-title" data-i18n="ui.reports">Informes</h2><p class="panel-desc" data-i18n="ui.reportDesc">Genera los informes originales con la consulta y el perfil activos.</p></div></div><div class="card report-builder"><div id="report_context" class="report-context"></div><div class="control"><label for="report_kind" data-i18n="ui.reportKind">Contenido del informe</label><select id="report_kind"><option value="Resumen" data-i18n="tab.summary">Resumen</option><option value="Indicadores" data-i18n="tab.indicators">Indicadores</option><option value="Perfiles" data-i18n="tab.profiles">Perfiles</option><option value="Analítica" data-i18n="tab.analytics">Analítica</option><option value="Dominio" data-i18n="tab.domain">Dominio</option></select></div><div class="report-options"><div><h3 data-i18n="ui.reportHTML">Informe para compartir</h3><p data-i18n="ui.reportHTMLDesc">Documento HTML con las tablas y el detalle del análisis seleccionado.</p><button id="report_html" type="button" class="btn btn-primary"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> HTML</button></div><div><h3 data-i18n="ui.reportCSV">Datos para analizar</h3><p data-i18n="ui.reportCSVDesc">Descarga el CSV original de la vista seleccionada.</p><button id="report_csv" type="button" class="btn btn-ghost"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV</button></div></div></div></section><footer class="foot">
-    <div class="dl-link" id="dl_base"><i class="fa-solid fa-file-csv"></i> <span data-i18n="footer.download">Descargar base de datos (CSV)</span></div>
+  <section id="p-registros" class="panel"><div class="panel-head"><div><div class="panel-kicker" data-i18n="ui.catalogueKicker">Colección académica</div><h2 class="panel-title" data-i18n="ui.records">Tesis y memorias</h2><p class="panel-desc" data-i18n="ui.catalogueDesc">Encuentra un trabajo por título, estudiante, guía, resumen o área. Abre su ficha para consultar todos los campos.</p></div><div class="export-group"><button class="btn btn-ghost" id="catalogue_csv" type="button"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV</button></div></div><label class="catalogue-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only" data-i18n="ui.searchRecords">Buscar trabajos</span><input type="search" id="catalogue_search" autocomplete="off" data-i18n-placeholder="ui.searchPlaceholder" placeholder="Título, estudiante, guía, tema…"></label><div class="catalogue-toolbar" id="catalogue_filters"><div class="control"><label for="catalogue_years" data-i18n="ui.yearScope">Año del trabajo</label><select id="catalogue_years"><option value="period" data-i18n="ui.activePeriod">Periodo activo</option><option value="undated" data-i18n="ui.undated">Sin año registrado</option><option value="all" data-i18n="ui.withUndated">Periodo activo + sin año</option></select></div><div class="control"><label for="catalogue_sort" data-i18n="ui.sort">Orden</label><select id="catalogue_sort"><option value="recent" data-i18n="ui.recent">Más recientes</option><option value="old" data-i18n="ui.oldest">Más antiguos</option><option value="title" data-i18n="ui.byTitle">Por título</option></select></div><div class="control"><label data-i18n="ui.view">Vista</label><div id="catalogue_view" class="seg"><button type="button" class="on" data-cat-view="list" data-i18n="ui.list">Listado</button><button type="button" data-cat-view="table" data-i18n="ui.table">Tabla</button></div></div></div><div id="catalogue_status" class="catalogue-status" aria-live="polite"></div><div id="catalogue_list" class="catalogue-papers thesis-catalogue"></div><div class="catalogue-table-wrap table-scroll" id="catalogue_table_wrap" hidden><table id="catalogue_table" class="detail-table"></table></div><div id="catalogue_pager" class="catalogue-pager"></div></section><section id="p-informes" class="panel"><div class="panel-head"><div><div class="panel-kicker" data-i18n="ui.export">Exportación</div><h2 class="panel-title" data-i18n="ui.reports">Informes</h2><p class="panel-desc" data-i18n="ui.reportDesc">Genera los informes originales con la consulta y el perfil activos.</p></div></div><div class="card report-builder"><div id="report_context" class="report-context"></div><div class="control"><label for="report_kind" data-i18n="ui.reportKind">Contenido del informe</label><select id="report_kind"><option value="Resumen" data-i18n="tab.summary">Resumen</option><option value="Indicadores" data-i18n="tab.indicators">Indicadores</option><option value="Perfiles" data-i18n="tab.profiles">Perfiles</option><option value="Analítica" data-i18n="tab.analytics">Analítica</option><option value="Dominio" data-i18n="tab.domain">Dominio</option></select></div><div class="report-options"><div><h3 data-i18n="ui.reportHTML">Informe para compartir</h3><p data-i18n="ui.reportHTMLDesc">Documento HTML con las tablas y el detalle del análisis seleccionado.</p><button id="report_html" type="button" class="btn btn-primary"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> HTML</button></div><div><h3 data-i18n="ui.reportCSV">Datos para analizar</h3><p data-i18n="ui.reportCSVDesc">Descarga el CSV original de la vista seleccionada.</p><button id="report_csv" type="button" class="btn btn-ghost"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> CSV</button></div></div></div></section><footer class="foot">
     <div class="foot-meta" data-i18n="footer.meta">Trabajos de título 2015–2025 · Universidad de Santiago de Chile · Departamento de Ingeniería Informática · versión v2 - Base de datos actualizada hasta 01 de julio de 2026</div>
     <div class="foot-ref" data-i18n="footer.credits">Desarrollado por Manuel Villalobos-Cid y Valentina Cares Cárdenas · DIINF · USACH</div>
   </footer></main></div></div>
@@ -319,17 +318,17 @@
   <script src="../publicaciones/lib/vis-network.min.js"></script>
   <script src="data/data.js"></script>
   <script src="app_clave.js"></script>
-<script src="app.js"></script>
-  <script src="app_profile.js"></script>
-  <script src="app_views.js"></script>
-  <script src="app_report.js"></script>
-  <script src="app_init.js"></script>
+<script src="app.js?v=20261207f"></script>
+  <script src="app_profile.js?v=20261207e"></script>
+  <script src="app_views.js?v=20261207e"></script>
+  <script src="app_report.js?v=20261207e"></script>
+  <script src="app_init.js?v=20261207d"></script>
   <script src="app_wordcloud.js"></script>
-  <script src="app_compare.js"></script>
-  <script src="app_analytics.js"></script>
-  <script src="../shared/asistente.js?v=20261012"></script>
-  <script src="app_chat.js?v=20261012"></script>
-  <script src="app_i18n.js"></script>
+  <script src="app_compare.js?v=20261207e"></script>
+  <script src="app_analytics.js?v=20261207e"></script>
+  <script src="../asistente.js?v=20261012"></script>
+  <script src="app_chat.js?v=20261207e"></script>
+  <script src="app_i18n.js?v=20261207e"></script>
 <nav class="tabs" id="tabs" hidden>
         <button data-tab="resumen" class="active"><i class="fa-solid fa-chart-pie ti"></i><span data-i18n="tab.summary">Resumen</span></button>
         <button data-tab="indicadores"><i class="fa-solid fa-list-ol ti"></i><span data-i18n="tab.indicators">Indicadores</span></button>
@@ -347,6 +346,10 @@
           <div class="sel"><select id="f_departamento"></select></div>
         </div>
         <div class="field">
+          <label for="f_tipo" data-i18n="filter.type">Tipo de trabajo</label>
+          <div class="sel"><select id="f_tipo"><option value="">Todos los trabajos</option></select></div>
+        </div>
+        <div class="field">
           <label for="f_enlace" data-i18n="filter.link">Enlace al repositorio</label>
           <div class="sel"><select id="f_enlace">
             <option value="" data-i18n="filter.link.all">Todas</option>
@@ -361,11 +364,11 @@
             <div class="range-stack">
               <div class="range-track"></div>
               <div class="range-fill" id="y_fill"></div>
-              <input type="range" id="y_min" min="2015" max="2025" value="2015">
-              <input type="range" id="y_max" min="2015" max="2025" value="2025">
+              <input type="range" id="y_min" min="2015" max="2025" value="2015" aria-label="Desde">
+              <input type="range" id="y_max" min="2015" max="2025" value="2025" aria-label="Hasta">
             </div>
             <span class="ychip" id="y_hi">2025</span>
           </div>
         </div>
-      </div><div class="dialog-actions"><button class="btn btn-ghost" type="button" id="scope_reset" data-i18n="ui.fullPeriod">Todo el periodo</button><button class="btn btn-primary" type="button" data-close="scope_dialog" data-i18n="ui.done">Listo</button></div></dialog><dialog class="tools-dialog" id="tools_dialog" aria-labelledby="tools_title"><div class="dialog-heading"><h2 id="tools_title" data-i18n="ui.allTools">Todas las herramientas</h2><button class="icon-btn" type="button" data-close="tools_dialog" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div id="tools_directory" class="tools-directory"></div></dialog><dialog class="publication-dialog" id="thesis_dialog" aria-labelledby="thesis_title"><div class="dialog-heading"><div><div class="panel-kicker" data-i18n="ui.recordDetail">Ficha del trabajo</div><h2 id="thesis_title"></h2></div><button class="icon-btn" type="button" data-close="thesis_dialog" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div id="thesis_detail"></div></dialog><script src="../shared/institutional.js?v=20261011-usach"></script><script src="../shared/theme.js?v=20261011-atlas"></script><script src="../shared/academic-tools.js?v=20261011-comparaciones"></script><script src="interface.js?v=20261011-comparaciones"></script></body>
+      </div><div class="dialog-actions"><button class="btn btn-ghost" type="button" id="scope_reset" data-i18n="ui.fullPeriod">Todo el periodo</button><button class="btn btn-primary" type="button" data-close="scope_dialog" data-i18n="ui.done">Listo</button></div></dialog><dialog class="tools-dialog" id="tools_dialog" aria-labelledby="tools_title"><div class="dialog-heading"><h2 id="tools_title" data-i18n="ui.allTools">Todas las herramientas</h2><button class="icon-btn" type="button" data-close="tools_dialog" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div id="tools_directory" class="tools-directory"></div></dialog><dialog class="publication-dialog" id="thesis_dialog" aria-labelledby="thesis_title"><div class="dialog-heading"><div><div class="panel-kicker" data-i18n="ui.recordDetail">Ficha del trabajo</div><h2 id="thesis_title"></h2></div><button class="icon-btn" type="button" data-close="thesis_dialog" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><div id="thesis_detail"></div></dialog><script src="../institutional.js?v=20261011-usach"></script><script src="../theme.js?v=20261207"></script><script src="../academic-tools.js?v=20261207c"></script><script src="interface.js?v=20261207f"></script></body>
 </html>

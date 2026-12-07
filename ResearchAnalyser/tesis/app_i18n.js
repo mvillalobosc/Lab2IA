@@ -21,6 +21,8 @@ const I18N = {
     "filter.link.all": "Todas",
     "filter.link.yes": "Solo con enlace",
     "filter.link.no": "Solo sin enlace",
+    "filter.type": "Tipo de trabajo", "filter.type.all": "Todos los trabajos", "filter.type.preGroup": "Pregrado", "filter.type.posGroup": "Posgrado",
+    "filter.type.pre": "Todo el pregrado", "filter.type.pos": "Todo el posgrado", "filter.from": "Desde", "filter.to": "Hasta",
     "card.link": "En el repositorio",
     "brand.kicker": "Universidad de Santiago de Chile",
     "brand.title": "Analizador de Memorias DIINF",
@@ -41,7 +43,7 @@ const I18N = {
     "control.selection": "Selección", "control.academic": "Académico(a)",
     "perfiles.annualTitle": "Frecuencia anual", "perfiles.annualHint": "trabajos del perfil activo",
     "perfiles.programsTitle": "Programas", "perfiles.programsHint": "distribución por carrera o posgrado",
-    "perfiles.gcTitle": "Guía / co-guía", "perfiles.gcHint": "solo cuando se elige académico(a)",
+    "perfiles.gcTitle": "Guía / co-guía", "perfiles.gcHint": "trabajos según su rol",
     "perfiles.sankeyTitle": "Flujo programa → especialidad → aplicación", "perfiles.sankeyHint": "Sankey con filtros actuales",
     "perfiles.netTitle": "Relaciones guía/co-guía", "perfiles.netHint": "clic en un nodo o enlace para ver la frecuencia · arrastra los nodos",
     "perfiles.kwTitle": "Nube de palabras clave", "perfiles.kwHint": "tamaño según frecuencia en títulos y keywords",
@@ -73,13 +75,16 @@ const I18N = {
     "col.pre": "Pregrado", "col.pos": "Posgrado", "col.areas": "Áreas",
     "card.works": "Trabajos de título", "card.pre": "Pregrado", "card.pos": "Posgrado", "card.coguia": "Con co-guía",
     "card.topYear": "Año más activo", "card.topGuide": "Guía con más trabajos", "card.topArea": "Área dominante",
-    "pstat.guided": "Guiadas", "pstat.coguia": "Co-guías", "pstat.pre": "Pregrado", "pstat.pos": "Posgrado"
+    "pstat.guided": "Guiadas", "pstat.coguia": "Co-guías", "pstat.pre": "Pregrado", "pstat.pos": "Posgrado",
+    "gc.asGuide": "Como guía", "gc.asCoguide": "Como co-guía", "pcard.dept": "Departamento de Ingeniería Informática", "pcard.deptSub": "Trabajos de título del periodo activo", "pcard.noMail": "Sin correo informado"
   },
   pt: {
     "filter.link": "Link do repositório",
     "filter.link.all": "Todas",
     "filter.link.yes": "Somente com link",
     "filter.link.no": "Somente sem link",
+    "filter.type": "Tipo de trabalho", "filter.type.all": "Todos os trabalhos", "filter.type.preGroup": "Graduação", "filter.type.posGroup": "Pós-graduação",
+    "filter.type.pre": "Toda a graduação", "filter.type.pos": "Toda a pós-graduação", "filter.from": "De", "filter.to": "Até",
     "card.link": "No repositório",
     "brand.kicker": "Universidade de Santiago do Chile",
     "brand.title": "Analisador de Trabalhos DIINF",
@@ -100,7 +105,7 @@ const I18N = {
     "control.selection": "Seleção", "control.academic": "Acadêmico(a)",
     "perfiles.annualTitle": "Frequência anual", "perfiles.annualHint": "trabalhos do perfil ativo",
     "perfiles.programsTitle": "Programas", "perfiles.programsHint": "distribuição por curso ou pós-graduação",
-    "perfiles.gcTitle": "Orientação / co-orientação", "perfiles.gcHint": "apenas quando se escolhe acadêmico(a)",
+    "perfiles.gcTitle": "Orientação / co-orientação", "perfiles.gcHint": "trabalhos segundo o papel",
     "perfiles.sankeyTitle": "Fluxo programa → especialidade → aplicação", "perfiles.sankeyHint": "Sankey do filtro ativo",
     "perfiles.netTitle": "Relações orientador/co-orientador", "perfiles.netHint": "clique em um nó ou aresta para ver a frequência · arraste os nós",
     "perfiles.kwTitle": "Nuvem de palavras-chave", "perfiles.kwHint": "tamanho conforme frequência em títulos e keywords",
@@ -132,13 +137,16 @@ const I18N = {
     "col.pre": "Graduação", "col.pos": "Pós-graduação", "col.areas": "Áreas",
     "card.works": "Trabalhos de conclusão", "card.pre": "Graduação", "card.pos": "Pós-graduação", "card.coguia": "Com co-orientação",
     "card.topYear": "Ano mais ativo", "card.topGuide": "Orientador com mais trabalhos", "card.topArea": "Área dominante",
-    "pstat.guided": "Orientadas", "pstat.coguia": "Co-orientações", "pstat.pre": "Graduação", "pstat.pos": "Pós-graduação"
+    "pstat.guided": "Orientadas", "pstat.coguia": "Co-orientações", "pstat.pre": "Graduação", "pstat.pos": "Pós-graduação",
+    "gc.asGuide": "Como orientador(a)", "gc.asCoguide": "Como coorientador(a)", "pcard.dept": "Departamento de Engenharia Informática", "pcard.deptSub": "Trabalhos de conclusão do período ativo", "pcard.noMail": "Sem e-mail informado"
   },
   en: {
     "filter.link": "Repository link",
     "filter.link.all": "All",
     "filter.link.yes": "With link only",
     "filter.link.no": "Without link only",
+    "filter.type": "Type of work", "filter.type.all": "All works", "filter.type.preGroup": "Undergraduate", "filter.type.posGroup": "Graduate",
+    "filter.type.pre": "All undergraduate", "filter.type.pos": "All graduate", "filter.from": "From", "filter.to": "To",
     "card.link": "In the repository",
     "brand.kicker": "University of Santiago, Chile",
     "brand.title": "DIINF Theses Analyzer",
@@ -159,7 +167,7 @@ const I18N = {
     "control.selection": "Selection", "control.academic": "Academic",
     "perfiles.annualTitle": "Annual frequency", "perfiles.annualHint": "works of the active profile",
     "perfiles.programsTitle": "Programs", "perfiles.programsHint": "distribution by degree or graduate program",
-    "perfiles.gcTitle": "Advisor / co-advisor", "perfiles.gcHint": "only when an academic is selected",
+    "perfiles.gcTitle": "Advisor / co-advisor", "perfiles.gcHint": "projects by role",
     "perfiles.sankeyTitle": "Flow program → specialty → application", "perfiles.sankeyHint": "Sankey of the active filter",
     "perfiles.netTitle": "Advisor/co-advisor relationships", "perfiles.netHint": "click a node or edge to see the frequency · drag the nodes",
     "perfiles.kwTitle": "Keyword cloud", "perfiles.kwHint": "size by frequency in titles and keywords",
@@ -191,7 +199,8 @@ const I18N = {
     "col.pre": "Undergraduate", "col.pos": "Graduate", "col.areas": "Areas",
     "card.works": "Final projects", "card.pre": "Undergraduate", "card.pos": "Graduate", "card.coguia": "With co-advisor",
     "card.topYear": "Most active year", "card.topGuide": "Advisor with most works", "card.topArea": "Dominant area",
-    "pstat.guided": "Advised", "pstat.coguia": "Co-advised", "pstat.pre": "Undergraduate", "pstat.pos": "Graduate"
+    "pstat.guided": "Advised", "pstat.coguia": "Co-advised", "pstat.pre": "Undergraduate", "pstat.pos": "Graduate",
+    "gc.asGuide": "As supervisor", "gc.asCoguide": "As co-supervisor", "pcard.dept": "Department of Computer Engineering", "pcard.deptSub": "Degree projects in the active period", "pcard.noMail": "No email recorded"
   }
 };
 
@@ -215,10 +224,10 @@ Object.assign(I18N.en, {
 });
 
 Object.assign(I18N.es, {
-  "card.sub.period":"Periodo","card.sub.works":"trabajos","card.sub.noData":"Sin datos","card.sub.ofFilter":"con filtros actuales"
+  "card.sub.period":"Periodo","card.sub.works":"trabajos","card.sub.noData":"Sin datos","card.sub.ofFilter":"con filtros actuales","card.sub.missing":"faltan"
 });
 Object.assign(I18N.pt, {
-  "card.sub.period":"Período","card.sub.works":"trabalhos","card.sub.noData":"Sem dados","card.sub.ofFilter":"do filtro ativo",
+  "card.sub.period":"Período","card.sub.works":"trabalhos","card.sub.noData":"Sem dados","card.sub.ofFilter":"do filtro ativo","card.sub.missing":"faltam",
   "ind.TT":"Total de trabalhos de conclusão","ind.TTpre":"Total de trabalhos de graduação",
   "ind.TTC":"Trabalhos de Engenharia Civil em Informática","ind.TTE":"Trabalhos de Engenharia de Execução em Computação e Informática",
   "ind.TTpos":"Total de trabalhos de pós-graduação","ind.TTmgi":"Trabalhos do Mestrado em Engenharia Informática",
@@ -231,7 +240,7 @@ Object.assign(I18N.pt, {
   "ind.CONC5":"Concentração: participação dos 5 orientadores principais"
 });
 Object.assign(I18N.en, {
-  "card.sub.period":"Period","card.sub.works":"works","card.sub.noData":"No data","card.sub.ofFilter":"of the active filter",
+  "card.sub.period":"Period","card.sub.works":"works","card.sub.noData":"No data","card.sub.ofFilter":"of the active filter","card.sub.missing":"missing",
   "ind.TT":"Total final projects","ind.TTpre":"Total undergraduate final projects",
   "ind.TTC":"Computer Civil Engineering theses","ind.TTE":"Computer Execution Engineering theses",
   "ind.TTpos":"Total graduate final projects","ind.TTmgi":"Master in Computer Engineering theses",
@@ -300,19 +309,28 @@ Object.assign(I18N.en, {
 });
 
 Object.assign(I18N.es, {
-  "chart.works":"trabajos",
+  "chart.works":"trabajos","chart.yearHover":"Año",
   "prog.exec":"Ing. de Ejecución","prog.civil":"Ing. Civil en Informática","prog.phd":"Doctorado en Cs. Ingeniería",
-  "prog.msec":"Magíster en Seguridad","prog.minf":"Magíster en Informática","prog.none":"Sin programa"
+  "prog.msec":"Magíster en Seguridad","prog.minf":"Magíster en Ing. Informática","prog.none":"Sin programa",
+  "progName.civil":"Ingeniería Civil en Informática","progName.exec":"Ingeniería de Ejecución en Computación e Informática",
+  "progName.minf":"Magíster en Ingeniería Informática","progName.msec":"Magíster en Seguridad, Peritaje y Auditoría en Procesos Informáticos",
+  "progName.phd":"Doctorado en Ciencias de la Ingeniería, mención Ingeniería Informática","progName.none":"Sin programa informado"
 });
 Object.assign(I18N.pt, {
-  "chart.works":"trabalhos",
+  "chart.works":"trabalhos","chart.yearHover":"Ano",
   "prog.exec":"Eng. de Execução","prog.civil":"Eng. Civil em Informática","prog.phd":"Doutorado em Cs. Eng.",
-  "prog.msec":"Mestrado em Segurança","prog.minf":"Mestrado em Informática","prog.none":"Sem programa"
+  "prog.msec":"Mestrado em Segurança","prog.minf":"Mestrado em Eng. Informática","prog.none":"Sem programa",
+  "progName.civil":"Engenharia Civil em Informática","progName.exec":"Engenharia de Execução em Computação e Informática",
+  "progName.minf":"Mestrado em Engenharia Informática","progName.msec":"Mestrado em Segurança, Perícia e Auditoria em Processos Informáticos",
+  "progName.phd":"Doutorado em Ciências da Engenharia, menção Engenharia Informática","progName.none":"Sem programa informado"
 });
 Object.assign(I18N.en, {
-  "chart.works":"works",
+  "chart.works":"works","chart.yearHover":"Year",
   "prog.exec":"Computer Execution Eng.","prog.civil":"Computer Civil Eng.","prog.phd":"PhD in Eng. Sciences",
-  "prog.msec":"MSc in Security","prog.minf":"MSc in Informatics","prog.none":"No program"
+  "prog.msec":"Master in Security","prog.minf":"Master in Computer Eng.","prog.none":"No program",
+  "progName.civil":"Computer Civil Engineering","progName.exec":"Computer Execution Engineering",
+  "progName.minf":"Master in Computer Engineering","progName.msec":"Master in Security, Forensics and Auditing of IT Processes",
+  "progName.phd":"PhD in Engineering Sciences (Computer Engineering)","progName.none":"No program recorded"
 });
 
 let MEM_LANG = "es";

@@ -19,13 +19,21 @@ Object.assign(UI_TEXT.es,{summaryCountUnit:'registros de publicaciones',allModul
 Object.assign(UI_TEXT.en,{summaryCountUnit:'publication records',allModules:'Home'});
 Object.assign(UI_TEXT.pt,{summaryCountUnit:'registros de publicações',allModules:'Início'});
 Object.assign(UI_TEXT.es,{compareAcademics:'Comparar académicos',areaAccess:'Áreas y evolución'});
+Object.assign(UI_TEXT.es,{rangeFrom:'Desde',rangeTo:'Hasta',recordOne:'registro',summaryLead:'Producción, impacto y colaboración de la consulta activa.',annualTitle:'Publicaciones por año',summaryCollaboration:'Colaboración',peakYear:'Año con más registros',segmentedShare:'del total'});
+Object.assign(UI_TEXT.en,{rangeFrom:'From',rangeTo:'To',recordOne:'record',summaryLead:'Output, impact and collaboration for the current scope.',annualTitle:'Publications per year',summaryCollaboration:'Collaboration',peakYear:'Year with most records',segmentedShare:'of the total'});
+Object.assign(UI_TEXT.pt,{rangeFrom:'De',rangeTo:'Até',recordOne:'registro',summaryLead:'Produção, impacto e colaboração da consulta ativa.',annualTitle:'Publicações por ano',summaryCollaboration:'Colaboração',peakYear:'Ano com mais registros',segmentedShare:'do total'});
 Object.assign(UI_TEXT.en,{compareAcademics:'Compare academics',areaAccess:'Areas and trends'});
 Object.assign(UI_TEXT.pt,{compareAcademics:'Comparar acadêmicos',areaAccess:'Áreas e evolução'});
 Object.entries(UI_TEXT).forEach(([lang,words])=>{Object.entries(words).forEach(([key,value])=>{I18N[lang]['ui.'+key]=value;});});
 const U=key=>tr('ui.'+key);
 const $id=id=>document.getElementById(id);
 const html=value=>escAttr(String(value??''));
-const number=value=>new Intl.NumberFormat(S.lang==='es'?'es-CL':S.lang==='pt'?'pt-BR':'en-GB').format(value);
+const locale=()=>S.lang==='es'?'es-CL':S.lang==='pt'?'pt-BR':'en-GB';
+const number=value=>new Intl.NumberFormat(locale()).format(value);
+// Decimales con la convención de cada idioma: 4,4 en español y portugués, 4.4 en inglés.
+const decimal=(value,digits=1)=>new Intl.NumberFormat(locale(),{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
+const percent=(value,digits=1)=>decimal(value,digits)+'%';
+const integerIn=text=>{const n=parseInt(String(text??'').replace(/[^0-9]/g,''),10);return Number.isFinite(n)?n:0;};
 const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const valid=value=>Boolean(String(value??'').trim())&&!/^(?:#?n\/?a|null|undefined|sin clasificaci[oó]n)$/i.test(String(value).trim());
 const display=value=>valid(value)?html(value):html(U('noValue'));
@@ -52,7 +60,7 @@ const comparator=ResearchAcademicTools.createComparison({
  a:'ana_author_a',b:'ana_author_b',rest:ANA_REST,lang:()=>S.lang,
  rows:(value,other)=>anaCompareRows(value,other),names:rows=>uniq(rows.map(r=>r.NOMBRE_AUTOR).filter(Boolean)),
  name:titleCase,unit:()=>titleCase(S.sec),count:rows=>anaPubs(rows).length,
- countLabel:()=>S.lang==='en'?'unique publications':S.lang==='pt'?'publicações únicas':'publicaciones únicas',
+ countLabel:n=>n===1?(S.lang==='en'?'unique publication':S.lang==='pt'?'publicação única':'publicación única'):(S.lang==='en'?'unique publications':S.lang==='pt'?'publicações únicas':'publicaciones únicas'),
  photo:name=>DATA.find(r=>r.NOMBRE_AUTOR===name&&safeLink(r.URL_FOTO_ACADEMICO))?.URL_FOTO_ACADEMICO||'',
  run:()=>runChiCompare(),profile:author=>go('perfiles','overview',{author})
 });
@@ -64,11 +72,22 @@ const areaFilter=ResearchAcademicTools.createAreaFilter({
 function signature(extra=''){return JSON.stringify([S.uni,S.sec,S.yMin,S.yMax,S.afil,S.idx,S.tipo,S.col,S.lang,extra]);}
 function setPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));}
 function controlsSelection(id,value){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===value));}
+let quick=null,quickCache={sig:null,people:[],records:[]};
+// Listas de la búsqueda rápida, recalculadas solo cuando cambia la consulta activa o el idioma.
+function quickLists(){
+ const sig=signature();if(quickCache.sig===sig)return quickCache;
+ const rows=base(),counts=new Map(),photos=new Map();
+ rows.forEach(r=>{if(!r.NOMBRE_AUTOR)return;counts.set(r.NOMBRE_AUTOR,(counts.get(r.NOMBRE_AUTOR)||0)+1);if(!photos.has(r.NOMBRE_AUTOR)&&r.URL_FOTO_ACADEMICO)photos.set(r.NOMBRE_AUTOR,r.URL_FOTO_ACADEMICO);});
+ const people=[...counts].sort((a,b)=>b[1]-a[1]).map(([name,n])=>({name,label:titleCase(name),search:name,meta:number(n)+' '+(n===1?U('recordOne'):U('records')),photo:photos.get(name)||''}));
+ const records=catalogueDocuments(rows).map(doc=>({doc,title:String(doc.record.TITULO||''),meta:[valid(doc.record.FUENTE)?doc.record.FUENTE:'',int0(doc.record.ANO)||''].filter(Boolean).join(', ')}));
+ quickCache={sig,people,records};return quickCache;
+}
 function translate(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(el.dataset.i18n.startsWith('ui.'))el.textContent=tr(el.dataset.i18n);});
  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{if(el.dataset.i18nPlaceholder.startsWith('ui.'))el.placeholder=tr(el.dataset.i18nPlaceholder);});
  document.querySelectorAll('[data-close]').forEach(b=>b.setAttribute('aria-label',U('close')));
- $id('directory_open').setAttribute('aria-label',U('allTools'));
+ $id('y_min').setAttribute('aria-label',U('rangeFrom'));$id('y_max').setAttribute('aria-label',U('rangeTo'));
+ if(quick)quick.refresh();
 }
 function updateScope(){
  // La barra de consulta es el único resumen del alcance: cuántas publicaciones quedan y cada filtro con su etiqueta.
@@ -96,49 +115,79 @@ function summaryHelp(card){
  ['data-help-title','data-help-body'].forEach(attr=>{button.setAttribute(attr,card.getAttribute(attr)||'');card.removeAttribute(attr);});
  card.removeAttribute('title');card.appendChild(button);
 }
+// Barra con el extremo de datos redondeado (4 px) y la base recta, como pide la guía de gráficos.
+function barPath(x,y,w,h,r){
+ if(h<=0)return '';r=Math.min(r,w/2,h);
+ return 'M'+x+','+(y+h)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(y+h)+'Z';
+}
 function annualSummaryChart(rows){
  const years=[];for(let y=S.yMin;y<=S.yMax;y++)years.push(y);
  const counts=new Map(years.map(y=>[y,0]));rows.forEach(r=>{const y=int0(r.ANO);if(counts.has(y))counts.set(y,counts.get(y)+1);});
  const values=years.map(y=>counts.get(y)),max=Math.max(1,...values),peakIndex=values.indexOf(Math.max(...values));
  const rough=max/4,power=10**Math.floor(Math.log10(rough)),step=Math.max(1,[1,2,5,10].find(n=>n>=rough/power)*power),top=Math.ceil(max/step)*step;
- const W=720,H=258,left=42,right=14,upper=27,bottom=38,width=W-left-right,height=H-upper-bottom;
- const gap=width/Math.max(1,years.length),barWidth=Math.min(52,gap*.62),labelEvery=Math.max(1,Math.ceil(years.length/12));
+ // El dibujo se arma al ancho real del recuadro para que las letras del eje queden en su tamaño en pantalla.
+ const host=$id('summary'),avail=host&&host.clientWidth?host.clientWidth:1100,narrow=window.innerWidth<=640;
+ const W=Math.round(Math.max(300,Math.min(1000,(window.innerWidth>1180?(avail-20)*1.55/2.55:avail)-(narrow?34:50)))),H=narrow?230:260;
+ const left=44,right=12,upper=30,bottom=36,width=W-left-right,height=H-upper-bottom;
+ const gap=width/Math.max(1,years.length),barWidth=Math.min(28,gap*.5),labelEvery=Math.max(1,Math.ceil(years.length/12));
+ // Solo se rotulan el máximo y el último año; el resto queda en la información emergente y en la tabla.
+ const labelled=new Set([peakIndex,years.length-1]);
  let marks='';
- for(let value=0;value<=top;value+=step){const y=upper+height-value/top*height;marks+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" class="overview-gridline"/><text x="'+(left-10)+'" y="'+(y+5)+'" text-anchor="end" class="overview-axis">'+number(value)+'</text>';}
+ for(let value=0;value<=top;value+=step){const y=upper+height-value/top*height;marks+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" class="overview-gridline'+(value===0?' is-base':'')+'"/><text x="'+(left-10)+'" y="'+(y+5)+'" text-anchor="end" class="overview-axis">'+number(value)+'</text>';}
  years.forEach((year,i)=>{
   const count=values[i],h=count/top*height,x=left+i*gap+(gap-barWidth)/2,y=upper+height-h;
-  marks+='<g><rect class="overview-year-bar'+(i===peakIndex?' is-peak':'')+'" data-year="'+year+'" data-count="'+count+'" x="'+x+'" y="'+y+'" width="'+barWidth+'" height="'+h+'" rx="3"><title>'+year+': '+number(count)+' '+html(U('summaryRecords').toLowerCase())+'</title></rect>';
-  if(years.length<=14)marks+='<text class="overview-bar-value" x="'+(x+barWidth/2)+'" y="'+(y-9)+'" text-anchor="middle">'+number(count)+'</text>';
-  if(i%labelEvery===0||i===years.length-1)marks+='<text class="overview-axis'+(i===peakIndex?' is-peak':'')+'" x="'+(x+barWidth/2)+'" y="'+(H-12)+'" text-anchor="middle">'+year+'</text>';
+  const tip=year+': '+number(count)+' '+U('summaryRecords').toLowerCase();
+  marks+='<g class="overview-year" tabindex="0" role="img" aria-label="'+html(tip)+'"><rect class="overview-year-hit" x="'+(left+i*gap)+'" y="'+upper+'" width="'+gap+'" height="'+height+'"/><path class="overview-year-bar" d="'+barPath(x,y,barWidth,h,4)+'"/><title>'+html(tip)+'</title>';
+  if(labelled.has(i)&&count)marks+='<text class="overview-bar-value" x="'+(x+barWidth/2)+'" y="'+(y-9)+'" text-anchor="middle">'+number(count)+'</text>';
+  if(i%labelEvery===0||i===years.length-1)marks+='<text class="overview-axis" x="'+(x+barWidth/2)+'" y="'+(H-10)+'" text-anchor="middle">'+year+'</text>';
   marks+='</g>';
  });
- const svg='<svg id="summary_annual_chart" role="img" aria-labelledby="summary_annual_title summary_annual_desc" viewBox="0 0 '+W+' '+H+'"><title id="summary_annual_title">'+html(U('annualTitle'))+'</title><desc id="summary_annual_desc">'+years.map((year,i)=>year+': '+number(values[i])).join('; ')+'.</desc>'+marks+'</svg>';
- const table='<details class="overview-year-data"><summary>'+html(U('annualTable'))+' <i class="fa-solid fa-angle-down" aria-hidden="true"></i></summary><div class="overview-year-table"><table><thead><tr><th scope="col">'+html(U('year'))+'</th><th scope="col">'+html(U('summaryRecords'))+'</th></tr></thead><tbody>'+years.map((year,i)=>'<tr><th scope="row">'+year+'</th><td>'+number(values[i])+'</td></tr>').join('')+'</tbody></table></div></details>';
- return {svg,table,peak:years[peakIndex]+' · '+number(values[peakIndex])};
+ const svg='<svg id="summary_annual_chart" role="group" aria-labelledby="summary_annual_title summary_annual_desc" viewBox="0 0 '+W+' '+H+'"><title id="summary_annual_title">'+html(U('annualTitle'))+'</title><desc id="summary_annual_desc">'+years.map((year,i)=>year+': '+number(values[i])).join('; ')+'.</desc>'+marks+'</svg>';
+ const table='<details class="overview-year-data"><summary>'+html(U('annualTable'))+'</summary><div class="overview-year-table"><table><thead><tr><th scope="col">'+html(U('year'))+'</th><th scope="col">'+html(U('summaryRecords'))+'</th></tr></thead><tbody>'+years.map((year,i)=>'<tr><th scope="row">'+year+'</th><td>'+number(values[i])+'</td></tr>').join('')+'</tbody></table></div></details>';
+ return {svg,table,peak:years[peakIndex]+' ('+number(values[peakIndex])+')'};
+}
+// Barra segmentada alta: una sola cantidad repartida en partes, con su participación dentro de cada bloque.
+function segmentedFigure(label,parts){
+ const total=parts.reduce((sum,p)=>sum+p.value,0);if(!total)return '<p class="overview-empty">'+html(U('empty'))+'</p>';
+ const shown=parts.filter(p=>p.value>0);
+ const describe=p=>p.name+': '+number(p.value)+' ('+percent(p.value/total*100)+' '+U('segmentedShare')+')';
+ const bar='<div class="segmented" role="group" aria-label="'+html(label)+'">'+shown.map(p=>{const share=p.value/total*100;return '<span class="segmented-part'+(p.light?' is-light':'')+'" tabindex="0" role="img" style="flex-grow:'+p.value+';background:'+p.color+'" aria-label="'+html(describe(p))+'" title="'+html(describe(p))+'">'+(share>=10?percent(share,0):'')+'</span>';}).join('')+'</div>';
+ const legend='<ul class="segmented-legend">'+shown.map(p=>'<li><i style="background:'+p.color+'" aria-hidden="true"></i><span>'+html(p.name)+'</span><b>'+number(p.value)+'</b></li>').join('')+'</ul>';
+ return bar+legend;
 }
 function tidySummary(){
  const box=$id('summary'),cards=[...box.children].filter(c=>c.classList.contains('stat'));UI.summaryPapers=[];
  box.classList.add('research-overview');if(!cards.length)return;
  const rows=base();cards.forEach(summaryHelp);box.replaceChildren();
- const period=S.yMin+'–'+S.yMax;
- const hero=summaryElement('div','overview-hero');
- const intro=summaryElement('div','overview-hero-copy','<div class="overview-eyebrow"><span class="overview-live-mark" aria-hidden="true"></span>'+html(U('summaryKicker'))+'</div><h2>'+html(U('summaryTitle')).replace('\n',' <br>')+'</h2><p class="overview-unit">'+html(titleCase(S.sec))+'</p><p class="overview-intro">'+html(U('summaryIntro'))+'</p><button type="button" class="overview-hero-link" data-route="publicaciones">'+html(U('summaryExplore'))+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>');
- const heroMetric=summaryElement('div','overview-hero-metric','<div class="overview-period"><span>'+html(U('summaryPeriod'))+'</span><strong>'+html(period)+'</strong></div>');
- cards[0].classList.add('overview-total');cards[0].querySelector('.stat-big').appendChild(summaryElement('span','overview-record-unit',html(U('summaryCountUnit'))));heroMetric.appendChild(cards[0]);hero.appendChild(intro);hero.appendChild(heroMetric);box.appendChild(hero);
- const metrics=summaryElement('div','overview-metrics');[3,4,5,6].forEach(i=>metrics.appendChild(cards[i]));box.appendChild(metrics);
+ const total=rows.length,authors=uniq(rows.map(r=>r.NOMBRE_AUTOR)).length;
+ const citations=rows.reduce((sum,r)=>sum+int0(r.CITADO_POR),0),articles=rows.filter(r=>r.TIPO_DOCUMENTO==='Article').length;
+ const setValue=(card,value,unit)=>{const big=card.querySelector('.stat-big');if(big){big.removeAttribute('style');big.textContent=value;}const sub=card.querySelector('.stat-unit');if(sub&&unit!==undefined)sub.innerHTML=unit;};
+ // Franja de cifras: producción, citas, índice h, revistas Q1 y países, con números en el formato del idioma.
+ const lead=cards[0];lead.classList.add('overview-total');lead.querySelector('.spark')?.remove();lead.querySelector('.hero-foot')?.remove();
+ const leadBody=lead.querySelector('.hero-flex');if(leadBody){const inner=leadBody.firstElementChild;if(inner)leadBody.replaceWith(...inner.childNodes);}
+ setValue(lead,number(total),'<b>'+number(authors)+'</b> '+html(T('autores(as)'))+', '+decimal(authors?total/authors:0)+' '+html(T('por autor(a)')));
+ setValue(cards[3],number(citations),decimal(total?citations/total:0)+' '+html(T('por publicación')));
+ setValue(cards[4],number(integerIn(cards[4].querySelector('.stat-big')?.textContent)));
+ const q1=rows.filter(r=>String(r.QUARTILE).toUpperCase()==='Q1').length;
+ setValue(cards[5],number(q1),percent(articles?q1/articles*100:0)+' '+html(T('de los artículos')));
+ setValue(cards[6],number(integerIn(cards[6].querySelector('.stat-big')?.textContent)));
+ const metrics=summaryElement('div','overview-metrics');[0,3,4,5,6].forEach(i=>metrics.appendChild(cards[i]));box.appendChild(metrics);
+ // Publicaciones por año y composición del registro
  const trajectory=summaryElement('div','overview-trajectory');
  const chart=annualSummaryChart(rows);
  const annual=summaryElement('section','overview-annual');
- annual.appendChild(summaryHeading('annualTitle','annualDesc','<span class="overview-period-tag">'+html(period)+'</span>'));
+ annual.appendChild(summaryHeading('annualTitle','annualDesc'));
  annual.appendChild(summaryElement('div','overview-chart-canvas',chart.svg));
- annual.appendChild(summaryElement('div','overview-chart-footer','<span><i class="overview-peak-mark" aria-hidden="true"></i>'+html(U('annualPeak'))+' <strong>'+html(chart.peak)+'</strong></span>'+chart.table));
+ annual.appendChild(summaryElement('div','overview-chart-footer','<span>'+html(U('peakYear'))+': <strong>'+html(chart.peak)+'</strong></span>'+chart.table));
  trajectory.appendChild(annual);
- const distribution=summaryElement('section','overview-distributions');distribution.appendChild(summaryHeading('summaryTypes'));[1,2].forEach(i=>distribution.appendChild(cards[i]));
- // Show the unindexed category as well when it has records; source calculations are unchanged.
- const unindexed=contarProcedencia(rows).ninguna;
- if(unindexed){const extra=summaryElement('div','lg','<span class="sw" style="background:#c8d4d6"></span>'+html(U('summaryOthers'))+' <b>'+number(unindexed)+'</b><span class="pct">'+(unindexed/rows.length*100).toFixed(1)+'%</span>');cards[2].querySelector('.legend').appendChild(extra);}
- [1,2].forEach(i=>{cards[i].querySelectorAll('circle').forEach(circle=>{if(circle.getAttribute('stroke')==='#b8b0a0')circle.setAttribute('stroke','#c8d4d6');});cards[i].querySelectorAll('.sw').forEach(swatch=>{if(swatch.getAttribute('style')?.includes('#b8b0a0'))swatch.setAttribute('style','background:#c8d4d6');});});
+ const distribution=summaryElement('section','overview-distributions');distribution.appendChild(summaryHeading('summaryTypes'));
+ const nConf=rows.filter(r=>r.TIPO_DOCUMENTO==='Conference paper').length;
+ const proc=contarProcedencia(rows);
+ const figures=[[cards[1],T('Tipo de documento'),[{name:T('Revistas'),value:articles,color:'#00A499'},{name:T('Actas'),value:nConf,color:'#E77500'},{name:T('Otros'),value:total-articles-nConf,color:'#C9D1D6',light:true}]],
+  [cards[2],T('Procedencia del registro'),[{name:tr('filter.idx.both'),value:proc.ambas,color:'#00A499'},{name:tr('filter.idx.scopus'),value:proc.scopus,color:'#E77500'},{name:tr('filter.idx.wos'),value:proc.wos,color:'#498BCA'},{name:U('summaryOthers'),value:proc.ninguna,color:'#C9D1D6',light:true}]]];
+ figures.forEach(([card,label,parts])=>{const row=card.querySelector('.donut-row');const figure=summaryElement('div','overview-segmented',segmentedFigure(label||card.querySelector('.stat-eyebrow')?.textContent||'',parts));if(row)row.replaceWith(figure);else card.appendChild(figure);distribution.appendChild(card);});
  trajectory.appendChild(distribution);box.appendChild(trajectory);
+ // Publicaciones que destacan
  const highlights=summaryElement('section','overview-highlights');highlights.appendChild(summaryHeading('summaryHighlights','summaryHighlightsDesc'));
  const paperGrid=summaryElement('div','overview-paper-grid');
  const citationMax=Math.max(...rows.map(r=>int0(r.CITADO_POR))),sjrMax=Math.max(...rows.map(r=>num(r.SJR)));
@@ -147,17 +196,20 @@ function tidySummary(){
  [14,15].forEach((index,i)=>{
   const card=cards[index],row=UI.summaryPapers[i];card.classList.add('overview-paper');
   const score=card.querySelector('.sc-big');
-  if(score){const measure=summaryElement('div','overview-paper-score');measure.appendChild(score);measure.appendChild(summaryElement('span','overview-paper-score-unit',html(i===0?U('citations'):'SJR')));card.appendChild(measure);}
-  if(row){card.querySelector('.sc-title').textContent=row.TITULO;card.querySelector('.sc-meta').textContent=titleCase(row.NOMBRE_AUTOR)+' · '+row.ANO;card.appendChild(summaryElement('button','overview-text-link overview-paper-link',''+html(U('summaryFullPaper'))+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>'));const link=card.querySelector('.overview-paper-link');link.setAttribute('type','button');link.setAttribute('data-summary-paper',i);}
+  if(score){score.textContent=i===0?number(citationMax):new Intl.NumberFormat(locale(),{maximumFractionDigits:3}).format(sjrMax);const measure=summaryElement('div','overview-paper-score');measure.appendChild(score);measure.appendChild(summaryElement('span','overview-paper-score-unit',html(i===0?U('citations'):'SJR')));card.appendChild(measure);}
+  if(row){card.querySelector('.sc-title').textContent=row.TITULO;card.querySelector('.sc-meta').textContent=titleCase(row.NOMBRE_AUTOR)+', '+row.ANO;card.appendChild(summaryElement('button','overview-text-link overview-paper-link',html(U('summaryFullPaper'))));const link=card.querySelector('.overview-paper-link');link.setAttribute('type','button');link.setAttribute('data-summary-paper',i);}
   paperGrid.appendChild(card);
  });
  highlights.appendChild(paperGrid);box.appendChild(highlights);
- const areas=summaryElement('section','overview-areas');areas.appendChild(summaryHeading('summaryAreas','summaryAreasDesc','<button type="button" class="overview-text-link" data-tool-route="analisis" data-tool-view="domain">'+html(U('summaryAllAreas'))+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'));
+ // Dónde se concentra la investigación (los accesos a Áreas y evolución viven solo en la barra lateral)
+ const areas=summaryElement('section','overview-areas');areas.appendChild(summaryHeading('summaryAreas','summaryAreasDesc'));
  const areaGrid=summaryElement('div','overview-area-grid');[7,8,9,10,11,12].forEach(i=>areaGrid.appendChild(cards[i]));areas.appendChild(areaGrid);box.appendChild(areas);
- const collaboration=summaryElement('section','overview-collaboration');collaboration.appendChild(cards[13]);collaboration.appendChild(summaryElement('div','overview-network-link','<p>'+html(U('summaryNetworkDesc'))+'</p><button type="button" class="overview-text-link" data-tool-route="perfiles" data-tool-view="collaboration">'+html(U('summaryNetwork'))+' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'));box.appendChild(collaboration);
+ // Colaboración: dos cifras, sin enlaces que repitan la navegación
+ const collaboration=summaryElement('section','overview-collaboration');const coop=cards[13];
+ coop.querySelectorAll('.stat-rk .val').forEach((val,i)=>{if(i===0){const v=parseFloat(val.textContent);if(Number.isFinite(v))val.textContent=decimal(v);}});
+ collaboration.appendChild(coop);box.appendChild(collaboration);
  // Any additional original summary cards remain visible if the source grows.
  const used=new Set([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);const rest=cards.filter((_,i)=>!used.has(i));if(rest.length){const extra=summaryElement('div','overview-area-grid');rest.forEach(card=>extra.appendChild(card));box.appendChild(extra);}
- // Los accesos a Comparar académicos y Áreas y evolución viven en la barra lateral; no se repiten bajo la portada.
  box.appendChild(summaryElement('div','overview-method','<i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><strong>'+html(U('summaryMethod'))+'</strong>'+html(U('countOriginal'))+'</p>'));
 }
 function resizeVisible(){
@@ -289,7 +341,7 @@ function go(route,view,options={}){
  document.querySelectorAll('#main_nav [data-route]').forEach(b=>{const active=b.dataset.route===route;if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  document.querySelectorAll('#main_nav [data-tool-route]').forEach(b=>{const active=b.dataset.toolRoute===route&&b.dataset.toolView===UI.analysis;if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  if(route==='analisis'&&['comparison','domain'].includes(UI.analysis))$id('main_nav').querySelector('[data-route="analisis"]').removeAttribute('aria-current');
- $id('assistant_link').classList.toggle('btn-primary',route==='asistente');$id('analysis_nav').hidden=route!=='analisis';
+ $id('assistant_link').classList.toggle('btn-primary',route==='asistente');$id('analysis_nav').hidden=route!=='analisis'||['comparison','domain'].includes(UI.analysis);
  S.tab=route;setPanel('p-'+(route==='analisis'?'indicadores':route));
  try{history.replaceState(null,'','#'+route+(route==='perfiles'?'/'+UI.profile:route==='analisis'?'/'+UI.analysis:''));}catch(e){console.warn('Navigation history',e);}
  refresh();
@@ -313,8 +365,13 @@ function resetScope(){
  S.afil='unidad';S.idx='todas';S.tipo='todos';S.col=[];initSlider();poblarFiltros2();refreshAutor();UI.cat.author='';UI.cat.quartile='';UI.cat.page=1;rebuild(true);
 }
 function init(){
- UI.started=true;translate();directory();
- const direct={scope_open:()=>showDialog('scope_dialog'),directory_open:()=>{directory();showDialog('tools_dialog');},directory_side:()=>{directory();showDialog('tools_dialog');},assistant_link:()=>go(UI.route==='asistente'?UI.returnRoute:'asistente'),scope_reset:resetScope,catalogue_csv:catalogueCSV,report_html:()=>exportReport('html'),report_csv:()=>exportReport('csv')};
+ UI.started=true;
+ quick=ResearchAcademicTools.createQuickSearch({mount:'#lang_switch',lang:()=>S.lang,placeholder:w=>w.quickPub,recordsTitle:w=>w.quickPubs,recordIcon:'fa-file-lines',
+  academics:()=>quickLists().people,records:()=>quickLists().records,
+  openAcademic:p=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('perfiles','overview',{author:p.name});},
+  openRecord:r=>publicationDetail(null,r.doc)});
+ translate();directory();
+ const direct={scope_open:()=>showDialog('scope_dialog'),directory_side:()=>{directory();showDialog('tools_dialog');},assistant_link:()=>go(UI.route==='asistente'?UI.returnRoute:'asistente'),scope_reset:resetScope,catalogue_csv:catalogueCSV,report_html:()=>exportReport('html'),report_csv:()=>exportReport('csv')};
  Object.entries(direct).forEach(([id,handler])=>$id(id).onclick=handler);
  let searchTimer; $id('catalogue_query').oninput=e=>{UI.cat.query=e.target.value;UI.cat.page=1;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(UI.route==='publicaciones')renderCatalogue();},120);};
  [['catalogue_author','author'],['catalogue_quartile','quartile'],['catalogue_mode','mode'],['catalogue_sort','sort']].forEach(([id,key])=>$id(id).onchange=e=>{UI.cat[key]=e.target.value;UI.cat.page=1;renderCatalogue();resizeVisible();});

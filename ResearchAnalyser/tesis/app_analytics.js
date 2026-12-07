@@ -47,8 +47,8 @@ function anaInsightsItems(rows){
   const growth = prev ? ((recent - prev)/prev*100) : (recent ? 100 : 0);
 
   const co = countWhere(rows, r => valid(r["PROFESOR COGUIA"]));
-  const pre = countWhere(rows, r => valid(r.PREGRADO));
-  const pos = countWhere(rows, r => valid(r.POSGRADO));
+  const pre = countWhere(rows, esPregrado);
+  const pos = countWhere(rows, esPosgrado);
   const withAbstract = countWhere(rows, r => valid(r.RESUMEN));
   const topArea = topCounts(rows, r => cleanDomain(r.AREA_CONOCIMIENTO), 1)[0];
   const topGuide = topCounts(rows, r => clean(r["PROFESOR GUIA"]), 1)[0];
@@ -65,7 +65,7 @@ function anaInsightsItems(rows){
     {icon:"fa-layer-group", title:tt("ana.domArea","Área dominante"), text: topArea ? tf("ana.domArea.text",`${topArea.name} concentra ${fmt(topArea.value)} trabajos (${pct(percent(topArea.value,total))}).`,{area:topArea.name,n:fmt(topArea.value),p:pct(percent(topArea.value,total))}) : tt("ana.noAreas","Sin áreas informadas.")},
     {icon:"fa-shapes", title:tt("ana.diversity","Diversidad temática"), text:tf("ana.diversity.text",`Índice de Shannon normalizado ${nf(evenness)} (0 = concentrado en pocas áreas, 1 = muy diverso).`,{e:nf(evenness)})},
     {icon:"fa-chalkboard-user", title:tt("ana.guideLoad","Carga de guía"), text: topGuide ? tf("ana.guideLoad.text",`${compactName(topGuide.name)} lidera con ${fmt(topGuide.value)} trabajos guiados; ${fmt(guides.size)} académicos(as) guiando en total.`,{name:compactName(topGuide.name),n:fmt(topGuide.value),g:fmt(guides.size)}) : tt("ana.noGuides","Sin guías informados.")},
-    {icon:"fa-gauge-high", title:tt("ana.avgProd","Producción media"), text:tf("ana.avgProd.text",`≈ ${(total/span).toLocaleString("es-CL",{maximumFractionDigits:1})} trabajos por año, considerando ${fmt(span)} años del periodo seleccionado.`,{n:(total/span).toLocaleString("es-CL",{maximumFractionDigits:1}),span:fmt(span)})},
+    {icon:"fa-gauge-high", title:tt("ana.avgProd","Producción media"), text:tf("ana.avgProd.text",`≈ ${(total/span).toLocaleString(numLocale(),{maximumFractionDigits:1})} trabajos por año, considerando ${fmt(span)} años del periodo seleccionado.`,{n:(total/span).toLocaleString(numLocale(),{maximumFractionDigits:1}),span:fmt(span)})},
     {icon:"fa-file-lines", title:tt("ana.abstractCov","Cobertura de resumen"), text:tf("ana.abstractCov.text",`${fmt(withAbstract)} trabajos con resumen registrado (${pct(percent(withAbstract,total))}).`,{n:fmt(withAbstract),p:pct(percent(withAbstract,total))})}
   ];
   return items;

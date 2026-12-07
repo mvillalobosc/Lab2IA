@@ -26,7 +26,8 @@ function downloadCSV(filename, rows){
 function reportContext(){
   const inst = el("f_institucion").value ? prettyOrg(el("f_institucion").value) : "Todas las instituciones";
   const dep  = el("f_departamento").value ? prettyOrg(el("f_departamento").value) : "Todos los departamentos";
-  return { inst, dep, y0: state.years[0], y1: state.years[1], n: state.filtered.length };
+  const tipo = el("f_tipo") && el("f_tipo").value ? tipoEtiqueta(el("f_tipo").value) : "";
+  return { inst, dep, tipo, y0: state.years[0], y1: state.years[1], n: state.filtered.length };
 }
 
 function repEsc(v){ return clean(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -43,8 +44,8 @@ function reportTable(headers, rows, rawCols){
 function tablaHTMLReport(headers, rows){ return reportTable(headers, rows); }
 
 function reportKPIs(rows){
-  const pre = countWhere(rows, r => valid(r.PREGRADO));
-  const pos = countWhere(rows, r => valid(r.POSGRADO));
+  const pre = countWhere(rows, esPregrado);
+  const pos = countWhere(rows, esPosgrado);
   const cog = countWhere(rows, r => valid(r["PROFESOR COGUIA"]));
   const guides = (typeof allAcademicsIn === "function" ? allAcademicsIn(rows).length : 0);
   const areas = new Set(); rows.forEach(r => { const a = cleanDomain(r.AREA_CONOCIMIENTO); if(a) areas.add(a); });
@@ -116,8 +117,8 @@ function secIndicadores(){
 
 function secPerfiles(rows, ctx){
   const total = rows.length;
-  const pre = countWhere(rows, r => valid(r.PREGRADO));
-  const pos = countWhere(rows, r => valid(r.POSGRADO));
+  const pre = countWhere(rows, esPregrado);
+  const pos = countWhere(rows, esPosgrado);
   const co  = (ctx.mode === "academico" && ctx.sel)
     ? countWhere(state.filtered, r => clean(r["PROFESOR COGUIA"]) === ctx.sel)
     : countWhere(rows, r => valid(r["PROFESOR COGUIA"]));
@@ -214,7 +215,7 @@ function baseReportDoc(tab, c, fecha, kpisHTML, bodyHTML, opts){
   <h1>Informe de trabajos de título · ${repEsc(tab)}</h1>
   <p class="sub">${repEsc(c.inst)} · ${repEsc(c.dep)}</p>
   ${opts.extraSub ? `<p class="sub">${repEsc(opts.extraSub)}</p>` : ""}
-  <p class="meta">Periodo ${c.y0}–${c.y1} · ${c.n} trabajos en el filtro · Generado el ${fecha}</p>`;
+  <p class="meta">Periodo ${c.y0}–${c.y1}${c.tipo ? " · " + repEsc(c.tipo) : ""} · ${c.n} trabajos en el filtro · Generado el ${fecha}</p>`;
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe ${repEsc(tab)} · Memorias DIINF</title>
 <style>
   :root{--p:#8C4799;--o:#EA7600;--t:#00A499;--ink:#2A2340;--mut:#6B6480;--line:#E7DEF0;}

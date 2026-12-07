@@ -118,8 +118,8 @@ function plotAnios(rows) {
     type: 'bar', x, y, marker: { color: C.emerald, line: { width: 0 } },
     hovertemplate: '<b>%{x}</b> · %{y} pub.<extra></extra>'
   }], Object.assign({}, PLAYOUT, {
-    margin: { t: 14, r: 14, b: 48, l: 44 },
-    xaxis: { dtick: 1, tickangle: -45, gridcolor: 'rgba(0,0,0,0)' },
+    margin: { t: 14, r: 14, b: 40, l: 44 },
+    xaxis: { dtick: x.length <= 14 ? 1 : undefined, tickangle: x.length <= 14 ? 0 : -45, gridcolor: 'rgba(0,0,0,0)', type: 'category' },
     yaxis: { gridcolor: C.line, zeroline: false }, bargap: 0.45
   }), PCFG);
 }
@@ -256,7 +256,7 @@ function plotFuentes(rows) {
   if (!f.length) { document.getElementById('v_fuentes').innerHTML = '<div class="empty">Sin datos.</div>'; return; }
   Plotly.newPlot('v_fuentes', [{
     type: 'bar', orientation: 'h', y: f.map(e => e[0]), x: f.map(e => e[1]),
-    marker: { color: C.amber }, hovertemplate: '%{y}: %{x}<extra></extra>'
+    marker: { color: C.emerald }, hovertemplate: '%{y}: %{x}<extra></extra>'
   }], Object.assign({}, PLAYOUT, {
     margin: { t: 10, r: 16, b: 40, l: 320 },
     xaxis: { gridcolor: C.line, zeroline: false }, yaxis: { automargin: true }, bargap: 0.3

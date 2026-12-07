@@ -27,7 +27,7 @@ El separador tiene que ser la coma porque el lector de la app (`parseCSV` en `..
 | Columna | Contenido |
 |---|---|
 | `ESTUDIANTE` | Nombre del o la estudiante. |
-| `PREGRADO`, `MODALIDAD`, `POSGRADO` | Programa de pregrado, jornada (`DIURNA` o `VESPERTINA`, a veces vacía) y programa de posgrado si corresponde. |
+| `PREGRADO`, `MODALIDAD`, `POSGRADO` | Programa de pregrado, jornada (`DIURNA` o `VESPERTINA`, a veces vacía) y programa de posgrado si corresponde. Un trabajo de magíster convalidado como trabajo de titulación de la carrera lleva la carrera en `PREGRADO` y el magíster en `POSGRADO`. Seis trabajos de 2025 lo traen combinado en `PREGRADO` (por ejemplo, "INGENIERÍA CIVIL EN INFORMÁTICA/Magister") y la app también los entiende; [el README del módulo](../README.md#programas-y-tipo-de-trabajo) explica cómo. |
 | `PROFESOR GUIA`, `PROFESOR COGUIA` | Guía y co-guía del trabajo. |
 | `TITULO`, `ANIO PUBLICACION` | Título y año. Los años van de 2015 a 2025 y 56 filas no tienen año. |
 | `LICENCIA`, `AUTORIZACION`, `¿EXISTE RESUMEN?`, `CHECKLIST` | Campos administrativos del registro. |
@@ -63,7 +63,7 @@ The separator has to be a comma because the app's reader (`parseCSV` in `../app_
 | Column | Contents |
 |---|---|
 | `ESTUDIANTE` | Student name. |
-| `PREGRADO`, `MODALIDAD`, `POSGRADO` | Undergraduate programme, schedule (`DIURNA` or `VESPERTINA`, sometimes empty) and graduate programme when there is one. |
+| `PREGRADO`, `MODALIDAD`, `POSGRADO` | Undergraduate programme, schedule (`DIURNA` or `VESPERTINA`, sometimes empty) and graduate programme when there is one. A master's project accepted as the degree project of an undergraduate programme carries the undergraduate programme in `PREGRADO` and the master's programme in `POSGRADO`. Six projects from 2025 carry both in `PREGRADO` (for example, "INGENIERÍA CIVIL EN INFORMÁTICA/Magister") and the app reads them too; [the module README](../README.md#programmes-and-type-of-work) explains how. |
 | `PROFESOR GUIA`, `PROFESOR COGUIA` | Supervisor and co-supervisor of the project. |
 | `TITULO`, `ANIO PUBLICACION` | Title and year. Years range from 2015 to 2025, and 56 rows have no year. |
 | `LICENCIA`, `AUTORIZACION`, `¿EXISTE RESUMEN?`, `CHECKLIST` | Administrative fields of the record. |

@@ -6,17 +6,19 @@
 function renderSummaryCards(){
   const rows = state.filtered;
   const total = rows.length;
-  const pre = countWhere(rows, r => PREGRADO.includes(clean(r.PREGRADO)));
-  const pos = countWhere(rows, r => POSGRADO.includes(clean(r.POSGRADO)));
+  // Misma regla en Perfiles, Indicadores, Informes y Asistente: los programas estandarizados (app.js).
+  // Los 6 trabajos escritos como "INGENIERÍA CIVIL EN INFORMÁTICA/Magister" cuentan en pregrado y en posgrado.
+  const pre = countWhere(rows, esPregrado);
+  const pos = countWhere(rows, esPosgrado);
   const coguia = countWhere(rows, r => valid(r["PROFESOR COGUIA"]));
   const conEnlace = countWhere(rows, r => tieneEnlace(r));
   const topYear = topCounts(rows, r => yearOf(r)?.toString(), 1)[0];
   const topGuide = topCounts(rows, r => clean(r["PROFESOR GUIA"]), 1)[0];
   const topArea = topCounts(rows, r => cleanDomain(r.AREA_CONOCIMIENTO), 1)[0];
 
-  const S = k => tt("card.sub."+k, {period:"Periodo",works:"trabajos",noData:"Sin datos",ofFilter:"con filtros actuales"}[k]);
+  const S = k => tt("card.sub."+k, {period:"Periodo",works:"trabajos",noData:"Sin datos",ofFilter:"con filtros actuales",missing:"faltan"}[k]);
   const cards = [
-    {k:tt("card.works","Trabajos de título"), h:"card.works", v:fmt(total), s:`${S("period")} ${state.years[0]}-${state.years[1]}`, icon:"fa-file-lines", cls:""},
+    {k:tt("card.works","Trabajos de título"), h:"card.works", v:fmt(total), s:`${S("period")} ${state.years[0]}–${state.years[1]}`, icon:"fa-file-lines", cls:""},
     {k:tt("card.pre","Pregrado"), h:"card.pre", v:fmt(pre), s:`${pct(percent(pre,total))} ${S("ofFilter")}`, icon:"fa-user-graduate", cls:"teal"},
     {k:tt("card.pos","Posgrado"), h:"card.pos", v:fmt(pos), s:`${pct(percent(pos,total))} ${S("ofFilter")}`, icon:"fa-building-columns", cls:"orange"},
     {k:tt("card.coguia","Con co-guía"), h:"card.coguia", v:fmt(coguia), s:`${pct(percent(coguia,total))} ${S("ofFilter")}`, icon:"fa-people-arrows", cls:""},
@@ -24,7 +26,7 @@ function renderSummaryCards(){
     {k:tt("card.topGuide","Guía con más trabajos"), h:"card.topGuide", v:topGuide ? fmt(topGuide.value) : "—", s:topGuide ? compactName(topGuide.name) : S("noData"), icon:"fa-chalkboard-user", cls:"orange"},
     {k:tt("card.topArea","Área dominante"), h:"card.topArea", v:topArea ? fmt(topArea.value) : "—", s:topArea ? topArea.name : S("noData"), icon:"fa-diagram-project", cls:""},
     {k:tt("card.link","En el repositorio"), h:"card.link", v:fmt(conEnlace),
-     s:total ? `${pct(percent(conEnlace,total))}, faltan ${fmt(total-conEnlace)}` : S("noData"),
+     s:total ? `${pct(percent(conEnlace,total))}, ${S("missing")} ${fmt(total-conEnlace)}` : S("noData"),
      icon:"fa-link", cls:(total && conEnlace/total < 0.9) ? "orange" : "teal"},
   ];
 
@@ -44,16 +46,16 @@ function renderAnnualChart(target, rows){
     type: "bar",
     x: counts.map(d => d.name),
     y: counts.map(d => d.value),
-    marker: {color: C.purple, line: {color: C.purpleDark, width: 1}},
-    hovertemplate: "Año %{x}<br>%{y} trabajos<extra></extra>"
+    marker: {color: C.purple, line: {width: 0}},
+    hovertemplate: tt("chart.yearHover", "Año") + " %{x}<br>%{y} " + tt("chart.works", "trabajos") + "<extra></extra>"
   }], plotLayout({
     margin: {l: 46, r: 16, t: 16, b: 46},
-    yaxis: {gridcolor: "#F0EAF3", title: "Trabajos", rangemode: "tozero"},
-    xaxis: {gridcolor: "#F0EAF3", title: ""}
+    yaxis: {gridcolor: "#ECF0F2", title: "", rangemode: "tozero"},
+    xaxis: {gridcolor: "rgba(0,0,0,0)", title: "", type: "category", tickangle: 0}
   }), plotConfig());
 }
 
-function renderBar(target, rows, accessor, orientation = "h", limit = 10, labelFn = null){
+function renderBar(target, rows, accessor, orientation = "h", limit = 10, labelFn = null, fullFn = null){
   const counts = topCounts(rows, accessor, limit).reverse();
   const full = counts.map(d => d.name);
   const labels = labelFn ? full.map(labelFn) : full;
@@ -62,19 +64,20 @@ function renderBar(target, rows, accessor, orientation = "h", limit = 10, labelF
     orientation,
     x: counts.map(d => d.value),
     y: labels,
-    customdata: full,
-    marker: {color: counts.map((_,i) => i % 2 ? C.orange : C.purple)},
+    customdata: fullFn ? full.map(fullFn) : full,   // nombre completo en el hover
+    // Una sola serie, un solo color: alternar colores sugería categorías que no existen.
+    marker: {color: C.purple, line: {width: 0}},
     hovertemplate: "%{customdata}<br>%{x} " + tt("chart.works", "trabajos") + "<extra></extra>"
   }], plotLayout({
     margin: {l: labelFn ? 150 : 160, r: 20, t: 16, b: 42},
-    xaxis: {gridcolor: "#F0EAF3", rangemode: "tozero"},
+    xaxis: {gridcolor: "#ECF0F2", rangemode: "tozero"},
     yaxis: {gridcolor: "rgba(0,0,0,0)", automargin: true}
   }), plotConfig());
 }
 
 function renderSummaryCharts(){
   renderAnnualChart("chart_anios", state.filtered);
-  renderBar("chart_programas", state.filtered, programsOf, "h", 10, shortProgram);
+  renderBar("chart_programas", state.filtered, programsOf, "h", 10, shortProgram, programName);
   renderBar("chart_area_conocimiento", state.filtered, r => cleanDomain(r.AREA_CONOCIMIENTO), "h", 10);
   renderBar("chart_area_aplicacion", state.filtered, r => cleanDomain(r.AREA_APLICACION), "h", 10);
 }
@@ -83,18 +86,21 @@ function indicatorRows(){
   const rows = state.filtered;
   const totalHist = state.data.length;
   const total = rows.length;
-    const pre = rows.filter(r => valid(r.PREGRADO));
-    const pos = rows.filter(r => valid(r.POSGRADO));
+    const pre = rows.filter(esPregrado);
+    const pos = rows.filter(esPosgrado);
     const coguia = rows.filter(r => valid(r["PROFESOR COGUIA"]));
+    // Programas estandarizados (app.js): un trabajo de Civil con magíster suma en TTC y en TTmgi,
+    // y se mantiene TTC + TTE = TTpre y TTmgi + TTmgc + TTdoc = TTpos.
+    const enPrograma = clave => countWhere(rows, r => programsOf(r).includes(clave));
     const values = [
       ["TT", "Total de trabajos de título", total],
       ["TTpre", "Total de trabajos de título de pregrado", pre.length],
-      ["TTC", "Total de trabajos de Ingeniería Civil en Informática", countWhere(rows, r => clean(r.PREGRADO) === "INGENIERÍA CIVIL EN INFORMÁTICA")],
-      ["TTE", "Total de trabajos de Ingeniería de Ejecución en Computación e Informática", countWhere(rows, r => clean(r.PREGRADO) === "INGENIERÍA DE EJECUCIÓN EN COMPUTACIÓN E INFORMÁTICA")],
+      ["TTC", "Total de trabajos de Ingeniería Civil en Informática", enPrograma("civil")],
+      ["TTE", "Total de trabajos de Ingeniería de Ejecución en Computación e Informática", enPrograma("exec")],
       ["TTpos", "Total de trabajos de título de posgrado", pos.length],
-      ["TTmgi", "Total de trabajos de Magíster en Ingeniería Informática", countWhere(rows, r => clean(r.POSGRADO) === "MAGÍSTER EN INGENIERÍA INFORMÁTICA")],
-      ["TTmgc", "Total de trabajos de Magíster en Seguridad, Peritaje y Auditoría en Procesos Informáticos", countWhere(rows, r => clean(r.POSGRADO) === "MAGÍSTER EN SEGURIDAD, PERITAJE Y AUDITORÍA EN PROCESOS INFORMÁTICOS")],
-      ["TTdoc", "Total de trabajos de Doctorado en Ciencias de la Ingeniería, mención Ingeniería Informática", countWhere(rows, r => clean(r.POSGRADO) === "DOCTORADO EN CIENCIAS DE LA INGENIERÍA, MENCIÓN INGENIERÍA INFORMÁTICA")],
+      ["TTmgi", "Total de trabajos de Magíster en Ingeniería Informática", enPrograma("minf")],
+      ["TTmgc", "Total de trabajos de Magíster en Seguridad, Peritaje y Auditoría en Procesos Informáticos", enPrograma("msec")],
+      ["TTdoc", "Total de trabajos de Doctorado en Ciencias de la Ingeniería, mención Ingeniería Informática", enPrograma("phd")],
       ["TTCG", "Total de trabajos de título con profesores co-guía", coguia.length]
     ];
     const base = values.map(([ind, desc, n]) => ({Indicador: ind, Descripción: desc, Cantidad: n, "Participación (%)": pct(percent(n, totalHist))}));
@@ -117,8 +123,8 @@ function indicatorRows(){
       ["TCG%", "Tasa de co-guía (trabajos con co-guía / total)", pct(percent(coguia.length, total)), "—"],
       ["PRE%", "Proporción de pregrado", pct(percent(pre.length, total)), "—"],
       ["POS%", "Proporción de posgrado", pct(percent(pos.length, total)), "—"],
-      ["DIV", "Diversidad temática (Shannon normalizado 0–1)", H.toLocaleString("es-CL", {maximumFractionDigits: 2}), "—"],
-      ["MEDIA", "Producción media anual", (total/span).toLocaleString("es-CL", {maximumFractionDigits: 1}), "—"],
+      ["DIV", "Diversidad temática (Shannon normalizado 0–1)", H.toLocaleString(numLocale(), {maximumFractionDigits: 2}), "—"],
+      ["MEDIA", "Producción media anual", (total/span).toLocaleString(numLocale(), {maximumFractionDigits: 1}), "—"],
       ["CONC5", "Concentración: participación de los 5 guías principales", pct(percent(top5, total)), "—"]
     ];
     const out = base.concat(derived.map(([ind, desc, val, part]) => ({Indicador: ind, Descripción: desc, Cantidad: val, "Participación (%)": part})));
@@ -143,8 +149,8 @@ function academicIndicatorRows(){
       "Guiados": guia.length,
       "Co-guiados": co.length,
       "Total": involved.length,
-      "Pregrado": countWhere(involved, r => valid(r.PREGRADO)),
-      "Posgrado": countWhere(involved, r => valid(r.POSGRADO)),
+      "Pregrado": countWhere(involved, esPregrado),
+      "Posgrado": countWhere(involved, esPosgrado),
       "Áreas": areas.size
     };
   }).sort((a,b) => (b.Total - a.Total) || (b.Guiados - a.Guiados) || a["Académico(a)"].localeCompare(b["Académico(a)"], "es"));
@@ -255,7 +261,7 @@ function renderDomain(){
     hovertemplate: "%{y}<br>Año %{x}<br>%{text}<extra></extra>"
   }], plotLayout({
     margin: {l: 190, r: 20, t: 12, b: 44},
-    xaxis: {dtick: 1, range: [state.years[0] - .5, state.years[1] + .5], gridcolor: "#F0EAF3"},
+    xaxis: {dtick: 1, range: [state.years[0] - .5, state.years[1] + .5], gridcolor: "#ECF0F2"},
     yaxis: {categoryorder:"array", categoryarray: authors, automargin:true, gridcolor:"rgba(0,0,0,0)"}
   }), plotConfig());
 

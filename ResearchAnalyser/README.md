@@ -18,7 +18,7 @@ Las capturas de [docs/screenshots/](docs/screenshots/) muestran una versión ant
 
 - `index.html` es la portada: desde ahí se elige Publicaciones o Tesis y memorias, y el enlace "Inicio" de la barra lateral de cada módulo vuelve a ella. La portada muestra cuántos registros tiene cada base; parte con las cifras escritas en el HTML y las reemplaza por el conteo real cuando termina de cargar el `data.js` de cada módulo.
 - `publicaciones/index.html` y `tesis/index.html` son los dos módulos, y la cabecera permite pasar de uno a otro.
-- Al abrir, cada módulo filtra los últimos cinco años hasta el año en curso, acotados a los años que tiene su base. El botón "Cambiar filtros" amplía o cambia ese periodo y las unidades consultadas.
+- Al abrir, cada módulo filtra los últimos cinco años hasta el año en curso, acotados a los años que tiene su base. El botón "Cambiar filtros" amplía o cambia ese periodo y las unidades consultadas. En Tesis también elige el tipo de trabajo: todo el pregrado, todo el posgrado o un programa.
 - El navegador guarda el idioma elegido en `localStorage`: la portada y Tesis usan la clave `memorias_lang`, y Publicaciones usa `biblio_lang`.
 
 ### Los dos módulos
@@ -27,27 +27,34 @@ Las capturas de [docs/screenshots/](docs/screenshots/) muestran una versión ant
 
 **Tesis y memorias** lee `tesis/data/data.js`, que empaqueta `tesis/data/memorias.csv` y `tesis/data/academicos.csv`. La primera tiene 898 trabajos de título con 20 campos (años 2015 a 2025, con 56 trabajos sin año registrado y 790 con enlace al repositorio), y la segunda trae el correo y la URL de la foto de 59 académicos. El pie indica que la base está actualizada hasta el 1 de julio de 2026.
 
-En los dos módulos la barra lateral lleva al Resumen, al catálogo (Publicaciones o Tesis y memorias, con la ficha completa de cada registro), a Académicos y unidad (perfiles), a Comparar académicos, a Áreas y evolución, a Análisis (indicadores, hallazgos, comparaciones y oportunidades) y a Informes, que genera reportes HTML y tablas CSV con los filtros activos. La cabecera abre el Asistente, y al pie de la barra están "Todas las herramientas" y "Base completa".
+En Tesis, cada trabajo queda con sus programas oficiales. Un trabajo de magíster convalidado como trabajo de titulación de la carrera cuenta en los dos programas, así que Pregrado y Posgrado pueden sumar más que el total; [el README de tesis/](tesis/README.md#programas-y-tipo-de-trabajo) explica la regla.
+
+En los dos módulos la barra lateral lleva al Resumen, al catálogo (Publicaciones o Tesis y memorias, con la ficha completa de cada registro), a Académicos y unidad (perfiles), a Comparar académicos, a Áreas y evolución, a Análisis (indicadores, hallazgos, comparaciones y oportunidades) y a Informes, que genera reportes HTML y tablas CSV con los filtros activos. La cabecera trae un buscador rápido de personas y registros, que también se abre con la tecla `/`, y el botón del Asistente; al pie de la barra están "Todas las herramientas" y "Base completa". En pantallas angostas, como la de un teléfono, la barra lateral se abre con el botón de menú.
 
 ### Asistente
 
 Responde en el navegador, sin API ni servidor, sobre las filas del filtro activo. Entiende la pregunta como una intención (contar, listar, ranking, comparar, coautores, temas, evolución por año, revistas, países, cuartiles, métricas, definir un área) más condiciones que se combinan en una misma frase: persona, años ("desde 2020", "entre 2018 y 2022", "últimos 5 años"), cuartil, WoS o Scopus, tipo de documento, tema, país, programa, rol de guía o co-guía y con o sin enlace. Cada respuesta parte con "Entendí: …" para que se pueda verificar qué condiciones aplicó. Funciona en español, inglés y portugués.
 
-Las reglas comunes están en `shared/asistente.js`; los campos de cada base, los sinónimos propios y el formato de cada respuesta están en `publicaciones/app_chat.js` y `tesis/app_chat.js`. Para agregar equivalencias de términos (por ejemplo, un nuevo tema en dos idiomas) basta con añadirlas al mapa `SINONIMOS` del motor o al `CHAT_BILINGUAL_TERMS` del módulo. El asistente no usa Ollama ni ningún modelo externo.
+Las reglas comunes están en `asistente.js`, en la raíz de la app; los campos de cada base, los sinónimos propios y el formato de cada respuesta están en `publicaciones/app_chat.js` y `tesis/app_chat.js`. Para agregar equivalencias de términos (por ejemplo, un nuevo tema en dos idiomas) basta con añadirlas al mapa `SINONIMOS` del motor o al `CHAT_BILINGUAL_TERMS` del módulo. El asistente no usa Ollama ni ningún modelo externo.
 
 ### Estructura
 
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Portada con las tarjetas de los dos módulos. |
+| `index.html`, `portal.css`, `portal.js` | Portada con las tarjetas de los dos módulos. `portal.js` trae sus textos en los tres idiomas, el selector de idioma y el conteo de registros, que obtiene cargando `publicaciones/data/data.js` y `tesis/data/data.js`. |
+| `theme.css`, `theme.js` | Diseño común a la portada y a los dos módulos: paleta USACH, tipografías, componentes y apariencia de los gráficos de plotly.js. `theme.js` agrega bajo cada gráfico su tabla de datos ("Ver tabla"). |
+| `institutional.css`, `institutional.js` | Variables de color por módulo y el conmutador entre módulos; ajustan los colores sin tocar los datos ni los cálculos. |
+| `academic-tools.css`, `academic-tools.js` | Controles comunes en los tres idiomas: comparar académicos, vista de áreas, barras segmentadas, buscador rápido de la cabecera y menú lateral en pantallas angostas. |
+| `asistente.js` | Motor del asistente local. Cada módulo lo configura en su `app_chat.js`. |
+| `assets/` | Logos del Departamento e ilustraciones de la portada y del asistente. |
 | [publicaciones/](publicaciones/) | Módulo de publicaciones: página, scripts, estilos, datos, librerías y tipografías. |
-| [tesis/](tesis/) | Módulo de tesis y memorias. Usa las librerías de `publicaciones/lib/` y tiene sus propios datos, estilos y tipografías. |
-| [shared/](shared/) | Estilos y scripts comunes a la portada y a los dos módulos (tema visual, colores institucionales, controles de comparación y motor del asistente). También guarda copias de librerías, fuentes e imágenes que ninguna página carga. |
+| [tesis/](tesis/) | Módulo de tesis y memorias. Usa las librerías y tipografías de `publicaciones/` y tiene sus propios datos y estilos. |
 | [herramientas/](herramientas/) | Herramientas para armar y corregir las bases: `procesador.html`, `gestor_tesis.html` y `configurar_ollama.bat`. |
-| [warmup/](warmup/) | Script y unidad systemd que dejan un modelo cargado en Ollama. |
 | [docs/](docs/) | Capturas de pantalla de una versión anterior. |
 | `CITATION.cff`, `LICENSE` | Cita del software y licencia. |
-| `.nojekyll` | Marca vacía para GitHub Pages; hay otra en `publicaciones/` y otra en `tesis/`. |
+| `.nojekyll` | Marca vacía para GitHub Pages. |
+
+Las páginas piden los archivos comunes y los scripts de cada módulo con un parámetro de versión (por ejemplo `theme.css?v=20261207f`) para que el navegador no use una copia vieja. Si cambias uno, conviene cambiar también ese parámetro en las páginas que lo cargan (`index.html`, `publicaciones/index.html` o `tesis/index.html`).
 
 ### Actualizar los datos
 
@@ -80,10 +87,6 @@ El número al final del nombre de cada archivo es el identificador de Scopus del
 `herramientas/gestor_tesis.html` abre el `data.js` de `tesis/data/`, el Excel o un CSV, permite editar como planilla el enlace (`ENLACE`) y las tres columnas de área (`AREA_APLICACION`, `AREA_CONOCIMIENTO`, `AREA_SWEBOK`), pegar enlaces en bloque desde Excel y clasificar con Ollama las tesis sin área. Al final descarga `data.js` y el CSV, o los escribe en la carpeta `tesis/data` elegida.
 
 Para que una página abierta desde el disco pueda hablar con Ollama, Ollama tiene que aceptar ese origen. En Windows lo hace `herramientas/configurar_ollama.bat`: guarda `OLLAMA_ORIGINS="*"`, reinicia Ollama y comprueba la conexión. El propio script advierte que con ese valor cualquier página web puede hablarle al Ollama local y explica cómo volver atrás. En otros sistemas basta con iniciar Ollama con `OLLAMA_ORIGINS="*" ollama serve`.
-
-### warmup/
-
-`warmup/warmup.sh` envía `pub_body.json` y `tesis_body.json` a `$OLLAMA_URL/api/chat` (por defecto `http://127.0.0.1:11434`) con `keep_alive: -1`, para dejar el modelo `llama3.2:3b` cargado en memoria, y `ollama-warmup.service` lo ejecuta al arrancar el servidor desde la ruta fija `/var/www/html/ResearchAnalyser/warmup/warmup.sh`. Ninguna página de la app actual llama a Ollama: el asistente responde en el navegador y las herramientas usan `/api/generate` con el modelo que se elija en ellas.
 
 ### Descarga de la base completa
 
@@ -125,7 +128,7 @@ The screenshots in [docs/screenshots/](docs/screenshots/) show an earlier versio
 
 - `index.html` is the home page: it leads to Publications or Theses and projects, and the "Home" link in each module's sidebar returns to it. The home page shows how many records each database holds; it starts with the figures written in the HTML and replaces them with the real count once each module's `data.js` has loaded.
 - `publicaciones/index.html` and `tesis/index.html` are the two modules, and the header switches between them.
-- On opening, each module filters the last five years up to the current year, limited to the years present in its database. The "Cambiar filtros" (change filters) button widens or changes that period and the units in scope.
+- On opening, each module filters the last five years up to the current year, limited to the years present in its database. The "Cambiar filtros" (change filters) button widens or changes that period and the units in scope. In Theses it also selects the type of work: all undergraduate projects, all graduate projects or one programme.
 - The browser stores the chosen language in `localStorage`: the home page and Theses use the key `memorias_lang`, and Publications uses `biblio_lang`.
 
 ### The two modules
@@ -134,27 +137,34 @@ The screenshots in [docs/screenshots/](docs/screenshots/) show an earlier versio
 
 **Theses and projects** reads `tesis/data/data.js`, which packs `tesis/data/memorias.csv` and `tesis/data/academicos.csv`. The first file holds 898 degree projects with 20 fields (years 2015 to 2025, with 56 projects without a recorded year and 790 with a repository link), and the second holds the email address and photo URL of 59 academics. The footer states that the database is updated up to 1 July 2026.
 
-In both modules the sidebar leads to the Overview, to the catalogue (Publications or Theses and projects, with the full record of each entry), to Academics and unit (profiles), to Compare academics, to Areas and evolution, to Analysis (indicators, insights, comparisons and opportunities) and to Reports, which generates HTML reports and CSV tables with the active filters. The header opens the Assistant, and the bottom of the sidebar holds "All tools" and "Full database".
+In Theses, each project carries its official programmes. A master's project accepted as the degree project of an undergraduate programme counts in both programmes, so Undergraduate and Graduate can add up to more than the total; [the tesis/ README](tesis/README.md#programmes-and-type-of-work) explains the rule.
+
+In both modules the sidebar leads to the Overview, to the catalogue (Publications or Theses and projects, with the full record of each entry), to Academics and unit (profiles), to Compare academics, to Areas and evolution, to Analysis (indicators, insights, comparisons and opportunities) and to Reports, which generates HTML reports and CSV tables with the active filters. The header holds a quick search for people and records, which also opens with the `/` key, and the Assistant button; the bottom of the sidebar holds "All tools" and "Full database". On narrow screens, such as a phone, the sidebar opens with the menu button.
 
 ### Assistant
 
 It answers in the browser, with no API or server, using the rows of the active filter. It reads a question as an intent (count, list, rank, compare, co-authors, topics, evolution by year, journals, countries, quartiles, metrics, define an area) plus conditions that can be combined in one sentence: person, years ("since 2020", "between 2018 and 2022", "last 5 years"), quartile, WoS or Scopus, document type, topic, country, programme, supervisor or co-supervisor role, and with or without a link. Every answer starts with "Entendí: …" (I understood) so that the applied conditions can be checked. It works in Spanish, English and Portuguese.
 
-The shared rules live in `shared/asistente.js`; the fields of each database, the module's own synonyms and the format of each answer live in `publicaciones/app_chat.js` and `tesis/app_chat.js`. To add equivalent terms (for example, a new topic in two languages), add them to the engine's `SINONIMOS` map or to the module's `CHAT_BILINGUAL_TERMS`. The assistant does not use Ollama or any external model.
+The shared rules live in `asistente.js`, at the root of the app; the fields of each database, the module's own synonyms and the format of each answer live in `publicaciones/app_chat.js` and `tesis/app_chat.js`. To add equivalent terms (for example, a new topic in two languages), add them to the engine's `SINONIMOS` map or to the module's `CHAT_BILINGUAL_TERMS`. The assistant does not use Ollama or any external model.
 
 ### Structure
 
 | Path | Contents |
 |---|---|
-| `index.html` | Home page with the cards of the two modules. |
+| `index.html`, `portal.css`, `portal.js` | Home page with the cards of the two modules. `portal.js` holds its texts in the three languages, the language selector and the record count, which it obtains by loading `publicaciones/data/data.js` and `tesis/data/data.js`. |
+| `theme.css`, `theme.js` | Design shared by the home page and both modules: USACH palette, fonts, components and the look of the plotly.js charts. `theme.js` adds the data table under each chart ("Ver tabla", show table). |
+| `institutional.css`, `institutional.js` | Colour variables for each module and the module switcher; they adjust colours without touching the data or the calculations. |
+| `academic-tools.css`, `academic-tools.js` | Shared controls in the three languages: compare academics, the areas view, segmented bars, the quick search in the header and the side menu on narrow screens. |
+| `asistente.js` | Engine of the local assistant. Each module configures it in its `app_chat.js`. |
+| `assets/` | Department logos and the illustrations of the home page and the assistant. |
 | [publicaciones/](publicaciones/) | Publications module: page, scripts, styles, data, libraries and fonts. |
-| [tesis/](tesis/) | Theses module. It uses the libraries in `publicaciones/lib/` and has its own data, styles and fonts. |
-| [shared/](shared/) | Styles and scripts shared by the home page and both modules (visual theme, institutional colours, comparison controls and the assistant engine). It also keeps copies of libraries, fonts and images that no page loads. |
+| [tesis/](tesis/) | Theses module. It uses the libraries and fonts in `publicaciones/` and has its own data and styles. |
 | [herramientas/](herramientas/) | Tools that build and correct the databases: `procesador.html`, `gestor_tesis.html` and `configurar_ollama.bat`. |
-| [warmup/](warmup/) | Script and systemd unit that keep a model loaded in Ollama. |
 | [docs/](docs/) | Screenshots of an earlier version. |
 | `CITATION.cff`, `LICENSE` | Software citation and licence. |
-| `.nojekyll` | Empty marker for GitHub Pages; there is another one in `publicaciones/` and another in `tesis/`. |
+| `.nojekyll` | Empty marker for GitHub Pages. |
+
+The pages request the shared files and each module's scripts with a version parameter (for example `theme.css?v=20261207f`) so that the browser does not use an old copy. If you change one of them, change that parameter as well in the pages that load it (`index.html`, `publicaciones/index.html` or `tesis/index.html`).
 
 ### Updating the data
 
@@ -187,10 +197,6 @@ The number at the end of each file name is the academic's Scopus identifier, and
 `herramientas/gestor_tesis.html` opens the `data.js` from `tesis/data/`, the Excel file or a CSV, lets the user edit the link (`ENLACE`) and the three area columns (`AREA_APLICACION`, `AREA_CONOCIMIENTO`, `AREA_SWEBOK`) as a spreadsheet, paste links in bulk from Excel and classify theses without an area through Ollama. It then downloads `data.js` and the CSV, or writes them into the chosen `tesis/data` folder.
 
 For a page opened from disk to talk to Ollama, Ollama has to accept that origin. On Windows, `herramientas/configurar_ollama.bat` does it: it stores `OLLAMA_ORIGINS="*"`, restarts Ollama and checks the connection. The script itself warns that with this value any web page can talk to the local Ollama, and it explains how to undo the change. On other systems, start Ollama with `OLLAMA_ORIGINS="*" ollama serve`.
-
-### warmup/
-
-`warmup/warmup.sh` sends `pub_body.json` and `tesis_body.json` to `$OLLAMA_URL/api/chat` (by default `http://127.0.0.1:11434`) with `keep_alive: -1`, to keep the `llama3.2:3b` model loaded in memory, and `ollama-warmup.service` runs it at server start-up from the fixed path `/var/www/html/ResearchAnalyser/warmup/warmup.sh`. No page of the current app calls Ollama: the assistant answers in the browser, and the tools use `/api/generate` with the model chosen in them.
 
 ### Downloading the full database
 

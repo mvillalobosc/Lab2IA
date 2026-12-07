@@ -107,10 +107,16 @@ function bindEvents(){
     setTimeout(() => window.dispatchEvent(new Event("resize")), 80);
   });
 
-  ["y_min", "y_max"].forEach(id => el(id).addEventListener("input", applyFilters));
+  // Los dos tiradores comparten la barra: el de inicio no pasa al de término ni al revés
+  ["y_min", "y_max"].forEach(id => el(id).addEventListener("input", () => {
+    const a = el("y_min"), b = el("y_max");
+    if(Number(a.value) > Number(b.value)){ if(id === "y_min") a.value = b.value; else b.value = a.value; }
+    applyFilters();
+  }));
   el("f_institucion").addEventListener("change", () => { populateDepartamentos(); applyFilters(); });
   el("f_departamento").addEventListener("change", applyFilters);
   el("f_enlace").addEventListener("change", applyFilters);
+  el("f_tipo").addEventListener("change", applyFilters);
   ["dom_tipo", "dom_clave"].forEach(id => el(id).addEventListener("change", renderDomain));
   el("perf_academico").addEventListener("change", renderProfile);
 
@@ -156,6 +162,7 @@ function bootstrapData(memorias, academicos){
   const institutions = [...new Set(state.data.map(r => clean(r.UNIVERSIDAD)).filter(Boolean))].sort((a,b) => a.localeCompare(b, "es"));
   el("f_institucion").innerHTML = institutions.map(u => `<option value="${u.replace(/"/g,"&quot;")}">${prettyOrg(u)}</option>`).join("");
   populateDepartamentos();
+  fillTipoOptions();
   setOptions(el("perf_academico"), allAcademics(), null);
 
   bindEvents();
