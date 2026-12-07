@@ -272,12 +272,24 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
   .leyenda:not(.abierta) .ley-item{display:none}
   .leyenda.abierta h4{margin-bottom:6px}
   .leyenda.abierta h4::after{transform:rotate(45deg)}
-  .bienv-pasos{grid-template-columns:1fr}
+  .bienv-pasos{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+  /* en el teléfono cada paso de la bienvenida va en una fila (ícono a la izquierda) para que el botón quede a la vista */
+  .bp{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:12px}
+  .bp .ic{grid-row:1 / span 3}
+  .bp b{margin:2px 0 2px}
+  .bienv .sub{margin-bottom:14px;font-size:15px}
   .tarjeta-pad{padding:22px 20px}
   .bienv h1{font-size:23px}
   .aviso{max-width:calc(100% - 70px);top:10px;font-size:13px}
 }
 @media (max-width:420px){
   .titulo{display:none}
+  .velo{padding:10px}
+  .tarjeta{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .tarjeta-pad{padding:18px 16px}
+  .bienv h1{font-size:21px}
+  .bienv .sub{font-size:14.5px}
+  .bp{padding:10px 12px}
+  .bp span{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

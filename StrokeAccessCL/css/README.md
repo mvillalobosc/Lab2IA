@@ -8,7 +8,7 @@ Esta carpeta tiene la única hoja de estilos propia de la aplicación y la letra
 
 ### `estilos.css`
 
-El archivo tiene 283 líneas. Parte con la letra y las variables de `:root` y sigue con bloques marcados con comentarios:
+El archivo tiene 295 líneas. Parte con la letra y las variables de `:root` y sigue con bloques marcados con comentarios:
 
 | Bloque | Qué define |
 |---|---|
@@ -24,7 +24,7 @@ El archivo tiene 283 líneas. Parte con la letra y las variables de `:root` y si
 | marcadores | Los pines propios (`.pin-h`), los grupos de marcadores (`.marker-cluster`), las ventanas emergentes, el marcador del punto consultado (`.punto-marker`) y el cursor de mira. |
 | diálogos | El velo de fondo, la bienvenida, la ventana de ayuda, los enlaces de descarga y los globos de las preguntas "?". |
 
-La hoja tiene cuatro reglas `@media`. Bajo 1180 px, el panel baja a 360 px, se oculta el subtítulo y los botones de la cabecera quedan solo con su ícono. Bajo 820 px (teléfonos y tabletas en vertical), el mapa va arriba con el 58 % del alto de la pantalla, el panel va debajo y la leyenda se pliega; en ese ancho `js/app.js` pone la escala del mapa arriba a la izquierda para que no choque con la leyenda. Bajo 420 px se oculta el título de la cabecera. La cuarta quita las transiciones cuando el sistema pide reducir el movimiento.
+La hoja tiene cuatro reglas `@media`. Bajo 1180 px, el panel baja a 360 px, se oculta el subtítulo y los botones de la cabecera quedan solo con su ícono. Bajo 820 px (teléfonos y tabletas en vertical), el mapa va arriba con el 58 % del alto de la pantalla, el panel va debajo, la leyenda se pliega y los pasos de la bienvenida van uno por fila; en ese ancho `js/app.js` pone la escala del mapa arriba a la izquierda para que no choque con la leyenda. Bajo 420 px se oculta el título de la cabecera y la bienvenida se compacta para que su botón quede a la vista. La cuarta quita las transiciones cuando el sistema pide reducir el movimiento.
 
 Los colores de los tiempos también están en `js/app.js` (constante `TIER_COLOR`), así que un cambio de color se hace en los dos archivos. Los tres colores se revisaron para daltonismo (protanopía, deuteranopía y tritanopía); el de 60 minutos es más oscuro que en la versión anterior (`#EA7600`) para distinguirlo del de 45.
 
@@ -38,7 +38,7 @@ This folder holds the application's only stylesheet of its own and the typeface 
 
 ### `estilos.css`
 
-The file has 283 lines. It starts with the typeface and the `:root` variables and continues with blocks marked by comments:
+The file has 295 lines. It starts with the typeface and the `:root` variables and continues with blocks marked by comments:
 
 | Block | What it defines |
 |---|---|
@@ -54,7 +54,7 @@ The file has 283 lines. It starts with the typeface and the `:root` variables an
 | marcadores | Custom pins (`.pin-h`), marker clusters (`.marker-cluster`), pop-ups, the queried-point marker (`.punto-marker`) and the crosshair cursor. |
 | diálogos | The background veil, the welcome card, the help window, the download links and the "?" pop-overs. |
 
-The stylesheet has four `@media` rules. Below 1180 px, the panel narrows to 360 px, the subtitle is hidden and the header buttons keep only their icon. Below 820 px (phones and portrait tablets), the map goes on top with 58% of the screen height, the panel goes below and the legend folds; at that width `js/app.js` places the map scale at the top left so it does not collide with the legend. Below 420 px, the header title is hidden. The fourth rule removes transitions when the system asks for reduced motion.
+The stylesheet has four `@media` rules. Below 1180 px, the panel narrows to 360 px, the subtitle is hidden and the header buttons keep only their icon. Below 820 px (phones and portrait tablets), the map goes on top with 58% of the screen height, the panel goes below, the legend folds and the welcome steps go one per row; at that width `js/app.js` places the map scale at the top left so it does not collide with the legend. Below 420 px, the header title is hidden and the welcome card is tightened so its button stays in view. The fourth rule removes transitions when the system asks for reduced motion.
 
 The travel-time colours are also defined in `js/app.js` (the `TIER_COLOR` constant), so a colour change must be made in both files. The three colours were checked for colour blindness (protanopia, deuteranopia and tritanopia); the 60 minute colour is darker than in the previous version (`#EA7600`) to tell it apart from the 45 minute one.
 
