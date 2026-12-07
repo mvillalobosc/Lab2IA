@@ -14,7 +14,7 @@
 ## Decisiones de diseño (respecto del código de Branco y de su propuesta):
 ##   1. Cohorte: solo episodios con diagnóstico principal C00-C97 (como dice la
 ##      propuesta). No se mezclan episodios sin cáncer en el entrenamiento.
-##   2. Predictores: solo información disponible al ingreso. Quedan fuera la
+##   2. Atributos: solo información disponible al ingreso. Quedan fuera la
 ##      estadía, los procedimientos, los diagnósticos secundarios, la especialidad
 ##      de egreso y el tipo de actividad, que son insumos del agrupador IR-GRD o
 ##      se registran al alta.
@@ -281,7 +281,7 @@ preparar_cohorte <- function() {
     d <- d[ok_edad]
     n3 <- nrow(d)
 
-    ## Predictores disponibles al ingreso
+    ## Atributos disponibles al ingreso
     sexo <- normalizar(d$SEXO)
     d[, SEX := fifelse(sexo == "HOMBRE", "MALE", fifelse(sexo == "MUJER", "FEMALE", "UNKNOWN"))]
     etnia <- normalizar(d$ETNIA)
@@ -368,7 +368,7 @@ describir_cohorte <- function(coh) {
     coh[, .(N = .N), by = c("CONJUNTO", v)][, pct := round(100 * N / sum(N), 2), by = CONJUNTO][
       , .(variable = v, nivel = get(v), CONJUNTO, N, pct)]
   }))
-  guardar(dcast(desc, variable + nivel ~ CONJUNTO, value.var = c("N", "pct")), "02_predictores_categoricos.csv")
+  guardar(dcast(desc, variable + nivel ~ CONJUNTO, value.var = c("N", "pct")), "02_atributos_categoricos.csv")
   guardar(coh[, .(N = .N, edad_media = round(mean(AGE), 2), edad_de = round(sd(AGE), 2),
                   edad_mediana = round(median(AGE), 2), mortalidad_pct = round(100 * mean(MORTALIDAD), 2)),
               by = CONJUNTO], "02_resumen_conjuntos.csv")
@@ -385,7 +385,7 @@ if (ETAPA %in% c("preparacion", "todo")) {
 if (ETAPA == "preparacion") quit(save = "no")
 
 ## =============================================================================
-## 2. MATRICES DE PREDICTORES Y CONTROL DE VARIABLES PROXY
+## 2. MATRICES DE ATRIBUTOS Y CONTROL DE VARIABLES PROXY
 ## =============================================================================
 
 suppressPackageStartupMessages({
@@ -407,9 +407,9 @@ UMBRAL_DOMINANCIA <- 0.30  # variable dominante: más del 30 % de la importancia
 MIN_ESTRATO  <- 200    # episodios mínimos de entrenamiento para ajustar un submodelo por estrato
 MIN_CLASE    <- 20     # episodios mínimos por clase del desenlace dentro de un estrato
 
-PRED_CAT <- c("SEX", "INDIGENOUS", "FOREIGN", "INSURANCE", "REGION", "HEALTH_SERVICE_ZONE",
+ATR_CAT <- c("SEX", "INDIGENOUS", "FOREIGN", "INSURANCE", "REGION", "HEALTH_SERVICE_ZONE",
               "ADMISSION_SOURCE", "ADMISSION_TYPE", "ADMISSION_WARD", "CANCER_GROUP")
-PRED_NUM <- "AGE"
+ATR_NUM <- "AGE"
 
 DESENLACES <- list(
   MORTALIDAD = list(col = "MORTALIDAD", K = 2L, foco = 1L, etiqueta = "In-hospital death"),
@@ -435,13 +435,13 @@ if (Sys.getenv("GRD_PRUEBA") == "1") {
   UMBRAL_DOMINANCIA <- 0.05
 }
 
-NIVELES <- lapply(setNames(PRED_CAT, PRED_CAT), function(v) sort(unique(tr_dt[[v]])))
+NIVELES <- lapply(setNames(ATR_CAT, ATR_CAT), function(v) sort(unique(tr_dt[[v]])))
 
 ## One-hot completo (sin categoría de referencia), para que ningún nivel quede
 ## fuera del SHAP por estrato (el error de C00_C14 en el código de Branco).
 matriz_onehot <- function(d) {
   cols <- list(AGE = d$AGE)
-  for (v in PRED_CAT) for (l in NIVELES[[v]]) cols[[paste0(v, "__", l)]] <- as.numeric(d[[v]] == l)
+  for (v in ATR_CAT) for (l in NIVELES[[v]]) cols[[paste0(v, "__", l)]] <- as.numeric(d[[v]] == l)
   m <- do.call(cbind, cols); colnames(m) <- names(cols); m
 }
 X_tr <- matriz_onehot(tr_dt)
@@ -449,14 +449,14 @@ X_te <- matriz_onehot(te_dt)
 ## Para la regresión logística se quita la columna del nivel más frecuente de cada
 ## variable (categoría de referencia): con el one-hot completo las columnas son
 ## colineales y glmnet no converge en tiempo razonable con lambdas tan pequeños.
-REF_COLS <- sapply(PRED_CAT, function(v) paste0(v, "__", names(which.max(table(tr_dt[[v]])))))
-guardar(data.table(variable = PRED_CAT, nivel_referencia_LR = sub("^.*__", "", REF_COLS)), "06_referencias_LR.csv")
+REF_COLS <- sapply(ATR_CAT, function(v) paste0(v, "__", names(which.max(table(tr_dt[[v]])))))
+guardar(data.table(variable = ATR_CAT, nivel_referencia_LR = sub("^.*__", "", REF_COLS)), "06_referencias_LR.csv")
 sin_ref <- function(X) X[, !colnames(X) %in% REF_COLS, drop = FALSE]
 ## Ruta de lambdas desde 0,1 hasta los valores de la propuesta, para que glmnet
-## arranque en caliente; las predicciones se toman solo en los lambdas de C.
+## arranque en caliente; las probabilidades se toman solo en los lambdas de C.
 ruta_lambda <- function(lam) sort(unique(c(exp(seq(log(0.1), log(min(lam)), length.out = 40)), lam)), decreasing = TRUE)
 VAR_COL <- sub("__.*$", "", colnames(X_tr))
-VARIABLES <- c(PRED_NUM, PRED_CAT)
+VARIABLES <- c(ATR_NUM, ATR_CAT)
 G <- sapply(VARIABLES, function(v) as.numeric(VAR_COL == v))   # columnas one-hot -> variable original
 FOLDS <- {
   u <- unique(tr_dt$PATIENT_ID); set.seed(SEMILLA)
@@ -477,12 +477,12 @@ ap_bin <- function(y, p) {
   if (!any(y)) return(NA_real_)
   sum((cumsum(y) / seq_along(y))[y]) / sum(y)
 }
-f1_bin <- function(y, pred) {
-  tp <- sum(y & pred); fp <- sum(!y & pred); fn <- sum(y & !pred)
+f1_bin <- function(y, asig) {
+  tp <- sum(y & asig); fp <- sum(!y & asig); fn <- sum(y & !asig)
   if (tp == 0) return(0)
   2 * tp / (2 * tp + fp + fn)
 }
-## Umbral que maximiza F1 sobre las predicciones fuera de pliegue (solo entrenamiento)
+## Umbral que maximiza F1 sobre las probabilidades fuera de pliegue (solo entrenamiento)
 umbral_optimo <- function(y, p) {
   o <- order(-p); ys <- y[o] == 1
   f1 <- 2 * cumsum(ys) / (seq_along(ys) + sum(ys))
@@ -490,15 +490,15 @@ umbral_optimo <- function(y, p) {
 }
 metricas <- function(y, P, K, umbral = 0.5) {
   if (K == 2) {
-    p <- P; pred <- p >= umbral; yy <- y == 1
+    p <- P; asig <- p >= umbral; yy <- y == 1
     prev <- mean(yy); ap <- ap_bin(yy, p)
-    data.table(F1 = f1_bin(yy, pred), F1_macro = mean(c(f1_bin(yy, pred), f1_bin(!yy, !pred))),
+    data.table(F1 = f1_bin(yy, asig), F1_macro = mean(c(f1_bin(yy, asig), f1_bin(!yy, !asig))),
                AUC = auc_bin(yy, p), AUPRC = ap, Brier = mean((p - yy)^2),
                tasa_base = prev, lift = ap / prev)
   } else {
-    pred <- max.col(P, ties.method = "first") - 1L
+    asig <- max.col(P, ties.method = "first") - 1L
     w <- tabulate(y + 1L, K) / length(y)
-    f1k <- sapply(0:(K - 1), function(k) f1_bin(y == k, pred == k))
+    f1k <- sapply(0:(K - 1), function(k) f1_bin(y == k, asig == k))
     auck <- sapply(0:(K - 1), function(k) auc_bin(y == k, P[, k + 1]))
     apk <- sapply(0:(K - 1), function(k) ap_bin(y == k, P[, k + 1]))
     O <- outer(y, 0:(K - 1), "==") * 1
@@ -510,7 +510,7 @@ metricas <- function(y, P, K, umbral = 0.5) {
 ## -----------------------------------------------------------------------------
 ## 2.2 Variables proxy del desenlace (criterios de la propuesta, sección 3.2)
 ## -----------------------------------------------------------------------------
-## Se descarta un predictor si su V de Cramér o su Spearman con el desenlace supera
+## Se descarta un atributo si su V de Cramér o su Spearman con el desenlace supera
 ## 0,8, o si su AUC univariado supera 0,90. El AUC univariado usa la tasa del
 ## desenlace por nivel (por decil en la edad), que es lo que haría un árbol que
 ## solo ve esa variable.
@@ -556,7 +556,7 @@ columnas_desenlace <- function(nm) {
 ## =============================================================================
 ## Espacio de búsqueda de la Tabla 7 de la propuesta. Diferencias declaradas:
 ##  - El desbalance de mortalidad se maneja con el umbral de decisión que maximiza
-##    F1 en las predicciones fuera de pliegue, en vez de pesos de clase o SMOTE,
+##    F1 en las probabilidades fuera de pliegue, en vez de pesos de clase o SMOTE,
 ##    porque los pesos y el sobremuestreo deforman las probabilidades y el Brier.
 ##  - En XGBoost el número de árboles se fija con parada temprana (máximo 2000,
 ##    paciencia 50) sobre un 10 % de pacientes del pliegue de entrenamiento.
@@ -596,16 +596,16 @@ cv_rf <- function(X, y, K, nm) {
     for (f in seq_len(N_FOLDS)) {
       itr <- FOLDS != f
       f_pl <- ruta_modelo("cvparcial_", nm, "_RF_", md, "_", mns, "_pliegue", f)
-      if (file.exists(f_pl)) preds <- readRDS(f_pl) else {
+      if (file.exists(f_pl)) probs <- readRDS(f_pl) else {
         fit <- ranger(x = X[itr, ], y = factor(y[itr], levels = 0:(K - 1)), probability = TRUE, num.trees = 500,
                       max.depth = md, min.node.size = mns, num.threads = N_HILOS, seed = SEMILLA, verbose = FALSE)
-        preds <- lapply(c(100, 200, 500), function(nt) predict(fit, X[!itr, ], num.trees = nt, num.threads = N_HILOS)$predictions)
+        probs <- lapply(c(100, 200, 500), function(nt) predict(fit, X[!itr, ], num.trees = nt, num.threads = N_HILOS)$predictions)
         rm(fit); gc(verbose = FALSE)
-        guardar_rds(preds, f_pl)
+        guardar_rds(probs, f_pl)
         log_msg("  RF max.depth =", md, "min.node.size =", mns, "pliegue", f)
       }
       for (j in 1:3) {
-        nt <- c(100, 200, 500)[j]; pr <- preds[[j]]
+        nt <- c(100, 200, 500)[j]; pr <- probs[[j]]
         cfg <- sprintf("num.trees=%d;max.depth=%s;min.node.size=%d", nt, if (md == 0) "None" else md, mns)
         if (is.null(parte[[cfg]])) parte[[cfg]] <- if (K == 2) numeric(length(y)) else matrix(0, length(y), K)
         if (K == 2) parte[[cfg]][!itr] <- pr[, "1"] else parte[[cfg]][!itr, ] <- pr
@@ -622,7 +622,7 @@ params_xgb <- function(K, eta, md) {
   if (K == 2) c(p, objective = "binary:logistic", eval_metric = "logloss")
   else c(p, objective = "multi:softprob", num_class = K, eval_metric = "mlogloss")
 }
-pred_xgb <- function(fit, X, K) {
+prob_xgb <- function(fit, X, K) {
   p <- predict(fit, xgb.DMatrix(X))
   if (K == 2) p else if (is.null(dim(p))) matrix(p, ncol = K, byrow = TRUE) else p
 }
@@ -641,7 +641,7 @@ cv_xgb <- function(X, y, K, nm) {
         fit <- xgb.train(params = params_xgb(K, eta, md), data = xgb.DMatrix(X[ifit, ], label = y[ifit]),
                          nrounds = 2000, evals = list(val = xgb.DMatrix(X[ival, ], label = y[ival])),
                          early_stopping_rounds = 50, verbose = 0)
-        r <- list(rondas = as.integer(xgb.attr(fit, "best_iteration")) + 1L, pr = pred_xgb(fit, X[FOLDS == f, ], K))
+        r <- list(rondas = as.integer(xgb.attr(fit, "best_iteration")) + 1L, pr = prob_xgb(fit, X[FOLDS == f, ], K))
         guardar_rds(r, f_pl)
       }
       rondas[[cfg]] <- c(rondas[[cfg]], r$rondas)
@@ -705,14 +705,14 @@ ajustar <- function(modelo, fila, X, y, K) {
                          data = xgb.DMatrix(X, label = y), nrounds = fila$rondas_xgb, verbose = 0))
   }
 }
-predecir <- function(modelo, obj, X, K) {
+estimar_prob <- function(modelo, obj, X, K) {
   if (modelo == "LR") {
     pr <- predict(obj$fit, sin_ref(X), s = obj$s, type = "response")
     if (K == 2) as.numeric(pr) else pr[, , 1]
   } else if (modelo == "RF") {
     pr <- predict(obj$fit, X, num.threads = N_HILOS)$predictions
     if (K == 2) pr[, "1"] else pr
-  } else pred_xgb(obj$fit, X, K)
+  } else prob_xgb(obj$fit, X, K)
 }
 ic_bootstrap <- function(y, P, K, umbral) {
   set.seed(SEMILLA); n <- length(y)
@@ -756,7 +756,7 @@ if (ETAPA %in% c("modelos", "todo")) {
         if (file.exists(f_m)) { fm <- readRDS(f_m) } else {
           log_msg("Modelo final", nm, modelo, fila$config)
           obj <- ajustar(modelo, fila, X_tr[, cols], y_tr, K)
-          P <- predecir(modelo, obj, X_te[, cols], K)
+          P <- estimar_prob(modelo, obj, X_te[, cols], K)
           m <- metricas(y_te, P, K, fila$umbral)
           ic <- ic_bootstrap(y_te, P, K, fila$umbral); setnames(ic, paste0(names(ic), "_IC95"))
           fm <- list(obj = obj, fila = fila, P_te = P, m = m, ic = ic)
@@ -797,11 +797,11 @@ if (ETAPA %in% c("modelos", "todo")) {
   ## Calibración del modelo elegido para mortalidad en 2024 (deciles de riesgo)
   fin <- readRDS(ruta_modelo("final_MORTALIDAD")); p <- fin$finales[[fin$elegido]]$P_te
   cal <- data.table(p = p, y = te_dt$MORTALIDAD)[, decil := cut(p, unique(quantile(p, 0:10 / 10)), include.lowest = TRUE, labels = FALSE)][
-    , .(predicho = mean(p), observado = mean(y), n = .N), by = decil][order(decil)]
+    , .(estimado = mean(p), observado = mean(y), n = .N), by = decil][order(decil)]
   guardar(cal, "05_calibracion_mortalidad_2024.csv")
-  g <- ggplot(cal, aes(predicho, observado)) + geom_abline(linetype = 2, colour = "grey60") +
+  g <- ggplot(cal, aes(estimado, observado)) + geom_abline(linetype = 2, colour = "grey60") +
     geom_line(colour = PASTEL[3], linewidth = 1) + geom_point(colour = PASTEL[3], size = 2.5) +
-    labs(x = "Mean predicted probability", y = "Observed death rate",
+    labs(x = "Mean estimated probability", y = "Observed death rate",
          title = sprintf("Calibration in 2024 (%s, risk deciles)", fin$elegido)) + theme_minimal(base_size = 12)
   guardar_fig(g, "fig03_calibration_mortality_2024.png", 6, 5)
 
@@ -832,7 +832,7 @@ if (ETAPA %in% c("modelos", "todo")) {
 ## 5. EXPLICABILIDAD (SHAP), ESTABILIDAD Y ANÁLISIS DE SENSIBILIDAD
 ## =============================================================================
 ## SHAP se calcula siempre sobre el modelo XGBoost final, con TreeSHAP exacto
-## (predcontrib y predinteraction de xgboost), en escala log-odds. La propuesta
+## (contribuciones e interacciones que entrega xgboost), en escala log-odds. La propuesta
 ## admite XGBoost o Random Forest para esta fase; se descarta el Random Forest
 ## porque TreeSHAP crece con el número de hojas por el cuadrado de la profundidad,
 ## y con 500 árboles sin límite de profundidad (decenas de miles de hojas por árbol)
@@ -980,10 +980,10 @@ if (ETAPA %in% c("shap", "todo")) {
           ih <- itr[tr_dt$PATIENT_ID[itr] %in% sample(ids, round(0.2 * length(ids)))]
           ia <- setdiff(itr, ih)
           umb <- if (length(unique(y_tr[ih])) == 2 && length(unique(y_tr[ia])) == 2)
-            umbral_optimo(y_tr[ih], predecir(arbol, ajustar(arbol, fila, X_tr[ia, cs], y_tr[ia], K), X_tr[ih, cs], K)) else fila$umbral
+            umbral_optimo(y_tr[ih], estimar_prob(arbol, ajustar(arbol, fila, X_tr[ia, cs], y_tr[ia], K), X_tr[ih, cs], K)) else fila$umbral
         }
         ob <- ajustar(arbol, fila, X_tr[itr, cs], y_tr[itr], K)
-        P <- predecir(arbol, ob, X_te[ite, cs], K)
+        P <- estimar_prob(arbol, ob, X_te[ite, cs], K)
         m <- metricas(y_te[ite], P, K, umb)
         ii <- ite[seq_len(min(1000, length(ite)))]
         sv <- a_variables(shap_xgb(ob$fit, X_te[ii, cs], K, clases = de$foco)[[1]], cs)
@@ -1002,7 +1002,7 @@ if (ETAPA %in% c("shap", "todo")) {
     i_np <- which(!tr_dt$ANIO %in% c(2020, 2021))
     fila <- fin$finales[[arbol]]$fila
     ob <- ajustar(arbol, fila, X_tr[i_np, cols], tr_dt[[de$col]][i_np], K)
-    P <- predecir(arbol, ob, X_te[, cols], K)
+    P <- estimar_prob(arbol, ob, X_te[, cols], K)
     sv <- a_variables(shap_xgb(ob$fit, X_te[i_shap[seq_len(min(N_SHAP_BOOT, length(i_shap)))], cols], K, clases = de$foco)[[1]], cols)
     imp_np <- data.table(variable = VARIABLES, importancia = colMeans(abs(sv)))[, pct_sin_pandemia := 100 * importancia / sum(importancia)]
     sens <- merge(imp[, .(variable, pct_foco)], imp_np[, .(variable, pct_sin_pandemia)], by = "variable")[order(-pct_foco)]

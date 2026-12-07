@@ -4,12 +4,12 @@
 
 ## Español
 
-Código en R que busca perfiles de pacientes oncológicos en los egresos hospitalarios GRD públicos de Fonasa (2019-2024). Con información disponible al ingreso, el pipeline predice tres desenlaces (mortalidad intrahospitalaria, nivel de severidad IR-GRD y tercil de consumo de recursos según el peso GRD) y explica los modelos con valores SHAP.
+Código en R que caracteriza a los pacientes oncológicos de los egresos hospitalarios GRD públicos de Fonasa (2019-2024) mediante selección de características. Con información disponible al ingreso, el pipeline selecciona los atributos asociados a tres desenlaces (mortalidad intrahospitalaria, nivel de severidad IR-GRD y tercil de consumo de recursos según el peso GRD) con modelos supervisados y valores SHAP. Los modelos se usan solo para ordenar los atributos.
 
 El código reentrena el trabajo de titulación de Branco García ([BrancoGarciaS/Branco-Garcia-Tesis-](https://github.com/BrancoGarciaS/Branco-Garcia-Tesis-)) con tres cambios de diseño respecto de los notebooks originales:
 
 1. La cohorte incluye solo egresos con diagnóstico principal C00 a C97, como dice la propuesta del trabajo. El código original entrenaba con episodios oncológicos y con controles sin cáncer en la misma proporción.
-2. Los predictores son solo datos conocidos al ingreso. El código original usaba la estadía, el número de procedimientos, el tipo de procedimiento y las comorbilidades, que se registran al alta y alimentan al agrupador IR-GRD.
+2. Los atributos son solo datos conocidos al ingreso. El código original usaba la estadía, el número de procedimientos, el tipo de procedimiento y las comorbilidades, que se registran al alta y alimentan al agrupador IR-GRD.
 3. La validación es temporal, con entrenamiento entre 2019 y 2023 y prueba en 2024, como dice la propuesta. El código original separaba los datos al azar.
 
 ---
@@ -29,15 +29,15 @@ OncoGRDCL_code/
 
 `grd_oncologia.R` está dividido en cinco secciones, cada una con su banda de comentario:
 
-1. **Preparación de la cohorte.** Lee los seis archivos, filtra el diagnóstico principal, construye los desenlaces y recodifica los predictores con las tablas de Branco. Los valores desconocidos quedan como categoría `UNKNOWN`; solo se excluyen episodios sin desenlace válido o con edad imposible, y cada exclusión queda contada en `01_flujo_cohorte.csv`.
-2. **Predictores y variables proxy.** Arma un one-hot completo, sin categoría de referencia, para que ningún nivel quede fuera del SHAP por estrato. Descarta un predictor si su V de Cramér o su Spearman con el desenlace supera 0,8, o si su AUC univariado supera 0,90 (criterios de la propuesta).
+1. **Preparación de la cohorte.** Lee los seis archivos, filtra el diagnóstico principal, construye los desenlaces y recodifica los atributos con las tablas de Branco. Los valores desconocidos quedan como categoría `UNKNOWN`; solo se excluyen episodios sin desenlace válido o con edad imposible, y cada exclusión queda contada en `01_flujo_cohorte.csv`.
+2. **Atributos y variables proxy.** Arma un one-hot completo, sin categoría de referencia, para que ningún nivel quede fuera del SHAP por estrato. Descarta un atributo si su V de Cramér o su Spearman con el desenlace supera 0,8, o si su AUC univariado supera 0,90 (criterios de la propuesta).
 3. **Validación cruzada.** Usa cinco pliegues agrupados por paciente y el espacio de búsqueda de la Tabla 7 de la propuesta para regresión logística (glmnet), Random Forest (ranger) y XGBoost. Dentro de cada modelo elige la configuración con mayor F1 medio, descartando las que tienen una desviación estándar sobre 0,10. Entre modelos, si la diferencia de F1 es menor a 0,03, decide el menor Brier, luego el mayor AUPRC y luego el mayor AUC.
 4. **Modelos finales y prueba en 2024.** Reajusta cada modelo con todo el entrenamiento, lo evalúa en 2024 con intervalos bootstrap de 500 remuestreos y revisa los criterios de éxito de la propuesta.
 5. **Explicabilidad.** Calcula la importancia global SHAP, los perfiles por nivel de cada variable, las cinco interacciones más fuertes, 50 casos locales, la estabilidad en 20 réplicas bootstrap, submodelos por estrato cuando una variable concentra más del 30 % de la importancia, y una sensibilidad que entrena sin 2020 y 2021.
 
 El código se aparta de la propuesta en tres puntos, y cada uno está justificado en los comentarios del script:
 
-- El desbalance de la mortalidad se maneja con el umbral de decisión que maximiza F1 en las predicciones fuera de pliegue, en vez de pesos de clase o SMOTE, porque los pesos y el sobremuestreo deforman las probabilidades y el Brier.
+- El desbalance de la mortalidad se maneja con el umbral de decisión que maximiza F1 en las probabilidades fuera de pliegue, en vez de pesos de clase o SMOTE, porque los pesos y el sobremuestreo deforman las probabilidades y el Brier.
 - En XGBoost el número de árboles se fija con parada temprana (máximo 2000, paciencia 50) sobre un 10 % de los pacientes del pliegue de entrenamiento.
 - SHAP se calcula siempre sobre XGBoost, con TreeSHAP exacto. Con un Random Forest de 500 árboles sin límite de profundidad, TreeSHAP no es viable: en una prueba, las interacciones de 40 episodios en un bosque de 100 árboles de profundidad 10 tardaron más de 20 minutos. Para la regresión logística, el script guarda sus odds ratios en `06_odds_ratios_LR.csv`, con las categorías de referencia de `06_referencias_LR.csv`.
 
@@ -115,7 +115,7 @@ Distribución de los desenlaces por año (`02_desenlaces_por_anio.csv`):
 
 #### Variables proxy
 
-Ninguno de los 11 predictores cumple los criterios de proxy en ningún desenlace (0 descartes, `03_chequeo_proxies.csv`). El AUC univariado más alto es 0,792 para mortalidad (`ADMISSION_TYPE`), 0,651 para severidad (`CANCER_GROUP`) y 0,706 para consumo (`CANCER_GROUP`).
+Ninguno de los 11 atributos cumple los criterios de proxy en ningún desenlace (0 descartes, `03_chequeo_proxies.csv`). El AUC univariado más alto es 0,792 para mortalidad (`ADMISSION_TYPE`), 0,651 para severidad (`CANCER_GROUP`) y 0,706 para consumo (`CANCER_GROUP`).
 
 #### Validación cruzada
 
@@ -161,7 +161,7 @@ Modelo elegido en cada desenlace (`05_criterios_exito_2024.csv`):
 | Severidad | XGBoost | 0,554 (no) | 2,19 (no) | 0,785 (sí) | 0,1428 (sí) |
 | Consumo | XGBoost | 0,583 (no) | 1,93 (no) | 0,774 (sí) | 0,1727 (sí) |
 
-Los tres modelos elegidos cumplen el AUC y el Brier, y ninguno llega al F1 de 0,60. El lift sobre 3 se cumple en mortalidad; en severidad y consumo no se cumple, pero con la definición ponderada de arriba el lift máximo posible (un AUPRC de 1) es el inverso de la suma de los cuadrados de las proporciones de clase, que en 2024 vale 3,80 en severidad y 2,99 en consumo, así que en consumo el criterio no se puede alcanzar. El F1 de 0,42 del código original incluía la estadía entre los predictores. En 2024, la diferencia de F1 entre XGBoost y Random Forest es de 0,004, 0,004, -0,003, y la diferencia entre XGBoost y la regresión logística es de 0,005, 0,035, 0,030 (mortalidad, severidad y consumo, en ese orden).
+Los tres modelos elegidos cumplen el AUC y el Brier, y ninguno llega al F1 de 0,60. El lift sobre 3 se cumple en mortalidad; en severidad y consumo no se cumple, pero con la definición ponderada de arriba el lift máximo posible (un AUPRC de 1) es el inverso de la suma de los cuadrados de las proporciones de clase, que en 2024 vale 3,80 en severidad y 2,99 en consumo, así que en consumo el criterio no se puede alcanzar. El F1 de 0,42 del código original incluía la estadía entre las variables. En 2024, la diferencia de F1 entre XGBoost y Random Forest es de 0,004, 0,004, -0,003, y la diferencia entre XGBoost y la regresión logística es de 0,005, 0,035, 0,030 (mortalidad, severidad y consumo, en ese orden).
 
 ![Desenlaces por año](Resultados_R/figuras/fig01_outcomes_by_year.png)
 
@@ -291,12 +291,12 @@ MIT, como indica [`LICENSE`](LICENSE). Los archivos GRD son de Fonasa y conserva
 
 ## English
 
-R code that looks for profiles of cancer patients in the public FONASA DRG (GRD) hospital discharge records (2019-2024). Using information available at admission, the pipeline predicts three outcomes (in-hospital mortality, IR-GRD severity level and resource-use tercile from the DRG weight) and explains the models with SHAP values.
+R code that characterises cancer patients in the public FONASA DRG (GRD) hospital discharge records (2019-2024) through feature selection. Using information available at admission, the pipeline selects the attributes associated with three outcomes (in-hospital mortality, IR-GRD severity level and resource-use tercile from the DRG weight) with supervised models and SHAP values. The models are used only to rank the attributes.
 
 The code retrains the undergraduate thesis of Branco García ([BrancoGarciaS/Branco-Garcia-Tesis-](https://github.com/BrancoGarciaS/Branco-Garcia-Tesis-)) with three design changes with respect to the original notebooks:
 
 1. The cohort includes only discharges with a main diagnosis between C00 and C97, as the thesis proposal states. The original code trained on cancer episodes together with an equal number of non-cancer controls.
-2. Predictors are only data known at admission. The original code used length of stay, number of procedures, procedure type and comorbidities, which are recorded at discharge and feed the IR-GRD grouper.
+2. Attributes are only data known at admission. The original code used length of stay, number of procedures, procedure type and comorbidities, which are recorded at discharge and feed the IR-GRD grouper.
 3. Validation is temporal, with training from 2019 to 2023 and testing on 2024, as the proposal states. The original code split the data at random.
 
 ---
@@ -316,15 +316,15 @@ OncoGRDCL_code/
 
 `grd_oncologia.R` has five sections, each with its own comment band:
 
-1. **Cohort preparation.** Reads the six files, filters the main diagnosis, builds the outcomes and recodes the predictors with Branco's tables. Unknown values are kept as an `UNKNOWN` category; only episodes without a valid outcome or with an impossible age are excluded, and each exclusion is counted in `01_flujo_cohorte.csv`.
-2. **Predictors and proxy variables.** Builds a full one-hot encoding, without a reference category, so that no level is left out of the stratified SHAP analysis. A predictor is dropped if its Cramér's V or Spearman correlation with the outcome is above 0.8, or if its univariate AUC is above 0.90 (proposal criteria).
+1. **Cohort preparation.** Reads the six files, filters the main diagnosis, builds the outcomes and recodes the attributes with Branco's tables. Unknown values are kept as an `UNKNOWN` category; only episodes without a valid outcome or with an impossible age are excluded, and each exclusion is counted in `01_flujo_cohorte.csv`.
+2. **Attributes and proxy variables.** Builds a full one-hot encoding, without a reference category, so that no level is left out of the stratified SHAP analysis. An attribute is dropped if its Cramér's V or Spearman correlation with the outcome is above 0.8, or if its univariate AUC is above 0.90 (proposal criteria).
 3. **Cross-validation.** Uses five folds grouped by patient and the search space of Table 7 of the proposal for logistic regression (glmnet), random forest (ranger) and XGBoost. Within each model it keeps the configuration with the highest mean F1, discarding those with a standard deviation above 0.10. Between models, if the F1 difference is below 0.03, the lowest Brier score decides, then the highest AUPRC and then the highest AUC.
 4. **Final models and 2024 test.** Refits each model on the full training set, evaluates it on 2024 with bootstrap intervals from 500 resamples and checks the success criteria of the proposal.
 5. **Explainability.** Computes the global SHAP importance, the profile of each variable by level, the five strongest interactions, 50 local cases, stability over 20 bootstrap replicates, stratified submodels when one variable holds more than 30% of the importance, and a sensitivity analysis that trains without 2020 and 2021.
 
 The code departs from the proposal in three points, each justified in the script comments:
 
-- The mortality class imbalance is handled with the decision threshold that maximises F1 on the out-of-fold predictions, instead of class weights or SMOTE, because weighting and oversampling distort the probabilities and the Brier score.
+- The mortality class imbalance is handled with the decision threshold that maximises F1 on the out-of-fold probabilities, instead of class weights or SMOTE, because weighting and oversampling distort the probabilities and the Brier score.
 - In XGBoost the number of trees is set by early stopping (at most 2000, patience 50) on 10% of the patients of the training fold.
 - SHAP is always computed on XGBoost, with exact TreeSHAP. For a random forest of 500 trees without a depth limit, TreeSHAP is not feasible: in a test, the interactions of 40 episodes on a forest of 100 trees of depth 10 took more than 20 minutes. For logistic regression, the script saves the odds ratios in `06_odds_ratios_LR.csv`, with the reference categories listed in `06_referencias_LR.csv`.
 
@@ -402,7 +402,7 @@ Outcome distribution by year (`02_desenlaces_por_anio.csv`):
 
 #### Proxy variables
 
-None of the 11 predictors meets the proxy criteria for any outcome (0 predictors dropped, `03_chequeo_proxies.csv`). The highest univariate AUC is 0.792 for mortality (`ADMISSION_TYPE`), 0.651 for severity (`CANCER_GROUP`) and 0.706 for resource use (`CANCER_GROUP`).
+None of the 11 attributes meets the proxy criteria for any outcome (0 attributes dropped, `03_chequeo_proxies.csv`). The highest univariate AUC is 0.792 for mortality (`ADMISSION_TYPE`), 0.651 for severity (`CANCER_GROUP`) and 0.706 for resource use (`CANCER_GROUP`).
 
 #### Cross-validation
 
@@ -448,7 +448,7 @@ Chosen model for each outcome (`05_criterios_exito_2024.csv`):
 | Severity | XGBoost | 0.554 (no) | 2.19 (no) | 0.785 (yes) | 0.1428 (yes) |
 | Resource use | XGBoost | 0.583 (no) | 1.93 (no) | 0.774 (yes) | 0.1727 (yes) |
 
-The three chosen models meet the AUC and Brier criteria, and none reaches an F1 of 0.60. The lift above 3 is met for mortality; it is not met for severity and resource use, but with the weighted definition above the highest possible lift (an AUPRC of 1) is the inverse of the sum of the squared class proportions, which on 2024 is 3.80 for severity and 2.99 for resource use, so for resource use the criterion cannot be reached. The F1 of 0.42 of the original code included length of stay among the predictors. On 2024, the F1 difference between XGBoost and random forest is 0.004, 0.004, -0.003, and the difference between XGBoost and logistic regression is 0.005, 0.035, 0.030 (mortality, severity and resource use, in that order).
+The three chosen models meet the AUC and Brier criteria, and none reaches an F1 of 0.60. The lift above 3 is met for mortality; it is not met for severity and resource use, but with the weighted definition above the highest possible lift (an AUPRC of 1) is the inverse of the sum of the squared class proportions, which on 2024 is 3.80 for severity and 2.99 for resource use, so for resource use the criterion cannot be reached. The F1 of 0.42 of the original code included length of stay among the variables. On 2024, the F1 difference between XGBoost and random forest is 0.004, 0.004, -0.003, and the difference between XGBoost and logistic regression is 0.005, 0.035, 0.030 (mortality, severity and resource use, in that order).
 
 ![Outcomes by year](Resultados_R/figuras/fig01_outcomes_by_year.png)
 
