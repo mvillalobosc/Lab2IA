@@ -6,11 +6,11 @@
 
 SolarOptimizerCL ayuda a una empresa chilena a decidir si le conviene instalar paneles solares, baterías o ambos. Simula un año completo, hora a hora, con y sin el sistema, calcula las dos boletas con las tarifas vigentes y la Ley 21.118 de generación distribuida (net billing), y recomienda el tamaño de mayor valor actual neto. Cubre 343 comunas, todas las de Chile salvo Isla de Pascua, Juan Fernández y la Antártica, y está en castellano, inglés y portugués.
 
-Es la versión nueva de una app Shiny anterior; la herramienta de decisión original se publicó en 2019 (ver [Cómo citar](#cómo-citar)). Todo el cálculo corre en el navegador: la app es un solo archivo, `index.html`, que abre con doble clic y funciona sin internet en el modo simple.
+Es la versión nueva de una app Shiny anterior; la herramienta de decisión original se publicó en 2019 (ver [Cómo citar](#cómo-citar)). Está publicada en <https://mvillalobosc.diinf.usach.cl/SolarAPP/> y su código es abierto, con licencia MIT. Todo el cálculo corre en el navegador, así que los datos de la empresa no salen de su computador. La app es un solo archivo, `index.html`, que también abre con doble clic y en el modo simple funciona sin internet.
 
 ### Cómo abrirlo
 
-Con doble clic en `index.html`. También se puede publicar copiando ese archivo en cualquier servidor de archivos estáticos.
+En línea, en <https://mvillalobosc.diinf.usach.cl/SolarAPP/>. Para usarla en el propio computador, con doble clic en `index.html`. También se puede publicar copiando ese archivo en cualquier servidor de archivos estáticos.
 
 ### Contenido
 
@@ -134,11 +134,11 @@ Manuel Villalobos Cid, Departamento de Ingeniería Informática, Universidad de 
 
 SolarOptimizerCL helps a Chilean business decide whether it should install solar panels, batteries or both. It simulates a whole year, hour by hour, with and without the system, computes both bills with the current tariffs and Law 21,118 on distributed generation (net billing), and recommends the size with the highest net present value. It covers 343 municipalities, all of Chile except Easter Island, Juan Fernández and the Antarctic territory, and it is available in Spanish, English and Portuguese.
 
-It is the new version of an earlier Shiny app; the original decision tool was published in 2019 (see [How to cite](#how-to-cite)). All the computation runs in the browser: the app is a single file, `index.html`, that opens with a double click and works offline in simple mode.
+It is the new version of an earlier Shiny app; the original decision tool was published in 2019 (see [How to cite](#how-to-cite)). It is published at <https://mvillalobosc.diinf.usach.cl/SolarAPP/> and its code is open source under the MIT license. All the computation runs in the browser, so the business data never leave its computer. The app is a single file, `index.html`, that also opens with a double click and works offline in simple mode.
 
 ### How to open it
 
-Double-click `index.html`. It can also be published by copying that file to any static file server.
+Online, at <https://mvillalobosc.diinf.usach.cl/SolarAPP/>. To use it on your own computer, double-click `index.html`. It can also be published by copying that file to any static file server.
 
 ### Contents
 

@@ -112,6 +112,7 @@ Los archivos de estos proyectos indican una versión publicada en el servidor de
 | PDF2JATS | <https://mvillalobosc.diinf.usach.cl/PDF2JATS/> |
 | PaleoForest | <https://mvillalobosc.diinf.usach.cl/PaleoForest/> |
 | Phyli | <https://mvillalobosc.diinf.usach.cl/Phyli/> |
+| SolarOptimizerCL | <https://mvillalobosc.diinf.usach.cl/SolarAPP/> |
 | StrokeAccessCL | <https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/> |
 | StrokeAccessRM | <https://mvillalobosc.diinf.usach.cl/StrokeAccessRM/> |
 | YeastForest | <https://mvillalobosc.diinf.usach.cl/YeastForest/> |
@@ -255,6 +256,7 @@ The files of these projects point to a version published on the DIINF server:
 | PDF2JATS | <https://mvillalobosc.diinf.usach.cl/PDF2JATS/> |
 | PaleoForest | <https://mvillalobosc.diinf.usach.cl/PaleoForest/> |
 | Phyli | <https://mvillalobosc.diinf.usach.cl/Phyli/> |
+| SolarOptimizerCL | <https://mvillalobosc.diinf.usach.cl/SolarAPP/> |
 | StrokeAccessCL | <https://mvillalobosc.diinf.usach.cl/StrokeAccessCL/> |
 | StrokeAccessRM | <https://mvillalobosc.diinf.usach.cl/StrokeAccessRM/> |
 | YeastForest | <https://mvillalobosc.diinf.usach.cl/YeastForest/> |
