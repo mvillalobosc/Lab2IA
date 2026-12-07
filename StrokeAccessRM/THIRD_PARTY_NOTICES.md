@@ -4,7 +4,7 @@
 
 ## Español
 
-StrokeAccessRM incluye bibliotecas de terceros y usa servicios externos de mapas. Sus nombres y licencias siguen siendo de sus respectivos autores.
+StrokeAccessRM incluye bibliotecas y una letra de terceros, y usa servicios externos de mapas. Sus nombres y licencias siguen siendo de sus respectivos autores.
 
 ### Leaflet 1.9.4
 
@@ -30,13 +30,23 @@ La aplicación pide las teselas del mapa base al servidor de OpenStreetMap (`til
 
 La búsqueda de direcciones usa el servicio Nominatim de OpenStreetMap. Un despliegue con mucho tráfico debe revisar la política de uso vigente de Nominatim y considerar un servicio de geocodificación adecuado.
 
-### Google Fonts
+### Atkinson Hyperlegible Next
 
-La interfaz pide las tipografías Bricolage Grotesque e Inter a Google Fonts. Cuando esos recursos no están disponibles, el navegador usa tipografías del sistema.
+- Proyecto: Atkinson Hyperlegible Next, diseñada por el Braille Institute
+- Repositorio: https://github.com/googlefonts/atkinson-hyperlegible-next
+- Copyright: 2020-2024 The Atkinson Hyperlegible Next Project Authors
+- Licencia: SIL Open Font License 1.1
+- Archivos incluidos: los cuatro WOFF2 de `lib/fonts/`, que traen el aviso de copyright y el enlace a la licencia en sus metadatos
+
+Desde la versión 1.1.0 la interfaz ya no pide tipografías a Google Fonts.
+
+### Censo de Población y Vivienda 2024
+
+`data/censo2024.js` se calculó con el conteo por manzana censal y la cartografía del Censo 2024 que publicó el Instituto Nacional de Estadísticas (INE) de Chile. Los datos son del INE; la app solo guarda los totales derivados por tiempo de viaje, comuna y zona censal.
 
 ## English
 
-StrokeAccessRM includes third-party libraries and uses external map services. Their names and licences remain the property of their respective authors.
+StrokeAccessRM includes third-party libraries and a third-party typeface, and uses external map services. Their names and licences remain the property of their respective authors.
 
 ### Leaflet 1.9.4
 
@@ -62,6 +72,16 @@ The application requests base-map tiles from the OpenStreetMap tile server (`til
 
 Address search uses the OpenStreetMap Nominatim service. Deployments with substantial traffic should review the current Nominatim usage policy and consider operating an appropriate geocoding service.
 
-### Google Fonts
+### Atkinson Hyperlegible Next
 
-The interface requests Bricolage Grotesque and Inter from Google Fonts. System font fallbacks are used when these resources are unavailable.
+- Project: Atkinson Hyperlegible Next, designed by the Braille Institute
+- Repository: https://github.com/googlefonts/atkinson-hyperlegible-next
+- Copyright: 2020-2024 The Atkinson Hyperlegible Next Project Authors
+- Licence: SIL Open Font License 1.1
+- Bundled files: the four WOFF2 files in `lib/fonts/`, which carry the copyright notice and the licence link in their metadata
+
+Since version 1.1.0 the interface no longer requests fonts from Google Fonts.
+
+### 2024 Population and Housing Census
+
+`data/censo2024.js` was computed from the census-block counts and cartography of the 2024 Census published by Chile's National Statistics Institute (INE). The data belong to INE; the app only stores the derived totals by travel time, municipality and census zone.

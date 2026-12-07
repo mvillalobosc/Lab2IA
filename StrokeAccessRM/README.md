@@ -5,9 +5,9 @@
 
 [Español](#español) · [English](#english) · [Capturas / Screenshots](#capturas--screenshots) · [Datos](#7-datos-y-esquema) · [Data](#7-data-and-schema) · [Arquitectura](#9-arquitectura) · [Architecture](#9-architecture)
 
-StrokeAccessRM es una aplicación web estática desarrollada en el Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. Permite explorar 2.371 zonas censales, 52 comunas, factores de riesgo de accidente cerebrovascular (ACV), accesibilidad hospitalaria, isócronas de viaje y perfiles de clustering. La aplicación funciona en el navegador con Leaflet y no requiere backend, base de datos ni proceso de compilación.
+StrokeAccessRM es una aplicación web estática desarrollada en el Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. Permite explorar 2.371 zonas censales, 52 comunas, factores de riesgo de accidente cerebrovascular (ACV), accesibilidad hospitalaria, isócronas de viaje, perfiles de clustering y la población del Censo 2024 según el tiempo de viaje al hospital. La aplicación funciona en el navegador con Leaflet, abre con doble clic en `index.html` y no requiere backend, base de datos ni proceso de compilación.
 
-StrokeAccessRM is a static web application developed at the Department of Computer Science of Universidad de Santiago de Chile. It allows users to explore 2,371 census zones, 52 municipalities, stroke risk factors, hospital accessibility, travel-time isochrones, and clustering profiles. The application runs in the browser with Leaflet and requires no backend, database, or build step.
+StrokeAccessRM is a static web application developed at the Department of Computer Science of Universidad de Santiago de Chile. It allows users to explore 2,371 census zones, 52 municipalities, stroke risk factors, hospital accessibility, travel-time isochrones, clustering profiles, and the 2024 Census population by travel time to hospital. The application runs in the browser with Leaflet, opens with a double click on `index.html`, and requires no backend, database, or build step.
 
 **Despliegue público / Live deployment:** <https://mvillalobosc.diinf.usach.cl/StrokeAccessRM/>
 
@@ -25,7 +25,7 @@ StrokeAccessRM is a static web application developed at the Department of Comput
 
 | Resumen comunal / Municipality summary | Red hospitalaria e isócronas / Hospital network and isochrones |
 |---|---|
-| ![Resumen de la comuna de Santiago](assets/screenshot-comuna.png) | ![Hospitales e isócronas de viaje](assets/screenshot-network.png) |
+| ![Resumen de la comuna de Puente Alto](assets/screenshot-comuna.png) | ![Hospitales e isócronas de viaje](assets/screenshot-network.png) |
 
 ### Consulta y metodología / Point query and methodology
 
@@ -52,6 +52,8 @@ La aplicación integra resultados de microsimulación espacial, análisis de is�
 
 El visor también incorpora establecimientos hospitalarios de la Región Metropolitana, filtros por tipo, resúmenes comunales y una herramienta para consultar un punto mediante una dirección, la ubicación del navegador o un clic sobre el mapa.
 
+Desde la versión 1.1.0 suma la población del Censo 2024, que el INE publicó por manzana censal el 16 de diciembre de 2025: el visor muestra cuántas personas, y cuántas de 60 años o más, viven a cada tiempo de viaje en la RM y en cada comuna.
+
 El proyecto hermano [StrokeAccessCL](../StrokeAccessCL/) cubre el país completo con 93 establecimientos y coberturas de 30, 45 y 60 minutos. Los dos visores traen copias idénticas de Leaflet 1.9.4 y Leaflet.markercluster, pero cada uno tiene sus propios datos y su propio código.
 
 ## 2. Funcionalidades principales
@@ -64,12 +66,13 @@ El proyecto hermano [StrokeAccessCL](../StrokeAccessCL/) cubre el país completo
 - Información detallada de cada zona mediante ventanas emergentes.
 - Atenuación de zonas fuera de la comuna seleccionada.
 
-### Resumen por comuna
+### Resumen de la RM y de cada comuna
 
-- Selector para las 52 comunas de la Región Metropolitana.
-- Ajuste automático del mapa a la comuna seleccionada.
-- Agregación de zonas censales y recálculo de porcentajes sobre la población de 30 años o más.
-- Resumen de FONASA A/B, diabetes, hipertensión, población de 30 años o más, población de 60 años o más y tiempo medio al hospital.
+- Tarjeta de resumen visible desde el inicio con toda la Región Metropolitana.
+- Selector para las 52 comunas, con ajuste automático del mapa y contorno de la comuna elegida.
+- Personas del Censo 2024 según el tiempo en auto al establecimiento con ACV más cercano: una barra por banda de 10 minutos y una tabla con valores acumulados (hasta 10, 20, 30, 40, 50 y 60 minutos, y más de 60), para todas las edades y para 60 años o más.
+- Aviso de qué parte de los habitantes vive en manzanas censales, con una advertencia cuando esa parte es baja, como en San Pedro.
+- FONASA A/B, diabetes e hipertensión recalculados sobre la población de 30 años o más de la comuna, con su diferencia en puntos porcentuales respecto de la RM.
 
 ### Red asistencial
 
@@ -79,8 +82,8 @@ El proyecto hermano [StrokeAccessCL](../StrokeAccessCL/) cubre el país completo
   - 7 institutos.
 - Filtro interactivo por tipo de establecimiento.
 - Agrupamiento visual de marcadores con Leaflet.markercluster.
-- Resaltado de los 21 hospitales que atendieron ACV isquémico en la base GRD 2019-2021.
-- Frecuencias de atención por hospital para 2019, 2020, 2021 y promedio anual.
+- Pin rojo para los 21 establecimientos (19 hospitales y 2 institutos) que atendieron ACV isquémico en la base GRD 2019-2021; el resto aparece como un punto del color de su tipo.
+- Egresos por ACV de cada uno en 2019, 2020 y 2021, con su promedio anual, y enlace «Cómo llegar» a Google Maps.
 
 ### Isócronas y accesibilidad
 
@@ -95,22 +98,29 @@ El proyecto hermano [StrokeAccessCL](../StrokeAccessCL/) cubre el país completo
 - Uso opcional de la geolocalización del navegador.
 - Consulta directa mediante clic en el mapa.
 - Identificación de la zona censal usando un algoritmo punto-en-polígono.
-- Cálculo del establecimiento más cercano y del hospital que atiende ACV más cercano mediante distancia geodésica en línea recta.
-- Presentación de indicadores de riesgo de la zona consultada.
+- Cálculo del establecimiento más cercano y del establecimiento con ACV más cercano mediante distancia geodésica en línea recta, con enlace «Cómo llegar».
+- Presentación del tiempo de viaje de la zona (banda del estudio), de sus personas en el Censo 2024 y de sus indicadores de riesgo.
 
 ### Interfaz
 
-- Español, inglés y portugués.
-- Detección automática del idioma del navegador.
-- Persistencia local del idioma y de la preferencia de mostrar la guía inicial, en `localStorage` con las claves `msrm_lang` y `msrm_seen`. Para volver a ver la guía basta con borrar `msrm_seen` o el almacenamiento del sitio.
-- Diseño adaptable para escritorio y dispositivos móviles.
+- Mismo diseño que StrokeAccessCL: encabezado con el logo del DIINF, panel fijo de cuatro pasos a la izquierda y mapa a la derecha; en el teléfono, el mapa va arriba y el panel debajo.
+- Letra Atkinson Hyperlegible Next, pensada para lectura fácil, guardada en `lib/fonts/`, y paleta corporativa USACH.
+- Colores de los grupos de clustering y de los tipos de establecimiento revisados para daltonismo con un validador de paletas (separación entre pares con protanopía, deuteranopía y tritanopía). Los grupos ya no usan los colores de los estilos QGIS, porque sus pares rojo y verde se confundían con deuteranopía; el rojo sigue marcando al grupo de acceso bajo. Las rampas y los cortes de los demás indicadores siguen siendo los del estudio.
+- Leyenda abajo a la derecha del mapa, con unidades y rangos escritos en cada clase («34,78% o menos», «10 a 20 min»); en el teléfono se pliega.
+- Controles accesibles: interruptores con `role="switch"`, botones de alternancia con `aria-pressed`, foco visible, Escape para cerrar los diálogos y foco que vuelve al botón que los abrió.
+- Español, inglés y portugués, con números en el formato de cada idioma y detección automática del idioma del navegador.
+- Persistencia local del idioma y de la preferencia de mostrar la guía inicial, en `localStorage` con las claves `msrm_lang` y `msrm_seen`. Para volver a ver la guía basta con el botón «Ver guía».
 - Ayuda integrada con metodología, fuentes, limitaciones y citas.
 
 ## 3. Ejecución local
 
 No se necesita instalar paquetes ni compilar el proyecto.
 
-### Opción recomendada: servidor local
+### Apertura directa
+
+La aplicación abre con doble clic en `index.html`, sin servidor: los datos, la letra y las bibliotecas van dentro de la carpeta. Solo tres funciones necesitan internet: el mapa base de OpenStreetMap, la búsqueda de direcciones (Nominatim) y **Mi ubicación**, que además exige un sitio `https` o `localhost`. Sin conexión, el resto del visor funciona igual.
+
+### Servidor local (opcional)
 
 Desde la carpeta `StrokeAccessRM/`:
 
@@ -118,17 +128,7 @@ Desde la carpeta `StrokeAccessRM/`:
 python -m http.server 8000
 ```
 
-Luego abre:
-
-```text
-http://localhost:8000/
-```
-
-También puedes usar Apache, Nginx, VS Code Live Server o cualquier otro servidor estático.
-
-### Apertura directa
-
-La mayor parte de la aplicación funciona al abrir `index.html` directamente. Se recomienda un servidor local porque algunos navegadores restringen funciones como geolocalización, solicitudes remotas o almacenamiento cuando la página se abre mediante `file://`.
+Luego abre `http://localhost:8000/`. En `localhost` el navegador permite usar **Mi ubicación**. También puedes usar Apache, Nginx, VS Code Live Server o cualquier otro servidor estático.
 
 ## 4. Publicación en GitHub Pages
 
@@ -157,17 +157,17 @@ Selecciona una tarjeta en el paso 1 del panel. El mapa y la leyenda se actualiza
 
 ### 5.2 Enfocar una comuna
 
-Selecciona una comuna en el paso 2. La aplicación ajusta la vista, delimita la comuna y muestra un resumen calculado a partir de sus zonas censales.
+El paso 2 parte con el resumen de toda la Región Metropolitana. Al elegir una comuna, la aplicación ajusta la vista, la delimita y muestra su resumen: personas del Censo 2024 por tiempo de viaje y factores de riesgo comparados con la RM. La opción «Toda la Región Metropolitana» vuelve al inicio.
 
 ### 5.3 Explorar la red asistencial
 
-Activa **Establecimientos** para mostrar hospitales, clínicas e institutos. Puedes activar o desactivar cada categoría. Los hospitales que atienden ACV aparecen resaltados.
+Activa **Establecimientos** para mostrar hospitales, clínicas e institutos. Puedes activar o desactivar cada categoría. Los 21 establecimientos que atienden ACV llevan un pin rojo.
 
 Activa **Isócronas de viaje** para mostrar las áreas de cobertura de 10 a 60 minutos. Cada intervalo puede ocultarse de forma independiente.
 
 ### 5.4 Consultar un punto
 
-Puedes escribir una dirección, usar la ubicación del dispositivo o tocar el mapa. El visor identifica la zona censal, muestra sus indicadores y calcula las distancias al establecimiento más cercano y al hospital que atiende ACV más cercano.
+Puedes escribir una dirección, usar la ubicación del dispositivo o tocar el mapa. El visor identifica la zona censal, muestra su tiempo de viaje, sus personas en el Censo 2024 y sus indicadores, y calcula las distancias al establecimiento más cercano y al establecimiento con ACV más cercano.
 
 ## 6. Metodología resumida
 
@@ -184,6 +184,12 @@ Los hospitales que atendieron ACV isquémico se identificaron a partir de regist
 ### Clustering
 
 Las zonas censales se agruparon mediante K-Means con cinco grupos, seleccionados mediante el método de la silueta. El modelo usa diabetes, hipertensión, FONASA A/B, tasa de adulto mayor y tiempo al hospital.
+
+### Población 2024 por tiempo de viaje
+
+El INE publicó el 16 de diciembre de 2025 el conteo del Censo de Población y Vivienda 2024 por manzana censal, con su cartografía. Para la versión 1.1.0 se cruzaron las 66.873 manzanas de la RM (ciudades, pueblos y aldeas) con las isócronas del estudio: cuando una isócrona corta una manzana, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional), y las bandas se acumulan, de modo que la de 30 minutos incluye a las de 10 y 20. Las manzanas reúnen a 7.059.040 de los 7.400.741 habitantes de la RM (95,4%). Quienes viven en zonas rurales dispersas no tienen manzana y quedan fuera, lo que pesa en comunas rurales como San Pedro, donde las manzanas reúnen a 933 de sus 11.108 habitantes (8,4%).
+
+Con este cálculo, el 79,4% de las personas en manzanas vive a 10 minutos o menos en auto de un establecimiento con ACV, el 96,1% a 20 minutos o menos y el 99,4% a 30 minutos o menos; entre las personas de 60 años o más, esas cifras son 82,7%, 97,2% y 99,4%. Las personas de cada zona censal de 2017 se obtienen con el mismo reparto por área entre manzanas y zonas. El cálculo se hizo fuera de la aplicación y su resultado queda en `data/censo2024.js`.
 
 ### Diferencia entre el estudio y esta aplicación
 
@@ -243,6 +249,18 @@ Contiene 113 establecimientos en `window.DATA_HOSPITALES`.
 | `f2019`, `f2020`, `f2021` | Frecuencia de atención de ACV por año. Solo existe en los 21 establecimientos con `acv` igual a `true`. |
 | `fprom` | Promedio anual. Solo existe en los 21 establecimientos con `acv` igual a `true`. |
 
+### `data/censo2024.js`
+
+Contiene, en `window.DATA_CENSO2024`, las personas del Censo 2024 por tiempo de viaje. No es GeoJSON, sino un objeto con estos campos.
+
+| Campo | Descripción |
+|---|---|
+| `generado`, `fuente` | Fecha del cálculo y fuente de los datos. |
+| `bandas` | Límites de las bandas acumuladas, en minutos: 10, 20, 30, 40, 50 y 60. |
+| `rm` | Totales de la RM: `pob` (habitantes), `per` y `p60` (personas y personas de 60 años o más en manzanas censales), y `c` y `a` (lo mismo a 10, 20, 30, 40, 50 y 60 minutos o menos). |
+| `comunas` | Los mismos campos para cada una de las 52 comunas, con el `CUT` como clave. |
+| `zonas` | Personas y personas de 60 años o más en manzanas para 2.121 zonas censales de 2017, con el `geocodigo` como clave. Las 250 zonas restantes no tienen personas en manzanas censales. |
+
 El detalle de cada archivo, con sus tamaños y conteos, está en [data/README.md](data/README.md).
 
 ## 8. Dependencias
@@ -251,15 +269,16 @@ El detalle de cada archivo, con sus tamaños y conteos, está en [data/README.md
 
 - Leaflet 1.9.4.
 - Leaflet.markercluster.
+- Letra Atkinson Hyperlegible Next (`lib/fonts/`, licencia SIL Open Font License 1.1).
+- Logo del DIINF (`img/logo-diinf.png`).
 - Datos geográficos y lógica de la aplicación.
 
 ### Servicios remotos
 
 - Teselas de OpenStreetMap (`tile.openstreetmap.org`) para el mapa base.
 - Nominatim/OpenStreetMap para búsqueda de direcciones.
-- Google Fonts para las tipografías Bricolage Grotesque e Inter.
 
-Si no existe conexión, los indicadores, límites, isócronas, establecimientos y cálculos locales siguen disponibles, pero el mapa base, las fuentes remotas y la búsqueda de direcciones pueden no cargarse.
+Si no existe conexión, los indicadores, límites, isócronas, establecimientos, la población 2024 y los cálculos locales siguen disponibles; solo faltan el mapa base y la búsqueda de direcciones.
 
 ## 9. Arquitectura
 
@@ -280,11 +299,16 @@ Navegador
   │     ├── resultados.js
   │     ├── comunas.js
   │     ├── isocronas.js
-  │     └── hospitales.js
+  │     ├── hospitales.js
+  │     └── censo2024.js
+  │
+  ├── img/
+  │     └── logo del DIINF
   │
   └── lib/
         ├── Leaflet 1.9.4
-        └── Leaflet.markercluster
+        ├── Leaflet.markercluster
+        └── fonts/ (Atkinson Hyperlegible Next)
 ```
 
 ### Flujo de carga
@@ -307,7 +331,7 @@ Renderizar zonas censales y activar interacciones
 
 - **Punto-en-polígono:** ray casting sobre polígonos y multipolígonos GeoJSON.
 - **Distancia:** fórmula de Haversine entre el punto consultado y cada establecimiento.
-- **Resumen comunal:** suma de conteos y recálculo de porcentajes sobre población agregada.
+- **Resumen de la RM y comunal:** suma de conteos y recálculo de porcentajes sobre población agregada; las personas por tiempo de viaje se leen de `data/censo2024.js`.
 - **Estilos:** selección de intervalos y colores en función del indicador activo.
 
 ## 10. Estructura del repositorio
@@ -335,7 +359,10 @@ StrokeAccessRM/
 │   ├── resultados.js
 │   ├── comunas.js
 │   ├── isocronas.js
-│   └── hospitales.js
+│   ├── hospitales.js
+│   └── censo2024.js
+├── img/
+│   └── logo-diinf.png
 ├── lib/
 │   ├── README.md
 │   ├── leaflet.js
@@ -343,6 +370,11 @@ StrokeAccessRM/
 │   ├── leaflet.markercluster.js
 │   ├── MarkerCluster.css
 │   ├── MarkerCluster.Default.css
+│   ├── fonts/
+│   │   ├── atkinson-next-400.woff2
+│   │   ├── atkinson-next-400-italic.woff2
+│   │   ├── atkinson-next-700.woff2
+│   │   └── atkinson-next-800.woff2
 │   └── images/
 │       ├── layers.png
 │       ├── layers-2x.png
@@ -361,14 +393,14 @@ Cada carpeta tiene un README propio con el detalle de sus archivos: [assets/](as
 La aplicación no utiliza un sistema de compilación. Para modificarla:
 
 1. edita `index.html` o los archivos de `data/`;
-2. inicia un servidor estático;
+2. abre `index.html` con doble clic o desde un servidor estático;
 3. abre las herramientas de desarrollo del navegador;
 4. prueba indicadores, comunas, establecimientos, isócronas y consulta de puntos;
 5. prueba español, inglés y portugués;
 6. ejecuta la validación de datos;
 7. actualiza las capturas cuando cambie la interfaz.
 
-Los cortes de clase de cada indicador, sus rampas de color y los colores de los grupos y de las isócronas están escritos en `index.html` (constantes `RAMPS`, `INDICATORS`, `CLUSTER_COLORS` e `ISO_COLORS`) y, según el comentario del código, reproducen los estilos de QGIS. Si cambian los datos, hay que revisar esos cortes a mano.
+Los cortes de clase de cada indicador y sus rampas de color están escritos en `index.html` (constantes `RAMPS` e `INDICATORS`) y reproducen los estilos QGIS del estudio, igual que los colores de las isócronas (`ISO_COLORS`). Los colores de los grupos (`CLUSTER_COLORS`) y de los tipos de establecimiento (`TIPO_STYLE`) se cambiaron en la versión 1.1.0 por paletas validadas para daltonismo. Si cambian los datos, hay que revisar esos cortes a mano.
 
 ### Validación local
 
@@ -378,7 +410,7 @@ Con Node.js 20.11 o superior (el script usa `import.meta.dirname`):
 node scripts/validate-data.mjs
 ```
 
-El script comprueba la existencia de los archivos principales, la estructura GeoJSON, los campos requeridos y las cantidades esperadas de zonas, comunas, isócronas y establecimientos. Las cantidades esperadas (2.371 zonas, 52 comunas, 6 isócronas, 113 establecimientos y 21 hospitales ACV) están escritas en el script: si los datos cambian a propósito, hay que actualizarlas allí.
+El script comprueba la existencia de los archivos principales, la estructura GeoJSON, los campos requeridos y las cantidades esperadas de zonas, comunas, isócronas y establecimientos. Las cantidades esperadas (2.371 zonas, 52 comunas, 6 isócronas, 113 establecimientos y 21 hospitales ACV) están escritas en el script: si los datos cambian a propósito, hay que actualizarlas allí. También revisa `data/censo2024.js`: que traiga las 52 comunas de `data/comunas.js`, que los totales de la RM sean la suma de las comunas, que los valores acumulados no bajen de una banda a la siguiente ni superen a las personas en manzanas, y que cada zona exista en `data/resultados.js`.
 
 ## 12. Lista de pruebas
 
@@ -394,7 +426,7 @@ El script comprueba la existencia de los archivos principales, la estructura Geo
 
 - [ ] Seleccionar una comuna.
 - [ ] Verificar el ajuste del mapa.
-- [ ] Revisar los seis valores del resumen.
+- [ ] Revisar la tabla de personas por tiempo de viaje y los tres factores de riesgo.
 - [ ] Volver a toda la Región Metropolitana.
 
 ### Red asistencial
@@ -432,7 +464,10 @@ La búsqueda de direcciones envía el texto escrito a Nominatim/OpenStreetMap. L
 - Los tiempos de viaje corresponden a condiciones ideales y no incorporan tráfico, hora del día ni respuesta de ambulancia.
 - Las isócronas se refieren a los hospitales incluidos en el análisis original y no se recalculan dinámicamente.
 - La cercanía calculada al consultar un punto usa distancia en línea recta, no una ruta vial.
-- Los indicadores combinan fuentes de distintos años: Censo 2017, GRD 2019-2021 y CASEN 2022.
+- Los indicadores combinan fuentes de distintos años: Censo 2017, GRD 2019-2021, CASEN 2022 y Censo 2024.
+- Los factores de riesgo y los grupos vienen de la microsimulación del estudio (Censo 2017 y CASEN 2022) y no se actualizaron, porque el Censo 2024 no trae datos de salud. Los conteos de 30+ y 60+ de la microsimulación son la base de esas tasas y no equivalen a la población censal.
+- La población 2024 por tiempo de viaje solo cuenta a quienes viven en manzanas censales (95,4% de la RM); en comunas rurales esa parte puede ser baja.
+- Las personas 2024 de cada zona censal son una estimación por superposición de áreas entre las manzanas de 2024 y las zonas de 2017.
 - La microsimulación genera estimaciones para zonas pequeñas; no reemplaza registros clínicos individuales.
 - La búsqueda de direcciones requiere conexión a Nominatim.
 - El mapa base requiere conexión a los servidores de teselas.
@@ -484,6 +519,8 @@ The application combines spatial microsimulation, isochrone analysis, and cluste
 
 The viewer also includes hospital-level facilities, filters by facility type, municipality summaries, and a point-query tool based on an address, browser location, or map click.
 
+Since version 1.1.0 it adds the 2024 Census population, which INE published by census block on 16 December 2025: the viewer shows how many people, and how many aged 60 or older, live at each travel time in the RM and in each municipality.
+
 The sibling project [StrokeAccessCL](../StrokeAccessCL/) covers all of Chile with 93 facilities and 30, 45 and 60 minute coverage. Both viewers bundle identical copies of Leaflet 1.9.4 and Leaflet.markercluster, but each one has its own data and its own code.
 
 ## 2. Main capabilities
@@ -496,12 +533,13 @@ The sibling project [StrokeAccessCL](../StrokeAccessCL/) covers all of Chile wit
 - Detailed pop-ups for individual census zones.
 - Visual dimming outside the selected municipality.
 
-### Municipality summary
+### Metropolitan Region and municipality summary
 
-- Selector covering all 52 municipalities in the Metropolitan Region.
-- Automatic map fit to the selected municipality.
-- Aggregation of census zones and recalculation of percentages for the population aged 30 or older.
-- Summary of FONASA A/B, diabetes, hypertension, population aged 30 or older, population aged 60 or older, and mean hospital travel time.
+- Summary card shown from the start for the whole Metropolitan Region.
+- Selector covering all 52 municipalities, with automatic map fit and the outline of the selected municipality.
+- 2024 Census people by driving time to the nearest stroke facility: a bar by 10 minute band and a table with cumulative values (up to 10, 20, 30, 40, 50 and 60 minutes, and more than 60), for all ages and for people aged 60 or older.
+- Note on the share of inhabitants living in census blocks, with a warning when that share is low, as in San Pedro.
+- FONASA A/B, diabetes and hypertension recomputed over the municipality's population aged 30 or older, with their difference in percentage points from the RM.
 
 ### Healthcare network
 
@@ -511,8 +549,8 @@ The sibling project [StrokeAccessCL](../StrokeAccessCL/) covers all of Chile wit
   - 7 institutes.
 - Interactive filtering by facility type.
 - Marker clustering with Leaflet.markercluster.
-- Highlighting of the 21 hospitals that treated ischaemic stroke in the 2019-2021 DRG dataset.
-- Hospital frequencies for 2019, 2020, 2021, and the annual mean.
+- Red pin for the 21 facilities (19 hospitals and 2 institutes) that treated ischaemic stroke in the 2019-2021 DRG dataset; the rest appear as a dot in the colour of their type.
+- Stroke discharges of each one for 2019, 2020 and 2021, with the annual mean, and a "Directions" link to Google Maps.
 
 ### Isochrones and accessibility
 
@@ -527,22 +565,29 @@ The sibling project [StrokeAccessCL](../StrokeAccessCL/) covers all of Chile wit
 - Optional browser geolocation.
 - Direct query by clicking the map.
 - Census-zone identification with a point-in-polygon algorithm.
-- Calculation of the nearest facility and nearest stroke-treating hospital using straight-line geodesic distance.
-- Display of the queried zone's risk indicators.
+- Calculation of the nearest facility and nearest stroke facility using straight-line geodesic distance, with a "Directions" link.
+- Display of the zone's travel time (study band), its 2024 Census people, and its risk indicators.
 
 ### Interface
 
-- Spanish, English, and Portuguese.
-- Automatic browser-language detection.
-- Local persistence of language and welcome-guide preference, in `localStorage` under the keys `msrm_lang` and `msrm_seen`. Deleting `msrm_seen`, or the site storage, shows the guide again.
-- Responsive desktop and mobile layout.
+- Same design as StrokeAccessCL: a header with the DIINF logo, a fixed four-step panel on the left and the map on the right; on phones, the map goes on top and the panel below.
+- Atkinson Hyperlegible Next, a typeface designed for easy reading, stored in `lib/fonts/`, and the USACH corporate palette.
+- Clustering-group and facility-type colours checked for colour-vision deficiency with a palette validator (pair separation under protanopia, deuteranopia and tritanopia). The groups no longer use the QGIS style colours, because their red and green pairs were confused under deuteranopia; red still marks the low-access group. The ramps and breaks of the other indicators are still those of the study.
+- Legend at the bottom right of the map, with units and ranges written in each class ("34.78% or less", "10 to 20 min"); on phones it folds.
+- Accessible controls: switches with `role="switch"`, toggle buttons with `aria-pressed`, visible focus, Escape to close dialogs and focus returning to the button that opened them.
+- Spanish, English, and Portuguese, with numbers in each language's format and automatic browser-language detection.
+- Local persistence of language and welcome-guide preference, in `localStorage` under the keys `msrm_lang` and `msrm_seen`. The "View guide" button shows the guide again.
 - Integrated help covering methods, sources, limitations, and citation.
 
 ## 3. Local execution
 
 No package installation or build process is required.
 
-### Recommended option: local server
+### Direct opening
+
+The application opens with a double click on `index.html`, without a server: the data, the typeface and the libraries are inside the folder. Only three features need the internet: the OpenStreetMap base map, address search (Nominatim) and **My location**, which also requires an `https` or `localhost` site. Without a connection, the rest of the viewer works the same.
+
+### Local server (optional)
 
 From the `StrokeAccessRM/` folder:
 
@@ -550,17 +595,7 @@ From the `StrokeAccessRM/` folder:
 python -m http.server 8000
 ```
 
-Then open:
-
-```text
-http://localhost:8000/
-```
-
-Apache, Nginx, VS Code Live Server, and other static servers can also be used.
-
-### Direct opening
-
-Most features work when `index.html` is opened directly. A local server is recommended because some browsers restrict geolocation, remote requests, or storage on `file://` pages.
+Then open `http://localhost:8000/`. On `localhost` the browser allows **My location**. Apache, Nginx, VS Code Live Server, and other static servers can also be used.
 
 ## 4. Publishing with GitHub Pages
 
@@ -589,17 +624,17 @@ Choose a card in step 1 of the panel. The map and legend update immediately. Ava
 
 ### 5.2 Focus on a municipality
 
-Choose a municipality in step 2. The application fits the map, outlines the municipality, and presents a summary computed from its census zones.
+Step 2 starts with the summary of the whole Metropolitan Region. When you choose a municipality, the application fits the map, outlines it and presents its summary: 2024 Census people by travel time and risk factors compared with the RM. The "Entire Metropolitan Region" option goes back to the start.
 
 ### 5.3 Explore the healthcare network
 
-Enable **Facilities** to show hospitals, clinics, and institutes. Each category can be controlled separately. Hospitals treating stroke are highlighted.
+Enable **Facilities** to show hospitals, clinics, and institutes. Each category can be controlled separately. The 21 stroke-treating facilities carry a red pin.
 
 Enable **Travel-time isochrones** to display 10-60 minute coverage areas. Each interval can be hidden independently.
 
 ### 5.4 Query a point
 
-Enter an address, use the device location, or click the map. The viewer identifies the census zone, displays its indicators, and calculates distances to the nearest facility and nearest stroke-treating hospital.
+Enter an address, use the device location, or click the map. The viewer identifies the census zone, displays its travel time, its 2024 Census people and its indicators, and calculates distances to the nearest facility and nearest stroke facility.
 
 ## 6. Method summary
 
@@ -616,6 +651,12 @@ Hospitals treating ischaemic stroke were identified from 2019-2021 DRG records a
 ### Clustering
 
 Census zones were grouped with K-Means into five groups selected using the silhouette method. The model uses diabetes, hypertension, FONASA A/B, older-adult rate, and hospital travel time.
+
+### 2024 population by travel time
+
+On 16 December 2025 INE published the 2024 Population and Housing Census counts by census block, with their cartography. For version 1.1.0 the 66,873 census blocks of the RM (cities, towns and villages) were overlaid on the study isochrones: when an isochrone cuts a block, its people are split by the share of its area inside (proportional intersection), and the bands are cumulative, so the 30 minute band includes the 10 and 20 minute ones. Census blocks hold 7,059,040 of the 7,400,741 inhabitants of the RM (95.4%). People living in scattered rural areas have no block and are left out, which matters in rural municipalities such as San Pedro, where blocks hold 933 of its 11,108 inhabitants (8.4%).
+
+With this calculation, 79.4% of the people in census blocks live within 10 minutes by car of a stroke facility, 96.1% within 20 minutes and 99.4% within 30 minutes; among people aged 60 or older, those figures are 82.7%, 97.2% and 99.4%. The people of each 2017 census zone follow the same area split between blocks and zones. The calculation was done outside the application and its result is stored in `data/censo2024.js`.
 
 ### Difference between the study and this application
 
@@ -675,6 +716,18 @@ Contains 113 facilities in `window.DATA_HOSPITALES`.
 | `f2019`, `f2020`, `f2021` | Stroke-care frequency by year. Present only in the 21 facilities whose `acv` is `true`. |
 | `fprom` | Annual mean. Present only in the 21 facilities whose `acv` is `true`. |
 
+### `data/censo2024.js`
+
+Holds, in `window.DATA_CENSO2024`, the 2024 Census people by travel time. It is not GeoJSON but an object with these fields.
+
+| Field | Description |
+|---|---|
+| `generado`, `fuente` | Date of the calculation and data source. |
+| `bandas` | Limits of the cumulative bands, in minutes: 10, 20, 30, 40, 50 and 60. |
+| `rm` | RM totals: `pob` (inhabitants), `per` and `p60` (people and people aged 60 or older in census blocks), and `c` and `a` (the same within 10, 20, 30, 40, 50 and 60 minutes). |
+| `comunas` | The same fields for each of the 52 municipalities, keyed by `CUT`. |
+| `zonas` | People and people aged 60 or older in census blocks for 2,121 census zones from 2017, keyed by `geocodigo`. The other 250 zones have no people in census blocks. |
+
 Details on each file, with sizes and counts, are in [data/README.md](data/README.md).
 
 ## 8. Dependencies
@@ -683,15 +736,16 @@ Details on each file, with sizes and counts, are in [data/README.md](data/README
 
 - Leaflet 1.9.4.
 - Leaflet.markercluster.
+- Atkinson Hyperlegible Next typeface (`lib/fonts/`, SIL Open Font License 1.1).
+- DIINF logo (`img/logo-diinf.png`).
 - Geographic data and application logic.
 
 ### Remote services
 
 - OpenStreetMap tiles (`tile.openstreetmap.org`) for the base map.
 - Nominatim/OpenStreetMap for address search.
-- Google Fonts for Bricolage Grotesque and Inter.
 
-Without a connection, indicators, boundaries, isochrones, facilities, and local calculations remain available, but the base map, remote fonts, and address search may not load.
+Without a connection, indicators, boundaries, isochrones, facilities, the 2024 population and local calculations remain available; only the base map and address search are missing.
 
 ## 9. Architecture
 
@@ -712,11 +766,16 @@ Browser
   │     ├── resultados.js
   │     ├── comunas.js
   │     ├── isocronas.js
-  │     └── hospitales.js
+  │     ├── hospitales.js
+  │     └── censo2024.js
+  │
+  ├── img/
+  │     └── DIINF logo
   │
   └── lib/
         ├── Leaflet 1.9.4
-        └── Leaflet.markercluster
+        ├── Leaflet.markercluster
+        └── fonts/ (Atkinson Hyperlegible Next)
 ```
 
 ### Loading pipeline
@@ -739,7 +798,7 @@ Render census zones and attach interactions
 
 - **Point in polygon:** ray casting for GeoJSON polygons and multipolygons.
 - **Distance:** Haversine formula between the query point and each facility.
-- **Municipality summary:** aggregation of counts and recalculation of percentages over the combined population.
+- **RM and municipality summary:** aggregation of counts and recalculation of percentages over the combined population; people by travel time are read from `data/censo2024.js`.
 - **Styling:** interval and colour selection based on the active indicator.
 
 ## 10. Repository structure
@@ -767,7 +826,10 @@ StrokeAccessRM/
 │   ├── resultados.js
 │   ├── comunas.js
 │   ├── isocronas.js
-│   └── hospitales.js
+│   ├── hospitales.js
+│   └── censo2024.js
+├── img/
+│   └── logo-diinf.png
 ├── lib/
 │   ├── README.md
 │   ├── leaflet.js
@@ -775,6 +837,11 @@ StrokeAccessRM/
 │   ├── leaflet.markercluster.js
 │   ├── MarkerCluster.css
 │   ├── MarkerCluster.Default.css
+│   ├── fonts/
+│   │   ├── atkinson-next-400.woff2
+│   │   ├── atkinson-next-400-italic.woff2
+│   │   ├── atkinson-next-700.woff2
+│   │   └── atkinson-next-800.woff2
 │   └── images/
 │       ├── layers.png
 │       ├── layers-2x.png
@@ -793,14 +860,14 @@ Each folder has its own README with details on its files: [assets/](assets/READM
 The application has no build system. To modify it:
 
 1. edit `index.html` or the files under `data/`;
-2. start a static server;
+2. open `index.html` with a double click or from a static server;
 3. open the browser developer tools;
 4. test indicators, municipalities, facilities, isochrones, and point queries;
 5. test Spanish, English, and Portuguese;
 6. run the data validation script;
 7. update screenshots after interface changes.
 
-The class breaks of each indicator, their colour ramps and the colours of the clusters and isochrones are written in `index.html` (the `RAMPS`, `INDICATORS`, `CLUSTER_COLORS` and `ISO_COLORS` constants) and, according to the code comment, reproduce the QGIS styles. If the data change, those breaks must be reviewed by hand.
+The class breaks of each indicator and their colour ramps are written in `index.html` (the `RAMPS` and `INDICATORS` constants) and reproduce the study's QGIS styles, as do the isochrone colours (`ISO_COLORS`). The cluster colours (`CLUSTER_COLORS`) and facility-type colours (`TIPO_STYLE`) were replaced in version 1.1.0 by palettes validated for colour-vision deficiency. If the data change, those breaks must be reviewed by hand.
 
 ### Local validation
 
@@ -810,7 +877,7 @@ With Node.js 20.11 or newer (the script uses `import.meta.dirname`):
 node scripts/validate-data.mjs
 ```
 
-The script checks the main files, GeoJSON structures, required fields, and expected counts of zones, municipalities, isochrones, and facilities. The expected counts (2,371 zones, 52 municipalities, 6 isochrones, 113 facilities and 21 stroke hospitals) are written in the script: if the data change on purpose, update them there.
+The script checks the main files, GeoJSON structures, required fields, and expected counts of zones, municipalities, isochrones, and facilities. The expected counts (2,371 zones, 52 municipalities, 6 isochrones, 113 facilities and 21 stroke hospitals) are written in the script: if the data change on purpose, update them there. It also checks `data/censo2024.js`: that it holds the 52 municipalities of `data/comunas.js`, that the RM totals are the sum of the municipalities, that cumulative values never decrease from one band to the next nor exceed the people in census blocks, and that every zone exists in `data/resultados.js`.
 
 ## 12. Testing checklist
 
@@ -826,7 +893,7 @@ The script checks the main files, GeoJSON structures, required fields, and expec
 
 - [ ] Select a municipality.
 - [ ] Verify map fitting.
-- [ ] Review all six summary values.
+- [ ] Review the table of people by travel time and the three risk factors.
 - [ ] Return to the complete Metropolitan Region.
 
 ### Healthcare network
@@ -864,7 +931,10 @@ Address searches send the entered text to OpenStreetMap Nominatim. **My location
 - Travel times assume ideal conditions and do not include traffic, time of day, or ambulance response.
 - Isochrones refer to the hospitals in the original analysis and are not recalculated dynamically.
 - Point-query proximity uses straight-line distance rather than road routing.
-- Indicators combine sources from different years: 2017 Census, 2019-2021 DRG records, and 2022 CASEN.
+- Indicators combine sources from different years: 2017 Census, 2019-2021 DRG records, 2022 CASEN, and 2024 Census.
+- Risk factors and groups come from the study microsimulation (2017 Census and 2022 CASEN) and were not updated, because the 2024 Census has no health data. The 30+ and 60+ counts of the microsimulation are the base of those rates and are not the census population.
+- The 2024 population by travel time only counts people living in census blocks (95.4% of the RM); in rural municipalities that share can be low.
+- The 2024 people of each census zone are an area-overlay estimate between 2024 blocks and 2017 zones.
 - Spatial microsimulation produces small-area estimates and does not replace individual clinical records.
 - Address search requires access to Nominatim.
 - Base-map tiles require an internet connection.

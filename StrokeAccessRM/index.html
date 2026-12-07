@@ -4,369 +4,417 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acceso a la atención de ACV · Región Metropolitana · DIINF USACH</title>
-<meta name="description" content="Mapa interactivo de factores de riesgo del Accidente Cerebrovascular (diabetes, hipertensión, FONASA A/B, envejecimiento), accesibilidad a hospitales que atienden ACV y clustering de riesgo a nivel de zona censal en la Región Metropolitana de Chile.">
-
+<meta name="description" content="Mapa interactivo de los factores de riesgo del accidente cerebrovascular (diabetes, hipertensión, FONASA A/B, envejecimiento), del tiempo de viaje a hospitales que atienden ACV y de la población del Censo 2024, por zona censal, en la Región Metropolitana de Chile.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23394049'/%3E%3Cpath d='M16 5C10.5 5 6 9.2 6 14.4 6 21 16 27 16 27s10-6 10-12.6C26 9.2 21.5 5 16 5Z' fill='%23fff'/%3E%3Cpath d='M16 9.6v9M11.5 14.1h9' stroke='%23C8102E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="lib/MarkerCluster.css">
 <link rel="stylesheet" href="lib/MarkerCluster.Default.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* =====================================================================
+   Acceso al ACV en la Región Metropolitana: estilos
+   Mismo sistema visual que StrokeAccessCL: letra Atkinson Hyperlegible Next
+   (local, en lib/fonts), panel fijo de 400 px a la izquierda, mapa a la derecha
+   y, en el teléfono, mapa arriba y panel debajo. Paleta corporativa USACH.
+   ===================================================================== */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url('lib/fonts/atkinson-next-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url('lib/fonts/atkinson-next-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url('lib/fonts/atkinson-next-700.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url('lib/fonts/atkinson-next-800.woff2') format('woff2');font-weight:800 900;font-style:normal;font-display:swap}
+
 :root{
-  --teal:#00A499; --teal-d:#00857c; --teal-dd:#00615b;
-  --orange:#EA7600; --orange-d:#c96300;
-  --graphite:#394049; --ink:#1c2226;
-  --paper:#ffffff; --mist:#f5f7f8; --mist-2:#eef1f2; --line:#e1e6e8;
-  --muted:#6b757c;
-  --shadow: 0 6px 28px rgba(28,34,38,.16);
-  --shadow-sm: 0 2px 10px rgba(28,34,38,.10);
-  --r: 14px;
-  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --disp:'Bricolage Grotesque', var(--sans);
+  --ink:#1F2A33; --ink-2:#394049; --muted:#56636D; --faint:#6E7A83;
+  --line:#DCE3E7; --line-2:#E9EEF0; --soft:#F4F6F7; --bg:#EEF2F3; --panel:#FFFFFF;
+  --acc:#00756F;          /* acción: verde azulado oscuro, contraste AA sobre blanco */
+  --acc-soft:#E3F4F2;
+  --rojo:#C8102E;          /* establecimientos que atienden ACV */
+  --naranjo:#EA7600;       /* comuna destacada */
+  --r-lg:14px; --r:10px; --r-sm:7px;
+  --sombra:0 6px 24px rgba(31,42,51,.12);
+  --panel-w:400px; --top-h:60px;
+  font-family:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font-family:var(--sans);color:var(--ink);background:var(--mist);overflow:hidden;-webkit-font-smoothing:antialiased}
-#map{position:absolute;inset:0;z-index:1;background:#dfe6e9}
+html,body{margin:0;height:100%;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid rgba(0,117,111,.45);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+/* isócronas: los rellenos van opacos dentro de su panel y la transparencia se aplica al panel
+   completo, para que los bordes compartidos entre bandas no se oscurezcan (renderIso) */
+.leaflet-isocronas-pane{opacity:.5}
 
-/* ---------- PANEL ---------- */
-.panel{
-  position:absolute;top:18px;left:18px;z-index:1000;width:372px;max-width:calc(100vw - 36px);
-  max-height:calc(100vh - 36px);display:flex;flex-direction:column;
-  background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+/* ---------- estructura ---------- */
+#app{display:grid;grid-template-columns:var(--panel-w) 1fr;grid-template-rows:var(--top-h) 1fr;height:100vh;height:100dvh}
+header.top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1001;min-width:0}
+.marca{display:flex;align-items:center;flex:none}
+.marca img{height:38px;width:auto;display:block}
+.titulo{display:flex;flex-direction:column;min-width:0;padding-left:16px;border-left:1px solid var(--line)}
+.titulo b{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.titulo span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-acciones{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.idioma{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--soft)}
+.lang-btn{min-width:42px;height:32px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted)}
+.lang-btn[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(31,42,51,.18)}
+.hbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2);background:var(--panel)}
+.hbtn:hover{border-color:#B9C4CA;background:var(--soft)}
+.hbtn.solid{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.hbtn.solid:hover{background:var(--ink)}
+.hbtn svg{flex:none}
+
+aside#panel{grid-row:2;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain}
+main#mainMap{grid-row:2;position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#E4EBEE}
+
+/* ---------- pasos del panel ---------- */
+.paso{padding:18px 20px;border-bottom:1px solid var(--line-2);scroll-margin-top:8px}
+.paso-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.paso-n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink-2);color:#fff;font-size:13px;font-weight:800}
+.paso-h h2{margin:0;font-size:16px;font-weight:800;flex:1}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:12px 0 5px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+select,input[type=text]{width:100%;height:42px;padding:0 12px;border:1px solid #C9D3D8;border-radius:var(--r);background:var(--panel);font-size:15px}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23394049' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(0,117,111,.18)}
+
+/* indicadores: botones de alternancia (aria-pressed) */
+.inds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ind{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px 11px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.ind:hover{border-color:#B9C4CA}
+.ind[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.ind .swatch{height:8px;border-radius:3px;border:1px solid rgba(31,42,51,.12)}
+.ind .nm{font-size:14.5px;font-weight:700;line-height:1.2}
+.ind .un{font-size:12.5px;color:var(--muted);line-height:1.25}
+
+/* interruptores de capa (role=switch) */
+.sw-row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;text-align:left}
+.sw-row .sw{flex:none;width:40px;height:24px;border-radius:999px;background:#B9C4CA;position:relative;transition:background .15s}
+.sw-row .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw-row[aria-checked=true] .sw{background:var(--acc)}
+.sw-row[aria-checked=true] .sw::after{transform:translateX(16px)}
+.sw-row .tx b{display:block;font-size:15px;font-weight:700}
+.sw-row .tx small{display:block;font-size:13px;color:var(--muted)}
+.sub-ctrl{margin:2px 0 8px 52px}
+.tipos{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-size:13.5px;font-weight:700;color:var(--muted)}
+.tchip .dot{width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.35;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(31,42,51,.18)}
+.tchip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ink-2)}
+.tchip[aria-pressed=true] .dot{opacity:1}
+.tchip:hover{border-color:#B9C4CA}
+.bandas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bchip{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--panel);font-size:14px;color:var(--muted)}
+.bchip b{font-weight:800;color:var(--ink)}
+.bchip .dot{width:14px;height:14px;border-radius:4px;background:var(--c);border:1px solid rgba(122,31,31,.35);opacity:.35}
+.bchip[aria-pressed=true]{border-color:color-mix(in srgb,var(--c) 70%,#7a1f1f);background:color-mix(in srgb,var(--c) 28%,#fff);color:var(--ink-2)}
+.bchip[aria-pressed=true] .dot{opacity:1}
+.bchip:hover{border-color:#B9C4CA}
+
+/* ---------- tarjeta de resumen (RM o comuna) ---------- */
+.cob-card{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
+.cob-head{padding:14px 16px 12px;border-bottom:1px solid var(--line-2);display:flex;align-items:flex-start;gap:10px}
+.cob-head .nom{font-size:18px;font-weight:800;line-height:1.2;flex:1}
+.cob-head .amb{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.fuente-chip{flex:none;font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.cob-sec{padding:14px 16px;border-bottom:1px solid var(--line-2)}
+.cob-sec:last-child{border-bottom:0}
+.cob-sec h4{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.cob-sec h4 small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:1px}
+/* barra segmentada por banda de tiempo (bandas excluyentes, 2 px de separación) */
+.segbar{display:flex;gap:2px;height:24px;border-radius:7px;overflow:hidden;background:var(--panel)}
+.segbar span{display:block;height:100%;min-width:0}
+/* tabla de tiempos: valores acumulados (hasta 10, hasta 20...) y, al final, más de 60 */
+.ttab{display:grid;grid-template-columns:12px 1fr auto auto;gap:5px 12px;align-items:baseline;margin-top:12px;font-size:14px}
+.ttab .h{font-size:12.5px;font-weight:700;color:var(--muted)}
+.ttab .h.v{text-align:right}
+.ttab .sw{width:12px;height:12px;border-radius:3px;align-self:center;border:1px solid rgba(31,42,51,.18)}
+.ttab .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttab .v small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.ttab .sep{grid-column:1/-1;height:1px;background:var(--line-2)}
+.cob-nota{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.cob-nota b{color:var(--ink-2)}
+.riesgo .fila{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rk{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:9px 10px;background:var(--soft)}
+.rk b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.rk span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.rk .delta{display:block;font-size:12px;font-weight:700;margin-top:4px;color:var(--ink-2)}
+
+/* ---------- consulta de punto ---------- */
+.dir-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.pbtn{height:42px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2);background:var(--panel);white-space:nowrap}
+.pbtn:hover{background:var(--soft)}
+.pbtn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.pbtn.solid:hover{background:#005F5A}
+.pbtn.ancho{width:100%;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.punto-res{display:none;margin-top:12px;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px}
+.punto-res.on{display:block}
+.pr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+.pr-head b{display:block;font-size:15px}
+.pr-head small{display:block;color:var(--muted);font-size:13px}
+.pr-head button{flex:none;font-size:13px;font-weight:700;color:var(--muted)}
+.pr-head button:hover{color:var(--ink)}
+.veredicto{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--r);margin-bottom:10px;background:color-mix(in srgb,var(--c) 22%,#fff);border-left:6px solid color-mix(in srgb,var(--c) 75%,#7a1f1f);font-size:13.5px;color:var(--ink-2)}
+.veredicto .big{font-size:19px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.pr-txt{font-size:14px;margin:0 0 8px;color:var(--ink-2)}
+.hosp-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
+.hosp-item .nm{flex:1;min-width:0}
+.hosp-item .nm small{display:block;color:var(--muted);font-size:12.5px}
+.hosp-item a{flex:none;font-weight:700;font-size:13.5px;text-decoration:none}
+.hosp-item a:hover{text-decoration:underline}
+
+.foot-panel{padding:16px 20px 22px;font-size:13px;color:var(--muted)}
+
+/* ---------- leyenda (abajo a la derecha del mapa) ---------- */
+.leyenda{position:absolute;right:14px;bottom:28px;z-index:800;background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--sombra);padding:12px 14px;min-width:210px;max-width:280px;max-height:calc(100% - 110px);overflow:auto}
+.ley-tog{display:none}
+.ley-sec+.ley-sec{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
+.ley-sec h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.3}
+.ley-sec h4 small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.ley-item{display:flex;align-items:center;gap:9px;font-size:13.5px;margin-top:4px}
+.ley-item .sw{width:16px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(31,42,51,.2)}
+.ley-item .sw.iso{background:color-mix(in srgb,var(--c) 50%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 70%,#7a1f1f)}
+.ley-item .dotm{width:12px;height:12px;border-radius:50%;flex:none;margin:0 2px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(31,42,51,.25)}
+.ley-nota{margin:7px 0 0;font-size:12px;color:var(--muted)}
+.pinmini{flex:none}
+
+/* ---------- marcadores y popups ---------- */
+.pin-h{background:none;border:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.est-dot{background:none;border:0}
+.est-dot span{display:block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.marker-cluster.mc-est{background:rgba(57,64,73,.22);border-radius:50%}
+.marker-cluster.mc-est div{width:28px;height:28px;margin:3px;background:var(--ink-2);color:#fff;border-radius:50%;display:grid;place-items:center;font:800 13px "Atkinson Hyperlegible Next",system-ui,sans-serif}
+.punto-marker{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink),0 2px 6px rgba(0,0,0,.4)}
+.leaflet-container{font-family:inherit}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.pop-t{font-weight:800;font-size:15px;line-height:1.25;margin-bottom:6px}
+.pop-t small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.pop-grid{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:6px 0 0}
+.pop-grid dt{color:var(--muted);font-size:13px}
+.pop-grid dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pop-tag{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.pop-tag i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.pop-nota{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.pop-link{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
+.pop-link:hover{text-decoration:underline}
+.badge{display:inline-block;margin:0 0 6px;font-size:12px;font-weight:700;color:#fff;padding:2px 9px;border-radius:999px}
+
+/* ---------- diálogos ---------- */
+.velo{position:fixed;inset:0;background:rgba(31,42,51,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:2000}
+.velo.on{display:flex}
+.tarjeta{background:var(--panel);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:min(700px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto}
+.tarjeta-pad{padding:28px 32px 24px}
+.bienv h1{margin:0 0 10px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.bienv .sub{margin:0 0 18px;font-size:16px;color:var(--ink-2)}
+.bienv-pasos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.bp{display:grid;grid-template-columns:34px 1fr;align-content:start;column-gap:12px;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px}
+.bp .ic{grid-row:1 / span 2;width:34px;height:34px;border-radius:9px;background:var(--ink-2);display:grid;place-items:center}
+.bp b{display:block;font-size:15px;margin:1px 0 2px}
+.bp span{font-size:14px;color:var(--muted)}
+.cta{width:100%;height:50px;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;font-weight:800}
+.cta:hover{background:#005F5A}
+.no-mostrar{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
+.ayuda-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px 14px;background:var(--panel);border-bottom:1px solid var(--line-2)}
+.ayuda-head h1{margin:0;font-size:22px;font-weight:800}
+.cerrar{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:16px;flex:none}
+.cerrar:hover{background:var(--soft)}
+.ayuda-body{padding:6px 26px 26px;font-size:15px}
+.ayuda-body h3{margin:20px 0 6px;font-size:16px;font-weight:800}
+.ayuda-body p{margin:0 0 8px;color:var(--ink-2)}
+.ayuda-body code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:5px}
+.cita{font-size:14px;color:var(--ink-2);border-left:4px solid var(--line);padding:4px 0 4px 12px}
+
+/* aviso breve abajo al centro */
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,12px);z-index:3000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(560px,calc(100vw - 32px));text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- pantallas medianas ---------- */
+@media (max-width:1180px){
+  :root{--panel-w:360px}
+  .titulo span{display:none}
+  .hbtn .txt{display:none}
+  .hbtn{width:38px;padding:0;justify-content:center}
 }
-.panel__head{
-  background:linear-gradient(135deg,var(--graphite),#2a3037);color:#fff;padding:16px 18px 15px;position:relative;
-}
-.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:11px}
-.brandrow .logo{width:30px;height:30px;border-radius:7px;background:var(--teal);display:grid;place-items:center;flex:none;
-  font-family:var(--disp);font-weight:800;font-size:14px;color:#fff;letter-spacing:.5px}
-.brandrow .unit{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c7d0d4;line-height:1.35}
-.panel__head h1{font-family:var(--disp);font-weight:800;font-size:20px;line-height:1.12;margin:0;letter-spacing:-.01em}
-.panel__head .sub{font-size:12px;color:#aeb9bf;margin-top:4px;line-height:1.4}
-.headtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.lang{display:flex;align-items:center;gap:5px;padding:3px;border-radius:999px;background:rgba(255,255,255,.10)}
-.lang-btn{width:32px;height:21px;padding:0;border:0;border-radius:5px;overflow:hidden;display:block;cursor:pointer;
-  opacity:.5;filter:grayscale(.35);transition:opacity .15s,transform .12s,box-shadow .15s;
-  box-shadow:0 0 0 1px rgba(255,255,255,.25)}
-.lang-btn svg{width:100%;height:100%;display:block}
-.lang-btn:hover{opacity:.9;transform:translateY(-1px)}
-.lang-btn.on{opacity:1;filter:none;box-shadow:0 0 0 2px var(--teal),0 2px 6px rgba(0,0,0,.25)}
-.headbtns{display:flex;gap:6px}
-.iconbtn{background:rgba(255,255,255,.12);border:0;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;
-  display:grid;place-items:center;font-size:14px;transition:background .15s}
-.iconbtn:hover{background:rgba(255,255,255,.26)}
-
-.panel__body{overflow-y:auto;padding:6px 0 8px;scrollbar-width:thin}
-.panel__body::-webkit-scrollbar{width:8px}
-.panel__body::-webkit-scrollbar-thumb{background:#cfd6d9;border-radius:8px}
-
-.step{padding:15px 18px;border-bottom:1px solid var(--line)}
-.step:last-child{border-bottom:0}
-.step__t{display:flex;align-items:center;gap:9px;margin:0 0 4px}
-.step__n{width:21px;height:21px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:700;
-  display:grid;place-items:center;flex:none;font-family:var(--sans)}
-.step__t h2{font-family:var(--disp);font-weight:700;font-size:14.5px;margin:0;letter-spacing:-.005em}
-.step__hint{font-size:11.5px;color:var(--muted);margin:0 0 11px;line-height:1.45}
-
-/* indicator cards */
-.inds{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.ind{border:1.5px solid var(--line);border-radius:10px;padding:8px 9px;cursor:pointer;background:#fff;
-  transition:border-color .12s, box-shadow .12s, transform .05s;text-align:left;display:flex;flex-direction:column;gap:5px}
-.ind:hover{border-color:#c3ccd0}
-.ind:active{transform:scale(.985)}
-.ind.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,164,153,.16)}
-.ind .swatch{height:7px;border-radius:4px;width:100%}
-.ind .nm{font-size:12px;font-weight:600;line-height:1.2}
-.ind .un{font-size:10px;color:var(--muted);line-height:1.2}
-
-/* generic controls */
-.field{width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--mist);
-  border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;outline:none;transition:border-color .12s}
-.field:focus{border-color:var(--teal);background:#fff}
-select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b757c' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
-.row{display:flex;gap:7px}
-.row>*{flex:1}
-
-.btn{font-family:var(--sans);font-size:12.5px;font-weight:600;border:0;border-radius:9px;padding:9px 12px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .13s,transform .05s;white-space:nowrap}
-.btn:active{transform:scale(.98)}
-.btn--teal{background:var(--teal);color:#fff}.btn--teal:hover{background:var(--teal-d)}
-.btn--ghost{background:var(--mist-2);color:var(--graphite)}.btn--ghost:hover{background:#e3e8ea}
-.btn--orange{background:var(--orange);color:#fff}.btn--orange:hover{background:var(--orange-d)}
-
-/* toggle chips */
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:11.5px;font-weight:600;
-  cursor:pointer;color:var(--graphite);display:inline-flex;align-items:center;gap:6px;transition:all .12s;user-select:none}
-.chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.chip.on{border-color:transparent;color:#fff}
-.toggle{display:flex;align-items:center;gap:9px;padding:9px 0;cursor:pointer;user-select:none}
-.toggle .sw{width:38px;height:22px;border-radius:20px;background:#cbd3d6;position:relative;transition:background .15s;flex:none}
-.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .15s}
-.toggle.on .sw{background:var(--teal)}
-.toggle.on .sw::after{transform:translateX(16px)}
-.toggle .lbl{font-size:13px;font-weight:600}
-.toggle .lbl small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
-
-/* summary card */
-.summary{margin-top:11px;background:var(--mist);border:1px solid var(--line);border-radius:11px;padding:12px;display:none}
-.summary.show{display:block}
-.summary h3{font-family:var(--disp);font-size:13.5px;font-weight:700;margin:0 0 9px;color:var(--graphite)}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#fff;border-radius:8px;padding:8px 9px;border:1px solid var(--line)}
-.stat .v{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1;color:var(--teal-dd)}
-.stat .k{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.25}
-
-.result{margin-top:10px;font-size:12.5px;line-height:1.5;background:var(--mist);border-left:3px solid var(--teal);
-  border-radius:8px;padding:10px 12px;display:none}
-.result.show{display:block}
-.result b{color:var(--graphite)}
-.result .hosp{color:var(--orange-d);font-weight:600}
-
-.foot{padding:12px 18px;font-size:10.5px;color:var(--muted);line-height:1.5;background:var(--mist)}
-.foot a{color:var(--teal-d);text-decoration:none;font-weight:600}
-.foot a:hover{text-decoration:underline}
-
-/* ---------- LEGEND ---------- */
-.legend{position:absolute;left:18px;bottom:18px;z-index:900;background:var(--paper);border-radius:12px;
-  box-shadow:var(--shadow-sm);padding:12px 14px;max-width:250px;font-size:11.5px}
-.legend h4{font-family:var(--disp);font-size:12px;font-weight:700;margin:0 0 8px;color:var(--graphite);letter-spacing:-.01em}
-.legend .lrow{display:flex;align-items:center;gap:8px;margin:3px 0}
-.legend .lrow i{width:16px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.08)}
-.legend .lrow span{color:var(--ink)}
-.legend .note{margin-top:7px;font-size:10px;color:var(--muted);line-height:1.35}
-@media (max-width:640px){.legend{max-width:180px;padding:10px}.legend .note{display:none}}
-
-/* ---------- MAP MARKERS / POPUP ---------- */
-.hosp-mk{background:transparent;border:0}
-.hosp-mk .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-  border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);display:grid;place-items:center}
-.hosp-mk .pin b{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800;line-height:1;font-family:var(--sans)}
-.hosp-mk .dot{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.hosp-mk .ring{box-shadow:0 0 0 3px rgba(0,164,153,.35),0 1px 5px rgba(0,0,0,.45)}
-.marker-cluster-sm{background:rgba(0,164,153,.25)}
-.marker-cluster-sm div{background:rgba(0,164,153,.85);color:#fff;font-family:var(--sans);font-weight:700}
-.leaflet-popup-content-wrapper{border-radius:11px;box-shadow:var(--shadow)}
-.leaflet-popup-content{margin:12px 14px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink)}
-.pop-t{font-family:var(--disp);font-weight:700;font-size:13.5px;color:var(--graphite);margin-bottom:6px;line-height:1.25}
-.pop-t small{display:block;font-family:var(--sans);font-weight:500;font-size:11px;color:var(--muted)}
-.pop-grid{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin-top:4px}
-.pop-grid dt{color:var(--muted);font-size:11px}
-.pop-grid dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.pop-tag{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#fff;padding:2px 8px;border-radius:20px}
-
-/* find marker */
-.find-mk div{width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
-
-/* ---------- MODAL ---------- */
-.modal{position:fixed;inset:0;z-index:2000;background:rgba(24,34,38,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
-.modal.show{display:flex}
-.modal__box{background:#fff;border-radius:18px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow);position:relative}
-.modal__box.narrow{max-width:480px}
-.modal__x{position:absolute;top:15px;right:15px;background:var(--mist-2);border:0;width:32px;height:32px;border-radius:9px;
-  cursor:pointer;font-size:16px;color:var(--graphite);display:grid;place-items:center;z-index:2}
-.modal__x:hover{background:#e0e5e7}
-.modal__hero{background:linear-gradient(135deg,var(--teal),var(--teal-dd));color:#fff;padding:26px 30px}
-.modal__hero .ey{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bff0eb;margin-bottom:7px}
-.modal__hero h2{font-family:var(--disp);font-weight:800;font-size:25px;margin:0;line-height:1.1;letter-spacing:-.01em}
-.modal__c{padding:24px 30px 28px}
-.modal__c h3{font-family:var(--disp);font-size:15px;font-weight:700;color:var(--graphite);margin:20px 0 6px}
-.modal__c h3:first-child{margin-top:0}
-.modal__c p{font-size:13px;line-height:1.6;color:#39424a;margin:0 0 8px}
-.modal__c a{color:var(--teal-d);font-weight:600}
-.modal__c code{background:var(--mist);padding:1px 6px;border-radius:5px;font-size:12px;color:var(--orange-d)}
-.cite{background:var(--mist);border-left:3px solid var(--orange);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.55;color:#39424a}
-.stepguide{display:flex;gap:13px;margin:14px 0;align-items:flex-start}
-.stepguide .gn{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-family:var(--disp);font-weight:700;
-  display:grid;place-items:center;flex:none;font-size:14px}
-.stepguide .gt{font-size:13px;line-height:1.5}.stepguide .gt b{color:var(--graphite);font-family:var(--disp)}
-.modal__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
-.chkline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer}
-
-/* toast */
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);z-index:3000;background:var(--graphite);
-  color:#fff;padding:11px 18px;border-radius:11px;font-size:12.5px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
-  transition:opacity .25s,transform .25s;max-width:88vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* mobile */
-.panel-toggle{position:absolute;top:18px;left:18px;z-index:1001;display:none;background:var(--graphite);color:#fff;border:0;
-  border-radius:11px;padding:11px 15px;font-family:var(--disp);font-weight:700;font-size:13px;box-shadow:var(--shadow);cursor:pointer;gap:8px;align-items:center}
+/* ---------- teléfono: mapa arriba, panel debajo ---------- */
 @media (max-width:820px){
-  .panel{width:340px}
+  :root{--top-h:56px}
+  #app{display:flex;flex-direction:column;height:auto}
+  header.top{position:sticky;top:0;gap:10px;padding:0 12px;height:var(--top-h)}
+  .marca img{height:30px}
+  .titulo{padding-left:10px}
+  .titulo b{font-size:15px;white-space:normal}
+  .idioma .lang-btn{min-width:34px;padding:0 6px}
+  main#mainMap{order:1;flex:none;height:58vh;height:58dvh;position:relative}
+  aside#panel{order:2;border-right:0;overflow:visible}
+  .paso{scroll-margin-top:calc(var(--top-h) + 8px)}
+  .leyenda{left:10px;right:auto;bottom:10px;padding:8px 10px;min-width:0;max-width:calc(100% - 70px);max-height:calc(100% - 60px)}
+  .ley-tog{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .ley-tog::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-135deg);margin-left:4px}
+  .leyenda.abierta .ley-tog{margin-bottom:8px}
+  .leyenda.abierta .ley-tog::after{transform:rotate(45deg)}
+  .leyenda:not(.abierta) .ley-body{display:none}
+  .bienv-pasos{grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+  .bienv .sub{margin-bottom:14px;font-size:15px}
+  .tarjeta-pad{padding:22px 20px}
+  .bienv h1{font-size:23px}
 }
-@media (max-width:640px){
-  .panel{top:0;left:0;width:100%;max-width:100%;height:78vh;max-height:78vh;border-radius:0 0 18px 18px;
-    transform:translateY(-102%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
-  .panel.open{transform:translateY(0)}
-  .panel-toggle{display:inline-flex}
-  .legend{bottom:12px;left:12px}
+@media (max-width:420px){
+  .titulo{display:none}
+  .velo{padding:10px}
+  .tarjeta{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .tarjeta-pad{padding:18px 16px}
+  .bienv h1{font-size:21px}
+  .bienv .sub{font-size:14.5px}
+  .bp{padding:10px 12px}
+  .bp span{font-size:13.5px}
+  .ayuda-head{padding:16px 18px 12px}
+  .ayuda-body{padding:4px 18px 20px}
 }
-.leaflet-control-attribution{font-size:9.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<div id="map"></div>
-
-<button class="panel-toggle" id="panelToggle" data-i18n="mobile.toggle">☰ Explorar indicadores</button>
-
-<!-- ============ PANEL ============ -->
-<aside class="panel" id="panel">
-  <div class="panel__head">
-    <div class="headtop">
-      <div class="lang" id="langSwitch" role="group" aria-label="Idioma / Language / Idioma">
-        <button class="lang-btn on" data-lang="es" title="Español" aria-label="Español">
-          <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><path d="M5 2.2 5.79 4.6 8.2 4.6 6.25 6.1 7 8.5 5 7 3 8.5 3.75 6.1 1.8 4.6 4.21 4.6Z" fill="#fff"/></svg>
-        </button>
-        <button class="lang-btn" data-lang="en" title="English" aria-label="English">
-          <svg viewBox="0 0 30 20" aria-hidden="true"><clipPath id="ukc"><rect width="30" height="20"/></clipPath><g clip-path="url(#ukc)"><rect width="30" height="20" fill="#012169"/><path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 30 20M30 0 0 20" stroke="#C8102E" stroke-width="2"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.5"/></g></svg>
-        </button>
-        <button class="lang-btn" data-lang="pt" title="Português" aria-label="Português">
-          <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009B3A"/><path d="M15 2 28 10 15 18 2 10Z" fill="#FEDF00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg>
-        </button>
-      </div>
-      <div class="headbtns">
-        <button class="iconbtn" id="btnGuide" data-i18n-title="hdr.guide" title="Ver guía">↺</button>
-        <button class="iconbtn" id="btnHelp" data-i18n-title="hdr.help" title="Ayuda y metodología">?</button>
-      </div>
+<div id="app">
+<header class="top">
+  <a class="marca" href="https://informatica.usach.cl" target="_blank" rel="noopener" data-i18n-title="hdr.unit" title="Departamento de Ingeniería Informática, Universidad de Santiago de Chile">
+    <img src="img/logo-diinf.png" data-i18n-alt="hdr.unit" alt="Departamento de Ingeniería Informática, Universidad de Santiago de Chile" width="111" height="38">
+  </a>
+  <div class="titulo">
+    <b data-i18n="hdr.title">Acceso al ACV · Región Metropolitana</b>
+    <span data-i18n="hdr.sub">Factores de riesgo y tiempo al hospital por zona censal</span>
+  </div>
+  <div class="top-acciones">
+    <div class="idioma" role="group" aria-label="Idioma / Language / Idioma">
+      <button class="lang-btn" data-lang="es" lang="es" title="Español" aria-label="Español" aria-pressed="true">ES</button>
+      <button class="lang-btn" data-lang="en" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button>
+      <button class="lang-btn" data-lang="pt" lang="pt" title="Português" aria-label="Português" aria-pressed="false">PT</button>
     </div>
-    <div class="brandrow">
-      <div class="logo">DI</div>
-      <div class="unit" data-i18n-html="hdr.unit">Depto. de Ingeniería Informática<br>Universidad de Santiago de Chile</div>
+    <button class="hbtn" id="btnGuide" data-i18n-aria="hdr.guide" aria-label="Ver guía">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span class="txt" data-i18n="hdr.guide">Ver guía</span></button>
+    <button class="hbtn solid" id="btnHelp" data-i18n-aria="hdr.help" aria-label="Ayuda y metodología">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01"/></svg>
+      <span class="txt" data-i18n="hdr.help">Ayuda y metodología</span></button>
+  </div>
+</header>
+
+<aside id="panel">
+  <!-- PASO 1: indicador -->
+  <section class="paso">
+    <div class="paso-h"><span class="paso-n">1</span><h2 data-i18n="p1.title">Elige el indicador</h2></div>
+    <p class="hint" data-i18n="p1.hint">Colorea las 2.371 zonas censales según un factor de riesgo de ACV, el tiempo al hospital o el grupo de la zona. Toca otra vez el indicador activo para quitar el color.</p>
+    <div class="inds" id="indCards" role="group" data-i18n-aria="p1.title" aria-label="Elige el indicador"></div>
+  </section>
+
+  <!-- PASO 2: RM o comuna -->
+  <section class="paso">
+    <div class="paso-h"><span class="paso-n">2</span><h2 data-i18n="p2.title">Enfoca una comuna</h2></div>
+    <p class="hint" data-i18n="p2.hint">El resumen parte con toda la Región Metropolitana. Elige una de las 52 comunas para acercar el mapa y ver sus cifras.</p>
+    <label class="lbl" for="comunaSel" data-i18n="p2.label" style="margin-top:0">Comuna</label>
+    <select id="comunaSel">
+      <option value="" data-i18n="p2.all">Toda la Región Metropolitana</option>
+    </select>
+    <div class="cob-card" id="summary" aria-live="polite"></div>
+  </section>
+
+  <!-- PASO 3: red asistencial -->
+  <section class="paso">
+    <div class="paso-h"><span class="paso-n">3</span><h2 data-i18n="p3.title">Red asistencial</h2></div>
+    <p class="hint" data-i18n="p3.hint">113 establecimientos de nivel hospitalario de la RM. Los 21 que atienden ACV isquémico llevan un pin rojo.</p>
+    <button class="sw-row" id="tgHosp" role="switch" aria-checked="false">
+      <span class="sw" aria-hidden="true"></span>
+      <span class="tx"><b data-i18n="p3.est">Establecimientos</b><small data-i18n="p3.estSub">Hospitales, clínicas e institutos</small></span>
+    </button>
+    <div class="sub-ctrl" id="tipoBox" hidden>
+      <div class="tipos" id="tipoChips" role="group" data-i18n-aria="p3.tipos" aria-label="Tipos de establecimiento"></div>
+      <p class="hint" style="margin:8px 0 0" data-i18n="p3.tiposHint">Toca un tipo para ocultarlo o volver a mostrarlo.</p>
     </div>
-    <h1 data-i18n="hdr.title">Acceso al ACV · RM</h1>
-    <div class="sub" data-i18n="hdr.sub">Factores de riesgo del accidente cerebrovascular y acceso hospitalario por zona censal</div>
-  </div>
+    <button class="sw-row" id="tgIso" role="switch" aria-checked="false">
+      <span class="sw" aria-hidden="true"></span>
+      <span class="tx"><b data-i18n="p3.iso">Isócronas de viaje</b><small data-i18n="p3.isoSub">Tiempo en auto a los 21 establecimientos con ACV</small></span>
+    </button>
+    <div class="sub-ctrl" id="isoBox" hidden>
+      <div class="bandas" id="isoChips" role="group" data-i18n-aria="p3.bandas" aria-label="Bandas de tiempo de viaje"></div>
+      <p class="hint" style="margin:8px 0 0" data-i18n="p3.bandasHint">Bandas en minutos. Toca una para ocultarla o volver a mostrarla.</p>
+    </div>
+  </section>
 
-  <div class="panel__body">
+  <!-- PASO 4: consulta de un punto -->
+  <section class="paso">
+    <div class="paso-h"><span class="paso-n">4</span><h2 data-i18n="p4.title">Consulta un punto</h2></div>
+    <p class="hint" data-i18n="p4.hint">Escribe una dirección, usa tu ubicación o toca cualquier punto del mapa, y te decimos en qué zona cae y qué hospital queda más cerca.</p>
+    <label class="lbl" for="addr" data-i18n="p4.label" style="margin-top:0">Dirección</label>
+    <div class="dir-row">
+      <input type="text" id="addr" data-i18n-ph="p4.ph" placeholder="Ej: Alameda 3363, Estación Central" autocomplete="off">
+      <button class="pbtn solid" id="btnSearch" data-i18n="p4.search">Buscar</button>
+    </div>
+    <button class="pbtn ancho" id="btnGeo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+      <span data-i18n="p4.geo">Mi ubicación</span></button>
+    <div class="punto-res" id="result" aria-live="polite"></div>
+  </section>
 
-    <!-- STEP 1: indicador -->
-    <section class="step">
-      <div class="step__t"><span class="step__n">1</span><h2 data-i18n="p1.title">Elige el indicador</h2></div>
-      <p class="step__hint" data-i18n="p1.hint">Pinta las 2.371 zonas censales de la RM según un factor de riesgo de ACV, la accesibilidad o el perfil de clustering.</p>
-      <div class="inds" id="indCards"></div>
-    </section>
-
-    <!-- STEP 2: comuna -->
-    <section class="step">
-      <div class="step__t"><span class="step__n">2</span><h2 data-i18n="p2.title">Enfoca una comuna</h2></div>
-      <p class="step__hint" data-i18n="p2.hint">Acércate a una de las 52 comunas y mira su resumen agregado.</p>
-      <select class="field" id="comunaSel">
-        <option value="" data-i18n="p2.all">Toda la Región Metropolitana</option>
-      </select>
-      <div class="summary" id="summary"></div>
-    </section>
-
-    <!-- STEP 3: cobertura -->
-    <section class="step">
-      <div class="step__t"><span class="step__n">3</span><h2 data-i18n="p3.title">Red asistencial de la RM</h2></div>
-      <p class="step__hint" data-i18n="p3.hint">113 establecimientos de la Región Metropolitana. Los hospitales que atienden ACV isquémico van resaltados.</p>
-      <div class="toggle" id="tgHosp">
-        <div class="sw"></div>
-        <div class="lbl" data-i18n-html="p3.est">Establecimientos<small>Hospitales, clínicas e institutos</small></div>
-      </div>
-      <div class="chips" id="tipoChips" style="margin:8px 0 2px;display:none"></div>
-      <div class="toggle" id="tgIso" style="margin-top:6px">
-        <div class="sw"></div>
-        <div class="lbl" data-i18n-html="p3.iso">Isócronas de viaje<small>Cobertura ACV</small></div>
-      </div>
-      <div class="chips" id="isoChips" style="margin-top:8px;display:none"></div>
-    </section>
-
-    <!-- STEP 4: consulta punto -->
-    <section class="step">
-      <div class="step__t"><span class="step__n">4</span><h2 data-i18n="p4.title">Consulta un punto</h2></div>
-      <p class="step__hint" data-i18n="p4.hint">Escribe una dirección o usa tu ubicación: te digo en qué zona cae y su hospital más cercano.</p>
-      <input class="field" id="addr" data-i18n-ph="p4.ph" placeholder="Ej: Alameda 3363, Estación Central" autocomplete="off" style="margin-bottom:7px">
-      <div class="row">
-        <button class="btn btn--teal" id="btnSearch" data-i18n="p4.search">Buscar</button>
-        <button class="btn btn--ghost" id="btnGeo" data-i18n-html="p4.geo">➤ Mi ubicación</button>
-      </div>
-      <p class="step__hint" style="margin:8px 0 0" data-i18n="p4.tap">…o toca cualquier punto del mapa.</p>
-      <div class="result" id="result"></div>
-    </section>
-
-  </div>
-
-  <div class="foot">
-    <span data-i18n-html="foot.txt">Datos y método: tesis de <b>Garrido Delgado (2023)</b> y paper <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), <b>DIINF · USACH</b>. Con agradecimiento a los autores. Establecimientos: DEIS.</span>
-    <a href="#" id="footHelp" data-i18n="foot.link">Metodología, cita y agradecimientos →</a>
-  </div>
+  <div class="foot-panel" data-i18n-html="foot.txt">Datos y método: tesis de <b>Garrido Delgado (2023)</b> y artículo <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), DIINF, USACH. Población 2024: INE, Censo 2024. Establecimientos: DEIS.</div>
 </aside>
 
-<!-- ============ LEGEND ============ -->
-<div class="legend" id="legend"></div>
+<main id="mainMap">
+  <div id="map" role="application" data-i18n-aria="map.aria" aria-label="Mapa de las zonas censales de la Región Metropolitana"></div>
+  <div class="leyenda" id="legend"></div>
+</main>
+</div>
 
-<!-- ============ HELP MODAL ============ -->
-<div class="modal" id="helpModal">
-  <div class="modal__box">
-    <button class="modal__x" data-close>✕</button>
-    <div class="modal__hero">
-      <div class="ey" data-i18n="help.ey">Ayuda y metodología</div>
-      <h2 data-i18n="help.title">Cómo leer este mapa</h2>
+<!-- ============ BIENVENIDA ============ -->
+<div class="velo" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="tarjeta"><div class="tarjeta-pad bienv">
+    <h1 id="guideTitle" data-i18n="guide.title">Riesgo y acceso al ACV en la Región Metropolitana</h1>
+    <p class="sub" data-i18n-html="guide.intro">Este mapa muestra, zona censal por zona censal, los factores de riesgo del accidente cerebrovascular (ACV), el tiempo en auto a un hospital que lo atiende y cuántas personas viven a cada tiempo según el Censo 2024.</p>
+    <div class="bienv-pasos">
+      <div class="bp"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg></div><b data-i18n="guide.s1t">Elige un indicador</b><span data-i18n="guide.s1d">Diabetes, hipertensión, FONASA A/B, adulto mayor, minutos a hospital o grupos de zonas.</span></div>
+      <div class="bp"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><b data-i18n="guide.s2t">Enfoca una comuna</b><span data-i18n="guide.s2d">El mapa se acerca y el panel resume su población y sus factores de riesgo.</span></div>
+      <div class="bp"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div><b data-i18n="guide.s3t">Suma la red asistencial</b><span data-i18n="guide.s3d">Muestra los establecimientos y las isócronas de tiempo de viaje.</span></div>
+      <div class="bp"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div><b data-i18n="guide.s4t">Consulta un punto</b><span data-i18n="guide.s4d">Escribe una dirección o toca el mapa para ver su zona y el hospital más cercano.</span></div>
     </div>
-    <div class="modal__c">
+    <button class="cta" id="btnStart" data-i18n="guide.start">Explorar el mapa</button>
+    <div class="no-mostrar"><label><input type="checkbox" id="dontShow"> <span data-i18n="guide.dontshow">No volver a mostrar esta introducción</span></label></div>
+  </div></div>
+</div>
+
+<!-- ============ AYUDA Y METODOLOGÍA ============ -->
+<div class="velo" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="tarjeta">
+    <div class="ayuda-head"><h1 id="helpTitle" data-i18n="help.title">Ayuda y metodología</h1>
+      <button class="cerrar" data-close data-i18n-aria="help.close" aria-label="Cerrar">✕</button></div>
+    <div class="ayuda-body">
       <h3 data-i18n="help.h1">¿Qué muestra?</h3>
-      <p data-i18n-html="help.p1">Caracterización de la <b>cobertura y accesibilidad de la atención del Accidente Cerebrovascular (ACV) isquémico</b> en la Región Metropolitana de Santiago, a nivel de <b>zona censal</b> (2.371 unidades, 52 comunas). Mediante <b>microsimulación espacial</b> se estima, para cada zona, la incidencia de <b>diabetes</b> e <b>hipertensión</b>, la proporción de población en <b>FONASA tramos A o B</b> y la <b>tasa de adulto mayor</b> (60+) —los principales factores de riesgo de ACV—, más el <b>tiempo de viaje</b> al hospital que atiende ACV y una <b>agrupación (clustering)</b> de zonas con perfiles de riesgo y acceso similares.</p>
-
+      <p data-i18n-html="help.p1"></p>
       <h3 data-i18n="help.h2">Cómo se estimó (microsimulación)</h3>
-      <p data-i18n-html="help.p2">Se combinan el <b>Censo 2017</b> (INE, a nivel de zona censal) y la <b>Encuesta CASEN 2022</b> (a nivel comunal) con ajuste proporcional iterativo (IPFP, paquete <code>rakeR</code> en R), generando una población sintética por zona a partir de edad, escolaridad y sexo. El análisis se centra en la población de <b>30 años o más</b>, donde estas enfermedades son prominentes. La incidencia es casos sobre población de la zona, en porcentaje.</p>
-
+      <p data-i18n-html="help.p2"></p>
       <h3 data-i18n="help.h3">Red asistencial y acceso a ACV</h3>
-      <p data-i18n-html="help.p3a">El mapa incluye los <b>113 establecimientos de nivel hospitalario</b> de la RM (38 hospitales, 68 clínicas y 7 institutos; planilla <code>Codigo_Hospital_RM</code>, códigos DEIS), con filtro por tipo. Los <b>21 hospitales que atienden ACV isquémico</b> —identificados por egresos con códigos CIE I63 en la base <b>GRD 2019–2021</b> (FONASA)— van resaltados con un pin y muestran sus atenciones por año. En «consulta un punto» se calcula tanto el <b>centro asistencial más cercano</b> como el <b>hospital que atiende ACV más cercano</b> (línea recta).</p>
-      <p data-i18n-html="help.p3b">Las <b>isócronas</b> y el indicador <b>«Minutos a hospital»</b> corresponden al análisis de la tesis: cobertura ORS Tools / OpenRouteService sobre la red vial (BCN), en auto y condiciones ideales, referida a los <b>21 hospitales de la base GRD</b>. No se recalcularon para clínicas privadas (requiere ruteo por red vial, no disponible sin conexión).</p>
-
+      <p data-i18n-html="help.p3a"></p>
+      <p data-i18n-html="help.p3b"></p>
       <h3 data-i18n="help.h4">Clustering de zonas</h3>
-      <p data-i18n-html="help.p4">K-Means (<code>scikit-learn</code>, k=5 por método de la silueta) agrupa las zonas según incidencia de hipertensión y diabetes, FONASA A/B, tasa de adulto mayor y tiempo al hospital. Los grupos se clasifican por accesibilidad: el <b>Grupo 0</b> (acceso bajo) combina lejanía con alto riesgo socioeconómico; los <b>Grupos 2 y 3</b> tienen buen acceso; los <b>Grupos 1 y 4</b>, acceso medio.</p>
-
-      <h3 data-i18n="help.h5">Resumen por comuna (paso 2)</h3>
-      <p data-i18n-html="help.p5">Agrega las zonas de la comuna: los conteos se <b>suman</b> y los porcentajes se recalculan sobre la población de 30+, reflejando la comuna completa y no un promedio simple de zonas.</p>
-
+      <p data-i18n-html="help.p4"></p>
+      <h3 data-i18n="help.h5">Resumen de la RM y de cada comuna (paso 2)</h3>
+      <p data-i18n-html="help.p5"></p>
+      <h3 data-i18n="help.h10">Población 2024 y tiempo al hospital</h3>
+      <p id="helpCenso"></p>
       <h3 data-i18n="help.h6">Consulta de un punto (paso 4)</h3>
-      <p data-i18n-html="help.p6">El buscador de direcciones usa <b>Nominatim (OpenStreetMap)</b>, acotado a Chile. «Mi ubicación» usa el GPS del navegador (requiere <code>https</code>). El punto se ubica en su zona censal y se calcula el hospital más cercano en línea recta.</p>
-
+      <p data-i18n-html="help.p6"></p>
       <h3 data-i18n="help.h7">Consideraciones</h3>
-      <p data-i18n-html="help.p7">Los tiempos suponen <b>condiciones ideales</b>, sin tráfico ni otras modalidades de transporte. Para una urgencia, al tiempo de viaje debe sumarse la respuesta de ambulancia (~30 min); la literatura sitúa en <b>45 minutos</b> el umbral adecuado para atender un ACV. Datos: Censo 2017 y cartografía censal (INE), CASEN 2022 (Min. Desarrollo Social y Familia), GRD 2019–2021 (FONASA), red vial (BCN). Mapa base © OpenStreetMap. Geometrías simplificadas para la web.</p>
-
+      <p data-i18n-html="help.p7"></p>
+      <h3 data-i18n="help.h11">Datos</h3>
+      <p data-i18n-html="help.p11"></p>
       <h3 data-i18n="help.h8">Cómo citar</h3>
-      <p class="cite" data-i18n-html="help.cite1">D. A. Garrido Delgado (2023). <i>Análisis espacial y temporal para la caracterización de la cobertura hospitalaria y accesibilidad de los servicios de atención del Accidente Cerebrovascular en la Región Metropolitana de Santiago de Chile.</i> Tesis de Ingeniería de Ejecución en Computación e Informática, DIINF, Universidad de Santiago de Chile. Profesor guía: M. Villalobos Cid; co-guía: M. Escudero Bell.</p>
-      <p class="cite" style="margin-top:8px" data-i18n-html="help.cite2">D. Garrido-Delgado, J. Lillo-Vidal, M. Escudero-Bell, V. Hurtado-Meneses y M. Villalobos-Cid (2025). «Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region», <i>SIPAIM 2025</i>, Pasto, Colombia, pp. 1–5. doi: <a href="https://doi.org/10.1109/SIPAIM67325.2025.11283388" target="_blank" rel="noopener">10.1109/SIPAIM67325.2025.11283388</a>.</p>
-
+      <p class="cita" data-i18n-html="help.cite1"></p>
+      <p class="cita" style="margin-top:8px" data-i18n-html="help.cite2"></p>
       <h3 data-i18n="help.h9">Agradecimientos</h3>
-      <p data-i18n-html="help.ack">Este visor se basa en los datos y la metodología del trabajo de <b>Diego Garrido Delgado</b> y coautores, presentado en <b>SIPAIM 2025</b>, y desarrollado en el Departamento de Ingeniería Informática de la <b>Universidad de Santiago de Chile</b> (guía: Dr. Manuel Villalobos Cid; co-guía: Matías Escudero Bell). Se agradece a los autores del paper por poner a disposición los resultados que hacen posible esta herramienta.</p>
+      <p data-i18n-html="help.ack"></p>
     </div>
   </div>
 </div>
 
-<!-- ============ GUIDE MODAL ============ -->
-<div class="modal" id="guideModal">
-  <div class="modal__box narrow">
-    <button class="modal__x" data-close>✕</button>
-    <div class="modal__hero">
-      <div class="ey" data-i18n="guide.ey">Bienvenido/a</div>
-      <h2 data-i18n="guide.title">Riesgo y acceso al ACV en la RM</h2>
-    </div>
-    <div class="modal__c">
-      <p style="font-size:13.5px" data-i18n="guide.intro">Este visor caracteriza los factores de riesgo del accidente cerebrovascular y el acceso a hospitales que atienden ACV, zona censal por zona censal, en toda la Región Metropolitana.</p>
-      <div class="stepguide"><div class="gn">1</div><div class="gt" data-i18n-html="guide.s1"><b>Elige un indicador.</b> Diabetes, hipertensión, FONASA A/B, envejecimiento, minutos a un hospital o clustering de riesgo.</div></div>
-      <div class="stepguide"><div class="gn">2</div><div class="gt" data-i18n-html="guide.s2"><b>Enfoca una comuna</b> para ver su resumen agregado.</div></div>
-      <div class="stepguide"><div class="gn">3</div><div class="gt" data-i18n-html="guide.s3"><b>Suma el acceso a atención de ACV:</b> hospitales e isócronas de tiempo de viaje.</div></div>
-      <div class="stepguide"><div class="gn">4</div><div class="gt" data-i18n-html="guide.s4"><b>Consulta un punto</b> por dirección o ubicación y conoce su zona y hospital más cercano.</div></div>
-      <div class="modal__foot">
-        <label class="chkline"><input type="checkbox" id="dontShow"> <span data-i18n="guide.dontshow">No volver a mostrar</span></label>
-        <button class="btn btn--teal" id="btnStart" data-i18n="guide.start">Explorar el mapa</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="lib/leaflet.js"></script>
 <script src="lib/leaflet.markercluster.js"></script>
@@ -374,235 +422,328 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 <script src="data/resultados.js"></script>
 <script src="data/isocronas.js"></script>
 <script src="data/hospitales.js"></script>
+<script src="data/censo2024.js"></script>
 <script>
 /* ============================================================
-   Microsimulación de salud · Región Metropolitana · DIINF USACH
-   Visor Leaflet autocontenido. Datos como globales window.DATA_*
+   Acceso al ACV en la Región Metropolitana · DIINF USACH
+   Visor Leaflet autocontenido: abre con doble clic en index.html (file://), sin servidor.
+   Datos como globales window.DATA_* (carpeta data/):
+     DATA_RESULTADOS  2.371 zonas censales con los indicadores de la tesis (microsimulación)
+     DATA_COMUNAS     52 comunas, para el contorno y la comuna destacada
+     DATA_ISOCRONAS   6 isócronas de viaje en auto (bandas excluyentes de 10 en 10 minutos)
+     DATA_HOSPITALES  113 establecimientos; 21 atienden ACV isquémico (acv: true)
+     DATA_CENSO2024   personas del Censo 2024 por comuna y zona, y por tiempo de viaje
+                      (per y p60: personas y personas de 60+ en manzanas censales;
+                       c y a: lo mismo a 10, 20, 30, 40, 50 y 60 minutos o menos;
+                       pob: habitantes de la comuna o de la RM)
    ============================================================ */
 "use strict";
 
 /* ============================================================
-   i18n — Español (fuente) · English · Português
+   i18n: Español (fuente), English, Português
    ============================================================ */
 const HELP_ES = {
- 'help.p1':'Caracterización de la <b>cobertura y accesibilidad de la atención del Accidente Cerebrovascular (ACV) isquémico</b> en la Región Metropolitana de Santiago, a nivel de <b>zona censal</b> (2.371 unidades, 52 comunas). Mediante <b>microsimulación espacial</b> se estima, para cada zona, la incidencia de <b>diabetes</b> e <b>hipertensión</b>, la proporción de población en <b>FONASA tramos A o B</b> y la <b>tasa de adulto mayor</b> (60+) —los principales factores de riesgo de ACV—, más el <b>tiempo de viaje</b> al hospital que atiende ACV y una <b>agrupación (clustering)</b> de zonas con perfiles de riesgo y acceso similares.',
+ 'help.p1':'Caracterización de la <b>cobertura y accesibilidad de la atención del accidente cerebrovascular (ACV) isquémico</b> en la Región Metropolitana de Santiago, a nivel de <b>zona censal</b> (2.371 zonas en 52 comunas). Mediante <b>microsimulación espacial</b> se estima, para cada zona, la incidencia de <b>diabetes</b> e <b>hipertensión</b>, la proporción de población en <b>FONASA tramos A o B</b> y la <b>tasa de adulto mayor</b> (60+), que son los principales factores de riesgo de ACV, junto con el <b>tiempo de viaje</b> al hospital que atiende ACV y una <b>agrupación (clustering)</b> de zonas con perfiles de riesgo y acceso parecidos. A eso se suma la población del <b>Censo 2024</b> según el tiempo de viaje.',
  'help.p2':'Se combinan el <b>Censo 2017</b> (INE, a nivel de zona censal) y la <b>Encuesta CASEN 2022</b> (a nivel comunal) con ajuste proporcional iterativo (IPFP, paquete <code>rakeR</code> en R), generando una población sintética por zona a partir de edad, escolaridad y sexo. El análisis se centra en la población de <b>30 años o más</b>, donde estas enfermedades son prominentes. La incidencia es casos sobre población de la zona, en porcentaje.',
- 'help.p3a':'El mapa incluye los <b>113 establecimientos de nivel hospitalario</b> de la RM (38 hospitales, 68 clínicas y 7 institutos; planilla <code>Codigo_Hospital_RM</code>, códigos DEIS), con filtro por tipo. Los <b>21 hospitales que atienden ACV isquémico</b> —identificados por egresos con códigos CIE I63 en la base <b>GRD 2019–2021</b> (FONASA)— van resaltados con un pin y muestran sus atenciones por año. En «consulta un punto» se calcula tanto el <b>centro asistencial más cercano</b> como el <b>hospital que atiende ACV más cercano</b> (línea recta).',
- 'help.p3b':'Las <b>isócronas</b> y el indicador <b>«Minutos a hospital»</b> corresponden al análisis de la tesis: cobertura ORS Tools / OpenRouteService sobre la red vial (BCN), en auto y condiciones ideales, referida a los <b>21 hospitales de la base GRD</b>. No se recalcularon para clínicas privadas (requiere ruteo por red vial, no disponible sin conexión).',
- 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 por método de la silueta) agrupa las zonas según incidencia de hipertensión y diabetes, FONASA A/B, tasa de adulto mayor y tiempo al hospital. Los grupos se clasifican por accesibilidad: el <b>Grupo 0</b> (acceso bajo) combina lejanía con alto riesgo socioeconómico; los <b>Grupos 2 y 3</b> tienen buen acceso; los <b>Grupos 1 y 4</b>, acceso medio.',
- 'help.p5':'Agrega las zonas de la comuna: los conteos se <b>suman</b> y los porcentajes se recalculan sobre la población de 30+, reflejando la comuna completa y no un promedio simple de zonas.',
- 'help.p6':'El buscador de direcciones usa <b>Nominatim (OpenStreetMap)</b>, acotado a Chile. «Mi ubicación» usa el GPS del navegador (requiere <code>https</code>). El punto se ubica en su zona censal y se calcula el hospital más cercano en línea recta.',
- 'help.p7':'Los tiempos suponen <b>condiciones ideales</b>, sin tráfico ni otras modalidades de transporte. Para una urgencia, al tiempo de viaje debe sumarse la respuesta de ambulancia (~30 min); la literatura sitúa en <b>45 minutos</b> el umbral adecuado para atender un ACV. Datos: Censo 2017 y cartografía censal (INE), CASEN 2022 (Min. Desarrollo Social y Familia), GRD 2019–2021 (FONASA), red vial (BCN). Mapa base © OpenStreetMap. Geometrías simplificadas para la web.',
+ 'help.p3a':'El mapa incluye los <b>113 establecimientos de nivel hospitalario</b> de la RM (38 hospitales, 68 clínicas y 7 institutos; planilla <code>Codigo_Hospital_RM</code>, códigos DEIS), con filtro por tipo. Los <b>21 establecimientos que atienden ACV isquémico</b> (19 hospitales y 2 institutos), identificados por egresos con códigos CIE I63 en la base <b>GRD 2019–2021</b> de FONASA, llevan un pin rojo y muestran sus egresos por año. La consulta de un punto entrega el <b>establecimiento más cercano</b> y el <b>establecimiento con ACV más cercano</b>, en línea recta.',
+ 'help.p3b':'Las <b>isócronas</b> y el indicador <b>«Minutos a hospital»</b> corresponden al análisis de la tesis: cobertura con ORS Tools y OpenRouteService sobre la red vial (BCN), en auto y en condiciones ideales, referida a los <b>21 establecimientos de la base GRD</b>. Cada isócrona es una banda excluyente de 10 minutos (hasta 10, de 10 a 20, y así hasta 60). No se recalcularon para clínicas privadas, porque eso requiere ruteo por la red vial, que no está disponible sin conexión.',
+ 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 por el método de la silueta) agrupa las zonas según incidencia de hipertensión y diabetes, FONASA A/B, tasa de adulto mayor y tiempo al hospital. Los grupos se clasifican por accesibilidad: el <b>Grupo 0</b> (acceso bajo) combina lejanía con alto riesgo socioeconómico; los <b>Grupos 2 y 3</b> tienen buen acceso, y los <b>Grupos 1 y 4</b>, acceso medio. Los colores de los grupos ya no son los de los estilos QGIS originales: se eligieron para que los cinco se distingan también con daltonismo, y el rojo sigue marcando al grupo de acceso bajo.',
+ 'help.p5':'Sin comuna elegida, la tarjeta resume toda la Región Metropolitana; al elegir una comuna, resume solo sus zonas. Los factores de riesgo suman los conteos de las zonas y recalculan los porcentajes sobre la población de 30 años o más, así que reflejan la comuna completa y no un promedio simple de zonas. En cada comuna se indica la diferencia, en puntos porcentuales, con el total de la RM.',
+ 'help.p10':'Las personas por tiempo de viaje vienen del <b>Censo de Población y Vivienda 2024</b> del INE, que publicó el conteo por manzana censal con su cartografía el 16 de diciembre de 2025. Cada manzana se cruza con las isócronas del estudio y, cuando una isócrona la corta, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional). Las bandas se acumulan, de modo que «hasta 30 min» incluye a quienes están a 10 y a 20. Las manzanas cubren al {p}% de los {tot} habitantes de la RM: las personas de zonas rurales dispersas no tienen manzana y no entran en el cálculo, lo que pesa en comunas rurales como {c}, donde las manzanas cubren al {cp}% de sus habitantes. Las personas de cada zona censal, que aparecen al tocar el mapa, siguen el mismo reparto por área entre las manzanas de 2024 y las zonas de 2017.',
+ 'help.p6':'El buscador de direcciones usa <b>Nominatim (OpenStreetMap)</b>, acotado a Chile. «Mi ubicación» usa el GPS del navegador, que solo funciona en sitios <code>https</code> o en <code>localhost</code>; si abres el archivo directo desde el disco, escribe la dirección o toca el mapa. El punto se ubica en su zona censal y se calcula el establecimiento más cercano en línea recta.',
+ 'help.p7':'Los tiempos suponen <b>condiciones ideales</b>, sin tráfico ni otros medios de transporte. En una urgencia, al tiempo de viaje hay que sumar la respuesta de la ambulancia (cerca de 30 min); la literatura sitúa en <b>45 minutos</b> el umbral adecuado para atender un ACV. Los factores de riesgo y los grupos vienen de la microsimulación del estudio (Censo 2017 y CASEN 2022) y no se actualizaron, porque el Censo 2024 no trae datos de salud. Los conteos de 30+ y 60+ de la microsimulación son la base de esas tasas y no equivalen a la población censal.',
+ 'help.p11':'Censo 2017 y cartografía censal (INE); Censo de Población y Vivienda 2024, personas por manzana y cartografía (INE, 16-12-2025); CASEN 2022 (Ministerio de Desarrollo Social y Familia); GRD 2019–2021 (FONASA); establecimientos (DEIS); red vial (BCN). Mapa base © OpenStreetMap. Geometrías simplificadas para la web.',
  'help.cite1':'D. A. Garrido Delgado (2023). <i>Análisis espacial y temporal para la caracterización de la cobertura hospitalaria y accesibilidad de los servicios de atención del Accidente Cerebrovascular en la Región Metropolitana de Santiago de Chile.</i> Tesis de Ingeniería de Ejecución en Computación e Informática, DIINF, Universidad de Santiago de Chile. Profesor guía: M. Villalobos Cid; co-guía: M. Escudero Bell.',
  'help.cite2':'D. Garrido-Delgado, J. Lillo-Vidal, M. Escudero-Bell, V. Hurtado-Meneses y M. Villalobos-Cid (2025). «Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region», <i>SIPAIM 2025</i>, Pasto, Colombia, pp. 1–5. doi: <a href="https://doi.org/10.1109/SIPAIM67325.2025.11283388" target="_blank" rel="noopener">10.1109/SIPAIM67325.2025.11283388</a>.',
- 'help.ack':'Este visor se basa en los datos y la metodología del trabajo de <b>Diego Garrido Delgado</b> y coautores, presentado en <b>SIPAIM 2025</b>, y desarrollado en el Departamento de Ingeniería Informática de la <b>Universidad de Santiago de Chile</b> (guía: Dr. Manuel Villalobos Cid; co-guía: Matías Escudero Bell). Se agradece a los autores del paper por poner a disposición los resultados que hacen posible esta herramienta.'
+ 'help.ack':'Este visor se basa en los datos y la metodología del trabajo de <b>Diego Garrido Delgado</b> y coautores, presentado en <b>SIPAIM 2025</b> y desarrollado en el Departamento de Ingeniería Informática de la <b>Universidad de Santiago de Chile</b> (guía: Dr. Manuel Villalobos Cid; co-guía: Matías Escudero Bell). Se agradece a los autores del paper por poner a disposición los resultados que hacen posible esta herramienta.'
 };
 const HELP_EN = {
- 'help.p1':'Characterisation of the <b>coverage and accessibility of ischaemic stroke care</b> in the Santiago Metropolitan Region, at the <b>census-zone</b> level (2,371 units, 52 comunas). <b>Spatial microsimulation</b> estimates, for each zone, the incidence of <b>diabetes</b> and <b>hypertension</b>, the share of population in <b>FONASA brackets A or B</b> and the <b>older-adult rate</b> (60+) —the main stroke risk factors—, plus the <b>travel time</b> to a stroke-treating hospital and a <b>clustering</b> of zones with similar risk and access profiles.',
+ 'help.p1':'Characterisation of the <b>coverage and accessibility of ischaemic stroke care</b> in the Santiago Metropolitan Region, at the <b>census-zone</b> level (2,371 zones in 52 comunas). <b>Spatial microsimulation</b> estimates, for each zone, the incidence of <b>diabetes</b> and <b>hypertension</b>, the share of population in <b>FONASA brackets A or B</b> and the <b>older-adult rate</b> (60+), which are the main stroke risk factors, together with the <b>travel time</b> to a stroke-treating hospital and a <b>clustering</b> of zones with similar risk and access profiles. The <b>2024 Census</b> population by travel time is added on top.',
  'help.p2':'The <b>2017 Census</b> (INE, census-zone level) and the <b>2022 CASEN survey</b> (comuna level) are combined via iterative proportional fitting (IPFP, R package <code>rakeR</code>), generating a synthetic population per zone from age, schooling and sex. The analysis focuses on the population aged <b>30 and over</b>, where these diseases are prominent. Incidence is cases over zone population, as a percentage.',
- 'help.p3a':'The map includes the <b>113 hospital-level facilities</b> of the RM (38 hospitals, 68 clinics and 7 institutes; <code>Codigo_Hospital_RM</code> table, DEIS codes), filterable by type. The <b>21 hospitals that treat ischaemic stroke</b> —identified from discharges with ICD I63 codes in the <b>GRD 2019–2021</b> database (FONASA)— are highlighted with a pin and show their yearly cases. The point query returns both the <b>nearest facility</b> and the <b>nearest stroke-treating hospital</b> (straight line).',
- 'help.p3b':'The <b>isochrones</b> and the <b>“Minutes to hospital”</b> indicator come from the thesis analysis: ORS Tools / OpenRouteService coverage over the road network (BCN), by car and under ideal conditions, referring to the <b>21 GRD hospitals</b>. They were not recomputed for private clinics (this needs road-network routing, unavailable offline).',
- 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 by the silhouette method) groups zones by hypertension and diabetes incidence, FONASA A/B, older-adult rate and time to hospital. Groups are classified by accessibility: <b>Group 0</b> (low access) combines distance with high socioeconomic risk; <b>Groups 2 and 3</b> have good access; <b>Groups 1 and 4</b>, medium access.',
- 'help.p5':'Aggregates the comuna\u2019s zones: counts are <b>summed</b> and percentages recomputed over the 30+ population, reflecting the whole comuna rather than a simple average of zones.',
- 'help.p6':'The address search uses <b>Nominatim (OpenStreetMap)</b>, limited to Chile. “My location” uses the browser GPS (requires <code>https</code>). The point is placed in its census zone and the nearest hospital is computed in a straight line.',
- 'help.p7':'Times assume <b>ideal conditions</b>, with no traffic or other transport modes. In an emergency, ambulance response (~30 min) must be added to the travel time; the literature sets <b>45 minutes</b> as the adequate threshold to treat a stroke. Data: 2017 Census and census cartography (INE), CASEN 2022 (Min. of Social Development), GRD 2019–2021 (FONASA), road network (BCN). Base map © OpenStreetMap. Geometries simplified for the web.',
- 'help.cite1':'D. A. Garrido Delgado (2023). <i>Análisis espacial y temporal para la caracterización de la cobertura hospitalaria y accesibilidad de los servicios de atención del Accidente Cerebrovascular en la Región Metropolitana de Santiago de Chile.</i> Bachelor\u2019s thesis (Computer Engineering), DIINF, University of Santiago, Chile. Advisor: M. Villalobos Cid; co-advisor: M. Escudero Bell.',
+ 'help.p3a':'The map includes the <b>113 hospital-level facilities</b> of the RM (38 hospitals, 68 clinics and 7 institutes; <code>Codigo_Hospital_RM</code> table, DEIS codes), filterable by type. The <b>21 facilities that treat ischaemic stroke</b> (19 hospitals and 2 institutes), identified from discharges with ICD I63 codes in the FONASA <b>GRD 2019–2021</b> database, carry a red pin and show their yearly discharges. The point query returns the <b>nearest facility</b> and the <b>nearest stroke facility</b>, in a straight line.',
+ 'help.p3b':'The <b>isochrones</b> and the <b>“Minutes to hospital”</b> indicator come from the thesis analysis: coverage with ORS Tools and OpenRouteService over the road network (BCN), by car and under ideal conditions, referring to the <b>21 GRD facilities</b>. Each isochrone is an exclusive 10-minute band (up to 10, 10 to 20, and so on up to 60). They were not recomputed for private clinics, because that needs road-network routing, which is unavailable offline.',
+ 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 by the silhouette method) groups zones by hypertension and diabetes incidence, FONASA A/B, older-adult rate and time to hospital. Groups are classified by accessibility: <b>Group 0</b> (low access) combines distance with high socioeconomic risk; <b>Groups 2 and 3</b> have good access, and <b>Groups 1 and 4</b>, medium access. The group colours are no longer those of the original QGIS styles: they were chosen so that all five can be told apart with colour-vision deficiency, and red still marks the low-access group.',
+ 'help.p5':'With no comuna selected, the card summarises the whole Metropolitan Region; when you choose a comuna, it summarises only its zones. Risk factors sum the zone counts and recompute the percentages over the population aged 30 or older, so they reflect the whole comuna rather than a simple average of zones. Each comuna shows its difference, in percentage points, from the RM total.',
+ 'help.p10':'People by travel time come from INE’s <b>2024 Population and Housing Census</b>, which published counts by census block with their cartography on 16 December 2025. Each block is overlaid on the study isochrones and, when an isochrone cuts it, its people are split by the share of its area inside (proportional intersection). Bands are cumulative, so “up to 30 min” includes those at 10 and 20. Census blocks cover {p}% of the {tot} inhabitants of the RM: people in scattered rural areas have no block and are not part of the calculation, which matters in rural comunas such as {c}, where blocks cover {cp}% of the inhabitants. The people of each census zone, shown when you tap the map, follow the same area split between the 2024 blocks and the 2017 zones.',
+ 'help.p6':'The address search uses <b>Nominatim (OpenStreetMap)</b>, limited to Chile. “My location” uses the browser GPS, which only works on <code>https</code> sites or on <code>localhost</code>; if you open the file straight from disk, type the address or tap the map. The point is placed in its census zone and the nearest facility is computed in a straight line.',
+ 'help.p7':'Times assume <b>ideal conditions</b>, with no traffic or other transport modes. In an emergency, ambulance response (about 30 min) must be added to the travel time; the literature sets <b>45 minutes</b> as the adequate threshold to treat a stroke. Risk factors and groups come from the study microsimulation (2017 Census and CASEN 2022) and were not updated, because the 2024 Census has no health data. The 30+ and 60+ counts of the microsimulation are the base of those rates and are not the census population.',
+ 'help.p11':'2017 Census and census cartography (INE); 2024 Population and Housing Census, people by block and cartography (INE, 16-12-2025); CASEN 2022 (Ministry of Social Development and Family); GRD 2019–2021 (FONASA); facilities (DEIS); road network (BCN). Base map © OpenStreetMap. Geometries simplified for the web.',
+ 'help.cite1':'D. A. Garrido Delgado (2023). <i>Análisis espacial y temporal para la caracterización de la cobertura hospitalaria y accesibilidad de los servicios de atención del Accidente Cerebrovascular en la Región Metropolitana de Santiago de Chile.</i> Bachelor’s thesis (Computer Engineering), DIINF, University of Santiago, Chile. Advisor: M. Villalobos Cid; co-advisor: M. Escudero Bell.',
  'help.cite2':'D. Garrido-Delgado, J. Lillo-Vidal, M. Escudero-Bell, V. Hurtado-Meneses and M. Villalobos-Cid (2025). “Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region”, <i>SIPAIM 2025</i>, Pasto, Colombia, pp. 1–5. doi: <a href="https://doi.org/10.1109/SIPAIM67325.2025.11283388" target="_blank" rel="noopener">10.1109/SIPAIM67325.2025.11283388</a>.',
- 'help.ack':'This viewer is based on the data and methodology of the work by <b>Diego Garrido Delgado</b> and co-authors, presented at <b>SIPAIM 2025</b> and developed at the Department of Computer Engineering of the <b>University of Santiago, Chile</b> (advisor: Dr. Manuel Villalobos Cid; co-advisor: Matías Escudero Bell). We thank the paper\u2019s authors for making available the results that make this tool possible.'
+ 'help.ack':'This viewer is based on the data and methodology of the work by <b>Diego Garrido Delgado</b> and co-authors, presented at <b>SIPAIM 2025</b> and developed at the Department of Computer Engineering of the <b>University of Santiago, Chile</b> (advisor: Dr. Manuel Villalobos Cid; co-advisor: Matías Escudero Bell). We thank the paper’s authors for making available the results that make this tool possible.'
 };
 const HELP_PT = {
- 'help.p1':'Caracterização da <b>cobertura e acessibilidade da atenção ao AVC isquêmico</b> na Região Metropolitana de Santiago, em nível de <b>zona censitária</b> (2.371 unidades, 52 comunas). Por <b>microsimulação espacial</b> estima-se, para cada zona, a incidência de <b>diabetes</b> e <b>hipertensão</b>, a proporção da população em <b>FONASA tramos A ou B</b> e a <b>taxa de idosos</b> (60+) —os principais fatores de risco de AVC—, além do <b>tempo de viagem</b> ao hospital que atende AVC e um <b>agrupamento (clustering)</b> de zonas com perfis de risco e acesso similares.',
+ 'help.p1':'Caracterização da <b>cobertura e acessibilidade da atenção ao AVC isquêmico</b> na Região Metropolitana de Santiago, em nível de <b>zona censitária</b> (2.371 zonas em 52 comunas). Por <b>microsimulação espacial</b> estima-se, para cada zona, a incidência de <b>diabetes</b> e <b>hipertensão</b>, a proporção da população em <b>FONASA tramos A ou B</b> e a <b>taxa de idosos</b> (60+), que são os principais fatores de risco de AVC, junto com o <b>tempo de viagem</b> ao hospital que atende AVC e um <b>agrupamento (clustering)</b> de zonas com perfis de risco e acesso parecidos. Soma-se a isso a população do <b>Censo 2024</b> segundo o tempo de viagem.',
  'help.p2':'Combinam-se o <b>Censo 2017</b> (INE, nível de zona censitária) e a <b>Pesquisa CASEN 2022</b> (nível comunal) com ajuste proporcional iterativo (IPFP, pacote <code>rakeR</code> em R), gerando uma população sintética por zona a partir de idade, escolaridade e sexo. A análise concentra-se na população de <b>30 anos ou mais</b>, onde estas doenças são proeminentes. A incidência é casos sobre população da zona, em porcentagem.',
- 'help.p3a':'O mapa inclui os <b>113 estabelecimentos de nível hospitalar</b> da RM (38 hospitais, 68 clínicas e 7 institutos; planilha <code>Codigo_Hospital_RM</code>, códigos DEIS), com filtro por tipo. Os <b>21 hospitais que atendem AVC isquêmico</b> —identificados por altas com códigos CID I63 na base <b>GRD 2019–2021</b> (FONASA)— são destacados com um pin e mostram seus atendimentos por ano. Na consulta de um ponto calcula-se tanto o <b>centro assistencial mais próximo</b> quanto o <b>hospital que atende AVC mais próximo</b> (linha reta).',
- 'help.p3b':'As <b>isócronas</b> e o indicador <b>«Minutos ao hospital»</b> correspondem à análise da tese: cobertura ORS Tools / OpenRouteService sobre a rede viária (BCN), de carro e em condições ideais, referida aos <b>21 hospitais da base GRD</b>. Não foram recalculadas para clínicas privadas (requer roteamento pela rede viária, indisponível sem conexão).',
- 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 pelo método da silhueta) agrupa as zonas segundo incidência de hipertensão e diabetes, FONASA A/B, taxa de idosos e tempo ao hospital. Os grupos classificam-se por acessibilidade: o <b>Grupo 0</b> (acesso baixo) combina distância com alto risco socioeconômico; os <b>Grupos 2 e 3</b> têm bom acesso; os <b>Grupos 1 e 4</b>, acesso médio.',
- 'help.p5':'Agrega as zonas da comuna: as contagens são <b>somadas</b> e as porcentagens recalculadas sobre a população de 30+, refletindo a comuna completa e não uma média simples de zonas.',
- 'help.p6':'A busca de endereços usa <b>Nominatim (OpenStreetMap)</b>, limitada ao Chile. «Minha localização» usa o GPS do navegador (requer <code>https</code>). O ponto é situado em sua zona censitária e calcula-se o hospital mais próximo em linha reta.',
- 'help.p7':'Os tempos supõem <b>condições ideais</b>, sem trânsito nem outras modalidades de transporte. Para uma emergência, ao tempo de viagem deve somar-se a resposta da ambulância (~30 min); a literatura situa em <b>45 minutos</b> o limiar adequado para atender um AVC. Dados: Censo 2017 e cartografia censitária (INE), CASEN 2022 (Min. Desenvolvimento Social), GRD 2019–2021 (FONASA), rede viária (BCN). Mapa base © OpenStreetMap. Geometrias simplificadas para a web.',
+ 'help.p3a':'O mapa inclui os <b>113 estabelecimentos de nível hospitalar</b> da RM (38 hospitais, 68 clínicas e 7 institutos; planilha <code>Codigo_Hospital_RM</code>, códigos DEIS), com filtro por tipo. Os <b>21 estabelecimentos que atendem AVC isquêmico</b> (19 hospitais e 2 institutos), identificados por altas com códigos CID I63 na base <b>GRD 2019–2021</b> do FONASA, levam um pin vermelho e mostram suas altas por ano. A consulta de um ponto indica o <b>estabelecimento mais próximo</b> e o <b>estabelecimento com AVC mais próximo</b>, em linha reta.',
+ 'help.p3b':'As <b>isócronas</b> e o indicador <b>«Minutos ao hospital»</b> correspondem à análise da tese: cobertura com ORS Tools e OpenRouteService sobre a rede viária (BCN), de carro e em condições ideais, referida aos <b>21 estabelecimentos da base GRD</b>. Cada isócrona é uma faixa exclusiva de 10 minutos (até 10, de 10 a 20, e assim até 60). Não foram recalculadas para clínicas privadas, porque isso requer roteamento pela rede viária, indisponível sem conexão.',
+ 'help.p4':'K-Means (<code>scikit-learn</code>, k=5 pelo método da silhueta) agrupa as zonas segundo incidência de hipertensão e diabetes, FONASA A/B, taxa de idosos e tempo ao hospital. Os grupos classificam-se por acessibilidade: o <b>Grupo 0</b> (acesso baixo) combina distância com alto risco socioeconômico; os <b>Grupos 2 e 3</b> têm bom acesso, e os <b>Grupos 1 e 4</b>, acesso médio. As cores dos grupos já não são as dos estilos QGIS originais: foram escolhidas para que os cinco se distingam também com daltonismo, e o vermelho continua marcando o grupo de acesso baixo.',
+ 'help.p5':'Sem comuna escolhida, o cartão resume toda a Região Metropolitana; ao escolher uma comuna, resume só as suas zonas. Os fatores de risco somam as contagens das zonas e recalculam as porcentagens sobre a população de 30 anos ou mais, refletindo a comuna completa e não uma média simples de zonas. Cada comuna mostra a diferença, em pontos percentuais, em relação ao total da RM.',
+ 'help.p10':'As pessoas por tempo de viagem vêm do <b>Censo de População e Moradia 2024</b> do INE, que publicou a contagem por quarteirão censitário com sua cartografia em 16 de dezembro de 2025. Cada quarteirão é cruzado com as isócronas do estudo e, quando uma isócrona o corta, suas pessoas são repartidas segundo a fração da sua área que fica dentro (interseção proporcional). As faixas se acumulam, de modo que «até 30 min» inclui quem está a 10 e a 20. Os quarteirões cobrem {p}% dos {tot} habitantes da RM: as pessoas de zonas rurais dispersas não têm quarteirão e não entram no cálculo, o que pesa em comunas rurais como {c}, onde os quarteirões cobrem {cp}% dos habitantes. As pessoas de cada zona censitária, que aparecem ao tocar o mapa, seguem a mesma repartição por área entre os quarteirões de 2024 e as zonas de 2017.',
+ 'help.p6':'A busca de endereços usa <b>Nominatim (OpenStreetMap)</b>, limitada ao Chile. «Minha localização» usa o GPS do navegador, que só funciona em sites <code>https</code> ou em <code>localhost</code>; se você abrir o arquivo direto do disco, digite o endereço ou toque no mapa. O ponto é situado em sua zona censitária e calcula-se o estabelecimento mais próximo em linha reta.',
+ 'help.p7':'Os tempos supõem <b>condições ideais</b>, sem trânsito nem outros meios de transporte. Numa emergência, ao tempo de viagem deve somar-se a resposta da ambulância (cerca de 30 min); a literatura situa em <b>45 minutos</b> o limiar adequado para atender um AVC. Os fatores de risco e os grupos vêm da microsimulação do estudo (Censo 2017 e CASEN 2022) e não foram atualizados, porque o Censo 2024 não traz dados de saúde. As contagens de 30+ e 60+ da microsimulação são a base dessas taxas e não equivalem à população censitária.',
+ 'help.p11':'Censo 2017 e cartografia censitária (INE); Censo de População e Moradia 2024, pessoas por quarteirão e cartografia (INE, 16-12-2025); CASEN 2022 (Ministério de Desenvolvimento Social e Família); GRD 2019–2021 (FONASA); estabelecimentos (DEIS); rede viária (BCN). Mapa base © OpenStreetMap. Geometrias simplificadas para a web.',
  'help.cite1':'D. A. Garrido Delgado (2023). <i>Análisis espacial y temporal para la caracterización de la cobertura hospitalaria y accesibilidad de los servicios de atención del Accidente Cerebrovascular en la Región Metropolitana de Santiago de Chile.</i> Trabalho de conclusão (Engenharia da Computação), DIINF, Universidade de Santiago do Chile. Orientador: M. Villalobos Cid; coorientador: M. Escudero Bell.',
  'help.cite2':'D. Garrido-Delgado, J. Lillo-Vidal, M. Escudero-Bell, V. Hurtado-Meneses e M. Villalobos-Cid (2025). «Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region», <i>SIPAIM 2025</i>, Pasto, Colômbia, pp. 1–5. doi: <a href="https://doi.org/10.1109/SIPAIM67325.2025.11283388" target="_blank" rel="noopener">10.1109/SIPAIM67325.2025.11283388</a>.',
  'help.ack':'Este visor baseia-se nos dados e na metodologia do trabalho de <b>Diego Garrido Delgado</b> e coautores, apresentado no <b>SIPAIM 2025</b> e desenvolvido no Departamento de Engenharia Informática da <b>Universidade de Santiago do Chile</b> (orientador: Dr. Manuel Villalobos Cid; coorientador: Matías Escudero Bell). Agradecemos aos autores do artigo por disponibilizar os resultados que tornam possível esta ferramenta.'
 };
 const I18N = {
 es:{
+ 'doc.title':'Acceso a la atención de ACV · Región Metropolitana · DIINF USACH',
+ 'hdr.title':'Acceso al ACV · Región Metropolitana',
+ 'hdr.sub':'Factores de riesgo y tiempo al hospital por zona censal',
+ 'hdr.unit':'Departamento de Ingeniería Informática, Universidad de Santiago de Chile',
  'hdr.guide':'Ver guía','hdr.help':'Ayuda y metodología',
- 'hdr.unit':'Depto. de Ingeniería Informática<br>Universidad de Santiago de Chile',
- 'hdr.title':'Acceso al ACV · RM',
- 'hdr.sub':'Factores de riesgo del accidente cerebrovascular y acceso hospitalario por zona censal',
+ 'map.aria':'Mapa de las zonas censales de la Región Metropolitana',
  'p1.title':'Elige el indicador',
- 'p1.hint':'Pinta las 2.371 zonas censales de la RM según un factor de riesgo de ACV, la accesibilidad o el perfil de clustering.',
- 'p2.title':'Enfoca una comuna','p2.hint':'Acércate a una de las 52 comunas y mira su resumen agregado.',
- 'p2.all':'Toda la Región Metropolitana',
- 'p3.title':'Red asistencial de la RM',
- 'p3.hint':'113 establecimientos de la Región Metropolitana. Los hospitales que atienden ACV isquémico van resaltados.',
- 'p3.est':'Establecimientos<small>Hospitales, clínicas e institutos</small>',
- 'p3.iso':'Isócronas de viaje<small>Cobertura ACV</small>',
- 'p4.title':'Consulta un punto',
- 'p4.hint':'Escribe una dirección o usa tu ubicación: te digo en qué zona cae y su hospital más cercano.',
- 'p4.ph':'Ej: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'➤ Mi ubicación',
- 'p4.tap':'…o toca cualquier punto del mapa.',
- 'foot.txt':'Datos y método: tesis de <b>Garrido Delgado (2023)</b> y paper <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), <b>DIINF · USACH</b>. Con agradecimiento a los autores. Establecimientos: DEIS.',
- 'foot.link':'Metodología, cita y agradecimientos →','mobile.toggle':'☰ Explorar indicadores',
- 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% del tramo',
- 'ind.diab.label':'Diabetes','ind.diab.unit':'% prevalencia',
- 'ind.hta.label':'Hipertensión','ind.hta.unit':'% prevalencia',
- 'ind.aged.label':'Adulto mayor','ind.aged.unit':'tasa 60+ / 30+',
- 'ind.acc.label':'Minutos a hospital','ind.acc.unit':'viaje en auto',
- 'ind.cluster.label':'Clustering','ind.cluster.unit':'grupos de zonas',
- 'legend.gradnote':'Unidad: {unit}. Cortes del estudio original.',
- 'legend.catnote':'Agrupación de zonas con perfil socio-sanitario similar.',
- 'cluster.group':'Grupo',
- 'cluster.0.acc':'Acceso bajo','cluster.1.acc':'Acceso medio','cluster.2.acc':'Acceso alto','cluster.3.acc':'Acceso alto','cluster.4.acc':'Acceso medio',
+ 'p1.hint':'Colorea las 2.371 zonas censales según un factor de riesgo de ACV, el tiempo al hospital o el grupo de la zona. Toca otra vez el indicador activo para quitar el color.',
+ 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% de 30 años o más',
+ 'ind.diab.label':'Diabetes','ind.diab.unit':'% de 30 años o más',
+ 'ind.hta.label':'Hipertensión','ind.hta.unit':'% de 30 años o más',
+ 'ind.aged.label':'Adulto mayor','ind.aged.unit':'% de 60+ entre 30+',
+ 'ind.acc.label':'Minutos a hospital','ind.acc.unit':'tiempo en auto',
+ 'ind.cluster.label':'Clustering','ind.cluster.unit':'5 grupos de zonas',
+ 'legend.title':'Leyenda',
+ 'legend.note':'Cortes del estudio original.',
+ 'legend.catnote':'Grupos de zonas con perfil de riesgo y acceso parecido.',
+ 'legend.iso':'Isócronas','legend.isoSub':'Tiempo en auto al establecimiento con ACV',
+ 'legend.est':'Establecimientos','legend.acv':'Atiende ACV isquémico',
+ 'leg.le':'{v} o menos','leg.range':'{a} a {b}','leg.gt':'Más de {v}',
+ 'min.le':'{v} min o menos','min.range':'{a} a {b} min','min.gt':'Más de {v} min',
+ 'cluster.group':'Grupo {n}',
+ 'cluster.0.acc':'acceso bajo','cluster.1.acc':'acceso medio','cluster.2.acc':'acceso alto','cluster.3.acc':'acceso alto','cluster.4.acc':'acceso medio',
+ 'p2.title':'Enfoca una comuna',
+ 'p2.hint':'El resumen parte con toda la Región Metropolitana. Elige una de las 52 comunas para acercar el mapa y ver sus cifras.',
+ 'p2.label':'Comuna','p2.all':'Toda la Región Metropolitana',
+ 'sm.rm':'Región Metropolitana','sm.rmSub':'52 comunas, 2.371 zonas censales y {h} habitantes',
+ 'sm.comSub':'{n} zonas censales y {h} habitantes','sm.censo':'Censo 2024',
+ 'sm.pobTitle':'Personas según el tiempo al hospital',
+ 'sm.pobSub':'Tiempo en auto al establecimiento con ACV más cercano (isócronas del estudio) y personas del Censo 2024',
+ 'sm.colT':'Tiempo en auto','sm.colPer':'Personas','sm.col60':'60 años o más',
+ 'sm.hasta':'Hasta {t} min','sm.mas60':'Más de 60 min',
+ 'sm.aria':'Personas a 10 minutos o menos: {a}; a 20 minutos o menos: {b}; a 30 minutos o menos: {c}; a más de 60 minutos: {d}.',
+ 'sm.enManzanas':'El {p}% de los habitantes {de} vive en manzanas censales ({n} de {tot} personas). Quienes viven en zonas rurales dispersas no entran en este cálculo.',
+ 'sm.bajaCob':'Como esa parte es baja en esta comuna, los porcentajes describen solo a quienes viven en sus zonas urbanas y aldeas.',
+ 'sm.sinManzanas':'Esta comuna no tiene manzanas censales con población: sus {tot} habitantes viven en zonas rurales dispersas.',
+ 'de.rm':'de la Región Metropolitana','de.comuna':'de {c}',
+ 'sm.riskTitle':'Factores de riesgo de ACV',
+ 'sm.riskSub':'Estimación del estudio (microsimulación con Censo 2017 y CASEN 2022) sobre personas de 30 años o más',
+ 'sm.fonasa':'FONASA A/B','sm.diab':'Diabetes','sm.hta':'Hipertensión',
+ 'risk.sobre':'{v} puntos sobre la RM','risk.bajo':'{v} puntos bajo la RM','risk.igual':'Igual que la RM',
+ 'sm.base':'Base de la microsimulación: {p30} personas de 30 años o más, {p60} de ellas de 60 o más.',
+ 'p3.title':'Red asistencial',
+ 'p3.hint':'113 establecimientos de nivel hospitalario de la RM. Los 21 que atienden ACV isquémico llevan un pin rojo.',
+ 'p3.est':'Establecimientos','p3.estSub':'Hospitales, clínicas e institutos','p3.tipos':'Tipos de establecimiento',
+ 'p3.iso':'Isócronas de viaje','p3.isoSub':'Tiempo en auto a los 21 establecimientos con ACV','p3.bandas':'Bandas de tiempo de viaje',
+ 'p3.tiposHint':'Toca un tipo para ocultarlo o volver a mostrarlo.','p3.bandasHint':'Bandas en minutos. Toca una para ocultarla o volver a mostrarla.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clínica','tipo.Instituto':'Instituto',
  'tipo.pl.Hospital':'Hospitales','tipo.pl.Clínica':'Clínicas','tipo.pl.Instituto':'Institutos',
- 'zp.zone':'Zona {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensión',
- 'zp.p30':'Población 30+','zp.p60':'Población 60+','zp.tasa':'Tasa adulto mayor','zp.min':'Minutos a hospital',
- 'hp.acv':'Atiende ACV isquémico','hp.f':'Atenciones ACV {y}','hp.prom':'Promedio anual',
- 'hp.note':'Egresos por ACV isquémico (base GRD, FONASA).',
- 'sm.title':'{c} · {n} zonas','sm.fonasa':'FONASA A/B (sobre pob. 30+)','sm.diab':'Diabetes estimada','sm.hta':'Hipertensión estimada',
- 'sm.min':'Minutos medios a hospital','sm.p30':'Población 30 años o más','sm.p60':'Población 60 años o más',
- 'res.zone':'Estás en la <b>zona {g}</b>, comuna de <b>{c}</b>.',
- 'res.risk':'FONASA A/B {a} · Diabetes {d} · Hipertensión {h}.',
- 'res.min':'Tiempo a hospital que atiende ACV (tesis): <b>{m} min</b>.',
- 'res.centro':'<br>Centro más cercano: <span class="hosp">{n}</span> ({km} km).',
- 'res.acv':'<br>Hospital que atiende ACV más cercano: <span class="hosp">{n}</span> ({km} km).',
- 'res.out':'El punto está <b>fuera de la Región Metropolitana</b> o de la cobertura del estudio.',
- 'toast.search':'Buscando dirección…','toast.noaddr':'No encontré esa dirección. Prueba con más detalle.',
- 'toast.noconn':'Sin conexión al buscador de direcciones.','toast.geoing':'Ubicándote…',
- 'toast.geoerr':'No pude obtener tu ubicación (requiere https).','toast.geono':'Tu navegador no permite geolocalización.',
- 'help.ey':'Ayuda y metodología','help.title':'Cómo leer este mapa',
+ 'p4.title':'Consulta un punto',
+ 'p4.hint':'Escribe una dirección, usa tu ubicación o toca cualquier punto del mapa, y te decimos en qué zona cae y qué hospital queda más cerca.',
+ 'p4.label':'Dirección','p4.ph':'Ej: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'Mi ubicación',
+ 'res.title':'Zona censal {g}','res.comuna':'Comuna de {c}','res.clear':'Quitar',
+ 'res.time':'en auto al establecimiento con ACV más cercano, según el estudio',
+ 'res.pob':'Personas en manzanas censales (Censo 2024): {n}, {m} de ellas de 60 años o más.',
+ 'res.pob0':'La zona no tiene personas en manzanas censales (Censo 2024).',
+ 'res.risk':'FONASA A/B {a}, diabetes {d} e hipertensión {h} entre las personas de 30 años o más.',
+ 'res.acv':'Establecimiento con ACV más cercano','res.centro':'Establecimiento más cercano',
+ 'res.ambos':'Establecimiento más cercano, que además atiende ACV',
+ 'res.km':'{km} km en línea recta','res.route':'Cómo llegar',
+ 'res.out':'El punto queda fuera de la Región Metropolitana o de las zonas del estudio.',
+ 'zp.zone':'Zona censal {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensión',
+ 'zp.tasa':'60+ entre 30+','zp.min':'Tiempo al hospital','zp.p30':'Base 30+ (estudio)','zp.p60':'Base 60+ (estudio)',
+ 'zp.per24':'Personas (Censo 2024)','zp.p6024':'60+ (Censo 2024)','zp.sin24':'sin manzanas',
+ 'hp.acv':'Atiende ACV isquémico','hp.f':'Egresos por ACV {y}','hp.prom':'Promedio anual',
+ 'hp.note':'Egresos por ACV isquémico, base GRD de FONASA.','hp.route':'Cómo llegar',
+ 'toast.search':'Buscando la dirección…','toast.noaddr':'No encontré esa dirección. Prueba con más detalle.',
+ 'toast.noconn':'No hay conexión con el buscador de direcciones. Toca el mapa para consultar un punto.','toast.geoing':'Buscando tu ubicación…',
+ 'toast.geoerr':'No pude obtener tu ubicación: el navegador la bloqueó o la página no está en https. Escribe la dirección o toca el mapa.','toast.geono':'Tu navegador no permite geolocalización.',
+ 'foot.txt':'Datos y método: tesis de <b>Garrido Delgado (2023)</b> y artículo <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), DIINF, USACH. Población 2024: INE, Censo 2024. Establecimientos: DEIS.',
+ 'guide.title':'Riesgo y acceso al ACV en la Región Metropolitana',
+ 'guide.intro':'Este mapa muestra, zona censal por zona censal, los factores de riesgo del accidente cerebrovascular (ACV), el tiempo en auto a un hospital que lo atiende y cuántas personas viven a cada tiempo según el Censo 2024.',
+ 'guide.s1t':'Elige un indicador','guide.s1d':'Diabetes, hipertensión, FONASA A/B, adulto mayor, minutos a hospital o grupos de zonas.',
+ 'guide.s2t':'Enfoca una comuna','guide.s2d':'El mapa se acerca y el panel resume su población y sus factores de riesgo.',
+ 'guide.s3t':'Suma la red asistencial','guide.s3d':'Muestra los establecimientos y las isócronas de tiempo de viaje.',
+ 'guide.s4t':'Consulta un punto','guide.s4d':'Escribe una dirección o toca el mapa para ver su zona y el hospital más cercano.',
+ 'guide.dontshow':'No volver a mostrar esta introducción','guide.start':'Explorar el mapa',
+ 'help.title':'Ayuda y metodología','help.close':'Cerrar',
  'help.h1':'¿Qué muestra?','help.h2':'Cómo se estimó (microsimulación)','help.h3':'Red asistencial y acceso a ACV',
- 'help.h4':'Clustering de zonas','help.h5':'Resumen por comuna (paso 2)','help.h6':'Consulta de un punto (paso 4)',
- 'help.h7':'Consideraciones','help.h8':'Cómo citar','help.h9':'Agradecimientos',
- 'guide.ey':'Bienvenido/a','guide.title':'Riesgo y acceso al ACV en la RM',
- 'guide.intro':'Este visor caracteriza los factores de riesgo del accidente cerebrovascular y el acceso a hospitales que atienden ACV, zona censal por zona censal, en toda la Región Metropolitana.',
- 'guide.s1':'<b>Elige un indicador.</b> Diabetes, hipertensión, FONASA A/B, envejecimiento, minutos a un hospital o clustering de riesgo.',
- 'guide.s2':'<b>Enfoca una comuna</b> para ver su resumen agregado.',
- 'guide.s3':'<b>Suma el acceso a atención de ACV:</b> hospitales e isócronas de tiempo de viaje.',
- 'guide.s4':'<b>Consulta un punto</b> por dirección o ubicación y conoce su zona y hospital más cercano.',
- 'guide.dontshow':'No volver a mostrar','guide.start':'Explorar el mapa'
+ 'help.h4':'Clustering de zonas','help.h5':'Resumen de la RM y de cada comuna (paso 2)','help.h10':'Población 2024 y tiempo al hospital',
+ 'help.h6':'Consulta de un punto (paso 4)','help.h7':'Consideraciones','help.h11':'Datos','help.h8':'Cómo citar','help.h9':'Agradecimientos'
 },
 en:{
+ 'doc.title':'Stroke care access · Santiago Metropolitan Region · DIINF USACH',
+ 'hdr.title':'Stroke access · Metropolitan Region',
+ 'hdr.sub':'Risk factors and time to hospital by census zone',
+ 'hdr.unit':'Department of Computer Engineering, University of Santiago, Chile',
  'hdr.guide':'View guide','hdr.help':'Help and methodology',
- 'hdr.unit':'Dept. of Computer Engineering<br>University of Santiago, Chile',
- 'hdr.title':'Stroke access · RM',
- 'hdr.sub':'Stroke risk factors and hospital access by census zone',
+ 'map.aria':'Map of the census zones of the Metropolitan Region',
  'p1.title':'Choose the indicator',
- 'p1.hint':'Colours the 2,371 census zones of the RM by a stroke risk factor, accessibility or clustering profile.',
- 'p2.title':'Focus on a comuna','p2.hint':'Zoom to one of the 52 comunas and see its aggregated summary.',
- 'p2.all':'Entire Metropolitan Region',
- 'p3.title':'Health network of the RM',
- 'p3.hint':'113 facilities in the Metropolitan Region. Hospitals that treat ischaemic stroke are highlighted.',
- 'p3.est':'Facilities<small>Hospitals, clinics and institutes</small>',
- 'p3.iso':'Travel isochrones<small>Stroke coverage (21 hospitals from the thesis)</small>',
- 'p4.title':'Query a point',
- 'p4.hint':'Type an address or use your location: I\u2019ll tell you which zone it falls in and its nearest hospital.',
- 'p4.ph':'e.g. Alameda 3363, Estación Central','p4.search':'Search','p4.geo':'➤ My location',
- 'p4.tap':'…or tap anywhere on the map.',
- 'foot.txt':'Data & method: thesis by <b>Garrido Delgado (2023)</b> and paper <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), <b>DIINF · USACH</b>. With thanks to the authors. Facilities: DEIS.',
- 'foot.link':'Methodology, citation and acknowledgements →','mobile.toggle':'☰ Explore indicators',
- 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% in bracket',
- 'ind.diab.label':'Diabetes','ind.diab.unit':'% prevalence',
- 'ind.hta.label':'Hypertension','ind.hta.unit':'% prevalence',
- 'ind.aged.label':'Older adults','ind.aged.unit':'rate 60+ / 30+',
+ 'p1.hint':'Colours the 2,371 census zones by a stroke risk factor, the time to hospital or the zone group. Tap the active indicator again to remove the colours.',
+ 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% of people 30+',
+ 'ind.diab.label':'Diabetes','ind.diab.unit':'% of people 30+',
+ 'ind.hta.label':'Hypertension','ind.hta.unit':'% of people 30+',
+ 'ind.aged.label':'Older adults','ind.aged.unit':'% of 60+ among 30+',
  'ind.acc.label':'Minutes to hospital','ind.acc.unit':'driving time',
- 'ind.cluster.label':'Clustering','ind.cluster.unit':'zone groups',
- 'legend.gradnote':'Unit: {unit}. Breaks from the original study.',
- 'legend.catnote':'Grouping of zones with a similar socio-health profile.',
- 'cluster.group':'Group',
- 'cluster.0.acc':'Low access','cluster.1.acc':'Medium access','cluster.2.acc':'High access','cluster.3.acc':'High access','cluster.4.acc':'Medium access',
+ 'ind.cluster.label':'Clustering','ind.cluster.unit':'5 zone groups',
+ 'legend.title':'Legend',
+ 'legend.note':'Breaks from the original study.',
+ 'legend.catnote':'Groups of zones with a similar risk and access profile.',
+ 'legend.iso':'Isochrones','legend.isoSub':'Driving time to the stroke facility',
+ 'legend.est':'Facilities','legend.acv':'Treats ischaemic stroke',
+ 'leg.le':'{v} or less','leg.range':'{a} to {b}','leg.gt':'More than {v}',
+ 'min.le':'{v} min or less','min.range':'{a} to {b} min','min.gt':'More than {v} min',
+ 'cluster.group':'Group {n}',
+ 'cluster.0.acc':'low access','cluster.1.acc':'medium access','cluster.2.acc':'high access','cluster.3.acc':'high access','cluster.4.acc':'medium access',
+ 'p2.title':'Focus on a comuna',
+ 'p2.hint':'The summary starts with the whole Metropolitan Region. Choose one of the 52 comunas to zoom in and see its figures.',
+ 'p2.label':'Comuna','p2.all':'Entire Metropolitan Region',
+ 'sm.rm':'Metropolitan Region','sm.rmSub':'52 comunas, 2,371 census zones and {h} inhabitants',
+ 'sm.comSub':'{n} census zones and {h} inhabitants','sm.censo':'2024 Census',
+ 'sm.pobTitle':'People by time to hospital',
+ 'sm.pobSub':'Driving time to the nearest stroke facility (study isochrones) and people from the 2024 Census',
+ 'sm.colT':'Driving time','sm.colPer':'People','sm.col60':'Aged 60+',
+ 'sm.hasta':'Up to {t} min','sm.mas60':'More than 60 min',
+ 'sm.aria':'People within 10 minutes: {a}; within 20 minutes: {b}; within 30 minutes: {c}; more than 60 minutes away: {d}.',
+ 'sm.enManzanas':'{p}% of the inhabitants {de} live in census blocks ({n} of {tot} people). Those living in scattered rural areas are not part of this calculation.',
+ 'sm.bajaCob':'This share is low in this comuna, so the percentages describe only people in its urban areas and villages.',
+ 'sm.sinManzanas':'This comuna has no populated census blocks: its {tot} inhabitants live in scattered rural areas.',
+ 'de.rm':'of the Metropolitan Region','de.comuna':'of {c}',
+ 'sm.riskTitle':'Stroke risk factors',
+ 'sm.riskSub':'Study estimate (microsimulation with the 2017 Census and CASEN 2022) for people aged 30 or older',
+ 'sm.fonasa':'FONASA A/B','sm.diab':'Diabetes','sm.hta':'Hypertension',
+ 'risk.sobre':'{v} points above the RM','risk.bajo':'{v} points below the RM','risk.igual':'Same as the RM',
+ 'sm.base':'Microsimulation base: {p30} people aged 30 or older, {p60} of them aged 60 or older.',
+ 'p3.title':'Health network',
+ 'p3.hint':'113 hospital-level facilities in the RM. The 21 that treat ischaemic stroke carry a red pin.',
+ 'p3.est':'Facilities','p3.estSub':'Hospitals, clinics and institutes','p3.tipos':'Facility types',
+ 'p3.iso':'Travel isochrones','p3.isoSub':'Driving time to the 21 stroke facilities','p3.bandas':'Travel-time bands',
+ 'p3.tiposHint':'Tap a type to hide it or show it again.','p3.bandasHint':'Bands in minutes. Tap one to hide it or show it again.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clinic','tipo.Instituto':'Institute',
  'tipo.pl.Hospital':'Hospitals','tipo.pl.Clínica':'Clinics','tipo.pl.Instituto':'Institutes',
- 'zp.zone':'Zone {g}','zp.comuna':'{c} comuna','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hypertension',
- 'zp.p30':'Population 30+','zp.p60':'Population 60+','zp.tasa':'Older-adult rate','zp.min':'Minutes to hospital',
- 'hp.acv':'Treats ischaemic stroke','hp.f':'Stroke cases {y}','hp.prom':'Annual average',
- 'hp.note':'Ischaemic stroke discharges (GRD database, FONASA).',
- 'sm.title':'{c} · {n} zones','sm.fonasa':'FONASA A/B (of pop. 30+)','sm.diab':'Estimated diabetes','sm.hta':'Estimated hypertension',
- 'sm.min':'Mean minutes to hospital','sm.p30':'Population 30 and over','sm.p60':'Population 60 and over',
- 'res.zone':'You\u2019re in <b>zone {g}</b>, {c} comuna.',
- 'res.risk':'FONASA A/B {a} · Diabetes {d} · Hypertension {h}.',
- 'res.min':'Time to a stroke hospital (thesis): <b>{m} min</b>.',
- 'res.centro':'<br>Nearest facility: <span class="hosp">{n}</span> ({km} km).',
- 'res.acv':'<br>Nearest stroke hospital: <span class="hosp">{n}</span> ({km} km).',
- 'res.out':'The point is <b>outside the Metropolitan Region</b> or the study coverage.',
- 'toast.search':'Searching address…','toast.noaddr':'Address not found. Try adding more detail.',
- 'toast.noconn':'No connection to the address search.','toast.geoing':'Locating you…',
- 'toast.geoerr':'Couldn\u2019t get your location (requires https).','toast.geono':'Your browser doesn\u2019t support geolocation.',
- 'help.ey':'Help and methodology','help.title':'How to read this map',
+ 'p4.title':'Query a point',
+ 'p4.hint':'Type an address, use your location or tap anywhere on the map, and we tell you which zone it falls in and which hospital is nearest.',
+ 'p4.label':'Address','p4.ph':'e.g. Alameda 3363, Estación Central','p4.search':'Search','p4.geo':'My location',
+ 'res.title':'Census zone {g}','res.comuna':'{c} comuna','res.clear':'Clear',
+ 'res.time':'by car to the nearest stroke facility, according to the study',
+ 'res.pob':'People in census blocks (2024 Census): {n}, {m} of them aged 60 or older.',
+ 'res.pob0':'The zone has no people in census blocks (2024 Census).',
+ 'res.risk':'FONASA A/B {a}, diabetes {d} and hypertension {h} among people aged 30 or older.',
+ 'res.acv':'Nearest stroke facility','res.centro':'Nearest facility',
+ 'res.ambos':'Nearest facility, which also treats stroke',
+ 'res.km':'{km} km in a straight line','res.route':'Directions',
+ 'res.out':'The point is outside the Metropolitan Region or the study zones.',
+ 'zp.zone':'Census zone {g}','zp.comuna':'{c} comuna','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hypertension',
+ 'zp.tasa':'60+ among 30+','zp.min':'Time to hospital','zp.p30':'30+ base (study)','zp.p60':'60+ base (study)',
+ 'zp.per24':'People (2024 Census)','zp.p6024':'60+ (2024 Census)','zp.sin24':'no census blocks',
+ 'hp.acv':'Treats ischaemic stroke','hp.f':'Stroke discharges {y}','hp.prom':'Annual average',
+ 'hp.note':'Ischaemic stroke discharges, FONASA GRD database.','hp.route':'Directions',
+ 'toast.search':'Searching for the address…','toast.noaddr':'Address not found. Try adding more detail.',
+ 'toast.noconn':'No connection to the address search. Tap the map to query a point.','toast.geoing':'Finding your location…',
+ 'toast.geoerr':'Couldn’t get your location: the browser blocked it or the page is not on https. Type the address or tap the map.','toast.geono':'Your browser doesn’t support geolocation.',
+ 'foot.txt':'Data and method: thesis by <b>Garrido Delgado (2023)</b> and paper <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), DIINF, USACH. 2024 population: INE, 2024 Census. Facilities: DEIS.',
+ 'guide.title':'Stroke risk and access in the Metropolitan Region',
+ 'guide.intro':'This map shows, census zone by census zone, the risk factors of stroke, the driving time to a hospital that treats it and how many people live at each time according to the 2024 Census.',
+ 'guide.s1t':'Choose an indicator','guide.s1d':'Diabetes, hypertension, FONASA A/B, older adults, minutes to hospital or zone groups.',
+ 'guide.s2t':'Focus on a comuna','guide.s2d':'The map zooms in and the panel summarises its population and risk factors.',
+ 'guide.s3t':'Add the health network','guide.s3d':'Shows the facilities and the travel-time isochrones.',
+ 'guide.s4t':'Query a point','guide.s4d':'Type an address or tap the map to see its zone and the nearest hospital.',
+ 'guide.dontshow':'Don’t show this introduction again','guide.start':'Explore the map',
+ 'help.title':'Help and methodology','help.close':'Close',
  'help.h1':'What does it show?','help.h2':'How it was estimated (microsimulation)','help.h3':'Health network and stroke access',
- 'help.h4':'Zone clustering','help.h5':'Comuna summary (step 2)','help.h6':'Point query (step 4)',
- 'help.h7':'Caveats','help.h8':'How to cite','help.h9':'Acknowledgements',
- 'guide.ey':'Welcome','guide.title':'Stroke risk and access in the RM',
- 'guide.intro':'This viewer characterises stroke risk factors and access to stroke-treating hospitals, census zone by census zone, across the Metropolitan Region.',
- 'guide.s1':'<b>Choose an indicator.</b> Diabetes, hypertension, FONASA A/B, ageing, minutes to a hospital or risk clustering.',
- 'guide.s2':'<b>Focus on a comuna</b> to see its aggregated summary.',
- 'guide.s3':'<b>Add stroke-care access:</b> hospitals and travel-time isochrones.',
- 'guide.s4':'<b>Query a point</b> by address or location to learn its zone and nearest hospital.',
- 'guide.dontshow':'Don\u2019t show again','guide.start':'Explore the map'
+ 'help.h4':'Zone clustering','help.h5':'RM and comuna summary (step 2)','help.h10':'2024 population and time to hospital',
+ 'help.h6':'Point query (step 4)','help.h7':'Caveats','help.h11':'Data','help.h8':'How to cite','help.h9':'Acknowledgements'
 },
 pt:{
+ 'doc.title':'Acesso à atenção ao AVC · Região Metropolitana · DIINF USACH',
+ 'hdr.title':'Acesso ao AVC · Região Metropolitana',
+ 'hdr.sub':'Fatores de risco e tempo até o hospital por zona censitária',
+ 'hdr.unit':'Departamento de Engenharia Informática, Universidade de Santiago do Chile',
  'hdr.guide':'Ver guia','hdr.help':'Ajuda e metodologia',
- 'hdr.unit':'Depto. de Engenharia Informática<br>Universidade de Santiago do Chile',
- 'hdr.title':'Acesso ao AVC · RM',
- 'hdr.sub':'Fatores de risco do AVC e acesso hospitalar por zona censitária',
+ 'map.aria':'Mapa das zonas censitárias da Região Metropolitana',
  'p1.title':'Escolha o indicador',
- 'p1.hint':'Pinta as 2.371 zonas censitárias da RM segundo um fator de risco de AVC, a acessibilidade ou o perfil de clustering.',
- 'p2.title':'Foque uma comuna','p2.hint':'Aproxime-se de uma das 52 comunas e veja seu resumo agregado.',
- 'p2.all':'Toda a Região Metropolitana',
- 'p3.title':'Rede assistencial da RM',
- 'p3.hint':'113 estabelecimentos da Região Metropolitana. Os hospitais que atendem AVC isquêmico são destacados.',
- 'p3.est':'Estabelecimentos<small>Hospitais, clínicas e institutos</small>',
- 'p3.iso':'Isócronas de viagem<small>Cobertura AVC (21 hospitais da tese)</small>',
- 'p4.title':'Consulte um ponto',
- 'p4.hint':'Digite um endereço ou use sua localização: informo em que zona cai e seu hospital mais próximo.',
- 'p4.ph':'Ex: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'➤ Minha localização',
- 'p4.tap':'…ou toque em qualquer ponto do mapa.',
- 'foot.txt':'Dados e método: tese de <b>Garrido Delgado (2023)</b> e artigo <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), <b>DIINF · USACH</b>. Com agradecimento aos autores. Estabelecimentos: DEIS.',
- 'foot.link':'Metodologia, citação e agradecimentos →','mobile.toggle':'☰ Explorar indicadores',
- 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% do tramo',
- 'ind.diab.label':'Diabetes','ind.diab.unit':'% prevalência',
- 'ind.hta.label':'Hipertensão','ind.hta.unit':'% prevalência',
- 'ind.aged.label':'Idosos','ind.aged.unit':'taxa 60+ / 30+',
- 'ind.acc.label':'Minutos ao hospital','ind.acc.unit':'viagem de carro',
- 'ind.cluster.label':'Clustering','ind.cluster.unit':'grupos de zonas',
- 'legend.gradnote':'Unidade: {unit}. Cortes do estudo original.',
- 'legend.catnote':'Agrupamento de zonas com perfil sócio-sanitário similar.',
- 'cluster.group':'Grupo',
- 'cluster.0.acc':'Acesso baixo','cluster.1.acc':'Acesso médio','cluster.2.acc':'Acesso alto','cluster.3.acc':'Acesso alto','cluster.4.acc':'Acesso médio',
+ 'p1.hint':'Colore as 2.371 zonas censitárias segundo um fator de risco de AVC, o tempo até o hospital ou o grupo da zona. Toque de novo no indicador ativo para tirar as cores.',
+ 'ind.fonasa.label':'FONASA A/B','ind.fonasa.unit':'% de 30 anos ou mais',
+ 'ind.diab.label':'Diabetes','ind.diab.unit':'% de 30 anos ou mais',
+ 'ind.hta.label':'Hipertensão','ind.hta.unit':'% de 30 anos ou mais',
+ 'ind.aged.label':'Idosos','ind.aged.unit':'% de 60+ entre 30+',
+ 'ind.acc.label':'Minutos ao hospital','ind.acc.unit':'tempo de carro',
+ 'ind.cluster.label':'Clustering','ind.cluster.unit':'5 grupos de zonas',
+ 'legend.title':'Legenda',
+ 'legend.note':'Cortes do estudo original.',
+ 'legend.catnote':'Grupos de zonas com perfil de risco e acesso parecido.',
+ 'legend.iso':'Isócronas','legend.isoSub':'Tempo de carro até o estabelecimento com AVC',
+ 'legend.est':'Estabelecimentos','legend.acv':'Atende AVC isquêmico',
+ 'leg.le':'{v} ou menos','leg.range':'{a} a {b}','leg.gt':'Mais de {v}',
+ 'min.le':'{v} min ou menos','min.range':'{a} a {b} min','min.gt':'Mais de {v} min',
+ 'cluster.group':'Grupo {n}',
+ 'cluster.0.acc':'acesso baixo','cluster.1.acc':'acesso médio','cluster.2.acc':'acesso alto','cluster.3.acc':'acesso alto','cluster.4.acc':'acesso médio',
+ 'p2.title':'Foque uma comuna',
+ 'p2.hint':'O resumo começa com toda a Região Metropolitana. Escolha uma das 52 comunas para aproximar o mapa e ver seus números.',
+ 'p2.label':'Comuna','p2.all':'Toda a Região Metropolitana',
+ 'sm.rm':'Região Metropolitana','sm.rmSub':'52 comunas, 2.371 zonas censitárias e {h} habitantes',
+ 'sm.comSub':'{n} zonas censitárias e {h} habitantes','sm.censo':'Censo 2024',
+ 'sm.pobTitle':'Pessoas segundo o tempo até o hospital',
+ 'sm.pobSub':'Tempo de carro até o estabelecimento com AVC mais próximo (isócronas do estudo) e pessoas do Censo 2024',
+ 'sm.colT':'Tempo de carro','sm.colPer':'Pessoas','sm.col60':'60 anos ou mais',
+ 'sm.hasta':'Até {t} min','sm.mas60':'Mais de 60 min',
+ 'sm.aria':'Pessoas a 10 minutos ou menos: {a}; a 20 minutos ou menos: {b}; a 30 minutos ou menos: {c}; a mais de 60 minutos: {d}.',
+ 'sm.enManzanas':'{p}% dos habitantes {de} vivem em quarteirões censitários ({n} de {tot} pessoas). Quem vive em zonas rurais dispersas não entra neste cálculo.',
+ 'sm.bajaCob':'Como essa parte é baixa nesta comuna, as porcentagens descrevem só quem vive nas suas zonas urbanas e aldeias.',
+ 'sm.sinManzanas':'Esta comuna não tem quarteirões censitários com população: seus {tot} habitantes vivem em zonas rurais dispersas.',
+ 'de.rm':'da Região Metropolitana','de.comuna':'de {c}',
+ 'sm.riskTitle':'Fatores de risco de AVC',
+ 'sm.riskSub':'Estimativa do estudo (microsimulação com Censo 2017 e CASEN 2022) sobre pessoas de 30 anos ou mais',
+ 'sm.fonasa':'FONASA A/B','sm.diab':'Diabetes','sm.hta':'Hipertensão',
+ 'risk.sobre':'{v} pontos acima da RM','risk.bajo':'{v} pontos abaixo da RM','risk.igual':'Igual à RM',
+ 'sm.base':'Base da microsimulação: {p30} pessoas de 30 anos ou mais, {p60} delas de 60 ou mais.',
+ 'p3.title':'Rede assistencial',
+ 'p3.hint':'113 estabelecimentos de nível hospitalar da RM. Os 21 que atendem AVC isquêmico levam um pin vermelho.',
+ 'p3.est':'Estabelecimentos','p3.estSub':'Hospitais, clínicas e institutos','p3.tipos':'Tipos de estabelecimento',
+ 'p3.iso':'Isócronas de viagem','p3.isoSub':'Tempo de carro até os 21 estabelecimentos com AVC','p3.bandas':'Faixas de tempo de viagem',
+ 'p3.tiposHint':'Toque em um tipo para ocultá-lo ou mostrá-lo de novo.','p3.bandasHint':'Faixas em minutos. Toque em uma para ocultá-la ou mostrá-la de novo.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clínica','tipo.Instituto':'Instituto',
  'tipo.pl.Hospital':'Hospitais','tipo.pl.Clínica':'Clínicas','tipo.pl.Instituto':'Institutos',
- 'zp.zone':'Zona {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensão',
- 'zp.p30':'População 30+','zp.p60':'População 60+','zp.tasa':'Taxa de idosos','zp.min':'Minutos ao hospital',
- 'hp.acv':'Atende AVC isquêmico','hp.f':'Atendimentos AVC {y}','hp.prom':'Média anual',
- 'hp.note':'Altas por AVC isquêmico (base GRD, FONASA).',
- 'sm.title':'{c} · {n} zonas','sm.fonasa':'FONASA A/B (sobre pop. 30+)','sm.diab':'Diabetes estimada','sm.hta':'Hipertensão estimada',
- 'sm.min':'Minutos médios ao hospital','sm.p30':'População 30 anos ou mais','sm.p60':'População 60 anos ou mais',
- 'res.zone':'Você está na <b>zona {g}</b>, comuna de <b>{c}</b>.',
- 'res.risk':'FONASA A/B {a} · Diabetes {d} · Hipertensão {h}.',
- 'res.min':'Tempo até hospital que atende AVC (tese): <b>{m} min</b>.',
- 'res.centro':'<br>Centro mais próximo: <span class="hosp">{n}</span> ({km} km).',
- 'res.acv':'<br>Hospital que atende AVC mais próximo: <span class="hosp">{n}</span> ({km} km).',
- 'res.out':'O ponto está <b>fora da Região Metropolitana</b> ou da cobertura do estudo.',
- 'toast.search':'Buscando endereço…','toast.noaddr':'Endereço não encontrado. Tente com mais detalhes.',
- 'toast.noconn':'Sem conexão com a busca de endereços.','toast.geoing':'Localizando você…',
- 'toast.geoerr':'Não consegui obter sua localização (requer https).','toast.geono':'Seu navegador não permite geolocalização.',
- 'help.ey':'Ajuda e metodologia','help.title':'Como ler este mapa',
+ 'p4.title':'Consulte um ponto',
+ 'p4.hint':'Digite um endereço, use sua localização ou toque em qualquer ponto do mapa, e dizemos em que zona cai e qual hospital fica mais perto.',
+ 'p4.label':'Endereço','p4.ph':'Ex: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'Minha localização',
+ 'res.title':'Zona censitária {g}','res.comuna':'Comuna de {c}','res.clear':'Limpar',
+ 'res.time':'de carro até o estabelecimento com AVC mais próximo, segundo o estudo',
+ 'res.pob':'Pessoas em quarteirões censitários (Censo 2024): {n}, {m} delas de 60 anos ou mais.',
+ 'res.pob0':'A zona não tem pessoas em quarteirões censitários (Censo 2024).',
+ 'res.risk':'FONASA A/B {a}, diabetes {d} e hipertensão {h} entre as pessoas de 30 anos ou mais.',
+ 'res.acv':'Estabelecimento com AVC mais próximo','res.centro':'Estabelecimento mais próximo',
+ 'res.ambos':'Estabelecimento mais próximo, que também atende AVC',
+ 'res.km':'{km} km em linha reta','res.route':'Como chegar',
+ 'res.out':'O ponto fica fora da Região Metropolitana ou das zonas do estudo.',
+ 'zp.zone':'Zona censitária {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensão',
+ 'zp.tasa':'60+ entre 30+','zp.min':'Tempo até o hospital','zp.p30':'Base 30+ (estudo)','zp.p60':'Base 60+ (estudo)',
+ 'zp.per24':'Pessoas (Censo 2024)','zp.p6024':'60+ (Censo 2024)','zp.sin24':'sem quarteirões',
+ 'hp.acv':'Atende AVC isquêmico','hp.f':'Altas por AVC {y}','hp.prom':'Média anual',
+ 'hp.note':'Altas por AVC isquêmico, base GRD do FONASA.','hp.route':'Como chegar',
+ 'toast.search':'Buscando o endereço…','toast.noaddr':'Endereço não encontrado. Tente com mais detalhes.',
+ 'toast.noconn':'Sem conexão com a busca de endereços. Toque no mapa para consultar um ponto.','toast.geoing':'Buscando sua localização…',
+ 'toast.geoerr':'Não consegui obter sua localização: o navegador a bloqueou ou a página não está em https. Digite o endereço ou toque no mapa.','toast.geono':'Seu navegador não permite geolocalização.',
+ 'foot.txt':'Dados e método: tese de <b>Garrido Delgado (2023)</b> e artigo <b>SIPAIM 2025</b> (Garrido-Delgado <i>et al.</i>), DIINF, USACH. População 2024: INE, Censo 2024. Estabelecimentos: DEIS.',
+ 'guide.title':'Risco e acesso ao AVC na Região Metropolitana',
+ 'guide.intro':'Este mapa mostra, zona censitária por zona censitária, os fatores de risco do AVC, o tempo de carro até um hospital que o atende e quantas pessoas vivem a cada tempo segundo o Censo 2024.',
+ 'guide.s1t':'Escolha um indicador','guide.s1d':'Diabetes, hipertensão, FONASA A/B, idosos, minutos ao hospital ou grupos de zonas.',
+ 'guide.s2t':'Foque uma comuna','guide.s2d':'O mapa se aproxima e o painel resume sua população e seus fatores de risco.',
+ 'guide.s3t':'Some a rede assistencial','guide.s3d':'Mostra os estabelecimentos e as isócronas de tempo de viagem.',
+ 'guide.s4t':'Consulte um ponto','guide.s4d':'Digite um endereço ou toque no mapa para ver sua zona e o hospital mais próximo.',
+ 'guide.dontshow':'Não mostrar esta introdução novamente','guide.start':'Explorar o mapa',
+ 'help.title':'Ajuda e metodologia','help.close':'Fechar',
  'help.h1':'O que mostra?','help.h2':'Como foi estimado (microsimulação)','help.h3':'Rede assistencial e acesso ao AVC',
- 'help.h4':'Clustering de zonas','help.h5':'Resumo por comuna (passo 2)','help.h6':'Consulta de um ponto (passo 4)',
- 'help.h7':'Considerações','help.h8':'Como citar','help.h9':'Agradecimentos',
- 'guide.ey':'Bem-vindo(a)','guide.title':'Risco e acesso ao AVC na RM',
- 'guide.intro':'Este visor caracteriza os fatores de risco do AVC e o acesso a hospitais que atendem AVC, zona censitária por zona censitária, em toda a Região Metropolitana.',
- 'guide.s1':'<b>Escolha um indicador.</b> Diabetes, hipertensão, FONASA A/B, envelhecimento, minutos até um hospital ou clustering de risco.',
- 'guide.s2':'<b>Foque uma comuna</b> para ver seu resumo agregado.',
- 'guide.s3':'<b>Some o acesso ao AVC:</b> hospitais e isócronas de tempo de viagem.',
- 'guide.s4':'<b>Consulte um ponto</b> por endereço ou localização e conheça sua zona e hospital mais próximo.',
- 'guide.dontshow':'Não mostrar novamente','guide.start':'Explorar o mapa'
+ 'help.h4':'Clustering de zonas','help.h5':'Resumo da RM e de cada comuna (passo 2)','help.h10':'População 2024 e tempo até o hospital',
+ 'help.h6':'Consulta de um ponto (passo 4)','help.h7':'Considerações','help.h11':'Dados','help.h8':'Como citar','help.h9':'Agradecimentos'
 }
 };
-// las traducciones del modal de ayuda (párrafos largos) se cargan aparte
+// las traducciones del diálogo de ayuda (párrafos largos) se cargan aparte
 Object.assign(I18N.es, HELP_ES); Object.assign(I18N.en, HELP_EN); Object.assign(I18N.pt, HELP_PT);
 
 let LANG='es';
+const LOCALE={es:'es-CL',en:'en-US',pt:'pt-BR'};
+const PARTICULAS=new Set(['de','del','la','las','los','el','y']);   // las usa cap(), que corre al armar el selector de comunas
 function t(k,p){ let s=(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:(I18N.es[k]!==undefined?I18N.es[k]:k);
   if(p) for(const kk in p) s=s.split('{'+kk+'}').join(p[kk]); return s; }
 function applyStatic(){
@@ -610,26 +751,32 @@ function applyStatic(){
   document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.getAttribute('data-i18n-html')));
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.setAttribute('placeholder',t(el.getAttribute('data-i18n-ph'))));
   document.querySelectorAll('[data-i18n-title]').forEach(el=>el.setAttribute('title',t(el.getAttribute('data-i18n-title'))));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.getAttribute('data-i18n-aria'))));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.setAttribute('alt',t(el.getAttribute('data-i18n-alt'))));
+  document.title=t('doc.title');
 }
 function setLang(l){
   LANG=l; document.documentElement.lang=l;
-  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-lang')===l));
+  document.querySelectorAll('.lang-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   try{localStorage.setItem('msrm_lang',l);}catch(e){}
   applyStatic(); rerenderDynamic();
 }
+/* todo lo que se arma desde JS se vuelve a armar al cambiar de idioma, sin perder la selección */
 function rerenderDynamic(){
-  // tarjetas de indicador
   document.querySelectorAll('.ind').forEach(el=>{ const k=el.dataset.k;
     el.querySelector('.nm').textContent=t('ind.'+k+'.label'); el.querySelector('.un').textContent=t('ind.'+k+'.unit'); });
+  document.querySelectorAll('#tipoChips .tchip').forEach(ch=>{
+    ch.querySelector('.lbl-txt').textContent=t('tipo.pl.'+ch.dataset.tipo)+' ('+ch.dataset.n+')'; });
+  document.querySelectorAll('#isoChips .bchip').forEach(ch=>ch.setAttribute('aria-label',isoLabel(+ch.dataset.c)));
   buildLegend();
-  // chips de tipo
-  document.querySelectorAll('#tipoChips .chip').forEach(ch=>{ const tp=ch.dataset.tipo,n=ch.dataset.n;
-    ch.querySelector('.lbl-txt').textContent=t('tipo.pl.'+tp)+' ('+n+')'; });
-  if(currentComuna) showSummary(currentComuna);
+  showSummary(currentComuna);
+  fillHelpCenso();
+  map.closePopup();
+  if(state.hosp) renderHosp();             // los popups de los marcadores llevan texto traducido
   if(lastQuery) queryPoint(lastQuery.lat,lastQuery.lng,false,true);
 }
 
-/* ---------- Configuración de indicadores (fiel a los estilos QGIS) ---------- */
+/* ---------- Indicadores (cortes del estudio original) ---------- */
 const RAMPS = {
   fonasa:['#fefefe','#e4d8f0','#cab3e1','#b08dd3','#9667c5','#7c42b6','#621ca8'],
   diab:  ['#fefefe','#fad8d8','#f5b2b3','#f18c8d','#ec6667','#e84042','#e31a1c'],
@@ -637,43 +784,53 @@ const RAMPS = {
   acc:   ['#fefefe','#fed4d4','#fea9a9','#ff7f7f','#ff5555','#ff2a2a','#ff0000'],
   aged:  ['#f2fbfa','#cceeeb','#99ddd6','#66ccc2','#33bbad','#00a499','#00776f']
 };
-const CLUSTER_COLORS = {0:'#ff0000',1:'#ffd500',2:'#4ce600',3:'#267300',4:'#ffaa00'};
-// Nivel de acceso por cluster (Garrido Delgado, 2023, Tabla 4.1) — texto vía i18n
+/* Colores de los grupos: paleta categórica validada para daltonismo (dataviz, validate_palette.js,
+   modo claro y todos los pares). Reemplaza la de los estilos QGIS (rojo, amarillo, dos verdes y naranja),
+   cuyos pares rojo y verde se confunden con deuteranopía. El rojo sigue marcando el acceso bajo. */
+const CLUSTER_COLORS = {0:'#c0392b',1:'#c99700',2:'#3b8fd9',3:'#00b894',4:'#6b46c1'};
+// Nivel de acceso por grupo (Garrido Delgado, 2023, Tabla 4.1); el texto va por i18n
 function clAcc(n){ return t('cluster.'+n+'.acc'); }
-function clGroup(n){ return t('cluster.group')+' '+n; }
+function clName(n){ return t('cluster.group',{n})+' ('+clAcc(n)+')'; }
 
 const INDICATORS = {
-  fonasa:{ field:'P_AB',
-    breaks:[34.78,43.23,47.82,52.65,57.29,62.78], ramp:RAMPS.fonasa, fmt:v=>v.toFixed(1)+' %' },
-  diab:{ field:'P_DB_Diabe',
-    breaks:[5.64,6.85,8.44,9.47,10.43,11.76], ramp:RAMPS.diab, fmt:v=>v.toFixed(1)+' %' },
-  hta:{ field:'P_HT',
-    breaks:[12.99,15.04,16.44,17.62,18.79,20.24], ramp:RAMPS.hta, fmt:v=>v.toFixed(1)+' %' },
-  aged:{ field:'TASA_ADULT',
-    breaks:[25,30,35,40,45], ramp:RAMPS.aged.slice(0,6), fmt:v=>v.toFixed(1) },
-  acc:{ field:'minutos_vi',
-    breaks:[10,20,30,40,50,60], ramp:RAMPS.acc, fmt:v=>Math.round(v)+' min' },
-  cluster:{ field:'cluster', categorical:true,
-    colors:CLUSTER_COLORS, fmt:v=>clGroup(v) }
+  fonasa:{ field:'P_AB', pct:true, breaks:[34.78,43.23,47.82,52.65,57.29,62.78], ramp:RAMPS.fonasa },
+  diab:  { field:'P_DB_Diabe', pct:true, breaks:[5.64,6.85,8.44,9.47,10.43,11.76], ramp:RAMPS.diab },
+  hta:   { field:'P_HT', pct:true, breaks:[12.99,15.04,16.44,17.62,18.79,20.24], ramp:RAMPS.hta },
+  aged:  { field:'TASA_ADULT', pct:true, breaks:[25,30,35,40,45], ramp:RAMPS.aged.slice(0,6) },
+  acc:   { field:'minutos_vi', minutes:true, breaks:[10,20,30,40,50,60], ramp:RAMPS.acc },
+  cluster:{ field:'cluster', categorical:true, colors:CLUSTER_COLORS }
 };
+/* bandas de las isócronas, con la misma rampa que «Minutos a hospital»; 70 = fuera de las seis */
 const ISO_COLORS = {10:'#fed4d4',20:'#fea9a9',30:'#ff7f7f',40:'#ff5555',50:'#ff2a2a',60:'#ff0000'};
+const FUERA_COLOR = '#C9D1D6';
+/* establecimientos: paleta validada junto con el rojo de los pines de ACV (validate_palette.js) */
+const TIPO_STYLE = { 'Hospital':{color:'#00A499'}, 'Clínica':{color:'#EA7600'}, 'Instituto':{color:'#8C4799'} };
+const PIN_SVG = '<svg width="27" height="27" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C6.4 0 1 5.2 1 11.6 1 20 13 26 13 26s12-6 12-14.4C25 5.2 19.6 0 13 0Z" fill="#C8102E"/><circle cx="13" cy="11.3" r="7.2" fill="#fff"/><path d="M13 6.8v9M8.5 11.3h9" stroke="#C8102E" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
 /* ---------- Estado ---------- */
 let currentInd = 'fonasa';
 let currentComuna = '';
 let lastQuery = null;
 const state = { hosp:false, iso:false, isoOn:{10:true,20:true,30:true,40:true,50:true,60:true} };
+const tipoOn = {'Hospital':true,'Clínica':true,'Instituto':true};
+const ZONAS = window.DATA_RESULTADOS.features.map(f=>f.properties);
+const CENSO = window.DATA_CENSO2024;
 
 /* ---------- Mapa ---------- */
-const map = L.map('map',{zoomControl:false, preferCanvas:true, minZoom:8, maxZoom:17})
-  .setView([-33.55,-70.66],10);
-L.control.zoom({position:'bottomright'}).addTo(map);
+const esTelefono = ()=>matchMedia('(max-width:820px)').matches;
+const map = L.map('map',{zoomControl:false, preferCanvas:true, minZoom:8, maxZoom:17});
+L.control.zoom({position:'topright'}).addTo(map);
+L.control.scale({position:esTelefono()?'topleft':'bottomleft',imperial:false}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom:19
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19
 }).addTo(map);
-
 const canvasRenderer = L.canvas({padding:0.5});
+map.createPane('isocronas'); map.getPane('isocronas').style.zIndex=410;       // sobre las zonas (400), bajo los marcadores
+map.getPane('isocronas').style.pointerEvents='none';
+const isoRenderer = L.canvas({pane:'isocronas', padding:0.5});
+map.createPane('destacada'); map.getPane('destacada').style.zIndex=420;   // contorno de la comuna, sobre las isócronas
+map.getPane('destacada').style.pointerEvents='none';
+const destacadaRenderer = L.canvas({pane:'destacada', padding:0.5});
 
 /* ---------- Utilidades de color ---------- */
 function colorFor(ind, val){
@@ -685,35 +842,33 @@ function colorFor(ind, val){
 }
 
 /* ---------- Capa de resultados (coroplético) ---------- */
-const resultadosLayer = L.geoJSON(window.DATA_RESULTADOS,{
-  renderer:canvasRenderer,
-  style:f=>styleZone(f),
-  interactive:false
-}).addTo(map);
-
+const resultadosLayer = L.geoJSON(window.DATA_RESULTADOS,{ renderer:canvasRenderer, style:f=>styleZone(f), interactive:false }).addTo(map);
 function styleZone(f){
   if(!currentInd) return {fillOpacity:0, weight:0, opacity:0, stroke:false};
   const p=f.properties, cfg=INDICATORS[currentInd];
   const inComuna = !currentComuna || p.nom_comuna===currentComuna;
-  return {
-    fillColor: colorFor(currentInd, p[cfg.field]),
-    fillOpacity: inComuna?0.82:0.10,
-    weight: inComuna?0.35:0.15,
-    color: inComuna?'#5a6a70':'#9aa6ab',
-    opacity: inComuna?0.6:0.3
-  };
+  return { fillColor:colorFor(currentInd, p[cfg.field]), fillOpacity:inComuna?0.82:0.10,
+           weight:inComuna?0.35:0.15, color:inComuna?'#5a6a70':'#9aa6ab', opacity:inComuna?0.6:0.3 };
 }
 function refreshChoropleth(){ resultadosLayer.setStyle(styleZone); }
 
 /* ---------- Comunas (contorno) ---------- */
 const comunaLayer = L.geoJSON(window.DATA_COMUNAS,{
-  renderer:canvasRenderer,
-  style:{fillColor:'#000',fillOpacity:0,weight:1,color:'#8b979d',opacity:.55,dashArray:'2,3'},
-  interactive:false
+  renderer:canvasRenderer, style:{fillColor:'#000',fillOpacity:0,weight:1,color:'#8b979d',opacity:.55,dashArray:'2,3'}, interactive:false
 }).addTo(map);
+const RM_BOUNDS = comunaLayer.getBounds();
+map.fitBounds(RM_BOUNDS,{padding:[12,12]});
+/* Leaflet descarta un nuevo encuadre mientras dura una animación de zoom. Si llegan varios seguidos
+   (por ejemplo, al recorrer las comunas con las flechas del teclado), se guarda el último y se aplica
+   cuando termina la animación, para que el mapa quede siempre en la comuna elegida. */
+let zoomAnimando=false, encuadrePendiente=null;
+map.on('zoomanim',()=>{ zoomAnimando=true; });
+map.on('zoomend',()=>{ zoomAnimando=false;
+  if(encuadrePendiente){ const [b,o]=encuadrePendiente; encuadrePendiente=null; map.fitBounds(b,o); } });
+function encuadrar(b,o){ map.stop(); if(zoomAnimando){ encuadrePendiente=[b,o]; return; } map.fitBounds(b,o); }
 let comunaHighlight=null;
 
-/* ---------- Isócronas ---------- */
+/* ---------- Isócronas (bandas excluyentes, la de 10 min queda arriba) ---------- */
 const isoFeatures = {};
 window.DATA_ISOCRONAS.features.forEach(f=>{ isoFeatures[f.properties.contour]=f; });
 const isoLayerGroup = L.layerGroup();
@@ -722,127 +877,138 @@ function renderIso(){
   if(!state.iso) return;
   [60,50,40,30,20,10].forEach(c=>{
     if(!state.isoOn[c] || !isoFeatures[c]) return;
-    L.geoJSON(isoFeatures[c],{
-      renderer:canvasRenderer,
-      style:{fillColor:ISO_COLORS[c],fillOpacity:.28,color:ISO_COLORS[c],weight:1,opacity:.7},
-      interactive:false
-    }).addTo(isoLayerGroup);
+    L.geoJSON(isoFeatures[c],{ pane:'isocronas', renderer:isoRenderer, interactive:false,
+      style:{fillColor:ISO_COLORS[c],fillOpacity:1,color:'#8a1c1c',weight:.7,opacity:.55} }).addTo(isoLayerGroup);
   });
 }
+function isoLabel(c){ return c===10? t('min.le',{v:10}) : t('min.range',{a:c-10,b:c}); }
 
-/* ---------- Hospitales ---------- */
-const TIPO_STYLE = {
-  'Hospital':  {color:'#00857c', label:'Hospitales'},
-  'Clínica':   {color:'#EA7600', label:'Clínicas'},
-  'Instituto': {color:'#394049', label:'Institutos'}
-};
-const tipoOn = {'Hospital':true,'Clínica':true,'Instituto':true};
-
+/* ---------- Establecimientos ---------- */
 const EST=[];
-window.DATA_HOSPITALES.features.forEach(f=>{
-  const c=f.geometry.coordinates, p=f.properties;
-  EST.push({lat:c[1],lng:c[0],p});
-});
+window.DATA_HOSPITALES.features.forEach(f=>{ const c=f.geometry.coordinates; EST.push({lat:c[1],lng:c[0],p:f.properties}); });
 function estIcon(p){
-  const col = (TIPO_STYLE[p.tipo]||{}).color || '#888';
-  if(p.acv){
-    return L.divIcon({className:'hosp-mk',
-      html:`<div class="pin ring" style="background:${col}"><b>+</b></div>`,iconSize:[22,22],iconAnchor:[11,20]});
-  }
-  return L.divIcon({className:'hosp-mk',
-    html:`<div class="dot" style="background:${col}"></div>`,iconSize:[15,15],iconAnchor:[8,8]});
+  if(p.acv) return L.divIcon({className:'pin-h',iconSize:[27,27],iconAnchor:[13,26],popupAnchor:[0,-24],html:PIN_SVG});
+  const col=(TIPO_STYLE[p.tipo]||{}).color||'#888';
+  return L.divIcon({className:'est-dot',iconSize:[14,14],iconAnchor:[7,7],popupAnchor:[0,-6],html:`<span style="background:${col}"></span>`});
 }
 const hospCluster = L.markerClusterGroup({
-  maxClusterRadius:42, spiderfyOnMaxZoom:true, showCoverageOnHover:false,
-  iconCreateFunction:cl=>L.divIcon({html:`<div>${cl.getChildCount()}</div>`,
-    className:'marker-cluster marker-cluster-sm',iconSize:[34,34]})
+  maxClusterRadius:40, spiderfyOnMaxZoom:true, showCoverageOnHover:false, disableClusteringAtZoom:14,
+  iconCreateFunction:cl=>L.divIcon({html:`<div>${cl.getChildCount()}</div>`,className:'marker-cluster mc-est',iconSize:[34,34]})
 });
 function renderHosp(){
   hospCluster.clearLayers();
   EST.forEach(e=>{
     if(!tipoOn[e.p.tipo]) return;
-    const mk=L.marker([e.lat,e.lng],{icon:estIcon(e.p)});
-    mk.bindPopup(hospPopup(e.p),{maxWidth:280});
+    const mk=L.marker([e.lat,e.lng],{icon:estIcon(e.p),title:e.p.nombre,zIndexOffset:e.p.acv?500:0});
+    mk.bindPopup(hospPopup(e),{maxWidth:290});
     hospCluster.addLayer(mk);
   });
 }
-function hospPopup(p){
-  const badge = p.acv
-    ? `<span class="pop-tag" style="background:var(--teal-dd);margin-top:0;margin-bottom:6px">${t('hp.acv')}</span>`
-    : `<span class="pop-tag" style="background:${(TIPO_STYLE[p.tipo]||{}).color||'#888'};margin-top:0;margin-bottom:6px">${t('tipo.'+p.tipo)}</span>`;
+function routeUrl(lat,lng){ return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`; }
+function hospPopup(e){
+  const p=e.p, col=(TIPO_STYLE[p.tipo]||{}).color||'#888';
+  const badge = p.acv ? `<span class="badge" style="background:var(--rojo)">${t('hp.acv')}</span>`
+                      : `<span class="badge" style="background:${col}">${t('tipo.'+p.tipo)}</span>`;
   let freq='';
-  if(p.fprom!==undefined){
-    freq=`<dl class="pop-grid" style="margin-top:2px">
+  if(p.acv && p.fprom!==undefined){
+    freq=`<dl class="pop-grid">
       <dt>${t('hp.f',{y:2019})}</dt><dd>${fnum(p.f2019)}</dd>
       <dt>${t('hp.f',{y:2020})}</dt><dd>${fnum(p.f2020)}</dd>
       <dt>${t('hp.f',{y:2021})}</dt><dd>${fnum(p.f2021)}</dd>
-      <dt>${t('hp.prom')}</dt><dd><b>${fnum(p.fprom)}</b></dd>
-    </dl>
-    <div style="margin-top:6px;font-size:10.5px;color:#6b757c">${t('hp.note')}</div>`;
+      <dt>${t('hp.prom')}</dt><dd>${fnum(p.fprom)}</dd></dl>
+      <div class="pop-nota">${t('hp.note')}</div>`;
   }
-  return `<div class="pop-t">${p.nombre}<small>${t('zp.comuna',{c:cap(p.comuna)})}</small></div>${badge}${freq}`;
+  return `<div class="pop-t">${esc(p.nombre)}<small>${t('zp.comuna',{c:cap(p.comuna)})}${p.acv?', '+t('tipo.'+p.tipo).toLowerCase():''}</small></div>${badge}${freq}
+    <a class="pop-link" href="${routeUrl(e.lat,e.lng)}" target="_blank" rel="noopener">${t('hp.route')}</a>`;
 }
 
 /* ---------- Popup de zona ---------- */
+function bandLabel(m){ m=Math.round(+m); return m<=10? t('min.le',{v:10}) : m>60? t('min.gt',{v:60}) : t('min.range',{a:m-10,b:m}); }
 function zonePopupHtml(p){
+  const z=CENSO.zonas[p.geocodigo];
   return `<div class="pop-t">${t('zp.zone',{g:p.geocodigo})}<small>${t('zp.comuna',{c:cap(p.nom_comuna)})}</small></div>
     <dl class="pop-grid">
-      <dt>${t('zp.fonasa')}</dt><dd>${fp(p.P_AB)} · ${fnum(p.FonasaAoB)}</dd>
-      <dt>${t('zp.diab')}</dt><dd>${fp(p.P_DB_Diabe)} · ${fnum(p.Diabetes)}</dd>
-      <dt>${t('zp.hta')}</dt><dd>${fp(p.P_HT)} · ${fnum(p.Hipertensi)}</dd>
+      <dt>${t('zp.per24')}</dt><dd>${z?fnum(z[0]):t('zp.sin24')}</dd>
+      ${z?`<dt>${t('zp.p6024')}</dt><dd>${fnum(z[1])}</dd>`:''}
+      <dt>${t('zp.min')}</dt><dd>${bandLabel(p.minutos_vi)}</dd>
+      <dt>${t('zp.fonasa')}</dt><dd>${fp(p.P_AB)} (${fnum(p.FonasaAoB)})</dd>
+      <dt>${t('zp.diab')}</dt><dd>${fp(p.P_DB_Diabe)} (${fnum(p.Diabetes)})</dd>
+      <dt>${t('zp.hta')}</dt><dd>${fp(p.P_HT)} (${fnum(p.Hipertensi)})</dd>
+      <dt>${t('zp.tasa')}</dt><dd>${fp(p.TASA_ADULT)}</dd>
       <dt>${t('zp.p30')}</dt><dd>${fnum(p.POB_30_MAS)}</dd>
       <dt>${t('zp.p60')}</dt><dd>${fnum(p.POB_60_MAS)}</dd>
-      <dt>${t('zp.tasa')}</dt><dd>${fp(p.TASA_ADULT)}</dd>
-      <dt>${t('zp.min')}</dt><dd>${Math.round(p.minutos_vi)} min</dd>
     </dl>
-    <span class="pop-tag" style="background:${CLUSTER_COLORS[p.cluster]||'#888'}">${clGroup(p.cluster)} · ${clAcc(p.cluster)}</span>`;
+    <span class="pop-tag"><i style="background:${CLUSTER_COLORS[p.cluster]||'#888'}"></i>${clName(p.cluster)}</span>`;
 }
 
-/* ---------- Panel: tarjetas de indicador ---------- */
+/* ---------- Paso 1: tarjetas de indicador ---------- */
 const indCards = document.getElementById('indCards');
 Object.entries(INDICATORS).forEach(([key,cfg])=>{
+  const cols = cfg.categorical? Object.values(cfg.colors) : cfg.ramp;
+  // los grupos van en franjas (categorías), las rampas en degradé (magnitud)
   const grad = cfg.categorical
-    ? `linear-gradient(90deg,${Object.values(cfg.colors).join(',')})`
-    : `linear-gradient(90deg,${cfg.ramp.join(',')})`;
+    ? 'linear-gradient(90deg,'+cols.map((c,i)=>`${c} ${100*i/cols.length}% ${100*(i+1)/cols.length}%`).join(',')+')'
+    : `linear-gradient(90deg,${cols.join(',')})`;
   const el=document.createElement('button');
-  el.className='ind'+(key===currentInd?' on':'');
-  el.dataset.k=key;
-  el.innerHTML=`<span class="swatch" style="background:${grad}"></span>
+  el.className='ind'; el.dataset.k=key; el.setAttribute('aria-pressed',key===currentInd);
+  el.innerHTML=`<span class="swatch" style="background:${grad}" aria-hidden="true"></span>
     <span class="nm">${t('ind.'+key+'.label')}</span><span class="un">${t('ind.'+key+'.unit')}</span>`;
   el.onclick=()=>selectIndicator(key);
   indCards.appendChild(el);
 });
 function selectIndicator(key){
-  currentInd = (currentInd===key) ? null : key;   // clic en el activo lo desmarca
-  document.querySelectorAll('.ind').forEach(e=>e.classList.toggle('on',e.dataset.k===currentInd));
+  currentInd = (currentInd===key) ? null : key;   // tocar el activo lo desmarca
+  document.querySelectorAll('.ind').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===currentInd));
   refreshChoropleth(); buildLegend();
 }
 
-/* ---------- Leyenda dinámica ---------- */
-function buildLegend(){
-  const L2=document.getElementById('legend');
-  if(!currentInd){ L2.style.display='none'; L2.innerHTML=''; return; }
-  L2.style.display='';
-  const cfg=INDICATORS[currentInd];
-  let rows='';
-  if(cfg.categorical){
-    Object.entries(cfg.colors).forEach(([v,c])=>{ rows+=`<div class="lrow"><i style="background:${c}"></i><span>${clGroup(v)} · ${clAcc(v)}</span></div>`; });
-  }else{
-    const b=cfg.breaks, r=cfg.ramp;
-    rows+=`<div class="lrow"><i style="background:${r[0]}"></i><span>&lt; ${b[0]}</span></div>`;
-    for(let i=0;i<b.length-1;i++) rows+=`<div class="lrow"><i style="background:${r[i+1]}"></i><span>${b[i]} – ${b[i+1]}</span></div>`;
-    rows+=`<div class="lrow"><i style="background:${r[r.length-1]}"></i><span>&gt; ${b[b.length-1]}</span></div>`;
+/* ---------- Leyenda dinámica: indicador, isócronas y establecimientos ---------- */
+function claseLabels(ind){
+  const cfg=INDICATORS[ind], b=cfg.breaks, out=[];
+  if(cfg.minutes){
+    out.push(t('min.le',{v:b[0]}));
+    for(let i=0;i<b.length-1;i++) out.push(t('min.range',{a:b[i],b:b[i+1]}));
+    out.push(t('min.gt',{v:b[b.length-1]}));
+    return out;
   }
-  L2.innerHTML=`<h4>${t('ind.'+currentInd+'.label')}</h4>${rows}
-    <div class="note">${cfg.categorical?t('legend.catnote'):t('legend.gradnote',{unit:t('ind.'+currentInd+'.unit')})}</div>`;
+  const u=cfg.pct?'%':'';
+  out.push(t('leg.le',{v:fbreak(b[0])+u}));
+  for(let i=0;i<b.length-1;i++) out.push(t('leg.range',{a:fbreak(b[i]),b:fbreak(b[i+1])+u}));
+  out.push(t('leg.gt',{v:fbreak(b[b.length-1])+u}));
+  return out;
+}
+function buildLegend(){
+  const el=document.getElementById('legend');
+  const secs=[];
+  if(currentInd){
+    const cfg=INDICATORS[currentInd];
+    let rows='';
+    if(cfg.categorical) Object.entries(cfg.colors).forEach(([v,c])=>{ rows+=`<div class="ley-item"><span class="sw" style="background:${c}"></span><span>${clName(v)}</span></div>`; });
+    else claseLabels(currentInd).forEach((lb,i)=>{ rows+=`<div class="ley-item"><span class="sw" style="background:${cfg.ramp[i]}"></span><span>${lb}</span></div>`; });
+    secs.push(`<div class="ley-sec"><h4>${t('ind.'+currentInd+'.label')}<small>${t('ind.'+currentInd+'.unit')}</small></h4>${rows}
+      <p class="ley-nota">${cfg.categorical?t('legend.catnote'):t('legend.note')}</p></div>`);
+  }
+  if(state.iso && currentInd!=='acc'){
+    const rows=[10,20,30,40,50,60].filter(c=>state.isoOn[c]).map(c=>`<div class="ley-item"><span class="sw iso" style="--c:${ISO_COLORS[c]}"></span><span>${isoLabel(c)}</span></div>`).join('');
+    if(rows) secs.push(`<div class="ley-sec"><h4>${t('legend.iso')}<small>${t('legend.isoSub')}</small></h4>${rows}</div>`);
+  }
+  if(state.hosp){
+    let rows=`<div class="ley-item"><svg class="pinmini" width="16" height="16" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C6.4 0 1 5.2 1 11.6 1 20 13 26 13 26s12-6 12-14.4C25 5.2 19.6 0 13 0Z" fill="#C8102E"/><circle cx="13" cy="11.3" r="7" fill="#fff"/><path d="M13 7v8.6M8.7 11.3h8.6" stroke="#C8102E" stroke-width="2" stroke-linecap="round"/></svg><span>${t('legend.acv')}</span></div>`;
+    Object.entries(TIPO_STYLE).forEach(([tp,st])=>{ if(tipoOn[tp]) rows+=`<div class="ley-item"><span class="dotm" style="background:${st.color}"></span><span>${t('tipo.pl.'+tp)}</span></div>`; });
+    secs.push(`<div class="ley-sec"><h4>${t('legend.est')}</h4>${rows}</div>`);
+  }
+  if(!secs.length){ el.hidden=true; el.innerHTML=''; return; }
+  el.hidden=false;
+  const abierta=el.classList.contains('abierta');
+  el.innerHTML=`<button class="ley-tog" id="leyTog" aria-expanded="${abierta}">${t('legend.title')}</button><div class="ley-body">${secs.join('')}</div>`;
+  document.getElementById('leyTog').onclick=()=>{ const a=!el.classList.contains('abierta'); el.classList.toggle('abierta',a);
+    document.getElementById('leyTog').setAttribute('aria-expanded',a); };
 }
 
-/* ---------- Selector de comuna ---------- */
+/* ---------- Paso 2: selector de comuna y tarjeta de resumen ---------- */
 const comunaSel=document.getElementById('comunaSel');
-const comunaNames=[...new Set(window.DATA_RESULTADOS.features.map(f=>f.properties.nom_comuna))]
-  .filter(Boolean).sort((a,b)=>a.localeCompare(b,'es'));
+const comunaNames=[...new Set(ZONAS.map(p=>p.nom_comuna))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'es'));
 comunaNames.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=cap(n); comunaSel.appendChild(o); });
-
 comunaSel.onchange=()=>{
   currentComuna=comunaSel.value;
   refreshChoropleth();
@@ -850,72 +1016,108 @@ comunaSel.onchange=()=>{
   if(currentComuna){
     const feats=window.DATA_COMUNAS.features.filter(f=>norm(f.properties.NOM_COMUNA)===norm(currentComuna));
     if(feats.length){
-      comunaHighlight=L.geoJSON(feats,{renderer:canvasRenderer,
-        style:{fill:false,color:'#EA7600',weight:2.5,opacity:.95},interactive:false}).addTo(map);
-      map.fitBounds(comunaHighlight.getBounds(),{padding:[40,40],maxZoom:13});
+      comunaHighlight=L.geoJSON(feats,{pane:'destacada',renderer:destacadaRenderer,style:{fill:false,color:'#EA7600',weight:2.5,opacity:.95},interactive:false}).addTo(map);
+      encuadrar(comunaHighlight.getBounds(),{padding:[40,40],maxZoom:13});
     }
-    showSummary(currentComuna);
   }else{
-    map.setView([-33.55,-70.66],10);
-    document.getElementById('summary').classList.remove('show');
+    encuadrar(RM_BOUNDS,{padding:[12,12]});
   }
+  showSummary(currentComuna);
 };
 
+function sumRiesgo(zs){
+  const s={f:0,d:0,h:0,p30:0,p60:0};
+  zs.forEach(z=>{ s.f+=+z.FonasaAoB||0; s.d+=+z.Diabetes||0; s.h+=+z.Hipertensi||0; s.p30+=+z.POB_30_MAS||0; s.p60+=+z.POB_60_MAS||0; });
+  s.fonasa=s.p30?100*s.f/s.p30:NaN; s.diab=s.p30?100*s.d/s.p30:NaN; s.hta=s.p30?100*s.h/s.p30:NaN;
+  return s;
+}
+const RM_RIESGO = sumRiesgo(ZONAS);
+
+function cabecera(nombre,sub){
+  return `<div class="cob-head"><div class="nom">${esc(nombre)}<span class="amb">${sub}</span></div><span class="fuente-chip">${t('sm.censo')}</span></div>`;
+}
+/* personas por banda de tiempo: barra con bandas excluyentes y tabla con valores acumulados */
+function bloquePoblacion(d,de){
+  if(!d) return '';
+  if(!d.per) return `<div class="cob-sec"><p class="cob-nota" style="margin:0">${t('sm.sinManzanas',{tot:fnum(d.pob)})}</p></div>`;
+  const B=CENSO.bandas;
+  const fueraPer=d.per-d.c[B.length-1], fuera60=d.p60-d.a[B.length-1];
+  let bar='';
+  B.forEach((k,i)=>{ const v=d.c[i]-(i?d.c[i-1]:0); if(v>0) bar+=`<span style="width:${100*v/d.per}%;background:${ISO_COLORS[k]}"></span>`; });
+  if(fueraPer>0) bar+=`<span style="width:${100*fueraPer/d.per}%;background:${FUERA_COLOR}"></span>`;
+  const aria=t('sm.aria',{a:fpc(100*d.c[0]/d.per),b:fpc(100*d.c[1]/d.per),c:fpc(100*d.c[2]/d.per),d:fpc(100*fueraPer/d.per)});
+  let filas=`<span></span><span class="h">${t('sm.colT')}</span><span class="h v">${t('sm.colPer')}</span><span class="h v">${t('sm.col60')}</span>`;
+  B.forEach((k,i)=>{
+    filas+=`<span class="sw" style="background:${ISO_COLORS[k]}"></span><span>${t('sm.hasta',{t:k})}</span>
+      <span class="v">${fpc(100*d.c[i]/d.per)}<small>${fnum(d.c[i])}</small></span>
+      <span class="v">${fpc(100*d.a[i]/d.p60)}<small>${fnum(d.a[i])}</small></span>`;
+  });
+  filas+=`<span class="sep"></span><span class="sw" style="background:${FUERA_COLOR}"></span><span>${t('sm.mas60')}</span>
+    <span class="v">${fpc(100*fueraPer/d.per)}<small>${fnum(fueraPer)}</small></span>
+    <span class="v">${fpc(100*fuera60/d.p60)}<small>${fnum(fuera60)}</small></span>`;
+  const cob=100*d.per/d.pob;
+  const nota=t('sm.enManzanas',{p:fnum(cob,1),de:esc(de),n:fnum(d.per),tot:fnum(d.pob)})+(cob<80?' <b>'+t('sm.bajaCob')+'</b>':'');
+  return `<div class="cob-sec">
+    <h4>${t('sm.pobTitle')}<small>${t('sm.pobSub')}</small></h4>
+    <div class="segbar" role="img" aria-label="${esc(aria)}">${bar}</div>
+    <div class="ttab">${filas}</div>
+    <p class="cob-nota">${nota}</p></div>`;
+}
+function deltaTxt(v,n){
+  const d=v-n; if(Math.abs(d)<0.05) return t('risk.igual');
+  return t(d>0?'risk.sobre':'risk.bajo',{v:fnum(Math.abs(d),1)});
+}
+function bloqueRiesgo(zs,conDelta){
+  const s=sumRiesgo(zs);
+  const item=(k,lbl)=>`<div class="rk"><b>${fp(s[k])}</b><span>${lbl}</span>${conDelta?`<span class="delta">${deltaTxt(s[k],RM_RIESGO[k])}</span>`:''}</div>`;
+  return `<div class="cob-sec riesgo">
+    <h4>${t('sm.riskTitle')}<small>${t('sm.riskSub')}</small></h4>
+    <div class="fila">${item('fonasa',t('sm.fonasa'))}${item('diab',t('sm.diab'))}${item('hta',t('sm.hta'))}</div>
+    <p class="cob-nota">${t('sm.base',{p30:fnum(s.p30),p60:fnum(s.p60)})}</p></div>`;
+}
 function showSummary(comuna){
-  const zs=window.DATA_RESULTADOS.features.filter(f=>f.properties.nom_comuna===comuna).map(f=>f.properties);
-  const sum=k=>zs.reduce((a,z)=>a+(+z[k]||0),0);
-  const fonasa=sum('FonasaAoB'), diab=sum('Diabetes'), hta=sum('Hipertensi');
-  const p30=sum('POB_30_MAS'), p60=sum('POB_60_MAS');
-  const meanMin=zs.reduce((a,z)=>a+(+z.minutos_vi||0),0)/zs.length;
   const el=document.getElementById('summary');
-  el.innerHTML=`<h3>${t('sm.title',{c:cap(comuna),n:zs.length})}</h3>
-    <div class="stat-grid">
-      <div class="stat"><div class="v">${p30>0?(100*fonasa/p30).toFixed(1):'—'}%</div><div class="k">${t('sm.fonasa')}</div></div>
-      <div class="stat"><div class="v">${p30>0?(100*diab/p30).toFixed(1):'—'}%</div><div class="k">${t('sm.diab')}</div></div>
-      <div class="stat"><div class="v">${p30>0?(100*hta/p30).toFixed(1):'—'}%</div><div class="k">${t('sm.hta')}</div></div>
-      <div class="stat"><div class="v">${Math.round(meanMin)}′</div><div class="k">${t('sm.min')}</div></div>
-      <div class="stat"><div class="v">${fnum(p30)}</div><div class="k">${t('sm.p30')}</div></div>
-      <div class="stat"><div class="v">${fnum(p60)}</div><div class="k">${t('sm.p60')}</div></div>
-    </div>`;
-  el.classList.add('show');
+  if(!comuna){
+    el.innerHTML=cabecera(t('sm.rm'),t('sm.rmSub',{h:fnum(CENSO.rm.pob)}))+bloquePoblacion(CENSO.rm,t('de.rm'))+bloqueRiesgo(ZONAS,false);
+    return;
+  }
+  const zs=ZONAS.filter(p=>p.nom_comuna===comuna);
+  const d=CENSO.comunas[String(zs[0].codigo_com)];
+  const nombre=cap(comuna);
+  el.innerHTML=cabecera(nombre,t('sm.comSub',{n:fnum(zs.length),h:d?fnum(d.pob):'–'}))
+    +bloquePoblacion(d,t('de.comuna',{c:nombre}))+bloqueRiesgo(zs,true);
 }
 
-/* ---------- Toggles de capa ---------- */
+/* ---------- Paso 3: interruptores y filtros de capa ---------- */
 const tgHosp=document.getElementById('tgHosp'), tgIso=document.getElementById('tgIso');
-tgHosp.onclick=()=>{ state.hosp=!state.hosp; tgHosp.classList.toggle('on',state.hosp);
-  document.getElementById('tipoChips').style.display=state.hosp?'flex':'none';
-  if(state.hosp){ renderHosp(); hospCluster.addTo(map); } else map.removeLayer(hospCluster); };
-
-// chips de tipo de establecimiento
+tgHosp.onclick=()=>{ state.hosp=!state.hosp; tgHosp.setAttribute('aria-checked',state.hosp);
+  document.getElementById('tipoBox').hidden=!state.hosp;
+  if(state.hosp){ renderHosp(); hospCluster.addTo(map); } else map.removeLayer(hospCluster);
+  buildLegend(); };
 const tipoChips=document.getElementById('tipoChips');
 Object.entries(TIPO_STYLE).forEach(([tp,st])=>{
   const n=EST.filter(e=>e.p.tipo===tp).length;
-  const ch=document.createElement('div');
-  ch.className='chip on'; ch.dataset.tipo=tp; ch.dataset.n=n; ch.style.borderColor=st.color;
-  ch.innerHTML=`<span class="dot" style="background:${st.color}"></span><span class="lbl-txt">${t('tipo.pl.'+tp)} (${n})</span>`;
-  ch.onclick=()=>{ tipoOn[tp]=!tipoOn[tp]; ch.classList.toggle('on',tipoOn[tp]);
-    ch.style.background=tipoOn[tp]?st.color:'#fff'; ch.style.color=tipoOn[tp]?'#fff':'var(--graphite)';
-    renderHosp(); };
-  ch.style.background=st.color; ch.style.color='#fff';
+  const ch=document.createElement('button');
+  ch.className='tchip'; ch.dataset.tipo=tp; ch.dataset.n=n; ch.style.setProperty('--c',st.color); ch.setAttribute('aria-pressed','true');
+  ch.innerHTML=`<span class="dot" aria-hidden="true"></span><span class="lbl-txt">${t('tipo.pl.'+tp)} (${n})</span>`;
+  ch.onclick=()=>{ tipoOn[tp]=!tipoOn[tp]; ch.setAttribute('aria-pressed',tipoOn[tp]); renderHosp(); buildLegend(); };
   tipoChips.appendChild(ch);
 });
-tgIso.onclick=()=>{ state.iso=!state.iso; tgIso.classList.toggle('on',state.iso);
-  document.getElementById('isoChips').style.display=state.iso?'flex':'none';
+tgIso.onclick=()=>{ state.iso=!state.iso; tgIso.setAttribute('aria-checked',state.iso);
+  document.getElementById('isoBox').hidden=!state.iso;
   if(state.iso) isoLayerGroup.addTo(map); else map.removeLayer(isoLayerGroup);
-  renderIso(); };
-
+  renderIso(); buildLegend(); };
 const isoChips=document.getElementById('isoChips');
 [10,20,30,40,50,60].forEach(c=>{
-  const ch=document.createElement('div');
-  ch.className='chip on'; ch.style.background=ISO_COLORS[c]; ch.style.color='#5a2020';
-  ch.innerHTML=`<span class="dot" style="background:${ISO_COLORS[c]};border:1px solid rgba(0,0,0,.2)"></span>${c} min`;
-  ch.onclick=()=>{ state.isoOn[c]=!state.isoOn[c]; ch.classList.toggle('on',state.isoOn[c]);
-    ch.style.background=state.isoOn[c]?ISO_COLORS[c]:'#fff'; ch.style.color=state.isoOn[c]?'#5a2020':'#6b757c';
-    renderIso(); };
+  const ch=document.createElement('button');
+  ch.className='bchip'; ch.dataset.c=c; ch.style.setProperty('--c',ISO_COLORS[c]); ch.setAttribute('aria-pressed','true');
+  ch.setAttribute('aria-label',isoLabel(c));
+  ch.innerHTML=`<span class="dot" aria-hidden="true"></span><b aria-hidden="true">${c===10?'≤ 10':(c-10)+'–'+c}</b>`;
+  ch.onclick=()=>{ state.isoOn[c]=!state.isoOn[c]; ch.setAttribute('aria-pressed',state.isoOn[c]); renderIso(); buildLegend(); };
   isoChips.appendChild(ch);
 });
 
-/* ---------- Consulta de punto ---------- */
+/* ---------- Paso 4: consulta de punto ---------- */
 const addrInput=document.getElementById('addr');
 document.getElementById('btnSearch').onclick=doSearch;
 addrInput.addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(); });
@@ -945,24 +1147,35 @@ function queryPoint(lat,lng,fly,keepView){
   lastQuery={lat,lng};
   const zone=findZone(lat,lng);
   if(findMarker) map.removeLayer(findMarker);
-  findMarker=L.marker([lat,lng],{icon:L.divIcon({className:'find-mk',html:'<div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+  findMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="punto-marker"></div>',iconSize:[16,16],iconAnchor:[8,8]}),keyboard:false,interactive:false}).addTo(map);
   if(fly && !keepView) map.setView([lat,lng],Math.max(map.getZoom(),13));
   const near=nearestEst(lat,lng,()=>true);
   const nearAcv=nearestEst(lat,lng,e=>e.p.acv);
+  const fila=(lbl,x)=>`<div class="hosp-item"><span class="nm">${lbl}<small>${esc(x.e.p.nombre)}, ${t('res.km',{km:fnum(x.km,1)})}</small></span>
+    <a href="${routeUrl(x.e.lat,x.e.lng)}" target="_blank" rel="noopener">${t('res.route')}</a></div>`;
+  let cerca='';
+  if(near && nearAcv && near.e===nearAcv.e) cerca=fila(t('res.ambos'),nearAcv);
+  else{ if(nearAcv) cerca+=fila(t('res.acv'),nearAcv); if(near) cerca+=fila(t('res.centro'),near); }
   const res=document.getElementById('result');
-  const lineCentro = near?t('res.centro',{n:near.e.p.nombre,km:near.km.toFixed(1)}):'';
-  const lineAcv = nearAcv?t('res.acv',{n:nearAcv.e.p.nombre,km:nearAcv.km.toFixed(1)}):'';
+  const btnQuitar=`<button id="btnQuitar">${t('res.clear')}</button>`;
   if(!zone){
-    res.innerHTML=t('res.out')+lineCentro+lineAcv;
+    res.innerHTML=`<div class="pr-head"><span>${t('res.out')}</span>${btnQuitar}</div>${cerca}`;
   }else{
-    const p=zone.properties;
-    res.innerHTML=t('res.zone',{g:p.geocodigo,c:cap(p.nom_comuna)})+'<br>'
-      +t('res.risk',{a:fp(p.P_AB),d:fp(p.P_DB_Diabe),h:fp(p.P_HT)})+'<br>'
-      +t('res.min',{m:Math.round(p.minutos_vi)})+lineCentro+lineAcv;
-    if(!keepView) L.popup({maxWidth:270}).setLatLng([lat,lng]).setContent(zonePopupHtml(p)).openOn(map);
+    const p=zone.properties, z=CENSO.zonas[p.geocodigo], m=Math.round(+p.minutos_vi);
+    const col=m>60?'#77838C':ISO_COLORS[m];
+    res.innerHTML=`<div class="pr-head"><span><b>${t('res.title',{g:p.geocodigo})}</b><small>${t('res.comuna',{c:cap(p.nom_comuna)})}</small></span>${btnQuitar}</div>
+      <div class="veredicto" style="--c:${col}"><span class="big">${bandLabel(m)}</span><span>${t('res.time')}</span></div>
+      <p class="pr-txt">${z?t('res.pob',{n:fnum(z[0]),m:fnum(z[1])}):t('res.pob0')}</p>
+      <p class="pr-txt">${t('res.risk',{a:fp(p.P_AB),d:fp(p.P_DB_Diabe),h:fp(p.P_HT)})}</p>${cerca}`;
+    if(!keepView) L.popup({maxWidth:290}).setLatLng([lat,lng]).setContent(zonePopupHtml(p)).openOn(map);
   }
-  res.classList.add('show');
-  if(window.innerWidth<=640 && !keepView) document.getElementById('panel').classList.remove('open');
+  res.classList.add('on');
+  document.getElementById('btnQuitar').onclick=clearQuery;
+}
+function clearQuery(){
+  lastQuery=null; if(findMarker){ map.removeLayer(findMarker); findMarker=null; }
+  map.closePopup(); const res=document.getElementById('result'); res.classList.remove('on'); res.innerHTML='';
+  addrInput.focus();
 }
 
 /* punto en polígono (ray casting) sobre GeoJSON [lng,lat] */
@@ -999,37 +1212,68 @@ function haversine(a,b,c,d){
   return R*2*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));
 }
 
-/* ---------- Formato ---------- */
-function fnum(n){ n=+n; return isNaN(n)?'—':n.toLocaleString('es-CL'); }
-function fp(n){ n=+n; return isNaN(n)?'—':n.toFixed(1)+'%'; }
-function cap(s){ return (s||'').toLowerCase().replace(/(^|\s)\p{L}/gu,m=>m.toUpperCase()); }
-function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+/* ---------- Formato (según el idioma) ---------- */
+function fnum(n,dec=0){ n=+n; if(!isFinite(n)) return '–';
+  return n.toLocaleString(LOCALE[LANG]||'es-CL',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function fp(n){ n=+n; return isFinite(n)? fnum(n,1)+'%' : '–'; }
+/* porcentaje que no redondea a 100% ni a 0% cuando no lo es */
+function fpc(v){
+  if(!isFinite(v)) return '–';
+  if(v>=100) return '100%'; if(v<=0) return '0%';
+  if(v>=99.95) return '>'+fnum(99.9,1)+'%'; if(v<0.05) return '<'+fnum(0.1,1)+'%';
+  return fnum(v,1)+'%';
+}
+function fbreak(v){ return (+v).toLocaleString(LOCALE[LANG]||'es-CL',{maximumFractionDigits:2}); }
+/* nombres en mayúsculas a tipo título, con las partículas en minúscula: «San José de Maipo» (PARTICULAS va arriba) */
+function cap(s){ return (s||'').toLowerCase().split(/(\s+)/).map((w,i)=>(!w.trim()||(i>0&&PARTICULAS.has(w)))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(''); }
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
-/* ---------- Modales ---------- */
-function openModal(id){ document.getElementById(id).classList.add('show'); }
-function closeModal(el){ el.classList.remove('show'); }
+/* ---------- Ayuda: párrafo del Censo 2024 con cifras tomadas de los datos ---------- */
+function fillHelpCenso(){
+  const rm=CENSO.rm;
+  let low=null;
+  Object.entries(CENSO.comunas).forEach(([cut,d])=>{ const r=d.per/d.pob; if(!low||r<low.r) low={cut,r}; });
+  const nom=(window.DATA_COMUNAS.features.find(f=>String(f.properties.CUT)===low.cut)||{properties:{NOM_COMUNA:''}}).properties.NOM_COMUNA;
+  document.getElementById('helpCenso').innerHTML=t('help.p10',{p:fnum(100*rm.per/rm.pob,1),tot:fnum(rm.pob),c:cap(nom),cp:fnum(100*low.r,1)});
+}
+
+/* ---------- Diálogos (bienvenida y ayuda): foco, Escape y clic fuera ---------- */
+let lastFocus=null;
+function openModal(id){
+  lastFocus=document.activeElement;
+  const m=document.getElementById(id); m.classList.add('on');
+  setTimeout(()=>{ const f=m.querySelector('[data-close]')||m.querySelector('.cta'); if(f) f.focus(); },30);
+}
+function closeModal(m){ if(!m||!m.classList.contains('on')) return; m.classList.remove('on'); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
 document.getElementById('btnHelp').onclick=()=>openModal('helpModal');
-document.getElementById('footHelp').onclick=e=>{e.preventDefault();openModal('helpModal');};
 document.getElementById('btnGuide').onclick=()=>openModal('guideModal');
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=e=>closeModal(e.target.closest('.modal')));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) closeModal(m); }));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=e=>closeModal(e.target.closest('.velo')));
+document.querySelectorAll('.velo').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) closeModal(m); }));
 document.getElementById('btnStart').onclick=()=>{
   if(document.getElementById('dontShow').checked) try{localStorage.setItem('msrm_seen','1');}catch(e){}
   closeModal(document.getElementById('guideModal'));
 };
+document.addEventListener('keydown',e=>{
+  const abierto=document.querySelector('.velo.on');
+  if(e.key==='Escape'){ if(abierto) closeModal(abierto); else map.closePopup(); return; }
+  if(e.key==='Tab' && abierto){            // el foco no sale del diálogo abierto
+    const f=[...abierto.querySelectorAll('button,a[href],input,select,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return;
+    if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
 
-/* ---------- Toast ---------- */
+/* ---------- Aviso breve ---------- */
 let toastT;
-function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600); }
-
-/* ---------- Panel móvil ---------- */
-document.getElementById('panelToggle').onclick=()=>document.getElementById('panel').classList.toggle('open');
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),3200); }
 
 /* ---------- Idioma ---------- */
-document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLang(b.getAttribute('data-lang')));
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
-/* ---------- Init ---------- */
+/* ---------- Inicio ---------- */
 let lang0='es', saved=null;
 try{ saved=localStorage.getItem('msrm_lang'); }catch(e){}
 if(saved&&I18N[saved]) lang0=saved;

@@ -39,6 +39,20 @@ function parseDataFile(relativePath, variableName) {
   return data;
 }
 
+// data/censo2024.js is not GeoJSON: it holds one plain object with the 2024 Census counts
+function parseObjectFile(relativePath, variableName) {
+  const text = read(relativePath).trim();
+  const prefix = `window.${variableName}=`;
+  assert(text.startsWith(prefix), `${relativePath} must start with ${prefix}`);
+  assert(text.endsWith(';'), `${relativePath} must end with a semicolon`);
+  try {
+    return JSON.parse(text.slice(prefix.length, -1));
+  } catch (error) {
+    fail(`${relativePath} contains invalid JSON: ${error.message}`);
+    return null;
+  }
+}
+
 function validateProperties(data, requiredKeys, label) {
   for (const [index, feature] of data.features.entries()) {
     assert(feature?.type === 'Feature', `${label} feature ${index} is not a GeoJSON Feature`);
@@ -61,6 +75,12 @@ for (const asset of [
   'data/resultados.js',
   'data/isocronas.js',
   'data/hospitales.js',
+  'data/censo2024.js',
+  'img/logo-diinf.png',
+  'lib/fonts/atkinson-next-400.woff2',
+  'lib/fonts/atkinson-next-400-italic.woff2',
+  'lib/fonts/atkinson-next-700.woff2',
+  'lib/fonts/atkinson-next-800.woff2',
 ]) {
   assert(index.includes(asset), `index.html does not reference ${asset}`);
   assert(fs.existsSync(path.join(root, asset)), `Referenced asset does not exist: ${asset}`);
@@ -104,6 +124,52 @@ for (const expectedType of ['Hospital', 'Clínica', 'Instituto']) {
 const strokeHospitals = facilities.features.filter((feature) => Boolean(feature.properties.acv)).length;
 assert(strokeHospitals === 21, `Expected 21 stroke hospitals, found ${strokeHospitals}`);
 
+// 2024 Census by travel time: per and p60 are people and people aged 60+ in census blocks,
+// c and a the same within 10, 20, 30, 40, 50 and 60 minutes (cumulative), pob the inhabitants
+const census = parseObjectFile('data/censo2024.js', 'DATA_CENSO2024');
+let censusZones = 0;
+if (census) {
+  assert(JSON.stringify(census.bandas) === JSON.stringify([10, 20, 30, 40, 50, 60]), `Unexpected census bands: ${census.bandas}`);
+  const checkRecord = (record, label) => {
+    for (const key of ['pob', 'per', 'p60']) {
+      assert(Number.isInteger(record?.[key]) && record[key] >= 0, `${label}: ${key} must be a non-negative integer`);
+    }
+    assert(record.per <= record.pob, `${label}: people in census blocks exceed the inhabitants`);
+    assert(record.p60 <= record.per, `${label}: people aged 60+ exceed the people in census blocks`);
+    for (const [values, total, name] of [[record.c, record.per, 'c'], [record.a, record.p60, 'a']]) {
+      assert(Array.isArray(values) && values.length === 6, `${label}: ${name} must have 6 values`);
+      for (let i = 0; i < 6; i += 1) {
+        assert(Number.isInteger(values[i]) && values[i] >= 0 && values[i] <= total, `${label}: ${name}[${i}] must be between 0 and its total`);
+        if (i) assert(values[i] >= values[i - 1], `${label}: ${name} must not decrease from one band to the next`);
+      }
+    }
+  };
+  checkRecord(census.rm, 'Census RM');
+  const cuts = new Set(municipalities.features.map((feature) => String(feature.properties.CUT)));
+  const keys = Object.keys(census.comunas ?? {});
+  assert(keys.length === 52 && keys.every((key) => cuts.has(key)), 'data/censo2024.js must hold the 52 municipalities of data/comunas.js');
+  for (const key of keys) checkRecord(census.comunas[key], `Census municipality ${key}`);
+  for (const field of ['pob', 'per', 'p60']) {
+    const sum = keys.reduce((total, key) => total + census.comunas[key][field], 0);
+    assert(sum === census.rm[field], `Census RM ${field} (${census.rm[field]}) is not the sum of the municipalities (${sum})`);
+  }
+  // c and a are rounded per municipality, so their sum may differ from the RM total by rounding only
+  for (const field of ['c', 'a']) {
+    for (let i = 0; i < 6; i += 1) {
+      const sum = keys.reduce((total, key) => total + census.comunas[key][field][i], 0);
+      assert(Math.abs(sum - census.rm[field][i]) <= keys.length, `Census RM ${field}[${i}] differs from the municipality sum by more than rounding`);
+    }
+  }
+  const geocodes = new Set(zones.features.map((feature) => feature.properties.geocodigo));
+  const zoneKeys = Object.keys(census.zonas ?? {});
+  censusZones = zoneKeys.length;
+  for (const key of zoneKeys) {
+    const [people, older] = census.zonas[key];
+    assert(geocodes.has(key), `Census zone ${key} does not exist in data/resultados.js`);
+    assert(Number.isInteger(people) && Number.isInteger(older) && people >= 1 && older >= 0 && older <= people, `Census zone ${key} has invalid counts`);
+  }
+}
+
 if (process.exitCode) {
   console.error('Validation failed.');
   process.exit(process.exitCode);
@@ -115,3 +181,6 @@ console.log(`- ${municipalities.features.length} municipalities`);
 console.log(`- ${isochrones.features.length} isochrone intervals`);
 console.log(`- ${facilities.features.length} healthcare facilities`);
 console.log(`- ${strokeHospitals} stroke-treating hospitals`);
+if (census) {
+  console.log(`- 2024 Census: ${census.rm.per.toLocaleString('en-US')} of ${census.rm.pob.toLocaleString('en-US')} inhabitants in census blocks, 52 municipalities, ${censusZones.toLocaleString('en-US')} census zones with people`);
+}
