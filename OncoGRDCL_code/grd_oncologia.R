@@ -418,6 +418,8 @@ DESENLACES <- list(
 
 PASTEL <- c("#A8D5BA", "#F6C6A8", "#B5C7E8", "#F3E1A6", "#D7B9E3", "#F2B5C4", "#BFE3E0", "#E6CBA8")
 ruta_modelo <- function(...) file.path(DIR_SALIDA, "modelos", paste0(..., ".rds"))
+## Escritura atómica: si la corrida se corta mientras guarda, no queda un archivo a medias
+guardar_rds <- function(x, f) { tmp <- paste0(f, ".tmp"); saveRDS(x, tmp); invisible(file.rename(tmp, f)) }
 guardar_fig <- function(g, nombre, w = 8, h = 5) ggsave(file.path(DIR_SALIDA, "figuras", nombre), g, width = w, height = h, dpi = 300)
 
 coh <- fread(file.path(DIR_SALIDA, "modelos", "cohorte_oncologica.csv"),
@@ -582,8 +584,9 @@ cv_lr <- function(X, y, K) {
   list(oof = oof, extra = NULL)
 }
 
-## Guarda un punto de control por combinación de max.depth y min.node.size, porque
-## el Random Forest de severidad (4 clases) tarda más de dos horas en total.
+## Guarda un punto de control por pliegue y otro por combinación de max.depth y
+## min.node.size, porque el Random Forest de severidad (4 clases) tarda más de dos
+## horas en total.
 cv_rf <- function(X, y, K, nm) {
   oof <- list()
   for (md in c(10, 20, 0)) for (mns in c(2, 5, 10)) {
@@ -592,18 +595,23 @@ cv_rf <- function(X, y, K, nm) {
     parte <- list()
     for (f in seq_len(N_FOLDS)) {
       itr <- FOLDS != f
-      fit <- ranger(x = X[itr, ], y = factor(y[itr], levels = 0:(K - 1)), probability = TRUE, num.trees = 500,
-                    max.depth = md, min.node.size = mns, num.threads = N_HILOS, seed = SEMILLA, verbose = FALSE)
-      for (nt in c(100, 200, 500)) {
+      f_pl <- ruta_modelo("cvparcial_", nm, "_RF_", md, "_", mns, "_pliegue", f)
+      if (file.exists(f_pl)) preds <- readRDS(f_pl) else {
+        fit <- ranger(x = X[itr, ], y = factor(y[itr], levels = 0:(K - 1)), probability = TRUE, num.trees = 500,
+                      max.depth = md, min.node.size = mns, num.threads = N_HILOS, seed = SEMILLA, verbose = FALSE)
+        preds <- lapply(c(100, 200, 500), function(nt) predict(fit, X[!itr, ], num.trees = nt, num.threads = N_HILOS)$predictions)
+        rm(fit); gc(verbose = FALSE)
+        guardar_rds(preds, f_pl)
+        log_msg("  RF max.depth =", md, "min.node.size =", mns, "pliegue", f)
+      }
+      for (j in 1:3) {
+        nt <- c(100, 200, 500)[j]; pr <- preds[[j]]
         cfg <- sprintf("num.trees=%d;max.depth=%s;min.node.size=%d", nt, if (md == 0) "None" else md, mns)
-        pr <- predict(fit, X[!itr, ], num.trees = nt, num.threads = N_HILOS)$predictions
         if (is.null(parte[[cfg]])) parte[[cfg]] <- if (K == 2) numeric(length(y)) else matrix(0, length(y), K)
         if (K == 2) parte[[cfg]][!itr] <- pr[, "1"] else parte[[cfg]][!itr, ] <- pr
       }
-      rm(fit); gc(verbose = FALSE)
-      log_msg("  RF max.depth =", md, "min.node.size =", mns, "pliegue", f)
     }
-    saveRDS(parte, f_parcial)
+    guardar_rds(parte, f_parcial)
     oof <- c(oof, parte)
   }
   list(oof = oof, extra = NULL)
@@ -618,22 +626,26 @@ pred_xgb <- function(fit, X, K) {
   p <- predict(fit, xgb.DMatrix(X))
   if (K == 2) p else if (is.null(dim(p))) matrix(p, ncol = K, byrow = TRUE) else p
 }
-cv_xgb <- function(X, y, K) {
+cv_xgb <- function(X, y, K, nm) {
   oof <- list(); rondas <- list()
   for (eta in c(0.01, 0.1, 0.3)) for (md in c(3, 6, 10)) {
     cfg <- sprintf("learning_rate=%s;max_depth=%d", eta, md)
     oof[[cfg]] <- if (K == 2) numeric(length(y)) else matrix(0, length(y), K)
     for (f in seq_len(N_FOLDS)) {
-      itr <- which(FOLDS != f)
-      ids <- unique(tr_dt$PATIENT_ID[itr]); set.seed(SEMILLA + f)
-      val_ids <- sample(ids, round(0.1 * length(ids)))
-      ival <- itr[tr_dt$PATIENT_ID[itr] %in% val_ids]; ifit <- setdiff(itr, ival)
-      fit <- xgb.train(params = params_xgb(K, eta, md), data = xgb.DMatrix(X[ifit, ], label = y[ifit]),
-                       nrounds = 2000, evals = list(val = xgb.DMatrix(X[ival, ], label = y[ival])),
-                       early_stopping_rounds = 50, verbose = 0)
-      rondas[[cfg]] <- c(rondas[[cfg]], as.integer(xgb.attr(fit, "best_iteration")) + 1L)
-      pr <- pred_xgb(fit, X[FOLDS == f, ], K)
-      if (K == 2) oof[[cfg]][FOLDS == f] <- pr else oof[[cfg]][FOLDS == f, ] <- pr
+      f_pl <- ruta_modelo("cvparcial_", nm, "_XGB_", eta, "_", md, "_pliegue", f)
+      if (file.exists(f_pl)) r <- readRDS(f_pl) else {
+        itr <- which(FOLDS != f)
+        ids <- unique(tr_dt$PATIENT_ID[itr]); set.seed(SEMILLA + f)
+        val_ids <- sample(ids, round(0.1 * length(ids)))
+        ival <- itr[tr_dt$PATIENT_ID[itr] %in% val_ids]; ifit <- setdiff(itr, ival)
+        fit <- xgb.train(params = params_xgb(K, eta, md), data = xgb.DMatrix(X[ifit, ], label = y[ifit]),
+                         nrounds = 2000, evals = list(val = xgb.DMatrix(X[ival, ], label = y[ival])),
+                         early_stopping_rounds = 50, verbose = 0)
+        r <- list(rondas = as.integer(xgb.attr(fit, "best_iteration")) + 1L, pr = pred_xgb(fit, X[FOLDS == f, ], K))
+        guardar_rds(r, f_pl)
+      }
+      rondas[[cfg]] <- c(rondas[[cfg]], r$rondas)
+      if (K == 2) oof[[cfg]][FOLDS == f] <- r$pr else oof[[cfg]][FOLDS == f, ] <- r$pr
     }
     log_msg("  XGB", cfg, "rondas por pliegue:", paste(rondas[[cfg]], collapse = " "))
   }
@@ -723,10 +735,12 @@ if (ETAPA %in% c("modelos", "todo")) {
       log_msg("CV", nm, modelo)
       t0 <- Sys.time()
       res <- switch(modelo, LR = cv_lr(X_tr[, cols], y_tr, K), RF = cv_rf(X_tr[, cols], y_tr, K, nm),
-                    XGB = cv_xgb(X_tr[, cols], y_tr, K))
+                    XGB = cv_xgb(X_tr[, cols], y_tr, K, nm))
       tab <- resumir_cv(res, y_tr, K, modelo)
+      ## minutos: duración de la última ejecución de esta validación cruzada. Si se
+      ## reanudó desde puntos de control, no incluye el tiempo de las tandas anteriores.
       tab[, minutos := round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1)]
-      saveRDS(list(tabla = tab), f_cv)
+      guardar_rds(list(tabla = tab), f_cv)
       rm(res); gc(verbose = FALSE)
     }
     f_fin <- ruta_modelo("final_", nm)
@@ -738,17 +752,22 @@ if (ETAPA %in% c("modelos", "todo")) {
       finales <- list(); eval_te <- list()
       for (i in seq_len(nrow(mejores))) {
         fila <- mejores[i]; modelo <- fila$modelo
-        log_msg("Modelo final", nm, modelo, fila$config)
-        obj <- ajustar(modelo, fila, X_tr[, cols], y_tr, K)
-        P <- predecir(modelo, obj, X_te[, cols], K)
-        m <- metricas(y_te, P, K, fila$umbral)
-        ic <- ic_bootstrap(y_te, P, K, fila$umbral); setnames(ic, paste0(names(ic), "_IC95"))
+        f_m <- ruta_modelo("final_", nm, "_", modelo)
+        if (file.exists(f_m)) { fm <- readRDS(f_m) } else {
+          log_msg("Modelo final", nm, modelo, fila$config)
+          obj <- ajustar(modelo, fila, X_tr[, cols], y_tr, K)
+          P <- predecir(modelo, obj, X_te[, cols], K)
+          m <- metricas(y_te, P, K, fila$umbral)
+          ic <- ic_bootstrap(y_te, P, K, fila$umbral); setnames(ic, paste0(names(ic), "_IC95"))
+          fm <- list(obj = obj, fila = fila, P_te = P, m = m, ic = ic)
+          guardar_rds(fm, f_m)
+        }
         eval_te[[modelo]] <- cbind(data.table(desenlace = nm, modelo = modelo, config = fila$config,
                                               umbral = fila$umbral, F1_cv = fila$F1_media,
-                                              seleccionado = modelo == elegido$modelo), m, ic)
-        finales[[modelo]] <- list(obj = obj, fila = fila, P_te = P)
+                                              seleccionado = modelo == elegido$modelo), fm$m, fm$ic)
+        finales[[modelo]] <- list(obj = fm$obj, fila = fila, P_te = fm$P_te)
       }
-      saveRDS(list(finales = finales, elegido = elegido$modelo, cols = cols, mejores = mejores), f_fin)
+      guardar_rds(list(finales = finales, elegido = elegido$modelo, cols = cols, mejores = mejores), f_fin)
       guardar(rbindlist(eval_te), sprintf("05_prueba_2024_%s.csv", nm))
     }
   }
@@ -883,6 +902,7 @@ if (ETAPA %in% c("shap", "todo")) {
     guardar_fig(g, sprintf("fig05_shap_profiles_%s.png", tolower(nm)), 8, 7)
 
     ## Interacciones: las 5 parejas de variables con mayor |interacción SHAP| media
+    if (!file.exists(file.path(DIR_SALIDA, "tablas", sprintf("09_interacciones_top5_%s.csv", nm)))) {
     i_int <- i_shap[seq_len(min(N_INTER, length(i_shap)))]
     I <- shap_xgb(fit, X_te[i_int, cols], K, clases = de$foco, interacciones = TRUE)[[1]]
     Gc <- G[cols, , drop = FALSE]
@@ -892,6 +912,8 @@ if (ETAPA %in% c("shap", "todo")) {
     pares <- as.data.table(as.table(acum))[as.integer(factor(V1, VARIABLES)) < as.integer(factor(V2, VARIABLES))]
     setnames(pares, c("variable_1", "variable_2", "interaccion_media_abs"))
     guardar(pares[order(-interaccion_media_abs)][1:5], sprintf("09_interacciones_top5_%s.csv", nm))
+    rm(I); gc(verbose = FALSE)
+    }
 
     ## Explicaciones locales: 50 casos (mitad con el desenlace foco y mitad sin él)
     set.seed(SEMILLA)
@@ -910,13 +932,16 @@ if (ETAPA %in% c("shap", "todo")) {
       fila <- fin$finales[[arbol]]$fila; y_tr <- tr_dt[[de$col]]
       i_b <- i_shap[seq_len(min(N_SHAP_BOOT, length(i_shap)))]
       boot <- rbindlist(lapply(seq_len(B_BOOT), function(b) {
+        f_b <- ruta_modelo("boot_", nm, "_replica", b)
+        if (file.exists(f_b)) return(readRDS(f_b))
         set.seed(SEMILLA + b); s <- sample.int(nrow(X_tr), replace = TRUE)
         ob <- ajustar(arbol, fila, X_tr[s, cols], y_tr[s], K)
         sv <- a_variables(shap_xgb(ob$fit, X_te[i_b, cols], K, clases = de$foco)[[1]], cols)
         log_msg("  bootstrap", nm, b)
-        data.table(replica = b, variable = VARIABLES, importancia = colMeans(abs(sv)))[order(-importancia)][, rank := .I]
+        r <- data.table(replica = b, variable = VARIABLES, importancia = colMeans(abs(sv)))[order(-importancia)][, rank := .I]
+        guardar_rds(r, f_b); r
       }))
-      saveRDS(boot, f_boot)
+      guardar_rds(boot, f_boot)
     }
     boot <- readRDS(f_boot)
     est <- boot[, .(frecuencia_top10 = mean(rank <= 10), importancia_media = mean(importancia),
@@ -936,6 +961,9 @@ if (ETAPA %in% c("shap", "todo")) {
       estr_te <- if (v == "AGE") cut(te_dt$AGE, quantile(tr_dt$AGE, 0:3 / 3), include.lowest = TRUE) else te_dt[[v]]
       fila <- fin$finales[[arbol]]$fila
       sub <- rbindlist(lapply(sort(unique(as.character(estr_tr))), function(e) {
+        f_e <- ruta_modelo("estrato_", nm, "_", gsub("[^A-Za-z0-9]+", "_", e))
+        if (file.exists(f_e)) return(readRDS(f_e))
+        r <- (function() {
         itr <- which(as.character(estr_tr) == e); ite <- which(as.character(estr_te) == e)
         conteo <- tabulate(y_tr[itr] + 1L, K)
         if (length(itr) < MIN_ESTRATO || min(conteo) < MIN_CLASE || length(ite) == 0) {
@@ -963,11 +991,14 @@ if (ETAPA %in% c("shap", "todo")) {
         cbind(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
                          min_clase_train = min(conteo), ajustado = TRUE, motivo = "", umbral_estrato = umb),
               m, data.table(top5_shap = paste(names(top), collapse = ", ")))
+        })()
+        guardar_rds(r, f_e); log_msg("  estrato", nm, e); r
       }), fill = TRUE)
       guardar(sub, sprintf("12_submodelos_estratificados_%s.csv", nm))
     }
 
     ## Sensibilidad: entrenamiento sin 2020 y 2021 (pandemia), prueba en 2024
+    if (!file.exists(file.path(DIR_SALIDA, "tablas", sprintf("13_sensibilidad_pandemia_shap_%s.csv", nm)))) {
     i_np <- which(!tr_dt$ANIO %in% c(2020, 2021))
     fila <- fin$finales[[arbol]]$fila
     ob <- ajustar(arbol, fila, X_tr[i_np, cols], tr_dt[[de$col]][i_np], K)
@@ -978,7 +1009,8 @@ if (ETAPA %in% c("shap", "todo")) {
     guardar(cbind(data.table(desenlace = nm, modelo = arbol, n_train = length(i_np)),
                   metricas(te_dt[[de$col]], P, K, fila$umbral)), sprintf("13_sensibilidad_pandemia_metricas_%s.csv", nm))
     guardar(sens, sprintf("13_sensibilidad_pandemia_shap_%s.csv", nm))
-    rm(S, SV, I); gc(verbose = FALSE)
+    }
+    rm(S, SV); gc(verbose = FALSE)
   }
   log_msg("Pipeline terminado")
 }

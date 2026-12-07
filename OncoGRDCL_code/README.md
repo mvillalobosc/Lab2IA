@@ -22,8 +22,9 @@ OncoGRDCL_code/
 ├── README.md
 ├── grd_oncologia.R          pipeline completo: cohorte, modelos, prueba en 2024 y SHAP
 └── Resultados_R/
-    ├── tablas/              tablas de la corrida descrita en Resultados
-    └── modelos/             puntos de control de la validación cruzada ya terminada
+    ├── tablas/              tablas 01 a 13 de la corrida descrita en Resultados
+    ├── figuras/             figuras 01 a 06 de esa corrida
+    └── modelos/             resumen de cada validación cruzada (cv_*.rds)
 ```
 
 `grd_oncologia.R` está dividido en cinco secciones, cada una con su banda de comentario:
@@ -72,17 +73,15 @@ Desde la carpeta del proyecto:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `modelos` (secciones 2 a 4), `shap` (sección 5) o `todo` (por defecto). Cada validación cruzada guarda un punto de control en `Resultados_R/modelos/`, y el Random Forest guarda uno por combinación de hiperparámetros. Si la corrida se corta, al relanzarla el script sigue desde el último punto guardado. Como el repositorio ya trae los puntos de control de mortalidad, una corrida nueva parte por severidad.
+El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `modelos` (secciones 2 a 4), `shap` (sección 5) o `todo` (por defecto). El script guarda puntos de control en `Resultados_R/modelos/` (por pliegue en Random Forest y XGBoost, por modelo final, por réplica bootstrap y por estrato), y si la corrida se corta, al relanzarla sigue desde el último punto guardado. Los `cv_*.rds` del repositorio resumen cada validación cruzada; con ellos, una corrida nueva se salta la validación cruzada y parte por los modelos finales.
 
-Con 2 núcleos, la validación cruzada de mortalidad tardó cerca de 90 minutos, casi todos del Random Forest. Para hacer una prueba rápida de punta a punta, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` usa una submuestra de 4.000 episodios de entrenamiento y 1.500 de prueba.
+Con 2 núcleos, la validación cruzada del Random Forest de mortalidad, que corrió de una vez, tardó 84 minutos; la de regresión logística, 1,8 minutos, y la de XGBoost, 4,4 minutos. Para hacer una prueba rápida de punta a punta, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` usa una submuestra de 4.000 episodios de entrenamiento y 1.500 de prueba.
 
 ---
 
 ### Resultados
 
-Esta sección muestra la corrida del 6 y 7 de diciembre de 2026, con los archivos GRD descargados por Manuel Villalobos Cid. Cada cifra sale de un archivo de `Resultados_R/tablas/`, que se indica en cada tabla.
-
-**Estado de la corrida.** La preparación de la cohorte y los modelos de mortalidad están completos. La validación cruzada de severidad y de consumo, y toda la sección 5 (SHAP, bootstrap, estratos y sensibilidad), corrieron solo en la submuestra de prueba. Faltan en la corrida completa, y por eso no hay figuras ni tablas 07 a 13 en esta carpeta.
+Esta sección muestra la corrida del 6 y 7 de diciembre de 2026, con los archivos GRD descargados por Manuel Villalobos Cid. Cada cifra sale de un archivo de `Resultados_R/tablas/`, que se indica en cada tabla. La validación cruzada de mortalidad corrió con una versión anterior del script que solo difería en cómo guarda los puntos de control; los cálculos son los mismos.
 
 #### Cohorte
 
@@ -118,27 +117,167 @@ Distribución de los desenlaces por año (`02_desenlaces_por_anio.csv`):
 
 Ninguno de los 11 predictores cumple los criterios de proxy en ningún desenlace (0 descartes, `03_chequeo_proxies.csv`). El AUC univariado más alto es 0,792 para mortalidad (`ADMISSION_TYPE`), 0,651 para severidad (`CANCER_GROUP`) y 0,706 para consumo (`CANCER_GROUP`).
 
-#### Mortalidad: validación cruzada
+#### Validación cruzada
 
-Mejor configuración de cada modelo en los cinco pliegues (`04_cv_MORTALIDAD.csv`):
+Mejor configuración de cada modelo en los cinco pliegues (`04_cv_MORTALIDAD.csv`, `04_cv_SEVERIDAD.csv` y `04_cv_CONSUMO.csv`). En severidad y consumo, el F1 es el F1 macro de las clases.
 
-| Modelo | Mejor configuración | F1 medio (DE) | AUC | AUPRC | Brier | Minutos |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Regresión logística | `penalty=l1;C=0.1` | 0,316 (0,007) | 0,858 | 0,230 | 0,0456 | 1,8 |
-| Random Forest | `num.trees=500;max.depth=20;min.node.size=10` | 0,321 (0,009) | 0,862 | 0,234 | 0,0455 | 83,6 |
-| XGBoost | `learning_rate=0.01;max_depth=6` | 0,322 (0,008) | 0,863 | 0,235 | 0,0454 | 4,4 |
+| Desenlace | Modelo | Mejor configuración | F1 medio (DE) | AUC | AUPRC | Brier |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Mortalidad | Regresión logística | `penalty=l1;C=0.1` | 0,316 (0,007) | 0,858 | 0,230 | 0,0456 |
+| Mortalidad | Random Forest | `num.trees=500;max.depth=20;min.node.size=10` | 0,321 (0,009) | 0,862 | 0,234 | 0,0455 |
+| Mortalidad | XGBoost | `learning_rate=0.01;max_depth=6` | 0,322 (0,008) | 0,863 | 0,235 | 0,0454 |
+| Severidad | Regresión logística | `penalty=l1;C=0.1` | 0,517 (0,003) | 0,746 | 0,524 | 0,1497 |
+| Severidad | Random Forest | `num.trees=500;max.depth=None;min.node.size=10` | 0,550 (0,002) | 0,766 | 0,561 | 0,1435 |
+| Severidad | XGBoost | `learning_rate=0.3;max_depth=6` | 0,550 (0,002) | 0,766 | 0,562 | 0,1432 |
+| Consumo | Regresión logística | `penalty=l1;C=1` | 0,544 (0,002) | 0,734 | 0,587 | 0,1846 |
+| Consumo | Random Forest | `num.trees=500;max.depth=None;min.node.size=10` | 0,586 (0,002) | 0,770 | 0,640 | 0,1739 |
+| Consumo | XGBoost | `learning_rate=0.1;max_depth=6` | 0,585 (0,002) | 0,770 | 0,640 | 0,1737 |
 
-#### Mortalidad: prueba en 2024
+En XGBoost, las configuraciones con tasa de aprendizaje 0,01 que en promedio llegaron al tope de 2000 árboles, o quedaron a menos de 10 árboles de él, fueron `learning_rate=0.01;max_depth=6`, `learning_rate=0.01;max_depth=3` en severidad y `learning_rate=0.01;max_depth=6`, `learning_rate=0.01;max_depth=3` en consumo; esas configuraciones podrían mejorar con más árboles, pero ninguna fue la elegida.
 
-Modelos reajustados con todo el entrenamiento (`05_prueba_2024_MORTALIDAD.csv`). El asterisco marca el modelo elegido por la regla de selección de la validación cruzada. La tasa de mortalidad en 2024 es de 5,51 %, y el lift es el AUPRC dividido por esa tasa.
+#### Prueba en 2024
 
-| Modelo | Umbral | F1 (IC 95 %) | AUC (IC 95 %) | AUPRC (IC 95 %) | Lift | Brier |
+Modelos reajustados con todo el entrenamiento (`05_prueba_2024_*.csv`). El asterisco marca el modelo elegido por la regla de selección de la validación cruzada. En mortalidad, el lift es el AUPRC dividido por la tasa de mortalidad de 2024 (5,51 %). En severidad y consumo, la clase se asigna por la mayor probabilidad (argmax), el AUC y el AUPRC son promedios ponderados por la frecuencia de cada clase, y el lift divide ese AUPRC por la suma de los cuadrados de las proporciones de clase, que es el AUPRC ponderado de un clasificador al azar.
+
+| Desenlace | Modelo | Umbral | F1 (IC 95 %) | AUC (IC 95 %) | AUPRC (IC 95 %) | Lift | Brier |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mortalidad | Regresión logística | 0,146 | 0,317 (0,305 a 0,329) | 0,858 (0,853 a 0,864) | 0,230 (0,218 a 0,243) | 4,18 | 0,0460 |
+| Mortalidad | Random Forest | 0,166 | 0,318 (0,306 a 0,329) | 0,863 (0,858 a 0,869) | 0,233 (0,221 a 0,246) | 4,23 | 0,0458 |
+| Mortalidad | XGBoost * | 0,167 | 0,322 (0,310 a 0,334) | 0,866 (0,861 a 0,871) | 0,236 (0,224 a 0,248) | 4,28 | 0,0457 |
+| Severidad | Regresión logística | argmax | 0,520 (0,515 a 0,524) | 0,770 (0,767 a 0,772) | 0,547 (0,543 a 0,551) | 2,08 | 0,1475 |
+| Severidad | Random Forest | argmax | 0,551 (0,546 a 0,554) | 0,784 (0,781 a 0,786) | 0,577 (0,573 a 0,582) | 2,19 | 0,1433 |
+| Severidad | XGBoost * | argmax | 0,554 (0,550 a 0,558) | 0,785 (0,782 a 0,788) | 0,577 (0,573 a 0,582) | 2,19 | 0,1428 |
+| Consumo | Regresión logística | argmax | 0,553 (0,549 a 0,557) | 0,747 (0,743 a 0,750) | 0,605 (0,600 a 0,610) | 1,81 | 0,1813 |
+| Consumo | Random Forest | argmax | 0,586 (0,582 a 0,590) | 0,773 (0,770 a 0,776) | 0,644 (0,639 a 0,648) | 1,92 | 0,1732 |
+| Consumo | XGBoost * | argmax | 0,583 (0,579 a 0,587) | 0,774 (0,771 a 0,778) | 0,646 (0,641 a 0,650) | 1,93 | 0,1727 |
+
+#### Criterios de éxito de la propuesta
+
+Modelo elegido en cada desenlace (`05_criterios_exito_2024.csv`):
+
+| Desenlace | Modelo | F1 > 0,60 | Lift > 3 | AUC > 0,75 | Brier < 0,20 |
+| --- | --- | --- | --- | --- | --- |
+| Mortalidad | XGBoost | 0,322 (no) | 4,28 (sí) | 0,866 (sí) | 0,0457 (sí) |
+| Severidad | XGBoost | 0,554 (no) | 2,19 (no) | 0,785 (sí) | 0,1428 (sí) |
+| Consumo | XGBoost | 0,583 (no) | 1,93 (no) | 0,774 (sí) | 0,1727 (sí) |
+
+Los tres modelos elegidos cumplen el AUC y el Brier, y ninguno llega al F1 de 0,60. El lift sobre 3 se cumple en mortalidad; en severidad y consumo no se cumple, pero con la definición ponderada de arriba el lift máximo posible (un AUPRC de 1) es el inverso de la suma de los cuadrados de las proporciones de clase, que en 2024 vale 3,80 en severidad y 2,99 en consumo, así que en consumo el criterio no se puede alcanzar. El F1 de 0,42 del código original incluía la estadía entre los predictores. En 2024, la diferencia de F1 entre XGBoost y Random Forest es de 0,004, 0,004, -0,003, y la diferencia entre XGBoost y la regresión logística es de 0,005, 0,035, 0,030 (mortalidad, severidad y consumo, en ese orden).
+
+![Desenlaces por año](Resultados_R/figuras/fig01_outcomes_by_year.png)
+
+![F1 por pliegue](Resultados_R/figuras/fig02_cv_f1_by_model.png)
+
+![Calibración de mortalidad en 2024](Resultados_R/figuras/fig03_calibration_mortality_2024.png)
+
+#### Importancia global SHAP
+
+Porcentaje de la media del valor absoluto SHAP de la clase foco (muerte, severidad 3 y tercil alto de consumo) en 5.000 episodios de 2024, con el lugar de cada variable entre paréntesis (`07_shap_importancia_*.csv`). Los valores SHAP están en escala log-odds del modelo XGBoost final.
+
+| Variable | Mortalidad (muerte) | Severidad (severidad 3) | Consumo (tercil alto) |
+| --- | ---: | ---: | ---: |
+| `ADMISSION_TYPE` | 54,4 % (1) | 33,8 % (1) | 17,2 % (2) |
+| `CANCER_GROUP` | 12,3 % (3) | 25,3 % (2) | 53,8 % (1) |
+| `ADMISSION_WARD` | 13,0 % (2) | 16,7 % (3) | 11,3 % (3) |
+| `AGE` | 8,3 % (4) | 6,0 % (5) | 5,1 % (4) |
+| `ADMISSION_SOURCE` | 7,8 % (5) | 7,2 % (4) | 3,1 % (6) |
+| `REGION` | 1,7 % (6) | 4,0 % (6) | 4,9 % (5) |
+| `HEALTH_SERVICE_ZONE` | 1,1 % (7) | 2,1 % (8) | 2,6 % (7) |
+| `SEX` | 0,5 % (9) | 2,8 % (7) | 0,7 % (9) |
+| `INSURANCE` | 0,5 % (8) | 1,7 % (9) | 0,7 % (10) |
+| `FOREIGN` | 0,2 % (10) | 0,3 % (10) | 0,7 % (8) |
+| `INDIGENOUS` | 0,1 % (11) | 0,1 % (11) | 0,0 % (11) |
+
+![SHAP mortalidad](Resultados_R/figuras/fig04_shap_importance_mortalidad.png)
+![SHAP severidad](Resultados_R/figuras/fig04_shap_importance_severidad.png)
+![SHAP consumo](Resultados_R/figuras/fig04_shap_importance_consumo.png)
+
+#### Perfiles
+
+Para las tres variables más importantes de cada desenlace, el nivel con el SHAP medio más alto y el más bajo, entre los niveles con al menos 30 episodios (`08_perfiles_shap_*.csv`). En la edad, los niveles son deciles.
+
+| Desenlace | Variable | Nivel con SHAP medio más alto | Nivel con SHAP medio más bajo |
+| --- | --- | --- | --- |
+| Mortalidad | `ADMISSION_TYPE` | `EMERGENCY`: 0,92 (n = 1.682) | `ELECTIVE`: -1,68 (n = 3.302) |
+| Mortalidad | `ADMISSION_WARD` | `CRITICAL_CARE`: 0,55 (n = 495) | `OBSTETRICS_GYN`: -0,56 (n = 597) |
+| Mortalidad | `CANCER_GROUP` | `C30_C39`: 0,62 (n = 248) | `C50`: -1,05 (n = 666) |
+| Severidad | `ADMISSION_TYPE` | `EMERGENCY`: 0,67 (n = 1.682) | `ELECTIVE`: -0,61 (n = 3.302) |
+| Severidad | `CANCER_GROUP` | `C81_C96`: 0,71 (n = 582) | `C50`: -1,49 (n = 666) |
+| Severidad | `ADMISSION_WARD` | `CRITICAL_CARE`: 0,48 (n = 495) | `SURGICAL`: -0,30 (n = 2.840) |
+| Consumo | `CANCER_GROUP` | `C40_C41`: 0,51 (n = 42) | `C50`: -1,78 (n = 666) |
+| Consumo | `ADMISSION_TYPE` | `EMERGENCY`: 0,27 (n = 1.682) | `ELECTIVE`: -0,18 (n = 3.302) |
+| Consumo | `ADMISSION_WARD` | `CRITICAL_CARE`: 0,42 (n = 495) | `ONCOLOGY`: -0,21 (n = 167) |
+
+#### Interacciones
+
+Las cinco parejas de variables con mayor interacción SHAP media absoluta en 1.000 episodios de 2024 (`09_interacciones_top5_*.csv`). Las explicaciones de 50 casos individuales por desenlace están en `10_casos_locales_*.csv`.
+
+| Desenlace | Pareja de variables | Interacción media absoluta |
+| --- | --- | ---: |
+| Mortalidad | `ADMISSION_TYPE` × `CANCER_GROUP` | 0,2871 |
+| Mortalidad | `ADMISSION_SOURCE` × `CANCER_GROUP` | 0,1170 |
+| Mortalidad | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0,1157 |
+| Mortalidad | `ADMISSION_WARD` × `CANCER_GROUP` | 0,0941 |
+| Mortalidad | `AGE` × `CANCER_GROUP` | 0,0875 |
+| Severidad | `ADMISSION_TYPE` × `CANCER_GROUP` | 0,1793 |
+| Severidad | `ADMISSION_WARD` × `CANCER_GROUP` | 0,1012 |
+| Severidad | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0,0759 |
+| Severidad | `AGE` × `CANCER_GROUP` | 0,0747 |
+| Severidad | `ADMISSION_SOURCE` × `CANCER_GROUP` | 0,0641 |
+| Consumo | `ADMISSION_WARD` × `CANCER_GROUP` | 0,1085 |
+| Consumo | `ADMISSION_TYPE` × `CANCER_GROUP` | 0,0968 |
+| Consumo | `AGE` × `CANCER_GROUP` | 0,0754 |
+| Consumo | `REGION` × `CANCER_GROUP` | 0,0580 |
+| Consumo | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0,0511 |
+
+#### Estabilidad
+
+Con 20 réplicas bootstrap del entrenamiento, una variable es robusta si queda entre las 10 más importantes en al menos el 90 % de las réplicas y el coeficiente de variación de su importancia es menor a 0,20 (`11_estabilidad_bootstrap_*.csv`).
+
+| Desenlace | Variables robustas | Variables no robustas (frecuencia en el top 10; CV) |
+| --- | ---: | --- |
+| Mortalidad | 8 de 11 | `SEX` (100 %; 0,46), `FOREIGN` (100 %; 0,31), `INDIGENOUS` (0 %; 0,57) |
+| Severidad | 8 de 11 | `SEX` (100 %; 0,20), `FOREIGN` (90 %; 0,23), `INDIGENOUS` (10 %; 0,37) |
+| Consumo | 8 de 11 | `FOREIGN` (100 %; 0,20), `SEX` (100 %; 0,32), `INDIGENOUS` (0 %; 0,43) |
+
+#### Submodelos por estrato
+
+La variable dominante supera el 30 % de la importancia en los tres desenlaces: `ADMISSION_TYPE` en mortalidad y severidad, y `CANCER_GROUP` en consumo. El script ajusta un submodelo por cada nivel de esa variable con al menos 200 episodios de entrenamiento y 20 por clase (`12_submodelos_estratificados_*.csv`). Quedaron sin submodelo `OBSTETRIC` en mortalidad (247 episodios, 5 en la clase menos frecuente); `UNKNOWN` en mortalidad (10 episodios, 2 en la clase menos frecuente); `OBSTETRIC` en severidad (247 episodios, 1 en la clase menos frecuente); `UNKNOWN` en severidad (10 episodios, 0 en la clase menos frecuente); `C97` en consumo (73 episodios, 19 en la clase menos frecuente).
+
+| Desenlace | Estrato | Episodios de entrenamiento | Episodios 2024 | F1 | AUC | Brier | Cinco variables con mayor SHAP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Mortalidad | `ADMISSION_TYPE` = `ELECTIVE` | 142.715 | 36.667 | 0,102 | 0,812 | 0,0088 | CANCER_GROUP, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
+| Mortalidad | `ADMISSION_TYPE` = `EMERGENCY` | 74.006 | 18.325 | 0,333 | 0,671 | 0,1198 | ADMISSION_WARD, AGE, CANCER_GROUP, REGION, ADMISSION_SOURCE |
+| Mortalidad | `ADMISSION_TYPE` = `OBSTETRIC` | 247 | 108 | sin submodelo | | | |
+| Mortalidad | `ADMISSION_TYPE` = `UNKNOWN` | 10 | 8 | sin submodelo | | | |
+| Severidad | `ADMISSION_TYPE` = `ELECTIVE` | 142.715 | 36.667 | 0,491 | 0,763 | 0,1454 | CANCER_GROUP, ADMISSION_WARD, AGE, REGION, SEX |
+| Severidad | `ADMISSION_TYPE` = `EMERGENCY` | 74.006 | 18.325 | 0,336 | 0,670 | 0,1385 | ADMISSION_WARD, CANCER_GROUP, AGE, HEALTH_SERVICE_ZONE, ADMISSION_SOURCE |
+| Severidad | `ADMISSION_TYPE` = `OBSTETRIC` | 247 | 108 | sin submodelo | | | |
+| Severidad | `ADMISSION_TYPE` = `UNKNOWN` | 10 | 8 | sin submodelo | | | |
+| Consumo | `CANCER_GROUP` = `C00_C14` | 2.904 | 815 | 0,398 | 0,621 | 0,2050 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, SEX |
+| Consumo | `CANCER_GROUP` = `C15_C26` | 60.106 | 15.239 | 0,385 | 0,646 | 0,1984 | ADMISSION_TYPE, ADMISSION_WARD, REGION, AGE, HEALTH_SERVICE_ZONE |
+| Consumo | `CANCER_GROUP` = `C30_C39` | 10.472 | 2.599 | 0,380 | 0,635 | 0,1698 | ADMISSION_TYPE, AGE, ADMISSION_WARD, ADMISSION_SOURCE, HEALTH_SERVICE_ZONE |
+| Consumo | `CANCER_GROUP` = `C40_C41` | 1.854 | 501 | 0,407 | 0,603 | 0,2268 | AGE, ADMISSION_WARD, ADMISSION_TYPE, REGION, INSURANCE |
+| Consumo | `CANCER_GROUP` = `C43_C44` | 7.746 | 1.801 | 0,383 | 0,603 | 0,1800 | AGE, REGION, HEALTH_SERVICE_ZONE, SEX, INSURANCE |
+| Consumo | `CANCER_GROUP` = `C45_C49` | 2.343 | 692 | 0,408 | 0,594 | 0,2149 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, ADMISSION_SOURCE |
+| Consumo | `CANCER_GROUP` = `C50` | 31.336 | 7.543 | 0,358 | 0,700 | 0,1145 | ADMISSION_WARD, AGE, REGION, HEALTH_SERVICE_ZONE, INSURANCE |
+| Consumo | `CANCER_GROUP` = `C51_C58` | 18.293 | 4.798 | 0,365 | 0,647 | 0,1885 | ADMISSION_WARD, AGE, REGION, HEALTH_SERVICE_ZONE, ADMISSION_SOURCE |
+| Consumo | `CANCER_GROUP` = `C60_C63` | 12.113 | 3.103 | 0,475 | 0,734 | 0,1663 | AGE, REGION, ADMISSION_TYPE, ADMISSION_WARD, ADMISSION_SOURCE |
+| Consumo | `CANCER_GROUP` = `C64_C68` | 15.992 | 4.303 | 0,420 | 0,647 | 0,1972 | AGE, ADMISSION_WARD, REGION, ADMISSION_TYPE, ADMISSION_SOURCE |
+| Consumo | `CANCER_GROUP` = `C69_C72` | 5.587 | 1.166 | 0,473 | 0,700 | 0,1894 | AGE, ADMISSION_WARD, ADMISSION_SOURCE, REGION, ADMISSION_TYPE |
+| Consumo | `CANCER_GROUP` = `C73_C75` | 8.754 | 2.253 | 0,375 | 0,644 | 0,1954 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, SEX |
+| Consumo | `CANCER_GROUP` = `C76_C80` | 14.718 | 3.895 | 0,360 | 0,587 | 0,2027 | ADMISSION_WARD, AGE, ADMISSION_TYPE, REGION, ADMISSION_SOURCE |
+| Consumo | `CANCER_GROUP` = `C81_C96` | 24.687 | 6.380 | 0,504 | 0,711 | 0,1554 | ADMISSION_TYPE, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
+| Consumo | `CANCER_GROUP` = `C97` | 73 | 20 | sin submodelo | | | |
+
+#### Sensibilidad sin pandemia
+
+El modelo elegido, reentrenado sin 2020 ni 2021 y evaluado en 2024 (`13_sensibilidad_pandemia_metricas_*.csv`). La importancia SHAP de esa versión está en `13_sensibilidad_pandemia_shap_*.csv`.
+
+| Desenlace | Episodios de entrenamiento | F1 | AUC | AUPRC | Brier | F1 del modelo principal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Regresión logística | 0,146 | 0,317 (0,305 a 0,329) | 0,858 (0,853 a 0,864) | 0,230 (0,218 a 0,243) | 4,18 | 0,0460 |
-| Random Forest | 0,166 | 0,318 (0,306 a 0,329) | 0,863 (0,858 a 0,869) | 0,233 (0,221 a 0,246) | 4,23 | 0,0458 |
-| XGBoost * | 0,167 | 0,322 (0,310 a 0,334) | 0,866 (0,861 a 0,871) | 0,236 (0,224 a 0,248) | 4,28 | 0,0457 |
-
-Frente a los criterios de éxito de la propuesta, el modelo elegido cumple el AUC sobre 0,75 (sí), el lift sobre 3 (sí) y el Brier bajo 0,20 (sí), pero no el F1 sobre 0,60 (no). El F1 de 0,42 del código original incluía la estadía entre los predictores. Los tres modelos quedan muy cerca: con datos de ingreso, los modelos no lineales mejoran poco a la regresión logística.
+| Mortalidad | 142.850 | 0,322 | 0,866 | 0,232 | 0,0458 | 0,322 |
+| Severidad | 142.850 | 0,559 | 0,786 | 0,580 | 0,1417 | 0,554 |
+| Consumo | 142.850 | 0,589 | 0,775 | 0,645 | 0,1726 | 0,583 |
 
 ---
 
@@ -170,8 +309,9 @@ OncoGRDCL_code/
 ├── README.md
 ├── grd_oncologia.R          full pipeline: cohort, models, 2024 test and SHAP
 └── Resultados_R/
-    ├── tablas/              tables of the run described in Results
-    └── modelos/             checkpoints of the cross-validation already finished
+    ├── tablas/              tables 01 to 13 of the run described in Results
+    ├── figuras/             figures 01 to 06 of that run
+    └── modelos/             summary of each cross-validation (cv_*.rds)
 ```
 
 `grd_oncologia.R` has five sections, each with its own comment band:
@@ -220,17 +360,15 @@ From the project folder:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-The optional third argument runs a single stage: `preparacion` (section 1), `modelos` (sections 2 to 4), `shap` (section 5) or `todo` (default). Each cross-validation saves a checkpoint in `Resultados_R/modelos/`, and the random forest saves one per hyperparameter combination. If a run stops, running it again continues from the last saved checkpoint. Since the repository already includes the mortality checkpoints, a new run starts with severity.
+The optional third argument runs a single stage: `preparacion` (section 1), `modelos` (sections 2 to 4), `shap` (section 5) or `todo` (default). The script saves checkpoints in `Resultados_R/modelos/` (per fold in the random forest and XGBoost, per final model, per bootstrap replicate and per stratum), and if a run stops, running it again continues from the last saved checkpoint. The `cv_*.rds` files in the repository summarise each cross-validation; with them, a new run skips the cross-validation and starts with the final models.
 
-With 2 cores, the mortality cross-validation took about 90 minutes, almost all of it in the random forest. For a quick end-to-end test, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` uses a subsample of 4,000 training and 1,500 test episodes.
+With 2 cores, the random forest cross-validation for mortality, which ran without interruption, took 84 minutes; logistic regression took 1.8 minutes and XGBoost 4.4 minutes. For a quick end-to-end test, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` uses a subsample of 4,000 training and 1,500 test episodes.
 
 ---
 
 ### Results
 
-This section reports the run of 6 and 7 December 2026, with the DRG files downloaded by Manuel Villalobos Cid. Every figure comes from a file in `Resultados_R/tablas/`, named in each table.
-
-**Run status.** Cohort preparation and the mortality models are complete. The severity and resource-use cross-validation, and all of section 5 (SHAP, bootstrap, strata and sensitivity), ran only on the test subsample. They are still missing from the full run, so this folder has no figures and no tables 07 to 13.
+This section reports the run of 6 and 7 December 2026, with the DRG files downloaded by Manuel Villalobos Cid. Every figure comes from a file in `Resultados_R/tablas/`, named in each table. The mortality cross-validation ran with an earlier version of the script that differed only in how it saves checkpoints; the computations are the same.
 
 #### Cohort
 
@@ -252,41 +390,181 @@ Outcome distribution by year (`02_desenlaces_por_anio.csv`):
 
 | Outcome | Class | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mortality | 0 | 94.0 % | 94.3 % | 94.8 % | 94.9 % | 94.7 % | 94.5 % |
-| Mortality | 1 | 6.0 % | 5.7 % | 5.2 % | 5.1 % | 5.3 % | 5.5 % |
-| Severity | 0 | 12.4 % | 7.9 % | 11.7 % | 14.1 % | 15.9 % | 16.0 % |
-| Severity | 1 | 38.0 % | 37.2 % | 35.4 % | 32.7 % | 29.2 % | 28.6 % |
-| Severity | 2 | 30.6 % | 32.5 % | 31.5 % | 30.8 % | 32.0 % | 31.2 % |
-| Severity | 3 | 19.1 % | 22.4 % | 21.4 % | 22.4 % | 22.9 % | 24.2 % |
-| Resource use | 0 | 37.4 % | 31.6 % | 31.9 % | 33.1 % | 33.5 % | 33.6 % |
-| Resource use | 1 | 32.9 % | 34.2 % | 34.0 % | 33.3 % | 32.5 % | 30.9 % |
-| Resource use | 2 | 29.8 % | 34.2 % | 34.0 % | 33.6 % | 34.1 % | 35.5 % |
+| Mortality | 0 | 94.0% | 94.3% | 94.8% | 94.9% | 94.7% | 94.5% |
+| Mortality | 1 | 6.0% | 5.7% | 5.2% | 5.1% | 5.3% | 5.5% |
+| Severity | 0 | 12.4% | 7.9% | 11.7% | 14.1% | 15.9% | 16.0% |
+| Severity | 1 | 38.0% | 37.2% | 35.4% | 32.7% | 29.2% | 28.6% |
+| Severity | 2 | 30.6% | 32.5% | 31.5% | 30.8% | 32.0% | 31.2% |
+| Severity | 3 | 19.1% | 22.4% | 21.4% | 22.4% | 22.9% | 24.2% |
+| Resource use | 0 | 37.4% | 31.6% | 31.9% | 33.1% | 33.5% | 33.6% |
+| Resource use | 1 | 32.9% | 34.2% | 34.0% | 33.3% | 32.5% | 30.9% |
+| Resource use | 2 | 29.8% | 34.2% | 34.0% | 33.6% | 34.1% | 35.5% |
 
 #### Proxy variables
 
 None of the 11 predictors meets the proxy criteria for any outcome (0 predictors dropped, `03_chequeo_proxies.csv`). The highest univariate AUC is 0.792 for mortality (`ADMISSION_TYPE`), 0.651 for severity (`CANCER_GROUP`) and 0.706 for resource use (`CANCER_GROUP`).
 
-#### Mortality: cross-validation
+#### Cross-validation
 
-Best configuration of each model over the five folds (`04_cv_MORTALIDAD.csv`):
+Best configuration of each model over the five folds (`04_cv_MORTALIDAD.csv`, `04_cv_SEVERIDAD.csv` and `04_cv_CONSUMO.csv`). For severity and resource use, F1 is the macro F1 over the classes.
 
-| Model | Best configuration | Mean F1 (SD) | AUC | AUPRC | Brier | Minutes |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Logistic regression | `penalty=l1;C=0.1` | 0.316 (0.007) | 0.858 | 0.230 | 0.0456 | 1.8 |
-| Random forest | `num.trees=500;max.depth=20;min.node.size=10` | 0.321 (0.009) | 0.862 | 0.234 | 0.0455 | 83.6 |
-| XGBoost | `learning_rate=0.01;max_depth=6` | 0.322 (0.008) | 0.863 | 0.235 | 0.0454 | 4.4 |
+| Outcome | Model | Best configuration | Mean F1 (SD) | AUC | AUPRC | Brier |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Mortality | Logistic regression | `penalty=l1;C=0.1` | 0.316 (0.007) | 0.858 | 0.230 | 0.0456 |
+| Mortality | Random forest | `num.trees=500;max.depth=20;min.node.size=10` | 0.321 (0.009) | 0.862 | 0.234 | 0.0455 |
+| Mortality | XGBoost | `learning_rate=0.01;max_depth=6` | 0.322 (0.008) | 0.863 | 0.235 | 0.0454 |
+| Severity | Logistic regression | `penalty=l1;C=0.1` | 0.517 (0.003) | 0.746 | 0.524 | 0.1497 |
+| Severity | Random forest | `num.trees=500;max.depth=None;min.node.size=10` | 0.550 (0.002) | 0.766 | 0.561 | 0.1435 |
+| Severity | XGBoost | `learning_rate=0.3;max_depth=6` | 0.550 (0.002) | 0.766 | 0.562 | 0.1432 |
+| Resource use | Logistic regression | `penalty=l1;C=1` | 0.544 (0.002) | 0.734 | 0.587 | 0.1846 |
+| Resource use | Random forest | `num.trees=500;max.depth=None;min.node.size=10` | 0.586 (0.002) | 0.770 | 0.640 | 0.1739 |
+| Resource use | XGBoost | `learning_rate=0.1;max_depth=6` | 0.585 (0.002) | 0.770 | 0.640 | 0.1737 |
 
-#### Mortality: 2024 test
+In XGBoost, the configurations with learning rate 0.01 that on average reached the cap of 2000 trees, or stayed less than 10 trees below it, were `learning_rate=0.01;max_depth=6`, `learning_rate=0.01;max_depth=3` for severity and `learning_rate=0.01;max_depth=6`, `learning_rate=0.01;max_depth=3` for resource use; these configurations could improve with more trees, but none of them was selected.
 
-Models refitted on the full training set (`05_prueba_2024_MORTALIDAD.csv`). The asterisk marks the model chosen by the cross-validation selection rule. The 2024 mortality rate is 5.51%, and the lift is the AUPRC divided by that rate.
+#### 2024 test
 
-| Model | Threshold | F1 (95% CI) | AUC (95% CI) | AUPRC (95% CI) | Lift | Brier |
+Models refitted on the full training set (`05_prueba_2024_*.csv`). The asterisk marks the model chosen by the cross-validation selection rule. For mortality, the lift is the AUPRC divided by the 2024 mortality rate (5.51%). For severity and resource use, the class is assigned by the highest probability (argmax), AUC and AUPRC are averages weighted by class frequency, and the lift divides that AUPRC by the sum of the squared class proportions, which is the weighted AUPRC of a random classifier.
+
+| Outcome | Model | Threshold | F1 (95% CI) | AUC (95% CI) | AUPRC (95% CI) | Lift | Brier |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mortality | Logistic regression | 0.146 | 0.317 (0.305 to 0.329) | 0.858 (0.853 to 0.864) | 0.230 (0.218 to 0.243) | 4.18 | 0.0460 |
+| Mortality | Random forest | 0.166 | 0.318 (0.306 to 0.329) | 0.863 (0.858 to 0.869) | 0.233 (0.221 to 0.246) | 4.23 | 0.0458 |
+| Mortality | XGBoost * | 0.167 | 0.322 (0.310 to 0.334) | 0.866 (0.861 to 0.871) | 0.236 (0.224 to 0.248) | 4.28 | 0.0457 |
+| Severity | Logistic regression | argmax | 0.520 (0.515 to 0.524) | 0.770 (0.767 to 0.772) | 0.547 (0.543 to 0.551) | 2.08 | 0.1475 |
+| Severity | Random forest | argmax | 0.551 (0.546 to 0.554) | 0.784 (0.781 to 0.786) | 0.577 (0.573 to 0.582) | 2.19 | 0.1433 |
+| Severity | XGBoost * | argmax | 0.554 (0.550 to 0.558) | 0.785 (0.782 to 0.788) | 0.577 (0.573 to 0.582) | 2.19 | 0.1428 |
+| Resource use | Logistic regression | argmax | 0.553 (0.549 to 0.557) | 0.747 (0.743 to 0.750) | 0.605 (0.600 to 0.610) | 1.81 | 0.1813 |
+| Resource use | Random forest | argmax | 0.586 (0.582 to 0.590) | 0.773 (0.770 to 0.776) | 0.644 (0.639 to 0.648) | 1.92 | 0.1732 |
+| Resource use | XGBoost * | argmax | 0.583 (0.579 to 0.587) | 0.774 (0.771 to 0.778) | 0.646 (0.641 to 0.650) | 1.93 | 0.1727 |
+
+#### Success criteria of the proposal
+
+Chosen model for each outcome (`05_criterios_exito_2024.csv`):
+
+| Outcome | Model | F1 > 0.60 | Lift > 3 | AUC > 0.75 | Brier < 0.20 |
+| --- | --- | --- | --- | --- | --- |
+| Mortality | XGBoost | 0.322 (no) | 4.28 (yes) | 0.866 (yes) | 0.0457 (yes) |
+| Severity | XGBoost | 0.554 (no) | 2.19 (no) | 0.785 (yes) | 0.1428 (yes) |
+| Resource use | XGBoost | 0.583 (no) | 1.93 (no) | 0.774 (yes) | 0.1727 (yes) |
+
+The three chosen models meet the AUC and Brier criteria, and none reaches an F1 of 0.60. The lift above 3 is met for mortality; it is not met for severity and resource use, but with the weighted definition above the highest possible lift (an AUPRC of 1) is the inverse of the sum of the squared class proportions, which on 2024 is 3.80 for severity and 2.99 for resource use, so for resource use the criterion cannot be reached. The F1 of 0.42 of the original code included length of stay among the predictors. On 2024, the F1 difference between XGBoost and random forest is 0.004, 0.004, -0.003, and the difference between XGBoost and logistic regression is 0.005, 0.035, 0.030 (mortality, severity and resource use, in that order).
+
+![Outcomes by year](Resultados_R/figuras/fig01_outcomes_by_year.png)
+
+![F1 by fold](Resultados_R/figuras/fig02_cv_f1_by_model.png)
+
+![Mortality calibration in 2024](Resultados_R/figuras/fig03_calibration_mortality_2024.png)
+
+#### Global SHAP importance
+
+Share of the mean absolute SHAP value of the focus class (death, severity 3 and top resource-use tercile) on 5,000 episodes from 2024, with the rank of each variable in brackets (`07_shap_importancia_*.csv`). SHAP values are on the log-odds scale of the final XGBoost model.
+
+| Variable | Mortality (death) | Severity (severity 3) | Resource use (top tercile) |
+| --- | ---: | ---: | ---: |
+| `ADMISSION_TYPE` | 54.4% (1) | 33.8% (1) | 17.2% (2) |
+| `CANCER_GROUP` | 12.3% (3) | 25.3% (2) | 53.8% (1) |
+| `ADMISSION_WARD` | 13.0% (2) | 16.7% (3) | 11.3% (3) |
+| `AGE` | 8.3% (4) | 6.0% (5) | 5.1% (4) |
+| `ADMISSION_SOURCE` | 7.8% (5) | 7.2% (4) | 3.1% (6) |
+| `REGION` | 1.7% (6) | 4.0% (6) | 4.9% (5) |
+| `HEALTH_SERVICE_ZONE` | 1.1% (7) | 2.1% (8) | 2.6% (7) |
+| `SEX` | 0.5% (9) | 2.8% (7) | 0.7% (9) |
+| `INSURANCE` | 0.5% (8) | 1.7% (9) | 0.7% (10) |
+| `FOREIGN` | 0.2% (10) | 0.3% (10) | 0.7% (8) |
+| `INDIGENOUS` | 0.1% (11) | 0.1% (11) | 0.0% (11) |
+
+![SHAP mortalidad](Resultados_R/figuras/fig04_shap_importance_mortalidad.png)
+![SHAP severidad](Resultados_R/figuras/fig04_shap_importance_severidad.png)
+![SHAP consumo](Resultados_R/figuras/fig04_shap_importance_consumo.png)
+
+#### Profiles
+
+For the three most important variables of each outcome, the level with the highest and the lowest mean SHAP value, among levels with at least 30 episodes (`08_perfiles_shap_*.csv`). For age, the levels are deciles.
+
+| Outcome | Variable | Level with highest mean SHAP | Level with lowest mean SHAP |
+| --- | --- | --- | --- |
+| Mortality | `ADMISSION_TYPE` | `EMERGENCY`: 0.92 (n = 1,682) | `ELECTIVE`: -1.68 (n = 3,302) |
+| Mortality | `ADMISSION_WARD` | `CRITICAL_CARE`: 0.55 (n = 495) | `OBSTETRICS_GYN`: -0.56 (n = 597) |
+| Mortality | `CANCER_GROUP` | `C30_C39`: 0.62 (n = 248) | `C50`: -1.05 (n = 666) |
+| Severity | `ADMISSION_TYPE` | `EMERGENCY`: 0.67 (n = 1,682) | `ELECTIVE`: -0.61 (n = 3,302) |
+| Severity | `CANCER_GROUP` | `C81_C96`: 0.71 (n = 582) | `C50`: -1.49 (n = 666) |
+| Severity | `ADMISSION_WARD` | `CRITICAL_CARE`: 0.48 (n = 495) | `SURGICAL`: -0.30 (n = 2,840) |
+| Resource use | `CANCER_GROUP` | `C40_C41`: 0.51 (n = 42) | `C50`: -1.78 (n = 666) |
+| Resource use | `ADMISSION_TYPE` | `EMERGENCY`: 0.27 (n = 1,682) | `ELECTIVE`: -0.18 (n = 3,302) |
+| Resource use | `ADMISSION_WARD` | `CRITICAL_CARE`: 0.42 (n = 495) | `ONCOLOGY`: -0.21 (n = 167) |
+
+#### Interactions
+
+The five variable pairs with the highest mean absolute SHAP interaction on 1,000 episodes from 2024 (`09_interacciones_top5_*.csv`). The explanations of 50 individual cases per outcome are in `10_casos_locales_*.csv`.
+
+| Outcome | Variable pair | Mean absolute interaction |
+| --- | --- | ---: |
+| Mortality | `ADMISSION_TYPE` × `CANCER_GROUP` | 0.2871 |
+| Mortality | `ADMISSION_SOURCE` × `CANCER_GROUP` | 0.1170 |
+| Mortality | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0.1157 |
+| Mortality | `ADMISSION_WARD` × `CANCER_GROUP` | 0.0941 |
+| Mortality | `AGE` × `CANCER_GROUP` | 0.0875 |
+| Severity | `ADMISSION_TYPE` × `CANCER_GROUP` | 0.1793 |
+| Severity | `ADMISSION_WARD` × `CANCER_GROUP` | 0.1012 |
+| Severity | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0.0759 |
+| Severity | `AGE` × `CANCER_GROUP` | 0.0747 |
+| Severity | `ADMISSION_SOURCE` × `CANCER_GROUP` | 0.0641 |
+| Resource use | `ADMISSION_WARD` × `CANCER_GROUP` | 0.1085 |
+| Resource use | `ADMISSION_TYPE` × `CANCER_GROUP` | 0.0968 |
+| Resource use | `AGE` × `CANCER_GROUP` | 0.0754 |
+| Resource use | `REGION` × `CANCER_GROUP` | 0.0580 |
+| Resource use | `ADMISSION_TYPE` × `ADMISSION_WARD` | 0.0511 |
+
+#### Stability
+
+Over 20 bootstrap replicates of the training set, a variable is robust if it ranks among the 10 most important in at least 90% of the replicates and the coefficient of variation of its importance is below 0.20 (`11_estabilidad_bootstrap_*.csv`).
+
+| Outcome | Robust variables | Non-robust variables (top-10 frequency; CV) |
+| --- | ---: | --- |
+| Mortality | 8 of 11 | `SEX` (100%; 0.46), `FOREIGN` (100%; 0.31), `INDIGENOUS` (0%; 0.57) |
+| Severity | 8 of 11 | `SEX` (100%; 0.20), `FOREIGN` (90%; 0.23), `INDIGENOUS` (10%; 0.37) |
+| Resource use | 8 of 11 | `FOREIGN` (100%; 0.20), `SEX` (100%; 0.32), `INDIGENOUS` (0%; 0.43) |
+
+#### Stratified submodels
+
+The dominant variable holds more than 30% of the importance for the three outcomes: `ADMISSION_TYPE` for mortality and severity, and `CANCER_GROUP` for resource use. The script fits one submodel for each level of that variable with at least 200 training episodes and 20 per class (`12_submodelos_estratificados_*.csv`). No submodel was fitted for `OBSTETRIC` in mortality (247 episodes, 5 in the least frequent class); `UNKNOWN` in mortality (10 episodes, 2 in the least frequent class); `OBSTETRIC` in severity (247 episodes, 1 in the least frequent class); `UNKNOWN` in severity (10 episodes, 0 in the least frequent class); `C97` in resource use (73 episodes, 19 in the least frequent class).
+
+| Outcome | Stratum | Training episodes | 2024 episodes | F1 | AUC | Brier | Five variables with highest SHAP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Mortality | `ADMISSION_TYPE` = `ELECTIVE` | 142,715 | 36,667 | 0.102 | 0.812 | 0.0088 | CANCER_GROUP, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
+| Mortality | `ADMISSION_TYPE` = `EMERGENCY` | 74,006 | 18,325 | 0.333 | 0.671 | 0.1198 | ADMISSION_WARD, AGE, CANCER_GROUP, REGION, ADMISSION_SOURCE |
+| Mortality | `ADMISSION_TYPE` = `OBSTETRIC` | 247 | 108 | no submodel | | | |
+| Mortality | `ADMISSION_TYPE` = `UNKNOWN` | 10 | 8 | no submodel | | | |
+| Severity | `ADMISSION_TYPE` = `ELECTIVE` | 142,715 | 36,667 | 0.491 | 0.763 | 0.1454 | CANCER_GROUP, ADMISSION_WARD, AGE, REGION, SEX |
+| Severity | `ADMISSION_TYPE` = `EMERGENCY` | 74,006 | 18,325 | 0.336 | 0.670 | 0.1385 | ADMISSION_WARD, CANCER_GROUP, AGE, HEALTH_SERVICE_ZONE, ADMISSION_SOURCE |
+| Severity | `ADMISSION_TYPE` = `OBSTETRIC` | 247 | 108 | no submodel | | | |
+| Severity | `ADMISSION_TYPE` = `UNKNOWN` | 10 | 8 | no submodel | | | |
+| Resource use | `CANCER_GROUP` = `C00_C14` | 2,904 | 815 | 0.398 | 0.621 | 0.2050 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, SEX |
+| Resource use | `CANCER_GROUP` = `C15_C26` | 60,106 | 15,239 | 0.385 | 0.646 | 0.1984 | ADMISSION_TYPE, ADMISSION_WARD, REGION, AGE, HEALTH_SERVICE_ZONE |
+| Resource use | `CANCER_GROUP` = `C30_C39` | 10,472 | 2,599 | 0.380 | 0.635 | 0.1698 | ADMISSION_TYPE, AGE, ADMISSION_WARD, ADMISSION_SOURCE, HEALTH_SERVICE_ZONE |
+| Resource use | `CANCER_GROUP` = `C40_C41` | 1,854 | 501 | 0.407 | 0.603 | 0.2268 | AGE, ADMISSION_WARD, ADMISSION_TYPE, REGION, INSURANCE |
+| Resource use | `CANCER_GROUP` = `C43_C44` | 7,746 | 1,801 | 0.383 | 0.603 | 0.1800 | AGE, REGION, HEALTH_SERVICE_ZONE, SEX, INSURANCE |
+| Resource use | `CANCER_GROUP` = `C45_C49` | 2,343 | 692 | 0.408 | 0.594 | 0.2149 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, ADMISSION_SOURCE |
+| Resource use | `CANCER_GROUP` = `C50` | 31,336 | 7,543 | 0.358 | 0.700 | 0.1145 | ADMISSION_WARD, AGE, REGION, HEALTH_SERVICE_ZONE, INSURANCE |
+| Resource use | `CANCER_GROUP` = `C51_C58` | 18,293 | 4,798 | 0.365 | 0.647 | 0.1885 | ADMISSION_WARD, AGE, REGION, HEALTH_SERVICE_ZONE, ADMISSION_SOURCE |
+| Resource use | `CANCER_GROUP` = `C60_C63` | 12,113 | 3,103 | 0.475 | 0.734 | 0.1663 | AGE, REGION, ADMISSION_TYPE, ADMISSION_WARD, ADMISSION_SOURCE |
+| Resource use | `CANCER_GROUP` = `C64_C68` | 15,992 | 4,303 | 0.420 | 0.647 | 0.1972 | AGE, ADMISSION_WARD, REGION, ADMISSION_TYPE, ADMISSION_SOURCE |
+| Resource use | `CANCER_GROUP` = `C69_C72` | 5,587 | 1,166 | 0.473 | 0.700 | 0.1894 | AGE, ADMISSION_WARD, ADMISSION_SOURCE, REGION, ADMISSION_TYPE |
+| Resource use | `CANCER_GROUP` = `C73_C75` | 8,754 | 2,253 | 0.375 | 0.644 | 0.1954 | AGE, ADMISSION_TYPE, ADMISSION_WARD, REGION, SEX |
+| Resource use | `CANCER_GROUP` = `C76_C80` | 14,718 | 3,895 | 0.360 | 0.587 | 0.2027 | ADMISSION_WARD, AGE, ADMISSION_TYPE, REGION, ADMISSION_SOURCE |
+| Resource use | `CANCER_GROUP` = `C81_C96` | 24,687 | 6,380 | 0.504 | 0.711 | 0.1554 | ADMISSION_TYPE, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
+| Resource use | `CANCER_GROUP` = `C97` | 73 | 20 | no submodel | | | |
+
+#### Sensitivity without the pandemic years
+
+The chosen model, retrained without 2020 and 2021 and evaluated on 2024 (`13_sensibilidad_pandemia_metricas_*.csv`). The SHAP importance of that version is in `13_sensibilidad_pandemia_shap_*.csv`.
+
+| Outcome | Training episodes | F1 | AUC | AUPRC | Brier | F1 of the main model |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Logistic regression | 0.146 | 0.317 (0.305 to 0.329) | 0.858 (0.853 to 0.864) | 0.230 (0.218 to 0.243) | 4.18 | 0.0460 |
-| Random forest | 0.166 | 0.318 (0.306 to 0.329) | 0.863 (0.858 to 0.869) | 0.233 (0.221 to 0.246) | 4.23 | 0.0458 |
-| XGBoost * | 0.167 | 0.322 (0.310 to 0.334) | 0.866 (0.861 to 0.871) | 0.236 (0.224 to 0.248) | 4.28 | 0.0457 |
-
-Against the success criteria of the proposal, the chosen model meets an AUC above 0.75 (yes), a lift above 3 (yes) and a Brier score below 0.20 (yes), but not an F1 above 0.60 (no). The F1 of 0.42 of the original code included length of stay among the predictors. The three models are very close: with admission data, the non-linear models add little to logistic regression.
+| Mortality | 142,850 | 0.322 | 0.866 | 0.232 | 0.0458 | 0.322 |
+| Severity | 142,850 | 0.559 | 0.786 | 0.580 | 0.1417 | 0.554 |
+| Resource use | 142,850 | 0.589 | 0.775 | 0.645 | 0.1726 | 0.583 |
 
 ---
 

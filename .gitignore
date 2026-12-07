@@ -46,12 +46,14 @@ MOPhyloKmer/tuning/best_*.csv
 MOPhyloKmer/tuning/*.Rdata
 
 # OncoGRDCL_code: archivos GRD de Fonasa, cohorte preparada, modelos finales, réplicas
-# bootstrap, puntos de control parciales del Random Forest y salidas del modo de prueba
+# bootstrap, puntos de control parciales y por estrato, y salidas del modo de prueba
 OncoGRDCL_code/datos_grd/
 OncoGRDCL_code/Resultados_R/modelos/cohorte_oncologica.csv
 OncoGRDCL_code/Resultados_R/modelos/final_*.rds
 OncoGRDCL_code/Resultados_R/modelos/boot_*.rds
 OncoGRDCL_code/Resultados_R/modelos/cvparcial_*.rds
+OncoGRDCL_code/Resultados_R/modelos/estrato_*.rds
+OncoGRDCL_code/Resultados_R/modelos/*.tmp
 OncoGRDCL_code/salida_prueba/
 
 # PaleoColorCL: tools/reempacar_proyecto.py deja el zip en la carpeta padre del proyecto
