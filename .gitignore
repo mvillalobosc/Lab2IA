@@ -123,3 +123,7 @@ YeastForest_code/figs/
 Zodiaco_grd_Code/datos_grd/
 Zodiaco_grd_Code/datos/
 Zodiaco_grd_Code/resultados/
+
+# SolarOptimizerCL: bibliotecas que baja scripts/construir.sh y capturas de las pruebas
+SolarOptimizerCL/vendor/
+SolarOptimizerCL/test/capturas/

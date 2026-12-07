@@ -53,6 +53,12 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | --- | --- | --- |
 | [ConscienciaDiscreta_code](ConscienciaDiscreta_code/) | Compara con NSGA-III cuatro esquemas de acceso a un sustrato neural continuo (lectura continua, continua modulada, periódica y por eventos) en una tarea simulada de fusión de dos pulsos, y contrasta los modelos con dos experimentos públicos de fusión de dos destellos. | Datos y código R de un artículo |
 
+**Energía**
+
+| Proyecto | Qué hace | Tipo |
+| --- | --- | --- |
+| [SolarOptimizerCL](SolarOptimizerCL/) | Recomienda a una empresa chilena cuántos paneles solares y baterías instalar: simula un año hora a hora con las tarifas vigentes y el net billing de la Ley 21.118, y busca el tamaño de mayor valor actual neto. Tiene un modo avanzado con mapa para buscar la dirección y dibujar el techo. | App web |
+
 **Docencia y gestión académica**
 
 | Proyecto | Qué hace | Tipo |
@@ -73,7 +79,7 @@ Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic
 
 | Proyecto | Punto de entrada |
 | --- | --- |
-| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -116,7 +122,7 @@ No hay una licencia común: cada proyecto trae la suya.
 
 | Licencia | Proyectos |
 | --- | --- |
-| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
+| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT para el código y CC BY 4.0 para los datos y protocolos | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Licencia académica propia: permite revisión académica, docencia y reproducibilidad con atribución, y pide permiso para reutilizar o redistribuir | StrokeAccessCL |
@@ -132,6 +138,7 @@ Estos son los trabajos publicados con DOI:
 
 - PaleoForest: Concha-Toro, C., Riquelme-Zamora, C., Aranciaga-Rolando, M., & Villalobos-Cid, M. (2026). *Exploring topological landscapes in morphological phylogenetics using clustering and medoid selection: case studies from Chilean fossil taxa*. Organisms Diversity & Evolution. <https://doi.org/10.1007/s13127-026-00702-8>
 - ResearchAnalyser: Villalobos-Cid, M., Cabezas-Carvajal, P., Ilabaca, C., & Chourio-Acevedo, L. (2025). *A Web-Based Tool to Explore Research Production Focused on Student Engagement*. 2025 44th International Conference of the Chilean Computer Science Society (SCCC), pp. 1-8. <https://doi.org/10.1109/SCCC67219.2025.11420777>
+- SolarOptimizerCL (versión anterior de la herramienta): Troncoso, N., Rojo-González, L., Villalobos, M., Vásquez, Ó. C., & Chávez, H. (2019). *Economic decision-making tool for distributed solar photovoltaic panels and storage: The case of Chile*. Energy Procedia, 159, 388-393. <https://doi.org/10.1016/j.egypro.2018.12.071>
 - StrokeAccessRM: Garrido-Delgado, D., Lillo-Vidal, J., Escudero-Bell, M., Hurtado-Meneses, V., & Villalobos-Cid, M. (2025). *Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region*. 2025 21st International Symposium on Biomedical Image Processing and Analysis (SIPAIM), pp. 1-5. <https://doi.org/10.1109/SIPAIM67325.2025.11283388>
 
 ### Contacto
@@ -189,6 +196,12 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | --- | --- | --- |
 | [ConscienciaDiscreta_code](ConscienciaDiscreta_code/) | Compares with NSGA-III four schemes of access to a continuous neural substrate (continuous, modulated continuous, periodic and event reading) in a simulated two-pulse fusion task, and contrasts the models with two public two-flash fusion experiments. | Data and R code of a paper |
 
+**Energy**
+
+| Project | What it does | Type |
+| --- | --- | --- |
+| [SolarOptimizerCL](SolarOptimizerCL/) | Recommends how many solar panels and batteries a Chilean business should install: it simulates a year hour by hour with current tariffs and the net billing of Law 21,118, and searches for the size with the highest net present value. It has an advanced mode with a map to search for the address and draw the roof. | Web app |
+
 **Teaching and academic management**
 
 | Project | What it does | Type |
@@ -209,7 +222,7 @@ The web apps open from their `index.html`. Almost all of them work with a double
 
 | Project | Entry point |
 | --- | --- |
-| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -252,7 +265,7 @@ There is no common licence: each project carries its own.
 
 | Licence | Projects |
 | --- | --- |
-| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
+| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT for the code and CC BY 4.0 for the data and protocols | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Own academic licence: it allows academic review, teaching and reproducibility with attribution, and asks for permission to reuse or redistribute | StrokeAccessCL |
@@ -268,6 +281,7 @@ These are the published works with a DOI:
 
 - PaleoForest: Concha-Toro, C., Riquelme-Zamora, C., Aranciaga-Rolando, M., & Villalobos-Cid, M. (2026). *Exploring topological landscapes in morphological phylogenetics using clustering and medoid selection: case studies from Chilean fossil taxa*. Organisms Diversity & Evolution. <https://doi.org/10.1007/s13127-026-00702-8>
 - ResearchAnalyser: Villalobos-Cid, M., Cabezas-Carvajal, P., Ilabaca, C., & Chourio-Acevedo, L. (2025). *A Web-Based Tool to Explore Research Production Focused on Student Engagement*. 2025 44th International Conference of the Chilean Computer Science Society (SCCC), pp. 1-8. <https://doi.org/10.1109/SCCC67219.2025.11420777>
+- SolarOptimizerCL (previous version of the tool): Troncoso, N., Rojo-González, L., Villalobos, M., Vásquez, Ó. C., & Chávez, H. (2019). *Economic decision-making tool for distributed solar photovoltaic panels and storage: The case of Chile*. Energy Procedia, 159, 388-393. <https://doi.org/10.1016/j.egypro.2018.12.071>
 - StrokeAccessRM: Garrido-Delgado, D., Lillo-Vidal, J., Escudero-Bell, M., Hurtado-Meneses, V., & Villalobos-Cid, M. (2025). *Spatiotemporal characterisation of stroke care accessibility and hospital coverage in the Santiago Metropolitan Region*. 2025 21st International Symposium on Biomedical Image Processing and Analysis (SIPAIM), pp. 1-5. <https://doi.org/10.1109/SIPAIM67325.2025.11283388>
 
 ### Contact

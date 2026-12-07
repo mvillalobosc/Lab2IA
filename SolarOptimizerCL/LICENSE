@@ -1,0 +1,60 @@
+MIT License
+
+Copyright (c) 2026 Manuel Villalobos Cid and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+THIRD-PARTY COMPONENTS AND DATA / COMPONENTES Y DATOS DE TERCEROS
+
+This license covers the code in src/ and scripts/ and the tests in test/.
+index.html embeds the following components, which keep their own licenses
+and notices:
+
+- Chart.js 4.6.3 (MIT License, (c) 2026 Chart.js Contributors), which bundles
+  @kurkle/color (MIT License, (c) 2026 Jukka Kurkela).
+- Leaflet 1.9.4 (BSD-2-Clause License, Copyright (c) 2010-2023 Vladimir
+  Agafonkin, Copyright (c) 2010-2011 CloudMade).
+- Lexend typeface, from @fontsource/lexend 5.3.1 (SIL Open Font License 1.1,
+  Copyright 2019 The Lexend Project Authors).
+
+Data:
+
+- Municipal codes, centroids and boundaries: Biblioteca del Congreso Nacional
+  de Chile (BCN), distributed in react-chile-map 0.2.1 (MIT License) and
+  comunas-chile-mjt-promesa 1.0.1 (MIT License). The BCN states that this
+  material is for reference only and that maps of Chilean limits do not bind
+  the State of Chile.
+- Climate: NASA POWER climatology 2001-2025, compiled by municipality in the
+  energia-chile project (ISC License).
+- Tariffs: official schedules of each distribution company in force since
+  1 November 2026, as read by energia-chile and tarifa-electrica-chile and
+  from the Enel schedule.
+- Load profiles: anonymised shapes from the previous version of the app,
+  without company names or power levels.
+
+Online services used only in the advanced mode of step 1:
+
+- Map images: Esri World Imagery and World Street Map (Esri, Maxar,
+  Earthstar Geographics and the GIS User Community), under Esri's terms of
+  use. Free use requires a free ArcGIS developer account, no revenue from the
+  application, fewer than one million tiles per month and attribution.
+- Address search: Photon (Komoot) and Nominatim, with data
+  (c) OpenStreetMap contributors, available under the Open Database License.

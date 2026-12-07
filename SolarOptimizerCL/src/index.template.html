@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evalúa paneles solares y baterías para empresas en Chile con net billing y las tarifas vigentes.">
+<title>Optimizador solar para empresas</title>
+<!-- Plantilla: scripts/build_app.py reemplaza los marcadores con los estilos, la fuente,
+     Chart.js, Leaflet, los límites comunales, los datos, el motor de cálculo, los textos y la interfaz. -->
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <circle cx="17" cy="17" r="7" fill="#EA7600"/>
+      <g stroke="#EA7600" stroke-width="2.4" stroke-linecap="round">
+        <line x1="17" y1="2.5" x2="17" y2="6.5"/><line x1="17" y1="27.5" x2="17" y2="31.5"/>
+        <line x1="2.5" y1="17" x2="6.5" y2="17"/><line x1="27.5" y1="17" x2="31.5" y2="17"/>
+        <line x1="6.7" y1="6.7" x2="9.6" y2="9.6"/><line x1="24.4" y1="24.4" x2="27.3" y2="27.3"/>
+        <line x1="6.7" y1="27.3" x2="9.6" y2="24.4"/><line x1="24.4" y1="9.6" x2="27.3" y2="6.7"/>
+      </g>
+    </svg>
+    <div><span data-t="app_titulo"></span><small data-t="app_sub"></small></div>
+  </div>
+  <div class="barra-acciones">
+    <button type="button" class="boton-texto" id="btn-metodo" data-t="metodologia_btn" aria-haspopup="dialog"></button>
+    <button type="button" class="boton-texto" id="btn-abrir" data-t="abrir_escenario"></button>
+    <button type="button" class="boton-texto" id="btn-guardar" data-t="guardar"></button>
+    <input type="file" id="archivo-escenario" accept=".json,application/json" hidden>
+  </div>
+  <div class="idiomas" role="group" id="idiomas">
+    <button type="button" data-idioma="es" lang="es">ES</button><button type="button" data-idioma="en" lang="en">EN</button><button type="button" data-idioma="pt" lang="pt">PT</button>
+  </div>
+</header>
+
+<nav class="recorrido" id="recorrido"></nav>
+
+<main id="principal">
+  <div class="solo-imprimir reporte-cabecera" id="reporte-cabecera"></div>
+  <section class="paso" id="paso-0"></section>
+  <section class="paso" id="paso-1"></section>
+  <section class="paso" id="paso-2"></section>
+  <section class="paso" id="paso-3"></section>
+  <section class="paso ancho" id="paso-4"></section>
+</main>
+
+<footer class="pie-app" id="pie" data-t="pie"></footer>
+
+<div class="espera" id="espera" role="status" aria-live="polite">
+  <div class="caja"><div class="giro" aria-hidden="true"></div><div><span id="espera-texto"></span> <b id="espera-pct"></b></div></div>
+</div>
+
+<dialog id="dialogo-metodo" aria-labelledby="metodo-titulo">
+  <div class="cuerpo" id="metodo-cuerpo"></div>
+  <div class="pie"><button type="button" class="boton" id="cerrar-metodo" data-t="cerrar"></button></div>
+</dialog>
+
+<div id="anuncio" class="oculto-visual" aria-live="polite"></div>
+<div id="aviso-flotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
+
+<script>//__CHARTJS__</script>
+<script>//__LEAFLET__</script>
+<script>//__LIMITES__</script>
+<script>//__DATOS__</script>
+<script>//__MOTOR__</script>
+<script>//__I18N__</script>
+<script>//__APP__</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "fuente_costos_fv": "Ministerio de Energía, Índice de Precios de Sistemas Fotovoltaicos 2026 (encuesta 2025), Tabla 4, costo llave en mano promedio sin IVA",
+  "fv_usd_kwp": [[5, 1544], [10, 1156], [30, 917], [100, 730], [300, 661]],
+  "fuente_costos_bat": "Rangos internacionales 2025-2026 para baterías de litio comerciales (280-580 USD/kWh unidades pequeñas; 180-300 USD/kWh sistemas >100 kWh); se usa el extremo alto por importación e instalación",
+  "bat_usd_kwh": [[50, 580], [200, 450], [500, 350], [1e9, 300]],
+  "usd_clp": 1025,
+  "fuente_usd": "Dólar observado Banco Central, 3-4 dic 2026 (1.024,61 y 1.026,10)",
+  "factor_emision_t_mwh": 0.2017,
+  "fuente_emision": "Cochilco 2025: factor de emisión del SEN 2024, 0,2017 tCO2eq/MWh",
+  "punta_sen": {"meses": [4,5,6,7,8,9], "desde": 18, "hasta": 22, "habiles": true, "fuente": "Decreto 4T/2026 (horas de punta 18:00-22:00, abril a septiembre, sin sábados, domingos ni festivos)"},
+  "punta_medianos": {"meses": [5,6,7,8,9], "desde": 17, "hasta": 22, "habiles": true, "fuente": "Decretos 8T y 10T (sistemas medianos de Magallanes y Aysén); en 2026 se aplicó excepcionalmente abril-agosto"},
+  "fet": [[350, 0.0], [500, 0.923], [1000, 2.076], [5000, 2.883], [1e12, 3.229]],
+  "fuente_fet": "Pliego Enel noviembre 2026: recargo FET por tramo de consumo mensual (igual en Chilquinta)",
+  "netbilling_max_kw": 300,
+  "fuente_netbilling": "Ley 21.118 (modifica Ley 20.571): hasta 300 kW; pago de remanentes a hogares <=20 kW, entidades sin fines de lucro <=50 kW y otros clientes que acrediten diseño para autoconsumo",
+  "feriados_2027": ["2027-01-01","2027-03-26","2027-03-27","2027-05-01","2027-05-21","2027-06-21","2027-06-28","2027-07-16","2027-08-15","2027-09-18","2027-09-19","2027-10-11","2027-10-31","2027-11-01","2027-12-08","2027-12-25"]
+}
