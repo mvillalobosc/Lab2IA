@@ -22,7 +22,7 @@ usadas.delete('gl.re.');
 ['todos', '3', '2', '1', '0'].forEach(k => usadas.add('an.g.' + k));
 usadas.delete('an.g.');
 // pregunta de cada pestaña: 'guia.preg.' y 'guia.como.' + pestaña; variables explicadas: 'an.v.' + variable
-['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos'].forEach(k => { usadas.add('guia.preg.' + k); usadas.add('guia.como.' + k); });
+['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos', 'datos'].forEach(k => { usadas.add('guia.preg.' + k); usadas.add('guia.como.' + k); });
 usadas.add('an.v.grdxegresos');
 // análisis: indicadores 'an.f.' + clave y veredictos 'an.v.sobre|bajo' + 'In|Out'
 ['costo', 'gasto', 'egresos', 'urgencias', 'camas', 'ocupacion', 'estada', 'letalidad'].forEach(k => usadas.add('an.f.' + k));
@@ -35,6 +35,10 @@ usadas.delete('an.pv.');
 // fuentes de la pestaña Datos: 'fue.' + clave y 'fue.' + clave + 'D'
 ['base', 'grd', 'deis', 'geo', 'ss', 'ipc'].forEach(k => { usadas.add('fue.' + k); usadas.add('fue.' + k + 'D'); });
 ['guia.preg.', 'guia.como.', 'an.v.'].forEach(k => usadas.delete(k));
+// ayuda de cada panel: 'ay.' + clave del panel (js/vistas.js, panel) y sus excepciones
+['res.mapa', 'res.dist', 'res.recursos', 'res.evol', 'efi.tabla', 'efi.comp', 'efi.sfa', 'prod.disp', 'prod.resumen', 'prod.cadena', 'prod.gasto', 'prod.tabla',
+  'cmp.ef', 'cmp.vars', 'cmp.tabla', 'det.forest', 'det.res', 'det.disp', 'gr.mapa', 'gr.silueta', 'gr.perfil', 'dat.calidad', 'dat.problemas', 'dat.cargar', 'dat.dic'].forEach(k => usadas.add('ay.' + k));
+['ay.', 'fue.'].forEach(k => usadas.delete(k));
 // falsos positivos del patrón (selectores o nombres de archivo)
 ['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));
 const ignorar = k => k.includes('$') || /\.(js|css|png|html|csv)$/.test(k) || k.startsWith('img.') || k.startsWith('lib.');

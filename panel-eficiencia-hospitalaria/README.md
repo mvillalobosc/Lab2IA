@@ -14,17 +14,38 @@ Con doble clic en `index.html`, sin servidor ni instalación. El mapa base de CA
 
 ### Qué muestra
 
-La barra lateral define el modelo: el año, los niveles de complejidad, la región, la frontera de comparación, los retornos a escala, la orientación, los recursos, la producción y las reglas de calidad de datos. Lo que se elige ahí se aplica a todas las pestañas menos Datos. Cada hospital muestra su servicio de salud, y el buscador también encuentra por servicio. La pestaña Datos abre con «Fuentes y descargas»: los enlaces a cada fuente y dos botones para bajar la base organizada (con servicio de salud, coordenadas, montos en pesos de 2023 y marcas de calidad) y la base original; el pie de página lleva ahí. El panel parte sin hospital elegido y con una guía de tres pasos para empezar. Cada pestaña abre con la pregunta que responde y una frase de cómo usarla; el detalle técnico del modelo queda plegado en «Cómo se calculó». El buscador de la cabecera elige un hospital para todas las pestañas sin cambiar la que está abierta (en el teléfono baja a una segunda fila), y es el único buscador del panel: en Comparar, además, agrega el hospital a la comparación. Con un hospital elegido, cada pestaña abre con un análisis de ese hospital que parte por un veredicto en una frase y sigue con las cifras que lo explican, qué tan seguro es el resultado y qué mirar. En Eficiencia, una tabla lo compara con el hospital típico de su grupo (gasto por egreso ajustado, gasto total, egresos ajustados, urgencias, camas, ocupación, estada y letalidad), el veredicto distingue a los hospitales que son modelo de otros de los que están en la frontera solo por ser distintos, y la sección de seguridad dice si el método SFA coincide, cuántos años estuvo en la frontera y si el año es de pandemia. Productividad explica cómo cambiaron su gasto real y cada cosa que produce; Determinantes, cuánto explica el modelo (R²) y qué característica pesa más en su caso; Grupos, a qué hospitales se parece más y qué tan separados están los grupos; Comparar, su lugar y su gasto frente a los otros. La definición técnica de cada pestaña queda plegada en «Cómo se lee». Un clic en un hospital de un gráfico o de una tabla también lo elige, y en el mapa del Resumen abre su ficha. La frontera, los retornos a escala, la orientación, los recursos, la producción y la calidad de datos van plegados en «Opciones avanzadas del modelo». Cada panel tiene un botón «?» que explica en palabras simples qué muestra y cómo se lee, cada pestaña deja a la vista solo lo que responde su pregunta principal y el resto parte plegado en «Ver detalle», y los términos técnicos (DEA, SFA, Malmquist, frontera, VRS, CRS, GRD, silueta, elasticidad) van subrayados con puntos y muestran su definición al pasar el mouse o con el teclado.
+La página tiene una zona para cada cosa. Arriba está la cabecera, con el buscador de hospitales, el idioma y la ayuda; debajo van las pestañas, una por pregunta, y una sola fila de filtros (año, complejidad y región) que vale para todas las pestañas menos Datos. El botón «Ajustar el cálculo» de esa fila abre un cajón con las opciones que se tocan de vez en cuando: con quién se compara cada hospital, el efecto del tamaño, la orientación, los recursos, la producción, el producto que usa el segundo método y la calidad de datos. Los cambios se aplican al instante, y cuando el cálculo difiere del inicial la fila muestra «Volver al cálculo inicial».
+
+En el cuerpo, el país va a la izquierda (cifras, mapa, gráficos y tablas) y el hospital elegido a la derecha, en una columna fija que explica en palabras qué dicen sus cifras en la pestaña abierta. La columna parte por un veredicto en una frase y sigue con la posición del hospital dentro de su grupo (una tira con una raya por hospital), sus cifras frente al hospital típico, qué tan seguro es el resultado y qué mirar, con sus hospitales de referencia y su eficiencia por año. En Resumen y Eficiencia, la tabla lo compara con el hospital típico de su grupo (gasto por egreso ajustado, gasto total, egresos ajustados, urgencias, camas, ocupación, estada y letalidad), el veredicto distingue a los hospitales que son modelo de otros de los que están en la frontera solo por ser distintos, y la sección de seguridad dice si el segundo método (SFA) coincide, cuántos años estuvo en la frontera y si el año es de pandemia. Productividad explica cómo cambiaron su gasto real y cada cosa que produce; Determinantes, cuánto explica el modelo (R²) y qué característica pesa más en su caso; Grupos, a qué hospitales se parece más y qué tan separados están los grupos; Comparar, su lugar y su gasto frente a los otros.
+
+El panel parte sin hospital elegido: la columna dice qué hacer y ofrece cinco ejemplos. Un hospital se elige con el buscador de la cabecera, que es el único del panel y también encuentra por servicio de salud o región, o con un clic en un punto del mapa o de un gráfico o en una fila de una tabla, siempre sin cambiar de pestaña; en Comparar, además, se suma a la comparación. Cada pestaña abre con la pregunta que responde. Los controles propios de una pestaña (año de partida, características, número de grupos) van en una fila sobre sus gráficos y nunca dentro de un panel; el detalle técnico queda en filas que se abren, y la «i» junto al título de cada gráfico explica cómo leerlo. Las cifras clave del Resumen llevan rótulo, valor y contexto en palabras simples, y los términos técnicos (DEA, SFA, Malmquist, frontera, VRS, CRS, GRD, silueta, elasticidad) van subrayados con puntos y muestran su definición al pasar el mouse o con el teclado. Los gráficos de puntos son una sola parada de tabulación, se recorren con las flechas y eligen con Enter; los de líneas se leen año a año con las flechas, y cada gráfico trae su tabla para lectores de pantalla. Bajo 1.180 px de ancho el análisis del hospital pasa arriba del contenido, plegado a lo esencial, y en el teléfono los filtros se abren con un botón que resume lo elegido. La pestaña Datos abre con «Fuentes y descargas»: los enlaces a cada fuente y dos botones para bajar la base organizada (con servicio de salud, coordenadas, montos en pesos de 2023 y marcas de calidad) y la base original; el pie de página lleva ahí.
 
 | Pestaña | Qué tiene |
 | --- | --- |
-| Resumen | Cifras clave, mapa de eficiencia, eficiencia por nivel de complejidad, recursos que sobran por entrada y eficiencia mediana por año |
-| Eficiencia | Tabla ordenable, ficha de cada hospital con sus metas, sus hospitales de referencia y su serie anual, y comparación entre DEA y SFA |
-| Productividad | Índice de Malmquist entre dos años con su descomposición, productividad acumulada y gasto por egreso ponderado |
+| Resumen | Cuatro cifras clave, mapa de eficiencia, eficiencia por nivel de complejidad, recursos que se podrían ahorrar y eficiencia mediana por año |
+| Eficiencia | Tabla ordenable de hospitales y, como detalle, los dos métodos frente a frente (DEA y SFA) y la estimación del segundo |
+| Productividad | Índice de Malmquist entre dos años con su descomposición, productividad acumulada, gasto por egreso ponderado y, como detalle, el cambio de cada hospital |
 | Comparar | Hasta cinco hospitales año a año, variable por variable |
-| Determinantes | Regresión de la eficiencia sobre indicadores de gestión, con errores estándar robustos |
-| Grupos | Componentes principales, k-medias y silueta |
-| Datos | Calidad de la base por variable y año, problemas conocidos, carga de un CSV con años nuevos, IPC y diccionario de variables |
+| Determinantes | Regresión de la eficiencia sobre indicadores de gestión, con errores estándar robustos, dicha también en palabras |
+| Grupos | Componentes principales, k-medias, silueta y perfil de cada grupo |
+| Datos | Fuentes y descargas, calidad de la base por variable y año, problemas conocidos, carga de un CSV con años nuevos, IPC y diccionario de variables |
+
+### Usabilidad
+
+La estructura sale de una evaluación con las diez heurísticas de Nielsen hecha sobre capturas de todas las pestañas. Estos fueron los hallazgos de severidad mayor y lo que cambió con cada uno.
+
+| Hallazgo | Heurística | Qué cambió |
+| --- | --- | --- |
+| Controles en cuatro zonas (cabecera, pestañas, barra lateral y dentro de los paneles) | Consistencia, diseño minimalista | Una fila de filtros arriba, un cajón para el cálculo y una fila de controles por pestaña; ningún control dentro de un panel |
+| El análisis del hospital empujaba mapa, gráficos y tabla fuera de la pantalla | Reconocer antes que recordar | Columna fija a la derecha: el texto se lee junto al gráfico del que habla |
+| En Eficiencia el hospital aparecía dos veces, en el análisis y en la ficha | Consistencia | La ficha se unió al análisis: el hospital elegido está en un solo lugar |
+| Seis mecanismos de ayuda distintos | Consistencia, ayuda | «Ayuda» para el panel completo, una «i» por gráfico y los términos subrayados |
+| Barra lateral fija de 318 px para tres controles | Diseño minimalista | Se eliminó; sus controles pasaron a la fila de filtros y al cajón |
+| Jerga en la cabecera y en las cifras clave | Lenguaje del usuario | Rótulos en palabras simples; la sigla queda entre paréntesis donde hace falta |
+| Paneles plegados que parecían cajas vacías | Diseño minimalista | Un panel muestra contenido o es una fila que se abre |
+| Un clic en el Resumen cambiaba de pestaña y en las demás no | Consistencia, control del usuario | Un clic siempre elige el hospital y nunca cambia de pestaña |
+| No se veía si el cálculo estaba cambiado | Visibilidad del estado | «Volver al cálculo inicial» aparece solo cuando hay algo que deshacer |
+| Cada punto de un gráfico era una parada de tabulación y el foco apenas se veía | Flexibilidad, visibilidad | Una parada por gráfico, flechas para recorrer y anillo de foco sólido |
 
 ### Datos
 
@@ -38,14 +59,14 @@ La app limpia la base al abrirse con estas reglas:
 - Un año es quiebre de serie si la mediana, entre hospitales, de la razón entre el valor del año y el nivel habitual supera 2,5 o baja de 0,4, con al menos 5 hospitales comparables. La prueba se hace dos veces: la segunda calcula el nivel habitual sin los años marcados en la primera.
 - En los años sin quiebre, un valor es atípico si es más de 5 veces o menos de un quinto del nivel habitual de su hospital.
 
-Por defecto los modelos dejan fuera los años con quiebre y los valores atípicos, y la barra lateral permite incluirlos. Con esas reglas, la base tiene 10 quiebres de serie: consultas (2021 y 2023), consultas de urgencia (2021 y 2023), exámenes (2021 a 2023) y quirófanos (2021 a 2023). Tiene además 159 valores atípicos. Hay otros problemas que la pestaña Datos calcula sobre la base cargada: los días cama disponibles tienen el mismo valor todos los años en los 189 hospitales que tienen al menos dos años con dato; desde 2021 solo 1 de 98 hospitales de baja complejidad y 11 de 29 de mediana tienen un GRD × egresos válido; en el año mediano, el 72 % de los hospitales tiene la variable quirófanos en cero o vacía, y sus valores no calzan con un conteo de pabellones; y 3 hospitales no tienen nivel de complejidad. Por todo esto, con el modelo inicial los análisis completos llegan a 2020, a 2022 en alta complejidad, y el gasto llega a 2023.
+Por defecto los modelos dejan fuera los años con quiebre y los valores atípicos, y «Ajustar el cálculo» permite incluirlos. Con esas reglas, la base tiene 10 quiebres de serie: consultas (2021 y 2023), consultas de urgencia (2021 y 2023), exámenes (2021 a 2023) y quirófanos (2021 a 2023). Tiene además 159 valores atípicos. Hay otros problemas que la pestaña Datos calcula sobre la base cargada: los días cama disponibles tienen el mismo valor todos los años en los 189 hospitales que tienen al menos dos años con dato; desde 2021 solo 1 de 98 hospitales de baja complejidad y 11 de 29 de mediana tienen un GRD × egresos válido; en el año mediano, el 72 % de los hospitales tiene la variable quirófanos en cero o vacía, y sus valores no calzan con un conteo de pabellones; y 3 hospitales no tienen nivel de complejidad. Por todo esto, con el modelo inicial los análisis completos llegan a 2020, a 2022 en alta complejidad, y el gasto llega a 2023.
 
 Para sumar años nuevos, la pestaña Datos carga un CSV con el formato de `db/hospitals.csv`: basta con las columnas `hospital_id` y `año` más las variables que se tengan, con coma o punto y coma como separador. Las filas de un hospital y año que ya existen se reemplazan. Si un año no tiene IPC (después de 2024), la tabla del IPC deja escribir su variación anual para deflactar los montos.
 
 ### Métodos
 
 - **DEA.** Modelo envolvente con retornos variables o constantes, orientado a recursos o a producción, resuelto con un simplex de dos fases con la regla de Bland. Una segunda etapa maximiza la suma de holguras con los datos escalados por la media de cada variable, y de ahí salen las metas y los hospitales de referencia. Por defecto la frontera se arma por nivel de complejidad.
-- **SFA.** Función de producción Cobb-Douglas con ineficiencia semi-normal (Aigner, Lovell y Schmidt, 1977), estimada por máxima verosimilitud con BFGS y gradiente analítico; los errores estándar salen de la hessiana numérica y la eficiencia de cada hospital es la de Battese y Coelli (1988). Usa un solo producto. Si los residuos tienen asimetría positiva, o si la estimación queda en el borde (casi toda la variación como ineficiencia), la app lo avisa.
+- **SFA.** Función de producción Cobb-Douglas con ineficiencia semi-normal (Aigner, Lovell y Schmidt, 1977), estimada por máxima verosimilitud con BFGS y gradiente analítico; los errores estándar salen de la hessiana numérica y la eficiencia de cada hospital es la de Battese y Coelli (1988). Usa un solo producto. Si los residuos tienen asimetría positiva, o si la estimación queda en el borde (casi toda la variación como ineficiencia), la app lo avisa. En el borde el gradiente no se anula, así que la búsqueda se cierra cuando la verosimilitud deja de mejorar durante cinco pasos seguidos.
 - **Malmquist.** Índice de Färe y otros (1994) con retornos constantes y medidas de Farrell orientadas a recursos, sobre los hospitales con datos en los dos años, descompuesto en cambio de eficiencia y cambio técnico. La productividad acumulada encadena años consecutivos con datos y se corta si un grupo tiene menos de tres hospitales por variable.
 - **Determinantes.** Mínimos cuadrados de la eficiencia sobre indicadores estandarizados, con errores estándar HC1 y valores p de la t de Student.
 - **Grupos.** Componentes principales sobre la matriz de correlaciones y k-medias (k-means++, 25 arranques, semilla fija y refinamiento de Hartigan) sobre todas las variables estandarizadas, con las de volumen en logaritmo. El número de grupos se elige o se deja en el de mejor silueta.
@@ -67,10 +88,10 @@ Con DEA de retornos variables orientado a recursos, frontera por nivel de comple
 | Cifra | Valor |
 | --- | --- |
 | Hospitales evaluados | 169 de 188 con registro en 2020 |
-| Eficiencia mediana (DEA) | 88,2 % |
-| Hospitales en la frontera | 52 (31 %) |
-| Gasto que sobra frente a la frontera | $992,3 mil millones de 2023 (17,3 % del gasto en remuneraciones y bienes y servicios) |
-| Productividad entre 2019 y 2020 (Malmquist) | −19,8 % (169 hospitales) |
+| Eficiencia del hospital típico (mediana, DEA) | 88,2 % |
+| Hospitales en 100 % (en la frontera) | 52 (31 %) |
+| Gasto que se podría ahorrar | $992,3 mil millones de 2023 (17,3 % del gasto en remuneraciones y bienes y servicios) |
+| Productividad frente a 2019 (Malmquist) | −19,8 % (169 hospitales) |
 | Productividad por nivel, 2019 a 2020 | alta −3,9 %, media −15,3 %, baja −28,6 % |
 | Gasto por egreso ponderado, alta complejidad | $4,59 millones (2014), $5,64 (2020) y $7,13 (2023), en pesos de 2023 |
 | Regresión de la eficiencia DEA | días de estada −0,044 por desviación estándar (p < 0,001); R² = 0,096; n = 168 |
@@ -88,13 +109,14 @@ panel-eficiencia-hospitalaria/
 ├── lib/                Leaflet y la letra Atkinson Hyperlegible Next, ver lib/README.md
 ├── assets/             capturas de este README
 ├── test/               pruebas y auditoría, ver test/README.md
+├── herramientas/       script en R que baja las fuentes oficiales de 2021 a 2025, ver herramientas/README.md
 ├── LICENSE.md
 └── README.md
 ```
 
 ### Pruebas
 
-La carpeta [`test/`](test/) trae la referencia en Python de la limpieza, la comparación de la capa de datos con esa referencia, la revisión de los textos en los tres idiomas, las pruebas de interacción con Playwright (sin red, en escritorio y en un teléfono de 390 px) y la auditoría de las cifras. Su README explica cómo correrlas. La carpeta [`herramientas/`](herramientas/) trae `completar_datos_panel.R`, que baja de DEIS y FONASA las fuentes oficiales de 2021 a 2025 que le faltan a la base y las resume por hospital y año.
+La carpeta [`test/`](test/) trae la referencia en Python de la limpieza, la comparación de la capa de datos con esa referencia, la revisión de los textos en los tres idiomas, las pruebas de interacción con Playwright (sin red, en escritorio, a 1.024 px y en un teléfono de 390 px) y la auditoría de las cifras. Su README explica cómo correrlas. La carpeta [`herramientas/`](herramientas/) trae `completar_datos_panel.R`, que baja de DEIS y FONASA las fuentes oficiales de 2021 a 2025 que le faltan a la base y las resume por hospital y año.
 
 ### Licencia
 
@@ -114,17 +136,38 @@ Double-click `index.html`; no server or installation is needed. The CARTO base m
 
 ### What it shows
 
-The sidebar defines the model: year, complexity levels, region, comparison frontier, returns to scale, orientation, resources, outputs and data quality rules. What is chosen there applies to every tab except Data. Each hospital shows its health service, and the search box also finds hospitals by service. The Data tab opens with «Sources and downloads»: links to each source and two buttons to download the organized base (with health service, coordinates, amounts in 2023 pesos and quality flags) and the original base; the footer links there. The panel starts with no hospital picked and with a three-step guide to get started. Each tab opens with the question it answers and one sentence on how to use it; the technical detail of the model is folded under «How it was computed». The search box in the header picks a hospital for every tab without leaving the open one (on phones it moves to a second row), and it is the panel's only search box: in Compare it also adds the hospital to the comparison. With a hospital picked, each tab opens with an analysis of that hospital that starts with a one-sentence verdict and goes on with the figures that explain it, how reliable the result is and what to look at. In Efficiency, a table compares it with the typical hospital of its group (spending per adjusted discharge, total spending, adjusted discharges, emergency visits, beds, occupancy, length of stay and mortality), the verdict tells hospitals that are models for others apart from those on the frontier only because they are different, and the reliability section says whether the SFA method agrees, how many years it was on the frontier and whether the year is a pandemic year. Productivity explains how its real spending and each thing it produces changed; Determinants, how much the model explains (R²) and which characteristic weighs most in its case; Groups, which hospitals it most resembles and how well separated the groups are; Compare, its place and spending against the others. The technical definition of each tab is folded under «How to read it». Clicking a hospital in a chart or a table also picks it, and on the Overview map it opens its profile. Frontier, returns to scale, orientation, resources, outputs and data quality are folded under «Advanced model options». Every panel has a «?» button that explains in plain words what it shows and how to read it, each tab keeps in view only what answers its main question while the rest starts folded under «Show details», and technical terms (DEA, SFA, Malmquist, frontier, VRS, CRS, DRG, silhouette, elasticity) are dotted-underlined and show their definition on hover or keyboard focus.
+The page has one zone for each thing. At the top is the header, with the hospital search box, the language and the help; below come the tabs, one per question, and a single filter row (year, complexity and region) that applies to every tab except Data. The “Adjust the calculation” button in that row opens a drawer with the options touched now and then: who each hospital is compared with, the effect of size, the orientation, the resources, the outputs, the output used by the second method and data quality. Changes apply at once, and when the calculation differs from the initial one the row shows “Back to the initial calculation”.
+
+In the body, the country is on the left (figures, map, charts and tables) and the selected hospital on the right, in a fixed column that explains in words what its figures say in the open tab. The column starts with a one-sentence verdict and goes on with the hospital's position within its group (a strip with one tick per hospital), its figures against the typical hospital, how solid the result is and what to look at, with its reference hospitals and its efficiency by year. In Overview and Efficiency, the table compares it with the typical hospital of its group (spending per adjusted discharge, total spending, adjusted discharges, emergency visits, beds, occupancy, length of stay and mortality), the verdict tells hospitals that are models for others apart from those on the frontier only because they are different, and the reliability section says whether the second method (SFA) agrees, how many years it was on the frontier and whether the year is a pandemic year. Productivity explains how its real spending and each thing it produces changed; Determinants, how much the model explains (R²) and which characteristic weighs most in its case; Clusters, which hospitals it most resembles and how well separated the clusters are; Compare, its place and spending against the others.
+
+The dashboard starts with no hospital selected: the column says what to do and offers five examples. A hospital is selected with the search box in the header, which is the only one in the dashboard and also finds by health service or region, or by clicking a dot on the map or in a chart or a row in a table, always without leaving the tab; in Compare it also joins the comparison. Each tab opens with the question it answers. A tab's own controls (base year, characteristics, number of clusters) sit in a row above its charts and never inside a panel; technical detail stays in rows that open, and the “i” next to the title of each chart explains how to read it. The key figures of the Overview carry a label, a value and context in plain words, and technical terms (DEA, SFA, Malmquist, frontier, VRS, CRS, DRG, silhouette, elasticity) are dotted-underlined and show their definition on hover or keyboard focus. Dot charts are a single tab stop, browsed with the arrow keys and selected with Enter; line charts are read year by year with the arrow keys, and every chart has its table for screen readers. Below 1,180 px wide the hospital analysis moves above the content, folded to the essentials, and on a phone the filters open with a button that summarises what is chosen. The Data tab opens with “Sources and downloads”: links to each source and two buttons to download the organized base (with health service, coordinates, amounts in 2023 pesos and quality flags) and the original base; the footer links there.
 
 | Tab | Contents |
 | --- | --- |
-| Overview | Key figures, efficiency map, efficiency by complexity level, excess resources by input and median efficiency by year |
-| Efficiency | Sortable table, hospital profile with targets, reference hospitals and yearly series, and DEA versus SFA |
-| Productivity | Malmquist index between two years with its decomposition, cumulative productivity and spending per weighted discharge |
+| Overview | Four key figures, efficiency map, efficiency by complexity level, resources that could be saved and median efficiency by year |
+| Efficiency | Sortable table of hospitals and, as detail, the two methods side by side (DEA and SFA) and the estimate of the second |
+| Productivity | Malmquist index between two years with its decomposition, cumulative productivity, spending per weighted discharge and, as detail, the change of each hospital |
 | Compare | Up to five hospitals year by year, variable by variable |
-| Determinants | Regression of efficiency on management indicators with robust standard errors |
-| Clusters | Principal components, k-means and silhouette |
-| Data | Data quality by variable and year, known problems, loading a CSV with new years, CPI and variable dictionary |
+| Determinants | Regression of efficiency on management indicators with robust standard errors, also put in words |
+| Clusters | Principal components, k-means, silhouette and the profile of each cluster |
+| Data | Sources and downloads, data quality by variable and year, known problems, loading a CSV with new years, CPI and variable dictionary |
+
+### Usability
+
+The structure comes from an evaluation with Nielsen's ten heuristics made on screenshots of every tab. These were the major findings and what changed with each.
+
+| Finding | Heuristic | What changed |
+| --- | --- | --- |
+| Controls in four zones (header, tabs, sidebar and inside panels) | Consistency, minimalist design | One filter row at the top, a drawer for the calculation and one control row per tab; no control inside a panel |
+| The hospital analysis pushed map, charts and table off the screen | Recognition rather than recall | Fixed column on the right: the text is read next to the chart it talks about |
+| In Efficiency the hospital appeared twice, in the analysis and in the profile | Consistency | The profile was merged into the analysis: the selected hospital is in one place |
+| Six different help mechanisms | Consistency, help | “Help” for the whole dashboard, one “i” per chart and the underlined terms |
+| Fixed 318 px sidebar for three controls | Minimalist design | Removed; its controls moved to the filter row and the drawer |
+| Jargon in the header and the key figures | Match with the user's language | Labels in plain words; the acronym stays in parentheses where needed |
+| Folded panels that looked like empty boxes | Minimalist design | A panel shows content or is a row that opens |
+| A click in the Overview changed tabs and elsewhere it did not | Consistency, user control | A click always selects the hospital and never changes tabs |
+| No sign that the calculation had been changed | Visibility of system status | “Back to the initial calculation” appears only when there is something to undo |
+| Every dot of a chart was a tab stop and focus was barely visible | Flexibility, visibility | One stop per chart, arrow keys to browse and a solid focus ring |
 
 ### Data
 
@@ -138,14 +181,14 @@ The app cleans the base when it opens, with these rules:
 - A year is a series break if the median, across hospitals, of the ratio between that year's value and the usual level is above 2.5 or below 0.4, with at least 5 comparable hospitals. The test runs twice: the second pass computes the usual level without the years flagged in the first.
 - In the years without breaks, a value is an outlier if it is more than 5 times or less than one fifth of its hospital's usual level.
 
-By default the models leave out break years and outliers, and the sidebar lets the user include them. With these rules the base has 10 series breaks: consultations (2021 and 2023), emergency visits (2021 and 2023), tests (2021 to 2023) and operating rooms (2021 to 2023). It also has 159 outliers. Other problems, computed by the Data tab on the loaded base: available bed-days have the same value every year in the 189 hospitals with at least two years of data; since 2021 only 1 of 98 low complexity hospitals and 11 of 29 medium complexity hospitals have a valid DRG × discharges value; in the median year, 72% of hospitals have the operating rooms variable at zero or empty, and its values do not match a count of rooms; and 3 hospitals have no complexity level. Because of all this, with the initial model complete analyses reach 2020, 2022 for high complexity, and spending reaches 2023.
+By default the models leave out break years and outliers, and “Adjust the calculation” lets the user include them. With these rules the base has 10 series breaks: consultations (2021 and 2023), emergency visits (2021 and 2023), tests (2021 to 2023) and operating rooms (2021 to 2023). It also has 159 outliers. Other problems, computed by the Data tab on the loaded base: available bed-days have the same value every year in the 189 hospitals with at least two years of data; since 2021 only 1 of 98 low complexity hospitals and 11 of 29 medium complexity hospitals have a valid DRG × discharges value; in the median year, 72% of hospitals have the operating rooms variable at zero or empty, and its values do not match a count of rooms; and 3 hospitals have no complexity level. Because of all this, with the initial model complete analyses reach 2020, 2022 for high complexity, and spending reaches 2023.
 
 To add new years, the Data tab loads a CSV with the format of `db/hospitals.csv`: the columns `hospital_id` and `año` plus whatever variables are available, with comma or semicolon separators. Rows for a hospital and year that already exist are replaced. If a year has no CPI (after 2024), the CPI table lets the user type its annual change to deflate amounts.
 
 ### Methods
 
 - **DEA.** Envelopment model with variable or constant returns, input or output oriented, solved with a two-phase simplex with Bland's rule. A second stage maximises the sum of slacks with data scaled by each variable's mean, which gives the targets and the reference hospitals. By default the frontier is built per complexity level.
-- **SFA.** Cobb-Douglas production function with half-normal inefficiency (Aigner, Lovell and Schmidt, 1977), estimated by maximum likelihood with BFGS and an analytic gradient; standard errors come from the numerical Hessian and each hospital's efficiency is the Battese and Coelli (1988) estimator. It uses a single output. If the residuals are positively skewed, or if the estimate sits on the boundary (almost all variation as inefficiency), the app says so.
+- **SFA.** Cobb-Douglas production function with half-normal inefficiency (Aigner, Lovell and Schmidt, 1977), estimated by maximum likelihood with BFGS and an analytic gradient; standard errors come from the numerical Hessian and each hospital's efficiency is the Battese and Coelli (1988) estimator. It uses a single output. If the residuals are positively skewed, or if the estimate sits on the boundary (almost all variation as inefficiency), the app says so. On the boundary the gradient does not vanish, so the search stops when the likelihood fails to improve for five steps in a row.
 - **Malmquist.** Färe et al. (1994) index with constant returns and input-oriented Farrell measures, on the hospitals with data in both years, decomposed into efficiency change and technical change. Cumulative productivity chains consecutive years with data and stops if a group has fewer than three hospitals per variable.
 - **Determinants.** Least squares of efficiency on standardised indicators, with HC1 standard errors and p-values from the Student t distribution.
 - **Clusters.** Principal components on the correlation matrix and k-means (k-means++, 25 starts, fixed seed and Hartigan refinement) on all standardised variables, with volume variables in logarithms. The number of groups is chosen or left at the one with the best silhouette.
@@ -167,10 +210,10 @@ With variable-returns DEA, input oriented, a frontier per complexity level, staf
 | Figure | Value |
 | --- | --- |
 | Hospitals evaluated | 169 of 188 with records in 2020 |
-| Median efficiency (DEA) | 88.2% |
-| Hospitals on the frontier | 52 (31%) |
-| Spending above the frontier | CLP 992.3 billion in 2023 pesos (17.3% of staff and goods and services spending) |
-| Productivity between 2019 and 2020 (Malmquist) | −19.8% (169 hospitals) |
+| Efficiency of the typical hospital (median, DEA) | 88.2% |
+| Hospitals at 100% (on the frontier) | 52 (31%) |
+| Spending that could be saved | CLP 992.3 billion in 2023 pesos (17.3% of staff and goods and services spending) |
+| Productivity compared with 2019 (Malmquist) | −19.8% (169 hospitals) |
 | Productivity by level, 2019 to 2020 | high −3.9%, medium −15.3%, low −28.6% |
 | Spending per weighted discharge, high complexity | CLP 4.59 million (2014), 5.64 (2020) and 7.13 (2023), in 2023 pesos |
 | Regression of DEA efficiency | length of stay −0.044 per standard deviation (p < 0.001); R² = 0.096; n = 168 |
@@ -188,13 +231,14 @@ panel-eficiencia-hospitalaria/
 ├── lib/                Leaflet and the Atkinson Hyperlegible Next typeface, see lib/README.md
 ├── assets/             screenshots for this README
 ├── test/               tests and audit, see test/README.md
+├── herramientas/       R script that downloads the official 2021 to 2025 sources, see herramientas/README.md
 ├── LICENSE.md
 └── README.md
 ```
 
 ### Tests
 
-The [`test/`](test/) folder has the Python reference for the cleaning, the comparison of the data layer with that reference, the check of the texts in the three languages, the Playwright interaction tests (offline, on desktop and on a 390 px phone) and the audit of the figures. Its README explains how to run them. The [`herramientas/`](herramientas/) folder has `completar_datos_panel.R`, which downloads from DEIS and FONASA the official 2021 to 2025 sources the base is missing and summarizes them by hospital and year.
+The [`test/`](test/) folder has the Python reference for the cleaning, the comparison of the data layer with that reference, the check of the texts in the three languages, the Playwright interaction tests (offline, on desktop, at 1,024 px and on a 390 px phone) and the audit of the figures. Its README explains how to run them. The [`herramientas/`](herramientas/) folder has `completar_datos_panel.R`, which downloads from DEIS and FONASA the official 2021 to 2025 sources the base is missing and summarizes them by hospital and year.
 
 ### Licence
 

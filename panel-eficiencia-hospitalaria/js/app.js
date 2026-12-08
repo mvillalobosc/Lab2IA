@@ -1,9 +1,10 @@
 /* =====================================================================
    Panel de eficiencia hospitalaria: estado, cálculos y navegación
-   Este archivo guarda lo que eligió la persona (el modelo de la barra
-   lateral, la pestaña, el hospital seleccionado), llama al motor con los datos
-   limpios y guarda los resultados en memoria para no recalcular. Las pestañas
-   se dibujan en vistas.js con las funciones que este archivo deja en window.PE.
+   Este archivo guarda lo que eligió la persona (los filtros, las opciones de
+   «Ajustar el cálculo», la pestaña, el hospital elegido), llama al motor con
+   los datos limpios y guarda los resultados en memoria para no recalcular. Las
+   pestañas y la columna del hospital se dibujan en vistas.js con las funciones
+   que este archivo deja en window.PE.
    ===================================================================== */
 (function () {
 'use strict';
@@ -32,10 +33,10 @@ const VOLUMEN = ['consultas', 'grdxegresos', 'bienesyservicios', 'remuneraciones
 const PREDET = {
   anio: 2020, grupos: [3, 2, 1], region: 'todas', frontera: 'grupo', rts: 'VRS', orient: 'in',
   ent: ['remuneraciones', 'bienesyservicios', 'diascamadisponibles'], sal: ['grdxegresos', 'consultasurgencias'],
-  quiebres: true, atipicos: true
+  quiebres: true, atipicos: true, sfaSalida: null
 };
 const E = PE.E = Object.assign(JSON.parse(JSON.stringify(PREDET)), {
-  lang: 'es', tab: 'resumen', sel: null, comparar: [], base: null, sfaSalida: null,
+  lang: 'es', tab: 'resumen', sel: null, comparar: [], base: null, hospAbierto: false,
   detDep: 'dea', detVars: ['indiceocupacional', 'promediodiasestadia', 'letalidad', 'tamano'], detFoco: null,
   grVars: ['remuneraciones', 'bienesyservicios', 'diascamadisponibles', 'grdxegresos', 'consultasurgencias', 'indiceocupacional', 'promediodiasestadia'],
   grK: null, orden: {}
@@ -364,6 +365,8 @@ PE.$ = $; PE.$$ = $$;
 let temporizadorAviso = null;
 function aviso(msg) {
   const el = $('#toast');
+  const anfitrion = document.querySelector('dialog[open]') || document.body;
+  if (el.parentNode !== anfitrion) anfitrion.appendChild(el);
   el.textContent = msg;
   el.classList.add('on');
   clearTimeout(temporizadorAviso);
@@ -391,10 +394,23 @@ function aplicarIdioma() {
   document.title = t('app.titulo');
 }
 
-/* ------------------------------------------------------------------ barra lateral del modelo */
+/* ------------------------------------------------------------------ filtros y «Ajustar el cálculo»
+   La fila de filtros (año, complejidad, región) vale para todas las pestañas menos Datos. Las
+   opciones que se tocan de vez en cuando (con quién se compara, tamaño, orientación, recursos,
+   producción, calidad de datos) están en el cajón que abre «Ajustar el cálculo». */
+function abrirDlg(dlg) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
+function cerrarDlg(dlg) { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+// un clic en el velo (fuera del cuadro) cierra el diálogo
+function cerrarAlVelo(dlg) {
+  dlg.addEventListener('click', e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrarDlg(dlg);
+  });
+}
 function construirModelo() {
   $('#chipsNivel').innerHTML = NIVELES.map(n =>
-    `<button type="button" class="chip" data-n="${n}" style="--c:${COLOR_NIVEL[n]}"><span class="dot"></span><span data-i18n="nivel.${CLAVE_NIVEL[n]}">${t('nivel.' + CLAVE_NIVEL[n])}</span></button>`).join('');
+    `<button type="button" class="chip" data-n="${n}" style="--c:${COLOR_NIVEL[n]}"><span class="dot"></span><span data-i18n="nivelc.${CLAVE_NIVEL[n]}">${t('nivelc.' + CLAVE_NIVEL[n])}</span></button>`).join('');
   const check = (lista, id) => lista.map(x =>
     `<label class="check${x === 'quirofanos' || x === 'examenes' || x === 'consultas' ? ' aviso' : ''}"><input type="checkbox" value="${x}" data-lista="${id}"><span><span data-i18n="var.${x}">${t('var.' + x)}</span><small data-i18n="nota.${x}">${t('nota.' + x)}</small></span></label>`).join('');
   $('#chkEnt').innerHTML = check(ENTRADAS, 'ent');
@@ -413,6 +429,7 @@ function construirModelo() {
     let sel = $$(`#${lista === 'ent' ? 'chkEnt' : 'chkSal'} input:checked`).map(i => i.value);
     if (!sel.length) { inp.checked = true; sel = [inp.value]; aviso(t(lista === 'ent' ? 'aviso.unaEntrada' : 'aviso.unProducto')); }
     E[lista] = orden.filter(x => sel.includes(x));
+    if (E.sfaSalida && !E.sal.includes(E.sfaSalida)) E.sfaSalida = null;
     actualizar();
   }));
   const seg = (id, campo) => $(id).addEventListener('click', e => {
@@ -424,17 +441,24 @@ function construirModelo() {
   seg('#segFrontera', 'frontera'); seg('#segRts', 'rts'); seg('#segOrient', 'orient');
   $('#selAnio').addEventListener('change', e => { E.anio = +e.target.value; actualizar(); });
   $('#selRegion').addEventListener('change', e => { E.region = e.target.value; actualizar({ soloVista: true }); });
+  $('#selSfa').addEventListener('change', e => { E.sfaSalida = e.target.value === E.sal[0] ? null : e.target.value; actualizar(); });
   $('#chkQuiebres').addEventListener('change', e => { E.quiebres = e.target.checked; actualizar(); });
   $('#chkAtipicos').addEventListener('change', e => { E.atipicos = e.target.checked; actualizar(); });
   $('#btnRestablecer').addEventListener('click', () => {
     Object.assign(E, JSON.parse(JSON.stringify(PREDET)));
     actualizar();
     aviso(t('aviso.restablecido'));
+    $('#btnModelo').focus();   // el enlace se oculta al volver al inicio: el foco pasa al botón vecino
   });
-  $('#modeloTog').addEventListener('click', () => {
-    const ab = !$('#modelo').classList.contains('abierto');
-    $('#modelo').classList.toggle('abierto', ab);
-    $('#modeloTog').setAttribute('aria-expanded', String(ab));
+  const cajon = $('#modelo');
+  $('#btnModelo').addEventListener('click', () => abrirDlg(cajon));
+  $('#cerrarModelo').addEventListener('click', () => cerrarDlg(cajon));
+  cerrarAlVelo(cajon);
+  // en el teléfono los filtros se abren con un botón que resume lo elegido
+  $('#filtrosTog').addEventListener('click', () => {
+    const ab = !$('#filtros').classList.contains('abierto');
+    $('#filtros').classList.toggle('abierto', ab);
+    $('#filtrosTog').setAttribute('aria-expanded', String(ab));
   });
 }
 function sincronizarModelo() {
@@ -445,28 +469,56 @@ function sincronizarModelo() {
     $$(id + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === E[c]))));
   $('#chkQuiebres').checked = E.quiebres;
   $('#chkAtipicos').checked = E.atipicos;
-  // años, con cuántos hospitales entran al modelo en cada uno
+  // años: los que no tienen hospitales con todos los datos del cálculo lo dicen en la lista
   const vars = E.ent.concat(E.sal);
-  $('#selAnio').innerHTML = modelo.anios.slice().reverse().map(a => {
-    const n = completos(a, vars).length;
-    return `<option value="${a}"${a === E.anio ? ' selected' : ''}>${esc(n ? t('modelo.anioOpc', { a, n }) : t('modelo.anioSin', { a }))}</option>`;
-  }).join('');
-  if (!modelo.anios.includes(E.anio)) { E.anio = modelo.anios[modelo.anios.length - 1]; $('#selAnio').value = E.anio; }
+  if (!modelo.anios.includes(E.anio)) E.anio = modelo.anios[modelo.anios.length - 1];
+  $('#selAnio').innerHTML = modelo.anios.slice().reverse().map(a =>
+    `<option value="${a}"${a === E.anio ? ' selected' : ''}>${esc(completos(a, vars).length ? String(a) : t('modelo.anioSin', { a }))}</option>`).join('');
   const regiones = Object.keys(modelo.regiones).map(Number).sort((a, b) => a - b);
   const ordenNorteSur = [15, 1, 2, 3, 4, 5, 13, 6, 7, 16, 8, 9, 14, 10, 11, 12].filter(r => regiones.includes(r));
   $('#selRegion').innerHTML = `<option value="todas">${esc(t('modelo.regionTodas'))}</option>` +
     ordenNorteSur.map(r => `<option value="${r}"${String(r) === String(E.region) ? ' selected' : ''}>${esc(modelo.regiones[r])}</option>`).join('');
-  $('#modeloResumen').textContent = resumenModelo(true);
+  // el segundo método (SFA) usa un solo producto: se elige solo si el cálculo tiene más de uno
+  $('#campoSfa').hidden = E.sal.length < 2;
+  $('#selSfa').innerHTML = E.sal.map(x => `<option value="${x}"${x === salidaSFA() ? ' selected' : ''}>${esc(t('varc.' + x))}</option>`).join('');
+  sincronizarEstado();
 }
-function resumenModelo(corto) {
-  const rts = t(E.rts === 'VRS' ? 'frase.vrs' : 'frase.crs'), or = t(E.orient === 'in' ? 'frase.in' : 'frase.out');
-  if (corto) return `${E.anio}, DEA ${E.rts}, ${or}`;
+// lo que cambia con cualquier filtro: la frase del cálculo, el resumen del teléfono y el enlace para volver al inicio
+function sincronizarEstado() {
+  $('#modeloFrase').innerHTML = resumenModelo();
+  $('#filtrosResumen').textContent = t('fil.resumen', { a: E.anio, n: E.grupos.length, r: E.region === 'todas' ? t('fil.pais') : (modelo.regiones[E.region] || '') });
+  $('#btnRestablecer').hidden = !modificado();
+  medirCromo();
+}
+// ¿el cálculo o los filtros difieren de los iniciales?
+function modificado() {
+  const norm = (k, v) => JSON.stringify(k === 'grupos' ? v.slice().sort() : v);
+  return Object.keys(PREDET).some(k => norm(k, E[k]) !== norm(k, PREDET[k]));
+}
+function resumenModelo() {
   return t('frase.modelo', {
-    rts, or, fr: t(E.frontera === 'grupo' ? 'frase.porNivel' : 'frase.unica'),
+    rts: t(E.rts === 'VRS' ? 'frase.vrs' : 'frase.crs'), or: t(E.orient === 'in' ? 'frase.in' : 'frase.out'),
+    fr: t(E.frontera === 'grupo' ? 'frase.porNivel' : 'frase.unica'),
     ent: E.ent.map(x => t('varc.' + x)).join(', '), sal: E.sal.map(x => t('varc.' + x)).join(', '), a: E.anio
   });
 }
 PE.resumenModelo = resumenModelo;
+PE.modificado = modificado;
+
+/* ------------------------------------------------------------------ barras fijas
+   La cabecera, las pestañas y los filtros quedan fijos arriba en pantallas anchas. Su alto real
+   (los filtros pueden ocupar dos filas) se mide y se deja en variables CSS, que usan la columna
+   del hospital y los saltos a secciones. En pantallas angostas solo quedan fijas las pestañas. */
+function medirCromo() {
+  const fija = el => (el && !el.hidden && getComputedStyle(el).position === 'sticky' ? el.offsetHeight : 0);
+  const hTop = fija($('#top')), hTabs = fija($('#pestanas')), hFil = fija($('#filtros'));
+  const r = document.documentElement.style;
+  r.setProperty('--top-h', hTop + 'px');
+  r.setProperty('--tabs-h', hTabs + 'px');
+  r.setProperty('--cromo-h', (hTop + hTabs + hFil) + 'px');
+}
+const angosto = () => window.matchMedia('(max-width:1179px)').matches;
+PE.angosto = angosto;
 
 /* ------------------------------------------------------------------ pestañas */
 const PESTANAS = ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos', 'datos'];
@@ -479,34 +531,50 @@ function irA(tab, foco) {
     b.tabIndex = on ? 0 : -1;
   });
   $$('.vista').forEach(v => v.classList.toggle('activa', v.id === 'v-' + tab));
-  $('#cuerpo').classList.toggle('sin-modelo', tab === 'datos');
+  // Datos describe la base completa: ahí no aplican los filtros ni el hospital elegido
+  const sinFiltros = tab === 'datos';
+  $('#filtros').hidden = sinFiltros;
+  $('#hosp').hidden = sinFiltros;
+  $('#cuerpo').classList.toggle('sin-hosp', sinFiltros);
+  medirCromo();
   try { history.replaceState(null, '', '#' + tab); } catch (e) { /* file:// en algunos navegadores */ }
   dibujar();
   if (foco) { const v = $('#v-' + tab); v.setAttribute('tabindex', '-1'); v.focus({ preventScroll: true }); }
   window.scrollTo({ top: 0 });
 }
 PE.irA = irA;
+// elegir un hospital: vale para todas las pestañas y no cambia de pestaña. Si el clic vino del
+// contenido (un punto, una fila) y la columna del hospital está arriba (pantalla angosta), se muestra
+function seleccionar(id, desdeContenido) {
+  E.sel = id;
+  dibujar();
+  if (desdeContenido && PE.mostrarHosp) PE.mostrarHosp();
+}
+// desde Datos, donde no hay columna del hospital, elegir uno lleva a Eficiencia
 function verFicha(id) { E.sel = id; irA('eficiencia'); }
-function seleccionar(id) { E.sel = id; dibujar(); }
 PE.verFicha = verFicha; PE.seleccionar = seleccionar; PE.dibujar = () => dibujar();
 
 function dibujar() {
   const v = PE.vistas && PE.vistas[E.tab];
   if (!v) return;
   try { v(); } catch (err) { console.error(err); }
-  // el buscador de la cabecera muestra siempre el hospital elegido (vacío si no hay), salvo mientras se escribe
+  if (PE.pintarHosp) { try { PE.pintarHosp(); } catch (err) { console.error(err); } }
+  sincronizarBuscador();
+  // términos técnicos con su definición al pasar el mouse o con el teclado
+  if (PE.marcarTerminos) ['v-' + E.tab, 'hosp', 'modelo'].forEach(id => PE.marcarTerminos(document.getElementById(id)));
+}
+// el buscador de la cabecera muestra siempre el hospital elegido (vacío si no hay), salvo mientras se escribe
+function sincronizarBuscador() {
   const bh = document.getElementById('buscarHosp');
   if (bh && document.activeElement !== bh) bh.value = E.sel && modelo.hosp[E.sel] ? nombre(E.sel) : '';
-  // términos técnicos con su definición en tooltip, en la vista y en la barra lateral
-  if (PE.marcarTerminos) { PE.marcarTerminos(document.getElementById('v-' + E.tab)); PE.marcarTerminos(document.getElementById('modelo')); }
 }
+PE.sincronizarBuscador = sincronizarBuscador;
 let actualizando = false;
 function actualizar(op) {
   if (actualizando) return;
   actualizando = true;
   try {
-    if (!(op && op.soloVista)) sincronizarModelo();
-    else $('#modeloResumen').textContent = resumenModelo(true);
+    if (!(op && op.soloVista)) sincronizarModelo(); else sincronizarEstado();
     if (E.sel && !modelo.hosp[E.sel]) E.sel = null;
     dibujar();
   } finally { actualizando = false; }
@@ -577,16 +645,19 @@ function iniciar() {
     sincronizarModelo();
     dibujar();
   }));
-  const velo = $('#ayuda');
-  const abrirAyuda = () => { velo.classList.add('on'); velo.setAttribute('aria-hidden', 'false'); $('#cerrarAyuda').focus(); };
-  const cerrarAyuda = () => { velo.classList.remove('on'); velo.setAttribute('aria-hidden', 'true'); $('#btnAyuda').focus(); };
-  $('#btnAyuda').addEventListener('click', abrirAyuda);
-  $('#cerrarAyuda').addEventListener('click', cerrarAyuda);
-  velo.addEventListener('click', e => { if (e.target === velo) cerrarAyuda(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && velo.classList.contains('on')) cerrarAyuda(); });
+  const ayuda = $('#ayuda');
+  $('#btnAyuda').addEventListener('click', () => abrirDlg(ayuda));
+  $('#cerrarAyuda').addEventListener('click', () => cerrarDlg(ayuda));
+  cerrarAlVelo(ayuda);
+  // las barras fijas se vuelven a medir cuando cambian de alto (los filtros pueden pasar a dos filas)
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(medirCromo);
+    ['#top', '#pestanas', '#filtros'].forEach(q => ro.observe($(q)));
+  }
   let tr = null;
   let anchoPrevio = window.innerWidth;
   window.addEventListener('resize', () => {
+    medirCromo();
     clearTimeout(tr);
     tr = setTimeout(() => { if (Math.abs(window.innerWidth - anchoPrevio) > 8) { anchoPrevio = window.innerWidth; dibujar(); } }, 160);
   });

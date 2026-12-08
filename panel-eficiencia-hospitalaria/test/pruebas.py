@@ -18,7 +18,7 @@ def png_liso(rgb, lado=256):
     trozo = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
     return b'\x89PNG\r\n\x1a\n' + trozo(b'IHDR', struct.pack('>IIBBBBB', lado, lado, 8, 2, 0, 0, 0)) + trozo(b'IDAT', zlib.compress(fila * lado)) + trozo(b'IEND', b'')
 MOSAICO = png_liso((236, 234, 228))
-PREF = 'an|fue|guia|app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda'
+PREF = 'an|fue|guia|app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda|hosp|fil|vista|graf'
 CLAVE_RX = re.compile(r'\b(?:' + PREF + r')\.[a-zA-Z][a-zA-Z0-9.]*')
 MARCA_RX = re.compile(r'\{[a-z0-9]+\}|\{\w+\?')
 TABS = ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos', 'datos']
@@ -42,9 +42,15 @@ def abrir(pg, lang='es'):
     pg.reload()
     pg.wait_for_selector('#kpis', timeout=60000)
     pg.wait_for_timeout(300)
-    # las opciones avanzadas del modelo parten plegadas; las pruebas las abren para usar sus controles
-    pg.avanzado_cerrado = pg.evaluate("!document.getElementById('modeloAvanzado').open")
-    pg.evaluate("document.getElementById('modeloAvanzado').open = true")
+
+class cajon:
+    """Abre «Ajustar el cálculo», deja usar sus controles y lo cierra con Escape (el cajón es modal)."""
+    def __init__(self, pg): self.pg = pg
+    def __enter__(self):
+        self.pg.click('#btnModelo'); self.pg.wait_for_timeout(250)
+        return self.pg
+    def __exit__(self, *a):
+        self.pg.keyboard.press('Escape'); self.pg.wait_for_timeout(450)
 
 def texto_limpio(pg, donde):
     txt = pg.evaluate("() => document.body.innerText + ' ' + Array.from(document.querySelectorAll('[aria-label],[placeholder],[title]')).map(e => (e.getAttribute('aria-label')||'') + ' ' + (e.getAttribute('placeholder')||'') + ' ' + (e.getAttribute('title')||'')).join(' ')")
@@ -55,10 +61,10 @@ def texto_limpio(pg, donde):
 def ir(pg, tab):
     pg.click(f'.tab[data-tab="{tab}"]')
     pg.wait_for_timeout(350)
-    # los paneles secundarios parten plegados: las pruebas los abren para revisar su contenido
-    if pg.evaluate("document.querySelectorAll('.vista:not([hidden]) details.plegable:not([open])').length"):
-        pg.evaluate("document.querySelectorAll('.vista:not([hidden]) details.plegable').forEach(d => d.open = true)")
-        pg.wait_for_timeout(500)
+    # el detalle técnico parte cerrado, como filas desplegables: las pruebas las abren para revisar su contenido
+    for _ in range(4):
+        if not pg.evaluate("(() => { const d = document.querySelector('.vista.activa details.plegable:not([open])'); if (d) d.open = true; return !!d; })()"): break
+        pg.wait_for_timeout(350)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -72,11 +78,16 @@ with sync_playwright() as p:
         for tab in TABS:
             ir(pg, tab)
             texto_limpio(pg, f'{lang}/{tab}')
+        ir(pg, 'resumen')
         pg.click('#btnAyuda'); pg.wait_for_timeout(200)
         check(pg.is_visible('#ayuda .tarjeta'), f'{lang}: la ayuda abre')
         texto_limpio(pg, f'{lang}/ayuda')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
-        check(not pg.is_visible('#ayuda .tarjeta'), f'{lang}: Escape cierra la ayuda')
+        check(not pg.is_visible('#ayuda .tarjeta') and pg.evaluate("document.activeElement.id") == 'btnAyuda', f'{lang}: Escape cierra la ayuda y el foco vuelve a su botón')
+        with cajon(pg):
+            check(pg.is_visible('#modelo #chkEnt') and len(pg.inner_text('#modeloFrase')) > 60, f'{lang}: «Ajustar el cálculo» abre con la frase del cálculo y sus opciones')
+            texto_limpio(pg, f'{lang}/cajón del cálculo')
+        check(not pg.is_visible('#modelo #chkEnt') and pg.evaluate("document.activeElement.id") == 'btnModelo', f'{lang}: Escape cierra el cajón y el foco vuelve a su botón')
         check(not pg.errores, f'{lang}: sin errores de consola {pg.errores[:2]}')
         ctx.close()
 
@@ -85,60 +96,91 @@ with sync_playwright() as p:
     ctx, pg = pagina(b)
     abrir(pg, 'es')
     kpi0 = pg.inner_text('#kpis')
-    sin = pg.evaluate("PE.E.sel === null && !document.querySelector('#v-resumen .panel.analisis') && !!document.querySelector('#v-resumen .guia-pasos')")
-    check(sin, 'al abrir no hay hospital elegido: solo la pista para buscar')
+    sin = pg.evaluate("PE.E.sel === null && !!document.querySelector('#hosp .hosp-vacio') && !document.querySelector('#hosp .hosp-cab')")
+    check(sin, 'al abrir no hay hospital elegido: la columna dice qué hacer')
+    check(pg.evaluate("document.querySelectorAll('#hosp .hosp-ej [data-par]').length") == 5, 'la columna vacía ofrece cinco hospitales de ejemplo para partir')
+    check(not pg.is_visible('#btnRestablecer'), 'con el cálculo inicial no se muestra «Volver al cálculo inicial»')
+    # estructura: una sola zona por tipo de control
+    est = pg.evaluate("""(() => { const y = q => document.querySelector(q).getBoundingClientRect(); const h = y('#hosp'), m = y('#contenido'), f = y('#filtros'), t = y('#pestanas');
+      return { derecha: h.left >= m.right, filtrosBajoTabs: f.top >= t.bottom - 1, sinBarra: !document.querySelector('aside.modelo'), selEnPaneles: document.querySelectorAll('.vista.activa .panel select, .vista.activa .panel .seg').length }; })()""")
+    check(est['derecha'] and est['filtrosBajoTabs'] and est['sinBarra'] and est['selEnPaneles'] == 0, f'estructura: filtros en una fila bajo las pestañas, hospital a la derecha y ningún control dentro de un panel ({est})')
     # buscador de la cabecera: elige el hospital para todas las pestañas y se queda en la actual
     pg.fill('#buscarHosp', 'sotero'); pg.wait_for_timeout(250)
     opc = pg.inner_text('#listaHosp')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(800)
     check('Sótero' in opc and pg.evaluate('PE.E.tab') == 'resumen' and 'Sótero' in pg.evaluate('PE.nombre(PE.E.sel)'), f'el buscador de la cabecera elige el hospital sin cambiar de pestaña ({opc[:60]!r})')
     check('Hospitalario' in pg.evaluate('PE.nombre(PE.E.sel)'), 'el nombre corregido dice «Hospitalario», no «Hosp.ario»')
-    check('Servicio de Salud Metropolitano Sur Oriente' in pg.inner_text('#v-resumen .panel.analisis h3 small'), 'el hospital elegido muestra su servicio de salud (Sótero del Río: Metropolitano Sur Oriente)')
+    check('Servicio de Salud Metropolitano Sur Oriente' in pg.inner_text('#hosp .hosp-sub'), 'el hospital elegido muestra su servicio de salud (Sótero del Río: Metropolitano Sur Oriente)')
     for tb in ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos']:
         pg.click(f'.tab[data-tab="{tb}"]'); pg.wait_for_timeout(500)
-        an = pg.evaluate(f"(() => {{ const p = document.querySelector('#v-{tb} .panel.analisis'); return p ? [p.querySelector('h3').innerText, p.querySelectorAll('.texto-an p').length, p.querySelector('.texto-an').innerText] : null; }})()")
+        an = pg.evaluate("(() => { const p = document.querySelector('#hosp'); return p.querySelector('h2') ? [p.querySelector('h2').innerText, p.querySelectorAll('.texto-an p').length, p.querySelector('.texto-an').innerText] : null; })()")
         check(an is not None and 'Sótero' in an[0] and an[1] >= 1 and len(an[2]) > 60 and 'undefined' not in an[2] and 'NaN' not in an[2] and '{' not in an[2], f'{tb}: análisis en palabras del hospital elegido ({(an[2][:90] if an else None)!r})')
-    ok_id = pg.evaluate("(() => { const a = PE.E.anio, d = PE.dea(a), m = PE.malmquist(PE.anioAnterior(a), a), g = PE.agrupar(a); return d.ids.find(id => !d.porId[id].frontera && m.porId[id] && g.ids.includes(id)); })()")
+        check(pg.evaluate("document.querySelectorAll('.vista.activa .panel select, .vista.activa .panel .seg').length") == 0, f'{tb}: ningún control dentro de un panel de gráfico')
+    ok_id = pg.evaluate("(() => { const a = PE.E.anio, d = PE.dea(a), m = PE.malmquist(PE.anioAnterior(a), a), g = PE.agrupar(a); return d.ids.find(id => !d.porId[id].frontera && d.porId[id].pares.length >= 2 && m.porId[id] && g.ids.includes(id)); })()")
     pg.evaluate(f"PE.seleccionar('{ok_id}')")
     for tb in ['eficiencia', 'productividad', 'grupos']:
         pg.click(f'.tab[data-tab="{tb}"]'); pg.wait_for_timeout(400)
-    ef = pg.evaluate("(() => { const p = document.querySelector('#v-eficiencia .panel.analisis'); return [p.querySelector('.veredicto').innerText.length, p.querySelectorAll('.tabla-an tbody tr').length, [...p.querySelectorAll('h4')].map(h => h.innerText).join('|')]; })()")
-    check(ef[0] > 80 and ef[1] >= 6 and 'Qué tan seguro es' in ef[2], f'Eficiencia: veredicto, tabla frente al típico del grupo y «Qué tan seguro es» ({ef})')
-    pr = pg.inner_text('#v-productividad .panel.analisis')
+    pg.click('.tab[data-tab="eficiencia"]'); pg.wait_for_timeout(400)
+    ef = pg.evaluate("(() => { const p = document.querySelector('#hosp'); return [p.querySelector('.veredicto').innerText.length, p.querySelectorAll('.tabla-an tbody tr').length, [...p.querySelectorAll('h3')].map(h => h.innerText).join('|'), !!p.querySelector('#gTira svg'), !!p.querySelector('#gSerieH svg'), p.querySelectorAll('[data-par]').length]; })()")
+    check(ef[0] > 80 and ef[1] >= 6 and 'Qué tan seguro es' in ef[2] and 'Qué mirar' in ef[2], f'Eficiencia: veredicto, tabla frente al típico, «Qué tan seguro es» y «Qué mirar» ({ef[:3]})')
+    check(ef[3] and ef[4] and ef[5] >= 2, f'la columna trae la tira de posición, la eficiencia por año y los hospitales de referencia ({ef[3:]})')
+    check(pg.evaluate("!document.getElementById('ficha')"), 'el hospital elegido aparece una sola vez: ya no hay ficha aparte')
+    pg.click('#hosp details[data-k="hospMetas"] summary'); pg.wait_for_timeout(200)
+    check(pg.evaluate("document.querySelectorAll('#hosp details[data-k=\"hospMetas\"] table tbody tr').length") >= 4 and pg.is_visible('#hosp details[data-k="hospMetas"] table'), 'las metas por variable se abren a pedido')
+    pg.click('.tab[data-tab="productividad"]'); pg.wait_for_timeout(400)
+    pr = pg.inner_text('#hosp')
     check('En lo que produce' in pr and 'ya descontada la inflación' in pr, 'Productividad explica qué pasó con su gasto y con lo que produce')
-    check('silueta' in pg.inner_text('#v-grupos .panel.analisis'), 'Grupos dice qué tan separados están los grupos')
-    check(pg.evaluate("!document.getElementById('buscarEf') && !document.getElementById('cmpBuscar')"), 'no quedan buscadores secundarios: solo el de la cabecera')
-    pg.click('#v-grupos [data-sel="quitar"]'); pg.wait_for_timeout(400)
-    check(pg.evaluate("PE.E.sel") is None and pg.is_visible('#v-grupos .guia-pasos'), '«Quitar selección» limpia el hospital y deja la pista para buscar')
+    pg.click('.tab[data-tab="grupos"]'); pg.wait_for_timeout(400)
+    check('silueta' in pg.inner_text('#hosp'), 'Grupos dice qué tan separados están los grupos')
+    check(pg.evaluate("!document.getElementById('buscarEf') && !document.getElementById('cmpBuscar') && document.querySelectorAll('input[type=search]').length === 1"), 'un solo buscador: el de la cabecera')
+    pg.click('#hosp [data-sel="quitar"]'); pg.wait_for_timeout(400)
+    check(pg.evaluate("PE.E.sel") is None and pg.is_visible('#hosp .hosp-vacio') and pg.evaluate("document.activeElement.dataset.sel") == 'buscar', '«Quitar selección» limpia el hospital, deja la invitación y el foco queda en ella')
+    pg.click('#hosp [data-sel="buscar"]'); pg.wait_for_timeout(150)
+    check(pg.evaluate("document.activeElement.id") == 'buscarHosp', '«Buscar un hospital» lleva el foco al buscador de la cabecera')
     pg.click('.tab[data-tab="resumen"]'); pg.wait_for_timeout(500)
-    # ayudas y detalle a pedido (frontend-design, Nielsen)
-    check(pg.avanzado_cerrado, 'las opciones avanzadas del modelo parten plegadas')
+    # ayuda discreta por panel y detalle a pedido (frontend-design, Nielsen)
     nay = pg.evaluate("document.querySelectorAll('#v-resumen .btn-ay').length")
-    check(nay >= 4, f'cada panel del Resumen tiene su botón de ayuda ({nay})')
+    check(nay >= 4, f'cada panel del Resumen tiene su «i» de ayuda ({nay})')
+    check(pg.evaluate("[...document.querySelectorAll('#v-resumen .btn-ay')].every(b => b.getAttribute('aria-label') && b.innerText.trim() === '')"), 'la «i» es un icono con nombre accesible, sin texto que ensucie el panel')
     pg.locator('#v-resumen .btn-ay').first.click(); pg.wait_for_timeout(150)
     caja = pg.evaluate("(() => { const b = document.querySelector('#v-resumen .btn-ay'); const c = document.getElementById(b.getAttribute('aria-controls')); return [b.getAttribute('aria-expanded'), c.hidden, c.innerText.length]; })()")
-    check(caja[0] == 'true' and not caja[1] and caja[2] > 80, f'el botón «?» abre una ayuda con texto ({caja})')
+    check(caja[0] == 'true' and not caja[1] and caja[2] > 80, f'la «i» abre una ayuda con texto ({caja})')
     pg.locator('#v-resumen .btn-ay').first.click(); pg.wait_for_timeout(150)
     check(pg.evaluate("document.getElementById(document.querySelector('#v-resumen .btn-ay').getAttribute('aria-controls')).hidden"), 'el mismo botón cierra la ayuda')
-    check('169' in kpi0 and '88 %' in kpi0 and '52' in kpi0 and '992' in kpi0 and '19,8' in kpi0, 'cifras del Resumen: 169, 88 %, 52, $992 mil millones, −19,8 %')
+    check(pg.evaluate("document.querySelectorAll('#v-resumen details.plegable').length") == 0, 'el Resumen no tiene paneles cerrados: todo su contenido está a la vista')
+    check('88 %' in kpi0 and '52' in kpi0 and '992' in kpi0 and '19,8' in kpi0 and pg.evaluate("document.querySelectorAll('#kpis .kpi').length") == 4, 'cifras del Resumen: 88 %, 52, $992 mil millones, −19,8 %')
+    check('169 hospitales evaluados de 188' in pg.inner_text('#v-resumen .alcance'), 'el alcance del Resumen dice cuántos hospitales se evaluaron (169 de 188)')
+    check(pg.evaluate("document.querySelectorAll('#kpis .kpi.hero').length") == 1 and pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#kpis .kpi.hero .v')).fontSize)") >= 48, 'una sola cifra principal, de 48 px o más (skill dataviz)')
+    check(pg.evaluate("getComputedStyle(document.querySelector('#kpis .kpi .v')).fontVariantNumeric") != 'tabular-nums', 'las cifras grandes usan cifras proporcionales (skill dataviz)')
+    jerga = [w for w in ('DEA', 'SFA', 'Malmquist', 'frontera') if w in kpi0 or w in pg.inner_text('header.top')]
+    check(not jerga, f'ni la cabecera ni las cifras clave usan jerga ({jerga})')
     check(pg.evaluate("document.querySelectorAll('#mapa .leaflet-interactive').length") > 150, 'mapa con los hospitales dibujados')
     check(pg.evaluate("document.querySelectorAll('#mapa path.leaflet-interactive, #mapa .leaflet-overlay-pane path').length") > 0, 'contornos regionales sin conexión')
-    # clic en un punto del enjambre abre la ficha
-    pg.click('#gDist circle.pt >> nth=5'); pg.wait_for_timeout(400)
-    check(pg.evaluate("PE.E.tab") == 'eficiencia' and pg.is_visible('#ficha .ficha-h h3'), 'clic en el enjambre abre la ficha en Eficiencia')
-    nombre1 = pg.inner_text('#ficha .ficha-h h3')
-    pg.click('#tablaEf tbody tr >> nth=3'); pg.wait_for_timeout(300)
-    nombre2 = pg.inner_text('#ficha .ficha-h h3')
-    check(nombre1 != nombre2 and pg.get_attribute('#tablaEf tbody tr >> nth=3', 'aria-selected') == 'true', 'clic en una fila cambia la ficha y marca la fila')
+    # un clic en un punto elige el hospital sin cambiar de pestaña, igual en todos los gráficos
+    pg.click('#gDist circle.pt >> nth=5'); pg.wait_for_timeout(500)
+    check(pg.evaluate("PE.E.tab") == 'resumen' and pg.evaluate("PE.E.sel") is not None and pg.inner_text('#hosp h2') == pg.evaluate("PE.nombre(PE.E.sel)"), 'clic en un punto del Resumen elige el hospital y no cambia de pestaña')
+    check(pg.evaluate("document.querySelectorAll('#gDist circle.pt.sel').length") == 1 and pg.input_value('#buscarHosp') == pg.inner_text('#hosp h2'), 'el hospital elegido queda marcado en el gráfico y escrito en el buscador')
+    ir(pg, 'eficiencia')
+    nombre1 = pg.inner_text('#hosp h2')
+    check(pg.evaluate("(() => { const e = document.querySelector('#tablaEf .tabla-env'), f = e.querySelector('tr[aria-selected=\"true\"]'); if (!f) return false; const a = e.getBoundingClientRect(), b = f.getBoundingClientRect(); return b.top >= a.top && b.bottom <= a.bottom; })()"), 'al llegar a Eficiencia, la fila del hospital elegido queda a la vista en la tabla')
+    pos0 = pg.evaluate("document.querySelector('#tablaEf .tabla-env').scrollTop")
+    # se elige la fila que sigue a la marcada, que está a la vista (un clic en una fila oculta haría que la prueba moviera la tabla)
+    k = pg.evaluate("[...document.querySelectorAll('#tablaEf tbody tr')].findIndex(f => f.getAttribute('aria-selected') === 'true') + 1")
+    pg.click(f'#tablaEf tbody tr >> nth={k}'); pg.wait_for_timeout(300)
+    nombre2 = pg.inner_text('#hosp h2')
+    check(nombre1 != nombre2 and pg.get_attribute(f'#tablaEf tbody tr >> nth={k}', 'aria-selected') == 'true', 'clic en una fila cambia el hospital de la columna y marca la fila')
+    check(pg.evaluate("document.querySelector('#tablaEf .tabla-env').scrollTop") == pos0, 'la tabla no pierde su posición al elegir una fila')
     # ordenar por lugar
     pg.click('#tablaEf th button[data-col="lugar"]'); pg.wait_for_timeout(200)
     check(pg.get_attribute('#tablaEf th:has(button[data-col="lugar"])', 'aria-sort') in ('ascending', 'descending'), 'ordenar la tabla por lugar')
-    # clic en una fila también actualiza el análisis
-    check(nombre2 in pg.inner_text('.vista.activa .panel.analisis h3'), 'clic en una fila actualiza el análisis en palabras')
     # elegir un hospital con referentes y compararlos
     ident = pg.evaluate("(() => { const d = PE.dea(PE.E.anio); return d.ids.find(id => d.porId[id].pares.length >= 2); })()")
     pg.evaluate(f"PE.seleccionar('{ident}')"); pg.evaluate("PE.irA('eficiencia')"); pg.wait_for_timeout(300)
-    check(pg.evaluate("document.querySelectorAll('#ficha [data-par]').length") >= 2, 'la ficha lista hospitales de referencia')
+    check(pg.evaluate("document.querySelectorAll('#hosp [data-par]').length") >= 2, 'la columna lista los hospitales de referencia')
+    par = pg.get_attribute('#hosp [data-par] >> nth=0', 'data-par')
+    pg.click('#hosp [data-par] >> nth=0'); pg.wait_for_timeout(400)
+    check(pg.evaluate("PE.E.sel") == par and pg.evaluate("PE.E.tab") == 'eficiencia', 'clic en un hospital de referencia lo elige')
+    pg.evaluate(f"PE.seleccionar('{ident}')"); pg.wait_for_timeout(300)
     pg.click('#btnCmpPares'); pg.wait_for_timeout(500)
     n_cmp = pg.evaluate("PE.E.comparar.length")
     check(pg.evaluate("PE.E.tab") == 'comparar' and n_cmp >= 3, f'«Comparar con sus referentes» abre Comparar con {n_cmp} hospitales')
@@ -149,43 +191,58 @@ with sync_playwright() as p:
     check(pg.is_visible('#listaHosp button'), 'sugerencias al buscar un hospital en la cabecera')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(450)
     check(pg.evaluate("PE.E.comparar.length") == n_cmp and pg.evaluate("PE.E.tab") == 'comparar', 'en Comparar, el buscador de la cabecera agrega el hospital')
-    check('Valdivia' in pg.inner_text('.vista.activa .panel.analisis h3') and 'comparando' in pg.inner_text('.vista.activa .panel.analisis'), 'Comparar explica dónde queda el hospital elegido frente a los demás')
+    check('Valdivia' in pg.inner_text('#hosp h2') and 'comparando' in pg.inner_text('#hosp'), 'Comparar explica dónde queda el hospital elegido frente a los demás')
     texto_limpio(pg, 'comparar tras cambios')
-    # cambiar el modelo
+    # cambiar el cálculo: las opciones están en el cajón y se aplican al instante
     ir(pg, 'resumen')
-    pg.click('#segRts button[data-v="CRS"]'); pg.wait_for_timeout(500)
-    pg.click('#segOrient button[data-v="out"]'); pg.wait_for_timeout(500)
+    with cajon(pg):
+        pg.click('#segRts button[data-v="CRS"]'); pg.wait_for_timeout(500)
+        pg.click('#segOrient button[data-v="out"]'); pg.wait_for_timeout(500)
+        check('constantes' in pg.inner_text('#modeloFrase') and 'producción' in pg.inner_text('#modeloFrase'), 'la frase del cajón dice cómo se está calculando tras cada cambio')
     kpi1 = pg.inner_text('#kpis')
-    check(kpi1 != kpi0 and 'más de' in kpi1, 'CRS orientado a producción cambia las cifras (producción que falta)')
-    pg.click('#segFrontera button[data-v="unica"]'); pg.wait_for_timeout(500)
+    check(kpi1 != kpi0 and 'Más de' in kpi1 and 'Producción que se podría sumar' in kpi1, 'retornos constantes y «producir más» cambian las cifras (producción que se podría sumar)')
+    check(pg.is_visible('#btnRestablecer'), 'con el cálculo cambiado aparece «Volver al cálculo inicial» en la fila de filtros')
+    with cajon(pg):
+        pg.click('#segFrontera button[data-v="unica"]'); pg.wait_for_timeout(500)
     pg.click('#chipsNivel .chip[data-n="0"]'); pg.wait_for_timeout(500)
-    check(pg.evaluate("PE.dea(PE.E.anio).grupos.length") == 1, 'frontera única con los sin clasificar')
+    check(pg.evaluate("PE.dea(PE.E.anio).grupos.length") == 1, 'una sola frontera con los sin clasificar')
     texto_limpio(pg, 'resumen con frontera única')
     for tab in TABS:
         ir(pg, tab)
     texto_limpio(pg, 'pestañas con frontera única')
     ir(pg, 'resumen')
     pg.click('#btnRestablecer'); pg.wait_for_timeout(500)
-    check(pg.inner_text('#kpis') == kpi0, 'volver al modelo inicial recupera las cifras')
+    check(pg.inner_text('#kpis') == kpi0 and not pg.is_visible('#btnRestablecer') and pg.evaluate("document.activeElement.id") == 'btnModelo', 'volver al cálculo inicial recupera las cifras, oculta el enlace y deja el foco en el botón vecino')
+    # no deja el cálculo sin recursos: el aviso se ve aunque el cajón esté abierto
+    with cajon(pg):
+        for v in ['remuneraciones', 'bienesyservicios', 'diascamadisponibles']:
+            pg.click(f'#chkEnt input[value="{v}"]'); pg.wait_for_timeout(350)
+        check(pg.evaluate("PE.E.ent.length") == 1 and pg.is_visible('#toast.on') and 'al menos un recurso' in pg.inner_text('#toast'), 'el cálculo no queda sin recursos y el aviso se ve con el cajón abierto')
+    pg.click('#btnRestablecer'); pg.wait_for_timeout(500)
     # año sin datos (2021: quiebre en urgencias)
-    ir(pg, 'resumen')
     pg.select_option('#selAnio', '2021'); pg.wait_for_timeout(500)
     vac = pg.inner_text('#v-resumen')
-    check('No hay hospitales' in vac and 'urgencia' in vac.lower() and 'quiebre' in vac, 'año 2021: explica que urgencias tiene quiebre')
-    pg.uncheck('#chkQuiebres'); pg.wait_for_timeout(600)
+    check('No hay hospitales' in vac and 'urgencia' in vac.lower() and 'quiebre' in vac and 'Ajustar el cálculo' in vac, 'año 2021: explica que urgencias tiene quiebre y dónde cambiarlo')
+    check('sin datos' in pg.inner_text('#selAnio'), 'la lista de años avisa cuáles no tienen datos')
+    with cajon(pg):
+        pg.uncheck('#chkQuiebres'); pg.wait_for_timeout(600)
     check(pg.is_visible('#kpis'), 'al incluir los años con quiebre, 2021 se puede analizar')
-    pg.check('#chkQuiebres'); pg.select_option('#selAnio', '2020'); pg.wait_for_timeout(500)
+    with cajon(pg):
+        pg.check('#chkQuiebres'); pg.wait_for_timeout(400)
+    pg.select_option('#selAnio', '2020'); pg.wait_for_timeout(500)
     # región
     pg.select_option('#selRegion', '13'); pg.wait_for_timeout(500)
-    check(pg.inner_text('#kpis') != kpi0, 'filtrar por Región Metropolitana cambia las cifras mostradas')
+    check(pg.inner_text('#kpis') != kpi0 and 'Metropolitana' in pg.inner_text('#v-resumen .alcance'), 'filtrar por Región Metropolitana cambia las cifras y el alcance lo dice')
     pg.select_option('#selRegion', '15'); pg.wait_for_timeout(500)
     for tab in TABS:
         ir(pg, tab)
         txt = pg.inner_text('body')
         check(not re.search(r'\b1 (hospitales|hospitals|hospitais)\b', txt), f'región de Arica/{tab}: sin «1 hospitales»')
     ir(pg, 'resumen')
-    check('hospital evaluado' in pg.inner_text('#kpis') or 'hospitales evaluados' in pg.inner_text('#kpis'), 'cifra de evaluados con singular o plural según el número')
+    alc = pg.inner_text('#v-resumen .alcance')
+    check('hospital evaluado' in alc or 'hospitales evaluados' in alc, 'cifra de evaluados con singular o plural según el número')
     pg.select_option('#selRegion', 'todas'); pg.wait_for_timeout(400)
+    check(not pg.is_visible('#btnRestablecer'), 'de vuelta al cálculo inicial, el enlace para restablecer desaparece')
     # productividad: cambiar año base
     ir(pg, 'productividad')
     pg.select_option('#selBase', '2014'); pg.wait_for_timeout(500)
@@ -243,36 +300,69 @@ with sync_playwright() as p:
     print('== teclado')
     ctx, pg = pagina(b)
     abrir(pg, 'es')
+    # los gráficos de puntos son una sola parada de tabulación: flechas para recorrer, Enter para elegir
+    paradas = pg.evaluate("document.querySelectorAll('#gDist circle[tabindex]').length")
+    check(paradas == 0 and pg.get_attribute('#gDist svg', 'tabindex') == '0', f'el enjambre es una sola parada de tabulación, no una por punto ({paradas})')
+    pg.focus('#gDist svg'); pg.keyboard.press('ArrowRight'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(200)
+    check(pg.evaluate("document.querySelectorAll('#gDist circle.pt.foco').length") == 1 and pg.is_visible('#gDist .tt.on'), 'las flechas recorren los puntos y muestran su globo')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(500)
+    check(pg.evaluate("PE.E.sel") is not None and pg.evaluate("!!document.activeElement.closest('#gDist')") and pg.evaluate("PE.E.tab") == 'resumen', 'Enter elige el hospital y el foco sigue en el gráfico')
+    pg.focus('#gEvol svg'); pg.keyboard.press('ArrowLeft'); pg.wait_for_timeout(200)
+    check(pg.is_visible('#gEvol .tt.on') and pg.evaluate("document.querySelectorAll('#gEvol .sr table tbody tr').length") >= 8, 'los gráficos de líneas se leen con las flechas y tienen su tabla para lectores de pantalla')
     pg.focus('.tab[data-tab="resumen"]'); pg.keyboard.press('ArrowRight'); pg.wait_for_timeout(300)
     check(pg.evaluate("PE.E.tab") == 'eficiencia' and pg.evaluate("document.activeElement.dataset.tab") == 'eficiencia', 'flechas mueven entre pestañas')
     pg.focus('#tablaEf tbody tr >> nth=2'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
-    check(pg.get_attribute('#tablaEf tbody tr >> nth=2', 'aria-selected') == 'true', 'Enter en una fila abre su ficha')
+    check(pg.get_attribute('#tablaEf tbody tr >> nth=2', 'aria-selected') == 'true' and pg.inner_text('#hosp h2') == pg.inner_text('#tablaEf tbody tr >> nth=2 >> .nom').split('\n')[0], 'Enter en una fila elige ese hospital')
+    # una fila de detalle se abre con el teclado y el foco no se pierde
+    pg.focus('details[data-k="efi.comp"] > summary'); pg.keyboard.press('Enter'); pg.wait_for_timeout(700)
+    check(pg.evaluate("document.querySelector('details[data-k=\"efi.comp\"]').open && !!document.querySelector('#gDeaSfa svg') && document.activeElement.tagName") == 'SUMMARY', 'una fila de detalle se abre con Enter, dibuja su gráfico y conserva el foco')
+    # foco visible con buen contraste
+    pg.focus('#btnModelo')
+    check(pg.evaluate("getComputedStyle(document.getElementById('btnModelo')).outlineColor") == 'rgb(0, 117, 111)', 'el anillo de foco es sólido, del verde azulado de la paleta')
     ctx.close()
 
-    # 4. teléfono
+    # 4. pantalla mediana: el hospital elegido va arriba del contenido, plegado
+    print('== pantalla mediana 1024 px')
+    ctx, pg = pagina(b, 1024, 768)
+    abrir(pg, 'es')
+    pos = pg.evaluate("(() => { const h = document.getElementById('hosp').getBoundingClientRect(), m = document.getElementById('contenido').getBoundingClientRect(); return [h.bottom <= m.top + 1, Math.round(h.height)]; })()")
+    check(pos[0] and pos[1] < 200, f'a 1024 px la invitación a elegir hospital va arriba del contenido y ocupa poco ({pos})')
+    pg.click('#gDist circle.pt >> nth=3'); pg.wait_for_timeout(700)
+    check(pg.is_visible('#hosp .veredicto') and not pg.is_visible('#hosp .hosp-extra') and pg.is_visible('#hospMas'), 'con hospital elegido muestra lo esencial y ofrece el análisis completo')
+    pg.click('#hospMas'); pg.wait_for_timeout(300)
+    check(pg.is_visible('#hosp .hosp-extra') and pg.get_attribute('#hospMas', 'aria-expanded') == 'true' and pg.evaluate("!!document.querySelector('#gSerieH svg')"), '«Ver el análisis completo» lo despliega y dibuja su gráfico')
+    desb = pg.evaluate('() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, window.innerWidth) - 1024')
+    check(desb <= 0 and not pg.errores, f'pantalla mediana sin desborde ni errores ({desb}px {pg.errores[:2]})')
+    ctx.close()
+
+    # 5. teléfono
     print('== teléfono 390 px')
     ctx, pg = pagina(b, 390, 844, True)
     abrir(pg, 'es')
-    check(not pg.is_visible('#chkEnt'), 'en el teléfono el modelo parte plegado')
+    check(not pg.is_visible('#selAnio') and pg.is_visible('#filtrosTog'), 'en el teléfono los filtros parten plegados tras un botón')
     caja = pg.evaluate("(() => { const r = document.getElementById('buscarHosp').getBoundingClientRect(); return [r.width, r.bottom, document.querySelector('nav.pestanas').getBoundingClientRect().top]; })()")
     check(pg.is_visible('#buscarHosp') and caja[0] > 300 and caja[1] <= caja[2], f'en el teléfono el buscador de hospitales se ve sobre las pestañas ({caja})')
-    pg.click('#modeloTog'); pg.wait_for_timeout(200)
-    check(pg.is_visible('#chkEnt') and pg.get_attribute('#modeloTog', 'aria-expanded') == 'true', 'el botón Modelo abre la barra')
-    pg.screenshot(path=str(CAP / 'movil_modelo.png'))
-    pg.click('#modeloTog'); pg.wait_for_timeout(200)
+    check('2020' in pg.inner_text('#filtrosTog'), 'el botón de filtros resume lo elegido')
+    pg.click('#filtrosTog'); pg.wait_for_timeout(200)
+    check(pg.is_visible('#selAnio') and pg.get_attribute('#filtrosTog', 'aria-expanded') == 'true', 'el botón Filtros los despliega')
+    pg.screenshot(path=str(CAP / 'movil_filtros.png'))
+    with cajon(pg):
+        check(pg.is_visible('#chkEnt'), 'en el teléfono «Ajustar el cálculo» abre sus opciones')
+        pg.screenshot(path=str(CAP / 'movil_modelo.png'))
+    pg.click('#filtrosTog'); pg.wait_for_timeout(200)
     for tab in TABS:
         ir(pg, tab)
         desb = pg.evaluate('() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, window.innerWidth) - 390')
         check(desb <= 0, f'teléfono/{tab}: sin desborde horizontal ({desb}px)')
         pg.screenshot(path=str(CAP / f'movil_{tab}.png'), full_page=True)
     ir(pg, 'eficiencia')
-    pg.click('#tablaEf tbody tr >> nth=4'); pg.wait_for_timeout(700)
-    arriba = pg.evaluate("document.getElementById('ficha').getBoundingClientRect().top")
-    check(-5 < arriba < 200, f'en el teléfono, elegir una fila lleva a la ficha (top={arriba:.0f})')
+    pg.click('#tablaEf tbody tr >> nth=4'); pg.wait_for_timeout(900)
+    arriba = pg.evaluate("document.getElementById('hosp').getBoundingClientRect().top")
+    check(-5 < arriba < 200 and pg.is_visible('#hosp .veredicto'), f'en el teléfono, elegir una fila lleva al análisis del hospital (top={arriba:.0f})')
     check(not pg.errores, f'teléfono sin errores {pg.errores[:2]}')
     ctx.close()
 
-    # 5. capturas de escritorio en inglés y portugués para revisar a ojo
+    # 6. capturas de escritorio en inglés y portugués para revisar a ojo
     for lang in ['en', 'pt']:
         ctx, pg = pagina(b)
         abrir(pg, lang)

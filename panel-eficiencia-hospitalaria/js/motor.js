@@ -427,7 +427,7 @@ function sfa(yLog, XLog) {
   // BFGS sobre f = -ll
   let H = Array.from({ length: P }, (_, i) => Array.from({ length: P }, (_, j) => (i === j ? 1e-2 : 0)));
   let cur = llYGrad(th);
-  let iter = 0;
+  let iter = 0, planos = 0;
   for (; iter < 1000; iter++) {
     const g = cur.g.map(v => -v);
     const gn = Math.sqrt(g.reduce((a, v) => a + v * v, 0));
@@ -454,6 +454,11 @@ function sfa(yLog, XLog) {
     const mejora = nuevo.ll - cur.ll;
     th = thN; cur = nuevo;
     if (Math.abs(mejora) < 1e-12 && gn < 1e-4) break;
+    // En el borde (λ → ∞, toda la variación queda como ineficiencia) el gradiente no se anula, pero
+    // la verosimilitud deja de subir. Cinco pasos seguidos sin mejora cierran la búsqueda: antes se
+    // repetía hasta las 1.000 iteraciones sin cambiar el resultado y la pestaña tardaba casi 3 segundos.
+    planos = Math.abs(mejora) < 1e-12 ? planos + 1 : 0;
+    if (planos >= 5) break;
   }
   // hessiana numérica del log de verosimilitud (diferencias centrales del gradiente)
   const Hn = Array.from({ length: P }, () => new Array(P).fill(0));
