@@ -24,6 +24,14 @@ usadas.delete('an.g.');
 // pregunta de cada pestaña: 'guia.preg.' y 'guia.como.' + pestaña; variables explicadas: 'an.v.' + variable
 ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos'].forEach(k => { usadas.add('guia.preg.' + k); usadas.add('guia.como.' + k); });
 usadas.add('an.v.grdxegresos');
+// análisis: indicadores 'an.f.' + clave y veredictos 'an.v.sobre|bajo' + 'In|Out'
+['costo', 'gasto', 'egresos', 'urgencias', 'camas', 'ocupacion', 'estada', 'letalidad'].forEach(k => usadas.add('an.f.' + k));
+['sobreIn', 'sobreOut', 'bajoIn', 'bajoOut'].forEach(k => usadas.add('an.v.' + k));
+['an.f.', 'an.v.sobre', 'an.v.bajo'].forEach(k => usadas.delete(k));
+// productos con artículo ('an.pv.' + variable) y separación de grupos ('an.gr.sil' + nivel)
+['grdxegresos', 'consultasurgencias', 'consultas', 'examenes', 'quirofanos', 'egresosfallecidos'].forEach(k => usadas.add('an.pv.' + k));
+['silDebil', 'silMedia', 'silClara'].forEach(k => usadas.add('an.gr.' + k));
+usadas.delete('an.pv.');
 // fuentes de la pestaña Datos: 'fue.' + clave y 'fue.' + clave + 'D'
 ['base', 'grd', 'deis', 'geo', 'ss', 'ipc'].forEach(k => { usadas.add('fue.' + k); usadas.add('fue.' + k + 'D'); });
 ['guia.preg.', 'guia.como.', 'an.v.'].forEach(k => usadas.delete(k));

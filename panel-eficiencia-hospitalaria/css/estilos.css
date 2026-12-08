@@ -358,3 +358,13 @@ details.avanzado[open]>summary::before{transform:rotate(45deg)}
 .lista-fuentes span{color:var(--muted)}
 footer.pie .lnk{font-size:12.5px}
 #fuentes{scroll-margin-top:calc(var(--top-h) + var(--tabs-h) + 12px)}
+/* análisis: veredicto destacado, tabla frente al típico y secciones cortas */
+.texto-an .veredicto{font-size:16.5px;line-height:1.5;color:var(--ink);font-weight:600;margin-bottom:12px}
+.texto-an .veredicto b{font-weight:800}
+.texto-an h4{margin:16px 0 6px;font-size:14px;font-weight:800;color:var(--ink)}
+.tabla-an{margin:4px 0 6px;max-width:720px}
+.tabla-an td:first-child{color:var(--ink-2)}
+.texto-an .nota{font-size:13px;color:var(--muted);margin:0 0 12px;max-width:80ch}
+.como-lee{margin-top:12px}
+.como-lee summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--acc);width:max-content}
+.como-lee p{margin:6px 0 0;font-size:14px}
