@@ -220,7 +220,7 @@ function plotLayout(extra = {}){
     plot_bgcolor: "rgba(0,0,0,0)",
     font: {family: "Inter, sans-serif", color: C.gray},
     margin: {l: 48, r: 18, t: 20, b: 58},
-    colorway: [C.purple, C.orange, C.teal, C.blue],
+    colorway: ['#E77500', '#00A499', '#8C4799', '#498BCA', '#EAAA00', '#C8102E'], // orden comprobado con el validador de paleta (ver theme.js)
     xaxis: {gridcolor: "#ECF0F2", zeroline: false},
     yaxis: {gridcolor: "#ECF0F2", zeroline: false},
     hoverlabel: {bgcolor: "#fff", bordercolor: C.line, font: {color: C.gray}},

@@ -42,7 +42,7 @@ Las reglas comunes están en `asistente.js`, en la raíz de la app; los campos d
 | Ruta | Contenido |
 |---|---|
 | `index.html`, `portal.css`, `portal.js` | Portada con las tarjetas de los dos módulos. `portal.js` trae sus textos en los tres idiomas, el selector de idioma y el conteo de registros, que obtiene cargando `publicaciones/data/data.js` y `tesis/data/data.js`. |
-| `theme.css`, `theme.js` | Diseño común a la portada y a los dos módulos: paleta USACH, tipografías, componentes y apariencia de los gráficos de plotly.js. `theme.js` agrega bajo cada gráfico su tabla de datos ("Ver tabla"). |
+| `theme.css`, `theme.js` | Diseño común a la portada y a los dos módulos: paleta USACH, tipografías, componentes y apariencia de los gráficos de plotly.js. `theme.js` fija los seis colores de serie de cada módulo, en un orden comprobado con un validador de paleta, y agrega bajo cada gráfico su tabla de datos ("Ver tabla"). |
 | `institutional.css`, `institutional.js` | Variables de color por módulo y el conmutador entre módulos; ajustan los colores sin tocar los datos ni los cálculos. |
 | `academic-tools.css`, `academic-tools.js` | Controles comunes en los tres idiomas: comparar académicos, vista de áreas, barras segmentadas, buscador rápido de la cabecera y menú lateral en pantallas angostas. |
 | `asistente.js` | Motor del asistente local. Cada módulo lo configura en su `app_chat.js`. |
@@ -152,7 +152,7 @@ The shared rules live in `asistente.js`, at the root of the app; the fields of e
 | Path | Contents |
 |---|---|
 | `index.html`, `portal.css`, `portal.js` | Home page with the cards of the two modules. `portal.js` holds its texts in the three languages, the language selector and the record count, which it obtains by loading `publicaciones/data/data.js` and `tesis/data/data.js`. |
-| `theme.css`, `theme.js` | Design shared by the home page and both modules: USACH palette, fonts, components and the look of the plotly.js charts. `theme.js` adds the data table under each chart ("Ver tabla", show table). |
+| `theme.css`, `theme.js` | Design shared by the home page and both modules: USACH palette, fonts, components and the look of the plotly.js charts. `theme.js` sets the six series colours of each module, in an order checked with a palette validator, and adds the data table under each chart ("Ver tabla", show table). |
 | `institutional.css`, `institutional.js` | Colour variables for each module and the module switcher; they adjust colours without touching the data or the calculations. |
 | `academic-tools.css`, `academic-tools.js` | Shared controls in the three languages: compare academics, the areas view, segmented bars, the quick search in the header and the side menu on narrow screens. |
 | `asistente.js` | Engine of the local assistant. Each module configures it in its `app_chat.js`. |

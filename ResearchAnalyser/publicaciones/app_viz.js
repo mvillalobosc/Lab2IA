@@ -160,7 +160,10 @@ function plotSankey(rows) {
     let i = nodes.indexOf(name);
     if (i < 0) {
       nodes.push(name);
-      if (isSource) nodeColor.push(CAT[sourcesSorted.indexOf(name) % CAT.length]);
+      // El color indica la columna (especialidad o aplicación) y el nombre va escrito en cada nodo.
+      // Antes cada especialidad tenía un color tomado en ciclo de una lista de diez: con 17
+      // especialidades los colores se repetían y dos áreas distintas quedaban iguales.
+      if (isSource) nodeColor.push(C.emerald);
       else nodeColor.push(name === 'Otras áreas' ? '#9aa0a6' : C.amber);
       i = nodes.length - 1;
     }
@@ -172,7 +175,7 @@ function plotSankey(rows) {
     const [a, b] = k.split('||');
     const si = idx(a, true), ti = idx(b, false);
     s.push(si); t.push(ti); v.push(val);
-    lc.push(hexA(nodeColor[si], 0.34));
+    lc.push(hexA(C.emerald, 0.2)); // enlaces en un solo tono suave; al pasar el mouse se destaca el enlace
   });
 
   Plotly.newPlot('v_sankey', [{

@@ -112,7 +112,7 @@ const WordCloud = (function(){
       span.style.left = (found.px - dim.w / 2) + "px";
       span.style.top  = (found.py - dim.h / 2) + "px";
       span.style.fontSize = fs + "px";
-      span.style.color = colors[idx % colors.length];
+      span.style.color = colors[Math.min(idx, colors.length - 1)]; // la lista sigue el orden de frecuencia; el último color vale para el resto
       span.dataset.term = d.text;
       span.dataset.freq = d.weight;
       frag.appendChild(span);

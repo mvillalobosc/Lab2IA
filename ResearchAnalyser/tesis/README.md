@@ -19,7 +19,7 @@ Esta carpeta es el módulo Tesis y memorias de [ResearchAnalyser](../README.md).
 | `app_profile.js` | Arma el perfil de cada académico: tarjeta, rol de guía o co-guía, diagrama de flujo de áreas, red de coautorías y nube de palabras. |
 | `app_compare.js` | Compara dos académicos, o uno contra el resto del departamento, con una prueba chi cuadrado y residuos estandarizados. |
 | `app_analytics.js` | Calcula hallazgos automáticos, oportunidades de colaboración y alertas de continuidad, y ofrece un buscador global. |
-| `app_wordcloud.js` | Dibuja la nube de palabras con un motor propio, sin librerías. |
+| `app_wordcloud.js` | Dibuja la nube de palabras con un motor propio, sin librerías. El tamaño indica la frecuencia y el color destaca solo las seis palabras más frecuentes. |
 | `app_report.js` | Genera los informes HTML y CSV de cada vista con los filtros activos; el encabezado del informe indica el tipo de trabajo cuando hay uno elegido. |
 | `app_chat.js` | Configura el asistente para esta base; el motor está en `../asistente.js`. |
 | `app_i18n.js` | Traduce la interfaz al portugués y al inglés y maneja las ayudas y las referencias ACM. |
@@ -65,7 +65,7 @@ After the libraries and `data/data.js`, `index.html` loads these scripts in orde
 | `app_profile.js` | Builds each academic's profile: card, supervisor or co-supervisor role, area flow diagram, co-authorship network and word cloud. |
 | `app_compare.js` | Compares two academics, or one against the rest of the department, with a chi-squared test and standardised residuals. |
 | `app_analytics.js` | Computes automatic insights, collaboration opportunities and continuity alerts, and provides a global search. |
-| `app_wordcloud.js` | Draws the word cloud with its own engine, without libraries. |
+| `app_wordcloud.js` | Draws the word cloud with its own engine, without libraries. Size shows frequency and colour highlights only the six most frequent words. |
 | `app_report.js` | Generates the HTML and CSV reports of each view with the active filters; the report header states the type of work when one is selected. |
 | `app_chat.js` | Configures the assistant for this database; the engine lives in `../asistente.js`. |
 | `app_i18n.js` | Translates the interface into Portuguese and English and handles the help texts and the ACM references. |

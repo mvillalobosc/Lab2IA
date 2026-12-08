@@ -14,12 +14,18 @@
   const module = document.body.dataset.module;
   // Paleta oficial USACH (Manual de Normas Gráficas 2024 2S, 1.7): principales y PEI 2030
   const teal = '#00A499', orange = '#E77500', gray = '#394049', blue = '#498BCA', purple = '#8C4799', yellow = '#EAAA00', red = '#C8102E';
+  /* Seis colores por módulo, en orden fijo, comprobados con el validador de paleta (bandas de
+     luminosidad y croma, separación para daltonismo y para visión normal entre vecinos). El gris y
+     los tonos pastel que seguían no pasaban: se confundían entre sí. En Tesis el morado va entre el
+     turquesa y el azul, que juntos no se distinguen bien. Un gráfico con más de seis series agrupa
+     las menores o separa en paneles; los colores no se repiten en ciclo. */
   const colorway = module === 'tesis'
-    ? [orange, teal, blue, purple, yellow, gray, red, '#F2A65A', '#55B9B0', '#9CC7EC']
-    : [teal, orange, blue, purple, yellow, gray, red, '#55B9B0', '#F2A65A', '#9CC7EC'];
-  // Paleta categórica del módulo de publicaciones (flujo de áreas): misma paleta oficial
+    ? [orange, teal, purple, blue, yellow, red]
+    : [teal, orange, blue, purple, yellow, red];
+  // Paleta categórica del módulo de publicaciones: la misma, en el mismo orden
   if (typeof CAT !== 'undefined' && Array.isArray(CAT)) {
-    [teal, orange, blue, purple, yellow, gray, red, '#55B9B0', '#F2A65A', '#9CC7EC'].forEach((c, i) => { CAT[i] = c; });
+    CAT.length = 0;
+    [teal, orange, blue, purple, yellow, red].forEach(c => CAT.push(c));
   }
   const FONT = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
   const axis = {

@@ -242,7 +242,8 @@ function renderKeywords(rows){
   WordCloud.render(el("perfil_keywords"), keywordCounts(rows), {
     family: "Inter, sans-serif",
     minHeight: 460,
-    colors: [C.purple, C.orange, C.teal, C.blue, C.purpleDark]
+    // el tamaño indica la frecuencia; el color solo destaca las seis palabras más frecuentes
+    colors: [C.purpleDark, C.purpleDark, C.purpleDark, C.purpleDark, C.purpleDark, C.purpleDark, C.gray]
   });
 }
 

@@ -7,7 +7,7 @@ const C = {
   amber: '#EA7600', amberSoft: '#F8D4A8', rust: '#394049',
   ink: '#21262B', muted: '#5C636B', line: '#DBE2E8', paper: '#ffffff', gris: '#394049'
 };
-const CAT = ['#00A499', '#EA7600', '#394049', '#55B9B0', '#F2A65A', '#6E777F', '#9BD3CE', '#F8D4A8', '#8C969D', '#007A72'];
+const CAT = ['#00A499', '#EA7600', '#498BCA', '#8C4799', '#EAAA00', '#C8102E']; // seis colores USACH en orden fijo; theme.js fija los definitivos
 const PFONT = { family: 'Inter, sans-serif', color: C.ink, size: 12 };
 const PCFG = { responsive: true, displaylogo: false, locale: 'es',
   modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d'] };
