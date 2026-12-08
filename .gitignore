@@ -127,3 +127,6 @@ Zodiaco_grd_Code/resultados/
 # SolarOptimizerCL: bibliotecas que baja scripts/construir.sh y capturas de las pruebas
 SolarOptimizerCL/vendor/
 SolarOptimizerCL/test/capturas/
+
+# ActasConsejoDIINF: actas reales y adjuntos que guarda el servidor
+ActasConsejoDIINF/data/

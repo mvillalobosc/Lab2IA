@@ -66,6 +66,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | --- | --- | --- |
 | [BACPPlanner](BACPPlanner/) | Genera mallas curriculares balanceadas con NSGA-II, simula el avance de una cohorte y planifica los semestres que le faltan a un estudiante. | App web |
 | [ResearchAnalyser](ResearchAnalyser/) | Explora la producción científica y los trabajos de título del DIINF con catálogos, perfiles, redes de coautoría, analítica, informes y un asistente local. | App web |
+| [ActasConsejoDIINF](ActasConsejoDIINF/) | Registra las sesiones del Consejo del DIINF (asistencia, tabla, acuerdos, votaciones y firma) y muestra en un panel lo que falta hacer y las estadísticas de asistencia y participación. | App web con API en PHP |
 | [PaleoColorCL](PaleoColorCL/) | Anima con realidad aumentada los animales prehistóricos de Chile que niñas y niños colorean en una plantilla impresa. | App web |
 
 **Edición científica**
@@ -81,6 +82,7 @@ Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic
 | Proyecto | Punto de entrada |
 | --- | --- |
 | BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| ActasConsejoDIINF | `index.html` abre la demostración; para guardar datos se publica en Apache con PHP 8.1 o superior |
 | PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -128,7 +130,7 @@ No hay una licencia común: cada proyecto trae la suya.
 | MIT para el código y CC BY 4.0 para los datos y protocolos | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Licencia académica propia: permite revisión académica, docencia y reproducibilidad con atribución, y pide permiso para reutilizar o redistribuir | StrokeAccessCL |
-| Todos los derechos reservados | ResearchAnalyser |
+| Todos los derechos reservados | ActasConsejoDIINF, ResearchAnalyser |
 
 Salvo en PhyloOptReview_code y SNN_ANN_code, que también licencian sus datos y protocolos, las licencias cubren el código. Los datos, los logos institucionales y las librerías de terceros que trae cada proyecto conservan sus propios términos, que explican su README y su archivo de licencia.
 
@@ -211,6 +213,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | --- | --- | --- |
 | [BACPPlanner](BACPPlanner/) | Builds balanced curricula with NSGA-II, simulates the progress of a cohort and plans the semesters a student still has to take. | Web app |
 | [ResearchAnalyser](ResearchAnalyser/) | Explores the research output and the final projects of DIINF with catalogues, profiles, co-authorship networks, analytics, reports and a local assistant. | Web app |
+| [ActasConsejoDIINF](ActasConsejoDIINF/) | Records the sessions of the DIINF Council (attendance, agenda, agreements, votes and signature) and shows on a dashboard what is pending and the attendance and participation statistics. | Web app with a PHP API |
 | [PaleoColorCL](PaleoColorCL/) | Uses augmented reality to animate the prehistoric animals of Chile that children colour on a printed template. | Web app |
 
 **Scholarly publishing**
@@ -226,6 +229,7 @@ The web apps open from their `index.html`. Almost all of them work with a double
 | Project | Entry point |
 | --- | --- |
 | BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| ActasConsejoDIINF | `index.html` opens the demonstration; to store data it is published on Apache with PHP 8.1 or later |
 | PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -273,7 +277,7 @@ There is no common licence: each project carries its own.
 | MIT for the code and CC BY 4.0 for the data and protocols | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Own academic licence: it allows academic review, teaching and reproducibility with attribution, and asks for permission to reuse or redistribute | StrokeAccessCL |
-| All rights reserved | ResearchAnalyser |
+| All rights reserved | ActasConsejoDIINF, ResearchAnalyser |
 
 Except in PhyloOptReview_code and SNN_ANN_code, which also license their data and protocols, the licences cover the code. The data, institutional logos and third-party libraries shipped with each project keep their own terms, which its README and its licence file explain.
 
