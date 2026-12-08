@@ -24,6 +24,8 @@ usadas.delete('an.g.');
 // pregunta de cada pestaña: 'guia.preg.' y 'guia.como.' + pestaña; variables explicadas: 'an.v.' + variable
 ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos'].forEach(k => { usadas.add('guia.preg.' + k); usadas.add('guia.como.' + k); });
 usadas.add('an.v.grdxegresos');
+// fuentes de la pestaña Datos: 'fue.' + clave y 'fue.' + clave + 'D'
+['base', 'grd', 'deis', 'geo', 'ss', 'ipc'].forEach(k => { usadas.add('fue.' + k); usadas.add('fue.' + k + 'D'); });
 ['guia.preg.', 'guia.como.', 'an.v.'].forEach(k => usadas.delete(k));
 // falsos positivos del patrón (selectores o nombres de archivo)
 ['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));

@@ -350,3 +350,11 @@ details.avanzado[open]>summary::before{transform:rotate(45deg)}
 .guia-pasos ol{margin:0 0 12px;padding-left:22px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:80ch}
 .btn-pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn-pri:hover{background:#005F5A}
+/* fuentes y descargas (pestaña Datos) */
+.fuentes .descargas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.lista-fuentes{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px}
+.lista-fuentes li{display:grid;gap:2px;font-size:14px;line-height:1.45}
+.lista-fuentes a{font-weight:700;color:var(--acc)}
+.lista-fuentes span{color:var(--muted)}
+footer.pie .lnk{font-size:12.5px}
+#fuentes{scroll-margin-top:calc(var(--top-h) + var(--tabs-h) + 12px)}

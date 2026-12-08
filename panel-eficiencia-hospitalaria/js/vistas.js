@@ -71,6 +71,8 @@ function nivelDe(id) { return PE.nivel(id); }
 function tagNivel(n) { return `<span class="tag"><i style="background:${PE.COLOR_NIVEL[n]}"></i>${t('nivelc.' + PE.CLAVE_NIVEL[n])}</span>`; }
 function nombreGrupo(clave) { return clave === 'todos' ? t('grupo.todos') : t('nivel.' + PE.CLAVE_NIVEL[clave]); }
 function colorGrupo(clave) { return clave === 'todos' ? '#394049' : PE.COLOR_NIVEL[clave]; }
+// dónde está: Servicio de Salud y región («Servicio de Salud Aconcagua, V Valparaíso»)
+function ubicacion(id) { const sv = PE.modelo.hosp[id].servicio, r = regionDe(id); return [sv, r].filter(Boolean).join(', '); }
 function regionDe(id) { const r = PE.modelo.hosp[id].region; return r == null ? '' : (PE.modelo.regiones[r] || ''); }
 // contraste WCAG 2 entre dos colores: decide si el texto sobre un fondo va en blanco o en tinta
 function luminancia(h) { return hexARgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); }
@@ -404,7 +406,7 @@ function fichaHospital() {
   if (!id || !PE.modelo.hosp[id]) { cont.innerHTML = vacio(t('ficha.elige'), ''); return; }
   const h = PE.modelo.hosp[id], o = d.porId[id];
   const s = PE.sfa(a);
-  const cab = `<div class="ficha-h"><h3>${esc(h.nombre)}</h3><p>${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${regionDe(id) ? ', ' + esc(regionDe(id)) : ''}</p>`;
+  const cab = `<div class="ficha-h"><h3>${esc(h.nombre)}</h3><p>${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${ubicacion(id) ? ', ' + esc(ubicacion(id)) : ''}</p>`;
   if (!o) {
     cont.innerHTML = cab + '</div>' + `<div class="ficha-sec">${razonesSinEvaluar(id, a, d)}</div>` + seccionSerie() ;
     serieHospital(id);
@@ -743,7 +745,7 @@ function htmlAnalisis(tab) {
   if (!id || !PE.modelo.hosp[id]) return `<section class="guia-pasos"><h3>${t('guia.titulo')}</h3><ol><li>${t('guia.p1')}</li><li>${t('guia.p2')}</li><li>${t('guia.p3')}</li></ol><button type="button" class="btn btn-pri" data-sel="buscar">${t('guia.boton')}</button></section>`;
   const h = PE.modelo.hosp[id];
   const cuerpo = lineasAnalisis(tab, id).map(x => (x.startsWith('<p>') || x.startsWith('<ul>') ? x : `<p>${x}</p>`)).join('');
-  const sub = `${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${regionDe(id) ? ', ' + esc(regionDe(id)) : ''}`;
+  const sub = `${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${ubicacion(id) ? ', ' + esc(ubicacion(id)) : ''}`;
   const acciones = (tab === 'comparar' && !E.comparar.includes(id) ? `<button type="button" class="btn" data-sel="agregar">${t('an.cmp.agregar')}</button>` : '')
     + `<button type="button" class="lnk" data-sel="quitar">${t('an.quitar')}</button>`;
   return panel('c12 analisis', t('an.titulo', { h: esc(h.nombre) }), sub, `<div class="panel-b texto-an">${cuerpo}</div>`, acciones);
@@ -835,7 +837,7 @@ function buscador(inp, lista, alElegir, op) {
   let activo = -1, opciones = [];
   const cerrar = () => { lista.hidden = true; inp.setAttribute('aria-expanded', 'false'); activo = -1; };
   const pintar = () => {
-    lista.innerHTML = opciones.map((id, i) => `<button type="button" role="option" id="opc-${esc(id)}" data-id="${esc(id)}" class="${i === activo ? 'activo' : ''}" aria-selected="${i === activo}">${esc(PE.nombre(id))}<small>${esc(t('nivel.' + PE.CLAVE_NIVEL[nivelDe(id)]))}, ${esc(regionDe(id))}</small></button>`).join('') || `<div style="padding:10px 12px;color:var(--muted);font-size:14px">${t('cmp.nada')}</div>`;
+    lista.innerHTML = opciones.map((id, i) => `<button type="button" role="option" id="opc-${esc(id)}" data-id="${esc(id)}" class="${i === activo ? 'activo' : ''}" aria-selected="${i === activo}">${esc(PE.nombre(id))}<small>${esc(t('nivel.' + PE.CLAVE_NIVEL[nivelDe(id)]))}, ${esc(ubicacion(id))}</small></button>`).join('') || `<div style="padding:10px 12px;color:var(--muted);font-size:14px">${t('cmp.nada')}</div>`;
     lista.hidden = false;
     inp.setAttribute('aria-expanded', 'true');
     if (activo >= 0) inp.setAttribute('aria-activedescendant', 'opc-' + opciones[activo]); else inp.removeAttribute('aria-activedescendant');
@@ -844,7 +846,7 @@ function buscador(inp, lista, alElegir, op) {
   inp.addEventListener('input', () => {
     const q = normal(inp.value.trim());
     if (!q) { cerrar(); return; }
-    opciones = PE.modelo.ids.filter(id => (op && op.todos ? true : !E.comparar.includes(id)) && normal(PE.nombre(id) + ' ' + (PE.modelo.hosp[id].alias || []).join(' ') + ' ' + regionDe(id)).includes(q)).slice(0, 8);
+    opciones = PE.modelo.ids.filter(id => (op && op.todos ? true : !E.comparar.includes(id)) && normal(PE.nombre(id) + ' ' + (PE.modelo.hosp[id].alias || []).join(' ') + ' ' + ubicacion(id)).includes(q)).slice(0, 8);
     activo = opciones.length ? 0 : -1;
     pintar();
   });
@@ -998,6 +1000,24 @@ function cablearGr() {
   }));
 }
 
+// fuentes con su enlace y descargas de la base: lo primero que se ve en Datos
+const FUENTES = [
+  { k: 'base', url: 'https://github.com/rez-dev/panel-eficiencia-hospitalaria/blob/master/db/hospitals.csv' },
+  { k: 'grd', url: 'https://www.datosabiertos.fonasa.cl' },
+  { k: 'deis', url: 'https://datos.gob.cl/dataset/3bf4cf7c-f638-4735-9a01-f65faae4beca' },
+  { k: 'geo', url: 'https://www.minsal.cl/ide-minsal-geoportal-descarga-de-datos/' },
+  { k: 'ss', url: 'https://github.com/Minsal-CL/eis/blob/main/VS_v4.0.0/servicios_salud_v1.0.0.csv' },
+  { k: 'ipc', url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=CL' }
+];
+function panelFuentes() {
+  const ic = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const lista = FUENTES.map(f => `<li><a href="${f.url}" target="_blank" rel="noopener">${t('fue.' + f.k)}</a><span>${t('fue.' + f.k + 'D')}</span></li>`).join('');
+  return panel('c12', t('fue.titulo'), t('fue.sub'), `<div class="panel-b fuentes">
+      <div class="descargas"><button type="button" class="btn btn-pri" id="btnExportar">${ic}${t('fue.organizada')}</button><button type="button" class="btn" id="btnOriginal">${ic}${t('fue.original')}</button></div>
+      <p class="nota">${t('fue.notaDesc')}</p>
+      <ul class="lista-fuentes">${lista}</ul></div>`, '', 'fuentes');
+}
+
 /* ================================================================== DATOS */
 vistas.datos = function () {
   const v = $('#v-datos');
@@ -1048,9 +1068,10 @@ vistas.datos = function () {
     return `<tr><td>${a}</td><td class="n">${nf(mo.ipc[a], 1)}</td><td class="n">${base != null ? (tasa != null ? t('fmt.pct', { v: nf(tasa, 1) }) : '–') : `<label class="sr" for="ipc${a}">${t('dat.ipcTasa', { a })}</label><input type="number" step="0.1" id="ipc${a}" data-ipc="${a}" value="${PE.ipcExtra()[a] != null ? PE.ipcExtra()[a] : ''}" style="width:96px;height:32px" placeholder="%">`}</td><td>${falta ? (PE.ipcExtra()[a] != null ? t('dat.ipcEscrito') : t('dat.ipcFalta')) : t('dat.ipcBM')}</td></tr>`;
   }).join('');
   v.innerHTML = `<div class="rejilla">
+    ${panelFuentes()}
     ${panel('c12', t('dat.calidad'), t('dat.calidadSub'), `<div class="panel-b">${calor}<div class="leyenda" style="margin-top:12px"><span><i style="background:#2370CD"></i>${t('dat.leyMenos')}</span><span><i style="background:#EFEFEF;border:1px solid #DCE3E7"></i>${t('dat.leyIgual')}</span><span><i style="background:#B83A3A"></i>${t('dat.leyMas')}</span><span><i style="background:#fff;outline:2px solid #1F2A33;outline-offset:-2px;border-radius:3px"></i>${t('dat.leyQuiebre')}</span></div><p class="nota">${t('dat.calidadNota')}</p></div>`)}
     ${panel('c6', t('dat.problemas'), t('dat.problemasSub'), `<div class="panel-b"><ul style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px">${problemas.map(p => `<li>${p}</li>`).join('')}</ul></div>`)}
-    ${panel('c6', t('dat.cargar'), t('dat.cargarSub'), `<div class="panel-b"><p style="margin:0 0 10px;font-size:14px">${t('dat.cargarTexto')}</p><div class="archivo"><label class="btn solid" for="archivoCSV" style="cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('dat.elegir')}</label><input type="file" id="archivoCSV" accept=".csv,text/csv" class="sr"><button type="button" class="btn" id="btnExportar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('dat.exportar')}</button></div><div id="resCSV" aria-live="polite" style="margin-top:10px;font-size:14px"></div>
+    ${panel('c6', t('dat.cargar'), t('dat.cargarSub'), `<div class="panel-b"><p style="margin:0 0 10px;font-size:14px">${t('dat.cargarTexto')}</p><div class="archivo"><label class="btn solid" for="archivoCSV" style="cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('dat.elegir')}</label><input type="file" id="archivoCSV" accept=".csv,text/csv" class="sr"></div><div id="resCSV" aria-live="polite" style="margin-top:10px;font-size:14px"></div>
       <h4 style="margin:18px 0 6px;font-size:14px">${t('dat.ipc')}</h4><table class="metas"><thead><tr><th>${t('dat.anio')}</th><th class="n">${t('dat.indice')}</th><th class="n">${t('dat.var')}</th><th>${t('dat.origen')}</th></tr></thead><tbody>${ipcFilas}</tbody></table></div>`)}
     ${panel('c12', t('dat.dic'), t('dat.dicSub'), `<div class="tabla-env" style="max-height:none"><table class="dic"><thead><tr><th>${t('ficha.var')}</th><th>${t('dat.desc')}</th><th>${t('dat.unidad')}</th><th>${t('dat.rol')}</th></tr></thead><tbody>${dic}</tbody></table></div>`)}
   </div>`;
@@ -1069,6 +1090,7 @@ vistas.datos = function () {
     lector.readAsText(f, 'utf-8');
   });
   $('#btnExportar').addEventListener('click', () => PE.exportarDatos());
+  $('#btnOriginal').addEventListener('click', () => PE.exportarOriginal());
   $$('[data-ipc]', v).forEach(inp => inp.addEventListener('change', () => { PE.fijarIPC(+inp.dataset.ipc, inp.value); PE.irA('datos'); }));
 };
 
@@ -1125,9 +1147,14 @@ function marcarTerminos(raiz) {
 PE.marcarTerminos = marcarTerminos;
 // buscador de la cabecera: fija el hospital elegido para todas las pestañas y se queda en la actual;
 // en Comparar además lo agrega a la comparación, y desde Datos lleva a Eficiencia
+// al entrar al buscador se selecciona el nombre actual, para escribir otro encima; al salir sin elegir, vuelve el nombre
+$('#buscarHosp').addEventListener('focus', e => e.target.select());
+$('#buscarHosp').addEventListener('blur', e => setTimeout(() => { if (document.activeElement !== e.target) e.target.value = E.sel && PE.modelo.hosp[E.sel] ? PE.nombre(E.sel) : ''; }, 150));
 buscador($('#buscarHosp'), $('#listaHosp'), id => {
   if (E.tab === 'comparar') agregarComparar(id);
   if (E.tab === 'datos') PE.verFicha(id); else PE.seleccionar(id);
+  $('#buscarHosp').value = PE.nombre(id);
+  $('#buscarHosp').blur();
 }, { todos: true });
 
 })();

@@ -18,7 +18,7 @@ def png_liso(rgb, lado=256):
     trozo = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
     return b'\x89PNG\r\n\x1a\n' + trozo(b'IHDR', struct.pack('>IIBBBBB', lado, lado, 8, 2, 0, 0, 0)) + trozo(b'IDAT', zlib.compress(fila * lado)) + trozo(b'IEND', b'')
 MOSAICO = png_liso((236, 234, 228))
-PREF = 'an|app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda'
+PREF = 'an|fue|guia|app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda'
 CLAVE_RX = re.compile(r'\b(?:' + PREF + r')\.[a-zA-Z][a-zA-Z0-9.]*')
 MARCA_RX = re.compile(r'\{[a-z0-9]+\}|\{\w+\?')
 TABS = ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos', 'datos']
@@ -93,6 +93,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Enter'); pg.wait_for_timeout(800)
     check('Sótero' in opc and pg.evaluate('PE.E.tab') == 'resumen' and 'Sótero' in pg.evaluate('PE.nombre(PE.E.sel)'), f'el buscador de la cabecera elige el hospital sin cambiar de pestaña ({opc[:60]!r})')
     check('Hospitalario' in pg.evaluate('PE.nombre(PE.E.sel)'), 'el nombre corregido dice «Hospitalario», no «Hosp.ario»')
+    check('Servicio de Salud Metropolitano Sur Oriente' in pg.inner_text('#v-resumen .panel.analisis h3 small'), 'el hospital elegido muestra su servicio de salud (Sótero del Río: Metropolitano Sur Oriente)')
     for tb in ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos']:
         pg.click(f'.tab[data-tab="{tb}"]'); pg.wait_for_timeout(500)
         an = pg.evaluate(f"(() => {{ const p = document.querySelector('#v-{tb} .panel.analisis'); return p ? [p.querySelector('h3').innerText, p.querySelectorAll('.texto-an p').length, p.querySelector('.texto-an').innerText] : null; }})()")
@@ -199,7 +200,14 @@ with sync_playwright() as p:
     check(f.suggested_filename == 'panel-eficiencia-dea-2020.csv' and contenido.count('\n') == 170, f'descarga de resultados DEA ({f.suggested_filename}, {contenido.count(chr(10)) - 1} hospitales)')
     ir(pg, 'datos')
     with pg.expect_download() as dl: pg.click('#btnExportar')
-    check(dl.value.suggested_filename == 'panel-eficiencia-datos-limpios.csv', 'descarga de datos limpios')
+    check(dl.value.suggested_filename == 'panel-eficiencia-base-organizada.csv', 'descarga de la base organizada')
+    org = pathlib.Path(dl.value.path()).read_text(encoding='utf-8-sig').splitlines()
+    check(org[0].startswith('hospital_id,nombre,servicio_salud,region,complejidad,lat,lon,año') and 'Servicio de Salud' in org[1], f'la base organizada trae servicio de salud y coordenadas ({org[0][:70]})')
+    with pg.expect_download() as dl: pg.click('#btnOriginal')
+    ori = pathlib.Path(dl.value.path()).read_text(encoding='utf-8-sig').splitlines()
+    check(dl.value.suggested_filename == 'panel-eficiencia-base-original.csv' and ori[0].startswith('hospital_id,año') and len(ori) > 1800, f'descarga de la base original ({len(ori) - 1} filas)')
+    enl = pg.evaluate("[...document.querySelectorAll('#fuentes .lista-fuentes a')].map(a => a.href)")
+    check(len(enl) == 6 and all(u.startswith('https://') for u in enl), f'Datos lista las seis fuentes con su enlace ({len(enl)})')
     # cargar CSV con un año nuevo
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'nuevos.csv'
     tmp.write_text('hospital_id;año;remuneraciones;bienesyservicios;diascamadisponibles;grdxegresos;consultasurgencias;hospital_name\n'

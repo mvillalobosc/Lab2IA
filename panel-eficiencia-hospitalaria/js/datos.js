@@ -136,7 +136,8 @@ function preparar(fuente, ipc, ipcExtra) {
     const h = fuente.hospitales[id] || {};
     hosp[id] = { nombre: h.nombre || ('Establecimiento ' + id), alias: h.alias || [], region: h.region == null ? null : +h.region,
                  lat: h.lat == null ? null : +h.lat, lon: h.lon == null ? null : +h.lon,
-                 complejidad: h.complejidad == null || +h.complejidad === 0 ? null : +h.complejidad };
+                 complejidad: h.complejidad == null || +h.complejidad === 0 ? null : +h.complejidad,
+                 servicio: h.servicio || null };
   });
   return { anios, ids, hosp, bruto, val, quiebre, atipico, calidad, ipc: precios.idx, ipcFalta: precios.falta, regiones: fuente.regiones };
 }
@@ -173,7 +174,7 @@ function partirLinea(linea, sep) {
 }
 const ALIAS_COL = { anio: 'año', ano: 'año', year: 'año', 'año': 'año', id: 'hospital_id', hospital: 'hospital_id', hospital_id: 'hospital_id',
   hospital_name: 'nombre', nombre: 'nombre', region_id: 'region', region: 'region', latitud: 'lat', lat: 'lat', longitud: 'lon', lon: 'lon',
-  complejidad: 'complejidad' };
+  complejidad: 'complejidad', servicio: 'servicio', servicio_salud: 'servicio' };
 
 /* Lee un CSV con el formato de db/hospitals.csv del repositorio original. Acepta
    coma o punto y coma como separador (con punto y coma, la coma es decimal). */
@@ -233,7 +234,7 @@ function fusionar(fuente, lectura) {
     anios.add(a);
     if (!nueva.hospitales[String(id)]) {
       nueva.hospitales[String(id)] = { nombre: r.nombre || ('Establecimiento ' + id), alias: [], region: r.region == null ? null : r.region,
-        lat: r.lat == null ? null : r.lat, lon: r.lon == null ? null : r.lon, complejidad: r.complejidad == null ? null : r.complejidad };
+        lat: r.lat == null ? null : r.lat, lon: r.lon == null ? null : r.lon, complejidad: r.complejidad == null ? null : r.complejidad, servicio: r.servicio || null };
       nuevos.push(String(id));
     }
   });

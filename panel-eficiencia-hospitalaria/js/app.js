@@ -494,6 +494,9 @@ function dibujar() {
   const v = PE.vistas && PE.vistas[E.tab];
   if (!v) return;
   try { v(); } catch (err) { console.error(err); }
+  // el buscador de la cabecera muestra siempre el hospital elegido (vacío si no hay), salvo mientras se escribe
+  const bh = document.getElementById('buscarHosp');
+  if (bh && document.activeElement !== bh) bh.value = E.sel && modelo.hosp[E.sel] ? nombre(E.sel) : '';
   // términos técnicos con su definición en tooltip, en la vista y en la barra lateral
   if (PE.marcarTerminos) { PE.marcarTerminos(document.getElementById('v-' + E.tab)); PE.marcarTerminos(document.getElementById('modelo')); }
 }
@@ -528,7 +531,7 @@ function fijarIPC(anio, tasa) {
   actualizar();
 }
 function exportarDatos() {
-  const cab = ['hospital_id', 'nombre', 'region', 'complejidad', 'año'].concat(D.VARS).concat(['marcas']);
+  const cab = ['hospital_id', 'nombre', 'servicio_salud', 'region', 'complejidad', 'lat', 'lon', 'año'].concat(D.VARS).concat(['marcas']);
   const filas = [];
   modelo.ids.forEach(id => modelo.anios.forEach(a => {
     if (!modelo.val[id][a]) return;
@@ -538,13 +541,15 @@ function exportarDatos() {
       if (modelo.quiebre[x].has(a) && modelo.val[id][a][x] != null) marcas.push(x + ':quiebre');
       if (modelo.atipico.has(id + '|' + a + '|' + x)) marcas.push(x + ':atipico');
     });
-    filas.push([id, h.nombre, h.region == null ? '' : modelo.regiones[h.region] || h.region, h.complejidad || '', a]
+    filas.push([id, h.nombre, h.servicio || '', h.region == null ? '' : modelo.regiones[h.region] || h.region, h.complejidad || '', h.lat == null ? '' : h.lat, h.lon == null ? '' : h.lon, a]
       .concat(D.VARS.map(x => { const y = modelo.val[id][a][x]; return y == null ? '' : +y.toFixed(D.MONETARIAS.includes(x) ? 0 : 4); }))
       .concat([marcas.join('; ')]));
   }));
-  descargar('panel-eficiencia-datos-limpios.csv', D.aCSV(cab, filas));
+  descargar('panel-eficiencia-base-organizada.csv', D.aCSV(cab, filas));
 }
-Object.assign(PE, { cargarCSV, fijarIPC, exportarDatos, ipcExtra: () => ipcExtra });
+// la base tal como viene del panel original (db/hospitals.csv), sin limpiar ni deflactar
+function exportarOriginal() { descargar('panel-eficiencia-base-original.csv', D.aCSV(fuente.columnas, fuente.filas)); }
+Object.assign(PE, { cargarCSV, fijarIPC, exportarDatos, exportarOriginal, ipcExtra: () => ipcExtra });
 
 /* ------------------------------------------------------------------ arranque */
 function iniciar() {
@@ -556,6 +561,8 @@ function iniciar() {
   // parte sin hospital elegido: lo elige la persona con el buscador de la cabecera o con un clic
   E.sel = null;
   $$('.tab').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
+  // el pie lleva a las fuentes y descargas de la pestaña Datos
+  $('#irFuentes').addEventListener('click', () => { irA('datos'); const f = document.getElementById('fuentes'); if (f) f.scrollIntoView({ block: 'start' }); });
   $('#pestanas').addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const i = PESTANAS.indexOf(E.tab) + (e.key === 'ArrowRight' ? 1 : -1);
