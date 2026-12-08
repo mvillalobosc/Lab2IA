@@ -74,7 +74,7 @@ window.TEXTOS = {
     distribuidora: 'Empresa distribuidora',
     distribuidora_ayuda: 'Es la empresa que te factura la luz y aparece en tu boleta.',
     distribuidora_varias: 'En esta comuna opera más de una empresa. Elige la que aparece en tu boleta.',
-    sin_tarifa: 'No tenemos el pliego de esta comuna. Cargamos como referencia los precios de {dist} en {x}; en el paso Tarifa puedes cambiarlos por los de tu boleta.',
+    sin_tarifa: 'No tenemos el pliego tarifario de esta comuna. Cargamos como referencia los precios de {dist} en {x}; en el paso Tarifa puedes cambiarlos por los de tu boleta.',
     clima_aprox: 'Esta comuna no tiene un dato propio de radiación; usamos el de {x}, la comuna cercana de clima más parecido.',
     v1_titulo: 'Sol disponible en {x}',
     v1_nota: 'Radiación global horizontal promedio de cada mes, en kWh/m² al día (NASA POWER, 2001–2025).',
@@ -121,7 +121,7 @@ window.TEXTOS = {
     s_consumo: 'Consumo',
     // paso 3
     p3_titulo: '¿Qué tarifa pagas?',
-    p3_bajada: 'La opción tarifaria aparece en tu boleta, por ejemplo «BT4.3». Cargamos los precios del pliego vigente; puedes corregirlos con los de tu boleta.',
+    p3_bajada: 'La opción tarifaria aparece en tu boleta, por ejemplo «BT4.3». Cargamos los precios del pliego tarifario vigente; puedes corregirlos con los de tu boleta.',
     grupo_bt: 'Baja tensión, hasta 400 V',
     grupo_at: 'Alta tensión, con transformador propio',
     t_BT1: 'Solo energía. Para conexiones de hasta 10 kW.',
@@ -137,12 +137,12 @@ window.TEXTOS = {
     't_AT4.3': 'Como BT4.3, en alta tensión.',
     precios_titulo: 'Precios de tu tarifa, sin IVA',
     precios_titulo_iva: 'Precios de tu tarifa, con IVA',
-    precios_nota: 'Pliego de {dist} vigente desde el {fecha}.',
-    precios_nota_sin: 'Ingresa los precios que aparecen en tu boleta o en el pliego de tu distribuidora.',
-    sello_p: 'Del pliego',
+    precios_nota: 'Pliego tarifario de {dist} vigente desde el {fecha}.',
+    precios_nota_sin: 'Ingresa los precios que aparecen en tu boleta o en el pliego tarifario de tu distribuidora.',
+    sello_p: 'Oficial',
     sello_e: 'Estimado',
     sello_u: 'Tu valor',
-    sellos_explica: '«Estimado» indica que no tenemos ese cargo del pliego de tu distribuidora y lo calculamos con distribuidoras de tu zona. Si puedes, corrígelo con tu boleta.',
+    sellos_explica: '«Oficial» es el precio del pliego tarifario de tu distribuidora. «Estimado» indica que no tenemos ese cargo y lo calculamos con distribuidoras de tu zona. Si puedes, corrígelo con tu boleta.',
     c_fijo: 'Cargo fijo',
     c_energia: 'Energía',
     c_bt1extra: 'Cargos de potencia que BT1 cobra por kWh',
@@ -153,7 +153,7 @@ window.TEXTOS = {
     c_general_c: 'Potencia contratada',
     c_iny: 'Precio de la energía que inyectas',
     u_mes: '$/mes', u_kwh: '$/kWh', u_kwmes: '$/kW/mes',
-    restaurar: 'Volver a los precios del pliego',
+    restaurar: 'Volver a los precios del pliego tarifario',
     iva_label: 'Mostrar montos con IVA',
     iva_ayuda: 'Las empresas recuperan el IVA; por eso los montos se muestran netos. Actívalo si no recuperas IVA.',
     rem_label: 'Saldo a favor que no alcances a descontar en el año',
@@ -386,7 +386,7 @@ window.TEXTOS = {
     ay_c_general: 'Se cobra por la mayor potencia que usas a cualquier hora, como promedio de las dos más altas de los últimos 12 meses.',
     ay_c_general_c: 'Potencia que contratas con la distribuidora y pagas todos los meses. La app la iguala a la mayor potencia que usas.',
     ay_c_iny: 'Lo que la distribuidora te descuenta por cada kWh que tus paneles envían a la red. Suele ser menor que el precio de la energía; por eso conviene más usar la energía solar que inyectarla.',
-    ayuda_fet: 'Recargo por kWh del Fondo de Estabilización de Tarifas (Ley 21.472). Depende de cuánto consumes en el mes y lo fija el pliego de cada distribuidora.',
+    ayuda_fet: 'Recargo por kWh del Fondo de Estabilización de Tarifas (Ley 21.472). Depende de cuánto consumes en el mes y lo fija el pliego tarifario de cada distribuidora.',
     ay_boleta: 'Suma de los 12 meses con los precios de la izquierda. Los montos van sin IVA, salvo que lo actives.',
     ay_dem_punta: 'La mayor potencia que usas en horas de punta. En las tarifas horarias es el cargo de potencia más caro.',
     ay_dem: 'La mayor potencia que usas a cualquier hora del año.',
@@ -429,13 +429,13 @@ window.TEXTOS = {
 <h3>Baterías</h3>
 <p>La batería se carga con el sol que sobra y, si conviene, desde la red en horas sin punta. Se descarga para bajar la demanda en horas de punta y la demanda máxima del mes, y entrega energía a la empresa cuando no hace falta reservarla. El despacho conoce el consumo del día, como un buen control automático.</p>
 <h3>Boleta</h3>
-<p>La boleta sigue las fórmulas del Decreto 5T de 2024 para cada opción tarifaria: cargo fijo, energía, recargo FET por tramo de consumo y cargos de potencia. En BT3 y AT3 la demanda facturada es la mayor entre la del mes y el promedio de las dos más altas de los meses de punta, con un piso del 40 % del mayor cargo de los últimos 12 meses. En las opciones horarias, la demanda en punta de los meses sin punta es el promedio de las dos mayores del período de punta. Las potencias contratadas se ajustan a la máxima registrada. La energía inyectada se valora al precio de inyección del pliego y se descuenta de toda la boleta (Ley 21.118); el saldo que sobra en el año se paga o se pierde según elijas.</p>
+<p>La boleta sigue las fórmulas del Decreto 5T de 2024 para cada opción tarifaria: cargo fijo, energía, recargo FET por tramo de consumo y cargos de potencia. En BT3 y AT3 la demanda facturada es la mayor entre la del mes y el promedio de las dos más altas de los meses de punta, con un piso del 40 % del mayor cargo de los últimos 12 meses. En las opciones horarias, la demanda en punta de los meses sin punta es el promedio de las dos mayores del período de punta. Las potencias contratadas se ajustan a la máxima registrada. La energía inyectada se valora al precio de inyección del pliego tarifario y se descuenta de toda la boleta (Ley 21.118); el saldo que sobra en el año se paga o se pierde según elijas.</p>
 <h3>Evaluación económica</h3>
 <p>Los flujos están en pesos de hoy (tasa real). El costo por kWp y por kWh baja con el tamaño; entre los tamaños de referencia, el precio se interpola. Incluyen la inversión, la mantención, el recambio de inversores, la reposición de baterías según sus ciclos y años de vida, la pérdida anual de rendimiento de los paneles y el alza real de tarifas que elijas. Para empresas, los montos son netos porque el IVA se recupera. La app no considera beneficios tributarios como la depreciación acelerada.</p>
 <h3>Límites</h3>
 <ul>
 <li>NASA POWER tiene una resolución de unos 50 km: no ve sombras, cerros ni la nubosidad costera de cada barrio. Para un proyecto real, usa el Explorador Solar del Ministerio de Energía o mediciones en el sitio.</li>
-<li>Algunos cargos de potencia y precios de inyección son estimados cuando no tenemos ese dato del pliego de tu distribuidora; aparecen marcados en el paso Tarifa.</li>
+<li>Algunos cargos de potencia y precios de inyección son estimados cuando no tenemos ese dato del pliego tarifario de tu distribuidora; aparecen marcados en el paso Tarifa.</li>
 <li>Las tarifas cambian cada semestre. Revisa que los precios coincidan con tu boleta.</li>
 <li>La distribuidora define la capacidad que puedes conectar según su red (Decreto 57 de 2019).</li>
 <li>Los límites comunales están simplificados: un punto a pocos metros del borde puede quedar en la comuna vecina. Si pasa, corrige la comuna en la lista.</li>
@@ -575,7 +575,7 @@ window.TEXTOS = {
     dato_punta: 'of consumption falls in peak hours',
     s_consumo: 'Consumption',
     p3_titulo: 'Which tariff do you pay?',
-    p3_bajada: 'The tariff option is printed on your bill, for example “BT4.3”. We load the prices from the current schedule; you can correct them with your bill.',
+    p3_bajada: 'The tariff option is printed on your bill, for example “BT4.3”. We load the prices from the current tariff schedule; you can correct them with your bill.',
     grupo_bt: 'Low voltage, up to 400 V',
     grupo_at: 'High voltage, with your own transformer',
     t_BT1: 'Energy only. For connections up to 10 kW.',
@@ -591,12 +591,12 @@ window.TEXTOS = {
     't_AT4.3': 'Like BT4.3, at high voltage.',
     precios_titulo: 'Your tariff prices, before VAT',
     precios_titulo_iva: 'Your tariff prices, VAT included',
-    precios_nota: '{dist} schedule in force since {fecha}.',
-    precios_nota_sin: 'Enter the prices on your bill or in your distribution company’s schedule.',
-    sello_p: 'From schedule',
+    precios_nota: '{dist} tariff schedule in force since {fecha}.',
+    precios_nota_sin: 'Enter the prices on your bill or in your distribution company’s tariff schedule.',
+    sello_p: 'Official',
     sello_e: 'Estimated',
     sello_u: 'Your value',
-    sellos_explica: '“Estimated” means we do not have that charge from your company’s schedule and we derive it from companies in your area. If you can, correct it with your bill.',
+    sellos_explica: '“Official” is the price in your company’s tariff schedule. “Estimated” means we do not have that charge and we derive it from companies in your area. If you can, correct it with your bill.',
     c_fijo: 'Fixed charge',
     c_energia: 'Energy',
     c_bt1extra: 'Power charges BT1 bills per kWh',
@@ -607,7 +607,7 @@ window.TEXTOS = {
     c_general_c: 'Contracted power',
     c_iny: 'Price of the energy you export',
     u_mes: '$/month', u_kwh: '$/kWh', u_kwmes: '$/kW/month',
-    restaurar: 'Restore schedule prices',
+    restaurar: 'Restore tariff schedule prices',
     iva_label: 'Show amounts with VAT',
     iva_ayuda: 'Businesses recover VAT, so amounts are shown before VAT. Turn this on if you do not recover VAT.',
     rem_label: 'Credit you cannot use up within the year',
@@ -838,7 +838,7 @@ window.TEXTOS = {
     ay_c_general: 'Charged on the highest power you use at any time, as the average of the two highest in the last 12 months.',
     ay_c_general_c: 'Power you contract with the distribution company and pay every month. The app sets it to the highest power you use.',
     ay_c_iny: 'What the distribution company credits you for each kWh your panels send to the grid. It is usually lower than the energy price, so using solar energy pays more than exporting it.',
-    ayuda_fet: 'Per-kWh surcharge of the Tariff Stabilisation Fund (Law 21,472). It depends on your monthly consumption and is set in each company’s schedule.',
+    ayuda_fet: 'Per-kWh surcharge of the Tariff Stabilisation Fund (Law 21,472). It depends on your monthly consumption and is set in each company’s tariff schedule.',
     ay_boleta: 'Sum of the 12 months with the prices on the left. Amounts are before VAT unless you turn VAT on.',
     ay_dem_punta: 'The highest power you use in peak hours. In time-of-use tariffs it is the most expensive power charge.',
     ay_dem: 'The highest power you use at any time of the year.',
@@ -881,13 +881,13 @@ window.TEXTOS = {
 <h3>Batteries</h3>
 <p>The battery charges from surplus solar and, when worthwhile, from the grid outside peak hours. It discharges to lower peak-hour demand and the monthly maximum demand, and supplies the business whenever the energy does not need to be reserved. Dispatch knows the day’s consumption, like a good automatic controller.</p>
 <h3>Bill</h3>
-<p>The bill follows the formulas of Decree 5T of 2024 for each tariff option: fixed charge, energy, FET surcharge by consumption band and power charges. In BT3 and AT3 the billed demand is the higher of the month’s demand and the average of the two highest in peak months, with a floor of 40% of the highest charge in the last 12 months. In time-of-use options, the peak demand billed in months without peak hours is the average of the two highest from the peak period. Contracted powers match the recorded maximum. Exported energy is valued at the schedule’s export price and credited against the whole bill (Law 21,118); the credit left at year end is paid out or lost, as you choose.</p>
+<p>The bill follows the formulas of Decree 5T of 2024 for each tariff option: fixed charge, energy, FET surcharge by consumption band and power charges. In BT3 and AT3 the billed demand is the higher of the month’s demand and the average of the two highest in peak months, with a floor of 40% of the highest charge in the last 12 months. In time-of-use options, the peak demand billed in months without peak hours is the average of the two highest from the peak period. Contracted powers match the recorded maximum. Exported energy is valued at the tariff schedule’s export price and credited against the whole bill (Law 21,118); the credit left at year end is paid out or lost, as you choose.</p>
 <h3>Economic evaluation</h3>
 <p>Cash flows are in today’s pesos (real rate). The cost per kWp and per kWh falls with size; between the reference sizes, the price is interpolated. They include the investment, maintenance, inverter replacement, battery replacement according to its cycles and years of life, annual panel output loss and the real tariff increase you choose. For businesses, amounts are before VAT because VAT is recovered. Tax benefits such as accelerated depreciation are not included.</p>
 <h3>Limits</h3>
 <ul>
 <li>NASA POWER has a resolution of about 50 km: it cannot see shade, hills or the coastal cloudiness of each neighbourhood. For a real project, use the Ministry of Energy’s Explorador Solar or on-site measurements.</li>
-<li>Some power charges and export prices are estimated when we do not have them from your company’s schedule; they are flagged in the Tariff step.</li>
+<li>Some power charges and export prices are estimated when we do not have them from your company’s tariff schedule; they are flagged in the Tariff step.</li>
 <li>Tariffs change every six months. Check that the prices match your bill.</li>
 <li>The distribution company sets the capacity you can connect based on its network (Decree 57 of 2019).</li>
 <li>Municipal boundaries are simplified: a point a few metres from a border may fall in the neighbouring municipality. If that happens, correct the municipality in the list.</li>
@@ -1027,7 +1027,7 @@ window.TEXTOS = {
     dato_punta: 'do consumo ocorre no horário de ponta',
     s_consumo: 'Consumo',
     p3_titulo: 'Qual tarifa você paga?',
-    p3_bajada: 'A opção tarifária aparece na sua conta, por exemplo «BT4.3». Carregamos os preços da tabela vigente; você pode corrigi-los com os da conta.',
+    p3_bajada: 'A opção tarifária aparece na sua conta, por exemplo «BT4.3». Carregamos os preços da tabela tarifária vigente; você pode corrigi-los com os da conta.',
     grupo_bt: 'Baixa tensão, até 400 V',
     grupo_at: 'Alta tensão, com transformador próprio',
     t_BT1: 'Só energia. Para conexões de até 10 kW.',
@@ -1043,12 +1043,12 @@ window.TEXTOS = {
     't_AT4.3': 'Como BT4.3, em alta tensão.',
     precios_titulo: 'Preços da sua tarifa, sem IVA',
     precios_titulo_iva: 'Preços da sua tarifa, com IVA',
-    precios_nota: 'Tabela de {dist} vigente desde {fecha}.',
-    precios_nota_sin: 'Insira os preços da sua conta ou da tabela da sua distribuidora.',
-    sello_p: 'Da tabela',
+    precios_nota: 'Tabela tarifária de {dist} vigente desde {fecha}.',
+    precios_nota_sin: 'Insira os preços da sua conta ou da tabela tarifária da sua distribuidora.',
+    sello_p: 'Oficial',
     sello_e: 'Estimado',
     sello_u: 'Seu valor',
-    sellos_explica: '«Estimado» indica que não temos esse encargo da tabela da sua distribuidora e o calculamos com distribuidoras da sua região. Se puder, corrija-o com a sua conta.',
+    sellos_explica: '«Oficial» é o preço da tabela tarifária da sua distribuidora. «Estimado» indica que não temos esse encargo e o calculamos com distribuidoras da sua região. Se puder, corrija-o com a sua conta.',
     c_fijo: 'Encargo fixo',
     c_energia: 'Energia',
     c_bt1extra: 'Encargos de potência que a BT1 cobra por kWh',
@@ -1059,7 +1059,7 @@ window.TEXTOS = {
     c_general_c: 'Potência contratada',
     c_iny: 'Preço da energia que você injeta',
     u_mes: '$/mês', u_kwh: '$/kWh', u_kwmes: '$/kW/mês',
-    restaurar: 'Voltar aos preços da tabela',
+    restaurar: 'Voltar aos preços da tabela tarifária',
     iva_label: 'Mostrar valores com IVA',
     iva_ayuda: 'As empresas recuperam o IVA; por isso os valores aparecem sem IVA. Ative se você não recupera o IVA.',
     rem_label: 'Crédito que não for usado dentro do ano',
@@ -1290,7 +1290,7 @@ window.TEXTOS = {
     ay_c_general: 'Cobrado pela maior potência usada a qualquer hora, como média das duas maiores dos últimos 12 meses.',
     ay_c_general_c: 'Potência que você contrata com a distribuidora e paga todo mês. A app a iguala à maior potência que você usa.',
     ay_c_iny: 'O que a distribuidora desconta por cada kWh que seus painéis enviam à rede. Costuma ser menor que o preço da energia; por isso vale mais usar a energia solar do que injetá-la.',
-    ayuda_fet: 'Acréscimo por kWh do Fundo de Estabilização de Tarifas (Lei 21.472). Depende do consumo do mês e é fixado na tabela de cada distribuidora.',
+    ayuda_fet: 'Acréscimo por kWh do Fundo de Estabilização de Tarifas (Lei 21.472). Depende do consumo do mês e é fixado na tabela tarifária de cada distribuidora.',
     ay_boleta: 'Soma dos 12 meses com os preços à esquerda. Os valores são sem IVA, a menos que você o ative.',
     ay_dem_punta: 'A maior potência usada no horário de ponta. Nas tarifas horárias é o encargo de potência mais caro.',
     ay_dem: 'A maior potência usada a qualquer hora do ano.',
@@ -1333,13 +1333,13 @@ window.TEXTOS = {
 <h3>Baterias</h3>
 <p>A bateria carrega com o sol que sobra e, quando convém, com a rede fora da ponta. Descarrega para reduzir a demanda na ponta e a demanda máxima do mês, e abastece a empresa sempre que não for preciso reservar energia. O despacho conhece o consumo do dia, como um bom controle automático.</p>
 <h3>Conta</h3>
-<p>A conta segue as fórmulas do Decreto 5T de 2024 para cada opção tarifária: encargo fixo, energia, sobretaxa FET por faixa de consumo e encargos de potência. Em BT3 e AT3 a demanda faturada é a maior entre a do mês e a média das duas mais altas dos meses de ponta, com piso de 40% do maior encargo dos últimos 12 meses. Nas opções horárias, a demanda na ponta dos meses sem ponta é a média das duas maiores do período de ponta. As potências contratadas acompanham a máxima registrada. A energia injetada é valorada ao preço de injeção da tabela e descontada de toda a conta (Lei 21.118); o crédito que sobra no ano é pago ou perdido, como você escolher.</p>
+<p>A conta segue as fórmulas do Decreto 5T de 2024 para cada opção tarifária: encargo fixo, energia, sobretaxa FET por faixa de consumo e encargos de potência. Em BT3 e AT3 a demanda faturada é a maior entre a do mês e a média das duas mais altas dos meses de ponta, com piso de 40% do maior encargo dos últimos 12 meses. Nas opções horárias, a demanda na ponta dos meses sem ponta é a média das duas maiores do período de ponta. As potências contratadas acompanham a máxima registrada. A energia injetada é valorada ao preço de injeção da tabela tarifária e descontada de toda a conta (Lei 21.118); o crédito que sobra no ano é pago ou perdido, como você escolher.</p>
 <h3>Avaliação econômica</h3>
 <p>Os fluxos estão em pesos de hoje (taxa real). O custo por kWp e por kWh cai com o tamanho; entre os tamanhos de referência, o preço é interpolado. Incluem o investimento, a manutenção, a troca de inversores, a reposição das baterias segundo ciclos e anos de vida, a perda anual de rendimento dos painéis e o aumento real de tarifas escolhido. Para empresas, os valores são sem IVA porque o IVA é recuperado. Benefícios tributários como a depreciação acelerada não são considerados.</p>
 <h3>Limites</h3>
 <ul>
 <li>A NASA POWER tem resolução de cerca de 50 km: não vê sombras, morros nem a nebulosidade costeira de cada bairro. Para um projeto real, use o Explorador Solar do Ministério de Energia ou medições no local.</li>
-<li>Alguns encargos de potência e preços de injeção são estimados quando não temos o dado da tabela da sua distribuidora; aparecem marcados na etapa Tarifa.</li>
+<li>Alguns encargos de potência e preços de injeção são estimados quando não temos o dado da tabela tarifária da sua distribuidora; aparecem marcados na etapa Tarifa.</li>
 <li>As tarifas mudam a cada semestre. Confira se os preços coincidem com a sua conta.</li>
 <li>A distribuidora define a capacidade que você pode conectar conforme sua rede (Decreto 57 de 2019).</li>
 <li>Os limites comunais são simplificados: um ponto a poucos metros da divisa pode cair na comuna vizinha. Se isso acontecer, corrija a comuna na lista.</li>
