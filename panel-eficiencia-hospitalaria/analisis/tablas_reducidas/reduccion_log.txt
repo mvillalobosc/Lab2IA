@@ -1,0 +1,171 @@
+=== REM20 ===
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2014: 13903 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2015: 14089 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2016: 14452 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2017: 14550 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2018: 14430 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2019: 14508 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2020: 15069 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2021: 14823 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2022: 14649 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   REM20 Consolidado Estadísticas Hospitalarias 2014-2023.xlsx hoja 2023: 14780 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   (32 s)
+   REM20 Estadísticas Hospitalarias Año 2024.xlsx hoja Año 2024: 14639 filas; encabezado ['Cód. SS/SEREMI', 'Nombre SS/SEREMI', 'Cód. Estab.', 'Nombre Establecimiento', 'Cód. Nivel Cuidado', 'Nombre Nivel Cuidado', 'Glosa', 'Acum']
+   (6 s)
+   guardado rem20_niveles.csv: 60 filas
+   guardado rem20_establecimiento.csv: 23518 filas
+   guardado rem20_pais_y_servicios.csv: 1980 filas
+=== REM20 terminó en 39 s ===
+=== GASTO ===
+   PAGOS 2016: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     4457722 filas leídas, 2197144 del Ministerio de Salud (45 s)
+   guardado gasto_minsal.csv: 1052 filas
+   PAGOS 2017: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     4946354 filas leídas, 2255630 del Ministerio de Salud (48 s)
+   guardado gasto_minsal.csv: 2289 filas
+   PAGOS 2018: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5017871 filas leídas, 2385590 del Ministerio de Salud (48 s)
+   guardado gasto_minsal.csv: 3546 filas
+   PAGOS 2019: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5622360 filas leídas, 2640183 del Ministerio de Salud (62 s)
+   guardado gasto_minsal.csv: 4800 filas
+   PAGOS 2020: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     4997020 filas leídas, 2742208 del Ministerio de Salud (55 s)
+   guardado gasto_minsal.csv: 6154 filas
+   PAGOS 2021: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5654098 filas leídas, 3251612 del Ministerio de Salud (61 s)
+   guardado gasto_minsal.csv: 7642 filas
+   PAGOS 2022: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5592685 filas leídas, 3050717 del Ministerio de Salud (62 s)
+   guardado gasto_minsal.csv: 9168 filas
+   PAGOS 2023: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5814296 filas leídas, 3092106 del Ministerio de Salud (63 s)
+   guardado gasto_minsal.csv: 10722 filas
+   PAGOS 2024: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5589718 filas leídas, 2810296 del Ministerio de Salud (55 s)
+   guardado gasto_minsal.csv: 12138 filas
+   PAGOS 2025: separador '\t', 45 columnas
+     periodo | mes | partida | nombre_partida | capitulo | nombre_capitulo | area | nombre_area | subtitulo | nombre_subtitulo | beneficiario | nombre_beneficiario | numero_documento | fecha_documento | tipo_documento | orden_de_compra | fecha_ingreso | fecha_recepcion_conforme | fecha_pago | moneda | monto_original | monto | devengo_original | devengo | honorario | proveedor | sector | region | agregado | persona | intraestado | bloqueo_oc | item | nombre_item | asignacion | nombre_asignacion | codigo_bip | nombre_bip | codigo_ubicacion_geografica | nombre_ubicacion_geografica | codigo_programa_presupuestario | nombre_programa_presupuestario | dias_de_pago | dias_de_pago_cat | deuda_flotante
+     5858313 filas leídas, 3003748 del Ministerio de Salud (60 s)
+   guardado gasto_minsal.csv: 13659 filas
+=== GASTO terminó en 561 s ===
+=== URGENCIAS CSV ===
+   URGENCIAS 2025: AtencionesUrgencia2025.csv (1939 MB)
+     (latin-1) encabezado sí: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana | CodigoRegion | NombreRegion | CodigoDependencia | NombreDependencia | CodigoComuna | NombreComuna
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     9127869 filas leídas
+     (48 s)
+   guardado urgencias_establecimiento.csv: 2013 filas
+   URGENCIAS 2024: AtencionesUrgencia2024.csv (1609 MB)
+     (latin-1) encabezado sí: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana | CodigoRegion | NombreRegion | CodigoDependencia | NombreDependencia | CodigoComuna | NombreComuna
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     8973229 filas leídas
+     (43 s)
+   guardado urgencias_establecimiento.csv: 3469 filas
+   URGENCIAS 2023: AtencionesUrgencia2023.csv (1599 MB)
+     (latin-1) encabezado sí: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana | CodigoRegion | NombreRegion | CodigoDependencia | NombreDependencia | CodigoComuna | NombreComuna
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     8899080 filas leídas
+     (49 s)
+   guardado urgencias_establecimiento.csv: 4925 filas
+   URGENCIAS 2022: AtencionesUrgencia2022.csv (1136 MB)
+     (latin-1) encabezado sí: IdEstablecimiento | NEstablecimiento | Idcausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=Idcausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     8926307 filas leídas
+     (39 s)
+   guardado urgencias_establecimiento.csv: 6381 filas
+   URGENCIAS 2021: AtencionesUrgencia2021.csv (1122 MB)
+     (latin-1) encabezado sí: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     8816240 filas leídas
+     (45 s)
+   guardado urgencias_establecimiento.csv: 7837 filas
+   URGENCIAS 2020: AtencionesUrgencia2020.csv (1094 MB)
+     (latin-1) encabezado NO, uso el orden estándar: IdEstablecimiento | NEstablecimiento | Idcausa | GlosaCausa | Total | Menores_1 | De_1_a_4 | De_5_a_14 | De_15_a_64 | De_65_y_mas | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=Idcausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     6446646 filas leídas
+     (34 s)
+   guardado urgencias_establecimiento.csv: 9276 filas
+=== URGENCIAS CSV terminó en 264 s ===
+=== GRD ===
+   GRD 2020 GRD_PUBLICO_2020.txt (utf-8): 129 columnas
+     COD_HOSPITAL | CIP_ENCRIPTADO | SEXO | FECHA_NACIMIENTO | ETNIA | PROVINCIA | COMUNA | NACIONALIDAD | PREVISION | SERVICIO_SALUD | TIPO_PROCEDENCIA | TIPO_INGRESO | ESPECIALIDAD_MEDICA | TIPO_ACTIVIDAD | FECHA_INGRESO | SERVICIOINGRESO | FECHATRASLADO1 | SERVICIOTRASLADO1 | FECHATRASLADO2 | SERVICIOTRASLADO2 | FECHATRASLADO3 | SERVICIOTRASLADO3 | FECHATRASLADO4 | SERVICIOTRASLADO4 | FECHATRASLADO5 | SERVICIOTRASLADO5 | FECHATRASLADO6 | SERVICIOTRASLADO6 | FECHATRASLADO7 | SERVICIOTRASLADO7 | FECHATRASLADO8 | SERVICIOTRASLADO8 | FECHATRASLADO9 | SERVICIOTRASLADO9 | FECHAALTA | SERVICIOALTA | TIPOALTA | CONDICIONDEALTANEONATO1 | PESORN1 | SEXORN1 | RN1ESTADO | CONDICIONDEALTANEONATO2 | PESORN2 | SEXORN2 | RN2ESTADO | CONDICIONDEALTANEONATO3 | PESORN3 | SEXORN3 | RN3ESTADO | CONDICIONDEALTANEONATO4 | PESORN4 | SEXORN4 | RN4ESTADO | DIAGNOSTICO1 | DIAGNOSTICO2 | DIAGNOSTICO3 | DIAGNOSTICO4 | DIAGNOSTICO5 | DIAGNOSTICO6 | DIAGNOSTICO7 | DIAGNOSTICO8 | DIAGNOSTICO9 | DIAGNOSTICO10 | DIAGNOSTICO11 | DIAGNOSTICO12 | DIAGNOSTICO13 | DIAGNOSTICO14 | DIAGNOSTICO15 | DIAGNOSTICO16 | DIAGNOSTICO17 | DIAGNOSTICO18 | DIAGNOSTICO19 | DIAGNOSTICO20 | DIAGNOSTICO21 | DIAGNOSTICO22 | DIAGNOSTICO23 | DIAGNOSTICO24 | DIAGNOSTICO25 | DIAGNOSTICO26 | DIAGNOSTICO27 | DIAGNOSTICO28 | DIAGNOSTICO29 | DIAGNOSTICO30 | DIAGNOSTICO31 | DIAGNOSTICO32 | DIAGNOSTICO33 | DIAGNOSTICO34 | DIAGNOSTICO35 | PROCEDIMIENTO1 | PROCEDIMIENTO2 | PROCEDIMIENTO3 | PROCEDIMIENTO4 | PROCEDIMIENTO5 | PROCEDIMIENTO6 | PROCEDIMIENTO7 | PROCEDIMIENTO8 | PROCEDIMIENTO9 | PROCEDIMIENTO10 | PROCEDIMIENTO11 | PROCEDIMIENTO12 | PROCEDIMIENTO13 | PROCEDIMIENTO14 | PROCEDIMIENTO15 | PROCEDIMIENTO16 | PROCEDIMIENTO17 | PROCEDIMIENTO18 | PROCEDIMIENTO19 | PROCEDIMIENTO20 | PROCEDIMIENTO21 | PROCEDIMIENTO22 | PROCEDIMIENTO23 | PROCEDIMIENTO24 | PROCEDIMIENTO25 | PROCEDIMIENTO26 | PROCEDIMIENTO27 | PROCEDIMIENTO28 | PROCEDIMIENTO29 | PROCEDIMIENTO30 | MEDICOINTERV1_ENCRIPTADO | FECHAPROCEDIMIENTO1 | FECHAINTERV1 | ESPECIALIDADINTERVENCION | MEDICOALTA_ENCRIPTADO | USOSPABELLON | IR_29301_COD_GRD | IR_29301_PESO | IR_29301_SEVERIDAD | IR_29301_MORTALIDAD | HOSPPROCEDENCIA
+     uso: hospital=COD_HOSPITAL actividad=TIPO_ACTIVIDAD ingreso=FECHA_INGRESO alta=FECHAALTA tipoalta=TIPOALTA peso=PESORN1 grd=IR_29301_COD_GRD
+     781912 filas leídas (11 s)
+   guardado grd_hospital.csv: 1632 filas
+   GRD 2021 GRD_PUBLICO_2021.txt (utf-8): 129 columnas
+     COD_HOSPITAL | CIP_ENCRIPTADO | SEXO | FECHA_NACIMIENTO | ETNIA | PROVINCIA | COMUNA | NACIONALIDAD | PREVISION | SERVICIO_SALUD | TIPO_PROCEDENCIA | TIPO_INGRESO | ESPECIALIDAD_MEDICA | TIPO_ACTIVIDAD | FECHA_INGRESO | SERVICIOINGRESO | FECHATRASLADO1 | SERVICIOTRASLADO1 | FECHATRASLADO2 | SERVICIOTRASLADO2 | FECHATRASLADO3 | SERVICIOTRASLADO3 | FECHATRASLADO4 | SERVICIOTRASLADO4 | FECHATRASLADO5 | SERVICIOTRASLADO5 | FECHATRASLADO6 | SERVICIOTRASLADO6 | FECHATRASLADO7 | SERVICIOTRASLADO7 | FECHATRASLADO8 | SERVICIOTRASLADO8 | FECHATRASLADO9 | SERVICIOTRASLADO9 | FECHAALTA | SERVICIOALTA | TIPOALTA | CONDICIONDEALTANEONATO1 | PESORN1 | SEXORN1 | RN1ESTADO | CONDICIONDEALTANEONATO2 | PESORN2 | SEXORN2 | RN2ESTADO | CONDICIONDEALTANEONATO3 | PESORN3 | SEXORN3 | RN3ESTADO | CONDICIONDEALTANEONATO4 | PESORN4 | SEXORN4 | RN4ESTADO | DIAGNOSTICO1 | DIAGNOSTICO2 | DIAGNOSTICO3 | DIAGNOSTICO4 | DIAGNOSTICO5 | DIAGNOSTICO6 | DIAGNOSTICO7 | DIAGNOSTICO8 | DIAGNOSTICO9 | DIAGNOSTICO10 | DIAGNOSTICO11 | DIAGNOSTICO12 | DIAGNOSTICO13 | DIAGNOSTICO14 | DIAGNOSTICO15 | DIAGNOSTICO16 | DIAGNOSTICO17 | DIAGNOSTICO18 | DIAGNOSTICO19 | DIAGNOSTICO20 | DIAGNOSTICO21 | DIAGNOSTICO22 | DIAGNOSTICO23 | DIAGNOSTICO24 | DIAGNOSTICO25 | DIAGNOSTICO26 | DIAGNOSTICO27 | DIAGNOSTICO28 | DIAGNOSTICO29 | DIAGNOSTICO30 | DIAGNOSTICO31 | DIAGNOSTICO32 | DIAGNOSTICO33 | DIAGNOSTICO34 | DIAGNOSTICO35 | PROCEDIMIENTO1 | PROCEDIMIENTO2 | PROCEDIMIENTO3 | PROCEDIMIENTO4 | PROCEDIMIENTO5 | PROCEDIMIENTO6 | PROCEDIMIENTO7 | PROCEDIMIENTO8 | PROCEDIMIENTO9 | PROCEDIMIENTO10 | PROCEDIMIENTO11 | PROCEDIMIENTO12 | PROCEDIMIENTO13 | PROCEDIMIENTO14 | PROCEDIMIENTO15 | PROCEDIMIENTO16 | PROCEDIMIENTO17 | PROCEDIMIENTO18 | PROCEDIMIENTO19 | PROCEDIMIENTO20 | PROCEDIMIENTO21 | PROCEDIMIENTO22 | PROCEDIMIENTO23 | PROCEDIMIENTO24 | PROCEDIMIENTO25 | PROCEDIMIENTO26 | PROCEDIMIENTO27 | PROCEDIMIENTO28 | PROCEDIMIENTO29 | PROCEDIMIENTO30 | MEDICOINTERV1_ENCRIPTADO | FECHAPROCEDIMIENTO1 | FECHAINTERV1 | ESPECIALIDADINTERVENCION | MEDICOALTA_ENCRIPTADO | USOSPABELLON | IR_29301_COD_GRD | IR_29301_PESO | IR_29301_SEVERIDAD | IR_29301_MORTALIDAD | HOSPPROCEDENCIA
+     uso: hospital=COD_HOSPITAL actividad=TIPO_ACTIVIDAD ingreso=FECHA_INGRESO alta=FECHAALTA tipoalta=TIPOALTA peso=PESORN1 grd=IR_29301_COD_GRD
+     816909 filas leídas (13 s)
+   guardado grd_hospital.csv: 2981 filas
+   GRD 2023 GRD_PUBLICO_2023.txt (utf-16): 129 columnas
+     COD_HOSPITAL | CIP_ENCRIPTADO | SEXO | FECHA_NACIMIENTO | ETNIA | PROVINCIA | COMUNA | NACIONALIDAD | PREVISION | SERVICIO_SALUD | TIPO_PROCEDENCIA | TIPO_INGRESO | ESPECIALIDAD_MEDICA | TIPO_ACTIVIDAD | FECHA_INGRESO | SERVICIOINGRESO | FECHATRASLADO1 | SERVICIOTRASLADO1 | FECHATRASLADO2 | SERVICIOTRASLADO2 | FECHATRASLADO3 | SERVICIOTRASLADO3 | FECHATRASLADO4 | SERVICIOTRASLADO4 | FECHATRASLADO5 | SERVICIOTRASLADO5 | FECHATRASLADO6 | SERVICIOTRASLADO6 | FECHATRASLADO7 | SERVICIOTRASLADO7 | FECHATRASLADO8 | SERVICIOTRASLADO8 | FECHATRASLADO9 | SERVICIOTRASLADO9 | FECHAALTA | SERVICIOALTA | TIPOALTA | CONDICIONDEALTANEONATO1 | PESORN1 | SEXORN1 | RN1ESTADO | CONDICIONDEALTANEONATO2 | PESORN2 | SEXORN2 | RN2ESTADO | CONDICIONDEALTANEONATO3 | PESORN3 | SEXORN3 | RN3ESTADO | CONDICIONDEALTANEONATO4 | PESORN4 | SEXORN4 | RN4ESTADO | DIAGNOSTICO1 | DIAGNOSTICO2 | DIAGNOSTICO3 | DIAGNOSTICO4 | DIAGNOSTICO5 | DIAGNOSTICO6 | DIAGNOSTICO7 | DIAGNOSTICO8 | DIAGNOSTICO9 | DIAGNOSTICO10 | DIAGNOSTICO11 | DIAGNOSTICO12 | DIAGNOSTICO13 | DIAGNOSTICO14 | DIAGNOSTICO15 | DIAGNOSTICO16 | DIAGNOSTICO17 | DIAGNOSTICO18 | DIAGNOSTICO19 | DIAGNOSTICO20 | DIAGNOSTICO21 | DIAGNOSTICO22 | DIAGNOSTICO23 | DIAGNOSTICO24 | DIAGNOSTICO25 | DIAGNOSTICO26 | DIAGNOSTICO27 | DIAGNOSTICO28 | DIAGNOSTICO29 | DIAGNOSTICO30 | DIAGNOSTICO31 | DIAGNOSTICO32 | DIAGNOSTICO33 | DIAGNOSTICO34 | DIAGNOSTICO35 | PROCEDIMIENTO1 | PROCEDIMIENTO2 | PROCEDIMIENTO3 | PROCEDIMIENTO4 | PROCEDIMIENTO5 | PROCEDIMIENTO6 | PROCEDIMIENTO7 | PROCEDIMIENTO8 | PROCEDIMIENTO9 | PROCEDIMIENTO10 | PROCEDIMIENTO11 | PROCEDIMIENTO12 | PROCEDIMIENTO13 | PROCEDIMIENTO14 | PROCEDIMIENTO15 | PROCEDIMIENTO16 | PROCEDIMIENTO17 | PROCEDIMIENTO18 | PROCEDIMIENTO19 | PROCEDIMIENTO20 | PROCEDIMIENTO21 | PROCEDIMIENTO22 | PROCEDIMIENTO23 | PROCEDIMIENTO24 | PROCEDIMIENTO25 | PROCEDIMIENTO26 | PROCEDIMIENTO27 | PROCEDIMIENTO28 | PROCEDIMIENTO29 | PROCEDIMIENTO30 | MEDICOINTERV1_ENCRIPTADO | FECHAPROCEDIMIENTO1 | FECHAINTERV1 | ESPECIALIDADINTERVENCION | MEDICOALTA_ENCRIPTADO | USOSPABELLON | IR_29301_COD_GRD | IR_29301_PESO | IR_29301_SEVERIDAD | IR_29301_MORTALIDAD | HOSPPROCEDENCIA
+     uso: hospital=COD_HOSPITAL actividad=TIPO_ACTIVIDAD ingreso=FECHA_INGRESO alta=FECHAALTA tipoalta=TIPOALTA peso=PESORN1 grd=IR_29301_COD_GRD
+     1039587 filas leídas (20 s)
+   guardado grd_hospital.csv: 4499 filas
+   GRD 2024 GRD_PUBLICO_2024.txt (latin-1): 129 columnas
+     COD_HOSPITAL | ID_BENEFICIARIO | SEXO | FECHA_NACIMIENTO | ETNIA | PROVINCIA | COMUNA | NACIONALIDAD | PREVISION | SERVICIO_SALUD | TIPO_PROCEDENCIA | TIPO_INGRESO | ESPECIALIDAD_MEDICA | TIPO_ACTIVIDAD | FECHA_INGRESO | SERVICIOINGRESO | FECHATRASLADO1 | SERVICIOTRASLADO1 | FECHATRASLADO2 | SERVICIOTRASLADO2 | FECHATRASLADO3 | SERVICIOTRASLADO3 | FECHATRASLADO4 | SERVICIOTRASLADO4 | FECHATRASLADO5 | SERVICIOTRASLADO5 | FECHATRASLADO6 | SERVICIOTRASLADO6 | FECHATRASLADO7 | SERVICIOTRASLADO7 | FECHATRASLADO8 | SERVICIOTRASLADO8 | FECHATRASLADO9 | SERVICIOTRASLADO9 | FECHAALTA | SERVICIOALTA | TIPOALTA | CONDICIONDEALTANEONATO1 | PESORN1 | SEXORN1 | RN1ESTADO | CONDICIONDEALTANEONATO2 | PESORN2 | SEXORN2 | RN2ESTADO | CONDICIONDEALTANEONATO3 | PESORN3 | SEXORN3 | RN3ESTADO | CONDICIONDEALTANEONATO4 | PESORN4 | SEXORN4 | RN4ESTADO | DIAGNOSTICO1 | DIAGNOSTICO2 | DIAGNOSTICO3 | DIAGNOSTICO4 | DIAGNOSTICO5 | DIAGNOSTICO6 | DIAGNOSTICO7 | DIAGNOSTICO8 | DIAGNOSTICO9 | DIAGNOSTICO10 | DIAGNOSTICO11 | DIAGNOSTICO12 | DIAGNOSTICO13 | DIAGNOSTICO14 | DIAGNOSTICO15 | DIAGNOSTICO16 | DIAGNOSTICO17 | DIAGNOSTICO18 | DIAGNOSTICO19 | DIAGNOSTICO20 | DIAGNOSTICO21 | DIAGNOSTICO22 | DIAGNOSTICO23 | DIAGNOSTICO24 | DIAGNOSTICO25 | DIAGNOSTICO26 | DIAGNOSTICO27 | DIAGNOSTICO28 | DIAGNOSTICO29 | DIAGNOSTICO30 | DIAGNOSTICO31 | DIAGNOSTICO32 | DIAGNOSTICO33 | DIAGNOSTICO34 | DIAGNOSTICO35 | PROCEDIMIENTO1 | PROCEDIMIENTO2 | PROCEDIMIENTO3 | PROCEDIMIENTO4 | PROCEDIMIENTO5 | PROCEDIMIENTO6 | PROCEDIMIENTO7 | PROCEDIMIENTO8 | PROCEDIMIENTO9 | PROCEDIMIENTO10 | PROCEDIMIENTO11 | PROCEDIMIENTO12 | PROCEDIMIENTO13 | PROCEDIMIENTO14 | PROCEDIMIENTO15 | PROCEDIMIENTO16 | PROCEDIMIENTO17 | PROCEDIMIENTO18 | PROCEDIMIENTO19 | PROCEDIMIENTO20 | PROCEDIMIENTO21 | PROCEDIMIENTO22 | PROCEDIMIENTO23 | PROCEDIMIENTO24 | PROCEDIMIENTO25 | PROCEDIMIENTO26 | PROCEDIMIENTO27 | PROCEDIMIENTO28 | PROCEDIMIENTO29 | PROCEDIMIENTO30 | MEDICOINTERV1_ENCRIPTADO | FECHAPROCEDIMIENTO1 | FECHAINTERV1 | ESPECIALIDADINTERVENCION | MEDICOALTA_ENCRIPTADO | USOSPABELLON | IR_29301_COD_GRD | IR_29301_PESO | IR_29301_SEVERIDAD | IR_29301_MORTALIDAD | HOSPPROCEDENCIA
+     uso: hospital=COD_HOSPITAL actividad=TIPO_ACTIVIDAD ingreso=FECHA_INGRESO alta=FECHAALTA tipoalta=TIPOALTA peso=PESORN1 grd=IR_29301_COD_GRD
+     1085813 filas leídas (18 s)
+   guardado grd_hospital.csv: 6067 filas
+   GRD 2022 GRD_PUBLICO_EXTERNO_2022.txt (utf-16): 129 columnas
+     COD_HOSPITAL | CIP_ENCRIPTADO | SEXO | FECHA_NACIMIENTO | ETNIA | PROVINCIA | COMUNA | NACIONALIDAD | PREVISION | SERVICIO_SALUD | TIPO_PROCEDENCIA | TIPO_INGRESO | ESPECIALIDAD_MEDICA | TIPO_ACTIVIDAD | FECHA_INGRESO | SERVICIOINGRESO | FECHATRASLADO1 | SERVICIOTRASLADO1 | FECHATRASLADO2 | SERVICIOTRASLADO2 | FECHATRASLADO3 | SERVICIOTRASLADO3 | FECHATRASLADO4 | SERVICIOTRASLADO4 | FECHATRASLADO5 | SERVICIOTRASLADO5 | FECHATRASLADO6 | SERVICIOTRASLADO6 | FECHATRASLADO7 | SERVICIOTRASLADO7 | FECHATRASLADO8 | SERVICIOTRASLADO8 | FECHATRASLADO9 | SERVICIOTRASLADO9 | FECHAALTA | SERVICIOALTA | TIPOALTA | CONDICIONDEALTANEONATO1 | PESORN1 | SEXORN1 | RN1ESTADO | CONDICIONDEALTANEONATO2 | PESORN2 | SEXORN2 | RN2ESTADO | CONDICIONDEALTANEONATO3 | PESORN3 | SEXORN3 | RN3ESTADO | CONDICIONDEALTANEONATO4 | PESORN4 | SEXORN4 | RN4ESTADO | DIAGNOSTICO1 | DIAGNOSTICO2 | DIAGNOSTICO3 | DIAGNOSTICO4 | DIAGNOSTICO5 | DIAGNOSTICO6 | DIAGNOSTICO7 | DIAGNOSTICO8 | DIAGNOSTICO9 | DIAGNOSTICO10 | DIAGNOSTICO11 | DIAGNOSTICO12 | DIAGNOSTICO13 | DIAGNOSTICO14 | DIAGNOSTICO15 | DIAGNOSTICO16 | DIAGNOSTICO17 | DIAGNOSTICO18 | DIAGNOSTICO19 | DIAGNOSTICO20 | DIAGNOSTICO21 | DIAGNOSTICO22 | DIAGNOSTICO23 | DIAGNOSTICO24 | DIAGNOSTICO25 | DIAGNOSTICO26 | DIAGNOSTICO27 | DIAGNOSTICO28 | DIAGNOSTICO29 | DIAGNOSTICO30 | DIAGNOSTICO31 | DIAGNOSTICO32 | DIAGNOSTICO33 | DIAGNOSTICO34 | DIAGNOSTICO35 | PROCEDIMIENTO1 | PROCEDIMIENTO2 | PROCEDIMIENTO3 | PROCEDIMIENTO4 | PROCEDIMIENTO5 | PROCEDIMIENTO6 | PROCEDIMIENTO7 | PROCEDIMIENTO8 | PROCEDIMIENTO9 | PROCEDIMIENTO10 | PROCEDIMIENTO11 | PROCEDIMIENTO12 | PROCEDIMIENTO13 | PROCEDIMIENTO14 | PROCEDIMIENTO15 | PROCEDIMIENTO16 | PROCEDIMIENTO17 | PROCEDIMIENTO18 | PROCEDIMIENTO19 | PROCEDIMIENTO20 | PROCEDIMIENTO21 | PROCEDIMIENTO22 | PROCEDIMIENTO23 | PROCEDIMIENTO24 | PROCEDIMIENTO25 | PROCEDIMIENTO26 | PROCEDIMIENTO27 | PROCEDIMIENTO28 | PROCEDIMIENTO29 | PROCEDIMIENTO30 | MEDICOINTERV1_ENCRIPTADO | FECHAPROCEDIMIENTO1 | FECHAINTERV1 | ESPECIALIDADINTERVENCION | MEDICOALTA_ENCRIPTADO | USOSPABELLON | IR_29301_COD_GRD | IR_29301_PESO | IR_29301_SEVERIDAD | IR_29301_MORTALIDAD | HOSPPROCEDENCIA
+     uso: hospital=COD_HOSPITAL actividad=TIPO_ACTIVIDAD ingreso=FECHA_INGRESO alta=FECHAALTA tipoalta=TIPOALTA peso=PESORN1 grd=IR_29301_COD_GRD
+     932840 filas leídas (17 s)
+   guardado grd_hospital.csv: 7490 filas
+=== GRD terminó en 80 s ===
+=== URGENCIAS MDB ===
+   URGENCIAS 2019: AtencionesUrgencia2019.mdb (1196 MB)
+     instalando mdbtools
+     tablas: ['AtencionesUrgencia2019']
+     tabla AtencionesUrgencia2019: idestablecimiento | nestablecimiento | Idcausa | glosacausa | Col01 | Col02 | Col03 | Col04 | Col05 | Col06 | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=idestablecimiento nombre=nestablecimiento causa=Idcausa glosa=glosacausa total=Col01 tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4550877 filas leídas
+     (86 s)
+   guardado urgencias_establecimiento.csv: 10248 filas
+   URGENCIAS 2018: AtencionesUrgenciaLineal2018.mdb (1181 MB)
+     tablas: ['AtencionesUrgencia2018']
+     tabla AtencionesUrgencia2018: idestablecimiento | nestablecimiento | Idcausa | glosacausa | Col01 | Col02 | Col03 | Col04 | Col05 | Col06 | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=idestablecimiento nombre=nestablecimiento causa=Idcausa glosa=glosacausa total=Col01 tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4488935 filas leídas
+     (69 s)
+   guardado urgencias_establecimiento.csv: 11226 filas
+   URGENCIAS 2017: AtencionesUrgenciaLineal2017.mdb (1161 MB)
+     tablas: ['Atenciones Urgencia 2017']
+     tabla Atenciones Urgencia 2017: idestablecimiento | nestablecimiento | Idcausa | glosacausa | Col01 | Col02 | Col03 | Col04 | Col05 | Col06 | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=idestablecimiento nombre=nestablecimiento causa=Idcausa glosa=glosacausa total=Col01 tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4455127 filas leídas
+     (68 s)
+   guardado urgencias_establecimiento.csv: 12192 filas
+   URGENCIAS 2016: AtencionesUrgenciaLineal2016.mdb (1255 MB)
+     tablas: ['Atenciones Urgencia 2016']
+     tabla Atenciones Urgencia 2016: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores de 1 año | 1-4 años | 5-14 años | 15-64 años | 65 años y más | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4435590 filas leídas
+     (68 s)
+   guardado urgencias_establecimiento.csv: 13152 filas
+   URGENCIAS 2015: AtencionesUrgenciaLineal2015.mdb (2065 MB)
+     tablas: ['DatosLineal']
+     tabla DatosLineal: NEstablecimiento | IdCausa | GlosaCausa | Total | Menores de 1 año | 1-4 años | 5-14 años | 15-64 años | 65 años y más | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana | IdEstablecimiento
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4340412 filas leídas
+     (103 s)
+   guardado urgencias_establecimiento.csv: 14124 filas
+   URGENCIAS 2014: AtencionesUrgenciaLineal2014_Datos_preliminares.mdb (1587 MB)
+     tablas: ['DatosLineal']
+     tabla DatosLineal: IdEstablecimiento | NEstablecimiento | IdCausa | GlosaCausa | Total | Menores de 1 año | 1-4 años | 5-14 años | 15-64 años | 65 años y más | fecha | semana | GLOSATIPOESTABLECIMIENTO | GLOSATIPOATENCION | GlosaTipoCampana
+     uso: id=IdEstablecimiento nombre=NEstablecimiento causa=IdCausa glosa=GlosaCausa total=Total tipo=GLOSATIPOESTABLECIMIENTO atencion=GLOSATIPOATENCION
+     4134043 filas leídas
+     (80 s)
+   guardado urgencias_establecimiento.csv: 15084 filas
+=== URGENCIAS MDB terminó en 474 s ===
+LISTO

@@ -3,172 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel de eficiencia hospitalaria</title>
-<link rel="icon" href="img/logo-diinf.png">
-<link rel="stylesheet" href="lib/leaflet.css">
+<title>Eficiencia de los hospitales públicos de Chile</title>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<a class="saltar" href="#contenido" data-i18n="app.saltar">Saltar al contenido</a>
-
-<!-- Cabecera: qué es la página, qué hospital se mira, idioma y ayuda -->
-<header class="top" id="top">
-  <div class="marca"><img src="img/logo-diinf.png" alt="DIINF USACH"></div>
-  <div class="titulo">
-    <h1 data-i18n="app.titulo">Panel de eficiencia hospitalaria</h1>
-    <p data-i18n="app.sub">Hospitales públicos de Chile</p>
+<header class="barra">
+  <a class="marca" href="#" id="ir-inicio">
+    <img src="img/logo-diinf.png" alt="Departamento de Ingeniería Informática, USACH">
+    <span id="t-titulo">Eficiencia de los hospitales públicos</span>
+  </a>
+  <div class="buscador" id="buscador">
+    <label class="oculto" for="buscar" id="t-buscar-etq">Buscar hospital</label>
+    <input id="buscar" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" placeholder="Busca un hospital por nombre o ciudad">
+    <ul id="sugerencias" role="listbox" hidden></ul>
   </div>
-  <div class="sug buscar-top" role="search">
-    <label class="sr" for="buscarHosp" data-i18n="top.buscar">Buscar hospital</label>
-    <input type="search" id="buscarHosp" data-i18n-ph="top.buscarPh" placeholder="Buscar hospital por nombre, servicio de salud o región" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="listaHosp" aria-autocomplete="list">
-    <div class="sug-lista" id="listaHosp" role="listbox" hidden></div>
-  </div>
-  <div class="top-acciones">
-    <div class="idioma" role="group" data-i18n-aria="app.idioma" aria-label="Idioma">
-      <button type="button" class="lang-btn" data-lang="es" aria-pressed="true" lang="es">ES</button>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false" lang="pt">PT</button>
-    </div>
-    <button type="button" class="hbtn" id="btnAyuda" aria-haspopup="dialog" aria-controls="ayuda">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span class="txt" data-i18n="app.ayuda">Ayuda</span>
-    </button>
+  <div class="idioma" role="group" aria-label="Idioma">
+    <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
   </div>
 </header>
 
-<!-- Pestañas: una pregunta por pestaña -->
-<nav class="pestanas" id="pestanas" role="tablist" data-i18n-aria="app.secciones" aria-label="Secciones del panel">
-  <button type="button" class="tab" role="tab" id="t-resumen" data-tab="resumen" aria-controls="v-resumen" aria-selected="true" data-i18n="tab.resumen">Resumen</button>
-  <button type="button" class="tab" role="tab" id="t-eficiencia" data-tab="eficiencia" aria-controls="v-eficiencia" aria-selected="false" tabindex="-1" data-i18n="tab.eficiencia">Eficiencia</button>
-  <button type="button" class="tab" role="tab" id="t-productividad" data-tab="productividad" aria-controls="v-productividad" aria-selected="false" tabindex="-1" data-i18n="tab.productividad">Productividad</button>
-  <button type="button" class="tab" role="tab" id="t-comparar" data-tab="comparar" aria-controls="v-comparar" aria-selected="false" tabindex="-1" data-i18n="tab.comparar">Comparar</button>
-  <button type="button" class="tab" role="tab" id="t-determinantes" data-tab="determinantes" aria-controls="v-determinantes" aria-selected="false" tabindex="-1" data-i18n="tab.determinantes">Determinantes</button>
-  <button type="button" class="tab" role="tab" id="t-grupos" data-tab="grupos" aria-controls="v-grupos" aria-selected="false" tabindex="-1" data-i18n="tab.grupos">Grupos</button>
-  <button type="button" class="tab" role="tab" id="t-datos" data-tab="datos" aria-controls="v-datos" aria-selected="false" tabindex="-1" data-i18n="tab.datos">Datos</button>
-</nav>
+<main id="vista" tabindex="-1"></main>
 
-<!-- Filtros: la única fila de controles que vale para todas las pestañas (menos Datos) -->
-<div class="filtros" id="filtros">
-  <button type="button" class="filtros-tog" id="filtrosTog" aria-expanded="false" aria-controls="filtrosCuerpo"><b data-i18n="fil.titulo">Filtros</b><span id="filtrosResumen"></span></button>
-  <div class="filtros-cuerpo" id="filtrosCuerpo" role="group" data-i18n-aria="fil.aria" aria-label="Filtros para todas las pestañas">
-    <div class="f-campo">
-      <label class="lbl" for="selAnio" data-i18n="modelo.anio">Año</label>
-      <select id="selAnio"></select>
-    </div>
-    <div class="f-campo">
-      <span class="lbl" id="lblNiveles" data-i18n="modelo.niveles">Complejidad</span>
-      <div class="chips" id="chipsNivel" role="group" aria-labelledby="lblNiveles"></div>
-    </div>
-    <div class="f-campo">
-      <label class="lbl" for="selRegion" data-i18n="modelo.region">Región</label>
-      <select id="selRegion"></select>
-    </div>
-    <div class="f-fin">
-      <button type="button" class="lnk" id="btnRestablecer" data-i18n="modelo.restablecer" hidden>Volver al cálculo inicial</button>
-      <button type="button" class="btn" id="btnModelo" aria-haspopup="dialog" aria-controls="modelo">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h7M17 7h3M4 12h1M11 12h9M4 17h9M19 17h1"/><circle cx="14" cy="7" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="17" r="2.2"/></svg>
-        <span data-i18n="modelo.abrir">Ajustar el cálculo</span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- Cuerpo: el país a la izquierda y el hospital elegido a la derecha -->
-<div class="cuerpo" id="cuerpo">
-  <main class="contenido" id="contenido">
-    <section class="vista activa" id="v-resumen" role="tabpanel" aria-labelledby="t-resumen"><p class="cargando" data-i18n="app.cargando">Calculando la eficiencia de los hospitales…</p></section>
-    <section class="vista" id="v-eficiencia" role="tabpanel" aria-labelledby="t-eficiencia"></section>
-    <section class="vista" id="v-productividad" role="tabpanel" aria-labelledby="t-productividad"></section>
-    <section class="vista" id="v-comparar" role="tabpanel" aria-labelledby="t-comparar"></section>
-    <section class="vista" id="v-determinantes" role="tabpanel" aria-labelledby="t-determinantes"></section>
-    <section class="vista" id="v-grupos" role="tabpanel" aria-labelledby="t-grupos"></section>
-    <section class="vista" id="v-datos" role="tabpanel" aria-labelledby="t-datos"></section>
-  </main>
-  <aside class="hosp" id="hosp" data-i18n-aria="hosp.rot" aria-label="Hospital elegido"></aside>
-  <!-- el pie va dentro del cuerpo, bajo el contenido: así la columna del hospital queda fija hasta el final de la página -->
-  <footer class="pie"><span data-i18n="app.pie"></span> <button type="button" class="lnk" id="irFuentes" data-i18n="fue.pie">Fuentes y descargas</button></footer>
-</div>
-
-<!-- Cajón «Ajustar el cálculo»: las opciones del modelo que se tocan de vez en cuando -->
-<dialog class="cajon" id="modelo" aria-labelledby="modeloTitulo">
-  <div class="dlg-head">
-    <h2 id="modeloTitulo" data-i18n="modelo.titulo">Ajustar el cálculo</h2>
-    <button type="button" class="cerrar" id="cerrarModelo" data-i18n-aria="gen.cerrar" aria-label="Cerrar">✕</button>
-  </div>
-  <div class="cajon-body">
-    <p class="cajon-intro" data-i18n="modelo.sub">Los cambios se aplican al instante en todas las pestañas.</p>
-    <div class="ahora">
-      <b data-i18n="modelo.hoy">Así se calcula ahora</b>
-      <p class="frase-modelo" id="modeloFrase"></p>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblFrontera" data-i18n="modelo.frontera">Con quién se compara cada hospital</span>
-      <div class="seg" id="segFrontera" role="group" aria-labelledby="lblFrontera">
-        <button type="button" data-v="grupo" data-i18n="modelo.fronteraGrupo">Con los de su complejidad</button>
-        <button type="button" data-v="unica" data-i18n="modelo.fronteraUnica">Con todos</button>
-      </div>
-      <p class="ayuda" data-i18n="modelo.fronteraAyuda"></p>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblRts" data-i18n="modelo.rts">Efecto del tamaño (retornos a escala)</span>
-      <div class="seg" id="segRts" role="group" aria-labelledby="lblRts">
-        <button type="button" data-v="VRS" data-i18n="modelo.vrs">Variables (VRS)</button>
-        <button type="button" data-v="CRS" data-i18n="modelo.crs">Constantes (CRS)</button>
-      </div>
-      <p class="ayuda" data-i18n="modelo.rtsAyuda"></p>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblOrient" data-i18n="modelo.orient">Qué se busca (orientación)</span>
-      <div class="seg" id="segOrient" role="group" aria-labelledby="lblOrient">
-        <button type="button" data-v="in" data-i18n="modelo.in">Usar menos recursos</button>
-        <button type="button" data-v="out" data-i18n="modelo.out">Producir más</button>
-      </div>
-      <p class="ayuda" data-i18n="modelo.orientAyuda"></p>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblEnt" data-i18n="modelo.ent">Recursos (entradas)</span>
-      <div class="checks" id="chkEnt" role="group" aria-labelledby="lblEnt"></div>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblSal" data-i18n="modelo.sal">Producción (productos)</span>
-      <div class="checks" id="chkSal" role="group" aria-labelledby="lblSal"></div>
-    </div>
-    <div class="campo" id="campoSfa">
-      <label class="lbl" for="selSfa" data-i18n="efi.sfaSalida">Producción que usa el segundo método (SFA)</label>
-      <select id="selSfa"></select>
-      <p class="ayuda" data-i18n="modelo.sfaAyuda"></p>
-    </div>
-    <div class="campo">
-      <span class="lbl" id="lblCalidad" data-i18n="modelo.calidad">Calidad de datos</span>
-      <div class="checks" role="group" aria-labelledby="lblCalidad">
-        <label class="check"><input type="checkbox" id="chkQuiebres"><span><span data-i18n="modelo.quiebres">Dejar fuera los años con quiebre de serie</span><small data-i18n="modelo.quiebresAyuda"></small></span></label>
-        <label class="check"><input type="checkbox" id="chkAtipicos"><span><span data-i18n="modelo.atipicos">Dejar fuera los valores atípicos</span><small data-i18n="modelo.atipicosAyuda"></small></span></label>
-      </div>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="dlg-ayuda" id="ayuda" aria-labelledby="ayudaTitulo">
-  <div class="tarjeta">
-    <div class="dlg-head">
-      <h2 id="ayudaTitulo" data-i18n="ayuda.titulo">Ayuda y métodos</h2>
-      <button type="button" class="cerrar" id="cerrarAyuda" data-i18n-aria="gen.cerrar" aria-label="Cerrar">✕</button>
-    </div>
-    <div class="ayuda-body" data-i18n-html="ayuda.html"></div>
-  </div>
-</dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<p class="sr" id="avisoSel" role="status" aria-live="polite"></p>
-
-<script src="lib/leaflet.js"></script>
-<script src="data/hospitales.js"></script>
-<script src="data/ipc.js"></script>
-<script src="data/regiones.js"></script>
-<script src="js/motor.js"></script>
-<script src="js/datos.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/graficos.js"></script>
+<div id="tip" class="tip" role="status" hidden></div>
+<noscript>Este panel necesita JavaScript para mostrar los datos.</noscript>
+<script src="data/datos.js"></script>
+<script src="js/textos.js"></script>
 <script src="js/app.js"></script>
-<script src="js/vistas.js"></script>
 </body>
 </html>
