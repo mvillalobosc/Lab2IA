@@ -21,6 +21,9 @@ function tagNivel(n) { return `<span class="tag"><i style="background:${PE.COLOR
 function nombreGrupo(clave) { return clave === 'todos' ? t('grupo.todos') : t('nivel.' + PE.CLAVE_NIVEL[clave]); }
 function colorGrupo(clave) { return clave === 'todos' ? '#394049' : PE.COLOR_NIVEL[clave]; }
 function regionDe(id) { const r = PE.modelo.hosp[id].region; return r == null ? '' : (PE.modelo.regiones[r] || ''); }
+// contraste WCAG 2 entre dos colores: decide si el texto sobre un fondo va en blanco o en tinta
+function luminancia(h) { return hexARgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); }
+function contraste(a, b) { const [x, y] = [luminancia(a), luminancia(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
 function hexARgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function mezclar(c1, c2, f) {
   const a = hexARgb(c1), b = hexARgb(c2);
@@ -814,8 +817,9 @@ vistas.datos = function () {
     if (q.mediana == null) return `<td class="c" style="background:#F4F6F7;color:#77838C" title="${esc(t('dat.celdaSin', { n: q.nulos, f: q.filas }))}">–</td>`;
     const r = q.mediana;
     const l = Math.max(-1, Math.min(1, Math.log(r) / Math.log(3)));
-    const fondo = l >= 0 ? mezclar('#F4F6F7', '#EA7600', l) : mezclar('#F4F6F7', '#3b8fd9', -l);
-    const claro = Math.abs(l) > 0.62;
+    // divergente (skill dataviz): rojo arriba de lo habitual, azul abajo y gris neutro en ×1
+    const fondo = l >= 0 ? mezclar('#EFEFEF', '#B83A3A', l) : mezclar('#EFEFEF', '#2370CD', -l);
+    const claro = contraste(fondo, '#FFFFFF') >= 4.5;
     const txt = r >= 100 ? '×' + nf(r, 0) : r >= 10 ? '×' + nf(r, 0) : '×' + nf(r, r < 0.95 || r > 1.05 ? 1 : 1);
     return `<td class="c${roto ? ' quiebre' : ''}" style="background:${fondo};color:${claro ? '#fff' : '#1F2A33'}" title="${esc(t('dat.celda', { r: nf(r, 2), n: q.comparables, nul: q.nulos, f: q.filas }))}${roto ? ' ' + esc(t('dat.esQuiebre')) : ''}">${txt}</td>`;
   };
@@ -853,7 +857,7 @@ vistas.datos = function () {
     return `<tr><td>${a}</td><td class="n">${nf(mo.ipc[a], 1)}</td><td class="n">${base != null ? (tasa != null ? t('fmt.pct', { v: nf(tasa, 1) }) : '–') : `<label class="sr" for="ipc${a}">${t('dat.ipcTasa', { a })}</label><input type="number" step="0.1" id="ipc${a}" data-ipc="${a}" value="${PE.ipcExtra()[a] != null ? PE.ipcExtra()[a] : ''}" style="width:96px;height:32px" placeholder="%">`}</td><td>${falta ? (PE.ipcExtra()[a] != null ? t('dat.ipcEscrito') : t('dat.ipcFalta')) : t('dat.ipcBM')}</td></tr>`;
   }).join('');
   v.innerHTML = `<div class="rejilla">
-    ${panel('c12', t('dat.calidad'), t('dat.calidadSub'), `<div class="panel-b">${calor}<div class="leyenda" style="margin-top:12px"><span><i style="background:#3b8fd9"></i>${t('dat.leyMenos')}</span><span><i style="background:#F4F6F7;border:1px solid #DCE3E7"></i>${t('dat.leyIgual')}</span><span><i style="background:#EA7600"></i>${t('dat.leyMas')}</span><span><i style="background:#fff;outline:2px solid #C8102E;outline-offset:-2px;border-radius:3px"></i>${t('dat.leyQuiebre')}</span></div><p class="nota">${t('dat.calidadNota')}</p></div>`)}
+    ${panel('c12', t('dat.calidad'), t('dat.calidadSub'), `<div class="panel-b">${calor}<div class="leyenda" style="margin-top:12px"><span><i style="background:#2370CD"></i>${t('dat.leyMenos')}</span><span><i style="background:#EFEFEF;border:1px solid #DCE3E7"></i>${t('dat.leyIgual')}</span><span><i style="background:#B83A3A"></i>${t('dat.leyMas')}</span><span><i style="background:#fff;outline:2px solid #1F2A33;outline-offset:-2px;border-radius:3px"></i>${t('dat.leyQuiebre')}</span></div><p class="nota">${t('dat.calidadNota')}</p></div>`)}
     ${panel('c6', t('dat.problemas'), t('dat.problemasSub'), `<div class="panel-b"><ul style="margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px">${problemas.map(p => `<li>${p}</li>`).join('')}</ul></div>`)}
     ${panel('c6', t('dat.cargar'), t('dat.cargarSub'), `<div class="panel-b"><p style="margin:0 0 10px;font-size:14px">${t('dat.cargarTexto')}</p><div class="archivo"><label class="btn solid" for="archivoCSV" style="cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 0-4 4m4-4 4 4M5 5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('dat.elegir')}</label><input type="file" id="archivoCSV" accept=".csv,text/csv" class="sr"><button type="button" class="btn" id="btnExportar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('dat.exportar')}</button></div><div id="resCSV" aria-live="polite" style="margin-top:10px;font-size:14px"></div>
       <h4 style="margin:18px 0 6px;font-size:14px">${t('dat.ipc')}</h4><table class="metas"><thead><tr><th>${t('dat.anio')}</th><th class="n">${t('dat.indice')}</th><th class="n">${t('dat.var')}</th><th>${t('dat.origen')}</th></tr></thead><tbody>${ipcFilas}</tbody></table></div>`)}

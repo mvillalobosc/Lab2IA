@@ -15,7 +15,7 @@
   --acc:#00756F;           /* acción y texto de acento: verde azulado USACH oscurecido (AA sobre blanco) */
   --acc-soft:#E3F4F2;
   --teal:#00A499; --naranjo:#EA7600; --rojo:#C8102E;
-  --alta:#8C4799; --media:#EA7600; --baja:#00A499; --sincl:#8A949B;
+  --alta:#1757AC; --media:#338CED; --baja:#84B9F3; --sincl:#8A949B;
   --r-lg:14px; --r:10px; --r-sm:7px;
   --top-h:60px; --tabs-h:48px; --modelo-w:318px;
   font-family:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -222,7 +222,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:13.5px}
 .mapa-calor td.c{width:58px;text-align:center;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;border:2px solid #fff;border-radius:6px}
 .mapa-calor th{font-size:12.5px;color:var(--muted);font-weight:700;padding:4px 6px;text-align:center}
 .mapa-calor th.var{text-align:left;color:var(--ink-2)}
-.mapa-calor td.quiebre{outline:2px solid var(--rojo);outline-offset:-3px}
+.mapa-calor td.quiebre{outline:2px solid var(--ink);outline-offset:-3px} /* tinta: el rojo ya es el polo «más que lo habitual» */
 .archivo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dic{width:100%;border-collapse:collapse;font-size:13.5px}
 .dic td,.dic th{padding:7px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}

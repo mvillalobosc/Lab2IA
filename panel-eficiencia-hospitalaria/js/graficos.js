@@ -353,8 +353,10 @@ function franjas(cont, opt) {
       const txt = String(f.tope.length), wp = Math.max(24, 12 + txt.length * 8);
       const cx = x(opt.tope) + wp / 2 + 4;
       const marca = el('g', { class: 'tope', tabindex: 0, role: 'img', 'aria-label': opt.textoTope ? opt.textoTope(f.tope.length) : txt }, svg);
-      el('rect', { x: cx - wp / 2, y: yc - 11, width: wp, height: 22, rx: 11, fill: f.gr.color, stroke: '#fff', 'stroke-width': 1.5 }, marca);
-      texto(marca, cx, yc + 4.5, txt, { 'text-anchor': 'middle', style: 'fill:#fff;font-size:12.5px;font-weight:800' });
+      // fondo suave del color del grupo con borde del mismo color y número en tinta: el texto nunca va
+      // en blanco sobre el color de la serie (skill dataviz, marks-and-anatomy)
+      el('rect', { x: cx - wp / 2, y: yc - 11, width: wp, height: 22, rx: 11, fill: `color-mix(in srgb, ${f.gr.color} 18%, #fff)`, stroke: f.gr.color, 'stroke-width': 1.5 }, marca);
+      texto(marca, cx, yc + 4.5, txt, { 'text-anchor': 'middle', style: 'fill:#1F2A33;font-size:12.5px;font-weight:800' });
       const sel = f.tope.some(p => p.id === opt.sel);
       if (sel) el('rect', { x: cx - wp / 2 - 3, y: yc - 14, width: wp + 6, height: 28, rx: 14, fill: 'none', stroke: '#1F2A33', 'stroke-width': 2 }, marca);
       const html = opt.htmlTope ? opt.htmlTope(f.tope) : txt;

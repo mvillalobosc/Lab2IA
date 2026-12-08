@@ -16,10 +16,18 @@ const PRODUCTOS = ['grdxegresos', 'consultasurgencias', 'consultas', 'examenes',
 const INDICADORES = ['indiceocupacional', 'indicerotacion', 'promediodiasestadia', 'letalidad', 'egresosfallecidos'];
 const NIVELES = [3, 2, 1, 0];                 // 0 = sin clasificar
 const CLAVE_NIVEL = { 3: 'alta', 2: 'media', 1: 'baja', 0: 'sincl' };
-const COLOR_NIVEL = { 3: '#8C4799', 2: '#EA7600', 1: '#00A499', 0: '#8A949B' };
-const COLOR_GRUPO = ['#c0392b', '#c99700', '#3b8fd9', '#00b894', '#6b46c1'];
+/* Colores (skill dataviz, validados con scripts/validate_palette.js):
+   - Nivel de complejidad: es ordinal (baja < media < alta), así que va en una sola tonalidad azul,
+     de claro a oscuro; pasa --ordinal (el tono claro queda a 2,06:1 sobre blanco). «Sin clasificar»
+     va en el gris de lo que no se destaca.
+   - Grupos (k-medias) y hospitales que se comparan: categorías sin orden, en un gráfico de dispersión
+     donde cualquier par puede quedar junto; los 5 colores pasan --pairs all, que admite como máximo 5.
+   - Mapa: magnitud (distancia a la frontera), rampa secuencial de un solo tono naranjo, distinta del
+     azul de los niveles para que no se lea como complejidad. */
+const COLOR_NIVEL = { 3: '#1757AC', 2: '#338CED', 1: '#84B9F3', 0: '#8A949B' };
+const COLOR_GRUPO = ['#EA7600', '#498BCA', '#7A6A00', '#6A4CE2', '#B83280'];
 // rampa secuencial de un solo tono para el mapa: más oscuro = más lejos de la frontera
-const RAMPA = ['#E3EEF8', '#AFCDEB', '#6FA3D6', '#3474B5', '#123F6E'];
+const RAMPA = ['#FFEADC', '#F6C6A6', '#EC9C63', '#CB7229', '#964D09'];
 const LOCALE = { es: 'es-CL', en: 'en-US', pt: 'pt-BR' };
 const VOLUMEN = ['consultas', 'grdxegresos', 'bienesyservicios', 'remuneraciones', 'diascamadisponibles', 'consultasurgencias', 'examenes', 'quirofanos', 'egresosfallecidos'];
 const PREDET = {
@@ -323,7 +331,9 @@ function agrupar(a) {
     const p = M.pca(datos);
     const Z = p.Z;
     out.siluetas = [];
-    for (let k = 2; k <= 6; k++) {
+    // de 2 a 5 grupos: el selector llega a 5 y la paleta validada tiene 5 colores (antes la silueta
+    // podía elegir 6 y el sexto grupo quedaba sin color)
+    for (let k = 2; k <= 5; k++) {
       const km = M.kmedias(Z, k, { reps: 25, semilla: 42 });
       out.siluetas.push({ k, s: M.silueta(Z, km.etiq), km });
     }
