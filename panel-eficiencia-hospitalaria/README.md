@@ -14,7 +14,7 @@ Con doble clic en `index.html`, sin servidor ni instalación. El mapa base de CA
 
 ### Qué muestra
 
-La barra lateral define el modelo: el año, los niveles de complejidad, la región, la frontera de comparación, los retornos a escala, la orientación, los recursos, la producción y las reglas de calidad de datos. Lo que se elige ahí se aplica a todas las pestañas menos Datos. Un clic en un hospital del mapa, de un gráfico o de una tabla abre su ficha.
+La barra lateral define el modelo: el año, los niveles de complejidad, la región, la frontera de comparación, los retornos a escala, la orientación, los recursos, la producción y las reglas de calidad de datos. Lo que se elige ahí se aplica a todas las pestañas menos Datos. Un clic en un hospital del mapa, de un gráfico o de una tabla abre su ficha. La frontera, los retornos a escala, la orientación, los recursos, la producción y la calidad de datos van plegados en «Opciones avanzadas del modelo». Cada panel tiene un botón «?» que explica en palabras simples qué muestra y cómo se lee, y los paneles más técnicos (la tabla de la SFA, la silueta, el perfil de los grupos, los coeficientes de la regresión, las tablas de Malmquist y de comparación, y el diccionario) parten plegados en «Ver detalle».
 
 | Pestaña | Qué tiene |
 | --- | --- |
@@ -114,7 +114,7 @@ Double-click `index.html`; no server or installation is needed. The CARTO base m
 
 ### What it shows
 
-The sidebar defines the model: year, complexity levels, region, comparison frontier, returns to scale, orientation, resources, outputs and data quality rules. What is chosen there applies to every tab except Data. Clicking a hospital on the map, in a chart or in a table opens its profile.
+The sidebar defines the model: year, complexity levels, region, comparison frontier, returns to scale, orientation, resources, outputs and data quality rules. What is chosen there applies to every tab except Data. Clicking a hospital on the map, in a chart or in a table opens its profile. Frontier, returns to scale, orientation, resources, outputs and data quality are folded under «Advanced model options». Every panel has a «?» button that explains in plain words what it shows and how to read it, and the most technical panels (the SFA table, the silhouette, the group profile, the regression coefficients, the Malmquist and comparison tables, and the data dictionary) start folded under «Show details».
 
 | Tab | Contents |
 | --- | --- |

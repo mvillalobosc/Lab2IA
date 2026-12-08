@@ -286,3 +286,26 @@ footer.pie{padding:0 22px 28px;font-size:12.5px;color:var(--muted)}
 }
 @media (max-width:420px){ .titulo{display:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- ayuda «?» por panel, paneles plegables y opciones avanzadas ----------
+   (frontend-design y Nielsen: la ayuda está junto a lo que explica y el detalle técnico se pide) */
+.panel-acc{display:flex;align-items:center;gap:8px;flex:none}
+.btn-ay{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink-2);font-weight:800;font-size:15px;line-height:1;cursor:pointer;flex:none}
+.btn-ay:hover{border-color:var(--acc);color:var(--acc)}
+.btn-ay[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.caja-ay{margin:0 18px 12px;padding:12px 14px;border-radius:10px;background:var(--acc-soft);border-left:4px solid var(--acc);font-size:14px;line-height:1.5;color:var(--ink)}
+.caja-ay p{margin:0}
+details.plegable>summary{list-style:none;cursor:pointer;margin:0 18px 14px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--ink-2);background:var(--panel)}
+details.plegable>summary::-webkit-details-marker{display:none}
+details.plegable>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.plegable[open]>summary::before{transform:rotate(45deg)}
+details.plegable>summary:hover{border-color:var(--acc);color:var(--acc)}
+details.plegable>summary .o,details.plegable[open]>summary .v{display:none}
+details.plegable[open]>summary .o{display:inline}
+details.avanzado{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+details.avanzado>summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--ink-2);padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
+details.avanzado>summary::-webkit-details-marker{display:none}
+details.avanzado>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+details.avanzado[open]>summary::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){details>summary::before{transition:none}}
+.panel.es-pleg{align-self:start}

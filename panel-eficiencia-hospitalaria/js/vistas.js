@@ -12,9 +12,59 @@ const vistas = PE.vistas = {};
 
 /* ------------------------------------------------------------------ piezas comunes */
 const ICONO_AVISO = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-function panel(clase, titulo, sub, cuerpo, acciones, idPanel) {
-  return `<section class="panel ${clase}"${idPanel ? ` id="${idPanel}"` : ''}><div class="panel-h"><h3>${titulo}${sub ? `<small>${sub}</small>` : ''}</h3>${acciones || ''}</div>${cuerpo}</section>`;
+/* Ayuda «?» de cada panel y paneles técnicos plegados (frontend-design y heurísticas de Nielsen:
+   ayuda y documentación a mano, una idea principal por pestaña y el detalle técnico a pedido).
+   El panel se reconoce por su título; la ayuda sale de i18n («ay.<clave>»). El subtítulo muestra
+   solo su primera oración y el resto pasa al comienzo de la ayuda. */
+const AYUDA_DE = {
+  'res.mapa': 'ay.res.mapa', 'res.dist': 'ay.res.dist', 'res.exceso': 'ay.res.recursos', 'res.falta': 'ay.res.recursos',
+  'res.evol': 'ay.res.evol', 'efi.tabla': 'ay.efi.tabla', 'efi.comp': 'ay.efi.comp', 'efi.sfa': 'ay.efi.sfa',
+  'prod.disp': 'ay.prod.disp', 'prod.resumen': 'ay.prod.resumen', 'prod.cadena': 'ay.prod.cadena', 'prod.gasto': 'ay.prod.gasto',
+  'prod.tabla': 'ay.prod.tabla', 'cmp.titulo': 'ay.cmp.titulo', 'cmp.ef': 'ay.cmp.ef', 'cmp.vars': 'ay.cmp.vars',
+  'cmp.tabla': 'ay.cmp.tabla', 'det.titulo': 'ay.det.titulo', 'det.forest': 'ay.det.forest', 'det.res': 'ay.det.res',
+  'det.disp': 'ay.det.disp', 'det.lectura': 'ay.det.lectura', 'gr.titulo': 'ay.gr.titulo', 'gr.mapa': 'ay.gr.mapa',
+  'gr.silueta': 'ay.gr.silueta', 'gr.perfil': 'ay.gr.perfil', 'dat.calidad': 'ay.dat.calidad', 'dat.problemas': 'ay.dat.problemas',
+  'dat.cargar': 'ay.dat.cargar', 'dat.dic': 'ay.dat.dic'
+};
+// paneles técnicos que parten plegados; su estado se guarda en E.abiertos mientras dura la sesión
+const PLEGABLES = ['efi.sfa', 'prod.tabla', 'cmp.tabla', 'det.res', 'gr.silueta', 'gr.perfil', 'dat.dic'];
+function claveDeTitulo(titulo) {
+  for (const k of Object.keys(AYUDA_DE)) {
+    const base = t(k), pre = base.split('{')[0];
+    if (titulo === base || (pre.length > 6 && base.includes('{') && titulo.startsWith(pre))) return k;
+  }
+  return null;
 }
+function panel(clase, titulo, sub, cuerpo, acciones, idPanel) {
+  const k = claveDeTitulo(titulo);
+  let corto = sub || '', resto = '';
+  const corte = corto.search(/\.[\s\u00a0][A-ZÁÉÍÓÚÑ¿]/);
+  if (corte > 0) { resto = corto.slice(corte + 2); corto = corto.slice(0, corte + 1); }
+  const idAy = k ? 'ay-' + k.replace('.', '-') : '';
+  const boton = k ? `<button type="button" class="btn-ay" aria-expanded="false" aria-controls="${idAy}" title="${esc(t('ay.boton'))}" aria-label="${esc(t('ay.boton'))}: ${esc(titulo)}">?</button>` : '';
+  const caja = k ? `<div class="caja-ay" id="${idAy}" hidden><p>${t(AYUDA_DE[k])}${resto ? ' ' + esc(resto) : ''}</p></div>` : '';
+  const pleg = k && PLEGABLES.includes(k);
+  const E = PE.E; E.abiertos = E.abiertos || new Set();
+  const cuerpoFinal = pleg ? `<details class="plegable" data-k="${k}"${E.abiertos.has(k) ? ' open' : ''}><summary><span class="v">${t('pleg.ver')}</span><span class="o">${t('pleg.ocultar')}</span></summary>${cuerpo}</details>` : cuerpo;
+  return `<section class="panel ${clase}${pleg ? ' es-pleg' : ''}"${idPanel ? ` id="${idPanel}"` : ''}><div class="panel-h"><h3>${titulo}${corto ? `<small>${corto}</small>` : ''}</h3><div class="panel-acc">${acciones || ''}${boton}</div></div>${caja}${cuerpoFinal}</section>`;
+}
+// un solo manejador para todas las vistas: abre y cierra la ayuda y recuerda los paneles desplegados
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.btn-ay');
+  if (!b) return;
+  const caja = document.getElementById(b.getAttribute('aria-controls'));
+  const abrir = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', abrir); caja.hidden = !abrir;
+});
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains('plegable')) return;
+  const E = PE.E; E.abiertos = E.abiertos || new Set();
+  const antes = E.abiertos.has(d.dataset.k);
+  if (d.open) E.abiertos.add(d.dataset.k); else E.abiertos.delete(d.dataset.k);
+  // los gráficos se dibujan al ancho de su contenedor: al abrir se redibuja la vista
+  if (d.open && !antes && d.querySelector('.graf')) { const v = PE.vistas && PE.vistas[E.tab]; if (v) v(); }
+}, true);
 function vacio(titulo, texto) { return `<div class="vacio"><b>${titulo}</b>${texto || ''}</div>`; }
 function nivelDe(id) { return PE.nivel(id); }
 function tagNivel(n) { return `<span class="tag"><i style="background:${PE.COLOR_NIVEL[n]}"></i>${t('nivelc.' + PE.CLAVE_NIVEL[n])}</span>`; }

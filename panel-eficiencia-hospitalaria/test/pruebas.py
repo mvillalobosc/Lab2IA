@@ -42,6 +42,9 @@ def abrir(pg, lang='es'):
     pg.reload()
     pg.wait_for_selector('#kpis', timeout=60000)
     pg.wait_for_timeout(300)
+    # las opciones avanzadas del modelo parten plegadas; las pruebas las abren para usar sus controles
+    pg.avanzado_cerrado = pg.evaluate("!document.getElementById('modeloAvanzado').open")
+    pg.evaluate("document.getElementById('modeloAvanzado').open = true")
 
 def texto_limpio(pg, donde):
     txt = pg.evaluate("() => document.body.innerText + ' ' + Array.from(document.querySelectorAll('[aria-label],[placeholder],[title]')).map(e => (e.getAttribute('aria-label')||'') + ' ' + (e.getAttribute('placeholder')||'') + ' ' + (e.getAttribute('title')||'')).join(' ')")
@@ -78,6 +81,15 @@ with sync_playwright() as p:
     ctx, pg = pagina(b)
     abrir(pg, 'es')
     kpi0 = pg.inner_text('#kpis')
+    # ayudas y detalle a pedido (frontend-design, Nielsen)
+    check(pg.avanzado_cerrado, 'las opciones avanzadas del modelo parten plegadas')
+    nay = pg.evaluate("document.querySelectorAll('#v-resumen .btn-ay').length")
+    check(nay >= 4, f'cada panel del Resumen tiene su botón de ayuda ({nay})')
+    pg.locator('#v-resumen .btn-ay').first.click(); pg.wait_for_timeout(150)
+    caja = pg.evaluate("(() => { const b = document.querySelector('#v-resumen .btn-ay'); const c = document.getElementById(b.getAttribute('aria-controls')); return [b.getAttribute('aria-expanded'), c.hidden, c.innerText.length]; })()")
+    check(caja[0] == 'true' and not caja[1] and caja[2] > 80, f'el botón «?» abre una ayuda con texto ({caja})')
+    pg.locator('#v-resumen .btn-ay').first.click(); pg.wait_for_timeout(150)
+    check(pg.evaluate("document.getElementById(document.querySelector('#v-resumen .btn-ay').getAttribute('aria-controls')).hidden"), 'el mismo botón cierra la ayuda')
     check('169' in kpi0 and '88 %' in kpi0 and '52' in kpi0 and '992' in kpi0 and '19,8' in kpi0, 'cifras del Resumen: 169, 88 %, 52, $992 mil millones, −19,8 %')
     check(pg.evaluate("document.querySelectorAll('#mapa .leaflet-interactive').length") > 150, 'mapa con los hospitales dibujados')
     check(pg.evaluate("document.querySelectorAll('#mapa path.leaflet-interactive, #mapa .leaflet-overlay-pane path').length") > 0, 'contornos regionales sin conexión')
