@@ -309,3 +309,13 @@ details.avanzado>summary::before{content:"";width:8px;height:8px;border-right:2p
 details.avanzado[open]>summary::before{transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){details>summary::before{transition:none}}
 .panel.es-pleg{align-self:start}
+/* botón de ayuda con texto, visible a primera vista */
+.btn-ay{width:auto;height:32px;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.btn-ay span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:800}
+.btn-ay[aria-expanded=true] span{background:#fff;color:var(--acc)}
+/* términos del glosario */
+.term{border-bottom:1.5px dotted currentColor;cursor:help;text-decoration:none}
+.term:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.globo-term{position:fixed;z-index:3000;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:9px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(31,42,51,.25);pointer-events:none;font-weight:400;text-align:left}
+.globo-term b{font-weight:800;margin-right:4px}
+@media (max-width:720px){.btn-ay{font-size:0;padding:0;width:32px;justify-content:center}.btn-ay span{font-size:13px;background:none}}

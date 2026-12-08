@@ -15,6 +15,9 @@ VARS.forEach(v => ['var.', 'varc.', 'uni.', 'dic.'].forEach(p => usadas.add(p + 
 ['remuneraciones', 'bienesyservicios', 'diascamadisponibles', 'grdxegresos', 'consultasurgencias', 'consultas', 'examenes', 'quirofanos'].forEach(v => usadas.add('nota.' + v));
 ['alta', 'media', 'baja', 'sincl'].forEach(n => { usadas.add('nivel.' + n); usadas.add('nivelc.' + n); });
 ['indiceocupacional', 'indicerotacion', 'promediodiasestadia', 'letalidad', 'tamano', 'nivel', 'rm', 'nivel3', 'nivel2'].forEach(r => usadas.add('reg.' + r));
+// glosario: las claves se arman con 'gl.' + término y 'gl.re.' + término (js/vistas.js, TERMINOS)
+['dea', 'sfa', 'malm', 'front', 'vrs', 'crs', 'grd', 'silu', 'elas'].forEach(k => { usadas.add('gl.' + k); usadas.add('gl.re.' + k); });
+usadas.delete('gl.re.');
 // falsos positivos del patrón (selectores o nombres de archivo)
 ['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));
 const ignorar = k => k.includes('$') || /\.(js|css|png|html|csv)$/.test(k) || k.startsWith('img.') || k.startsWith('lib.');

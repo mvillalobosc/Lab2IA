@@ -495,6 +495,8 @@ function dibujar() {
   const v = PE.vistas && PE.vistas[E.tab];
   if (!v) return;
   try { v(); } catch (err) { console.error(err); }
+  // términos técnicos con su definición en tooltip, en la vista y en la barra lateral
+  if (PE.marcarTerminos) { PE.marcarTerminos(document.getElementById('v-' + E.tab)); PE.marcarTerminos(document.getElementById('modelo')); }
 }
 let actualizando = false;
 function actualizar(op) {

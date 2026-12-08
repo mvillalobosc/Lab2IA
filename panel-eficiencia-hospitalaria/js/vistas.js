@@ -27,7 +27,8 @@ const AYUDA_DE = {
   'dat.cargar': 'ay.dat.cargar', 'dat.dic': 'ay.dat.dic'
 };
 // paneles técnicos que parten plegados; su estado se guarda en E.abiertos mientras dura la sesión
-const PLEGABLES = ['efi.sfa', 'prod.tabla', 'cmp.tabla', 'det.res', 'gr.silueta', 'gr.perfil', 'dat.dic'];
+// cada pestaña deja a la vista solo lo que responde su pregunta principal; el resto se abre a pedido
+const PLEGABLES = ['res.exceso', 'res.falta', 'res.evol', 'efi.comp', 'efi.sfa', 'prod.cadena', 'prod.gasto', 'prod.tabla', 'cmp.vars', 'cmp.tabla', 'det.res', 'det.disp', 'gr.silueta', 'gr.perfil', 'dat.cargar', 'dat.dic'];
 function claveDeTitulo(titulo) {
   for (const k of Object.keys(AYUDA_DE)) {
     const base = t(k), pre = base.split('{')[0];
@@ -41,7 +42,7 @@ function panel(clase, titulo, sub, cuerpo, acciones, idPanel) {
   const corte = corto.search(/\.[\s\u00a0][A-ZÁÉÍÓÚÑ¿]/);
   if (corte > 0) { resto = corto.slice(corte + 2); corto = corto.slice(0, corte + 1); }
   const idAy = k ? 'ay-' + k.replace('.', '-') : '';
-  const boton = k ? `<button type="button" class="btn-ay" aria-expanded="false" aria-controls="${idAy}" title="${esc(t('ay.boton'))}" aria-label="${esc(t('ay.boton'))}: ${esc(titulo)}">?</button>` : '';
+  const boton = k ? `<button type="button" class="btn-ay" aria-expanded="false" aria-controls="${idAy}" title="${esc(t('ay.boton'))}" aria-label="${esc(t('ay.boton'))}: ${esc(titulo)}"><span aria-hidden="true">?</span> ${t('ay.boton')}</button>` : '';
   const caja = k ? `<div class="caja-ay" id="${idAy}" hidden><p>${t(AYUDA_DE[k])}${resto ? ' ' + esc(resto) : ''}</p></div>` : '';
   const pleg = k && PLEGABLES.includes(k);
   const E = PE.E; E.abiertos = E.abiertos || new Set();
@@ -930,4 +931,57 @@ vistas.datos = function () {
   $('#btnExportar').addEventListener('click', () => PE.exportarDatos());
   $$('[data-ipc]', v).forEach(inp => inp.addEventListener('change', () => { PE.fijarIPC(+inp.dataset.ipc, inp.value); PE.irA('datos'); }));
 };
+
+/* ------------------------------------------------------------------ glosario con tooltips
+   Los términos técnicos (DEA, SFA, Malmquist, frontera, VRS, CRS, GRD, silueta, elasticidad) quedan
+   subrayados con puntos en cifras, títulos, encabezados y barra lateral; al pasar el mouse o con el
+   teclado aparece su definición corta (heurística de Nielsen: reconocer antes que recordar). */
+const TERMINOS = ['dea', 'sfa', 'malm', 'front', 'vrs', 'crs', 'grd', 'silu', 'elas'];
+function marcarTerminos(raiz) {
+  if (!raiz) return;
+  const lista = TERMINOS.map(k => ({ k, re: new RegExp('(^|[^\\wÁÉÍÓÚáéíóúñÑ])(' + t('gl.re.' + k) + ')(?![\\wÁÉÍÓÚáéíóúñÑ])', 'i') }));
+  raiz.querySelectorAll('.kpi, .kpis > *, th, .panel-h h3, .frase-modelo, .lbl, .check > span > span, .seg button').forEach(el => {
+    const usados = new Set();
+    const nodos = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement.closest('.term, button.btn-ay, small.no-term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    while (w.nextNode()) nodos.push(w.currentNode);
+    nodos.forEach(n => {
+      for (const { k, re } of lista) {
+        if (usados.has(k)) continue;
+        const m = re.exec(n.nodeValue);
+        if (!m) continue;
+        usados.add(k);
+        const ini = m.index + m[1].length, fin = ini + m[2].length;
+        const after = n.splitText(ini); after.splitText(fin - ini);
+        const span = document.createElement('span');
+        span.className = 'term'; span.tabIndex = 0; span.dataset.k = k; span.textContent = after.nodeValue;
+        span.setAttribute('aria-describedby', 'globoTermino');
+        after.replaceWith(span);
+        break;
+      }
+    });
+  });
+}
+(function () {
+  const g = document.createElement('div');
+  g.id = 'globoTermino'; g.className = 'globo-term'; g.setAttribute('role', 'tooltip'); g.hidden = true;
+  document.body.appendChild(g);
+  const mostrar = el => {
+    g.innerHTML = `<b>${el.textContent}</b> ${t('gl.' + el.dataset.k)}`; g.hidden = false;
+    const r = el.getBoundingClientRect(), ancho = Math.min(320, window.innerWidth - 16);
+    g.style.width = ancho + 'px';
+    g.style.left = Math.max(8, Math.min(window.innerWidth - ancho - 8, r.left + r.width / 2 - ancho / 2)) + 'px';
+    const alto = g.offsetHeight;
+    g.style.top = (r.top - alto - 8 > 8 ? r.top - alto - 8 : r.bottom + 8) + 'px';
+  };
+  const ocultar = () => { g.hidden = true; };
+  document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('.term'); if (el) mostrar(el); });
+  document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('.term')) ocultar(); });
+  document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('term')) mostrar(e.target); });
+  document.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('term')) ocultar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ocultar(); });
+  window.addEventListener('scroll', ocultar, true);
+})();
+PE.marcarTerminos = marcarTerminos;
+
 })();

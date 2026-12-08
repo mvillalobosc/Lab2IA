@@ -55,6 +55,10 @@ def texto_limpio(pg, donde):
 def ir(pg, tab):
     pg.click(f'.tab[data-tab="{tab}"]')
     pg.wait_for_timeout(350)
+    # los paneles secundarios parten plegados: las pruebas los abren para revisar su contenido
+    if pg.evaluate("document.querySelectorAll('.vista:not([hidden]) details.plegable:not([open])').length"):
+        pg.evaluate("document.querySelectorAll('.vista:not([hidden]) details.plegable').forEach(d => d.open = true)")
+        pg.wait_for_timeout(500)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
