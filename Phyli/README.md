@@ -314,7 +314,7 @@ The Style panel sets the branch width (0.25 to 10) and colour, the name size (6 
 
 ### 9.3 Colour by data
 
-Load a CSV or TSV table with one column of tip names and choose another column to colour. Phyli detects the separator, matches the names without regard to case, spaces or underscores, and looks for the name column on its own if the first one does not match. A column of numbers with more than 8 different values or with decimals is drawn with a teal ramp; any other column with up to 8 categorical colours (checked for colour-vision deficiency) and "Others" for the rest. A small coloured square appears before each name, the legend appears in the information card and in the exported figure, and the table is saved in the Phyli project.
+Load a CSV or TSV table with one column of tip names and choose another column to colour. Phyli detects the separator, matches the names without regard to case, spaces or underscores, and looks for the name column on its own if the first one does not match. A column of numbers with more than 8 different values or with decimals is drawn with a teal ramp; any other column with up to 5 categorical colours, checked so that any two of them can be told apart, also with colour-vision deficiency, and "Others" for the rest. A small coloured square appears before each name, the legend appears in the information card and in the exported figure, and the table is saved in the Phyli project.
 
 ## 10. Export and reproducibility
 
@@ -739,7 +739,7 @@ El panel Estilo fija el grosor (0,25 a 10) y el color de las ramas, el tamaño (
 
 ### 9.3 Colorear por datos
 
-Carga una tabla CSV o TSV con una columna de nombres de puntas y elige otra columna para colorear. Phyli detecta el separador, cruza los nombres sin distinguir mayúsculas, espacios ni guiones bajos, y busca sola la columna de nombres si la primera no coincide. Una columna de números con más de 8 valores distintos o con decimales se dibuja con una rampa verde azulada; cualquier otra, con hasta 8 colores categóricos (revisados para distintos tipos de visión del color) y «Otros» para el resto. Antes de cada nombre aparece un cuadrado de color, la leyenda aparece en la ficha y en la figura exportada, y la tabla se guarda en el proyecto de Phyli.
+Carga una tabla CSV o TSV con una columna de nombres de puntas y elige otra columna para colorear. Phyli detecta el separador, cruza los nombres sin distinguir mayúsculas, espacios ni guiones bajos, y busca sola la columna de nombres si la primera no coincide. Una columna de números con más de 8 valores distintos o con decimales se dibuja con una rampa verde azulada; cualquier otra, con hasta 5 colores categóricos, revisados para que cualquier par se distinga, también con distintos tipos de visión del color, y «Otros» para el resto. Antes de cada nombre aparece un cuadrado de color, la leyenda aparece en la ficha y en la figura exportada, y la tabla se guarda en el proyecto de Phyli.
 
 ## 10. Exportación y reproducibilidad
 

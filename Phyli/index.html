@@ -2032,7 +2032,17 @@ function preorderIndex(root) {
    (las que no caben van a "Otros") o números con una rampa de un color.
    ====================================================================== */
 
-const CAT_PALETTE = ['#00A499', '#EA7600', '#498BCA', '#8C4799', '#C8102E', '#EAAA00', '#D4729E', '#7A6A00'];
+/* Paleta de categorías: en un árbol cualquier par de puntas puede quedar lado a lado, así que se
+   valida con todos los pares (validate_palette --pairs all de la skill dataviz). Con ese criterio
+   la paleta anterior de 8 colores fallaba (rojo y oliva se confundían con deuteranopía, naranjo y
+   amarillo con visión normal) y ningún conjunto de 6 pasa; estos 5 sí. Se dejaron fuera el verde
+   azulado, el amarillo y el rojo, que ya marcan el soporte de los nodos (>= 95, 70 a 94, < 70), para
+   que una punta no parezca un valor de soporte. Con más de 5 categorías, las 4 más frecuentes llevan
+   color y el resto va a «Otros». El naranjo queda bajo 3:1 sobre blanco: la leyenda de la ficha y de
+   la figura exportada es el respaldo que pide la skill. */
+const CAT_PALETTE = ['#EA7600', '#498BCA', '#7A6A00', '#6A4CE2', '#B83280'];
+/* colores del menú de clado: los elige la persona a mano, así que se mantienen los 8 de antes */
+const CLADE_PALETTE = ['#00A499', '#EA7600', '#498BCA', '#8C4799', '#C8102E', '#EAAA00', '#D4729E', '#7A6A00'];
 const OTHER_COLOR = '#A7AFB8';
 const RAMP_STOPS = [[0xD8, 0xF1, 0xED], [0x00, 0xA4, 0x99], [0x00, 0x4A, 0x45]];
 
@@ -3616,7 +3626,7 @@ function showPopover(n, x, y) {
   let h = `<div class="pop-head"><b class="${n.isLeaf && S.style.italic ? 'sp' : ''}">${escHtml(nodeTitle(n))}</b>${sub ? `<small>${escHtml(sub)}</small>` : ''}</div>`;
   h += '<div class="pop-acts">' + acts.map(([a, ic, k]) => `<button type="button" data-act="${a}">${icon(ic)}<span>${escHtml(t(k))}</span></button>`).join('') + '</div>';
   h += `<div class="pop-colors" role="group" aria-label="${escHtml(t('pop.color'))}">` +
-    CAT_PALETTE.map(c => `<button type="button" data-color="${c}" style="background:${c}" aria-label="${escHtml(t('pop.colorWith', { c }))}"></button>`).join('') +
+    CLADE_PALETTE.map(c => `<button type="button" data-color="${c}" style="background:${c}" aria-label="${escHtml(t('pop.colorWith', { c }))}"></button>`).join('') +
     `<label class="pop-custom" title="${escHtml(t('pop.customColor'))}"><input type="color" value="${S.colors.get(n.id) || '#498BCA'}" aria-label="${escHtml(t('pop.customColor'))}"></label></div>`;
   dom.popover.innerHTML = h;
   dom.popover.classList.add('on');
@@ -4971,7 +4981,7 @@ I18N.es = {
   'help.order': '<h4>Orden de los clados</h4><p>Reordena los hermanos sin cambiar las relaciones. <b>Original</b> respeta el archivo o tus rotaciones; <b>pequeños arriba</b> y <b>grandes arriba</b> escalonan el árbol según cuántas puntas tiene cada clado.</p>',
   'help.support': '<h4>Soporte</h4><p>Muestra la confianza de cada agrupamiento (bootstrap, SH-aLRT o probabilidad posterior) como puntos de color, como números o ambos. Phyli reconoce el soporte escrito como nombre del nodo <code>)95:</code>, entre corchetes <code>[95]</code>, en NHX <code>[&amp;&amp;NHX:B=95]</code>, en las anotaciones de BEAST y MrBayes <code>[&amp;posterior=0.98]</code>, en IQ-TREE <code>)98.5/100:</code> y en Newick extendido.</p>',
   'help.retic': '<h4>Aristas reticuladas</h4><p>Las flechas moradas punteadas son los eventos de la red: van del progenitor minoritario al nodo híbrido, el rombo. El número γ es la probabilidad de herencia, cuánto aportó ese progenitor. Se dibujan sobre el árbol de base, así que su largo en pantalla no está a escala; pasa el cursor para ver su tipo, su largo y su γ.</p>',
-  'help.meta': '<h4>Colorear por datos</h4><p>Carga una tabla CSV o TSV con una fila de encabezados. Una columna trae los nombres de las puntas (Phyli no distingue mayúsculas, espacios ni guiones bajos) y otra define el color. Las categorías usan la paleta USACH apta para daltonismo y las que no caben se juntan en «Otros»; los números usan una escala de un solo color. La leyenda aparece en la ficha y en la figura exportada.</p>',
+  'help.meta': '<h4>Colorear por datos</h4><p>Carga una tabla CSV o TSV con una fila de encabezados. Una columna trae los nombres de las puntas (Phyli no distingue mayúsculas, espacios ni guiones bajos) y otra define el color. Las categorías usan hasta 5 colores aptos para daltonismo y las que no caben se juntan en «Otros»; los números usan una escala de un solo color. La leyenda aparece en la ficha y en la figura exportada.</p>',
   'help.root': '<h4>Enraizar</h4><p>Elige un <b>grupo externo</b> para poner la raíz en su rama, o usa el <b>punto medio</b>, la mitad del camino entre las dos puntas más distantes. También puedes hacer clic en cualquier nodo y elegir <b>Enraizar aquí</b>. El soporte se queda con su rama. En una red el enraizamiento está desactivado.</p>',
   'help.distance': '<h4>Distancia entre dos taxones</h4><p>Suma los largos de rama del camino que une dos puntas, o cuenta ramas si el árbol no trae largos, y resalta ese camino. <b>Atenuar el resto</b> deja a la vista solo el camino. En una red el camino recorre el árbol de base.</p>',
 
@@ -5419,7 +5429,7 @@ I18N.en = {
   'help.order': '<h4>Clade order</h4><p>Reorders siblings without changing relationships. <b>Original</b> keeps the file order or your rotations; <b>small first</b> and <b>large first</b> ladderise the tree by how many tips each clade has.</p>',
   'help.support': '<h4>Support</h4><p>Shows the confidence of each grouping (bootstrap, SH-aLRT or posterior probability) as coloured dots, numbers or both. Phyli recognises support written as the node name <code>)95:</code>, in brackets <code>[95]</code>, in NHX <code>[&amp;&amp;NHX:B=95]</code>, in BEAST and MrBayes annotations <code>[&amp;posterior=0.98]</code>, in IQ-TREE <code>)98.5/100:</code> and in extended Newick.</p>',
   'help.retic': '<h4>Reticulation edges</h4><p>The dashed purple arrows are the network events: they run from the minority parent to the hybrid node, the diamond. The γ number is the inheritance probability, how much that parent contributed. They are drawn on the backbone tree, so their on-screen length is not to scale; hover to see their type, length and γ.</p>',
-  'help.meta': '<h4>Colour by data</h4><p>Load a CSV or TSV table with a header row. One column holds the tip names (Phyli ignores case, spaces and underscores) and another sets the colour. Categories use the colour-blind safe USACH palette and those that do not fit are grouped as “Others”; numbers use a single-hue scale. The legend appears on the card and in the exported figure.</p>',
+  'help.meta': '<h4>Colour by data</h4><p>Load a CSV or TSV table with a header row. One column holds the tip names (Phyli ignores case, spaces and underscores) and another sets the colour. Categories use up to 5 colour-blind safe colours and those that do not fit are grouped as “Others”; numbers use a single-hue scale. The legend appears on the card and in the exported figure.</p>',
   'help.root': '<h4>Root</h4><p>Choose an <b>outgroup</b> to place the root on its branch, or use the <b>midpoint</b>, halfway along the path between the two most distant tips. You can also click any node and choose <b>Root here</b>. Support stays with its branch. In a network rooting is turned off.</p>',
   'help.distance': '<h4>Distance between two taxa</h4><p>Adds up the branch lengths along the path that joins two tips, or counts branches if the tree has no lengths, and highlights that path. <b>Dim the rest</b> keeps only the path in view. In a network the path runs over the backbone tree.</p>',
 
@@ -5867,7 +5877,7 @@ I18N.pt = {
   'help.order': '<h4>Ordem dos clados</h4><p>Reordena os irmãos sem mudar as relações. <b>Original</b> mantém a ordem do arquivo ou suas rotações; <b>pequenos acima</b> e <b>grandes acima</b> escalonam a árvore segundo quantas pontas cada clado tem.</p>',
   'help.support': '<h4>Suporte</h4><p>Mostra a confiança de cada agrupamento (bootstrap, SH-aLRT ou probabilidade posterior) como pontos coloridos, números ou ambos. O Phyli reconhece o suporte escrito como nome do nó <code>)95:</code>, entre colchetes <code>[95]</code>, em NHX <code>[&amp;&amp;NHX:B=95]</code>, nas anotações do BEAST e do MrBayes <code>[&amp;posterior=0.98]</code>, no IQ-TREE <code>)98.5/100:</code> e em Newick estendido.</p>',
   'help.retic': '<h4>Arestas reticuladas</h4><p>As setas roxas pontilhadas são os eventos da rede: vão do progenitor minoritário ao nó híbrido, o losango. O número γ é a probabilidade de herança, quanto esse progenitor contribuiu. São desenhadas sobre a árvore de base, por isso seu comprimento na tela não está em escala; passe o cursor para ver o tipo, o comprimento e o γ.</p>',
-  'help.meta': '<h4>Colorir por dados</h4><p>Carregue uma tabela CSV ou TSV com uma linha de cabeçalho. Uma coluna traz os nomes das pontas (o Phyli não diferencia maiúsculas, espaços nem sublinhados) e outra define a cor. As categorias usam a paleta USACH adequada para daltonismo e as que não cabem se juntam em “Outros”; os números usam uma escala de uma só cor. A legenda aparece na ficha e na figura exportada.</p>',
+  'help.meta': '<h4>Colorir por dados</h4><p>Carregue uma tabela CSV ou TSV com uma linha de cabeçalho. Uma coluna traz os nomes das pontas (o Phyli não diferencia maiúsculas, espaços nem sublinhados) e outra define a cor. As categorias usam até 5 cores adequadas para daltonismo e as que não cabem se juntam em “Outros”; os números usam uma escala de uma só cor. A legenda aparece na ficha e na figura exportada.</p>',
   'help.root': '<h4>Enraizar</h4><p>Escolha um <b>grupo externo</b> para colocar a raiz em seu ramo, ou use o <b>ponto médio</b>, a metade do caminho entre as duas pontas mais distantes. Também pode clicar em qualquer nó e escolher <b>Enraizar aqui</b>. O suporte fica com seu ramo. Em uma rede o enraizamento está desativado.</p>',
   'help.distance': '<h4>Distância entre dois táxons</h4><p>Soma os comprimentos dos ramos do caminho que une duas pontas, ou conta ramos se a árvore não tem comprimentos, e destaca esse caminho. <b>Atenuar o resto</b> deixa à vista só o caminho. Em uma rede o caminho percorre a árvore de base.</p>',
 
