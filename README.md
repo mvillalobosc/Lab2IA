@@ -30,6 +30,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repite un análisis ingenuo del signo zodiacal frente a los registros GRD de Fonasa y prueba si las variables que retiene predicen el signo en datos que no usó. | Pipeline R |
 | [OncoGRDCL_code](OncoGRDCL_code/) | Caracteriza los egresos oncológicos GRD de Fonasa (2019-2024) mediante selección de características: con datos de ingreso, modelos supervisados y valores SHAP ordena los atributos asociados a la mortalidad, la severidad y el consumo de recursos, con validación en 2024. | Pipeline R |
 | [TE_worldwide_code](TE_worldwide_code/) | Estima con DEA la eficiencia técnica de los sistemas de salud de 120 países entre 2015 y 2020 y compara cómo cambia según el conjunto de referencia. | Pipeline R |
+| [panel-eficiencia-hospitalaria](panel-eficiencia-hospitalaria/) | Mide la eficiencia técnica de 191 hospitales públicos de Chile entre 2014 y 2023 con DEA, SFA y Malmquist, con fichas por hospital, metas, comparación, determinantes, grupos y revisión de la calidad de los datos. Rehace el panel de Rodrigo Escobar Zamorano. | App web |
 | [RheumaCL](RheumaCL/) | Muestra los resultados de la 1.ª Encuesta de la Red de Pacientes Reumáticos de Chile por enfermedad y por región: perfil de los pacientes, enfermedades combinadas, tratamientos y brechas de acceso. | App web |
 | [RheumaCL_code](RheumaCL_code/) | Caracteriza 12 enfermedades reumáticas con esa encuesta: selecciona variables con chi-cuadrado, compara tres modelos de aprendizaje automático con validación cruzada repetida y explica el mejor con valores SHAP. | Código R de un artículo |
 
@@ -79,7 +80,7 @@ Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic
 
 | Proyecto | Punto de entrada |
 | --- | --- |
-| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -123,7 +124,7 @@ No hay una licencia común: cada proyecto trae la suya.
 
 | Licencia | Proyectos |
 | --- | --- |
-| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
+| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, panel-eficiencia-hospitalaria, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT para el código y CC BY 4.0 para los datos y protocolos | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Licencia académica propia: permite revisión académica, docencia y reproducibilidad con atribución, y pide permiso para reutilizar o redistribuir | StrokeAccessCL |
@@ -174,6 +175,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repeats a naive analysis of zodiac sign against the FONASA DRG records and tests whether the variables it keeps predict the sign on data it did not use. | R pipeline |
 | [OncoGRDCL_code](OncoGRDCL_code/) | Characterises the FONASA DRG cancer discharges (2019-2024) through feature selection: with admission data, supervised models and SHAP values it ranks the attributes associated with mortality, severity and resource use, with validation on 2024. | R pipeline |
 | [TE_worldwide_code](TE_worldwide_code/) | Estimates with DEA the technical efficiency of the health systems of 120 countries from 2015 to 2020 and compares how it changes with the reference set. | R pipeline |
+| [panel-eficiencia-hospitalaria](panel-eficiencia-hospitalaria/) | Measures the technical efficiency of 191 Chilean public hospitals between 2014 and 2023 with DEA, SFA and Malmquist, with hospital profiles, targets, comparison, determinants, clusters and a data quality review. It rebuilds the dashboard by Rodrigo Escobar Zamorano. | Web app |
 | [RheumaCL](RheumaCL/) | Shows the results of the 1st Survey of the Chilean Network of Rheumatic Patients by disease and by region: patient profile, combined diseases, treatments and access gaps. | Web app |
 | [RheumaCL_code](RheumaCL_code/) | Characterises 12 rheumatic diseases with that survey: it selects variables with a chi-square test, compares three machine learning models with repeated cross-validation and explains the best one with SHAP values. | R code of a paper |
 
@@ -223,7 +225,7 @@ The web apps open from their `index.html`. Almost all of them work with a double
 
 | Project | Entry point |
 | --- | --- |
-| BACPPlanner, PaleoForest, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
@@ -267,7 +269,7 @@ There is no common licence: each project carries its own.
 
 | Licence | Projects |
 | --- | --- |
-| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
+| MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, panel-eficiencia-hospitalaria, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT for the code and CC BY 4.0 for the data and protocols | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
 | Own academic licence: it allows academic review, teaching and reproducibility with attribution, and asks for permission to reuse or redistribute | StrokeAccessCL |

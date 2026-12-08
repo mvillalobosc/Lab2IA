@@ -1,0 +1,40 @@
+// Revisa que cada clave de texto usada por la app exista en los tres idiomas.
+// Uso: node claves_i18n.js <carpeta app>
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const app = process.argv[2];
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(app, 'js/i18n.js'), 'utf8'), ctx);
+const I = ctx.window.I18N;
+const fuentes = ['js/app.js', 'js/vistas.js', 'index.html'].map(f => fs.readFileSync(path.join(app, f), 'utf8')).join('\n');
+const usadas = new Set();
+(fuentes.match(/'[a-z]+\.[a-zA-Z0-9.]+'/g) || []).forEach(k => usadas.add(k.slice(1, -1)));
+(fuentes.match(/data-i18n(?:-html|-aria|-ph|-title)?="([^"]+)"/g) || []).forEach(m => usadas.add(m.split('"')[1]));
+const VARS = ['consultas', 'grdxegresos', 'bienesyservicios', 'remuneraciones', 'diascamadisponibles', 'consultasurgencias', 'examenes', 'quirofanos', 'indiceocupacional', 'indicerotacion', 'promediodiasestadia', 'letalidad', 'egresosfallecidos'];
+VARS.forEach(v => ['var.', 'varc.', 'uni.', 'dic.'].forEach(p => usadas.add(p + v)));
+['remuneraciones', 'bienesyservicios', 'diascamadisponibles', 'grdxegresos', 'consultasurgencias', 'consultas', 'examenes', 'quirofanos'].forEach(v => usadas.add('nota.' + v));
+['alta', 'media', 'baja', 'sincl'].forEach(n => { usadas.add('nivel.' + n); usadas.add('nivelc.' + n); });
+['indiceocupacional', 'indicerotacion', 'promediodiasestadia', 'letalidad', 'tamano', 'nivel', 'rm', 'nivel3', 'nivel2'].forEach(r => usadas.add('reg.' + r));
+// falsos positivos del patrón (selectores o nombres de archivo)
+['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));
+const ignorar = k => k.includes('$') || /\.(js|css|png|html|csv)$/.test(k) || k.startsWith('img.') || k.startsWith('lib.');
+let mal = 0;
+['es', 'en', 'pt'].forEach(l => {
+  const faltan = [...usadas].filter(k => !ignorar(k) && I[l][k] == null);
+  if (faltan.length) { mal += faltan.length; console.log(`${l}: faltan ${faltan.length}:`, faltan.join(', ')); }
+});
+const es = Object.keys(I.es);
+['en', 'pt'].forEach(l => {
+  const sobran = Object.keys(I[l]).filter(k => !I.es.hasOwnProperty(k));
+  const faltan = es.filter(k => !I[l].hasOwnProperty(k));
+  if (sobran.length || faltan.length) { mal += sobran.length + faltan.length; console.log(`${l}: sobran [${sobran}] faltan [${faltan}]`); }
+  // los marcadores {x} deben coincidir con los de castellano
+  es.forEach(k => {
+    const a = (I.es[k].match(/\{\w+\}/g) || []).sort().join(), b = ((I[l][k] || '').match(/\{\w+\}/g) || []).sort().join();
+    if (I[l][k] != null && a !== b) { mal++; console.log(`${l}: marcadores distintos en ${k}: ${a} / ${b}`); }
+  });
+});
+const sinUso = es.filter(k => !usadas.has(k));
+console.log(`claves usadas: ${usadas.size}; claves en es: ${es.length}; sin uso: ${sinUso.join(', ') || 'ninguna'}`);
+console.log(mal ? `${mal} problemas` : 'textos completos en los tres idiomas');
+process.exit(mal ? 1 : 0);
