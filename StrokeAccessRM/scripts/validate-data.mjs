@@ -93,8 +93,8 @@ const facilities = parseDataFile('data/hospitales.js', 'DATA_HOSPITALES');
 
 assert(zones.features.length === 2371, `Expected 2,371 census zones, found ${zones.features.length}`);
 assert(municipalities.features.length === 52, `Expected 52 municipalities, found ${municipalities.features.length}`);
-assert(isochrones.features.length === 6, `Expected 6 isochrones, found ${isochrones.features.length}`);
-assert(facilities.features.length === 113, `Expected 113 facilities, found ${facilities.features.length}`);
+assert(isochrones.features.length === 3, `Expected 3 isochrones, found ${isochrones.features.length}`);
+assert(facilities.features.length === 119, `Expected 119 facilities, found ${facilities.features.length}`);
 
 validateProperties(zones, [
   'geocodigo', 'nom_comuna', 'codigo_com', 'P_AB', 'P_DB_Diabe', 'P_HT',
@@ -106,7 +106,8 @@ validateProperties(municipalities, ['NOM_COMUNA', 'CUT', 'NOM_PROVIN'], 'Municip
 validateProperties(isochrones, ['contour'], 'Isochrone');
 validateProperties(facilities, ['nombre', 'tipo', 'comuna', 'acv'], 'Facility');
 for (const [index, feature] of facilities.features.entries()) {
-  if (Boolean(feature.properties.acv)) {
+  // las 21 de la base GRD traen sus egresos; las demás con ACV vienen de StrokeAccessCL y no los tienen
+  if (Boolean(feature.properties.acv) && Object.hasOwn(feature.properties, 'fprom')) {
     for (const key of ['f2019', 'f2020', 'f2021', 'fprom']) {
       assert(Object.hasOwn(feature.properties, key), `Stroke facility feature ${index} is missing property ${key}`);
     }
@@ -114,7 +115,7 @@ for (const [index, feature] of facilities.features.entries()) {
 }
 
 const contours = [...new Set(isochrones.features.map((feature) => Number(feature.properties.contour)))].sort((a, b) => a - b);
-assert(JSON.stringify(contours) === JSON.stringify([10, 20, 30, 40, 50, 60]), `Unexpected isochrone intervals: ${contours.join(', ')}`);
+assert(JSON.stringify(contours) === JSON.stringify([30, 45, 60]), `Unexpected isochrone intervals: ${contours.join(', ')}`);
 
 const facilityTypes = new Set(facilities.features.map((feature) => feature.properties.tipo));
 for (const expectedType of ['Hospital', 'Clínica', 'Instituto']) {
@@ -122,14 +123,16 @@ for (const expectedType of ['Hospital', 'Clínica', 'Instituto']) {
 }
 
 const strokeHospitals = facilities.features.filter((feature) => Boolean(feature.properties.acv)).length;
-assert(strokeHospitals === 21, `Expected 21 stroke hospitals, found ${strokeHospitals}`);
+assert(strokeHospitals === 40, `Expected 40 stroke facilities, found ${strokeHospitals}`);
+const grdHospitals = facilities.features.filter((feature) => Boolean(feature.properties.acv) && Object.hasOwn(feature.properties, 'fprom')).length;
+assert(grdHospitals === 21, `Expected 21 stroke facilities with GRD discharges, found ${grdHospitals}`);
 
 // 2024 Census by travel time: per and p60 are people and people aged 60+ in census blocks,
-// c and a the same within 10, 20, 30, 40, 50 and 60 minutes (cumulative), pob the inhabitants
+// c and a the same within 30, 45 and 60 minutes (cumulative), pob the inhabitants
 const census = parseObjectFile('data/censo2024.js', 'DATA_CENSO2024');
 let censusZones = 0;
 if (census) {
-  assert(JSON.stringify(census.bandas) === JSON.stringify([10, 20, 30, 40, 50, 60]), `Unexpected census bands: ${census.bandas}`);
+  assert(JSON.stringify(census.bandas) === JSON.stringify([30, 45, 60]), `Unexpected census bands: ${census.bandas}`);
   const checkRecord = (record, label) => {
     for (const key of ['pob', 'per', 'p60']) {
       assert(Number.isInteger(record?.[key]) && record[key] >= 0, `${label}: ${key} must be a non-negative integer`);
@@ -137,8 +140,8 @@ if (census) {
     assert(record.per <= record.pob, `${label}: people in census blocks exceed the inhabitants`);
     assert(record.p60 <= record.per, `${label}: people aged 60+ exceed the people in census blocks`);
     for (const [values, total, name] of [[record.c, record.per, 'c'], [record.a, record.p60, 'a']]) {
-      assert(Array.isArray(values) && values.length === 6, `${label}: ${name} must have 6 values`);
-      for (let i = 0; i < 6; i += 1) {
+      assert(Array.isArray(values) && values.length === 3, `${label}: ${name} must have 3 values`);
+      for (let i = 0; i < census.bandas.length; i += 1) {
         assert(Number.isInteger(values[i]) && values[i] >= 0 && values[i] <= total, `${label}: ${name}[${i}] must be between 0 and its total`);
         if (i) assert(values[i] >= values[i - 1], `${label}: ${name} must not decrease from one band to the next`);
       }
@@ -155,7 +158,7 @@ if (census) {
   }
   // c and a are rounded per municipality, so their sum may differ from the RM total by rounding only
   for (const field of ['c', 'a']) {
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < census.bandas.length; i += 1) {
       const sum = keys.reduce((total, key) => total + census.comunas[key][field][i], 0);
       assert(Math.abs(sum - census.rm[field][i]) <= keys.length, `Census RM ${field}[${i}] differs from the municipality sum by more than rounding`);
     }
@@ -180,7 +183,7 @@ console.log(`- ${zones.features.length.toLocaleString('en-US')} census zones`);
 console.log(`- ${municipalities.features.length} municipalities`);
 console.log(`- ${isochrones.features.length} isochrone intervals`);
 console.log(`- ${facilities.features.length} healthcare facilities`);
-console.log(`- ${strokeHospitals} stroke-treating hospitals`);
+console.log(`- ${strokeHospitals} facilities with stroke care (21 with GRD discharges)`);
 if (census) {
   console.log(`- 2024 Census: ${census.rm.per.toLocaleString('en-US')} of ${census.rm.pob.toLocaleString('en-US')} inhabitants in census blocks, 52 municipalities, ${censusZones.toLocaleString('en-US')} census zones with people`);
 }

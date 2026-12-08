@@ -70,27 +70,27 @@ El proyecto hermano [StrokeAccessCL](../StrokeAccessCL/) cubre el país completo
 
 - Tarjeta de resumen visible desde el inicio con toda la Región Metropolitana.
 - Selector para las 52 comunas, con ajuste automático del mapa y contorno de la comuna elegida.
-- Personas del Censo 2024 según el tiempo en auto al establecimiento con ACV más cercano: una barra por banda de 10 minutos y una tabla con valores acumulados (hasta 10, 20, 30, 40, 50 y 60 minutos, y más de 60), para todas las edades y para 60 años o más.
+- Personas del Censo 2024 según el tiempo en auto al establecimiento con ACV más cercano: una barra por banda de tiempo y una tabla con valores acumulados (hasta 30, 45 y 60 minutos, y más de 60), para todas las edades y para 60 años o más.
 - Aviso de qué parte de los habitantes vive en manzanas censales, con una advertencia cuando esa parte es baja, como en San Pedro.
 - FONASA A/B, diabetes e hipertensión recalculados sobre la población de 30 años o más de la comuna, con su diferencia en puntos porcentuales respecto de la RM.
 
 ### Red asistencial
 
-- 113 establecimientos de nivel hospitalario:
+- 119 establecimientos de nivel hospitalario:
   - 38 hospitales;
-  - 68 clínicas;
+  - 74 clínicas (68 de la planilla del DEIS y 6 que agrega StrokeAccessCL);
   - 7 institutos.
 - Filtro interactivo por tipo de establecimiento.
 - Agrupamiento visual de marcadores con Leaflet.markercluster.
-- Pin rojo para los 21 establecimientos (19 hospitales y 2 institutos) que atendieron ACV isquémico en la base GRD 2019-2021; el resto aparece como un punto del color de su tipo.
+- Pin rojo para los 40 establecimientos con atención de ACV de StrokeAccessCL; el resto aparece como un punto del color de su tipo. Los 21 que atendieron ACV isquémico en la base GRD 2019-2021 muestran además sus egresos.
 - Egresos por ACV de cada uno en 2019, 2020 y 2021, con su promedio anual, y enlace «Cómo llegar» a Google Maps.
 
 ### Isócronas y accesibilidad
 
-- Seis capas de tiempo de viaje: 10, 20, 30, 40, 50 y 60 minutos.
+- Tres bandas de tiempo de viaje, las mismas de StrokeAccessCL: hasta 30, de 30 a 45 y de 45 a 60 minutos.
 - Activación independiente de cada intervalo.
 - Visualización combinada con zonas censales y establecimientos.
-- Indicador de minutos al hospital basado en el análisis de la tesis.
+- Indicador de minutos al hospital por zona censal: la banda donde vive la mayoría de sus personas.
 
 ### Consulta de un punto
 
@@ -161,7 +161,7 @@ El paso 2 parte con el resumen de toda la Región Metropolitana. Al elegir una c
 
 ### 5.3 Explorar la red asistencial
 
-Activa **Establecimientos** para mostrar hospitales, clínicas e institutos. Puedes activar o desactivar cada categoría. Los 21 establecimientos que atienden ACV llevan un pin rojo.
+Activa **Establecimientos** para mostrar hospitales, clínicas e institutos. Puedes activar o desactivar cada categoría. Los 40 establecimientos con atención de ACV llevan un pin rojo.
 
 Activa **Isócronas de viaje** para mostrar las áreas de cobertura de 10 a 60 minutos. Cada intervalo puede ocultarse de forma independiente.
 
@@ -179,7 +179,7 @@ Los indicadores mostrados se concentran en población de 30 años o más e inclu
 
 ### Accesibilidad e isócronas
 
-Los hospitales que atendieron ACV isquémico se identificaron a partir de registros GRD 2019-2021 y códigos CIE relacionados con infarto cerebral. Las isócronas se generaron con ORS Tools/OpenRouteService sobre una red vial, usando tiempos de conducción en condiciones ideales.
+Los hospitales que atendieron ACV isquémico se identificaron a partir de registros GRD 2019-2021 y códigos CIE relacionados con infarto cerebral. Desde la versión 1.1.0 la aplicación usa la red de StrokeAccessCL: sus 40 establecimientos con atención de ACV en la RM y sus isócronas de 30, 45 y 60 minutos, calculadas con OpenRouteService (perfil driving-car) desde los 93 establecimientos del país. Las isócronas se unieron y se recortaron a la RM en bandas excluyentes. Algunas coordenadas de StrokeAccessCL no coinciden con las de la planilla del DEIS (por ejemplo, la del Hospital Clínico de la Universidad de Chile queda sobre el Hospital Roberto del Río); el mapa muestra cada establecimiento en la posición del DEIS, y las isócronas siguen siendo las de StrokeAccessCL.
 
 ### Clustering
 
@@ -187,9 +187,9 @@ Las zonas censales se agruparon mediante K-Means con cinco grupos, seleccionados
 
 ### Población 2024 por tiempo de viaje
 
-El INE publicó el 16 de diciembre de 2025 el conteo del Censo de Población y Vivienda 2024 por manzana censal, con su cartografía. Para la versión 1.1.0 se cruzaron las 66.873 manzanas de la RM (ciudades, pueblos y aldeas) con las isócronas del estudio: cuando una isócrona corta una manzana, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional), y las bandas se acumulan, de modo que la de 30 minutos incluye a las de 10 y 20. Las manzanas reúnen a 7.059.040 de los 7.400.741 habitantes de la RM (95,4%). Quienes viven en zonas rurales dispersas no tienen manzana y quedan fuera, lo que pesa en comunas rurales como San Pedro, donde las manzanas reúnen a 933 de sus 11.108 habitantes (8,4%).
+El INE publicó el 16 de diciembre de 2025 el conteo del Censo de Población y Vivienda 2024 por manzana censal, con su cartografía. Para la versión 1.1.0 se cruzaron las 66.873 manzanas de la RM (ciudades, pueblos y aldeas) con las isócronas de StrokeAccessCL: cuando una isócrona corta una manzana, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional), y las bandas se acumulan, de modo que la de 60 minutos incluye a las de 30 y 45. Las manzanas reúnen a 7.059.040 de los 7.400.741 habitantes de la RM (95,4%). Quienes viven en zonas rurales dispersas no tienen manzana y quedan fuera, lo que pesa en comunas rurales como San Pedro, donde las manzanas reúnen a 933 de sus 11.108 habitantes (8,4%).
 
-Con este cálculo, el 79,4% de las personas en manzanas vive a 10 minutos o menos en auto de un establecimiento con ACV, el 96,1% a 20 minutos o menos y el 99,4% a 30 minutos o menos; entre las personas de 60 años o más, esas cifras son 82,7%, 97,2% y 99,4%. Las personas de cada zona censal de 2017 se obtienen con el mismo reparto por área entre manzanas y zonas. El cálculo se hizo fuera de la aplicación y su resultado queda en `data/censo2024.js`.
+Con este cálculo, el 98,7% de las personas en manzanas vive a 30 minutos o menos en auto de un establecimiento con ACV, el 99,7% a 45 minutos o menos y el 99,8% a 60 minutos o menos; entre las personas de 60 años o más, esas cifras son 99,0%, 99,7% y 99,8%. Son las mismas cifras de la RM en StrokeAccessCL. El indicador «Minutos a hospital» de cada zona censal de 2017 es la banda donde vive al menos la mitad de sus personas: cada manzana se asigna a la zona que contiene su punto interior; en las 386 zonas sin manzanas se usa la banda que cubre al menos la mitad de su superficie. Las personas de cada zona censal de 2017 se obtienen con el mismo reparto por área entre manzanas y zonas. El cálculo se hizo fuera de la aplicación y su resultado queda en `data/censo2024.js`.
 
 ### Diferencia entre el estudio y esta aplicación
 
@@ -217,7 +217,7 @@ Contiene 2.371 zonas censales en `window.DATA_RESULTADOS`.
 | `POB_30_MAS` | Población de 30 años o más. |
 | `POB_60_MAS` | Población de 60 años o más. |
 | `TASA_ADULT` | Tasa de población de 60 años o más respecto de la población de 30 años o más. |
-| `minutos_vi` | Tiempo estimado de viaje al hospital, en tramos de 10 minutos: solo toma los valores 10, 20, 30, 40, 50, 60 y 70. El valor 70 (60 zonas) no tiene isócrona propia, porque las capas llegan a 60 minutos, y la leyenda lo agrupa en «> 60». |
+| `minutos_vi` | Tiempo de viaje al hospital del estudio original, en tramos de 10 minutos. Desde la versión 1.1.0 la aplicación ya no lo usa: el indicador «Minutos a hospital» sale de `banda_zona` en `data/censo2024.js`. Toma los valores 10, 20, 30, 40, 50, 60 y 70 (70 = más de 60). |
 | `cluster` | Grupo K-Means, de 0 a 4. |
 
 Todos los campos de las zonas vienen completos, sin valores nulos. Los nombres truncados a diez caracteres (`P_DB_Diabe`, `Hipertensi`, `TASA_ADULT`, `minutos_vi`) se conservan tal como vienen en los datos.
@@ -234,11 +234,11 @@ Contiene 52 límites comunales en `window.DATA_COMUNAS`.
 
 ### `data/isocronas.js`
 
-Contiene seis geometrías multipoligonales en `window.DATA_ISOCRONAS`. El campo `contour` identifica los intervalos de 10, 20, 30, 40, 50 y 60 minutos.
+Contiene tres geometrías multipoligonales en `window.DATA_ISOCRONAS`, con las isócronas de StrokeAccessCL unidas y recortadas a la RM. El campo `contour` identifica las bandas excluyentes de 30, 45 y 60 minutos.
 
 ### `data/hospitales.js`
 
-Contiene 113 establecimientos en `window.DATA_HOSPITALES`.
+Contiene 119 establecimientos en `window.DATA_HOSPITALES`. Los seis que agrega StrokeAccessCL traen además `fuente: "StrokeAccessCL"`.
 
 | Campo | Descripción |
 |---|---|
@@ -246,8 +246,8 @@ Contiene 113 establecimientos en `window.DATA_HOSPITALES`.
 | `tipo` | Hospital, clínica o instituto. |
 | `comuna` | Comuna del establecimiento. |
 | `acv` | Indica si el establecimiento forma parte de los hospitales que atendieron ACV en la base analizada. |
-| `f2019`, `f2020`, `f2021` | Frecuencia de atención de ACV por año. Solo existe en los 21 establecimientos con `acv` igual a `true`. |
-| `fprom` | Promedio anual. Solo existe en los 21 establecimientos con `acv` igual a `true`. |
+| `f2019`, `f2020`, `f2021` | Frecuencia de atención de ACV por año. Solo existe en los 21 establecimientos de la base GRD. |
+| `fprom` | Promedio anual. Solo existe en los 21 establecimientos de la base GRD. |
 
 ### `data/censo2024.js`
 
@@ -256,10 +256,11 @@ Contiene, en `window.DATA_CENSO2024`, las personas del Censo 2024 por tiempo de 
 | Campo | Descripción |
 |---|---|
 | `generado`, `fuente` | Fecha del cálculo y fuente de los datos. |
-| `bandas` | Límites de las bandas acumuladas, en minutos: 10, 20, 30, 40, 50 y 60. |
-| `rm` | Totales de la RM: `pob` (habitantes), `per` y `p60` (personas y personas de 60 años o más en manzanas censales), y `c` y `a` (lo mismo a 10, 20, 30, 40, 50 y 60 minutos o menos). |
+| `bandas` | Límites de las bandas acumuladas, en minutos: 30, 45 y 60. |
+| `rm` | Totales de la RM: `pob` (habitantes), `per` y `p60` (personas y personas de 60 años o más en manzanas censales), y `c` y `a` (lo mismo a 30, 45 y 60 minutos o menos). |
 | `comunas` | Los mismos campos para cada una de las 52 comunas, con el `CUT` como clave. |
 | `zonas` | Personas y personas de 60 años o más en manzanas para 2.121 zonas censales de 2017, con el `geocodigo` como clave. Las 250 zonas restantes no tienen personas en manzanas censales. |
+| `isocronas`, `banda_zona` | Origen de las isócronas (StrokeAccessCL) y, en `banda_zona.z`, la banda de cada una de las 2.371 zonas censales (30, 45, 60 o 70 para más de 60), con su método en `banda_zona.metodo`. |
 
 El detalle de cada archivo, con sus tamaños y conteos, está en [data/README.md](data/README.md).
 
@@ -400,7 +401,7 @@ La aplicación no utiliza un sistema de compilación. Para modificarla:
 6. ejecuta la validación de datos;
 7. actualiza las capturas cuando cambie la interfaz.
 
-Los cortes de clase de cada indicador y sus rampas de color están escritos en `index.html` (constantes `RAMPS` e `INDICATORS`) y reproducen los estilos QGIS del estudio. Las excepciones son la diabetes, los minutos al hospital y las isócronas (`ISO_COLORS`): sus rampas rojas tenían los tonos más oscuros casi iguales, y en la versión 1.1.0 se cambiaron por rampas de un solo tono con saltos de luminosidad parejos, validadas con el validador de paletas. Los colores de los grupos (`CLUSTER_COLORS`) y de los tipos de establecimiento (`TIPO_STYLE`) se cambiaron en la versión 1.1.0 por paletas validadas para daltonismo. Si cambian los datos, hay que revisar esos cortes a mano.
+Los cortes de clase de cada indicador y sus rampas de color están escritos en `index.html` (constantes `RAMPS` e `INDICATORS`) y reproducen los estilos QGIS del estudio. Las excepciones son la diabetes, cuya rampa roja tenía los tonos más oscuros casi iguales y en la versión 1.1.0 se cambió por una de un solo tono con saltos parejos, y los minutos al hospital y las isócronas (`BANDAS`, `ISO_COLORS`), que desde esa versión usan las bandas y los colores de StrokeAccessCL. Los colores de los grupos (`CLUSTER_COLORS`) y de los tipos de establecimiento (`TIPO_STYLE`) se cambiaron en la versión 1.1.0 por paletas validadas para daltonismo. Si cambian los datos, hay que revisar esos cortes a mano.
 
 ### Validación local
 
@@ -410,7 +411,7 @@ Con Node.js 20.11 o superior (el script usa `import.meta.dirname`):
 node scripts/validate-data.mjs
 ```
 
-El script comprueba la existencia de los archivos principales, la estructura GeoJSON, los campos requeridos y las cantidades esperadas de zonas, comunas, isócronas y establecimientos. Las cantidades esperadas (2.371 zonas, 52 comunas, 6 isócronas, 113 establecimientos y 21 hospitales ACV) están escritas en el script: si los datos cambian a propósito, hay que actualizarlas allí. También revisa `data/censo2024.js`: que traiga las 52 comunas de `data/comunas.js`, que los totales de la RM sean la suma de las comunas, que los valores acumulados no bajen de una banda a la siguiente ni superen a las personas en manzanas, y que cada zona exista en `data/resultados.js`.
+El script comprueba la existencia de los archivos principales, la estructura GeoJSON, los campos requeridos y las cantidades esperadas de zonas, comunas, isócronas y establecimientos. Las cantidades esperadas (2.371 zonas, 52 comunas, 3 isócronas, 119 establecimientos, 40 con atención de ACV y 21 de ellos con egresos GRD) están escritas en el script: si los datos cambian a propósito, hay que actualizarlas allí. También revisa `data/censo2024.js`: que traiga las 52 comunas de `data/comunas.js`, que los totales de la RM sean la suma de las comunas, que los valores acumulados no bajen de una banda a la siguiente ni superen a las personas en manzanas, y que cada zona exista en `data/resultados.js`.
 
 ## 12. Lista de pruebas
 
@@ -537,27 +538,27 @@ The sibling project [StrokeAccessCL](../StrokeAccessCL/) covers all of Chile wit
 
 - Summary card shown from the start for the whole Metropolitan Region.
 - Selector covering all 52 municipalities, with automatic map fit and the outline of the selected municipality.
-- 2024 Census people by driving time to the nearest stroke facility: a bar by 10 minute band and a table with cumulative values (up to 10, 20, 30, 40, 50 and 60 minutes, and more than 60), for all ages and for people aged 60 or older.
+- 2024 Census people by driving time to the nearest stroke facility: a bar by time band and a table with cumulative values (up to 30, 45 and 60 minutes, and more than 60), for all ages and for people aged 60 or older.
 - Note on the share of inhabitants living in census blocks, with a warning when that share is low, as in San Pedro.
 - FONASA A/B, diabetes and hypertension recomputed over the municipality's population aged 30 or older, with their difference in percentage points from the RM.
 
 ### Healthcare network
 
-- 113 hospital-level facilities:
+- 119 hospital-level facilities:
   - 38 hospitals;
-  - 68 clinics;
+  - 74 clinics (68 from the DEIS table and 6 added from StrokeAccessCL);
   - 7 institutes.
 - Interactive filtering by facility type.
 - Marker clustering with Leaflet.markercluster.
-- Red pin for the 21 facilities (19 hospitals and 2 institutes) that treated ischaemic stroke in the 2019-2021 DRG dataset; the rest appear as a dot in the colour of their type.
+- Red pin for the 40 facilities with stroke care from StrokeAccessCL; the rest appear as a dot in the colour of their type. The 21 that treated ischaemic stroke in the 2019-2021 DRG dataset also show their discharges.
 - Stroke discharges of each one for 2019, 2020 and 2021, with the annual mean, and a "Directions" link to Google Maps.
 
 ### Isochrones and accessibility
 
-- Six travel-time layers: 10, 20, 30, 40, 50, and 60 minutes.
+- Three travel-time bands, the same as in StrokeAccessCL: up to 30, 30 to 45 and 45 to 60 minutes.
 - Independent control of each interval.
 - Combined display with census zones and healthcare facilities.
-- Travel-time indicator based on the thesis analysis.
+- Minutes-to-hospital indicator by census zone: the band where most of its people live.
 
 ### Point query
 
@@ -628,7 +629,7 @@ Step 2 starts with the summary of the whole Metropolitan Region. When you choose
 
 ### 5.3 Explore the healthcare network
 
-Enable **Facilities** to show hospitals, clinics, and institutes. Each category can be controlled separately. The 21 stroke-treating facilities carry a red pin.
+Enable **Facilities** to show hospitals, clinics, and institutes. Each category can be controlled separately. The 40 facilities with stroke care carry a red pin.
 
 Enable **Travel-time isochrones** to display 10-60 minute coverage areas. Each interval can be hidden independently.
 
@@ -646,7 +647,7 @@ The displayed indicators focus on the population aged 30 or older and include di
 
 ### Accessibility and isochrones
 
-Hospitals treating ischaemic stroke were identified from 2019-2021 DRG records and ICD codes related to cerebral infarction. Isochrones were generated with ORS Tools/OpenRouteService over a road network, using ideal driving conditions.
+Hospitals treating ischaemic stroke were identified from 2019-2021 DRG records and ICD codes related to cerebral infarction. Since version 1.1.0 the application uses the StrokeAccessCL network: its 40 facilities with stroke care in the RM and its 30, 45 and 60 minute isochrones, computed with OpenRouteService (driving-car profile) from the 93 facilities of the country. The isochrones were merged and clipped to the RM in exclusive bands. Some StrokeAccessCL coordinates do not match those of the DEIS table (for example, the Hospital Clínico de la Universidad de Chile falls on the Hospital Roberto del Río); the map shows each facility at its DEIS position, and the isochrones are still those of StrokeAccessCL.
 
 ### Clustering
 
@@ -654,9 +655,9 @@ Census zones were grouped with K-Means into five groups selected using the silho
 
 ### 2024 population by travel time
 
-On 16 December 2025 INE published the 2024 Population and Housing Census counts by census block, with their cartography. For version 1.1.0 the 66,873 census blocks of the RM (cities, towns and villages) were overlaid on the study isochrones: when an isochrone cuts a block, its people are split by the share of its area inside (proportional intersection), and the bands are cumulative, so the 30 minute band includes the 10 and 20 minute ones. Census blocks hold 7,059,040 of the 7,400,741 inhabitants of the RM (95.4%). People living in scattered rural areas have no block and are left out, which matters in rural municipalities such as San Pedro, where blocks hold 933 of its 11,108 inhabitants (8.4%).
+On 16 December 2025 INE published the 2024 Population and Housing Census counts by census block, with their cartography. For version 1.1.0 the 66,873 census blocks of the RM (cities, towns and villages) were overlaid on the StrokeAccessCL isochrones: when an isochrone cuts a block, its people are split by the share of its area inside (proportional intersection), and the bands are cumulative, so the 60 minute band includes the 30 and 45 minute ones. Census blocks hold 7,059,040 of the 7,400,741 inhabitants of the RM (95.4%). People living in scattered rural areas have no block and are left out, which matters in rural municipalities such as San Pedro, where blocks hold 933 of its 11,108 inhabitants (8.4%).
 
-With this calculation, 79.4% of the people in census blocks live within 10 minutes by car of a stroke facility, 96.1% within 20 minutes and 99.4% within 30 minutes; among people aged 60 or older, those figures are 82.7%, 97.2% and 99.4%. The people of each 2017 census zone follow the same area split between blocks and zones. The calculation was done outside the application and its result is stored in `data/censo2024.js`.
+With this calculation, 98.7% of the people in census blocks live within 30 minutes by car of a stroke facility, 99.7% within 45 minutes and 99.8% within 60 minutes; among people aged 60 or older, those figures are 99.0%, 99.7% and 99.8%. These are the same RM figures as in StrokeAccessCL. The «Minutes to hospital» indicator of each 2017 census zone is the band where at least half of its people live: each block is assigned to the zone that contains its interior point; in the 386 zones without blocks the band covering at least half of its area is used. The people of each 2017 census zone follow the same area split between blocks and zones. The calculation was done outside the application and its result is stored in `data/censo2024.js`.
 
 ### Difference between the study and this application
 
@@ -684,7 +685,7 @@ Contains 2,371 census zones in `window.DATA_RESULTADOS`.
 | `POB_30_MAS` | Population aged 30 or older. |
 | `POB_60_MAS` | Population aged 60 or older. |
 | `TASA_ADULT` | Population aged 60 or older relative to the population aged 30 or older. |
-| `minutos_vi` | Estimated hospital travel time in 10 minute bands: it only takes the values 10, 20, 30, 40, 50, 60 and 70. The value 70 (60 zones) has no isochrone of its own, because the layers stop at 60 minutes, and the legend groups it under "> 60". |
+| `minutos_vi` | Hospital travel time from the original study, in 10 minute bands. Since version 1.1.0 the application no longer uses it: the «Minutes to hospital» indicator comes from `banda_zona` in `data/censo2024.js`. It takes the values 10, 20, 30, 40, 50, 60 and 70 (70 = more than 60). |
 | `cluster` | K-Means group from 0 to 4. |
 
 Every census-zone field is filled, with no null values. The names truncated to ten characters (`P_DB_Diabe`, `Hipertensi`, `TASA_ADULT`, `minutos_vi`) are kept as they come in the data.
@@ -701,11 +702,11 @@ Contains 52 municipality boundaries in `window.DATA_COMUNAS`.
 
 ### `data/isocronas.js`
 
-Contains six multipolygon geometries in `window.DATA_ISOCRONAS`. The `contour` field identifies the 10, 20, 30, 40, 50, and 60 minute intervals.
+Contains three multipolygon geometries in `window.DATA_ISOCRONAS`, with the StrokeAccessCL isochrones merged and clipped to the RM. The `contour` field identifies the exclusive 30, 45 and 60 minute bands.
 
 ### `data/hospitales.js`
 
-Contains 113 facilities in `window.DATA_HOSPITALES`.
+Contains 119 facilities in `window.DATA_HOSPITALES`. The six added from StrokeAccessCL also carry `fuente: "StrokeAccessCL"`.
 
 | Field | Description |
 |---|---|
@@ -713,8 +714,8 @@ Contains 113 facilities in `window.DATA_HOSPITALES`.
 | `tipo` | Hospital, clinic, or institute. |
 | `comuna` | Municipality. |
 | `acv` | Whether the facility belongs to the stroke-treating hospitals in the analysed dataset. |
-| `f2019`, `f2020`, `f2021` | Stroke-care frequency by year. Present only in the 21 facilities whose `acv` is `true`. |
-| `fprom` | Annual mean. Present only in the 21 facilities whose `acv` is `true`. |
+| `f2019`, `f2020`, `f2021` | Stroke-care frequency by year. Present only in the 21 facilities of the DRG dataset. |
+| `fprom` | Annual mean. Present only in the 21 facilities of the DRG dataset. |
 
 ### `data/censo2024.js`
 
@@ -723,10 +724,11 @@ Holds, in `window.DATA_CENSO2024`, the 2024 Census people by travel time. It is 
 | Field | Description |
 |---|---|
 | `generado`, `fuente` | Date of the calculation and data source. |
-| `bandas` | Limits of the cumulative bands, in minutes: 10, 20, 30, 40, 50 and 60. |
-| `rm` | RM totals: `pob` (inhabitants), `per` and `p60` (people and people aged 60 or older in census blocks), and `c` and `a` (the same within 10, 20, 30, 40, 50 and 60 minutes). |
+| `bandas` | Limits of the cumulative bands, in minutes: 30, 45 and 60. |
+| `rm` | RM totals: `pob` (inhabitants), `per` and `p60` (people and people aged 60 or older in census blocks), and `c` and `a` (the same within 30, 45 and 60 minutes). |
 | `comunas` | The same fields for each of the 52 municipalities, keyed by `CUT`. |
 | `zonas` | People and people aged 60 or older in census blocks for 2,121 census zones from 2017, keyed by `geocodigo`. The other 250 zones have no people in census blocks. |
+| `isocronas`, `banda_zona` | Origin of the isochrones (StrokeAccessCL) and, in `banda_zona.z`, the band of each of the 2,371 census zones (30, 45, 60, or 70 for more than 60), with its method in `banda_zona.metodo`. |
 
 Details on each file, with sizes and counts, are in [data/README.md](data/README.md).
 
@@ -867,7 +869,7 @@ The application has no build system. To modify it:
 6. run the data validation script;
 7. update screenshots after interface changes.
 
-The class breaks of each indicator and their colour ramps are written in `index.html` (the `RAMPS` and `INDICATORS` constants) and reproduce the study's QGIS styles. The exceptions are diabetes, minutes to hospital and the isochrones (`ISO_COLORS`): their red ramps had nearly identical darkest steps, and in version 1.1.0 they were replaced by single-hue ramps with even lightness steps, checked with the palette validator. The cluster colours (`CLUSTER_COLORS`) and facility-type colours (`TIPO_STYLE`) were replaced in version 1.1.0 by palettes validated for colour-vision deficiency. If the data change, those breaks must be reviewed by hand.
+The class breaks of each indicator and their colour ramps are written in `index.html` (the `RAMPS` and `INDICATORS` constants) and reproduce the study's QGIS styles. The exceptions are diabetes, whose red ramp had nearly identical darkest steps and in version 1.1.0 was replaced by a single-hue ramp with even steps, and minutes to hospital and the isochrones (`BANDAS`, `ISO_COLORS`), which since that version use the StrokeAccessCL bands and colours. The cluster colours (`CLUSTER_COLORS`) and facility-type colours (`TIPO_STYLE`) were replaced in version 1.1.0 by palettes validated for colour-vision deficiency. If the data change, those breaks must be reviewed by hand.
 
 ### Local validation
 
@@ -877,7 +879,7 @@ With Node.js 20.11 or newer (the script uses `import.meta.dirname`):
 node scripts/validate-data.mjs
 ```
 
-The script checks the main files, GeoJSON structures, required fields, and expected counts of zones, municipalities, isochrones, and facilities. The expected counts (2,371 zones, 52 municipalities, 6 isochrones, 113 facilities and 21 stroke hospitals) are written in the script: if the data change on purpose, update them there. It also checks `data/censo2024.js`: that it holds the 52 municipalities of `data/comunas.js`, that the RM totals are the sum of the municipalities, that cumulative values never decrease from one band to the next nor exceed the people in census blocks, and that every zone exists in `data/resultados.js`.
+The script checks the main files, GeoJSON structures, required fields, and expected counts of zones, municipalities, isochrones, and facilities. The expected counts (2,371 zones, 52 municipalities, 3 isochrones, 119 facilities, 40 with stroke care and 21 of them with DRG discharges) are written in the script: if the data change on purpose, update them there. It also checks `data/censo2024.js`: that it holds the 52 municipalities of `data/comunas.js`, that the RM totals are the sum of the municipalities, that cumulative values never decrease from one band to the next nor exceed the people in census blocks, and that every zone exists in `data/resultados.js`.
 
 ## 12. Testing checklist
 

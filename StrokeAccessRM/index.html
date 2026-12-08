@@ -28,7 +28,7 @@
   --acc:#00756F;          /* acción: verde azulado oscuro, contraste AA sobre blanco */
   --acc-soft:#E3F4F2;
   --rojo:#C8102E;          /* establecimientos que atienden ACV */
-  --naranjo:#EA7600;       /* comuna destacada */
+  --naranjo:#1F2A33;       /* comuna destacada: tinta oscura, para no confundirse con la banda naranja de 45 a 60 min */
   --r-lg:14px; --r:10px; --r-sm:7px;
   --sombra:0 6px 24px rgba(31,42,51,.12);
   --panel-w:400px; --top-h:60px;
@@ -321,7 +321,7 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
   <!-- PASO 3: red asistencial -->
   <section class="paso">
     <div class="paso-h"><span class="paso-n">3</span><h2 data-i18n="p3.title">Red asistencial</h2></div>
-    <p class="hint" data-i18n="p3.hint">113 establecimientos de nivel hospitalario de la RM. Los 21 que atienden ACV isquémico llevan un pin rojo.</p>
+    <p class="hint" data-i18n="p3.hint">119 establecimientos de nivel hospitalario de la RM. Los 40 con atención de ACV de StrokeAccessCL llevan un pin rojo.</p>
     <button class="sw-row" id="tgHosp" role="switch" aria-checked="false">
       <span class="sw" aria-hidden="true"></span>
       <span class="tx"><b data-i18n="p3.est">Establecimientos</b><small data-i18n="p3.estSub">Hospitales, clínicas e institutos</small></span>
@@ -332,7 +332,7 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
     </div>
     <button class="sw-row" id="tgIso" role="switch" aria-checked="false">
       <span class="sw" aria-hidden="true"></span>
-      <span class="tx"><b data-i18n="p3.iso">Isócronas de viaje</b><small data-i18n="p3.isoSub">Tiempo en auto a los 21 establecimientos con ACV</small></span>
+      <span class="tx"><b data-i18n="p3.iso">Isócronas de viaje</b><small data-i18n="p3.isoSub">Tiempo en auto al establecimiento con ACV más cercano</small></span>
     </button>
     <div class="sub-ctrl" id="isoBox" hidden>
       <div class="bandas" id="isoChips" role="group" data-i18n-aria="p3.bandas" aria-label="Bandas de tiempo de viaje"></div>
@@ -430,8 +430,8 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
    Datos como globales window.DATA_* (carpeta data/):
      DATA_RESULTADOS  2.371 zonas censales con los indicadores de la tesis (microsimulación)
      DATA_COMUNAS     52 comunas, para el contorno y la comuna destacada
-     DATA_ISOCRONAS   6 isócronas de viaje en auto (bandas excluyentes de 10 en 10 minutos)
-     DATA_HOSPITALES  113 establecimientos; 21 atienden ACV isquémico (acv: true)
+     DATA_ISOCRONAS   3 bandas de tiempo en auto de StrokeAccessCL (30, 45 y 60 min, excluyentes)
+     DATA_HOSPITALES  119 establecimientos; 40 con atención de ACV de StrokeAccessCL (acv: true)
      DATA_CENSO2024   personas del Censo 2024 por comuna y zona, y por tiempo de viaje
                       (per y p60: personas y personas de 60+ en manzanas censales;
                        c y a: lo mismo a 10, 20, 30, 40, 50 y 60 minutos o menos;
@@ -445,11 +445,11 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
 const HELP_ES = {
  'help.p1':'Caracterización de la <b>cobertura y accesibilidad de la atención del accidente cerebrovascular (ACV) isquémico</b> en la Región Metropolitana de Santiago, a nivel de <b>zona censal</b> (2.371 zonas en 52 comunas). Mediante <b>microsimulación espacial</b> se estima, para cada zona, la incidencia de <b>diabetes</b> e <b>hipertensión</b>, la proporción de población en <b>FONASA tramos A o B</b> y la <b>tasa de adulto mayor</b> (60+), que son los principales factores de riesgo de ACV, junto con el <b>tiempo de viaje</b> al hospital que atiende ACV y una <b>agrupación (clustering)</b> de zonas con perfiles de riesgo y acceso parecidos. A eso se suma la población del <b>Censo 2024</b> según el tiempo de viaje.',
  'help.p2':'Se combinan el <b>Censo 2017</b> (INE, a nivel de zona censal) y la <b>Encuesta CASEN 2022</b> (a nivel comunal) con ajuste proporcional iterativo (IPFP, paquete <code>rakeR</code> en R), generando una población sintética por zona a partir de edad, escolaridad y sexo. El análisis se centra en la población de <b>30 años o más</b>, donde estas enfermedades son prominentes. La incidencia es casos sobre población de la zona, en porcentaje.',
- 'help.p3a':'El mapa incluye los <b>113 establecimientos de nivel hospitalario</b> de la RM (38 hospitales, 68 clínicas y 7 institutos; planilla <code>Codigo_Hospital_RM</code>, códigos DEIS), con filtro por tipo. Los <b>21 establecimientos que atienden ACV isquémico</b> (19 hospitales y 2 institutos), identificados por egresos con códigos CIE I63 en la base <b>GRD 2019–2021</b> de FONASA, llevan un pin rojo y muestran sus egresos por año. La consulta de un punto entrega el <b>establecimiento más cercano</b> y el <b>establecimiento con ACV más cercano</b>, en línea recta.',
- 'help.p3b':'Las <b>isócronas</b> y el indicador <b>«Minutos a hospital»</b> corresponden al análisis de la tesis: cobertura con ORS Tools y OpenRouteService sobre la red vial (BCN), en auto y en condiciones ideales, referida a los <b>21 establecimientos de la base GRD</b>. Cada isócrona es una banda excluyente de 10 minutos (hasta 10, de 10 a 20, y así hasta 60). No se recalcularon para clínicas privadas, porque eso requiere ruteo por la red vial, que no está disponible sin conexión.',
+ 'help.p3a':'El mapa incluye <b>119 establecimientos de nivel hospitalario</b> de la RM (38 hospitales, 74 clínicas y 7 institutos; planilla <code>Codigo_Hospital_RM</code>, códigos DEIS, más seis clínicas que agrega StrokeAccessCL), con filtro por tipo. Los <b>40 establecimientos con atención de ACV</b> son los mismos de StrokeAccessCL y llevan un pin rojo. Los 21 que aparecen en la base <b>GRD 2019–2021</b> de FONASA con egresos por ACV isquémico (códigos CIE I63) muestran además sus egresos por año. La consulta de un punto entrega el <b>establecimiento más cercano</b> y el <b>establecimiento con ACV más cercano</b>, en línea recta.',
+ 'help.p3b':'Las <b>isócronas</b> son las de StrokeAccessCL: tiempo en auto con OpenRouteService (perfil driving-car) a 30, 45 y 60 minutos desde cada uno de sus 93 establecimientos del país, unidas y recortadas a la RM en bandas excluyentes (hasta 30, de 30 a 45 y de 45 a 60). El indicador <b>«Minutos a hospital»</b> de cada zona censal es la banda donde vive la mayoría de sus personas según las manzanas del Censo 2024; en zonas sin personas, la banda que cubre la mayor parte de su superficie.',
  'help.p4':'K-Means (<code>scikit-learn</code>, k=5 por el método de la silueta) agrupa las zonas según incidencia de hipertensión y diabetes, FONASA A/B, tasa de adulto mayor y tiempo al hospital. Los grupos se clasifican por accesibilidad: el <b>Grupo 0</b> (acceso bajo) combina lejanía con alto riesgo socioeconómico; los <b>Grupos 2 y 3</b> tienen buen acceso, y los <b>Grupos 1 y 4</b>, acceso medio. Los colores de los grupos ya no son los de los estilos QGIS originales: se eligieron para que los cinco se distingan también con daltonismo, y el rojo sigue marcando al grupo de acceso bajo.',
  'help.p5':'Sin comuna elegida, la tarjeta resume toda la Región Metropolitana; al elegir una comuna, resume solo sus zonas. Los factores de riesgo suman los conteos de las zonas y recalculan los porcentajes sobre la población de 30 años o más, así que reflejan la comuna completa y no un promedio simple de zonas. En cada comuna se indica la diferencia, en puntos porcentuales, con el total de la RM.',
- 'help.p10':'Las personas por tiempo de viaje vienen del <b>Censo de Población y Vivienda 2024</b> del INE, que publicó el conteo por manzana censal con su cartografía el 16 de diciembre de 2025. Cada manzana se cruza con las isócronas del estudio y, cuando una isócrona la corta, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional). Las bandas se acumulan, de modo que «hasta 30 min» incluye a quienes están a 10 y a 20. Las manzanas cubren al {p}% de los {tot} habitantes de la RM: las personas de zonas rurales dispersas no tienen manzana y no entran en el cálculo, lo que pesa en comunas rurales como {c}, donde las manzanas cubren al {cp}% de sus habitantes. Las personas de cada zona censal, que aparecen al tocar el mapa, siguen el mismo reparto por área entre las manzanas de 2024 y las zonas de 2017.',
+ 'help.p10':'Las personas por tiempo de viaje vienen del <b>Censo de Población y Vivienda 2024</b> del INE, que publicó el conteo por manzana censal con su cartografía el 16 de diciembre de 2025. Cada manzana se cruza con las isócronas de StrokeAccessCL y, cuando una isócrona la corta, sus personas se reparten según la fracción de su área que queda dentro (intersección proporcional). Las bandas se acumulan, de modo que «hasta 60 min» incluye a quienes están a 30 y a 45. Las manzanas cubren al {p}% de los {tot} habitantes de la RM: las personas de zonas rurales dispersas no tienen manzana y no entran en el cálculo, lo que pesa en comunas rurales como {c}, donde las manzanas cubren al {cp}% de sus habitantes. Las personas de cada zona censal, que aparecen al tocar el mapa, siguen el mismo reparto por área entre las manzanas de 2024 y las zonas de 2017.',
  'help.p6':'El buscador de direcciones usa <b>Nominatim (OpenStreetMap)</b>, acotado a Chile. «Mi ubicación» usa el GPS del navegador, que solo funciona en sitios <code>https</code> o en <code>localhost</code>; si abres el archivo directo desde el disco, escribe la dirección o toca el mapa. El punto se ubica en su zona censal y se calcula el establecimiento más cercano en línea recta.',
  'help.p7':'Los tiempos suponen <b>condiciones ideales</b>, sin tráfico ni otros medios de transporte. En una urgencia, al tiempo de viaje hay que sumar la respuesta de la ambulancia (cerca de 30 min); la literatura sitúa en <b>45 minutos</b> el umbral adecuado para atender un ACV. Los factores de riesgo y los grupos vienen de la microsimulación del estudio (Censo 2017 y CASEN 2022) y no se actualizaron, porque el Censo 2024 no trae datos de salud. Los conteos de 30+ y 60+ de la microsimulación son la base de esas tasas y no equivalen a la población censal.',
  'help.p11':'Censo 2017 y cartografía censal (INE); Censo de Población y Vivienda 2024, personas por manzana y cartografía (INE, 16-12-2025); CASEN 2022 (Ministerio de Desarrollo Social y Familia); GRD 2019–2021 (FONASA); establecimientos (DEIS); red vial (BCN). Mapa base © OpenStreetMap. Geometrías simplificadas para la web.',
@@ -460,11 +460,11 @@ const HELP_ES = {
 const HELP_EN = {
  'help.p1':'Characterisation of the <b>coverage and accessibility of ischaemic stroke care</b> in the Santiago Metropolitan Region, at the <b>census-zone</b> level (2,371 zones in 52 comunas). <b>Spatial microsimulation</b> estimates, for each zone, the incidence of <b>diabetes</b> and <b>hypertension</b>, the share of population in <b>FONASA brackets A or B</b> and the <b>older-adult rate</b> (60+), which are the main stroke risk factors, together with the <b>travel time</b> to a stroke-treating hospital and a <b>clustering</b> of zones with similar risk and access profiles. The <b>2024 Census</b> population by travel time is added on top.',
  'help.p2':'The <b>2017 Census</b> (INE, census-zone level) and the <b>2022 CASEN survey</b> (comuna level) are combined via iterative proportional fitting (IPFP, R package <code>rakeR</code>), generating a synthetic population per zone from age, schooling and sex. The analysis focuses on the population aged <b>30 and over</b>, where these diseases are prominent. Incidence is cases over zone population, as a percentage.',
- 'help.p3a':'The map includes the <b>113 hospital-level facilities</b> of the RM (38 hospitals, 68 clinics and 7 institutes; <code>Codigo_Hospital_RM</code> table, DEIS codes), filterable by type. The <b>21 facilities that treat ischaemic stroke</b> (19 hospitals and 2 institutes), identified from discharges with ICD I63 codes in the FONASA <b>GRD 2019–2021</b> database, carry a red pin and show their yearly discharges. The point query returns the <b>nearest facility</b> and the <b>nearest stroke facility</b>, in a straight line.',
- 'help.p3b':'The <b>isochrones</b> and the <b>“Minutes to hospital”</b> indicator come from the thesis analysis: coverage with ORS Tools and OpenRouteService over the road network (BCN), by car and under ideal conditions, referring to the <b>21 GRD facilities</b>. Each isochrone is an exclusive 10-minute band (up to 10, 10 to 20, and so on up to 60). They were not recomputed for private clinics, because that needs road-network routing, which is unavailable offline.',
+ 'help.p3a':'The map includes <b>119 hospital-level facilities</b> of the RM (38 hospitals, 74 clinics and 7 institutes; <code>Codigo_Hospital_RM</code> table, DEIS codes, plus six clinics added from StrokeAccessCL), filterable by type. The <b>40 facilities with stroke care</b> are the same as in StrokeAccessCL and carry a red pin. The 21 that appear in the FONASA <b>GRD 2019–2021</b> database with ischaemic stroke discharges (ICD I63 codes) also show their yearly discharges. The point query returns the <b>nearest facility</b> and the <b>nearest stroke facility</b>, in a straight line.',
+ 'help.p3b':'The <b>isochrones</b> are those of StrokeAccessCL: driving time with OpenRouteService (driving-car profile) at 30, 45 and 60 minutes from each of its 93 facilities in the country, merged and clipped to the RM in exclusive bands (up to 30, 30 to 45 and 45 to 60). The <b>“Minutes to hospital”</b> indicator of each census zone is the band where most of its people live according to the 2024 Census blocks; in zones without people, the band that covers most of its area.',
  'help.p4':'K-Means (<code>scikit-learn</code>, k=5 by the silhouette method) groups zones by hypertension and diabetes incidence, FONASA A/B, older-adult rate and time to hospital. Groups are classified by accessibility: <b>Group 0</b> (low access) combines distance with high socioeconomic risk; <b>Groups 2 and 3</b> have good access, and <b>Groups 1 and 4</b>, medium access. The group colours are no longer those of the original QGIS styles: they were chosen so that all five can be told apart with colour-vision deficiency, and red still marks the low-access group.',
  'help.p5':'With no comuna selected, the card summarises the whole Metropolitan Region; when you choose a comuna, it summarises only its zones. Risk factors sum the zone counts and recompute the percentages over the population aged 30 or older, so they reflect the whole comuna rather than a simple average of zones. Each comuna shows its difference, in percentage points, from the RM total.',
- 'help.p10':'People by travel time come from INE’s <b>2024 Population and Housing Census</b>, which published counts by census block with their cartography on 16 December 2025. Each block is overlaid on the study isochrones and, when an isochrone cuts it, its people are split by the share of its area inside (proportional intersection). Bands are cumulative, so “up to 30 min” includes those at 10 and 20. Census blocks cover {p}% of the {tot} inhabitants of the RM: people in scattered rural areas have no block and are not part of the calculation, which matters in rural comunas such as {c}, where blocks cover {cp}% of the inhabitants. The people of each census zone, shown when you tap the map, follow the same area split between the 2024 blocks and the 2017 zones.',
+ 'help.p10':'People by travel time come from INE’s <b>2024 Population and Housing Census</b>, which published counts by census block with their cartography on 16 December 2025. Each block is overlaid on the StrokeAccessCL isochrones and, when an isochrone cuts it, its people are split by the share of its area inside (proportional intersection). Bands are cumulative, so “up to 60 min” includes those at 30 and 45. Census blocks cover {p}% of the {tot} inhabitants of the RM: people in scattered rural areas have no block and are not part of the calculation, which matters in rural comunas such as {c}, where blocks cover {cp}% of the inhabitants. The people of each census zone, shown when you tap the map, follow the same area split between the 2024 blocks and the 2017 zones.',
  'help.p6':'The address search uses <b>Nominatim (OpenStreetMap)</b>, limited to Chile. “My location” uses the browser GPS, which only works on <code>https</code> sites or on <code>localhost</code>; if you open the file straight from disk, type the address or tap the map. The point is placed in its census zone and the nearest facility is computed in a straight line.',
  'help.p7':'Times assume <b>ideal conditions</b>, with no traffic or other transport modes. In an emergency, ambulance response (about 30 min) must be added to the travel time; the literature sets <b>45 minutes</b> as the adequate threshold to treat a stroke. Risk factors and groups come from the study microsimulation (2017 Census and CASEN 2022) and were not updated, because the 2024 Census has no health data. The 30+ and 60+ counts of the microsimulation are the base of those rates and are not the census population.',
  'help.p11':'2017 Census and census cartography (INE); 2024 Population and Housing Census, people by block and cartography (INE, 16-12-2025); CASEN 2022 (Ministry of Social Development and Family); GRD 2019–2021 (FONASA); facilities (DEIS); road network (BCN). Base map © OpenStreetMap. Geometries simplified for the web.',
@@ -475,11 +475,11 @@ const HELP_EN = {
 const HELP_PT = {
  'help.p1':'Caracterização da <b>cobertura e acessibilidade da atenção ao AVC isquêmico</b> na Região Metropolitana de Santiago, em nível de <b>zona censitária</b> (2.371 zonas em 52 comunas). Por <b>microsimulação espacial</b> estima-se, para cada zona, a incidência de <b>diabetes</b> e <b>hipertensão</b>, a proporção da população em <b>FONASA tramos A ou B</b> e a <b>taxa de idosos</b> (60+), que são os principais fatores de risco de AVC, junto com o <b>tempo de viagem</b> ao hospital que atende AVC e um <b>agrupamento (clustering)</b> de zonas com perfis de risco e acesso parecidos. Soma-se a isso a população do <b>Censo 2024</b> segundo o tempo de viagem.',
  'help.p2':'Combinam-se o <b>Censo 2017</b> (INE, nível de zona censitária) e a <b>Pesquisa CASEN 2022</b> (nível comunal) com ajuste proporcional iterativo (IPFP, pacote <code>rakeR</code> em R), gerando uma população sintética por zona a partir de idade, escolaridade e sexo. A análise concentra-se na população de <b>30 anos ou mais</b>, onde estas doenças são proeminentes. A incidência é casos sobre população da zona, em porcentagem.',
- 'help.p3a':'O mapa inclui os <b>113 estabelecimentos de nível hospitalar</b> da RM (38 hospitais, 68 clínicas e 7 institutos; planilha <code>Codigo_Hospital_RM</code>, códigos DEIS), com filtro por tipo. Os <b>21 estabelecimentos que atendem AVC isquêmico</b> (19 hospitais e 2 institutos), identificados por altas com códigos CID I63 na base <b>GRD 2019–2021</b> do FONASA, levam um pin vermelho e mostram suas altas por ano. A consulta de um ponto indica o <b>estabelecimento mais próximo</b> e o <b>estabelecimento com AVC mais próximo</b>, em linha reta.',
- 'help.p3b':'As <b>isócronas</b> e o indicador <b>«Minutos ao hospital»</b> correspondem à análise da tese: cobertura com ORS Tools e OpenRouteService sobre a rede viária (BCN), de carro e em condições ideais, referida aos <b>21 estabelecimentos da base GRD</b>. Cada isócrona é uma faixa exclusiva de 10 minutos (até 10, de 10 a 20, e assim até 60). Não foram recalculadas para clínicas privadas, porque isso requer roteamento pela rede viária, indisponível sem conexão.',
+ 'help.p3a':'O mapa inclui <b>119 estabelecimentos de nível hospitalar</b> da RM (38 hospitais, 74 clínicas e 7 institutos; planilha <code>Codigo_Hospital_RM</code>, códigos DEIS, mais seis clínicas acrescentadas do StrokeAccessCL), com filtro por tipo. Os <b>40 estabelecimentos com atendimento de AVC</b> são os mesmos do StrokeAccessCL e levam um pin vermelho. Os 21 que aparecem na base <b>GRD 2019–2021</b> do FONASA com altas por AVC isquêmico (códigos CID I63) mostram também suas altas por ano. A consulta de um ponto indica o <b>estabelecimento mais próximo</b> e o <b>estabelecimento com AVC mais próximo</b>, em linha reta.',
+ 'help.p3b':'As <b>isócronas</b> são as do StrokeAccessCL: tempo de carro com OpenRouteService (perfil driving-car) a 30, 45 e 60 minutos a partir de cada um de seus 93 estabelecimentos do país, unidas e recortadas para a RM em faixas exclusivas (até 30, de 30 a 45 e de 45 a 60). O indicador <b>«Minutos ao hospital»</b> de cada zona censitária é a faixa onde vive a maioria de suas pessoas segundo os quarteirões do Censo 2024; em zonas sem pessoas, a faixa que cobre a maior parte de sua superfície.',
  'help.p4':'K-Means (<code>scikit-learn</code>, k=5 pelo método da silhueta) agrupa as zonas segundo incidência de hipertensão e diabetes, FONASA A/B, taxa de idosos e tempo ao hospital. Os grupos classificam-se por acessibilidade: o <b>Grupo 0</b> (acesso baixo) combina distância com alto risco socioeconômico; os <b>Grupos 2 e 3</b> têm bom acesso, e os <b>Grupos 1 e 4</b>, acesso médio. As cores dos grupos já não são as dos estilos QGIS originais: foram escolhidas para que os cinco se distingam também com daltonismo, e o vermelho continua marcando o grupo de acesso baixo.',
  'help.p5':'Sem comuna escolhida, o cartão resume toda a Região Metropolitana; ao escolher uma comuna, resume só as suas zonas. Os fatores de risco somam as contagens das zonas e recalculam as porcentagens sobre a população de 30 anos ou mais, refletindo a comuna completa e não uma média simples de zonas. Cada comuna mostra a diferença, em pontos percentuais, em relação ao total da RM.',
- 'help.p10':'As pessoas por tempo de viagem vêm do <b>Censo de População e Moradia 2024</b> do INE, que publicou a contagem por quarteirão censitário com sua cartografia em 16 de dezembro de 2025. Cada quarteirão é cruzado com as isócronas do estudo e, quando uma isócrona o corta, suas pessoas são repartidas segundo a fração da sua área que fica dentro (interseção proporcional). As faixas se acumulam, de modo que «até 30 min» inclui quem está a 10 e a 20. Os quarteirões cobrem {p}% dos {tot} habitantes da RM: as pessoas de zonas rurais dispersas não têm quarteirão e não entram no cálculo, o que pesa em comunas rurais como {c}, onde os quarteirões cobrem {cp}% dos habitantes. As pessoas de cada zona censitária, que aparecem ao tocar o mapa, seguem a mesma repartição por área entre os quarteirões de 2024 e as zonas de 2017.',
+ 'help.p10':'As pessoas por tempo de viagem vêm do <b>Censo de População e Moradia 2024</b> do INE, que publicou a contagem por quarteirão censitário com sua cartografia em 16 de dezembro de 2025. Cada quarteirão é cruzado com as isócronas do StrokeAccessCL e, quando uma isócrona o corta, suas pessoas são repartidas segundo a fração da sua área que fica dentro (interseção proporcional). As faixas se acumulam, de modo que «até 60 min» inclui quem está a 30 e a 45. Os quarteirões cobrem {p}% dos {tot} habitantes da RM: as pessoas de zonas rurais dispersas não têm quarteirão e não entram no cálculo, o que pesa em comunas rurais como {c}, onde os quarteirões cobrem {cp}% dos habitantes. As pessoas de cada zona censitária, que aparecem ao tocar o mapa, seguem a mesma repartição por área entre os quarteirões de 2024 e as zonas de 2017.',
  'help.p6':'A busca de endereços usa <b>Nominatim (OpenStreetMap)</b>, limitada ao Chile. «Minha localização» usa o GPS do navegador, que só funciona em sites <code>https</code> ou em <code>localhost</code>; se você abrir o arquivo direto do disco, digite o endereço ou toque no mapa. O ponto é situado em sua zona censitária e calcula-se o estabelecimento mais próximo em linha reta.',
  'help.p7':'Os tempos supõem <b>condições ideais</b>, sem trânsito nem outros meios de transporte. Numa emergência, ao tempo de viagem deve somar-se a resposta da ambulância (cerca de 30 min); a literatura situa em <b>45 minutos</b> o limiar adequado para atender um AVC. Os fatores de risco e os grupos vêm da microsimulação do estudo (Censo 2017 e CASEN 2022) e não foram atualizados, porque o Censo 2024 não traz dados de saúde. As contagens de 30+ e 60+ da microsimulação são a base dessas taxas e não equivalem à população censitária.',
  'help.p11':'Censo 2017 e cartografia censitária (INE); Censo de População e Moradia 2024, pessoas por quarteirão e cartografia (INE, 16-12-2025); CASEN 2022 (Ministério de Desenvolvimento Social e Família); GRD 2019–2021 (FONASA); estabelecimentos (DEIS); rede viária (BCN). Mapa base © OpenStreetMap. Geometrias simplificadas para a web.',
@@ -504,10 +504,10 @@ es:{
  'ind.acc.label':'Minutos a hospital','ind.acc.unit':'tiempo en auto',
  'ind.cluster.label':'Clustering','ind.cluster.unit':'5 grupos de zonas',
  'legend.title':'Leyenda',
- 'legend.note':'Cortes del estudio original.',
+ 'legend.noteAcc':'Banda donde vive la mayoría de las personas de la zona, con las isócronas de StrokeAccessCL.','legend.note':'Cortes del estudio original.',
  'legend.catnote':'Grupos de zonas con perfil de riesgo y acceso parecido.',
  'legend.iso':'Isócronas','legend.isoSub':'Tiempo en auto al establecimiento con ACV',
- 'legend.est':'Establecimientos','legend.acv':'Atiende ACV isquémico',
+ 'legend.est':'Establecimientos','legend.acv':'Con atención de ACV',
  'leg.le':'{v} o menos','leg.range':'{a} a {b}','leg.gt':'Más de {v}',
  'min.le':'{v} min o menos','min.range':'{a} a {b} min','min.gt':'Más de {v} min',
  'cluster.group':'Grupo {n}',
@@ -518,10 +518,10 @@ es:{
  'sm.rm':'Región Metropolitana','sm.rmSub':'52 comunas, 2.371 zonas censales y {h} habitantes',
  'sm.comSub':'{n} zonas censales y {h} habitantes','sm.censo':'Censo 2024',
  'sm.pobTitle':'Personas según el tiempo al hospital',
- 'sm.pobSub':'Tiempo en auto al establecimiento con ACV más cercano (isócronas del estudio) y personas del Censo 2024',
+ 'sm.pobSub':'Tiempo en auto al establecimiento con ACV más cercano (isócronas de StrokeAccessCL) y personas del Censo 2024',
  'sm.colT':'Tiempo en auto','sm.colPer':'Personas','sm.col60':'60 años o más',
  'sm.hasta':'Hasta {t} min','sm.mas60':'Más de 60 min',
- 'sm.aria':'Personas a 10 minutos o menos: {a}; a 20 minutos o menos: {b}; a 30 minutos o menos: {c}; a más de 60 minutos: {d}.',
+ 'sm.aria':'Personas a 30 minutos o menos: {a}; a 45 minutos o menos: {b}; a 60 minutos o menos: {c}; a más de 60 minutos: {d}.',
  'sm.enManzanas':'El {p}% de los habitantes {de} vive en manzanas censales ({n} de {tot} personas). Quienes viven en zonas rurales dispersas no entran en este cálculo.',
  'sm.bajaCob':'Como esa parte es baja en esta comuna, los porcentajes describen solo a quienes viven en sus zonas urbanas y aldeas.',
  'sm.sinManzanas':'Esta comuna no tiene manzanas censales con población: sus {tot} habitantes viven en zonas rurales dispersas.',
@@ -532,9 +532,9 @@ es:{
  'risk.sobre':'{v} puntos sobre la RM','risk.bajo':'{v} puntos bajo la RM','risk.igual':'Igual que la RM',
  'sm.base':'Base de la microsimulación: {p30} personas de 30 años o más, {p60} de ellas de 60 o más.',
  'p3.title':'Red asistencial',
- 'p3.hint':'113 establecimientos de nivel hospitalario de la RM. Los 21 que atienden ACV isquémico llevan un pin rojo.',
+ 'p3.hint':'119 establecimientos de nivel hospitalario de la RM. Los 40 con atención de ACV de StrokeAccessCL llevan un pin rojo.',
  'p3.est':'Establecimientos','p3.estSub':'Hospitales, clínicas e institutos','p3.tipos':'Tipos de establecimiento',
- 'p3.iso':'Isócronas de viaje','p3.isoSub':'Tiempo en auto a los 21 establecimientos con ACV','p3.bandas':'Bandas de tiempo de viaje',
+ 'p3.iso':'Isócronas de viaje','p3.isoSub':'Tiempo en auto al establecimiento con ACV más cercano','p3.bandas':'Bandas de tiempo de viaje',
  'p3.tiposHint':'Toca un tipo para ocultarlo o volver a mostrarlo.','p3.bandasHint':'Bandas en minutos. Toca una para ocultarla o volver a mostrarla.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clínica','tipo.Instituto':'Instituto',
  'tipo.pl.Hospital':'Hospitales','tipo.pl.Clínica':'Clínicas','tipo.pl.Instituto':'Institutos',
@@ -542,8 +542,8 @@ es:{
  'p4.hint':'Escribe una dirección, usa tu ubicación o toca cualquier punto del mapa, y te decimos en qué zona cae y qué hospital queda más cerca.',
  'p4.label':'Dirección','p4.ph':'Ej: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'Mi ubicación',
  'res.title':'Zona censal {g}','res.comuna':'Comuna de {c}','res.clear':'Quitar',
- 'res.time':'en auto desde este punto al establecimiento con ACV más cercano, según las isócronas del estudio',
- 'res.zonaDif':'La zona censal completa figura con {b} en el estudio, porque ese valor es uno solo para toda la zona; el punto marcado queda en otra banda.',
+ 'res.time':'en auto desde este punto al establecimiento con ACV más cercano, según las isócronas de StrokeAccessCL',
+ 'res.zonaDif':'La zona censal completa figura con {b} (la banda de la mayoría de sus personas, o de su superficie si no tiene manzanas); el punto marcado queda en otra banda.',
  'res.pob':'Personas en manzanas censales (Censo 2024): {n}, {m} de ellas de 60 años o más.',
  'res.pob0':'La zona no tiene personas en manzanas censales (Censo 2024).',
  'res.risk':'FONASA A/B {a}, diabetes {d} e hipertensión {h} entre las personas de 30 años o más.',
@@ -552,9 +552,9 @@ es:{
  'res.km':'{km} km en línea recta','res.route':'Cómo llegar',
  'res.out':'El punto queda fuera de la Región Metropolitana o de las zonas del estudio.',
  'zp.zone':'Zona censal {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensión',
- 'zp.tasa':'60+ entre 30+','zp.min':'Tiempo al hospital (zona, estudio)','zp.p30':'Base 30+ (estudio)','zp.p60':'Base 60+ (estudio)',
+ 'zp.tasa':'60+ entre 30+','zp.min':'Tiempo al hospital (zona)','zp.p30':'Base 30+ (estudio)','zp.p60':'Base 60+ (estudio)',
  'zp.per24':'Personas (Censo 2024)','zp.p6024':'60+ (Censo 2024)','zp.sin24':'sin manzanas',
- 'hp.acv':'Atiende ACV isquémico','hp.f':'Egresos por ACV {y}','hp.prom':'Promedio anual',
+ 'hp.acv':'Con atención de ACV','hp.f':'Egresos por ACV {y}','hp.prom':'Promedio anual',
  'hp.note':'Egresos por ACV isquémico, base GRD de FONASA.','hp.route':'Cómo llegar',
  'toast.search':'Buscando la dirección…','toast.noaddr':'No encontré esa dirección. Prueba con más detalle.',
  'toast.noconn':'No hay conexión con el buscador de direcciones. Toca el mapa para consultar un punto.','toast.geoing':'Buscando tu ubicación…',
@@ -588,10 +588,10 @@ en:{
  'ind.acc.label':'Minutes to hospital','ind.acc.unit':'driving time',
  'ind.cluster.label':'Clustering','ind.cluster.unit':'5 zone groups',
  'legend.title':'Legend',
- 'legend.note':'Breaks from the original study.',
+ 'legend.noteAcc':'Band where most of the zone’s people live, with the StrokeAccessCL isochrones.','legend.note':'Breaks from the original study.',
  'legend.catnote':'Groups of zones with a similar risk and access profile.',
  'legend.iso':'Isochrones','legend.isoSub':'Driving time to the stroke facility',
- 'legend.est':'Facilities','legend.acv':'Treats ischaemic stroke',
+ 'legend.est':'Facilities','legend.acv':'Stroke care',
  'leg.le':'{v} or less','leg.range':'{a} to {b}','leg.gt':'More than {v}',
  'min.le':'{v} min or less','min.range':'{a} to {b} min','min.gt':'More than {v} min',
  'cluster.group':'Group {n}',
@@ -602,10 +602,10 @@ en:{
  'sm.rm':'Metropolitan Region','sm.rmSub':'52 comunas, 2,371 census zones and {h} inhabitants',
  'sm.comSub':'{n} census zones and {h} inhabitants','sm.censo':'2024 Census',
  'sm.pobTitle':'People by time to hospital',
- 'sm.pobSub':'Driving time to the nearest stroke facility (study isochrones) and people from the 2024 Census',
+ 'sm.pobSub':'Driving time to the nearest stroke facility (StrokeAccessCL isochrones) and people from the 2024 Census',
  'sm.colT':'Driving time','sm.colPer':'People','sm.col60':'Aged 60+',
  'sm.hasta':'Up to {t} min','sm.mas60':'More than 60 min',
- 'sm.aria':'People within 10 minutes: {a}; within 20 minutes: {b}; within 30 minutes: {c}; more than 60 minutes away: {d}.',
+ 'sm.aria':'People within 30 minutes: {a}; within 45 minutes: {b}; within 60 minutes: {c}; more than 60 minutes away: {d}.',
  'sm.enManzanas':'{p}% of the inhabitants {de} live in census blocks ({n} of {tot} people). Those living in scattered rural areas are not part of this calculation.',
  'sm.bajaCob':'This share is low in this comuna, so the percentages describe only people in its urban areas and villages.',
  'sm.sinManzanas':'This comuna has no populated census blocks: its {tot} inhabitants live in scattered rural areas.',
@@ -616,9 +616,9 @@ en:{
  'risk.sobre':'{v} points above the RM','risk.bajo':'{v} points below the RM','risk.igual':'Same as the RM',
  'sm.base':'Microsimulation base: {p30} people aged 30 or older, {p60} of them aged 60 or older.',
  'p3.title':'Health network',
- 'p3.hint':'113 hospital-level facilities in the RM. The 21 that treat ischaemic stroke carry a red pin.',
+ 'p3.hint':'119 hospital-level facilities in the RM. The 40 with stroke care from StrokeAccessCL carry a red pin.',
  'p3.est':'Facilities','p3.estSub':'Hospitals, clinics and institutes','p3.tipos':'Facility types',
- 'p3.iso':'Travel isochrones','p3.isoSub':'Driving time to the 21 stroke facilities','p3.bandas':'Travel-time bands',
+ 'p3.iso':'Travel isochrones','p3.isoSub':'Driving time to the nearest stroke facility','p3.bandas':'Travel-time bands',
  'p3.tiposHint':'Tap a type to hide it or show it again.','p3.bandasHint':'Bands in minutes. Tap one to hide it or show it again.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clinic','tipo.Instituto':'Institute',
  'tipo.pl.Hospital':'Hospitals','tipo.pl.Clínica':'Clinics','tipo.pl.Instituto':'Institutes',
@@ -626,8 +626,8 @@ en:{
  'p4.hint':'Type an address, use your location or tap anywhere on the map, and we tell you which zone it falls in and which hospital is nearest.',
  'p4.label':'Address','p4.ph':'e.g. Alameda 3363, Estación Central','p4.search':'Search','p4.geo':'My location',
  'res.title':'Census zone {g}','res.comuna':'{c} comuna','res.clear':'Clear',
- 'res.time':'by car from this point to the nearest stroke facility, according to the study isochrones',
- 'res.zonaDif':'The whole census zone appears with {b} in the study, because that value is a single one for the zone; the marked point falls in another band.',
+ 'res.time':'by car from this point to the nearest stroke facility, according to the StrokeAccessCL isochrones',
+ 'res.zonaDif':'The whole census zone appears with {b} (the band of most of its people, or of its area if it has no blocks); the marked point falls in another band.',
  'res.pob':'People in census blocks (2024 Census): {n}, {m} of them aged 60 or older.',
  'res.pob0':'The zone has no people in census blocks (2024 Census).',
  'res.risk':'FONASA A/B {a}, diabetes {d} and hypertension {h} among people aged 30 or older.',
@@ -636,9 +636,9 @@ en:{
  'res.km':'{km} km in a straight line','res.route':'Directions',
  'res.out':'The point is outside the Metropolitan Region or the study zones.',
  'zp.zone':'Census zone {g}','zp.comuna':'{c} comuna','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hypertension',
- 'zp.tasa':'60+ among 30+','zp.min':'Time to hospital (zone, study)','zp.p30':'30+ base (study)','zp.p60':'60+ base (study)',
+ 'zp.tasa':'60+ among 30+','zp.min':'Time to hospital (zone)','zp.p30':'30+ base (study)','zp.p60':'60+ base (study)',
  'zp.per24':'People (2024 Census)','zp.p6024':'60+ (2024 Census)','zp.sin24':'no census blocks',
- 'hp.acv':'Treats ischaemic stroke','hp.f':'Stroke discharges {y}','hp.prom':'Annual average',
+ 'hp.acv':'Stroke care','hp.f':'Stroke discharges {y}','hp.prom':'Annual average',
  'hp.note':'Ischaemic stroke discharges, FONASA GRD database.','hp.route':'Directions',
  'toast.search':'Searching for the address…','toast.noaddr':'Address not found. Try adding more detail.',
  'toast.noconn':'No connection to the address search. Tap the map to query a point.','toast.geoing':'Finding your location…',
@@ -672,10 +672,10 @@ pt:{
  'ind.acc.label':'Minutos ao hospital','ind.acc.unit':'tempo de carro',
  'ind.cluster.label':'Clustering','ind.cluster.unit':'5 grupos de zonas',
  'legend.title':'Legenda',
- 'legend.note':'Cortes do estudo original.',
+ 'legend.noteAcc':'Faixa onde vive a maioria das pessoas da zona, com as isócronas do StrokeAccessCL.','legend.note':'Cortes do estudo original.',
  'legend.catnote':'Grupos de zonas com perfil de risco e acesso parecido.',
  'legend.iso':'Isócronas','legend.isoSub':'Tempo de carro até o estabelecimento com AVC',
- 'legend.est':'Estabelecimentos','legend.acv':'Atende AVC isquêmico',
+ 'legend.est':'Estabelecimentos','legend.acv':'Com atendimento de AVC',
  'leg.le':'{v} ou menos','leg.range':'{a} a {b}','leg.gt':'Mais de {v}',
  'min.le':'{v} min ou menos','min.range':'{a} a {b} min','min.gt':'Mais de {v} min',
  'cluster.group':'Grupo {n}',
@@ -686,10 +686,10 @@ pt:{
  'sm.rm':'Região Metropolitana','sm.rmSub':'52 comunas, 2.371 zonas censitárias e {h} habitantes',
  'sm.comSub':'{n} zonas censitárias e {h} habitantes','sm.censo':'Censo 2024',
  'sm.pobTitle':'Pessoas segundo o tempo até o hospital',
- 'sm.pobSub':'Tempo de carro até o estabelecimento com AVC mais próximo (isócronas do estudo) e pessoas do Censo 2024',
+ 'sm.pobSub':'Tempo de carro até o estabelecimento com AVC mais próximo (isócronas do StrokeAccessCL) e pessoas do Censo 2024',
  'sm.colT':'Tempo de carro','sm.colPer':'Pessoas','sm.col60':'60 anos ou mais',
  'sm.hasta':'Até {t} min','sm.mas60':'Mais de 60 min',
- 'sm.aria':'Pessoas a 10 minutos ou menos: {a}; a 20 minutos ou menos: {b}; a 30 minutos ou menos: {c}; a mais de 60 minutos: {d}.',
+ 'sm.aria':'Pessoas a 30 minutos ou menos: {a}; a 45 minutos ou menos: {b}; a 60 minutos ou menos: {c}; a mais de 60 minutos: {d}.',
  'sm.enManzanas':'{p}% dos habitantes {de} vivem em quarteirões censitários ({n} de {tot} pessoas). Quem vive em zonas rurais dispersas não entra neste cálculo.',
  'sm.bajaCob':'Como essa parte é baixa nesta comuna, as porcentagens descrevem só quem vive nas suas zonas urbanas e aldeias.',
  'sm.sinManzanas':'Esta comuna não tem quarteirões censitários com população: seus {tot} habitantes vivem em zonas rurais dispersas.',
@@ -700,9 +700,9 @@ pt:{
  'risk.sobre':'{v} pontos acima da RM','risk.bajo':'{v} pontos abaixo da RM','risk.igual':'Igual à RM',
  'sm.base':'Base da microsimulação: {p30} pessoas de 30 anos ou mais, {p60} delas de 60 ou mais.',
  'p3.title':'Rede assistencial',
- 'p3.hint':'113 estabelecimentos de nível hospitalar da RM. Os 21 que atendem AVC isquêmico levam um pin vermelho.',
+ 'p3.hint':'119 estabelecimentos de nível hospitalar da RM. Os 40 com atendimento de AVC do StrokeAccessCL levam um pin vermelho.',
  'p3.est':'Estabelecimentos','p3.estSub':'Hospitais, clínicas e institutos','p3.tipos':'Tipos de estabelecimento',
- 'p3.iso':'Isócronas de viagem','p3.isoSub':'Tempo de carro até os 21 estabelecimentos com AVC','p3.bandas':'Faixas de tempo de viagem',
+ 'p3.iso':'Isócronas de viagem','p3.isoSub':'Tempo de carro até o estabelecimento com AVC mais próximo','p3.bandas':'Faixas de tempo de viagem',
  'p3.tiposHint':'Toque em um tipo para ocultá-lo ou mostrá-lo de novo.','p3.bandasHint':'Faixas em minutos. Toque em uma para ocultá-la ou mostrá-la de novo.',
  'tipo.Hospital':'Hospital','tipo.Clínica':'Clínica','tipo.Instituto':'Instituto',
  'tipo.pl.Hospital':'Hospitais','tipo.pl.Clínica':'Clínicas','tipo.pl.Instituto':'Institutos',
@@ -710,8 +710,8 @@ pt:{
  'p4.hint':'Digite um endereço, use sua localização ou toque em qualquer ponto do mapa, e dizemos em que zona cai e qual hospital fica mais perto.',
  'p4.label':'Endereço','p4.ph':'Ex: Alameda 3363, Estación Central','p4.search':'Buscar','p4.geo':'Minha localização',
  'res.title':'Zona censitária {g}','res.comuna':'Comuna de {c}','res.clear':'Limpar',
- 'res.time':'de carro deste ponto até o estabelecimento com AVC mais próximo, segundo as isócronas do estudo',
- 'res.zonaDif':'A zona censitária inteira aparece com {b} no estudo, porque esse valor é um só para toda a zona; o ponto marcado fica em outra faixa.',
+ 'res.time':'de carro deste ponto até o estabelecimento com AVC mais próximo, segundo as isócronas do StrokeAccessCL',
+ 'res.zonaDif':'A zona censitária inteira aparece com {b} (a faixa da maioria de suas pessoas, ou de sua superfície se não tem quarteirões); o ponto marcado fica em outra faixa.',
  'res.pob':'Pessoas em quarteirões censitários (Censo 2024): {n}, {m} delas de 60 anos ou mais.',
  'res.pob0':'A zona não tem pessoas em quarteirões censitários (Censo 2024).',
  'res.risk':'FONASA A/B {a}, diabetes {d} e hipertensão {h} entre as pessoas de 30 anos ou mais.',
@@ -720,9 +720,9 @@ pt:{
  'res.km':'{km} km em linha reta','res.route':'Como chegar',
  'res.out':'O ponto fica fora da Região Metropolitana ou das zonas do estudo.',
  'zp.zone':'Zona censitária {g}','zp.comuna':'Comuna de {c}','zp.fonasa':'FONASA A/B','zp.diab':'Diabetes','zp.hta':'Hipertensão',
- 'zp.tasa':'60+ entre 30+','zp.min':'Tempo até o hospital (zona, estudo)','zp.p30':'Base 30+ (estudo)','zp.p60':'Base 60+ (estudo)',
+ 'zp.tasa':'60+ entre 30+','zp.min':'Tempo até o hospital (zona)','zp.p30':'Base 30+ (estudo)','zp.p60':'Base 60+ (estudo)',
  'zp.per24':'Pessoas (Censo 2024)','zp.p6024':'60+ (Censo 2024)','zp.sin24':'sem quarteirões',
- 'hp.acv':'Atende AVC isquêmico','hp.f':'Altas por AVC {y}','hp.prom':'Média anual',
+ 'hp.acv':'Com atendimento de AVC','hp.f':'Altas por AVC {y}','hp.prom':'Média anual',
  'hp.note':'Altas por AVC isquêmico, base GRD do FONASA.','hp.route':'Como chegar',
  'toast.search':'Buscando o endereço…','toast.noaddr':'Endereço não encontrado. Tente com mais detalhes.',
  'toast.noconn':'Sem conexão com a busca de endereços. Toque no mapa para consultar um ponto.','toast.geoing':'Buscando sua localização…',
@@ -784,7 +784,7 @@ const RAMPS = {
   fonasa:['#fefefe','#e4d8f0','#cab3e1','#b08dd3','#9667c5','#7c42b6','#621ca8'],
   diab:  ['#fefefe','#ffdfdf','#f5b9b9','#eb9194','#da6b71','#bf4b55','#a12e3c'],
   hta:   ['#fefefe','#d9e8f2','#b4d1e5','#8fbbd9','#69a5cd','#448ec0','#1f78b4'],
-  acc:   ['#fefefe','#efa49b','#e2867c','#d1685e','#bc4d45','#a33630','#882420'],
+  acc:   ['#80d2cc','#f4d480','#e9aa80','#bbc1c6'],  // bandas de StrokeAccessCL, ver INDICATORS.acc
   aged:  ['#f2fbfa','#cceeeb','#99ddd6','#66ccc2','#33bbad','#00a499','#00776f']
 };
 /* Colores de los grupos: paleta categórica validada para daltonismo (dataviz, validate_palette.js,
@@ -800,28 +800,34 @@ const INDICATORS = {
   diab:  { field:'P_DB_Diabe', pct:true, breaks:[5.64,6.85,8.44,9.47,10.43,11.76], ramp:RAMPS.diab },
   hta:   { field:'P_HT', pct:true, breaks:[12.99,15.04,16.44,17.62,18.79,20.24], ramp:RAMPS.hta },
   aged:  { field:'TASA_ADULT', pct:true, breaks:[25,30,35,40,45], ramp:RAMPS.aged.slice(0,6) },
-  acc:   { field:'minutos_vi', minutes:true, breaks:[10,20,30,40,50,60], ramp:RAMPS.acc },
+  acc:   { field:'min_cl', minutes:true, breaks:[30,45,60], ramp:['#80d2cc','#f4d480','#e9aa80','#bbc1c6'] },  // los colores de las bandas al 50 % sobre blanco: el mismo tono que se ve en las isócronas
   cluster:{ field:'cluster', categorical:true, colors:CLUSTER_COLORS }
 };
-/* bandas de las isócronas, con la misma rampa que «Minutos a hospital»; 70 = fuera de las seis */
-/* Tiempos de 10 a 60 min: rampa ordinal de un solo tono (rojo), con saltos de luminosidad
-   parejos; validada con validate_palette --ordinal de la skill dataviz (el tono más claro
-   queda a 2,01:1 sobre blanco). Reemplaza la rampa anterior, cuyos tres tonos más oscuros
-   casi no se distinguían. La misma rampa colorea la capa de minutos de las zonas. */
-const ISO_COLORS = {10:'#efa49b',20:'#e2867c',30:'#d1685e',40:'#bc4d45',50:'#a33630',60:'#882420'};
+/* Bandas de tiempo de las isócronas de StrokeAccessCL (30, 45 y 60 min, bandas excluyentes) y
+   sus mismos colores: verde azulado, amarillo y naranjo oscuro. La paleta pasa las pruebas
+   categóricas del validador de la skill dataviz; el amarillo queda bajo 3:1 sobre blanco y la
+   leyenda con texto y las cifras del panel dan el respaldo que pide. Se usan también en la capa
+   «Minutos a hospital» de las zonas; 70 = más de 60 min. */
+const BANDAS = [30,45,60];
+const BANDA_PREV = {30:0,45:30,60:45};
+const ISO_COLORS = {30:'#00A499',45:'#EAAA00',60:'#D35400'};
 const FUERA_COLOR = '#C9D1D6';
-/* establecimientos: paleta validada junto con el rojo de los pines de ACV (validate_palette.js) */
-const TIPO_STYLE = { 'Hospital':{color:'#00A499'}, 'Clínica':{color:'#EA7600'}, 'Instituto':{color:'#8C4799'} };
+/* Establecimientos: azul, violeta y rosado. Validados con todos los pares junto al rojo de los pines
+   de ACV (validate_palette --pairs all) y separados de los tres colores de las bandas de tiempo
+   (diferencia >= 18 con visión normal), para que un punto no se confunda con la isócrona de abajo. */
+const TIPO_STYLE = { 'Hospital':{color:'#4C6EF5'}, 'Clínica':{color:'#8C4799'}, 'Instituto':{color:'#EE7FAC'} };
 const PIN_SVG = '<svg width="27" height="27" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 0C6.4 0 1 5.2 1 11.6 1 20 13 26 13 26s12-6 12-14.4C25 5.2 19.6 0 13 0Z" fill="#C8102E"/><circle cx="13" cy="11.3" r="7.2" fill="#fff"/><path d="M13 6.8v9M8.5 11.3h9" stroke="#C8102E" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
 /* ---------- Estado ---------- */
 let currentInd = 'fonasa';
 let currentComuna = '';
 let lastQuery = null;
-const state = { hosp:false, iso:false, isoOn:{10:true,20:true,30:true,40:true,50:true,60:true} };
+const state = { hosp:false, iso:false, isoOn:{30:true,45:true,60:true} };
 const tipoOn = {'Hospital':true,'Clínica':true,'Instituto':true};
-const ZONAS = window.DATA_RESULTADOS.features.map(f=>f.properties);
 const CENSO = window.DATA_CENSO2024;
+/* banda de cada zona con las isócronas de StrokeAccessCL (data/censo2024.js, banda_zona) */
+window.DATA_RESULTADOS.features.forEach(f=>{ const b=CENSO.banda_zona.z[f.properties.geocodigo]; f.properties.min_cl=b===undefined?null:b; });
+const ZONAS = window.DATA_RESULTADOS.features.map(f=>f.properties);
 
 /* ---------- Mapa ---------- */
 const esTelefono = ()=>matchMedia('(max-width:820px)').matches;
@@ -875,20 +881,20 @@ map.on('zoomend',()=>{ zoomAnimando=false;
 function encuadrar(b,o){ map.stop(); if(zoomAnimando){ encuadrePendiente=[b,o]; return; } map.fitBounds(b,o); }
 let comunaHighlight=null;
 
-/* ---------- Isócronas (bandas excluyentes, la de 10 min queda arriba) ---------- */
+/* ---------- Isócronas (bandas excluyentes, la de 30 min queda arriba) ---------- */
 const isoFeatures = {};
 window.DATA_ISOCRONAS.features.forEach(f=>{ isoFeatures[f.properties.contour]=f; });
 const isoLayerGroup = L.layerGroup();
 function renderIso(){
   isoLayerGroup.clearLayers();
   if(!state.iso) return;
-  [60,50,40,30,20,10].forEach(c=>{
+  [60,45,30].forEach(c=>{
     if(!state.isoOn[c] || !isoFeatures[c]) return;
     L.geoJSON(isoFeatures[c],{ pane:'isocronas', renderer:isoRenderer, interactive:false,
-      style:{fillColor:ISO_COLORS[c],fillOpacity:1,color:'#8a1c1c',weight:.7,opacity:.55} }).addTo(isoLayerGroup);
+      style:{fillColor:ISO_COLORS[c],fillOpacity:1,color:'#394049',weight:.6,opacity:.45} }).addTo(isoLayerGroup);
   });
 }
-function isoLabel(c){ return c===10? t('min.le',{v:10}) : t('min.range',{a:c-10,b:c}); }
+function isoLabel(c){ return c===BANDAS[0]? t('min.le',{v:c}) : t('min.range',{a:BANDA_PREV[c],b:c}); }
 
 /* ---------- Establecimientos ---------- */
 const EST=[];
@@ -930,14 +936,14 @@ function hospPopup(e){
 }
 
 /* ---------- Popup de zona ---------- */
-function bandLabel(m){ m=Math.round(+m); return m<=10? t('min.le',{v:10}) : m>60? t('min.gt',{v:60}) : t('min.range',{a:m-10,b:m}); }
+function bandLabel(m){ m=Math.round(+m); return m<=30? t('min.le',{v:30}) : m>60? t('min.gt',{v:60}) : t('min.range',{a:BANDA_PREV[m],b:m}); }
 function zonePopupHtml(p){
   const z=CENSO.zonas[p.geocodigo];
   return `<div class="pop-t">${t('zp.zone',{g:p.geocodigo})}<small>${t('zp.comuna',{c:cap(p.nom_comuna)})}</small></div>
     <dl class="pop-grid">
       <dt>${t('zp.per24')}</dt><dd>${z?fnum(z[0]):t('zp.sin24')}</dd>
       ${z?`<dt>${t('zp.p6024')}</dt><dd>${fnum(z[1])}</dd>`:''}
-      <dt>${t('zp.min')}</dt><dd>${bandLabel(p.minutos_vi)}</dd>
+      <dt>${t('zp.min')}</dt><dd>${p.min_cl===null?'—':bandLabel(p.min_cl)}</dd>
       <dt>${t('zp.fonasa')}</dt><dd>${fp(p.P_AB)} (${fnum(p.FonasaAoB)})</dd>
       <dt>${t('zp.diab')}</dt><dd>${fp(p.P_DB_Diabe)} (${fnum(p.Diabetes)})</dd>
       <dt>${t('zp.hta')}</dt><dd>${fp(p.P_HT)} (${fnum(p.Hipertensi)})</dd>
@@ -993,10 +999,10 @@ function buildLegend(){
     if(cfg.categorical) Object.entries(cfg.colors).forEach(([v,c])=>{ rows+=`<div class="ley-item"><span class="sw" style="background:${c}"></span><span>${clName(v)}</span></div>`; });
     else claseLabels(currentInd).forEach((lb,i)=>{ rows+=`<div class="ley-item"><span class="sw" style="background:${cfg.ramp[i]}"></span><span>${lb}</span></div>`; });
     secs.push(`<div class="ley-sec"><h4>${t('ind.'+currentInd+'.label')}<small>${t('ind.'+currentInd+'.unit')}</small></h4>${rows}
-      <p class="ley-nota">${cfg.categorical?t('legend.catnote'):t('legend.note')}</p></div>`);
+      <p class="ley-nota">${cfg.categorical?t('legend.catnote'):currentInd==='acc'?t('legend.noteAcc'):t('legend.note')}</p></div>`);
   }
   if(state.iso && currentInd!=='acc'){
-    const rows=[10,20,30,40,50,60].filter(c=>state.isoOn[c]).map(c=>`<div class="ley-item"><span class="sw iso" style="--c:${ISO_COLORS[c]}"></span><span>${isoLabel(c)}</span></div>`).join('');
+    const rows=BANDAS.filter(c=>state.isoOn[c]).map(c=>`<div class="ley-item"><span class="sw iso" style="--c:${ISO_COLORS[c]}"></span><span>${isoLabel(c)}</span></div>`).join('');
     if(rows) secs.push(`<div class="ley-sec"><h4>${t('legend.iso')}<small>${t('legend.isoSub')}</small></h4>${rows}</div>`);
   }
   if(state.hosp){
@@ -1023,7 +1029,7 @@ comunaSel.onchange=()=>{
   if(currentComuna){
     const feats=window.DATA_COMUNAS.features.filter(f=>norm(f.properties.NOM_COMUNA)===norm(currentComuna));
     if(feats.length){
-      comunaHighlight=L.geoJSON(feats,{pane:'destacada',renderer:destacadaRenderer,style:{fill:false,color:'#EA7600',weight:2.5,opacity:.95},interactive:false}).addTo(map);
+      comunaHighlight=L.geoJSON(feats,{pane:'destacada',renderer:destacadaRenderer,style:{fill:false,color:'#1F2A33',weight:2.5,opacity:.9},interactive:false}).addTo(map);
       encuadrar(comunaHighlight.getBounds(),{padding:[40,40],maxZoom:13});
     }
   }else{
@@ -1115,11 +1121,11 @@ tgIso.onclick=()=>{ state.iso=!state.iso; tgIso.setAttribute('aria-checked',stat
   if(state.iso) isoLayerGroup.addTo(map); else map.removeLayer(isoLayerGroup);
   renderIso(); buildLegend(); };
 const isoChips=document.getElementById('isoChips');
-[10,20,30,40,50,60].forEach(c=>{
+BANDAS.forEach(c=>{
   const ch=document.createElement('button');
   ch.className='bchip'; ch.dataset.c=c; ch.style.setProperty('--c',ISO_COLORS[c]); ch.setAttribute('aria-pressed','true');
   ch.setAttribute('aria-label',isoLabel(c));
-  ch.innerHTML=`<span class="dot" aria-hidden="true"></span><b aria-hidden="true">${c===10?'≤ 10':(c-10)+'–'+c}</b>`;
+  ch.innerHTML=`<span class="dot" aria-hidden="true"></span><b aria-hidden="true">${c===BANDAS[0]?'≤ '+c:BANDA_PREV[c]+'–'+c}</b>`;
   ch.onclick=()=>{ state.isoOn[c]=!state.isoOn[c]; ch.setAttribute('aria-pressed',state.isoOn[c]); renderIso(); buildLegend(); };
   isoChips.appendChild(ch);
 });
@@ -1169,9 +1175,9 @@ function queryPoint(lat,lng,fly,keepView){
     res.innerHTML=`<div class="pr-head"><span>${t('res.out')}</span>${btnQuitar}</div>${cerca}`;
   }else{
     /* El tiempo se lee en el punto mismo, con las isócronas del estudio. El valor de la zona
-       censal (minutos_vi) es uno solo para toda la zona: en zonas grandes, como las de cerro,
+       censal (min_cl, la banda donde vive la mayoría de sus personas) es uno solo para toda la zona: en zonas grandes, como las de cerro,
        un punto del borde urbano puede quedar a 20 min aunque la zona figure con más de 60. */
-    const p=zone.properties, z=CENSO.zonas[p.geocodigo], mz=Math.round(+p.minutos_vi);
+    const p=zone.properties, z=CENSO.zonas[p.geocodigo], mz=p.min_cl===null?70:p.min_cl;
     const m=isoBandAt(lat,lng), col=m>60?'#77838C':ISO_COLORS[m];
     const notaZona=(m>60?61:m)!==(mz>60?61:mz)?`<p class="pr-txt">${t('res.zonaDif',{b:bandLabel(mz).replace(/^./,c=>c.toLowerCase())})}</p>`:'';
     res.innerHTML=`<div class="pr-head"><span><b>${t('res.title',{g:p.geocodigo})}</b><small>${t('res.comuna',{c:cap(p.nom_comuna)})}</small></span>${btnQuitar}</div>
@@ -1193,7 +1199,7 @@ function clearQuery(){
    fuera de todas, más de 60 */
 function isoBandAt(lat,lng){
   const pt=[lng,lat];
-  for(const c of [10,20,30,40,50,60]){
+  for(const c of BANDAS){
     const f=isoFeatures[c]; if(!f) continue; const g=f.geometry;
     const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
     if(polys.some(poly=>inPoly(pt,poly))) return c;
