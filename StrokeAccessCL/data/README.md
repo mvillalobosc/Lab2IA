@@ -13,7 +13,7 @@ Esta carpeta trae los datos que la aplicación carga al abrir. Cada archivo `.js
 | `establecimientos.js` | 23 KB | `window.ESTABLISHMENTS` | Arreglo con los 93 establecimientos con atención de ACV, repartidos en 16 regiones y 67 comunas. |
 | `regiones.js` | 32 KB | `window.REGIONES` | GeoJSON `FeatureCollection` con las 16 regiones de Chile. |
 | `comunas.js` | 930 KB | `window.COMUNAS` | GeoJSON `FeatureCollection` con las 345 comunas de Chile. |
-| `isocronas.js` | 18 MB | `window.ISOCRONAS` | Coberturas en auto de 30, 45 y 60 minutos de 89 de los 93 establecimientos (faltan 20, 21, 28 y 31, con coordenadas corregidas). |
+| `isocronas.js` | 18 MB | `window.ISOCRONAS` | Coberturas en auto de 30, 45 y 60 minutos de los 93 establecimientos; las de 20, 21, 28 y 31 siguen calculadas desde sus coordenadas antiguas. |
 | `cobertura.js` | 64 KB | `window.COBERTURA` | Población (Censo 2024) y superficie a 30, 45 y 60 minutos para el país, cada región, cada comuna y cada establecimiento. |
 
 Según la ayuda de la aplicación, los establecimientos vienen de las planillas georreferenciadas del proyecto, con coordenadas depuradas, y los límites administrativos vienen de la cartografía oficial de comunas y regiones con códigos CUT. El repositorio no incluye scripts que generen `establecimientos.js`, `regiones.js` ni `comunas.js`.
@@ -42,7 +42,7 @@ En diciembre de 2026 se corrigió la propiedad `Provincia` de 14 comunas, sin to
 
 ### `isocronas.js`
 
-El archivo tiene dos líneas de comentario y una línea de datos. La variable `window.ISOCRONAS` es un objeto cuyas claves son los `id` de los establecimientos (89 de los 93; faltan `"20"`, `"21"`, `"28"` y `"31"`, que se sacaron al corregir sus coordenadas); cada una trae las claves `"30"`, `"45"` y `"60"` con una geometría GeoJSON `Polygon` en coordenadas `[lon, lat]` redondeadas a cuatro decimales. En total hay 267 polígonos. El encabezado indica que el archivo se descargó desde la propia aplicación y que las coberturas se calcularon con OpenRouteService, perfil `driving-car`.
+El archivo tiene dos líneas de comentario y una línea de datos. La variable `window.ISOCRONAS` es un objeto cuyas claves son los `id` de los establecimientos (de `"1"` a `"93"`; las de `"20"`, `"21"`, `"28"` y `"31"` siguen calculadas desde sus coordenadas antiguas); cada una trae las claves `"30"`, `"45"` y `"60"` con una geometría GeoJSON `Polygon` en coordenadas `[lon, lat]` redondeadas a cuatro decimales. En total hay 279 polígonos. El encabezado indica que el archivo se descargó desde la propia aplicación y que las coberturas se calcularon con OpenRouteService, perfil `driving-car`.
 
 El archivo pesa 18 MB y el navegador tiene que descargarlo entero para abrir la página. Si falta o le faltan establecimientos, la aplicación calcula en vivo lo que falta con OpenRouteService y lo guarda en el navegador. Para regenerarlo hay dos caminos, que el README del proyecto explica en la sección 13.3: descargarlo desde la ventana de ayuda cuando están todas las coberturas o correr `generar_isocronas.mjs`, que lo escribe aquí. Si cambia, hay que recalcular `cobertura.js`.
 
@@ -70,7 +70,7 @@ Las tres tablas usan UTF-8 con BOM, para que Excel muestre bien las tildes, y pu
 |---|---|---|
 | `cobertura_regiones_censo2024.csv` | 16 regiones, de norte a sur | `codregion`, `region`, `poblacion_censo2024`, `personas_en_manzanas`, `personas_hasta_30min` a `personas_hasta_60min`, `pct_hasta_30min` a `pct_hasta_60min`, `pct_superficie_30min` a `pct_superficie_60min`, `superficie_km2`, `pct_60_o_mas`, `hipertension_casen2022`, `diabetes_casen2022`, `establecimientos`, `memoria_pct_hasta_45min` y `memoria_pct_superficie_45min` (tabla 5.2 de la memoria, Censo 2017). |
 | `cobertura_comunas_censo2024.csv` | 345 comunas | `cod_comuna`, `comuna`, `provincia`, `region`, `poblacion_censo2024`, `personas_en_manzanas`, `personas_hasta_30min` a `personas_hasta_60min`, `pct_hasta_30min` a `pct_hasta_60min` (vacíos en las comunas sin manzanas), `pct_superficie_30min` a `pct_superficie_60min`, `superficie_km2` y `establecimientos`. Es el mismo archivo que descarga la ayuda de la app. |
-| `cobertura_establecimientos_censo2024.csv` | 89 establecimientos (faltan los 4 con coordenadas corregidas) | `id`, `codigo`, `nombre`, `comuna`, `region`, `personas_hasta_30min` a `personas_hasta_60min` y `km2_30min` a `km2_60min`, con las isócronas de cada uno. |
+| `cobertura_establecimientos_censo2024.csv` | 93 establecimientos | `id`, `codigo`, `nombre`, `comuna`, `region`, `personas_hasta_30min` a `personas_hasta_60min` y `km2_30min` a `km2_60min`, con las isócronas de cada uno. |
 
 ## English
 
@@ -83,7 +83,7 @@ This folder holds the data that the application loads when it opens. Each `.js` 
 | `establecimientos.js` | 23 KB | `window.ESTABLISHMENTS` | Array with the 93 stroke-care facilities, spread over 16 regions and 67 communes. |
 | `regiones.js` | 32 KB | `window.REGIONES` | GeoJSON `FeatureCollection` with the 16 regions of Chile. |
 | `comunas.js` | 930 KB | `window.COMUNAS` | GeoJSON `FeatureCollection` with the 345 communes of Chile. |
-| `isocronas.js` | 18 MB | `window.ISOCRONAS` | 30, 45 and 60 minute driving coverage for 89 of the 93 facilities (20, 21, 28 and 31, with corrected coordinates, are missing). |
+| `isocronas.js` | 18 MB | `window.ISOCRONAS` | 30, 45 and 60 minute driving coverage for the 93 facilities; those of 20, 21, 28 and 31 are still computed from their old coordinates. |
 | `cobertura.js` | 64 KB | `window.COBERTURA` | Population (2024 Census) and land within 30, 45 and 60 minutes for the country, each region, each commune and each facility. |
 
 According to the application's help text, the facilities come from the project's georeferenced spreadsheets, with cleaned coordinates, and the administrative boundaries come from the official cartography of communes and regions with CUT codes. The repository includes no scripts that generate `establecimientos.js`, `regiones.js` or `comunas.js`.
@@ -112,7 +112,7 @@ In December 2026 the `Provincia` property of 14 communes was corrected without t
 
 ### `isocronas.js`
 
-The file has two comment lines and one data line. The `window.ISOCRONAS` variable is an object whose keys are the facility `id` values (89 of the 93; `"20"`, `"21"`, `"28"` and `"31"` were removed when their coordinates were corrected); each one holds the keys `"30"`, `"45"` and `"60"` with a GeoJSON `Polygon` geometry in `[lon, lat]` coordinates rounded to four decimals. There are 267 polygons in total. The header states that the file was downloaded from the application itself and that the coverage was computed with OpenRouteService, `driving-car` profile.
+The file has two comment lines and one data line. The `window.ISOCRONAS` variable is an object whose keys are the facility `id` values (from `"1"` to `"93"`; those of `"20"`, `"21"`, `"28"` and `"31"` are still computed from their old coordinates); each one holds the keys `"30"`, `"45"` and `"60"` with a GeoJSON `Polygon` geometry in `[lon, lat]` coordinates rounded to four decimals. There are 279 polygons in total. The header states that the file was downloaded from the application itself and that the coverage was computed with OpenRouteService, `driving-car` profile.
 
 The file weighs 18 MB and the browser has to download all of it to open the page. If it is missing or lacks facilities, the application computes the missing coverage live with OpenRouteService and stores it in the browser. There are two ways to regenerate it, described in section 13.3 of the project README: download it from the help window once all coverages are available, or run `generar_isocronas.mjs`, which writes it here. If it changes, `cobertura.js` must be recomputed.
 
@@ -140,4 +140,4 @@ The three tables use UTF-8 with BOM, so Excel shows accented letters correctly, 
 |---|---|---|
 | `cobertura_regiones_censo2024.csv` | 16 regions, north to south | `codregion`, `region`, `poblacion_censo2024`, `personas_en_manzanas`, `personas_hasta_30min` to `personas_hasta_60min`, `pct_hasta_30min` to `pct_hasta_60min`, `pct_superficie_30min` to `pct_superficie_60min`, `superficie_km2`, `pct_60_o_mas`, `hipertension_casen2022`, `diabetes_casen2022`, `establecimientos`, `memoria_pct_hasta_45min` and `memoria_pct_superficie_45min` (table 5.2 of the thesis, 2017 Census). |
 | `cobertura_comunas_censo2024.csv` | 345 communes | `cod_comuna`, `comuna`, `provincia`, `region`, `poblacion_censo2024`, `personas_en_manzanas`, `personas_hasta_30min` to `personas_hasta_60min`, `pct_hasta_30min` to `pct_hasta_60min` (empty for communes without blocks), `pct_superficie_30min` to `pct_superficie_60min`, `superficie_km2` and `establecimientos`. It is the same file that the application's help window downloads. |
-| `cobertura_establecimientos_censo2024.csv` | 89 facilities (the 4 with corrected coordinates are missing) | `id`, `codigo`, `nombre`, `comuna`, `region`, `personas_hasta_30min` to `personas_hasta_60min` and `km2_30min` to `km2_60min`, with each facility's own isochrones. |
+| `cobertura_establecimientos_censo2024.csv` | 93 facilities | `id`, `codigo`, `nombre`, `comuna`, `region`, `personas_hasta_30min` to `personas_hasta_60min` and `km2_30min` to `km2_60min`, with each facility's own isochrones. |

@@ -31,7 +31,7 @@ Este archivo registra los cambios relevantes de StrokeAccessRM. El formato sigue
 
 #### Corregido
 
-- Coordenadas de la Clínica Indisa, el Hospital Militar y la Clínica Hospital del Profesor, que en la planilla del DEIS no calzaban con su dirección (la del Profesor quedaba en La Florida y no en Estación Central). Las isócronas de cuatro establecimientos de StrokeAccessCL con coordenadas corregidas quedan fuera hasta que se recalculen.
+- Coordenadas de la Clínica Indisa, el Hospital Militar y la Clínica Hospital del Profesor, que en la planilla del DEIS no calzaban con su dirección (la del Profesor quedaba en La Florida y no en Estación Central). Las isócronas de cuatro establecimientos de StrokeAccessCL con coordenadas corregidas siguen calculadas desde su ubicación antigua hasta que se recalculen.
 - La consulta de un punto leía el tiempo de la zona censal completa, que es un solo valor por zona. En zonas grandes de cerro, como una de Lo Barnechea, un punto del borde urbano a 20 o 30 minutos aparecía con más de 60. Ahora el tiempo se lee en el punto con las isócronas, y si la zona figura con otra banda la app lo dice.
 - Al cambiar de comuna varias veces seguidas (por ejemplo, con las flechas del teclado) el mapa podía quedar fuera de la comuna elegida.
 - Los textos de la interfaz ya no usan rayas largas ni flechas decorativas.
@@ -80,7 +80,7 @@ This file records the notable changes to StrokeAccessRM. The format follows [Kee
 
 #### Fixed
 
-- Coordinates of Clínica Indisa, Hospital Militar and Clínica Hospital del Profesor, which in the DEIS table did not match their address (the Profesor sat in La Florida instead of Estación Central). The isochrones of four StrokeAccessCL facilities with corrected coordinates are left out until they are recomputed.
+- Coordinates of Clínica Indisa, Hospital Militar and Clínica Hospital del Profesor, which in the DEIS table did not match their address (the Profesor sat in La Florida instead of Estación Central). The isochrones of four StrokeAccessCL facilities with corrected coordinates are still computed from their old location until they are recomputed.
 - The point query read the time of the whole census zone, which is a single value per zone. In large hillside zones, such as one in Lo Barnechea, a point on the urban edge 20 or 30 minutes away appeared as more than 60. The time is now read at the point with the isochrones, and the app says so when the zone has a different band.
 - Changing municipality several times in a row (for example, with the keyboard arrows) could leave the map outside the selected municipality.
 - Interface texts no longer use em dashes or decorative arrows.

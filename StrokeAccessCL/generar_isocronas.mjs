@@ -5,7 +5,8 @@
 
    Uso (desde la carpeta de la app, requiere Node 18+):
 
-       node generar_isocronas.mjs
+       node generar_isocronas.mjs            (solo los que faltan)
+       node generar_isocronas.mjs 20 21 28   (vuelve a calcular esos id)
 
    La clave de OpenRouteService se toma de la variable ORS_KEY o, si no está,
    de js/clave.js (la clave del proyecto). Sin ninguna de las dos, crea una
@@ -67,6 +68,12 @@ if (fs.existsSync(PROGRESO)) {
     } catch (err) { console.warn('No se pudo leer data/isocronas.js; se consultan todos.'); }
   }
 }
+
+/* --- ids pasados como argumentos: se vuelven a consultar aunque ya estén (p. ej. tras corregir sus
+   coordenadas): node generar_isocronas.mjs 20 21 28 31 --- */
+const forzar = process.argv.slice(2).map(Number).filter(Number.isFinite);
+for (const id of forzar) delete iso[id];
+if (forzar.length) console.log(`Se recalculan: ${forzar.join(', ')}.`);
 
 const redondear = g => ({type:g.type, coordinates:JSON.parse(JSON.stringify(
   g.coordinates,(k,v)=>typeof v==='number'?Math.round(v*1e4)/1e4:v))});
