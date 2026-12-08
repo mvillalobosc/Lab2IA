@@ -85,6 +85,8 @@ with sync_playwright() as p:
     ctx, pg = pagina(b)
     abrir(pg, 'es')
     kpi0 = pg.inner_text('#kpis')
+    sin = pg.evaluate("PE.E.sel === null && !document.querySelector('#v-resumen .panel.analisis') && !!document.querySelector('#v-resumen .pista-sel')")
+    check(sin, 'al abrir no hay hospital elegido: solo la pista para buscar')
     # buscador de la cabecera: elige el hospital para todas las pestañas y se queda en la actual
     pg.fill('#buscarHosp', 'sotero'); pg.wait_for_timeout(250)
     opc = pg.inner_text('#listaHosp')

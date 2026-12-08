@@ -773,14 +773,14 @@ vistas.comparar = function () {
   const chips = E.comparar.map(id => `<span class="chip" style="--c:${PE.COLOR_GRUPO[E.cmpColor[id]]}"><span class="dot" style="opacity:1"></span>${esc(PE.nombre(id))}<button type="button" class="x" data-quitar="${esc(id)}" aria-label="${esc(t('cmp.quitar', { h: PE.nombre(id) }))}">×</button></span>`).join('');
   const vars = E.ent.concat(E.sal).concat(['indiceocupacional', 'promediodiasestadia', 'letalidad']).filter((x, i, arr) => arr.indexOf(x) === i);
   v.innerHTML = `<p class="frase-modelo">${PE.resumenModelo()}</p><div class="rejilla">${htmlAnalisis('comparar')}
-    ${panel('c12', t('cmp.titulo'), t('cmp.sub'), `<div class="panel-b"><div class="selec">${chips}${E.comparar.length ? `<button type="button" class="lnk" id="cmpLimpiar">${t('cmp.limpiar')}</button>` : ''}</div></div>`)}
+    ${panel('c12', t('cmp.titulo'), t('cmp.sub'), `<div class="panel-b"><div class="selec">${chips || `<p class="nota" style="margin:0">${t('cmp.vacioTexto')}</p>`}${E.comparar.length ? `<button type="button" class="lnk" id="cmpLimpiar">${t('cmp.limpiar')}</button>` : ''}</div></div>`)}
     ${E.comparar.length ? panel('c12', t('cmp.ef'), t('cmp.efSub'), `<div class="panel-b"><div class="graf" id="gCmpEf"></div><div class="leyenda">${E.comparar.map(id => `<span><i style="background:${PE.COLOR_GRUPO[E.cmpColor[id]]}"></i>${esc(PE.nombre(id))}</span>`).join('')}</div></div>`) : ''}
     ${E.comparar.length ? panel('c12', t('cmp.vars'), t('cmp.varsSub'), `<div class="panel-b"><div class="multiples">${vars.map(x => `<div class="multiple"><h4>${t('varc.' + x)} <small>${t(D.MONETARIAS.includes(x) ? 'uni.mm' : 'uni.' + x)}</small></h4><div class="graf" data-var="${x}"></div></div>`).join('')}</div></div>`) : ''}
     ${E.comparar.length ? panel('c12', t('cmp.tabla', { a }), '', `<div class="tabla-env" style="margin-top:12px"><table class="tabla simple"><thead><tr><th>${t('ficha.var')}</th>${E.comparar.map(id => `<th class="n">${esc(PE.nombre(id))}</th>`).join('')}</tr></thead><tbody>
         <tr><td>${t('col.nivel')}</td>${E.comparar.map(id => `<td class="n">${tagNivel(nivelDe(id))}</td>`).join('')}</tr>
         <tr><td>${t('col.dea')}</td>${E.comparar.map(id => { const o = PE.dea(a).porId[id]; return `<td class="n">${o ? pct(o.puntaje, 1) : '–'}</td>`; }).join('')}</tr>
         ${vars.map(x => `<tr><td>${t('varc.' + x)}</td>${E.comparar.map(id => `<td class="n">${PE.valorVar(x, PE.val(id, a, x), true)}</td>`).join('')}</tr>`).join('')}
-      </tbody></table></div>`) : panel('c12', t('cmp.vacio'), '', vacio(t('cmp.vacio'), t('cmp.vacioTexto')))}
+      </tbody></table></div>`) : ''}
   </div>`;
   $$('[data-quitar]', v).forEach(b => b.addEventListener('click', () => { quitarComparar(b.dataset.quitar); vistas.comparar(); }));
   const limpiar = $('#cmpLimpiar');

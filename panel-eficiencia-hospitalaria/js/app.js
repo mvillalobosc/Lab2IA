@@ -553,11 +553,8 @@ function iniciar() {
   aplicarIdioma();
   construirModelo();
   sincronizarModelo();
-  // hospital de partida: el que tiene la mayor brecha de gasto en el año inicial
-  const d = dea(E.anio);
-  let mejor = null, max = -1;
-  d.ids.forEach(id => { const b = brecha(d.porId[id]).dinero; if (b > max) { max = b; mejor = id; } });
-  E.sel = mejor;
+  // parte sin hospital elegido: lo elige la persona con el buscador de la cabecera o con un clic
+  E.sel = null;
   $$('.tab').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
   $('#pestanas').addEventListener('keydown', e => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;

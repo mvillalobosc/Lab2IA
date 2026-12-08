@@ -280,7 +280,6 @@ window.I18N.es = {
   'cmp.varsSub': 'Valores que usa el modelo; las franjas marcan años con quiebre de serie y los puntos huecos, valores atípicos.',
   'cmp.quiebre': 'Quiebre de serie',
   'cmp.tabla': 'Valores en {a}',
-  'cmp.vacio': 'No hay hospitales para comparar',
   'cmp.vacioTexto': 'Busca un hospital con el buscador de arriba para agregarlo.',
   // análisis del hospital elegido (panel al inicio de cada pestaña)
   'an.titulo': 'Qué dicen las cifras de {h}',
@@ -723,7 +722,6 @@ window.I18N.en = {
   'cmp.varsSub': 'Values used by the model; bands mark years with a series break and hollow dots mark outliers.',
   'cmp.quiebre': 'Series break',
   'cmp.tabla': 'Values in {a}',
-  'cmp.vacio': 'No hospitals to compare',
   'cmp.vacioTexto': 'Use the search box at the top to add a hospital.',
   'an.titulo': 'What the figures say about {h}',
   'an.pista': 'Search a hospital in the bar at the top to see here what these figures say about it.',
@@ -1165,7 +1163,6 @@ window.I18N.pt = {
   'cmp.varsSub': 'Valores que o modelo usa; as faixas marcam anos com quebra de série e os pontos vazios, valores atípicos.',
   'cmp.quiebre': 'Quebra de série',
   'cmp.tabla': 'Valores em {a}',
-  'cmp.vacio': 'Não há hospitais para comparar',
   'cmp.vacioTexto': 'Use a busca no topo para adicionar um hospital.',
   'an.titulo': 'O que os números dizem sobre {h}',
   'an.pista': 'Busque um hospital na barra do topo para ver aqui o que estes números dizem sobre ele.',
