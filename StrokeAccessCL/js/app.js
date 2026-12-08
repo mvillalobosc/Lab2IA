@@ -359,6 +359,13 @@ async function cargarCoberturaNacional(){
     aviso(tr('load.noFileLive'),{error:true,ocultarEn:9000});
   }
 
+  /* sin clave no se consulta OpenRouteService: el mapa queda con lo que trae el archivo */
+  if(!orsKey()){
+    aviso(tr('load.needKey',{n:pendientes.length}),{error:true,ocultarEn:0});
+    $('avisoAyuda').onclick=()=>{$('btnAyuda').click();};
+    refrescarVeredictoPendiente();
+    return;
+  }
   if(!navigator.onLine){
     aviso(tr('load.offline'),{error:true});
     $('avisoRetry').onclick=cargarCoberturaNacional;

@@ -182,6 +182,7 @@
       'load.prep': 'Preparando coberturas (solo esta vez)… {done}/{total}',
       'load.rate': 'Límite por minuto de OpenRouteService: esperando 20 s…',
       'load.paused': 'Preparación en pausa. <u id="avisoRetry">Continuar</u>',
+      'load.needKey': 'Faltan las coberturas de {n} {n?establecimiento|establecimientos} en el archivo y no hay clave de OpenRouteService para calcularlas. Pon una propia (gratis) en <u id="avisoAyuda">Ayuda</u>.',
       'load.keyFail': 'La clave de OpenRouteService agotó su límite diario o no es válida. Pon una propia (gratis) en <u id="avisoAyuda">Ayuda</u> y reintenta.',
       'load.netFail': 'Se interrumpió la conexión con OpenRouteService. <u id="avisoRetry">Reintentar</u>',
       'load.doneNoFile': 'Coberturas listas. <u id="avisoDescargar" style="cursor:pointer">Descarga isocronas.js aquí</u> y súbelo a <b>data/</b> del servidor para que nadie más espere esto.',
@@ -410,6 +411,7 @@
       'load.prep': 'Preparing coverages (just this once)… {done}/{total}',
       'load.rate': 'OpenRouteService per-minute limit: waiting 20 s…',
       'load.paused': 'Preparation paused. <u id="avisoRetry">Continue</u>',
+      'load.needKey': '{n} {n?facility is|facilities are} missing from the coverage file and there is no OpenRouteService key to compute them. Add your own (free) in <u id="avisoAyuda">Help</u>.',
       'load.keyFail': 'The OpenRouteService key hit its daily limit or is invalid. Add your own (free) in <u id="avisoAyuda">Help</u> and retry.',
       'load.netFail': 'The connection to OpenRouteService was interrupted. <u id="avisoRetry">Retry</u>',
       'load.doneNoFile': 'Coverages ready. <u id="avisoDescargar" style="cursor:pointer">Download isocronas.js here</u> and upload it to <b>data/</b> on the server so no one else waits for this.',
@@ -638,6 +640,7 @@
       'load.prep': 'Preparando coberturas (só desta vez)… {done}/{total}',
       'load.rate': 'Limite por minuto do OpenRouteService: aguardando 20 s…',
       'load.paused': 'Preparação em pausa. <u id="avisoRetry">Continuar</u>',
+      'load.needKey': 'Faltam as coberturas de {n} {n?estabelecimento|estabelecimentos} no arquivo e não há chave do OpenRouteService para calculá-las. Coloque uma própria (grátis) em <u id="avisoAyuda">Ajuda</u>.',
       'load.keyFail': 'A chave do OpenRouteService esgotou o limite diário ou é inválida. Coloque uma própria (grátis) em <u id="avisoAyuda">Ajuda</u> e tente de novo.',
       'load.netFail': 'A conexão com o OpenRouteService foi interrompida. <u id="avisoRetry">Tentar de novo</u>',
       'load.doneNoFile': 'Coberturas prontas. <u id="avisoDescargar" style="cursor:pointer">Baixe isocronas.js aqui</u> e envie para <b>data/</b> no servidor para ninguém mais esperar isto.',
@@ -713,6 +716,8 @@
   function t(key, params) {
     let s = (DICT[lang] && DICT[lang][key]);
     if (s == null) s = (DICT.es[key] != null ? DICT.es[key] : key);
+    /* plural: {n?singular|plural} según el valor de n */
+    s = s.replace(/\{(\w+)\?([^|{}]*)\|([^{}]*)\}/g, (m, k, uno, varios) => (params && +params[k] === 1 ? uno : varios));
     if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => (params[k] != null ? params[k] : m));
     return s;
   }

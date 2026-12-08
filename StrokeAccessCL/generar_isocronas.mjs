@@ -15,7 +15,8 @@
    población (data/cobertura.js) con el Censo 2024, porque sale de estas isócronas.
 
    Qué hace: consulta OpenRouteService (driving-car, 1800/2700/3600 s,
-   el método de la tesis) para los 93 establecimientos, respetando el
+   el método de la tesis) para los establecimientos que faltan en data/isocronas.js
+   (todos, si el archivo no existe), respetando el
    límite de 20 peticiones/min, y escribe data/isocronas.js. Si se corta,
    vuelve a correrlo: retoma desde donde quedó (isocronas_progreso.json).
    Cuando data/isocronas.js existe, la app abre al instante y nunca
@@ -49,11 +50,22 @@ const SALIDA = path.join(AQUI,'data','isocronas.js');
 const src = fs.readFileSync(path.join(AQUI,'data','establecimientos.js'),'utf8');
 const ESTS = JSON.parse(src.replace(/^window\.ESTABLISHMENTS\s*=\s*/,'').replace(/;\s*$/,''));
 
-/* --- progreso previo, si lo hay --- */
+/* --- progreso previo, si lo hay; si no, parte de data/isocronas.js y solo consulta los que faltan
+   (por ejemplo, establecimientos nuevos o con coordenadas corregidas, que se quitan del archivo) --- */
 let iso = {};
 if (fs.existsSync(PROGRESO)) {
   iso = JSON.parse(fs.readFileSync(PROGRESO,'utf8'));
   console.log(`Retomando: ${Object.keys(iso).length}/${ESTS.length} ya listos.`);
+} else if (fs.existsSync(SALIDA)) {
+  const txt = fs.readFileSync(SALIDA,'utf8');
+  const i = txt.indexOf('window.ISOCRONAS=');
+  if (i >= 0) {
+    try {
+      const previo = JSON.parse(txt.slice(i + 'window.ISOCRONAS='.length).trim().replace(/;\s*$/,''));
+      for (const e of ESTS) if (previo[e.id]) iso[e.id] = previo[e.id];
+      console.log(`data/isocronas.js ya trae ${Object.keys(iso).length}/${ESTS.length}; se consultan solo los que faltan.`);
+    } catch (err) { console.warn('No se pudo leer data/isocronas.js; se consultan todos.'); }
+  }
 }
 
 const redondear = g => ({type:g.type, coordinates:JSON.parse(JSON.stringify(
