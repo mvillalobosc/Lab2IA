@@ -225,7 +225,7 @@ vistas.resumen = function () {
   const v = $('#v-resumen');
   const a = E.anio;
   const d = PE.dea(a);
-  let html = `<p class="frase-modelo">${PE.resumenModelo()}</p>`;
+  let html = intro('resumen', PE.resumenModelo());
   if (!d.ids.length) { v.innerHTML = html + sinDatos(a); return; }
   const ids = d.ids.filter(PE.visible);
   const registro = PE.conRegistro(a).filter(PE.visible);
@@ -354,7 +354,7 @@ function filasEficiencia(a, d, s) {
 vistas.eficiencia = function () {
   const v = $('#v-eficiencia');
   const a = E.anio, d = PE.dea(a);
-  let html = `<p class="frase-modelo">${PE.resumenModelo()}</p>`;
+  let html = intro('eficiencia', PE.resumenModelo());
   if (!d.ids.length) { v.innerHTML = html + sinDatos(a); return; }
   const s = PE.sfa(a);
   html += avisosGrupos(d);
@@ -544,7 +544,7 @@ vistas.productividad = function () {
   const v = $('#v-productividad');
   const a1 = E.anio;
   const disp = PE.aniosConDatos().filter(x => x < a1);
-  let html = `<p class="frase-modelo">${PE.resumenModelo()}</p>`;
+  let html = intro('productividad', PE.resumenModelo());
   if (!PE.dea(a1).ids.length) { v.innerHTML = html + sinDatos(a1); return; }
   if (!disp.length) { v.innerHTML = html + `<div class="panel">${vacio(t('prod.sinBase'), t('prod.sinBaseTexto'))}</div>`; return; }
   const a0 = E.base != null && disp.includes(E.base) ? E.base : disp[disp.length - 1];
@@ -631,58 +631,75 @@ const varMin = x => minus(t('varc.' + x));
 function lineasAnalisis(tab, id) {
   const a = E.anio, L = [];
   const d = PE.dea(a), o = d.porId[id];
+  // lista legible: «a, b y c»
+  const lista = xs => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + t('an.y') + xs[xs.length - 1]);
+  // en la explicación, las variables técnicas llevan su significado (GRD × egresos)
+  const explicar = x => (t('an.v.' + x) !== 'an.v.' + x ? t('an.v.' + x) : varMin(x));
+  const ent = lista(E.ent.map(explicar)), sal = lista(E.sal.map(explicar));
+  // cambio en palabras: «mejoró un 5,1 %», «empeoró un 3,9 %», «se mantuvo»
+  const cambio = v => (Math.abs(v - 1) < 0.0005 ? t('an.c.igual') : t(v > 1 ? 'an.c.sube' : 'an.c.baja', { v: pct(Math.abs(v - 1), 1) }));
+  const pos = (v, ref) => t(v > ref + 0.0005 ? 'an.p.arriba' : v < ref - 0.0005 ? 'an.p.abajo' : 'an.p.igual');
   if (tab === 'resumen' || tab === 'eficiencia') {
-    if (!o) return [t('an.noEval', { h: nomB(id), a })].concat(razonesSinEvaluar(id, a, d));
+    if (!o) {
+      const r = razonesSinEvaluar(id, a, d), enc = `<p>${t('ficha.noEntra', { a })}</p>`;
+      return r.startsWith(enc) ? [t('an.faltan', { h: nomB(id), a }), r.slice(enc.length)] : [t('an.noEval', { h: nomB(id), a }), r];
+    }
     const g = t('an.g.' + o.grupo);
+    const f = E.orient === 'in' ? 1 - o.puntaje : 1 / o.puntaje - 1;
+    L.push(t('an.efi.queEs', { ent, sal, g }));
     if (o.frontera) L.push(t('an.efi.frontera', { h: nomB(id), a, g }));
-    else {
-      const f = E.orient === 'in' ? 1 - o.puntaje : 1 / o.puntaje - 1;
-      L.push(f < 0.005 ? t('an.efi.casi', { h: nomB(id), a, v: pct(o.puntaje, 1) }) : t(E.orient === 'in' ? 'an.efi.lejosIn' : 'an.efi.lejosOut', { h: nomB(id), a, v: pct(o.puntaje, 1), f: pct(f, 1) }));
-    }
+    else if (f < 0.005) L.push(t('an.efi.casi', { h: nomB(id), a, v: pct(o.puntaje, 1), g }));
+    else L.push(t(E.orient === 'in' ? 'an.efi.lejosIn' : 'an.efi.lejosOut', { h: nomB(id), a, v: pct(o.puntaje, 1), f: pct(f, 1), g }));
     const info = d.grupos.find(q => q.clave === o.grupo);
-    if (info && info.mediana != null) {
-      const pos = o.puntaje > info.mediana + 0.0005 ? 'an.sobre' : o.puntaje < info.mediana - 0.0005 ? 'an.bajo' : 'an.en';
-      L.push(t('an.efi.lugar', { r: o.rango, n: o.nEval, g, m: pct(info.mediana, 1), pos: t(pos) }));
+    const delGrupo = d.ids.filter(x => d.porId[x].grupo === o.grupo);
+    const superan = delGrupo.filter(x => d.porId[x].puntaje > o.puntaje + 1e-9).length;
+    if (o.frontera) {
+      const empatan = delGrupo.filter(x => x !== id && d.porId[x].frontera).length;
+      L.push(t('an.efi.empate', { k: empatan, n: delGrupo.length, g }) + (info && info.mediana != null ? ' ' + t('an.efi.mitad', { m: pct(info.mediana, 1) }) : ''));
+    } else if (info && info.mediana != null) {
+      L.push(t('an.efi.lugar', { s: superan, n: delGrupo.length, g, m: pct(info.mediana, 1), pos: t(o.puntaje > info.mediana + 0.0005 ? 'an.efi.mejorMayoria' : o.puntaje < info.mediana - 0.0005 ? 'an.efi.peorMayoria' : 'an.efi.enMedio') }));
     }
-    if (!o.frontera) {
-      const b = PE.brecha(o);
+    if (!o.frontera && f >= 0.005) {
+      const br = PE.brecha(o);
       const cand = E.orient === 'in'
-        ? E.ent.map(x => { const q = b.porEntrada[x]; return { x, v: q.actual > 0 ? 1 - q.meta / q.actual : 0 }; })
-        : E.sal.map(x => { const q = b.porProducto[x]; return { x, v: q.actual > 0 ? q.meta / q.actual - 1 : 0 }; });
+        ? E.ent.map(x => { const q = br.porEntrada[x]; return { x, v: q.actual > 0 ? 1 - q.meta / q.actual : 0 }; })
+        : E.sal.map(x => { const q = br.porProducto[x]; return { x, v: q.actual > 0 ? q.meta / q.actual - 1 : 0 }; });
       const mayor = cand.sort((p, q) => q.v - p.v)[0];
-      if (mayor && mayor.v > 0.005) L.push(t(E.orient === 'in' ? 'an.efi.brechaIn' : 'an.efi.brechaOut', { x: varMin(mayor.x), v: pct(mayor.v, 0) }) + (b.hayDinero && b.dinero > 0 ? ' ' + t('an.efi.dinero', { d: PE.dinero(b.dinero, true).replace(/\.$/, '') }) : ''));
-      if (o.pares.length) L.push(t('an.efi.pares', { p: o.pares.slice(0, 2).map(q => nomB(q.id)).join(t('an.y')) }));
+      if (mayor && mayor.v > 0.005) L.push(t(E.orient === 'in' ? 'an.efi.brechaIn' : 'an.efi.brechaOut', { x: varMin(mayor.x), v: pct(mayor.v, 0) }) + (E.orient === 'in' && br.hayDinero && br.dinero > 0 ? ' ' + t('an.efi.dinero', { d: PE.dinero(br.dinero, true).replace(/\.$/, '') }) : ''));
     }
+    if (o.pares.length) L.push(t('an.efi.pares', { p: lista(o.pares.slice(0, 2).map(q => nomB(q.id))) }));
     const a0 = PE.anioAnterior(a), o0 = a0 != null ? PE.dea(a0).porId[id] : null;
     if (o0) {
       const dif = o.puntaje - o0.puntaje;
-      L.push(Math.abs(dif) < 0.005 ? t('an.efi.igual', { a0 }) : t('an.efi.cambio', { a0, dir: t(dif > 0 ? 'an.subio' : 'an.bajoV'), v: puntos(o.puntaje, o0.puntaje) }));
+      L.push(Math.abs(dif) < 0.005 ? t('an.efi.igual', { a0, v: pct(o0.puntaje, 1) }) : t(dif > 0 ? 'an.efi.subio' : 'an.efi.bajo', { a0, v0: pct(o0.puntaje, 1), v: puntos(o.puntaje, o0.puntaje) }));
     }
     return L;
   }
   if (tab === 'productividad') {
-    const a1 = a, disp = PE.aniosConDatos().filter(x => x < a1);
+    const disp = PE.aniosConDatos().filter(x => x < a);
     if (!disp.length) return [t('prod.sinBaseTexto')];
     const a0 = E.base != null && disp.includes(E.base) ? E.base : disp[disp.length - 1];
-    const m = PE.malmquist(a0, a1), q = m.porId[id];
-    if (!q) return [t('an.prod.no', { h: nomB(id), a0, a1 })];
-    L.push(t('an.prod.total', { h: nomB(id), a0, a1, m: PE.pctCambio(q.malmquist) }));
-    L.push(t('an.prod.partes', { e: PE.pctCambio(q.effch), dirE: t(q.effch >= 1 ? 'an.prod.acerco' : 'an.prod.alejo'), tc: PE.pctCambio(q.techch), dirT: t(q.techch >= 1 ? 'an.prod.avanzo' : 'an.prod.retrocedio') }));
+    const m = PE.malmquist(a0, a), q = m.porId[id];
+    if (!q) return [t('an.prod.no', { h: nomB(id), a0, a1: a })];
+    L.push(t('an.prod.queEs', { ent, sal }));
+    L.push(t('an.prod.total', { h: nomB(id), a0, a1: a, c: cambio(q.malmquist) }));
+    L.push(t('an.prod.propio', { c: t(q.effch >= 1 ? 'an.prod.acerco' : 'an.prod.alejo', { v: pct(Math.abs(q.effch - 1), 1) }) }));
+    L.push(t('an.prod.mejores', { c: t(q.techch >= 1 ? 'an.prod.avanzo' : 'an.prod.retrocedio', { v: pct(Math.abs(q.techch - 1), 1) }) }));
     L.push(t(Math.abs(Math.log(q.effch)) >= Math.abs(Math.log(q.techch)) ? 'an.prod.pesaE' : 'an.prod.pesaT'));
     const gr = m.grupos.find(x => x.clave === q.grupo);
-    if (gr && gr.m) L.push(t('an.prod.grupo', { g: t('an.g.' + q.grupo), m: PE.pctCambio(gr.m), pos: t(q.malmquist > gr.m * 1.0005 ? 'an.mejor' : q.malmquist < gr.m / 1.0005 ? 'an.peor' : 'an.igualA') }));
+    if (gr && gr.m) L.push(t('an.prod.grupo', { g: t('an.g.' + q.grupo), c: cambio(gr.m), pos: t(q.malmquist > gr.m * 1.0005 ? 'an.prod.mejor' : q.malmquist < gr.m / 1.0005 ? 'an.prod.peor' : 'an.prod.igual') }));
     return L;
   }
   if (tab === 'determinantes') {
     const r = PE.regresion(a);
     const i = r.ids ? r.ids.indexOf(id) : -1;
     if (!r.coef || i < 0) return [t('an.det.no', { h: nomB(id), a })];
-    const esperado = r.X[i].reduce((s, x, j) => s + x * r.coef[j].coef, 0);
-    const obtenido = r.y[i];
-    L.push(t('an.det.esperado', { h: nomB(id), e: pct(esperado, 1), o: pct(obtenido, 1) }));
-    L.push(Math.abs(obtenido - esperado) < 0.01 ? t('an.det.comoEsperado') : t('an.det.dif', { v: puntos(obtenido, esperado), pos: t(obtenido > esperado ? 'an.sobre' : 'an.bajo') }));
+    const esperado = r.X[i].reduce((sum, x, j) => sum + x * r.coef[j].coef, 0), real = r.y[i];
+    const vars = lista(r.cols.map(c => minus(etqCol(c.id)).replace(/\s*\(.*\)/, '')));
+    L.push(t('an.det.esperado', { h: nomB(id), vars, e: pct(esperado, 1), o: pct(real, 1) }));
+    L.push(Math.abs(real - esperado) < 0.01 ? t('an.det.comoEsperado') : t(real > esperado ? 'an.det.mas' : 'an.det.menos', { v: puntos(real, esperado) }));
     const aportes = r.cols.map((c, j) => ({ c, k: r.coef[j + 1], v: r.X[i][j + 1] * r.coef[j + 1].coef })).filter(z => z.k.p < 0.05 && Math.abs(z.v) >= 0.005).sort((p, q) => Math.abs(q.v) - Math.abs(p.v));
-    if (aportes.length) L.push(t('an.det.factor', { x: minus(etqCol(aportes[0].c.id)), dir: t(aportes[0].v > 0 ? 'an.subeV' : 'an.bajaV'), v: nf(Math.abs(aportes[0].v) * 100, 1) }));
+    if (aportes.length) L.push(t(aportes[0].v > 0 ? 'an.det.factorMas' : 'an.det.factorMenos', { x: minus(etqCol(aportes[0].c.id)), v: nf(Math.abs(aportes[0].v) * 100, 1) }));
     L.push(t('an.det.cautela'));
     return L;
   }
@@ -692,13 +709,13 @@ function lineasAnalisis(tab, id) {
     if (i < 0) return [t('an.gr.no', { h: nomB(id), a })];
     const c = g.etiq[i], miembros = g.ids.filter((x, j) => g.etiq[j] === c);
     const niveles = [3, 2, 1, 0].map(n => ({ n, c: miembros.filter(x => nivelDe(x) === n).length })).sort((p, q) => q.c - p.c);
-    L.push(t('an.gr.grupo', { h: nomB(id), c: c + 1, n: miembros.length, nv: t('an.g.' + niveles[0].n) }));
+    L.push(t('an.gr.grupo', { h: nomB(id), vars: lista(g.vars.map(varMin)), c: c + 1, n: miembros.length - 1, nv: t('an.g.' + niveles[0].n) }));
     const difs = g.vars.map(x => { const med = PE.mediana(miembros.map(y => PE.val(y, a, x)).filter(v => v != null)), v = PE.val(id, a, x); return { x, med, v, r: med > 0 && v > 0 ? v / med : null }; })
       .filter(z => z.r != null && Math.abs(Math.log(z.r)) > 0.05).sort((p, q) => Math.abs(Math.log(q.r)) - Math.abs(Math.log(p.r))).slice(0, 2);
-    if (difs.length) L.push(t('an.gr.difs', { l: difs.map(z => t('an.gr.dif', { x: varMin(z.x), v: PE.valorVar(z.x, z.v, true), m: PE.valorVar(z.x, z.med, true) })).join(t('an.y')) }));
+    if (difs.length) L.push(t('an.gr.difs', { l: lista(difs.map(z => t(z.r > 1 ? 'an.gr.difMas' : 'an.gr.difMenos', { x: varMin(z.x), v: PE.valorVar(z.x, z.v, true), m: PE.valorVar(z.x, z.med, true) }))) }));
     else L.push(t('an.gr.tipico'));
     const efs = miembros.map(x => (d.porId[x] ? d.porId[x].puntaje : null)).filter(v => v != null);
-    if (o && efs.length > 2) { const m = PE.mediana(efs); L.push(t('an.gr.ef', { v: pct(o.puntaje, 1), m: pct(m, 1), pos: t(o.puntaje > m + 0.0005 ? 'an.sobre' : o.puntaje < m - 0.0005 ? 'an.bajo' : 'an.en') })); }
+    if (o && efs.length > 2) { const m = PE.mediana(efs); L.push(t('an.gr.ef', { v: pct(o.puntaje, 1), m: pct(m, 1), pos: pos(o.puntaje, m) })); }
     return L;
   }
   if (tab === 'comparar') {
@@ -707,19 +724,23 @@ function lineasAnalisis(tab, id) {
     if (!otros.length) return [t('an.cmp.solo', { h: nomB(id) })];
     const conEf = E.comparar.map(x => ({ x, v: d.porId[x] ? d.porId[x].puntaje : null })).filter(z => z.v != null).sort((p, q) => q.v - p.v);
     const r = conEf.findIndex(z => z.x === id);
-    if (r >= 0) L.push(t('an.cmp.lugar', { h: nomB(id), r: r + 1, n: conEf.length, a, v: pct(conEf[r].v, 1) }) + (r > 0 ? ' ' + t('an.cmp.mejor', { h: nomB(conEf[0].x), v: pct(conEf[0].v, 1) }) : ''));
+    if (r === 0) L.push(t('an.cmp.primero', { h: nomB(id), n: conEf.length, a, v: pct(conEf[0].v, 1) }));
+    else if (r > 0) L.push(t('an.cmp.lugar', { h: nomB(id), n: conEf.length, r: r + 1, a, v: pct(conEf[r].v, 1) }) + ' ' + t('an.cmp.mejor', { h: nomB(conEf[0].x), v: pct(conEf[0].v, 1) }));
     else L.push(t('an.noEval', { h: nomB(id), a }));
-    const vars = E.ent.concat(E.sal);
-    const difs = vars.map(x => { const med = PE.mediana(otros.map(y => PE.val(y, a, x)).filter(v => v != null)), v = PE.val(id, a, x); return { x, med, v, r: med > 0 && v > 0 ? v / med : null }; })
+    const difs = E.ent.concat(E.sal).map(x => { const med = PE.mediana(otros.map(y => PE.val(y, a, x)).filter(v => v != null)), v = PE.val(id, a, x); return { x, med, v, r: med > 0 && v > 0 ? v / med : null }; })
       .filter(z => z.r != null).sort((p, q) => Math.abs(Math.log(q.r)) - Math.abs(Math.log(p.r)));
-    if (difs.length && Math.abs(Math.log(difs[0].r)) > 0.05) L.push(t('an.cmp.dif', { x: varMin(difs[0].x), v: PE.valorVar(difs[0].x, difs[0].v, true), m: PE.valorVar(difs[0].x, difs[0].med, true) }));
+    if (difs.length && Math.abs(Math.log(difs[0].r)) > 0.05) L.push(t('an.cmp.dif', { x: varMin(difs[0].x), v: PE.valorVar(difs[0].x, difs[0].v, true), m: PE.valorVar(difs[0].x, difs[0].med, true).replace(/\.$/, '') }));
     return L;
   }
   return L;
 }
+// cada pestaña abre diciendo qué pregunta responde y cómo se usa; el detalle técnico del modelo queda plegado
+function intro(tab, frase) {
+  return `<div class="guia-tab"><p class="pregunta"><b>${t('guia.preg.' + tab)}</b> ${t('guia.como.' + tab)}</p><details class="como-calc"><summary>${t('guia.calc')}</summary><p class="frase-modelo">${frase}</p></details></div>`;
+}
 function htmlAnalisis(tab) {
   const id = E.sel;
-  if (!id || !PE.modelo.hosp[id]) return `<p class="pista-sel">${t('an.pista')}</p>`;
+  if (!id || !PE.modelo.hosp[id]) return `<section class="guia-pasos"><h3>${t('guia.titulo')}</h3><ol><li>${t('guia.p1')}</li><li>${t('guia.p2')}</li><li>${t('guia.p3')}</li></ol><button type="button" class="btn btn-pri" data-sel="buscar">${t('guia.boton')}</button></section>`;
   const h = PE.modelo.hosp[id];
   const cuerpo = lineasAnalisis(tab, id).map(x => (x.startsWith('<p>') || x.startsWith('<ul>') ? x : `<p>${x}</p>`)).join('');
   const sub = `${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${regionDe(id) ? ', ' + esc(regionDe(id)) : ''}`;
@@ -729,7 +750,7 @@ function htmlAnalisis(tab) {
 }
 // en Eficiencia la selección cambia sin redibujar la vista entera: se reemplaza solo este panel
 function refrescarAnalisis(tab) {
-  const viejo = $(`#v-${tab} .panel.analisis, #v-${tab} .pista-sel`);
+  const viejo = $(`#v-${tab} .panel.analisis, #v-${tab} .guia-pasos`);
   if (!viejo) return;
   const tmp = document.createElement('div');
   tmp.innerHTML = htmlAnalisis(tab);
@@ -740,6 +761,7 @@ function refrescarAnalisis(tab) {
 document.addEventListener('click', e => {
   const q = e.target.closest && e.target.closest('[data-sel]');
   if (!q) return;
+  if (q.dataset.sel === 'buscar') { const b = $('#buscarHosp'); b.focus(); b.scrollIntoView({ block: 'nearest' }); return; }
   if (q.dataset.sel === 'quitar') E.sel = null;
   else if (!agregarComparar(E.sel)) return;
   PE.dibujar();
@@ -772,7 +794,7 @@ vistas.comparar = function () {
   }
   const chips = E.comparar.map(id => `<span class="chip" style="--c:${PE.COLOR_GRUPO[E.cmpColor[id]]}"><span class="dot" style="opacity:1"></span>${esc(PE.nombre(id))}<button type="button" class="x" data-quitar="${esc(id)}" aria-label="${esc(t('cmp.quitar', { h: PE.nombre(id) }))}">×</button></span>`).join('');
   const vars = E.ent.concat(E.sal).concat(['indiceocupacional', 'promediodiasestadia', 'letalidad']).filter((x, i, arr) => arr.indexOf(x) === i);
-  v.innerHTML = `<p class="frase-modelo">${PE.resumenModelo()}</p><div class="rejilla">${htmlAnalisis('comparar')}
+  v.innerHTML = `${intro('comparar', PE.resumenModelo())}<div class="rejilla">${htmlAnalisis('comparar')}
     ${panel('c12', t('cmp.titulo'), t('cmp.sub'), `<div class="panel-b"><div class="selec">${chips || `<p class="nota" style="margin:0">${t('cmp.vacioTexto')}</p>`}${E.comparar.length ? `<button type="button" class="lnk" id="cmpLimpiar">${t('cmp.limpiar')}</button>` : ''}</div></div>`)}
     ${E.comparar.length ? panel('c12', t('cmp.ef'), t('cmp.efSub'), `<div class="panel-b"><div class="graf" id="gCmpEf"></div><div class="leyenda">${E.comparar.map(id => `<span><i style="background:${PE.COLOR_GRUPO[E.cmpColor[id]]}"></i>${esc(PE.nombre(id))}</span>`).join('')}</div></div>`) : ''}
     ${E.comparar.length ? panel('c12', t('cmp.vars'), t('cmp.varsSub'), `<div class="panel-b"><div class="multiples">${vars.map(x => `<div class="multiple"><h4>${t('varc.' + x)} <small>${t(D.MONETARIAS.includes(x) ? 'uni.mm' : 'uni.' + x)}</small></h4><div class="graf" data-var="${x}"></div></div>`).join('')}</div></div>`) : ''}
@@ -840,7 +862,7 @@ function buscador(inp, lista, alElegir, op) {
 vistas.determinantes = function () {
   const v = $('#v-determinantes');
   const a = E.anio;
-  let html = `<p class="frase-modelo">${PE.resumenModelo()}</p>`;
+  let html = intro('determinantes', PE.resumenModelo());
   if (!PE.dea(a).ids.length) { v.innerHTML = html + sinDatos(a); return; }
   const r = PE.regresion(a);
   const opciones = PE.REGRESORES.map(x => `<button type="button" class="chip" data-reg="${x}" aria-pressed="${E.detVars.includes(x)}" style="--c:#00756F"><span class="dot"></span>${t('reg.' + x)}</button>`).join('');
@@ -919,7 +941,7 @@ vistas.grupos = function () {
   const g = PE.agrupar(a);
   const opciones = D.VARS.map(x => `<button type="button" class="chip" data-gv="${x}" aria-pressed="${E.grVars.includes(x)}" style="--c:#00756F"><span class="dot"></span>${t('varc.' + x)}</button>`).join('');
   const selK = `<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><label for="selK">${t('gr.k')}</label><select id="selK" style="width:auto;height:36px"><option value="">${esc(t('gr.kAuto', { k: g.kAuto || '–' }))}</option>${[2, 3, 4, 5].map(k => `<option value="${k}"${E.grK === k ? ' selected' : ''}>${k}</option>`).join('')}</select></span>`;
-  let html = `<p class="frase-modelo">${t('gr.frase', { a })}</p><div class="rejilla">${htmlAnalisis('grupos')}${panel('c12', t('gr.titulo'), t('gr.sub'), `<div class="panel-b"><div class="chips" id="chipsGr">${opciones}</div><p class="nota">${t('gr.nota')}</p></div>`, selK)}`;
+  let html = `${intro('grupos', t('gr.frase', { a }))}<div class="rejilla">${htmlAnalisis('grupos')}${panel('c12', t('gr.titulo'), t('gr.sub'), `<div class="panel-b"><div class="chips" id="chipsGr">${opciones}</div><p class="nota">${t('gr.nota')}</p></div>`, selK)}`;
   let problema = null;
   if (g.pocasVars) problema = t('gr.pocasVars');
   else if (g.pocos) problema = t('gr.pocos', { n: (g.ids || []).length, a });

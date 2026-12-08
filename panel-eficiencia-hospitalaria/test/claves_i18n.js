@@ -21,6 +21,10 @@ usadas.delete('gl.re.');
 // frases de grupo del análisis: 'an.g.' + clave del grupo (js/vistas.js, lineasAnalisis)
 ['todos', '3', '2', '1', '0'].forEach(k => usadas.add('an.g.' + k));
 usadas.delete('an.g.');
+// pregunta de cada pestaña: 'guia.preg.' y 'guia.como.' + pestaña; variables explicadas: 'an.v.' + variable
+['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos'].forEach(k => { usadas.add('guia.preg.' + k); usadas.add('guia.como.' + k); });
+usadas.add('an.v.grdxegresos');
+['guia.preg.', 'guia.como.', 'an.v.'].forEach(k => usadas.delete(k));
 // falsos positivos del patrón (selectores o nombres de archivo)
 ['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));
 const ignorar = k => k.includes('$') || /\.(js|css|png|html|csv)$/.test(k) || k.startsWith('img.') || k.startsWith('lib.');
