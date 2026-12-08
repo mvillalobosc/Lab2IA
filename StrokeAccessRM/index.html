@@ -779,9 +779,9 @@ function rerenderDynamic(){
 /* ---------- Indicadores (cortes del estudio original) ---------- */
 const RAMPS = {
   fonasa:['#fefefe','#e4d8f0','#cab3e1','#b08dd3','#9667c5','#7c42b6','#621ca8'],
-  diab:  ['#fefefe','#fad8d8','#f5b2b3','#f18c8d','#ec6667','#e84042','#e31a1c'],
+  diab:  ['#fefefe','#ffdfdf','#f5b9b9','#eb9194','#da6b71','#bf4b55','#a12e3c'],
   hta:   ['#fefefe','#d9e8f2','#b4d1e5','#8fbbd9','#69a5cd','#448ec0','#1f78b4'],
-  acc:   ['#fefefe','#fed4d4','#fea9a9','#ff7f7f','#ff5555','#ff2a2a','#ff0000'],
+  acc:   ['#fefefe','#efa49b','#e2867c','#d1685e','#bc4d45','#a33630','#882420'],
   aged:  ['#f2fbfa','#cceeeb','#99ddd6','#66ccc2','#33bbad','#00a499','#00776f']
 };
 /* Colores de los grupos: paleta categórica validada para daltonismo (dataviz, validate_palette.js,
@@ -801,7 +801,11 @@ const INDICATORS = {
   cluster:{ field:'cluster', categorical:true, colors:CLUSTER_COLORS }
 };
 /* bandas de las isócronas, con la misma rampa que «Minutos a hospital»; 70 = fuera de las seis */
-const ISO_COLORS = {10:'#fed4d4',20:'#fea9a9',30:'#ff7f7f',40:'#ff5555',50:'#ff2a2a',60:'#ff0000'};
+/* Tiempos de 10 a 60 min: rampa ordinal de un solo tono (rojo), con saltos de luminosidad
+   parejos; validada con validate_palette --ordinal de la skill dataviz (el tono más claro
+   queda a 2,01:1 sobre blanco). Reemplaza la rampa anterior, cuyos tres tonos más oscuros
+   casi no se distinguían. La misma rampa colorea la capa de minutos de las zonas. */
+const ISO_COLORS = {10:'#efa49b',20:'#e2867c',30:'#d1685e',40:'#bc4d45',50:'#a33630',60:'#882420'};
 const FUERA_COLOR = '#C9D1D6';
 /* establecimientos: paleta validada junto con el rojo de los pines de ACV (validate_palette.js) */
 const TIPO_STYLE = { 'Hospital':{color:'#00A499'}, 'Clínica':{color:'#EA7600'}, 'Instituto':{color:'#8C4799'} };

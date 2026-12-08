@@ -400,7 +400,7 @@ La aplicación no utiliza un sistema de compilación. Para modificarla:
 6. ejecuta la validación de datos;
 7. actualiza las capturas cuando cambie la interfaz.
 
-Los cortes de clase de cada indicador y sus rampas de color están escritos en `index.html` (constantes `RAMPS` e `INDICATORS`) y reproducen los estilos QGIS del estudio, igual que los colores de las isócronas (`ISO_COLORS`). Los colores de los grupos (`CLUSTER_COLORS`) y de los tipos de establecimiento (`TIPO_STYLE`) se cambiaron en la versión 1.1.0 por paletas validadas para daltonismo. Si cambian los datos, hay que revisar esos cortes a mano.
+Los cortes de clase de cada indicador y sus rampas de color están escritos en `index.html` (constantes `RAMPS` e `INDICATORS`) y reproducen los estilos QGIS del estudio. Las excepciones son la diabetes, los minutos al hospital y las isócronas (`ISO_COLORS`): sus rampas rojas tenían los tonos más oscuros casi iguales, y en la versión 1.1.0 se cambiaron por rampas de un solo tono con saltos de luminosidad parejos, validadas con el validador de paletas. Los colores de los grupos (`CLUSTER_COLORS`) y de los tipos de establecimiento (`TIPO_STYLE`) se cambiaron en la versión 1.1.0 por paletas validadas para daltonismo. Si cambian los datos, hay que revisar esos cortes a mano.
 
 ### Validación local
 
@@ -867,7 +867,7 @@ The application has no build system. To modify it:
 6. run the data validation script;
 7. update screenshots after interface changes.
 
-The class breaks of each indicator and their colour ramps are written in `index.html` (the `RAMPS` and `INDICATORS` constants) and reproduce the study's QGIS styles, as do the isochrone colours (`ISO_COLORS`). The cluster colours (`CLUSTER_COLORS`) and facility-type colours (`TIPO_STYLE`) were replaced in version 1.1.0 by palettes validated for colour-vision deficiency. If the data change, those breaks must be reviewed by hand.
+The class breaks of each indicator and their colour ramps are written in `index.html` (the `RAMPS` and `INDICATORS` constants) and reproduce the study's QGIS styles. The exceptions are diabetes, minutes to hospital and the isochrones (`ISO_COLORS`): their red ramps had nearly identical darkest steps, and in version 1.1.0 they were replaced by single-hue ramps with even lightness steps, checked with the palette validator. The cluster colours (`CLUSTER_COLORS`) and facility-type colours (`TIPO_STYLE`) were replaced in version 1.1.0 by palettes validated for colour-vision deficiency. If the data change, those breaks must be reviewed by hand.
 
 ### Local validation
 
