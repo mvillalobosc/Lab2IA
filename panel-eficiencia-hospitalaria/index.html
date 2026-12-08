@@ -17,6 +17,11 @@
     <b data-i18n="app.titulo">Panel de eficiencia hospitalaria</b>
     <span data-i18n="app.sub">Hospitales públicos de Chile: DEA, SFA y Malmquist</span>
   </div>
+  <div class="sug buscar-top">
+    <label class="sr" for="buscarHosp" data-i18n="top.buscar">Buscar hospital</label>
+    <input type="search" id="buscarHosp" data-i18n-ph="top.buscarPh" placeholder="Buscar hospital por nombre o región" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="listaHosp" aria-autocomplete="list">
+    <div class="sug-lista" id="listaHosp" role="listbox" hidden></div>
+  </div>
   <div class="top-acciones">
     <div class="idioma" role="group" data-i18n-aria="app.idioma" aria-label="Idioma">
       <button type="button" class="lang-btn" data-lang="es" aria-pressed="true" lang="es">ES</button>

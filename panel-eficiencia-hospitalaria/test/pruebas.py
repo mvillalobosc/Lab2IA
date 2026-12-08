@@ -85,6 +85,13 @@ with sync_playwright() as p:
     ctx, pg = pagina(b)
     abrir(pg, 'es')
     kpi0 = pg.inner_text('#kpis')
+    # buscador de la cabecera: abre la ficha desde cualquier pestaña
+    pg.fill('#buscarHosp', 'sotero'); pg.wait_for_timeout(250)
+    opc = pg.inner_text('#listaHosp')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(800)
+    check('Sótero' in opc and pg.evaluate('PE.E.tab') == 'eficiencia' and 'Sótero' in pg.evaluate('PE.nombre(PE.E.sel)'), f'el buscador de la cabecera abre la ficha del hospital ({opc[:60]!r})')
+    check('Hospitalario' in pg.evaluate('PE.nombre(PE.E.sel)'), 'el nombre corregido dice «Hospitalario», no «Hosp.ario»')
+    pg.click('.tab[data-tab="resumen"]'); pg.wait_for_timeout(500)
     # ayudas y detalle a pedido (frontend-design, Nielsen)
     check(pg.avanzado_cerrado, 'las opciones avanzadas del modelo parten plegadas')
     nay = pg.evaluate("document.querySelectorAll('#v-resumen .btn-ay').length")

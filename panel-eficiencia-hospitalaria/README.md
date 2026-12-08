@@ -28,7 +28,7 @@ La barra lateral define el modelo: el año, los niveles de complejidad, la regi�
 
 ### Datos
 
-La base es el archivo `db/hospitals.csv` del repositorio original (commit `c9d5785`, 30 de noviembre de 2025): 1.872 filas de 191 hospitales entre 2014 y 2023, con datos de FONASA y DEIS según su documentación. Los valores numéricos no se modificaron; solo se corrigieron dos nombres con caracteres dañados por la codificación. El cuaderno de preprocesamiento del repositorio lee un archivo ya consolidado (`df_consolidado_final_v2.csv`), así que el repositorio no documenta de qué archivo sale cada variable, en particular remuneraciones y bienes y servicios. El IPC viene de la serie FP.CPI.TOTL.ZG del Banco Mundial (publicada en FRED como FPCPITOTLZGCHL), de 2014 a 2024, con 2023 = 100. Los contornos regionales son los mismos de [StrokeAccessCL](../StrokeAccessCL/).
+La base es el archivo `db/hospitals.csv` del repositorio original (commit `c9d5785`, 30 de noviembre de 2025): 1.872 filas de 191 hospitales entre 2014 y 2023, con datos de FONASA y DEIS según su documentación. Los valores numéricos no se modificaron; solo se corrigieron cuatro nombres: dos con caracteres dañados por la codificación y dos con «Hospitalario» cortado como «Hosp.ario». El cuaderno de preprocesamiento del repositorio lee un archivo ya consolidado (`df_consolidado_final_v2.csv`), así que el repositorio no documenta de qué archivo sale cada variable, en particular remuneraciones y bienes y servicios. El IPC viene de la serie FP.CPI.TOTL.ZG del Banco Mundial (publicada en FRED como FPCPITOTLZGCHL), de 2014 a 2024, con 2023 = 100. Los contornos regionales son los mismos de [StrokeAccessCL](../StrokeAccessCL/).
 
 La app limpia la base al abrirse con estas reglas:
 
@@ -128,7 +128,7 @@ The sidebar defines the model: year, complexity levels, region, comparison front
 
 ### Data
 
-The base is the file `db/hospitals.csv` of the original repository (commit `c9d5785`, 30 November 2025): 1,872 rows for 191 hospitals between 2014 and 2023, with data from FONASA and DEIS according to its documentation. Numeric values were not changed; only two names with characters damaged by encoding were fixed. The repository's preprocessing notebook reads an already consolidated file (`df_consolidado_final_v2.csv`), so the repository does not document which file each variable comes from, in particular staff spending and goods and services. The CPI comes from the World Bank series FP.CPI.TOTL.ZG (published in FRED as FPCPITOTLZGCHL), 2014 to 2024, with 2023 = 100. The regional outlines are the same as in [StrokeAccessCL](../StrokeAccessCL/).
+The base is the file `db/hospitals.csv` of the original repository (commit `c9d5785`, 30 November 2025): 1,872 rows for 191 hospitals between 2014 and 2023, with data from FONASA and DEIS according to its documentation. Numeric values were not changed; only four names were fixed: two with characters damaged by encoding and two with «Hospitalario» cut to «Hosp.ario». The repository's preprocessing notebook reads an already consolidated file (`df_consolidado_final_v2.csv`), so the repository does not document which file each variable comes from, in particular staff spending and goods and services. The CPI comes from the World Bank series FP.CPI.TOTL.ZG (published in FRED as FPCPITOTLZGCHL), 2014 to 2024, with 2023 = 100. The regional outlines are the same as in [StrokeAccessCL](../StrokeAccessCL/).
 
 The app cleans the base when it opens, with these rules:
 

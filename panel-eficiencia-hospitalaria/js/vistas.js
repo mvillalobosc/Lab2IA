@@ -690,7 +690,7 @@ function compacto(v) {
   if (a >= 100) return nf(v, 0);
   return nf(v, a < 10 ? 1 : 0);
 }
-function buscador(inp, lista, alElegir) {
+function buscador(inp, lista, alElegir, op) {
   if (!inp) return;
   let activo = -1, opciones = [];
   const cerrar = () => { lista.hidden = true; inp.setAttribute('aria-expanded', 'false'); activo = -1; };
@@ -704,7 +704,7 @@ function buscador(inp, lista, alElegir) {
   inp.addEventListener('input', () => {
     const q = normal(inp.value.trim());
     if (!q) { cerrar(); return; }
-    opciones = PE.modelo.ids.filter(id => !E.comparar.includes(id) && normal(PE.nombre(id) + ' ' + (PE.modelo.hosp[id].alias || []).join(' ') + ' ' + regionDe(id)).includes(q)).slice(0, 8);
+    opciones = PE.modelo.ids.filter(id => (op && op.todos ? true : !E.comparar.includes(id)) && normal(PE.nombre(id) + ' ' + (PE.modelo.hosp[id].alias || []).join(' ') + ' ' + regionDe(id)).includes(q)).slice(0, 8);
     activo = opciones.length ? 0 : -1;
     pintar();
   });
@@ -983,5 +983,7 @@ function marcarTerminos(raiz) {
   window.addEventListener('scroll', ocultar, true);
 })();
 PE.marcarTerminos = marcarTerminos;
+// buscador de la cabecera: desde cualquier pestaña abre la ficha del hospital elegido
+buscador($('#buscarHosp'), $('#listaHosp'), id => PE.verFicha(id), { todos: true });
 
 })();

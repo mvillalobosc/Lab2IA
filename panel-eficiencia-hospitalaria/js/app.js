@@ -17,17 +17,16 @@ const INDICADORES = ['indiceocupacional', 'indicerotacion', 'promediodiasestadia
 const NIVELES = [3, 2, 1, 0];                 // 0 = sin clasificar
 const CLAVE_NIVEL = { 3: 'alta', 2: 'media', 1: 'baja', 0: 'sincl' };
 /* Colores (skill dataviz, validados con scripts/validate_palette.js):
-   - Nivel de complejidad: es ordinal (baja < media < alta), así que va en una sola tonalidad azul,
-     de claro a oscuro; pasa --ordinal (el tono claro queda a 2,06:1 sobre blanco). «Sin clasificar»
-     va en el gris de lo que no se destaca.
-   - Grupos (k-medias) y hospitales que se comparan: categorías sin orden, en un gráfico de dispersión
-     donde cualquier par puede quedar junto; los 5 colores pasan --pairs all, que admite como máximo 5.
-   - Mapa: magnitud (distancia a la frontera), rampa secuencial de un solo tono naranjo, distinta del
-     azul de los niveles para que no se lea como complejidad. */
-const COLOR_NIVEL = { 3: '#1757AC', 2: '#338CED', 1: '#84B9F3', 0: '#8A949B' };
+   - Nivel de complejidad: los colores USACH del proyecto (morado alta, naranjo media, verde azulado
+     baja), aclarados un 10 % para que no se vean cargados; pasan --pairs all. El naranjo y el verde
+     azulado quedan bajo 3:1 sobre blanco: la leyenda y los rótulos de cada fila son el respaldo.
+   - Grupos (k-medias) y hospitales que se comparan: 5 colores que pasan --pairs all.
+   - Mapa: magnitud (distancia a la frontera), rampa secuencial gris pizarra, sin tono, para que no
+     se confunda con los colores de los niveles que aparecen al lado. */
+const COLOR_NIVEL = { 3: '#9859A3', 2: '#EC8419', 1: '#1AADA3', 0: '#8A949B' };
 const COLOR_GRUPO = ['#EA7600', '#498BCA', '#7A6A00', '#6A4CE2', '#B83280'];
 // rampa secuencial de un solo tono para el mapa: más oscuro = más lejos de la frontera
-const RAMPA = ['#FFEADC', '#F6C6A6', '#EC9C63', '#CB7229', '#964D09'];
+const RAMPA = ['#EEF1F3', '#C9D1D6', '#98A5AE', '#62707A', '#2F3A43'];
 const LOCALE = { es: 'es-CL', en: 'en-US', pt: 'pt-BR' };
 const VOLUMEN = ['consultas', 'grdxegresos', 'bienesyservicios', 'remuneraciones', 'diascamadisponibles', 'consultasurgencias', 'examenes', 'quirofanos', 'egresosfallecidos'];
 const PREDET = {
