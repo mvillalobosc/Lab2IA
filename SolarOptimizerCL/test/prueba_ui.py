@@ -34,6 +34,7 @@ with sync_playwright() as p:
     print('titulo:', pg.inner_text('#res-titulo'))
     print('sub:', pg.inner_text('#res-sub'))
     print('cifras:', pg.inner_text('#res-cifras').replace('\n', ' | '))
+    pg.evaluate("document.getElementById('det-comp').open = true")  # la comparación es una sección que se abre
     print(pg.inner_text('#res-comparacion'))
     # idioma inglés en resultados
     pg.click('button[data-idioma="en"]'); pg.wait_for_timeout(700)

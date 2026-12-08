@@ -27,6 +27,9 @@
   var DIAS_SEM = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
   var cache = { incl: {}, cal: {}, porCodigo: {} };
   var graficos = {};
+  var GRAFS = ['fuentes', 'iny', 'dia', 'boleta', 'flujo', 'mapa']; // gráficos del resultado, en el orden de las pestañas
+  var grafRes = 'fuentes';               // gráfico que se ve en el resultado (uno a la vez)
+  var imprimiendo = false;               // al imprimir se muestran todos los gráficos y las secciones plegadas
   var E;
 
   // =================================================================
@@ -1973,26 +1976,36 @@
     var R = E.res, sec = document.getElementById('paso-4');
     if (!R) { sec.innerHTML = ''; return; }
     var c = comunaActual(), s = E.dist != null ? D.tarifas.sets[E.dist] : null;
-    var panel = function (clase, titulo, nota, cuerpo) {
-      return '<section class="panel ' + (clase || '') + '"><h3>' + titulo + '</h3>' + (nota ? '<p class="nota">' + nota + '</p>' : '') + cuerpo + '</section>';
+    var panelGraf = function (id, titulo, nota, cuerpo) {
+      return '<section class="panel panel-graf" id="pg-' + id + '" role="tabpanel" aria-labelledby="pes-' + id + '"' + (id === grafRes ? '' : ' hidden') + '><h3>' + titulo + '</h3>' +
+        (nota ? '<p class="nota">' + nota + '</p>' : '') + cuerpo + '</section>';
     };
+    var plegable = function (id, titulo, nota, cuerpo) {
+      return '<details class="panel plegable" id="' + id + '"><summary><h3>' + titulo + '</h3>' + (nota ? '<span class="nota">' + nota + '</span>' : '') + '</summary>' +
+        '<div class="contenido">' + cuerpo + '</div></details>';
+    };
+    var pestanas = '<div class="pestanas no-imprimir" role="tablist" aria-label="' + esc(t('graficos_titulo')) + '">' + GRAFS.map(function (g) {
+      var sel = g === grafRes, txt = esc(t('pes_' + g));
+      return '<button type="button" role="tab" id="pes-' + g + '" data-graf="' + g + '" data-txt="' + txt + '" aria-controls="pg-' + g + '" aria-selected="' + sel + '" tabindex="' + (sel ? 0 : -1) + '">' + txt + '</button>';
+    }).join('') + '</div>';
     document.getElementById('reporte-cabecera').innerHTML = '<h1>' + t('reporte_titulo') + '</h1><p>' +
       esc(t('reporte_fecha', { x: new Intl.DateTimeFormat(tx().locale, { dateStyle: 'long' }).format(new Date()) })) + '. ' +
       esc(c.n + ', ' + nombreRegion(c.r) + (enModoAvanzado() && E.ubicacion ? ' (' + textoCoord(E.ubicacion) + ')' : '') + (s ? ', ' + nombreDist(s.dist) : '') + ', ' + E.opcion) + '.</p>';
     sec.innerHTML = '<div class="veredicto"><h2 tabindex="-1" id="res-titulo"></h2><p class="sub" id="res-sub"></p><div class="cifras" id="res-cifras"></div>' +
       explorarHTML() + '</div>' +
+      pestanas +
       '<div class="rejilla-res">' +
-      panel('completo', t('comp_titulo'), t('comp_nota'), '<div class="tabla-scroll" id="res-comparacion"></div><p class="nota-alt" id="res-alt-nota"></p>') +
-      panel('', t('g_fuentes'), t('g_fuentes_nota'), '<div id="ley-fuentes"></div>' + lienzo('g-fuentes', '', t('g_fuentes')) + '<div id="tab-fuentes"></div>') +
-      panel('', t('g_iny'), '<span id="nota-iny"></span>', '<div id="cont-iny">' + lienzo('g-iny', '', t('g_iny')) + '</div><div id="tab-iny"></div>') +
-      panel('', t('g_dia'), t('g_dia_nota'), '<div class="cabecera-grafico"><div id="ley-dia"></div>' + selectMes('f-mes-dia', E.mesDia) + '</div>' + lienzo('g-dia', '', t('g_dia')) + '<div id="tab-dia"></div>') +
-      panel('', t('g_boleta'), t('g_boleta_nota'), leyenda([[C.ahorro, t('s_despues')], [C.ink, t('s_antes'), 'linea']]) + lienzo('g-boleta', '', t('g_boleta')) + '<div id="tab-boleta"></div>') +
-      panel('', t('g_flujo'), t('g_flujo_nota'), lienzo('g-flujo', '', t('g_flujo')) + '<div id="tab-flujo"></div>') +
-      panel('', t('mapa_titulo'), '<span id="nota-mapa"></span>', '<div id="res-mapa"></div>') +
-      panel('completo', t('supuestos_titulo'), '', '<ul class="supuestos">' + supuestos().map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<h3>' + t('fuentes_titulo') + '</h3><ul class="fuentes">' + t('fuentes_html') +
-        (s && s.url ? '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(t('pliego_link', { dist: nombreDist(s.dist) })) + '</a></li>' : '') + '</ul>') +
+      panelGraf('fuentes', t('g_fuentes'), t('g_fuentes_nota'), '<div id="ley-fuentes"></div>' + lienzo('g-fuentes', '', t('g_fuentes')) + '<div id="tab-fuentes"></div>') +
+      panelGraf('iny', t('g_iny'), '<span id="nota-iny"></span>', '<div id="cont-iny">' + lienzo('g-iny', '', t('g_iny')) + '</div><div id="tab-iny"></div>') +
+      panelGraf('dia', t('g_dia'), t('g_dia_nota'), '<div class="cabecera-grafico"><div id="ley-dia"></div>' + selectMes('f-mes-dia', E.mesDia) + '</div>' + lienzo('g-dia', '', t('g_dia')) + '<div id="tab-dia"></div>') +
+      panelGraf('boleta', t('g_boleta'), t('g_boleta_nota'), leyenda([[C.ahorro, t('s_despues')], [C.ink, t('s_antes'), 'linea']]) + lienzo('g-boleta', '', t('g_boleta')) + '<div id="tab-boleta"></div>') +
+      panelGraf('flujo', t('g_flujo'), t('g_flujo_nota'), lienzo('g-flujo', '', t('g_flujo')) + '<div id="tab-flujo"></div>') +
+      panelGraf('mapa', t('mapa_titulo'), '<span id="nota-mapa"></span>', '<div id="res-mapa"></div>') +
       '</div>' +
+      plegable('det-comp', t('comp_titulo'), t('comp_nota'), '<div class="tabla-scroll" id="res-comparacion"></div><p class="nota-alt" id="res-alt-nota"></p>') +
+      plegable('det-sup', t('sup_fuentes_titulo'), '', '<h4>' + t('supuestos_titulo') + '</h4><ul class="supuestos">' + supuestos().map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<h4>' + t('fuentes_titulo') + '</h4><ul class="fuentes">' + t('fuentes_html') +
+        (s && s.url ? '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(t('pliego_link', { dist: nombreDist(s.dist) })) + '</a></li>' : '') + '</ul>') +
       '<p class="ayuda no-imprimir nota-guardar">' + esc(t('resultado_guardar_nota')) + '</p>' +
       '<div class="acciones no-imprimir"><button type="button" class="boton" data-ir="3">' + t('anterior') + '</button>' +
       '<button type="button" class="boton primario" id="btn-imprimir" title="' + esc(t('imprimir_ayuda')) + '">' + t('imprimir') + '</button></div>';
@@ -2001,6 +2014,8 @@
       var id = ev.target.id;
       if (id === 'btn-imprimir') imprimir();
       else if (id === 'ex-volver') verDiseno(R.optimo.kwp, R.optimo.kwh, true);
+      var pes = ev.target.closest('[data-graf]');
+      if (pes) verGrafico(pes.getAttribute('data-graf'), false);
       var celda = ev.target.closest('[data-kwp]');
       if (celda) verDiseno(+celda.getAttribute('data-kwp'), +celda.getAttribute('data-kwh'), true);
     });
@@ -2015,7 +2030,33 @@
     escuchar(sec, 'resultado', 'change', function (ev) {
       if (ev.target.id === 'f-mes-dia') { E.mesDia = +ev.target.value; pintarDia(); }
     });
+    // pestañas con teclado: flechas, Inicio y Fin cambian de gráfico y llevan el foco
+    escuchar(sec, 'resultado', 'keydown', function (ev) {
+      var pes = ev.target.closest('[data-graf]');
+      if (!pes) return;
+      var i = GRAFS.indexOf(pes.getAttribute('data-graf')), n = GRAFS.length;
+      var j = ev.key === 'ArrowRight' ? (i + 1) % n : ev.key === 'ArrowLeft' ? (i + n - 1) % n : ev.key === 'Home' ? 0 : ev.key === 'End' ? n - 1 : -1;
+      if (j < 0) return;
+      ev.preventDefault();
+      verGrafico(GRAFS[j], true);
+    });
     pintarResultado(false);
+  }
+  /** Muestra un gráfico del resultado y oculta los demás */
+  function verGrafico(g, conFoco) {
+    if (GRAFS.indexOf(g) < 0) return;
+    grafRes = g;
+    GRAFS.forEach(function (x) {
+      var b = document.getElementById('pes-' + x), p = document.getElementById('pg-' + x);
+      if (b) { b.setAttribute('aria-selected', x === g ? 'true' : 'false'); b.tabIndex = x === g ? 0 : -1; }
+      if (p) p.hidden = x !== g;
+    });
+    pintarGrafico(g);
+    var btn = document.getElementById('pes-' + g);
+    if (btn) { if (conFoco) btn.focus(); if (btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  }
+  function pintarGrafico(g) {
+    ({ fuentes: pintarFuentes, iny: pintarInyeccion, dia: pintarDia, boleta: pintarBoleta, flujo: pintarFlujo, mapa: pintarMapa })[g]();
   }
   function explorarHTML() {
     var R = E.res, a = R.actual;
@@ -2024,8 +2065,8 @@
       '<input type="range" id="ex-fv" min="0" max="' + R.lim.kwpMax + '" step="' + paso(R.lim.kwpMax) + '" value="' + a.kwp + '"></div>' : '<input type="hidden" id="ex-fv" value="0"><output id="ex-fv-out" hidden></output>';
     var bat = R.lim.kwhMax > 0 ? '<div><label for="ex-bat">' + t('explorar_bat') + ' <output id="ex-bat-out">' + fKwh(a.kwh) + '</output></label>' +
       '<input type="range" id="ex-bat" min="0" max="' + R.lim.kwhMax + '" step="' + paso(R.lim.kwhMax) + '" value="' + a.kwh + '"></div>' : '<input type="hidden" id="ex-bat" value="0"><output id="ex-bat-out" hidden></output>';
-    return '<div class="explorar-panel"><h3>' + t('explorar_titulo') + '</h3><p class="ayuda">' + t('explorar_ayuda') + '</p><div class="explorar">' + fv + bat +
-      '<button type="button" class="boton chico" id="ex-volver"' + (mismoDiseno(a, R.optimo) ? ' hidden' : '') + '>' + t('volver_optimo') + '</button></div></div>';
+    return '<details class="explorar-panel" id="det-explorar"' + (mismoDiseno(a, R.optimo) ? '' : ' open') + '><summary>' + t('explorar_titulo') + '</summary><p class="ayuda">' + t('explorar_ayuda') + '</p><div class="explorar">' + fv + bat +
+      '<button type="button" class="boton chico" id="ex-volver"' + (mismoDiseno(a, R.optimo) ? ' hidden' : '') + '>' + t('volver_optimo') + '</button></div></details>';
   }
   function verDiseno(kwp, kwh, moverControles) {
     var R = E.res;
@@ -2043,12 +2084,16 @@
     }
     var vo = document.getElementById('ex-volver');
     if (vo) vo.hidden = mismoDiseno(R.actual, R.optimo);
+    // con un tamaño distinto del óptimo, los controles quedan a la vista para poder volver
+    var de = document.getElementById('det-explorar');
+    if (de && !mismoDiseno(R.actual, R.optimo)) de.open = true;
     pintarResultado(true);
   }
   function pintarResultado(rapido) {
     var anim = window.Chart ? window.Chart.defaults.animation.duration : 0;
     if (rapido && window.Chart) window.Chart.defaults.animation.duration = 0;
-    pintarVeredicto(); pintarComparacion(); pintarFuentes(); pintarInyeccion(); pintarDia(); pintarBoleta(); pintarFlujo(); pintarMapa();
+    pintarVeredicto(); pintarComparacion();
+    (imprimiendo ? GRAFS : [grafRes]).forEach(pintarGrafico);
     if (window.Chart) window.Chart.defaults.animation.duration = anim;
   }
   function fraseBateria(a) {
@@ -2376,13 +2421,27 @@
     clearTimeout(temporizador.aviso);
     temporizador.aviso = setTimeout(function () { a.hidden = true; }, 6000);
   }
+  /** El reporte impreso lleva todos los gráficos y las secciones abiertas; después vuelve a como estaba */
+  function prepararImpresion(si) {
+    if (si === imprimiendo || !E.res || !document.getElementById('pg-' + grafRes)) return;
+    imprimiendo = si;
+    GRAFS.forEach(function (g) { var p = document.getElementById('pg-' + g); if (p) p.hidden = si ? false : g !== grafRes; });
+    ['det-comp', 'det-sup'].forEach(function (id) {
+      var d = document.getElementById(id);
+      if (!d) return;
+      if (si) { d.setAttribute('data-abierto', d.open ? '1' : '0'); d.open = true; } else d.open = d.getAttribute('data-abierto') === '1';
+    });
+    pintarResultado(true);
+    if (!si) GRAFS.forEach(function (g) { var id = 'g-' + g; if (g !== grafRes && graficos[id]) { graficos[id].destroy(); delete graficos[id]; } });
+  }
   function antesDeImprimir() {
+    prepararImpresion(true);
     Object.keys(graficos).forEach(function (k) {
       var g = graficos[k], ancho = g.canvas.closest('.completo') ? 640 : 300;
       g.resize(ancho, 150);
     });
   }
-  function despuesDeImprimir() { Object.keys(graficos).forEach(function (k) { graficos[k].resize(); }); }
+  function despuesDeImprimir() { prepararImpresion(false); Object.keys(graficos).forEach(function (k) { graficos[k].resize(); }); }
   function cambiarIdioma(l) {
     if (!TX[l] || l === E.idioma) return;
     E.idioma = l;

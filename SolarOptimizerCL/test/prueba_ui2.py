@@ -63,6 +63,7 @@ def resumen(pg, nombre):
     print('  titulo:', pg.inner_text('#res-titulo'))
     print('  sub:', pg.inner_text('#res-sub'))
     print('  cifras:', pg.inner_text('#res-cifras').replace('\n', ' | '))
+    pg.evaluate("document.getElementById('det-comp').open = true")  # la comparación es una sección que se abre
     filas = pg.eval_on_selector_all('#res-comparacion tr', 'rs => rs.map(r => Array.from(r.children).map(c => c.innerText.replace(/\\n/g, " ")).join(" ; "))')
     for f in filas: print('   ', f)
     nota = pg.inner_text('#res-alt-nota')
@@ -93,7 +94,8 @@ with sync_playwright() as p:
     print('  columnas:', pg.eval_on_selector_all('#res-comparacion thead th', 'hs => hs.map(h => h.innerText.replace(/\\n/g, " "))'))
     pg.click('#ex-volver'); pg.wait_for_timeout(700)
     print('  volver ->', pg.inner_text('#res-titulo'))
-    # clic en una celda del mapa
+    # clic en una celda del mapa (pestaña «Otros tamaños»)
+    pg.click('#pes-mapa'); pg.wait_for_timeout(300)
     celdas = pg.query_selector_all('#res-mapa button')
     celdas[len(celdas) // 2].click(); pg.wait_for_timeout(700)
     print('  celda ->', pg.inner_text('#res-titulo'))

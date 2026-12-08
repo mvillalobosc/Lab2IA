@@ -501,3 +501,53 @@ input[type="file"] { display: block; max-width: 100%; padding: .5rem; border: 1.
 .fuente-dir { margin: .35rem 0 0; font-size: .78rem; color: var(--ink-3); max-width: none; }
 .buscando { margin: 0; color: var(--ink-2); font-size: .9rem; }
 .resultados-dir .aviso { margin: 0; }
+
+/* ---------- resultado en una pantalla ----------
+   Arriba van el veredicto y las cifras; debajo, un gráfico a la vez, que se elige con las pestañas.
+   La comparación de alternativas, los supuestos y las fuentes son secciones que se abren.
+   El reporte impreso lleva todo: la app muestra los gráficos y abre las secciones antes de imprimir. */
+.pestanas { display: flex; gap: .15rem; overflow-x: auto; border-bottom: 1px solid var(--linea); margin: 0 0 1rem; scrollbar-width: thin; }
+.pestanas button { flex: none; appearance: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; padding: .55rem .95rem; min-height: 44px; cursor: pointer; color: var(--ink-2); white-space: nowrap; border-radius: var(--radio-ch) var(--radio-ch) 0 0; }
+/* la copia invisible en negrita reserva el ancho: al elegir una pestaña las demás no se mueven */
+.pestanas button::after { content: attr(data-txt); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+.pestanas button:hover { color: var(--ink); background: var(--linea-suave); }
+.pestanas button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--sol); }
+.pestanas button:focus-visible { outline-offset: -3px; }
+.rejilla-res { margin-bottom: 1.25rem; }
+details.plegable { padding: 0; margin-bottom: 1rem; }
+details.plegable > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .8rem; padding: .95rem 1.25rem; min-height: 44px; border-radius: var(--radio-gr); }
+details.plegable > summary::-webkit-details-marker { display: none; }
+details.plegable > summary::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: .2rem; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-2px) rotate(-45deg); transition: transform .2s; }
+details.plegable[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
+details.plegable > summary h3 { margin: 0; font-size: 1.05rem; }
+details.plegable > summary .nota { margin: 0; }
+details.plegable > summary:hover h3 { color: var(--turquesa-osc); }
+details.plegable > .contenido { padding: 0 1.25rem 1rem; }
+details.plegable h4 { margin: .9rem 0 .4rem; }
+details.plegable h4:first-child { margin-top: 0; }
+details.explorar-panel > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .3rem; font-weight: 700; }
+details.explorar-panel > summary::-webkit-details-marker { display: none; }
+details.explorar-panel > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: rotate(-45deg); transition: transform .2s; }
+details.explorar-panel[open] > summary::before { transform: rotate(45deg); }
+details.explorar-panel[open] { padding-bottom: .4rem; }
+@media screen {
+  .rejilla-res { grid-template-columns: minmax(0, 1fr); }
+  .panel-graf .grafico { height: 320px; }
+  .panel-graf .mapa-ejes { max-width: 760px; }
+}
+@media screen and (max-width: 640px) {
+  .panel-graf .grafico { height: 250px; }
+  .pestanas { margin-left: -1rem; margin-right: -1rem; padding: 0 1rem; }
+  details.plegable > summary { padding: .85rem 1rem; }
+  details.plegable > .contenido { padding: 0 1rem .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.plegable > summary::before, details.explorar-panel > summary::before { transition: none; }
+}
+@media print {
+  .pestanas { display: none !important; }
+  details.plegable { break-inside: avoid; margin-bottom: 4mm; }
+  details.plegable > summary { padding: 3mm 4mm 1mm; }
+  details.plegable > summary::before { display: none; }
+  details.plegable > .contenido { padding: 0 4mm 3mm; }
+}
