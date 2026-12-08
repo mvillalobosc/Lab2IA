@@ -4,8 +4,9 @@
 ##
 ## Uso (en el servidor):
 ##   Rscript grd_oncologia.R <carpeta_con_GRD_PUBLICO_20XX.txt> <carpeta_salida> [etapa]
-##   etapa = "preparacion" (sección 1), "modelos" (secciones 2 a 4), "shap" (sección 5)
-##   o "todo" (por defecto). Las etapas "modelos" y "shap" usan la cohorte que deja
+##   etapa = "preparacion" (sección 1), "comparacion" (solo la sección 1.5, que
+##   necesita la tabla de cortes de "preparacion"), "modelos" (secciones 2 a 4),
+##   "shap" (sección 5) o "todo" (por defecto). Las etapas "modelos" y "shap" usan la cohorte que deja
 ##   "preparacion" en <carpeta_salida>/modelos. Cada validación cruzada guarda un
 ##   punto de control en <carpeta_salida>/modelos; si la corrida se corta, al
 ##   relanzarla sigue desde el último punto guardado.
@@ -376,13 +377,84 @@ describir_cohorte <- function(coh) {
   invisible(NULL)
 }
 
+## -----------------------------------------------------------------------------
+## 1.5 Comparación con los egresos sin cáncer
+## -----------------------------------------------------------------------------
+## Se leen de nuevo los seis archivos completos y se aplican las mismas reglas de
+## validez que a la cohorte (tipo de alta, severidad, peso GRD y edad). Un egreso
+## es "con cáncer" si su diagnóstico principal está entre C00 y C97; el resto son
+## "sin cáncer". La comparación es descriptiva y no entra en los modelos.
+##   15_cancer_vs_sin_cancer.csv     egresos, edad, sexo femenino, ingreso de
+##       urgencia, mortalidad, severidad 3, peso GRD, consumo alto (peso sobre el
+##       segundo tercil de la cohorte oncológica de entrenamiento) y estadía, para
+##       todas las edades y solo para adultos (18 años o más).
+##   15_cancer_vs_sin_cancer_or.csv  odds ratio del egreso con cáncer frente al
+##       sin cáncer para muerte, severidad 3 y consumo alto, ajustado por grupo de
+##       edad quinquenal, sexo y previsión (las mismas covariables de Souza-Lima et
+##       al., Rev Med Chil 2026). El modelo se ajusta sobre los conteos agregados
+##       por celda de covariables, lo que da el mismo estimador que sobre los
+##       egresos individuales y cabe en memoria con 5,8 millones de filas.
+comparar_sin_cancer <- function() {
+  corte_alto <- fread(file.path(DIR_SALIDA, "tablas", "01_cortes_terciles_peso.csv"))[corte == "tercil_2", peso_grd]
+  partes <- list()
+  for (anio in ANIOS) {
+    ruta <- list.files(DIR_DATOS, pattern = sprintf("GRD.*%d.*\\.txt$", anio), full.names = TRUE)
+    log_msg("Comparación sin cáncer, leyendo", basename(ruta))
+    d <- leer_grd(ruta)$dt
+    alta <- normalizar(d$TIPOALTA)
+    sev <- suppressWarnings(as.integer(trimws(d$IR_29301_SEVERIDAD)))
+    peso <- suppressWarnings(as.numeric(gsub(",", ".", trimws(d$IR_29301_PESO), fixed = TRUE)))
+    f_ing <- parsear_fecha(d$FECHA_INGRESO)
+    edad <- as.numeric(f_ing - parsear_fecha(d$FECHA_NACIMIENTO)) / 365.25
+    estadia <- as.numeric(parsear_fecha(d$FECHAALTA) - f_ing)
+    sexo <- normalizar(d$SEXO)
+    x <- data.table(
+      ANIO = anio, CANCER = !is.na(categoria_cancer(d$DIAGNOSTICO1)),
+      ok = !is.na(alta) & !alta %in% c("NO IDENTIFICADA", "DESCONOCIDO") & sev %in% 0:3 &
+        !is.na(peso) & !is.na(edad) & edad >= 0 & edad <= 110,
+      MUERTE = alta == "FALLECIDO", SEV3 = sev == 3L, PESO = peso, ALTO = peso > corte_alto,
+      EDAD = edad, ESTADIA = estadia,
+      MUJER = sexo == "MUJER", URGENCIA = recodificar(d$TIPO_INGRESO, MAPA_INGRESO, DESC_INGRESO) == "EMERGENCY",
+      SEXO = fifelse(sexo == "HOMBRE", "MALE", fifelse(sexo == "MUJER", "FEMALE", "UNKNOWN")),
+      PREVISION = recodificar(d$PREVISION, MAPA_PREVISION, DESC_PREVISION))
+    partes[[as.character(anio)]] <- x[ok == TRUE][, ok := NULL]
+    rm(d, x); gc(verbose = FALSE)
+  }
+  x <- rbindlist(partes); rm(partes); gc(verbose = FALSE)
+  resumir <- function(z, poblacion) z[, .(
+    poblacion = poblacion, egresos = .N, edad_media = mean(EDAD), edad_de = sd(EDAD),
+    pct_mujer = 100 * mean(MUJER, na.rm = TRUE), pct_urgencia = 100 * mean(URGENCIA, na.rm = TRUE),
+    pct_muerte = 100 * mean(MUERTE), pct_severidad3 = 100 * mean(SEV3),
+    peso_grd_medio = mean(PESO), peso_grd_mediana = median(PESO), pct_consumo_alto = 100 * mean(ALTO),
+    estadia_mediana = median(ESTADIA[ESTADIA >= 0], na.rm = TRUE)),
+    by = .(grupo = fifelse(CANCER, "cancer", "sin_cancer"))]
+  guardar(rbind(resumir(x, "todas_las_edades"), resumir(x[EDAD >= 18], "adultos")), "15_cancer_vs_sin_cancer.csv")
+
+  ## Odds ratios ajustados sobre conteos agregados por celda
+  x[, GRUPO_EDAD := pmin(floor(EDAD / 5) * 5, 85)]
+  x[, GRUPO_EDAD := factor(GRUPO_EDAD)]
+  ors <- rbindlist(lapply(c(MUERTE = "MUERTE", SEV3 = "SEV3", ALTO = "ALTO"), function(y) {
+    a <- x[, .(si = sum(get(y)), no = sum(!get(y))), by = .(CANCER, GRUPO_EDAD, SEXO, PREVISION)]
+    a[, SEXO := relevel(factor(SEXO), ref = "MALE")]
+    a[, PREVISION := relevel(factor(PREVISION), ref = names(sort(table(rep(a$PREVISION, a$si + a$no)), decreasing = TRUE))[1])]
+    m <- glm(cbind(si, no) ~ CANCER + GRUPO_EDAD + SEXO + PREVISION, family = binomial, data = a)
+    b <- coef(summary(m))["CANCERTRUE", ]
+    data.table(desenlace = y, or_ajustado = exp(b[1]), ic95_inf = exp(b[1] - 1.96 * b[2]),
+               ic95_sup = exp(b[1] + 1.96 * b[2]), p_valor = b[4], celdas = nrow(a), egresos = sum(a$si + a$no))
+  }))
+  guardar(ors, "15_cancer_vs_sin_cancer_or.csv")
+  log_msg("Comparación con egresos sin cáncer:", nrow(x), "egresos válidos")
+  invisible(NULL)
+}
+
 if (ETAPA %in% c("preparacion", "todo")) {
   set.seed(SEMILLA)
   coh <- preparar_cohorte()
   describir_cohorte(coh)
   log_msg("Cohorte oncológica:", nrow(coh), "episodios")
 }
-if (ETAPA == "preparacion") quit(save = "no")
+if (ETAPA %in% c("preparacion", "todo", "comparacion")) comparar_sin_cancer()
+if (ETAPA %in% c("preparacion", "comparacion")) quit(save = "no")
 
 ## =============================================================================
 ## 2. MATRICES DE ATRIBUTOS Y CONTROL DE VARIABLES PROXY

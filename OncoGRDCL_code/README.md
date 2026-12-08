@@ -73,7 +73,7 @@ Desde la carpeta del proyecto:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `modelos` (secciones 2 a 4), `shap` (sección 5) o `todo` (por defecto). El script guarda puntos de control en `Resultados_R/modelos/` (por pliegue en Random Forest y XGBoost, por modelo final, por réplica bootstrap y por estrato), y si la corrida se corta, al relanzarla sigue desde el último punto guardado. Los `cv_*.rds` del repositorio resumen cada validación cruzada; con ellos, una corrida nueva se salta la validación cruzada y parte por los modelos finales.
+El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `comparacion` (solo la sección 1.5, después de `preparacion`), `modelos` (secciones 2 a 4), `shap` (sección 5) o `todo` (por defecto). El script guarda puntos de control en `Resultados_R/modelos/` (por pliegue en Random Forest y XGBoost, por modelo final, por réplica bootstrap y por estrato), y si la corrida se corta, al relanzarla sigue desde el último punto guardado. Los `cv_*.rds` del repositorio resumen cada validación cruzada; con ellos, una corrida nueva se salta la validación cruzada y parte por los modelos finales.
 
 Con 2 núcleos, la validación cruzada del Random Forest de mortalidad, que corrió de una vez, tardó 84 minutos; la de regresión logística, 1,8 minutos, y la de XGBoost, 4,4 minutos. Para hacer una prueba rápida de punta a punta, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` usa una submuestra de 4.000 episodios de entrenamiento y 1.500 de prueba.
 
@@ -291,6 +291,28 @@ El script describe cada grupo de cáncer (`14_descriptivo_por_cancer.csv`) y aju
 | C81_C96 | 31.067 | 47,7 | 7,1 | 49,8 | 58,6 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
 | C97 | 93 | 38,7 | 4,3 | 25,8 | 36,6 | -- | -- | -- |
 
+#### Comparación con los egresos sin cáncer
+
+La sección 1.5 del script vuelve a leer los seis archivos completos, aplica las mismas reglas de validez que a la cohorte y compara los egresos con diagnóstico principal C00-C97 con el resto (`15_cancer_vs_sin_cancer.csv`). El consumo alto usa el mismo corte de peso GRD de la cohorte oncológica de entrenamiento. Los odds ratios del egreso con cáncer se ajustan por grupo de edad quinquenal, sexo y previsión con una regresión logística sobre conteos agregados por celda (`15_cancer_vs_sin_cancer_or.csv`). Esta sección se puede correr sola con la etapa `comparacion`.
+
+| Indicador | Cáncer | Sin cáncer | Cáncer (adultos) | Sin cáncer (adultos) |
+|---|---|---|---|---|
+| Egresos | 272.086 | 5.536.175 | 258.373 | 4.558.421 |
+| Edad media | 59,3 | 43,9 | 62,0 | 52,0 |
+| Mujeres (%) | 56,3 | 58,9 | 56,9 | 62,1 |
+| Urgencia (%) | 33,9 | 52,1 | 33,9 | 48,5 |
+| Muerte (%) | 5,5 | 2,8 | 5,7 | 3,3 |
+| Severidad 3 (%) | 22,2 | 19,0 | 21,4 | 18,7 |
+| Peso GRD medio | 1,39 | 0,95 | 1,35 | 0,96 |
+| Consumo alto (%) | 33,6 | 16,2 | 32,8 | 17,0 |
+| Estadía mediana (días) | 4 | 3 | 4 | 3 |
+
+| Desenlace | OR ajustado | IC 95 % |
+|---|---|---|
+| Muerte | 1,35 | 1,33 a 1,38 |
+| Severidad 3 | 1,01 | 1,00 a 1,02 |
+| Consumo alto | 2,00 | 1,98 a 2,02 |
+
 #### Sensibilidad sin pandemia
 
 El modelo elegido, reentrenado sin 2020 ni 2021 y evaluado en 2024 (`13_sensibilidad_pandemia_metricas_*.csv`). La importancia SHAP de esa versión está en `13_sensibilidad_pandemia_shap_*.csv`.
@@ -382,7 +404,7 @@ From the project folder:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-The optional third argument runs a single stage: `preparacion` (section 1), `modelos` (sections 2 to 4), `shap` (section 5) or `todo` (default). The script saves checkpoints in `Resultados_R/modelos/` (per fold in the random forest and XGBoost, per final model, per bootstrap replicate and per stratum), and if a run stops, running it again continues from the last saved checkpoint. The `cv_*.rds` files in the repository summarise each cross-validation; with them, a new run skips the cross-validation and starts with the final models.
+The optional third argument runs a single stage: `preparacion` (section 1), `comparacion` (only section 1.5, after `preparacion`), `modelos` (sections 2 to 4), `shap` (section 5) or `todo` (default). The script saves checkpoints in `Resultados_R/modelos/` (per fold in the random forest and XGBoost, per final model, per bootstrap replicate and per stratum), and if a run stops, running it again continues from the last saved checkpoint. The `cv_*.rds` files in the repository summarise each cross-validation; with them, a new run skips the cross-validation and starts with the final models.
 
 With 2 cores, the random forest cross-validation for mortality, which ran without interruption, took 84 minutes; logistic regression took 1.8 minutes and XGBoost 4.4 minutes. For a quick end-to-end test, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` uses a subsample of 4,000 training and 1,500 test episodes.
 
@@ -599,6 +621,28 @@ The script describes each cancer group (`14_descriptivo_por_cancer.csv`) and fit
 | C76_C80 | 18,613 | 57.1 | 9.9 | 31.4 | 48.4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_WARD, AGE |
 | C81_C96 | 31,067 | 47.7 | 7.1 | 49.8 | 58.6 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
 | C97 | 93 | 38.7 | 4.3 | 25.8 | 36.6 | -- | -- | -- |
+
+#### Comparison with the discharges without cancer
+
+Section 1.5 of the script reads the six complete files again, applies the same validity rules as the cohort and compares the discharges with a main diagnosis C00-C97 with the rest (`15_cancer_vs_sin_cancer.csv`). High resource use uses the same DRG weight cut-off of the oncological training cohort. The odds ratios of a cancer discharge are adjusted for five-year age group, sex and insurance through a logistic regression on counts aggregated by cell (`15_cancer_vs_sin_cancer_or.csv`). This section can be run alone with the `comparacion` stage.
+
+| Indicator | Cancer | No cancer | Cancer (adults) | No cancer (adults) |
+|---|---|---|---|---|
+| Discharges | 272,086 | 5,536,175 | 258,373 | 4,558,421 |
+| Mean age | 59.3 | 43.9 | 62.0 | 52.0 |
+| Women (%) | 56.3 | 58.9 | 56.9 | 62.1 |
+| Emergency (%) | 33.9 | 52.1 | 33.9 | 48.5 |
+| Death (%) | 5.5 | 2.8 | 5.7 | 3.3 |
+| Severity 3 (%) | 22.2 | 19.0 | 21.4 | 18.7 |
+| Mean DRG weight | 1.39 | 0.95 | 1.35 | 0.96 |
+| High use (%) | 33.6 | 16.2 | 32.8 | 17.0 |
+| Median stay (days) | 4 | 3 | 4 | 3 |
+
+| Outcome | Adjusted OR | 95% CI |
+|---|---|---|
+| Death | 1.35 | 1.33 to 1.38 |
+| Severity 3 | 1.01 | 1.00 to 1.02 |
+| High resource use | 2.00 | 1.98 to 2.02 |
 
 #### Sensitivity without the pandemic years
 
