@@ -18,11 +18,8 @@
    ===================================================================== */
 
 const TIERS = [30,45,60];
-/* Los tiempos son ordinales (30 < 45 < 60), así que van en una sola tonalidad, de oscuro
-   (más cerca) a claro (más lejos). Rampa validada con validate_palette --ordinal de la
-   skill dataviz contra el fondo del mapa #E4EBEE: luminosidad monótona, saltos >= 0,06
-   y el tono más claro a 2,47:1. */
-const TIER_COLOR = {30:'#08524D',45:'#1F7F77',60:'#4FA39A'};
+/* validados para daltonismo (validate_palette): 45 y 60 se distinguen también con visión normal */
+const TIER_COLOR = {30:'#00A499',45:'#EAAA00',60:'#D35400'};
 const COLOR_FUERA = '#77838C';            // más de 60 minutos
 const ORS_URL = 'https://api.openrouteservice.org/v2/isochrones/driving-car';
 const CHILE_BOUNDS = [[-56.2,-76.8],[-17.4,-66.2]];

@@ -1,8 +1,8 @@
 /* =====================================================================
    Accesibilidad ACV Chile: estilos
    Letra Atkinson Hyperlegible Next (local, pensada para lectura fácil).
-   Colores de tiempo: una sola tonalidad verde azulada, de oscuro (30 min) a
-   claro (60 min), validada como rampa ordinal; más de 60 min va en gris.
+   Colores de tiempo validados para daltonismo: 30 min verde azulado,
+   45 min amarillo y 60 min naranja oscuro; más de 60 min va en gris.
    ===================================================================== */
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url('fonts/atkinson-next-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url('fonts/atkinson-next-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
@@ -16,7 +16,7 @@
   --acc-soft:#E3F4F2;
   --rojo:#C8102E;          /* establecimientos */
   --sim:#8C4799;           /* establecimiento simulado */
-  --t30:#08524D; --t45:#1F7F77; --t60:#4FA39A; --tfuera:#77838C;
+  --t30:#00A499; --t45:#EAAA00; --t60:#D35400; --tfuera:#77838C;
   --r-lg:14px; --r:10px; --r-sm:7px;
   --sombra:0 6px 24px rgba(31,42,51,.12);
   --panel-w:400px; --top-h:60px;
@@ -199,8 +199,7 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
 .leyenda h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;gap:8px;cursor:default}
 .ley-item{display:flex;align-items:center;gap:9px;font-size:13.5px;margin-top:5px}
 /* la muestra imita al mapa: relleno claro (el grupo de isócronas va con transparencia) y borde del color */
-/* la muestra imita el relleno real del mapa: el color al 42 % (opacidad de la capa) sobre el fondo del mapa */
-.ley-item .sw{width:16px;height:12px;border-radius:3px;flex:none;background:var(--c);background:color-mix(in srgb,var(--c) 42%,#E4EBEE);border:1.5px solid var(--c)}
+.ley-item .sw{width:16px;height:12px;border-radius:3px;flex:none;background:var(--c);background:color-mix(in srgb,var(--c) 45%,#fff);border:1.5px solid var(--c)}
 .ley-item .sw.fuera{background:#fff;border:1.5px solid #AEB9BF}
 .pinmini{flex:none}
 
@@ -229,7 +228,7 @@ input[type=text]:focus,select:focus{border-color:var(--acc);outline:none;box-sha
 .bp span{font-size:14px;color:var(--muted)}
 .bp .ic{width:34px;height:34px;border-radius:9px;background:var(--ink-2);display:grid;place-items:center}
 .bp .tiempos-mini{display:flex;gap:4px;margin-top:8px}
-.bp .tiempos-mini i{flex:1;height:9px;border-radius:3px;background:color-mix(in srgb,var(--c) 42%,#E4EBEE);border:1.5px solid var(--c)}
+.bp .tiempos-mini i{flex:1;height:9px;border-radius:3px;background:color-mix(in srgb,var(--c) 45%,#fff);border:1.5px solid var(--c)}
 .cta{width:100%;height:50px;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;font-weight:800}
 .cta:hover{background:#005F5A}
 .no-mostrar{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}

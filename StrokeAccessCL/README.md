@@ -158,9 +158,9 @@ Los botones **30 min**, **45 min** y **60 min** activan o desactivan las capas d
 
 | Tiempo | Color usado por la app | Uso principal |
 |---|---|---|
-| 30 minutos o menos | Verde azulado oscuro `#08524D` | Cobertura cercana. |
-| Entre 30 y 45 minutos | Verde azulado medio `#1F7F77` | Tiempo de referencia principal usado en el ranking de regiones. |
-| Entre 45 y 60 minutos | Verde azulado claro `#4FA39A` | Cobertura ampliada. |
+| 30 minutos o menos | Verde azulado `#00A499` | Cobertura cercana. |
+| Entre 30 y 45 minutos | Amarillo `#EAAA00` | Tiempo de referencia principal usado en el ranking de regiones. |
+| Entre 45 y 60 minutos | Naranjo oscuro `#D35400` | Cobertura ampliada. |
 | Más de 60 minutos | Sin color | Fuera de las tres coberturas. |
 
 Cada tiempo se dibuja en su propia capa, con 30 minutos arriba y 60 abajo, y la transparencia se aplica a la capa completa y no a cada polígono. Así cada lugar toma el color del menor tiempo que lo alcanza, como dice la leyenda, y la superposición de muchos hospitales no oscurece ni mezcla los colores. Si se apaga un tiempo, la leyenda se ajusta: sin 30 minutos, el amarillo pasa a ser «45 minutos o menos». Los tres colores pasaron la revisión para daltonismo (protanopía, deuteranopía y tritanopía) y el de 60 minutos es más oscuro que en la versión anterior para distinguirlo del de 45. Con un establecimiento destacado, sus isócronas se dibujan encima con borde oscuro y las demás se atenúan.
@@ -645,9 +645,9 @@ The **30 min**, **45 min** and **60 min** buttons enable or disable the isochron
 
 | Time | Colour used by the app | Main use |
 |---|---|---|
-| 30 minutes or less | Dark teal `#08524D` | Nearby coverage. |
-| Between 30 and 45 minutes | Mid teal `#1F7F77` | Main reference time used in the region ranking. |
-| Between 45 and 60 minutes | Light teal `#4FA39A` | Extended coverage. |
+| 30 minutes or less | Teal `#00A499` | Nearby coverage. |
+| Between 30 and 45 minutes | Yellow `#EAAA00` | Main reference time used in the region ranking. |
+| Between 45 and 60 minutes | Dark orange `#D35400` | Extended coverage. |
 | More than 60 minutes | No colour | Outside the three coverages. |
 
 Each time is drawn in its own layer, with 30 minutes on top and 60 at the bottom, and the transparency applies to the whole layer rather than to each polygon. Each place therefore takes the colour of the shortest time that reaches it, as the legend says, and the overlap of many hospitals neither darkens nor mixes the colours. When a time is switched off, the legend adapts: without 30 minutes, yellow becomes "45 minutes or less". The three colours passed the colour-blindness check (protanopia, deuteranopia and tritanopia), and the 60 minute colour is darker than in the previous version to tell it apart from the 45 minute one. When a facility is highlighted, its isochrones are drawn on top with a dark outline and the rest are dimmed.
@@ -1132,9 +1132,9 @@ Os botões **30 min**, **45 min** e **60 min** ativam ou desativam as camadas de
 
 | Tempo | Cor utilizada pela aplicação | Uso principal |
 |---|---|---|
-| 30 minutos ou menos | Verde-azulado escuro `#08524D` | Cobertura próxima. |
-| Entre 30 e 45 minutos | Verde-azulado médio `#1F7F77` | Principal tempo de referência utilizado no ranking de regiões. |
-| Entre 45 e 60 minutos | Verde-azulado claro `#4FA39A` | Cobertura ampliada. |
+| 30 minutos ou menos | Verde-azulado `#00A499` | Cobertura próxima. |
+| Entre 30 e 45 minutos | Amarelo `#EAAA00` | Principal tempo de referência utilizado no ranking de regiões. |
+| Entre 45 e 60 minutos | Laranja-escuro `#D35400` | Cobertura ampliada. |
 | Mais de 60 minutos | Sem cor | Fora das três coberturas. |
 
 Cada tempo é desenhado em sua própria camada, com 30 minutos em cima e 60 embaixo, e a transparência se aplica à camada inteira, não a cada polígono. Assim cada lugar recebe a cor do menor tempo que o alcança, como diz a legenda, e a sobreposição de muitos hospitais não escurece nem mistura as cores. Se um tempo for desligado, a legenda se ajusta: sem 30 minutos, o amarelo passa a ser “45 minutos ou menos”. As três cores passaram na verificação para daltonismo (protanopia, deuteranopia e tritanopia), e a de 60 minutos é mais escura que na versão anterior para distingui-la da de 45. Com um estabelecimento destacado, suas isócronas são desenhadas por cima com borda escura e as demais ficam atenuadas.
