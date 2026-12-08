@@ -18,6 +18,9 @@ VARS.forEach(v => ['var.', 'varc.', 'uni.', 'dic.'].forEach(p => usadas.add(p + 
 // glosario: las claves se arman con 'gl.' + término y 'gl.re.' + término (js/vistas.js, TERMINOS)
 ['dea', 'sfa', 'malm', 'front', 'vrs', 'crs', 'grd', 'silu', 'elas'].forEach(k => { usadas.add('gl.' + k); usadas.add('gl.re.' + k); });
 usadas.delete('gl.re.');
+// frases de grupo del análisis: 'an.g.' + clave del grupo (js/vistas.js, lineasAnalisis)
+['todos', '3', '2', '1', '0'].forEach(k => usadas.add('an.g.' + k));
+usadas.delete('an.g.');
 // falsos positivos del patrón (selectores o nombres de archivo)
 ['data.hospitales', 'lib.leaflet'].forEach(k => usadas.delete(k));
 const ignorar = k => k.includes('$') || /\.(js|css|png|html|csv)$/.test(k) || k.startsWith('img.') || k.startsWith('lib.');

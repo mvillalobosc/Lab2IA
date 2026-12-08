@@ -18,7 +18,7 @@ def png_liso(rgb, lado=256):
     trozo = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
     return b'\x89PNG\r\n\x1a\n' + trozo(b'IHDR', struct.pack('>IIBBBBB', lado, lado, 8, 2, 0, 0, 0)) + trozo(b'IDAT', zlib.compress(fila * lado)) + trozo(b'IEND', b'')
 MOSAICO = png_liso((236, 234, 228))
-PREF = 'app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda'
+PREF = 'an|app|tab|modelo|nota|var|varc|uni|dic|nivel|nivelc|grupo|frase|fmt|kpi|mapa|res|aviso|vacio|efi|col|ficha|razon|sfa|prod|cmp|det|reg|gr|dat|csv|gen|ayuda'
 CLAVE_RX = re.compile(r'\b(?:' + PREF + r')\.[a-zA-Z][a-zA-Z0-9.]*')
 MARCA_RX = re.compile(r'\{[a-z0-9]+\}|\{\w+\?')
 TABS = ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos', 'datos']
@@ -85,12 +85,19 @@ with sync_playwright() as p:
     ctx, pg = pagina(b)
     abrir(pg, 'es')
     kpi0 = pg.inner_text('#kpis')
-    # buscador de la cabecera: abre la ficha desde cualquier pestaña
+    # buscador de la cabecera: elige el hospital para todas las pestañas y se queda en la actual
     pg.fill('#buscarHosp', 'sotero'); pg.wait_for_timeout(250)
     opc = pg.inner_text('#listaHosp')
     pg.keyboard.press('Enter'); pg.wait_for_timeout(800)
-    check('Sótero' in opc and pg.evaluate('PE.E.tab') == 'eficiencia' and 'Sótero' in pg.evaluate('PE.nombre(PE.E.sel)'), f'el buscador de la cabecera abre la ficha del hospital ({opc[:60]!r})')
+    check('Sótero' in opc and pg.evaluate('PE.E.tab') == 'resumen' and 'Sótero' in pg.evaluate('PE.nombre(PE.E.sel)'), f'el buscador de la cabecera elige el hospital sin cambiar de pestaña ({opc[:60]!r})')
     check('Hospitalario' in pg.evaluate('PE.nombre(PE.E.sel)'), 'el nombre corregido dice «Hospitalario», no «Hosp.ario»')
+    for tb in ['resumen', 'eficiencia', 'productividad', 'comparar', 'determinantes', 'grupos']:
+        pg.click(f'.tab[data-tab="{tb}"]'); pg.wait_for_timeout(500)
+        an = pg.evaluate(f"(() => {{ const p = document.querySelector('#v-{tb} .panel.analisis'); return p ? [p.querySelector('h3').innerText, p.querySelectorAll('.texto-an p').length, p.querySelector('.texto-an').innerText] : null; }})()")
+        check(an is not None and 'Sótero' in an[0] and an[1] >= 1 and len(an[2]) > 60 and 'undefined' not in an[2] and 'NaN' not in an[2] and '{' not in an[2], f'{tb}: análisis en palabras del hospital elegido ({(an[2][:90] if an else None)!r})')
+    check(pg.evaluate("!document.getElementById('buscarEf') && !document.getElementById('cmpBuscar')"), 'no quedan buscadores secundarios: solo el de la cabecera')
+    pg.click('#v-grupos [data-sel="quitar"]'); pg.wait_for_timeout(400)
+    check(pg.evaluate("PE.E.sel") is None and pg.is_visible('#v-grupos .pista-sel'), '«Quitar selección» limpia el hospital y deja la pista para buscar')
     pg.click('.tab[data-tab="resumen"]'); pg.wait_for_timeout(500)
     # ayudas y detalle a pedido (frontend-design, Nielsen)
     check(pg.avanzado_cerrado, 'las opciones avanzadas del modelo parten plegadas')
@@ -114,11 +121,8 @@ with sync_playwright() as p:
     # ordenar por lugar
     pg.click('#tablaEf th button[data-col="lugar"]'); pg.wait_for_timeout(200)
     check(pg.get_attribute('#tablaEf th:has(button[data-col="lugar"])', 'aria-sort') in ('ascending', 'descending'), 'ordenar la tabla por lugar')
-    # buscar
-    pg.fill('#buscarEf', 'puerto montt'); pg.wait_for_timeout(200)
-    filas = pg.evaluate("document.querySelectorAll('#tablaEf tbody tr').length")
-    check(1 <= filas <= 3, f'buscador filtra la tabla ({filas} filas para "puerto montt")')
-    pg.fill('#buscarEf', '')
+    # clic en una fila también actualiza el análisis
+    check(nombre2 in pg.inner_text('.vista.activa .panel.analisis h3'), 'clic en una fila actualiza el análisis en palabras')
     # elegir un hospital con referentes y compararlos
     ident = pg.evaluate("(() => { const d = PE.dea(PE.E.anio); return d.ids.find(id => d.porId[id].pares.length >= 2); })()")
     pg.evaluate(f"PE.seleccionar('{ident}')"); pg.evaluate("PE.irA('eficiencia')"); pg.wait_for_timeout(300)
@@ -129,10 +133,11 @@ with sync_playwright() as p:
     check(pg.evaluate("document.querySelectorAll('.multiple svg').length") >= 6, 'gráficos pequeños por variable')
     pg.click('[data-quitar] >> nth=1'); pg.wait_for_timeout(300)
     check(pg.evaluate("PE.E.comparar.length") == n_cmp - 1, 'quitar un hospital de la comparación')
-    pg.fill('#cmpBuscar', 'valdivia'); pg.wait_for_timeout(250)
-    check(pg.is_visible('#cmpLista button'), 'sugerencias al buscar un hospital')
-    pg.keyboard.press('Enter'); pg.wait_for_timeout(350)
-    check(pg.evaluate("PE.E.comparar.length") == n_cmp, 'Enter agrega el hospital sugerido')
+    pg.fill('#buscarHosp', 'valdivia'); pg.wait_for_timeout(250)
+    check(pg.is_visible('#listaHosp button'), 'sugerencias al buscar un hospital en la cabecera')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(450)
+    check(pg.evaluate("PE.E.comparar.length") == n_cmp and pg.evaluate("PE.E.tab") == 'comparar', 'en Comparar, el buscador de la cabecera agrega el hospital')
+    check('Valdivia' in pg.inner_text('.vista.activa .panel.analisis h3') and 'comparados' in pg.inner_text('.vista.activa .panel.analisis'), 'Comparar explica dónde queda el hospital elegido frente a los demás')
     texto_limpio(pg, 'comparar tras cambios')
     # cambiar el modelo
     ir(pg, 'resumen')
@@ -230,6 +235,8 @@ with sync_playwright() as p:
     ctx, pg = pagina(b, 390, 844, True)
     abrir(pg, 'es')
     check(not pg.is_visible('#chkEnt'), 'en el teléfono el modelo parte plegado')
+    caja = pg.evaluate("(() => { const r = document.getElementById('buscarHosp').getBoundingClientRect(); return [r.width, r.bottom, document.querySelector('nav.pestanas').getBoundingClientRect().top]; })()")
+    check(pg.is_visible('#buscarHosp') and caja[0] > 300 and caja[1] <= caja[2], f'en el teléfono el buscador de hospitales se ve sobre las pestañas ({caja})')
     pg.click('#modeloTog'); pg.wait_for_timeout(200)
     check(pg.is_visible('#chkEnt') and pg.get_attribute('#modeloTog', 'aria-expanded') == 'true', 'el botón Modelo abre la barra')
     pg.screenshot(path=str(CAP / 'movil_modelo.png'))

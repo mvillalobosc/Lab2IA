@@ -271,7 +271,7 @@ vistas.resumen = function () {
   </div>`;
   html += avisosGrupos(d);
   const leyMapa = `<div class="leyenda" style="padding:10px 18px 14px;margin:0;align-items:center"><span class="escala">${t('mapa.ley100')}<span class="barra" style="background:linear-gradient(90deg,${PE.RAMPA.join(',')})"></span>${t('mapa.ley50')}</span><span><i style="background:#fff;border:1.5px dashed #8A949B"></i>${t('mapa.leySin')}</span><span>${t('mapa.leyTam')}</span></div>`;
-  html += `<div class="rejilla">
+  html += `<div class="rejilla">${htmlAnalisis('resumen')}
     ${panel('c5 r2 con-mapa', t('res.mapa'), t('res.mapaSub'), `<div id="lugarMapa" class="lugar-mapa"></div>${leyMapa}`)}
     ${panel('c7', t('res.dist'), t('res.distSub'), `<div class="panel-b"><div class="graf" id="gDist"></div>${leyendaNiveles(claveSeries())}</div>`)}
     ${panel('c7', E.orient === 'in' ? t('res.exceso') : t('res.falta'), E.orient === 'in' ? t('res.excesoSub') : t('res.faltaSub'), `<div class="panel-b"><div class="graf" id="gExceso"></div>${leyendaNiveles(claveSeries())}</div>`)}
@@ -359,8 +359,8 @@ vistas.eficiencia = function () {
   const s = PE.sfa(a);
   html += avisosGrupos(d);
   const salidas = E.sal.length > 1 ? `<label class="sr" for="selSfa">${t('efi.sfaSalida')}</label><select id="selSfa" style="width:auto;max-width:220px;height:36px">${E.sal.map(x => `<option value="${x}"${x === s.salida ? ' selected' : ''}>${esc(t('varc.' + x))}</option>`).join('')}</select>` : '';
-  html += `<div class="rejilla">
-    ${panel('c7', t('efi.tabla'), t('efi.tablaSub'), `<div class="herr"><label class="sr" for="buscarEf">${t('efi.buscar')}</label><input type="search" id="buscarEf" placeholder="${esc(t('efi.buscar'))}"><button type="button" class="btn" id="descEf"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('gen.descargar')}</button></div><div id="tablaEf"></div>`)}
+  html += `<div class="rejilla">${htmlAnalisis('eficiencia')}
+    ${panel('c7', t('efi.tabla'), t('efi.tablaSub'), `<div class="herr"><button type="button" class="btn" id="descEf"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${t('gen.descargar')}</button></div><div id="tablaEf"></div>`)}
     <section class="panel c5" id="ficha" aria-live="polite"></section>
     ${panel('c6', t('efi.comp'), '', `<div class="panel-b"><div class="graf" id="gDeaSfa"></div>${leyendaNiveles(claveSeries())}</div>`, salidas, 'pDeaSfa')}
     ${panel('c6', t('efi.sfa'), t('efi.sfaSub', { x: t('varc.' + s.salida) }), `<div class="panel-b" id="sfaTabla"></div>`)}
@@ -369,7 +369,7 @@ vistas.eficiencia = function () {
   const filas = filasEficiencia(a, d, s);
   const lugarTabla = $('#tablaEf');
   const def = {
-    clave: 'eficiencia', ordenPred: { col: 'dea', dir: 'asc' }, sel: E.sel, alClic: id => { E.sel = id; marcarFila(lugarTabla, id); fichaHospital(); mostrarFicha(); },
+    clave: 'eficiencia', ordenPred: { col: 'dea', dir: 'asc' }, sel: E.sel, alClic: id => { E.sel = id; marcarFila(lugarTabla, id); fichaHospital(); refrescarAnalisis('eficiencia'); mostrarFicha(); },
     filas,
     cols: [
       { id: 'nombre', etq: t('col.hospital'), valor: f => f.nombre, html: f => `<span class="nom">${esc(f.nombre)}<small>${esc(regionDe(f.id))}</small></span>` },
@@ -381,15 +381,8 @@ vistas.eficiencia = function () {
         html: f => (f.brecha == null ? '' : E.orient === 'in' ? PE.dinero(f.brecha, true) : '+' + pct(f.brecha, 1)) }
     ]
   };
-  const filtrar = () => {
-    const q = normal($('#buscarEf').value);
-    def.filas = q ? filas.filter(f => normal(f.nombre + ' ' + regionDe(f.id) + ' ' + (PE.modelo.hosp[f.id].alias || []).join(' ')).includes(q)) : filas;
-    tabla(lugarTabla, def);
-  };
-  $('#buscarEf').addEventListener('input', filtrar);
   tabla(lugarTabla, def);
   $('#descEf').addEventListener('click', () => exportarEficiencia(a, d, s));
-  if (!E.sel || !PE.modelo.val[E.sel] || !PE.modelo.val[E.sel][a]) E.sel = d.ids[0];
   fichaHospital();
   const selSfa = $('#selSfa');
   if (selSfa) selSfa.addEventListener('change', e => { E.sfaSalida = e.target.value; vistas.eficiencia(); });
@@ -445,6 +438,7 @@ function fichaHospital() {
     const lt = $('#tablaEf');
     if (lt) marcarFila(lt, E.sel);
     fichaHospital();
+    refrescarAnalisis('eficiencia');
     const fila = lt && $(`tr[data-id="${E.sel}"]`, lt);
     if (fila) fila.scrollIntoView({ block: 'nearest' });
   }));
@@ -500,7 +494,7 @@ function dibujarSfa(a, d, s, soloPuntos) {
     puntos: ids.map(id => ({ id, x: d.porId[id].puntaje, y: s.porId[id].te, color: colorGrupo(E.frontera === 'unica' ? 'todos' : d.porId[id].grupo), r: 5,
       nombre: PE.nombre(id), html: `<b>${esc(PE.nombre(id))}</b><div class="fila"><span>DEA</span><span>${pct(d.porId[id].puntaje, 1)}</span></div><div class="fila"><span>SFA</span><span>${pct(s.porId[id].te, 1)}</span></div>` })),
     xMin: 0, xMax: 1, yMin: 0, yMax: 1, diagonal: true, fmtX: v => fmtEf(v), fmtY: v => fmtEf(v), xEtq: t('efi.ejeDea'), yEtq: t('efi.ejeSfa'),
-    sel: E.sel, alClic: id => { E.sel = id; const lt = $('#tablaEf'); if (lt) marcarFila(lt, id); fichaHospital(); }, alto: 330, titulo: t('efi.comp')
+    sel: E.sel, alClic: id => { E.sel = id; const lt = $('#tablaEf'); if (lt) marcarFila(lt, id); fichaHospital(); refrescarAnalisis('eficiencia'); }, alto: 330, titulo: t('efi.comp')
   });
   if (soloPuntos) return;
   // tabla de estimaciones por grupo
@@ -559,7 +553,7 @@ vistas.productividad = function () {
   const grupos = m.grupos.filter(g => !g.excluido);
   const resumen = `<table class="metas"><thead><tr><th>${t('prod.grupo')}</th><th class="n">n</th><th class="n">${t('prod.m')}</th><th class="n">${t('prod.effch')}</th><th class="n">${t('prod.techch')}</th></tr></thead><tbody>${grupos.map(g => `<tr><td>${tagNivelClave(g.clave)}</td><td class="n">${g.nOk || 0}</td><td class="n">${g.m ? PE.pctCambio(g.m) : '–'}</td><td class="n">${g.effch ? PE.pctCambio(g.effch) : '–'}</td><td class="n">${g.techch ? PE.pctCambio(g.techch) : '–'}</td></tr>`).join('')}</tbody></table>
     <p class="nota">${t('prod.notaResumen')}</p>${grupos.filter(g => g.pocos).map(g => `<p class="nota">${t('aviso.pocos', { g: nombreGrupo(g.clave), n: g.n })}</p>`).join('')}`;
-  html += `<div class="rejilla">
+  html += `<div class="rejilla">${htmlAnalisis('productividad')}
     ${panel('c7 r2', t('prod.disp'), t('prod.dispSub'), `<div class="panel-b"><div class="graf" id="gMalm"></div>${leyendaNiveles(claveSeries())}</div>`, selBase)}
     ${panel('c5', t('prod.resumen', { a0, a1 }), t('prod.resumenSub'), `<div class="panel-b">${resumen}</div>`)}
     ${panel('c5', t('prod.cadena'), t('prod.cadenaSub'), `<div class="panel-b"><div class="graf" id="gCadena"></div>${leyendaNiveles(claveSeries())}<p class="nota">${t('prod.cadenaNota')}</p></div>`)}
@@ -626,6 +620,131 @@ vistas.productividad = function () {
 };
 function tagNivelClave(c) { return c === 'todos' ? `<span class="tag"><i style="background:#394049"></i>${t('grupo.todos')}</span>` : tagNivel(c); }
 
+/* ================================================================== ANÁLISIS DEL HOSPITAL ELEGIDO
+   El buscador de la cabecera fija E.sel para todas las pestañas. Cada pestaña abre con un
+   panel que explica en palabras simples qué dicen sus cifras sobre ese hospital. */
+const nomB = id => `<b>${esc(PE.nombre(id))}</b>`;
+const puntos = (a, b) => nf(Math.abs(a - b) * 100, 1);
+// minúscula al inicio salvo siglas (GRD, DEA): «días cama», pero «GRD × egresos»
+const minus = x => (x.length > 1 && x[1] === x[1].toLowerCase() ? x[0].toLowerCase() + x.slice(1) : x);
+const varMin = x => minus(t('varc.' + x));
+function lineasAnalisis(tab, id) {
+  const a = E.anio, L = [];
+  const d = PE.dea(a), o = d.porId[id];
+  if (tab === 'resumen' || tab === 'eficiencia') {
+    if (!o) return [t('an.noEval', { h: nomB(id), a })].concat(razonesSinEvaluar(id, a, d));
+    const g = t('an.g.' + o.grupo);
+    if (o.frontera) L.push(t('an.efi.frontera', { h: nomB(id), a, g }));
+    else {
+      const f = E.orient === 'in' ? 1 - o.puntaje : 1 / o.puntaje - 1;
+      L.push(f < 0.005 ? t('an.efi.casi', { h: nomB(id), a, v: pct(o.puntaje, 1) }) : t(E.orient === 'in' ? 'an.efi.lejosIn' : 'an.efi.lejosOut', { h: nomB(id), a, v: pct(o.puntaje, 1), f: pct(f, 1) }));
+    }
+    const info = d.grupos.find(q => q.clave === o.grupo);
+    if (info && info.mediana != null) {
+      const pos = o.puntaje > info.mediana + 0.0005 ? 'an.sobre' : o.puntaje < info.mediana - 0.0005 ? 'an.bajo' : 'an.en';
+      L.push(t('an.efi.lugar', { r: o.rango, n: o.nEval, g, m: pct(info.mediana, 1), pos: t(pos) }));
+    }
+    if (!o.frontera) {
+      const b = PE.brecha(o);
+      const cand = E.orient === 'in'
+        ? E.ent.map(x => { const q = b.porEntrada[x]; return { x, v: q.actual > 0 ? 1 - q.meta / q.actual : 0 }; })
+        : E.sal.map(x => { const q = b.porProducto[x]; return { x, v: q.actual > 0 ? q.meta / q.actual - 1 : 0 }; });
+      const mayor = cand.sort((p, q) => q.v - p.v)[0];
+      if (mayor && mayor.v > 0.005) L.push(t(E.orient === 'in' ? 'an.efi.brechaIn' : 'an.efi.brechaOut', { x: varMin(mayor.x), v: pct(mayor.v, 0) }) + (b.hayDinero && b.dinero > 0 ? ' ' + t('an.efi.dinero', { d: PE.dinero(b.dinero, true).replace(/\.$/, '') }) : ''));
+      if (o.pares.length) L.push(t('an.efi.pares', { p: o.pares.slice(0, 2).map(q => nomB(q.id)).join(t('an.y')) }));
+    }
+    const a0 = PE.anioAnterior(a), o0 = a0 != null ? PE.dea(a0).porId[id] : null;
+    if (o0) {
+      const dif = o.puntaje - o0.puntaje;
+      L.push(Math.abs(dif) < 0.005 ? t('an.efi.igual', { a0 }) : t('an.efi.cambio', { a0, dir: t(dif > 0 ? 'an.subio' : 'an.bajoV'), v: puntos(o.puntaje, o0.puntaje) }));
+    }
+    return L;
+  }
+  if (tab === 'productividad') {
+    const a1 = a, disp = PE.aniosConDatos().filter(x => x < a1);
+    if (!disp.length) return [t('prod.sinBaseTexto')];
+    const a0 = E.base != null && disp.includes(E.base) ? E.base : disp[disp.length - 1];
+    const m = PE.malmquist(a0, a1), q = m.porId[id];
+    if (!q) return [t('an.prod.no', { h: nomB(id), a0, a1 })];
+    L.push(t('an.prod.total', { h: nomB(id), a0, a1, m: PE.pctCambio(q.malmquist) }));
+    L.push(t('an.prod.partes', { e: PE.pctCambio(q.effch), dirE: t(q.effch >= 1 ? 'an.prod.acerco' : 'an.prod.alejo'), tc: PE.pctCambio(q.techch), dirT: t(q.techch >= 1 ? 'an.prod.avanzo' : 'an.prod.retrocedio') }));
+    L.push(t(Math.abs(Math.log(q.effch)) >= Math.abs(Math.log(q.techch)) ? 'an.prod.pesaE' : 'an.prod.pesaT'));
+    const gr = m.grupos.find(x => x.clave === q.grupo);
+    if (gr && gr.m) L.push(t('an.prod.grupo', { g: t('an.g.' + q.grupo), m: PE.pctCambio(gr.m), pos: t(q.malmquist > gr.m * 1.0005 ? 'an.mejor' : q.malmquist < gr.m / 1.0005 ? 'an.peor' : 'an.igualA') }));
+    return L;
+  }
+  if (tab === 'determinantes') {
+    const r = PE.regresion(a);
+    const i = r.ids ? r.ids.indexOf(id) : -1;
+    if (!r.coef || i < 0) return [t('an.det.no', { h: nomB(id), a })];
+    const esperado = r.X[i].reduce((s, x, j) => s + x * r.coef[j].coef, 0);
+    const obtenido = r.y[i];
+    L.push(t('an.det.esperado', { h: nomB(id), e: pct(esperado, 1), o: pct(obtenido, 1) }));
+    L.push(Math.abs(obtenido - esperado) < 0.01 ? t('an.det.comoEsperado') : t('an.det.dif', { v: puntos(obtenido, esperado), pos: t(obtenido > esperado ? 'an.sobre' : 'an.bajo') }));
+    const aportes = r.cols.map((c, j) => ({ c, k: r.coef[j + 1], v: r.X[i][j + 1] * r.coef[j + 1].coef })).filter(z => z.k.p < 0.05 && Math.abs(z.v) >= 0.005).sort((p, q) => Math.abs(q.v) - Math.abs(p.v));
+    if (aportes.length) L.push(t('an.det.factor', { x: minus(etqCol(aportes[0].c.id)), dir: t(aportes[0].v > 0 ? 'an.subeV' : 'an.bajaV'), v: nf(Math.abs(aportes[0].v) * 100, 1) }));
+    L.push(t('an.det.cautela'));
+    return L;
+  }
+  if (tab === 'grupos') {
+    const g = PE.agrupar(a);
+    const i = g.ids && g.etiq ? g.ids.indexOf(id) : -1;
+    if (i < 0) return [t('an.gr.no', { h: nomB(id), a })];
+    const c = g.etiq[i], miembros = g.ids.filter((x, j) => g.etiq[j] === c);
+    const niveles = [3, 2, 1, 0].map(n => ({ n, c: miembros.filter(x => nivelDe(x) === n).length })).sort((p, q) => q.c - p.c);
+    L.push(t('an.gr.grupo', { h: nomB(id), c: c + 1, n: miembros.length, nv: t('an.g.' + niveles[0].n) }));
+    const difs = g.vars.map(x => { const med = PE.mediana(miembros.map(y => PE.val(y, a, x)).filter(v => v != null)), v = PE.val(id, a, x); return { x, med, v, r: med > 0 && v > 0 ? v / med : null }; })
+      .filter(z => z.r != null && Math.abs(Math.log(z.r)) > 0.05).sort((p, q) => Math.abs(Math.log(q.r)) - Math.abs(Math.log(p.r))).slice(0, 2);
+    if (difs.length) L.push(t('an.gr.difs', { l: difs.map(z => t('an.gr.dif', { x: varMin(z.x), v: PE.valorVar(z.x, z.v, true), m: PE.valorVar(z.x, z.med, true) })).join(t('an.y')) }));
+    else L.push(t('an.gr.tipico'));
+    const efs = miembros.map(x => (d.porId[x] ? d.porId[x].puntaje : null)).filter(v => v != null);
+    if (o && efs.length > 2) { const m = PE.mediana(efs); L.push(t('an.gr.ef', { v: pct(o.puntaje, 1), m: pct(m, 1), pos: t(o.puntaje > m + 0.0005 ? 'an.sobre' : o.puntaje < m - 0.0005 ? 'an.bajo' : 'an.en') })); }
+    return L;
+  }
+  if (tab === 'comparar') {
+    if (!E.comparar.includes(id)) return [t('an.cmp.fuera', { h: nomB(id) })];
+    const otros = E.comparar.filter(x => x !== id);
+    if (!otros.length) return [t('an.cmp.solo', { h: nomB(id) })];
+    const conEf = E.comparar.map(x => ({ x, v: d.porId[x] ? d.porId[x].puntaje : null })).filter(z => z.v != null).sort((p, q) => q.v - p.v);
+    const r = conEf.findIndex(z => z.x === id);
+    if (r >= 0) L.push(t('an.cmp.lugar', { h: nomB(id), r: r + 1, n: conEf.length, a, v: pct(conEf[r].v, 1) }) + (r > 0 ? ' ' + t('an.cmp.mejor', { h: nomB(conEf[0].x), v: pct(conEf[0].v, 1) }) : ''));
+    else L.push(t('an.noEval', { h: nomB(id), a }));
+    const vars = E.ent.concat(E.sal);
+    const difs = vars.map(x => { const med = PE.mediana(otros.map(y => PE.val(y, a, x)).filter(v => v != null)), v = PE.val(id, a, x); return { x, med, v, r: med > 0 && v > 0 ? v / med : null }; })
+      .filter(z => z.r != null).sort((p, q) => Math.abs(Math.log(q.r)) - Math.abs(Math.log(p.r)));
+    if (difs.length && Math.abs(Math.log(difs[0].r)) > 0.05) L.push(t('an.cmp.dif', { x: varMin(difs[0].x), v: PE.valorVar(difs[0].x, difs[0].v, true), m: PE.valorVar(difs[0].x, difs[0].med, true) }));
+    return L;
+  }
+  return L;
+}
+function htmlAnalisis(tab) {
+  const id = E.sel;
+  if (!id || !PE.modelo.hosp[id]) return `<p class="pista-sel">${t('an.pista')}</p>`;
+  const h = PE.modelo.hosp[id];
+  const cuerpo = lineasAnalisis(tab, id).map(x => (x.startsWith('<p>') || x.startsWith('<ul>') ? x : `<p>${x}</p>`)).join('');
+  const sub = `${esc(t('nivel.' + PE.CLAVE_NIVEL[h.complejidad || 0]))}${regionDe(id) ? ', ' + esc(regionDe(id)) : ''}`;
+  const acciones = (tab === 'comparar' && !E.comparar.includes(id) ? `<button type="button" class="btn" data-sel="agregar">${t('an.cmp.agregar')}</button>` : '')
+    + `<button type="button" class="lnk" data-sel="quitar">${t('an.quitar')}</button>`;
+  return panel('c12 analisis', t('an.titulo', { h: esc(h.nombre) }), sub, `<div class="panel-b texto-an">${cuerpo}</div>`, acciones);
+}
+// en Eficiencia la selección cambia sin redibujar la vista entera: se reemplaza solo este panel
+function refrescarAnalisis(tab) {
+  const viejo = $(`#v-${tab} .panel.analisis, #v-${tab} .pista-sel`);
+  if (!viejo) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = htmlAnalisis(tab);
+  const nuevo = tmp.firstElementChild;
+  viejo.replaceWith(nuevo);
+  if (PE.marcarTerminos) PE.marcarTerminos(nuevo);
+}
+document.addEventListener('click', e => {
+  const q = e.target.closest && e.target.closest('[data-sel]');
+  if (!q) return;
+  if (q.dataset.sel === 'quitar') E.sel = null;
+  else if (!agregarComparar(E.sel)) return;
+  PE.dibujar();
+});
+
 /* ================================================================== COMPARAR */
 E.cmpColor = E.cmpColor || {};
 function compararCon(lista) {
@@ -653,8 +772,8 @@ vistas.comparar = function () {
   }
   const chips = E.comparar.map(id => `<span class="chip" style="--c:${PE.COLOR_GRUPO[E.cmpColor[id]]}"><span class="dot" style="opacity:1"></span>${esc(PE.nombre(id))}<button type="button" class="x" data-quitar="${esc(id)}" aria-label="${esc(t('cmp.quitar', { h: PE.nombre(id) }))}">×</button></span>`).join('');
   const vars = E.ent.concat(E.sal).concat(['indiceocupacional', 'promediodiasestadia', 'letalidad']).filter((x, i, arr) => arr.indexOf(x) === i);
-  v.innerHTML = `<p class="frase-modelo">${PE.resumenModelo()}</p><div class="rejilla">
-    ${panel('c12', t('cmp.titulo'), t('cmp.sub'), `<div class="panel-b"><div class="selec">${chips}<div class="sug"><label class="sr" for="cmpBuscar">${t('cmp.buscar')}</label><input type="search" id="cmpBuscar" placeholder="${esc(t('cmp.buscar'))}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cmpLista" aria-autocomplete="list"><div class="sug-lista" id="cmpLista" role="listbox" hidden></div></div>${E.comparar.length ? `<button type="button" class="lnk" id="cmpLimpiar">${t('cmp.limpiar')}</button>` : ''}</div></div>`)}
+  v.innerHTML = `<p class="frase-modelo">${PE.resumenModelo()}</p><div class="rejilla">${htmlAnalisis('comparar')}
+    ${panel('c12', t('cmp.titulo'), t('cmp.sub'), `<div class="panel-b"><div class="selec">${chips}${E.comparar.length ? `<button type="button" class="lnk" id="cmpLimpiar">${t('cmp.limpiar')}</button>` : ''}</div></div>`)}
     ${E.comparar.length ? panel('c12', t('cmp.ef'), t('cmp.efSub'), `<div class="panel-b"><div class="graf" id="gCmpEf"></div><div class="leyenda">${E.comparar.map(id => `<span><i style="background:${PE.COLOR_GRUPO[E.cmpColor[id]]}"></i>${esc(PE.nombre(id))}</span>`).join('')}</div></div>`) : ''}
     ${E.comparar.length ? panel('c12', t('cmp.vars'), t('cmp.varsSub'), `<div class="panel-b"><div class="multiples">${vars.map(x => `<div class="multiple"><h4>${t('varc.' + x)} <small>${t(D.MONETARIAS.includes(x) ? 'uni.mm' : 'uni.' + x)}</small></h4><div class="graf" data-var="${x}"></div></div>`).join('')}</div></div>`) : ''}
     ${E.comparar.length ? panel('c12', t('cmp.tabla', { a }), '', `<div class="tabla-env" style="margin-top:12px"><table class="tabla simple"><thead><tr><th>${t('ficha.var')}</th>${E.comparar.map(id => `<th class="n">${esc(PE.nombre(id))}</th>`).join('')}</tr></thead><tbody>
@@ -665,8 +784,7 @@ vistas.comparar = function () {
   </div>`;
   $$('[data-quitar]', v).forEach(b => b.addEventListener('click', () => { quitarComparar(b.dataset.quitar); vistas.comparar(); }));
   const limpiar = $('#cmpLimpiar');
-  if (limpiar) limpiar.addEventListener('click', () => { E.comparar = []; E.cmpColor = {}; E.sel = E.sel; vistas.comparar(); });
-  buscador($('#cmpBuscar'), $('#cmpLista'), id => { if (agregarComparar(id)) { vistas.comparar(); const b = $('#cmpBuscar'); if (b) b.focus(); } });
+  if (limpiar) limpiar.addEventListener('click', () => { E.comparar = []; E.cmpColor = {}; vistas.comparar(); });
   if (!E.comparar.length) return;
   const ser = id => ({ id, nombre: PE.nombre(id), color: PE.COLOR_GRUPO[E.cmpColor[id]] });
   G.lineas($('#gCmpEf'), {
@@ -730,7 +848,7 @@ vistas.determinantes = function () {
       <div><span class="lbl" style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px">${t('det.dep')}</span><div class="seg" id="segDep" style="max-width:420px"><button type="button" data-v="dea" aria-pressed="${E.detDep === 'dea'}">${t('det.depDea')}</button><button type="button" data-v="sfa" aria-pressed="${E.detDep === 'sfa'}">${t('det.depSfa', { x: t('varc.' + PE.salidaSFA()) })}</button></div></div>
       <div><span class="lbl" style="display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:6px">${t('det.vars')}</span><div class="chips" id="chipsReg">${opciones}</div>${E.frontera !== 'unica' && E.detVars.includes('nivel') ? `<p class="nota">${t('det.nivelNota')}</p>` : ''}</div>
     </div>`;
-  html += `<div class="rejilla">${panel('c12', t('det.titulo'), t('det.sub'), controles)}`;
+  html += `<div class="rejilla">${htmlAnalisis('determinantes')}${panel('c12', t('det.titulo'), t('det.sub'), controles)}`;
   let problema = null;
   if (r.sinVars) problema = t('det.sinVars');
   else if (r.pocos) problema = t('det.pocos', { n: r.n });
@@ -801,7 +919,7 @@ vistas.grupos = function () {
   const g = PE.agrupar(a);
   const opciones = D.VARS.map(x => `<button type="button" class="chip" data-gv="${x}" aria-pressed="${E.grVars.includes(x)}" style="--c:#00756F"><span class="dot"></span>${t('varc.' + x)}</button>`).join('');
   const selK = `<span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><label for="selK">${t('gr.k')}</label><select id="selK" style="width:auto;height:36px"><option value="">${esc(t('gr.kAuto', { k: g.kAuto || '–' }))}</option>${[2, 3, 4, 5].map(k => `<option value="${k}"${E.grK === k ? ' selected' : ''}>${k}</option>`).join('')}</select></span>`;
-  let html = `<p class="frase-modelo">${t('gr.frase', { a })}</p><div class="rejilla">${panel('c12', t('gr.titulo'), t('gr.sub'), `<div class="panel-b"><div class="chips" id="chipsGr">${opciones}</div><p class="nota">${t('gr.nota')}</p></div>`, selK)}`;
+  let html = `<p class="frase-modelo">${t('gr.frase', { a })}</p><div class="rejilla">${htmlAnalisis('grupos')}${panel('c12', t('gr.titulo'), t('gr.sub'), `<div class="panel-b"><div class="chips" id="chipsGr">${opciones}</div><p class="nota">${t('gr.nota')}</p></div>`, selK)}`;
   let problema = null;
   if (g.pocasVars) problema = t('gr.pocasVars');
   else if (g.pocos) problema = t('gr.pocos', { n: (g.ids || []).length, a });
@@ -983,7 +1101,11 @@ function marcarTerminos(raiz) {
   window.addEventListener('scroll', ocultar, true);
 })();
 PE.marcarTerminos = marcarTerminos;
-// buscador de la cabecera: desde cualquier pestaña abre la ficha del hospital elegido
-buscador($('#buscarHosp'), $('#listaHosp'), id => PE.verFicha(id), { todos: true });
+// buscador de la cabecera: fija el hospital elegido para todas las pestañas y se queda en la actual;
+// en Comparar además lo agrega a la comparación, y desde Datos lleva a Eficiencia
+buscador($('#buscarHosp'), $('#listaHosp'), id => {
+  if (E.tab === 'comparar') agregarComparar(id);
+  if (E.tab === 'datos') PE.verFicha(id); else PE.seleccionar(id);
+}, { todos: true });
 
 })();

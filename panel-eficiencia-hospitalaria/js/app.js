@@ -488,7 +488,7 @@ function irA(tab, foco) {
 PE.irA = irA;
 function verFicha(id) { E.sel = id; irA('eficiencia'); }
 function seleccionar(id) { E.sel = id; dibujar(); }
-PE.verFicha = verFicha; PE.seleccionar = seleccionar;
+PE.verFicha = verFicha; PE.seleccionar = seleccionar; PE.dibujar = () => dibujar();
 
 function dibujar() {
   const v = PE.vistas && PE.vistas[E.tab];
