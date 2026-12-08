@@ -269,6 +269,28 @@ La variable dominante supera el 30 % de la importancia en los tres desenlaces: `
 | Consumo | `CANCER_GROUP` = `C81_C96` | 24.687 | 6.380 | 0,504 | 0,711 | 0,1554 | ADMISSION_TYPE, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
 | Consumo | `CANCER_GROUP` = `C97` | 73 | 20 | sin submodelo | | | |
 
+#### Perfil de cada grupo de cáncer
+
+El script describe cada grupo de cáncer (`14_descriptivo_por_cancer.csv`) y ajusta, para los tres desenlaces, un submodelo dentro de cada grupo sin la variable `CANCER_GROUP` y con el mismo mínimo de episodios (`14_submodelos_por_cancer_*.csv`). La tabla muestra los porcentajes de cada desenlace y las dos variables con mayor importancia SHAP en cada submodelo; "--" indica un grupo sin submodelo.
+
+| Grupo de cáncer | Egresos | Urgencia (%) | Muerte (%) | Severidad 3 (%) | Consumo alto (%) | Top 2 muerte | Top 2 severidad | Top 2 consumo |
+|---|---|---|---|---|---|---|---|---|
+| C00_C14 | 3.719 | 23,4 | 5,4 | 19,5 | 33,9 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, AGE | AGE, ADMISSION_TYPE |
+| C15_C26 | 75.345 | 45,7 | 6,9 | 24,8 | 46,5 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
+| C30_C39 | 13.071 | 51,2 | 15,8 | 43,2 | 60,3 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE |
+| C40_C41 | 2.355 | 34,8 | 3,7 | 20,0 | 41,1 | ADMISSION_TYPE, AGE | AGE, ADMISSION_WARD | AGE, ADMISSION_WARD |
+| C43_C44 | 9.547 | 8,0 | 1,3 | 4,0 | 25,4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | AGE, REGION |
+| C45_C49 | 3.035 | 35,4 | 6,7 | 24,7 | 39,8 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | AGE, ADMISSION_TYPE |
+| C50 | 38.879 | 5,2 | 1,0 | 3,1 | 3,2 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | ADMISSION_WARD, AGE |
+| C51_C58 | 23.091 | 29,3 | 3,4 | 14,3 | 14,7 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | ADMISSION_WARD, AGE |
+| C60_C63 | 15.216 | 23,5 | 3,3 | 13,5 | 8,5 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | AGE, REGION |
+| C64_C68 | 20.295 | 24,3 | 3,2 | 16,0 | 25,4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | AGE, ADMISSION_WARD |
+| C69_C72 | 6.753 | 58,6 | 6,0 | 28,3 | 45,6 | ADMISSION_TYPE, AGE | ADMISSION_WARD, ADMISSION_TYPE | AGE, ADMISSION_WARD |
+| C73_C75 | 11.007 | 8,9 | 1,7 | 5,8 | 10,6 | ADMISSION_TYPE, AGE | AGE, ADMISSION_TYPE | AGE, ADMISSION_TYPE |
+| C76_C80 | 18.613 | 57,1 | 9,9 | 31,4 | 48,4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_WARD, AGE |
+| C81_C96 | 31.067 | 47,7 | 7,1 | 49,8 | 58,6 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
+| C97 | 93 | 38,7 | 4,3 | 25,8 | 36,6 | -- | -- | -- |
+
 #### Sensibilidad sin pandemia
 
 El modelo elegido, reentrenado sin 2020 ni 2021 y evaluado en 2024 (`13_sensibilidad_pandemia_metricas_*.csv`). La importancia SHAP de esa versión está en `13_sensibilidad_pandemia_shap_*.csv`.
@@ -555,6 +577,28 @@ The dominant variable holds more than 30% of the importance for the three outcom
 | Resource use | `CANCER_GROUP` = `C76_C80` | 14,718 | 3,895 | 0.360 | 0.587 | 0.2027 | ADMISSION_WARD, AGE, ADMISSION_TYPE, REGION, ADMISSION_SOURCE |
 | Resource use | `CANCER_GROUP` = `C81_C96` | 24,687 | 6,380 | 0.504 | 0.711 | 0.1554 | ADMISSION_TYPE, ADMISSION_WARD, AGE, ADMISSION_SOURCE, REGION |
 | Resource use | `CANCER_GROUP` = `C97` | 73 | 20 | no submodel | | | |
+
+#### Profile of each cancer group
+
+The script describes each cancer group (`14_descriptivo_por_cancer.csv`) and fits, for the three outcomes, one submodel within each group without the `CANCER_GROUP` variable and with the same minimum number of episodes (`14_submodelos_por_cancer_*.csv`). The table shows the percentage of each outcome and the two variables with the highest SHAP importance in each submodel; "--" marks a group without a submodel.
+
+| Cancer group | Discharges | Emergency (%) | Death (%) | Severity 3 (%) | High use (%) | Top 2 death | Top 2 severity | Top 2 resource use |
+|---|---|---|---|---|---|---|---|---|
+| C00_C14 | 3,719 | 23.4 | 5.4 | 19.5 | 33.9 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, AGE | AGE, ADMISSION_TYPE |
+| C15_C26 | 75,345 | 45.7 | 6.9 | 24.8 | 46.5 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
+| C30_C39 | 13,071 | 51.2 | 15.8 | 43.2 | 60.3 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE |
+| C40_C41 | 2,355 | 34.8 | 3.7 | 20.0 | 41.1 | ADMISSION_TYPE, AGE | AGE, ADMISSION_WARD | AGE, ADMISSION_WARD |
+| C43_C44 | 9,547 | 8.0 | 1.3 | 4.0 | 25.4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | AGE, REGION |
+| C45_C49 | 3,035 | 35.4 | 6.7 | 24.7 | 39.8 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | AGE, ADMISSION_TYPE |
+| C50 | 38,879 | 5.2 | 1.0 | 3.1 | 3.2 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | ADMISSION_WARD, AGE |
+| C51_C58 | 23,091 | 29.3 | 3.4 | 14.3 | 14.7 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, AGE | ADMISSION_WARD, AGE |
+| C60_C63 | 15,216 | 23.5 | 3.3 | 13.5 | 8.5 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | AGE, REGION |
+| C64_C68 | 20,295 | 24.3 | 3.2 | 16.0 | 25.4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | AGE, ADMISSION_WARD |
+| C69_C72 | 6,753 | 58.6 | 6.0 | 28.3 | 45.6 | ADMISSION_TYPE, AGE | ADMISSION_WARD, ADMISSION_TYPE | AGE, ADMISSION_WARD |
+| C73_C75 | 11,007 | 8.9 | 1.7 | 5.8 | 10.6 | ADMISSION_TYPE, AGE | AGE, ADMISSION_TYPE | AGE, ADMISSION_TYPE |
+| C76_C80 | 18,613 | 57.1 | 9.9 | 31.4 | 48.4 | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_WARD, AGE |
+| C81_C96 | 31,067 | 47.7 | 7.1 | 49.8 | 58.6 | ADMISSION_TYPE, AGE | ADMISSION_TYPE, ADMISSION_WARD | ADMISSION_TYPE, ADMISSION_WARD |
+| C97 | 93 | 38.7 | 4.3 | 25.8 | 36.6 | -- | -- | -- |
 
 #### Sensitivity without the pandemic years
 

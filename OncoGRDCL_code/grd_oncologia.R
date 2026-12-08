@@ -856,6 +856,50 @@ shap_xgb <- function(fit, Xs, K, clases = NULL, interacciones = FALSE) {
 }
 a_variables <- function(S, cols) S %*% G[cols, , drop = FALSE]   # suma de columnas one-hot por variable
 
+## Submodelos dentro de cada categoría de la variable v (o tercil de edad), sin v
+## como atributo y con la configuración elegida del modelo. Devuelve una fila por
+## estrato con sus métricas en 2024 y los cinco atributos de mayor importancia SHAP.
+## Cada estrato queda como punto de control en <salida>/modelos/<prefijo><desenlace>_<estrato>.rds
+submodelos_estrato <- function(nm, de, fila, arbol, cols, v, prefijo) {
+  K <- de$K; y_tr <- tr_dt[[de$col]]; y_te <- te_dt[[de$col]]
+  estr_tr <- if (v == "AGE") cut(tr_dt$AGE, quantile(tr_dt$AGE, 0:3 / 3), include.lowest = TRUE) else tr_dt[[v]]
+  estr_te <- if (v == "AGE") cut(te_dt$AGE, quantile(tr_dt$AGE, 0:3 / 3), include.lowest = TRUE) else te_dt[[v]]
+  rbindlist(lapply(sort(unique(as.character(estr_tr))), function(e) {
+    f_e <- ruta_modelo(prefijo, nm, "_", gsub("[^A-Za-z0-9]+", "_", e))
+    if (file.exists(f_e)) return(readRDS(f_e))
+    r <- (function() {
+    itr <- which(as.character(estr_tr) == e); ite <- which(as.character(estr_te) == e)
+    conteo <- tabulate(y_tr[itr] + 1L, K)
+    if (length(itr) < MIN_ESTRATO || min(conteo) < MIN_CLASE || length(ite) == 0) {
+      return(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
+                        min_clase_train = min(conteo), ajustado = FALSE,
+                        motivo = sprintf("menos de %d episodios o de %d por clase en entrenamiento, o sin episodios en 2024", MIN_ESTRATO, MIN_CLASE)))
+    }
+    cs <- cols[VAR_COL[cols] != v]
+    ## Umbral propio del estrato (mortalidad): se elige con un 20 % de pacientes
+    ## reservado dentro del estrato y luego el submodelo se reajusta con todo el estrato.
+    umb <- NA_real_
+    if (K == 2) {
+      ids <- unique(tr_dt$PATIENT_ID[itr]); set.seed(SEMILLA)
+      ih <- itr[tr_dt$PATIENT_ID[itr] %in% sample(ids, round(0.2 * length(ids)))]
+      ia <- setdiff(itr, ih)
+      umb <- if (length(unique(y_tr[ih])) == 2 && length(unique(y_tr[ia])) == 2)
+        umbral_optimo(y_tr[ih], estimar_prob(arbol, ajustar(arbol, fila, X_tr[ia, cs], y_tr[ia], K), X_tr[ih, cs], K)) else fila$umbral
+    }
+    ob <- ajustar(arbol, fila, X_tr[itr, cs], y_tr[itr], K)
+    P <- estimar_prob(arbol, ob, X_te[ite, cs], K)
+    m <- metricas(y_te[ite], P, K, umb)
+    ii <- ite[seq_len(min(1000, length(ite)))]
+    sv <- a_variables(shap_xgb(ob$fit, X_te[ii, cs], K, clases = de$foco)[[1]], cs)
+    top <- sort(colMeans(abs(sv[, setdiff(VARIABLES, v), drop = FALSE])), decreasing = TRUE)[1:5]
+    cbind(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
+                     min_clase_train = min(conteo), ajustado = TRUE, motivo = "", umbral_estrato = umb),
+          m, data.table(top5_shap = paste(names(top), collapse = ", ")))
+    })()
+    guardar_rds(r, f_e); log_msg("  estrato", nm, e); r
+  }), fill = TRUE)
+}
+
 if (ETAPA %in% c("shap", "todo")) {
   for (nm in names(DESENLACES)) {
     de <- DESENLACES[[nm]]; K <- de$K; foco <- as.character(de$foco)
@@ -956,46 +1000,17 @@ if (ETAPA %in% c("shap", "todo")) {
     ## Variable dominante (> 30 %): submodelos por categoría (o tercil de edad)
     dom <- imp[pct_foco > 100 * UMBRAL_DOMINANCIA, variable]
     if (length(dom)) {
-      v <- dom[1]; y_tr <- tr_dt[[de$col]]; y_te <- te_dt[[de$col]]
-      estr_tr <- if (v == "AGE") cut(tr_dt$AGE, quantile(tr_dt$AGE, 0:3 / 3), include.lowest = TRUE) else tr_dt[[v]]
-      estr_te <- if (v == "AGE") cut(te_dt$AGE, quantile(tr_dt$AGE, 0:3 / 3), include.lowest = TRUE) else te_dt[[v]]
-      fila <- fin$finales[[arbol]]$fila
-      sub <- rbindlist(lapply(sort(unique(as.character(estr_tr))), function(e) {
-        f_e <- ruta_modelo("estrato_", nm, "_", gsub("[^A-Za-z0-9]+", "_", e))
-        if (file.exists(f_e)) return(readRDS(f_e))
-        r <- (function() {
-        itr <- which(as.character(estr_tr) == e); ite <- which(as.character(estr_te) == e)
-        conteo <- tabulate(y_tr[itr] + 1L, K)
-        if (length(itr) < MIN_ESTRATO || min(conteo) < MIN_CLASE || length(ite) == 0) {
-          return(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
-                            min_clase_train = min(conteo), ajustado = FALSE,
-                            motivo = sprintf("menos de %d episodios o de %d por clase en entrenamiento, o sin episodios en 2024", MIN_ESTRATO, MIN_CLASE)))
-        }
-        cs <- cols[VAR_COL[cols] != v]
-        ## Umbral propio del estrato (mortalidad): se elige con un 20 % de pacientes
-        ## reservado dentro del estrato y luego el submodelo se reajusta con todo el estrato.
-        umb <- NA_real_
-        if (K == 2) {
-          ids <- unique(tr_dt$PATIENT_ID[itr]); set.seed(SEMILLA)
-          ih <- itr[tr_dt$PATIENT_ID[itr] %in% sample(ids, round(0.2 * length(ids)))]
-          ia <- setdiff(itr, ih)
-          umb <- if (length(unique(y_tr[ih])) == 2 && length(unique(y_tr[ia])) == 2)
-            umbral_optimo(y_tr[ih], estimar_prob(arbol, ajustar(arbol, fila, X_tr[ia, cs], y_tr[ia], K), X_tr[ih, cs], K)) else fila$umbral
-        }
-        ob <- ajustar(arbol, fila, X_tr[itr, cs], y_tr[itr], K)
-        P <- estimar_prob(arbol, ob, X_te[ite, cs], K)
-        m <- metricas(y_te[ite], P, K, umb)
-        ii <- ite[seq_len(min(1000, length(ite)))]
-        sv <- a_variables(shap_xgb(ob$fit, X_te[ii, cs], K, clases = de$foco)[[1]], cs)
-        top <- sort(colMeans(abs(sv[, setdiff(VARIABLES, v), drop = FALSE])), decreasing = TRUE)[1:5]
-        cbind(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
-                         min_clase_train = min(conteo), ajustado = TRUE, motivo = "", umbral_estrato = umb),
-              m, data.table(top5_shap = paste(names(top), collapse = ", ")))
-        })()
-        guardar_rds(r, f_e); log_msg("  estrato", nm, e); r
-      }), fill = TRUE)
+      sub <- submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, dom[1], "estrato_")
       guardar(sub, sprintf("12_submodelos_estratificados_%s.csv", nm))
     }
+
+    ## Caracterización de cada grupo de cáncer: un submodelo por grupo, sin el grupo
+    ## de cáncer como atributo, para los tres desenlaces. Cuando el grupo de cáncer ya
+    ## es la variable dominante del desenlace, se reutilizan esos submodelos.
+    f_cg <- sprintf("14_submodelos_por_cancer_%s.csv", nm)
+    cg <- if (length(dom) && dom[1] == "CANCER_GROUP") sub else
+      submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, "CANCER_GROUP", "cancer_")
+    guardar(cg, f_cg)
 
     ## Sensibilidad: entrenamiento sin 2020 y 2021 (pandemia), prueba en 2024
     if (!file.exists(file.path(DIR_SALIDA, "tablas", sprintf("13_sensibilidad_pandemia_shap_%s.csv", nm)))) {
@@ -1012,5 +1027,11 @@ if (ETAPA %in% c("shap", "todo")) {
     }
     rm(S, SV); gc(verbose = FALSE)
   }
+  ## Descripción de cada grupo de cáncer en la cohorte completa (2019-2024)
+  desc <- coh[, .(egresos = .N, egresos_train = sum(ANIO %in% ANIOS_TRAIN), egresos_test = sum(ANIO == ANIO_TEST),
+                  edad_media = mean(AGE), pct_urgencia = 100 * mean(ADMISSION_TYPE == "EMERGENCY"),
+                  pct_muerte = 100 * mean(MORTALIDAD == 1), pct_severidad3 = 100 * mean(SEVERIDAD == 3),
+                  pct_consumo_alto = 100 * mean(CONSUMO == 2)), by = CANCER_GROUP][order(-egresos)]
+  guardar(desc, "14_descriptivo_por_cancer.csv")
   log_msg("Pipeline terminado")
 }
