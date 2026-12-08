@@ -30,6 +30,7 @@ Este archivo registra los cambios relevantes de StrokeAccessRM. El formato sigue
 
 #### Corregido
 
+- La consulta de un punto leía el tiempo de la zona censal completa, que es un solo valor por zona. En zonas grandes de cerro, como una de Lo Barnechea, un punto del borde urbano a 20 o 30 minutos aparecía con más de 60. Ahora el tiempo se lee en el punto con las isócronas del estudio, y si la zona figura con otra banda la app lo dice.
 - Al cambiar de comuna varias veces seguidas (por ejemplo, con las flechas del teclado) el mapa podía quedar fuera de la comuna elegida.
 - Los textos de la interfaz ya no usan rayas largas ni flechas decorativas.
 
@@ -76,6 +77,7 @@ This file records the notable changes to StrokeAccessRM. The format follows [Kee
 
 #### Fixed
 
+- The point query read the time of the whole census zone, which is a single value per zone. In large hillside zones, such as one in Lo Barnechea, a point on the urban edge 20 or 30 minutes away appeared as more than 60. The time is now read at the point with the study isochrones, and the app says so when the zone has a different band.
 - Changing municipality several times in a row (for example, with the keyboard arrows) could leave the map outside the selected municipality.
 - Interface texts no longer use em dashes or decorative arrows.
 
