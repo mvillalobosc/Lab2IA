@@ -499,6 +499,9 @@ or_urgencia_muerte <- function() {
 ##       ingreso del egreso índice, grupo de cáncer, número de comorbilidades y
 ##       cada condición; mediana de días hasta el reingreso (dentro de 90 días) y
 ##       porcentaje de reingresos a 30 días que terminan con muerte hospitalaria.
+##   17_reingreso_curva.csv       porcentaje acumulado de egresos índice con reingreso
+##       por urgencia, día a día hasta los 90 días (global, por tipo de ingreso del
+##       egreso índice y por número de comorbilidades; egresos con 90 días de seguimiento).
 ##   17_reingreso_urgencia_or.csv odds ratios del reingreso por urgencia a 30 días
 ##       (regresión logística sin penalización) ajustados por grupo de edad, sexo,
 ##       tipo de ingreso del egreso índice, grupo de cáncer y cada condición. Los
