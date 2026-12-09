@@ -4,8 +4,8 @@
 ##
 ## Uso (en el servidor):
 ##   Rscript grd_oncologia.R <carpeta_con_GRD_PUBLICO_20XX.txt> <carpeta_salida> [etapa]
-##   etapa = "preparacion" (sección 1), "comparacion" (solo la sección 1.5, que
-##   necesita la tabla de cortes de "preparacion"), "modelos" (secciones 2 a 4),
+##   etapa = "preparacion" (sección 1), "comparacion" (solo las secciones 1.5 a
+##   1.7, que necesitan la cohorte y los cortes de "preparacion"), "reingreso" (solo la 1.7), "modelos" (secciones 2 a 4),
 ##   "shap" (sección 5) o "todo" (por defecto). Las etapas "modelos" y "shap" usan la cohorte que deja
 ##   "preparacion" en <carpeta_salida>/modelos. Cada validación cruzada guarda un
 ##   punto de control en <carpeta_salida>/modelos; si la corrida se corta, al
@@ -80,14 +80,14 @@ detectar_codificacion <- function(ruta) {
 ## Las filas con un número de campos distinto al de la cabecera (p. ej. la línea
 ## 120127 de 2022, con 130 campos) se descartan con awk y se cuentan, porque fread
 ## detiene la lectura en la primera fila mal formada y perdería el resto del año.
-leer_grd <- function(ruta) {
+leer_grd <- function(ruta, columnas = COLUMNAS) {
   enc <- detectar_codificacion(ruta)
   base <- if (enc == "UTF-8") sprintf("cat '%s'", ruta) else sprintf("iconv -f %s -t UTF-8 '%s'", enc, ruta)
   cmd_ok  <- paste(base, "| awk -F'|' 'NR==1{n=NF} NF==n'")
   cmd_mal <- paste(base, "| awk -F'|' 'NR==1{n=NF} NF!=n{m++} END{print m+0, NR-1}'")
   conteo <- as.numeric(strsplit(trimws(system(cmd_mal, intern = TRUE)), " ")[[1]])
   cabecera <- sub("^﻿", "", names(fread(cmd = cmd_ok, sep = "|", nrows = 0, quote = "")))
-  sel <- intersect(COLUMNAS, cabecera)
+  sel <- intersect(columnas, cabecera)
   dt <- fread(cmd = cmd_ok, sep = "|", quote = "", select = sel, colClasses = "character",
               encoding = "UTF-8", showProgress = FALSE)
   setnames(dt, sub("^﻿", "", names(dt)))
@@ -384,16 +384,19 @@ describir_cohorte <- function(coh) {
 ## validez que a la cohorte (tipo de alta, severidad, peso GRD y edad). Un egreso
 ## es "con cáncer" si su diagnóstico principal está entre C00 y C97; el resto son
 ## "sin cáncer". La comparación es descriptiva y no entra en los modelos.
+## El grupo de referencia son los egresos de adultos (18 años o más) sin cáncer y
+## sin diagnóstico principal obstétrico (O00-O99), porque los partos y la
+## pediatría no son comparables con la hospitalización oncológica de adultos.
 ##   15_cancer_vs_sin_cancer.csv     egresos, edad, sexo femenino, ingreso de
 ##       urgencia, mortalidad, severidad 3, peso GRD, consumo alto (peso sobre el
 ##       segundo tercil de la cohorte oncológica de entrenamiento) y estadía, para
-##       todas las edades y solo para adultos (18 años o más).
+##       todas las edades (solo como referencia) y para adultos no obstétricos.
 ##   15_cancer_vs_sin_cancer_or.csv  odds ratio del egreso con cáncer frente al
-##       sin cáncer para muerte, severidad 3 y consumo alto, ajustado por grupo de
-##       edad quinquenal, sexo y previsión (las mismas covariables de Souza-Lima et
-##       al., Rev Med Chil 2026). El modelo se ajusta sobre los conteos agregados
-##       por celda de covariables, lo que da el mismo estimador que sobre los
-##       egresos individuales y cabe en memoria con 5,8 millones de filas.
+##       sin cáncer en adultos no obstétricos, para muerte, severidad 3 y consumo
+##       alto, ajustado por grupo de edad quinquenal, sexo y previsión (las mismas
+##       covariables de Souza-Lima et al., Rev Med Chil 2026). El modelo se ajusta
+##       sobre los conteos agregados por celda de covariables, lo que da el mismo
+##       estimador que sobre los egresos individuales.
 comparar_sin_cancer <- function() {
   corte_alto <- fread(file.path(DIR_SALIDA, "tablas", "01_cortes_terciles_peso.csv"))[corte == "tercil_2", peso_grd]
   partes <- list()
@@ -408,8 +411,9 @@ comparar_sin_cancer <- function() {
     edad <- as.numeric(f_ing - parsear_fecha(d$FECHA_NACIMIENTO)) / 365.25
     estadia <- as.numeric(parsear_fecha(d$FECHAALTA) - f_ing)
     sexo <- normalizar(d$SEXO)
+    dx <- toupper(trimws(d$DIAGNOSTICO1))
     x <- data.table(
-      ANIO = anio, CANCER = !is.na(categoria_cancer(d$DIAGNOSTICO1)),
+      ANIO = anio, CANCER = !is.na(categoria_cancer(d$DIAGNOSTICO1)), OBSTETRICO = substr(dx, 1, 1) == "O",
       ok = !is.na(alta) & !alta %in% c("NO IDENTIFICADA", "DESCONOCIDO") & sev %in% 0:3 &
         !is.na(peso) & !is.na(edad) & edad >= 0 & edad <= 110,
       MUERTE = alta == "FALLECIDO", SEV3 = sev == 3L, PESO = peso, ALTO = peso > corte_alto,
@@ -428,13 +432,16 @@ comparar_sin_cancer <- function() {
     peso_grd_medio = mean(PESO), peso_grd_mediana = median(PESO), pct_consumo_alto = 100 * mean(ALTO),
     estadia_mediana = median(ESTADIA[ESTADIA >= 0], na.rm = TRUE)),
     by = .(grupo = fifelse(CANCER, "cancer", "sin_cancer"))]
-  guardar(rbind(resumir(x, "todas_las_edades"), resumir(x[EDAD >= 18], "adultos")), "15_cancer_vs_sin_cancer.csv")
+  adultos <- x[EDAD >= 18 & !OBSTETRICO]
+  guardar(rbind(resumir(x, "todas_las_edades"), resumir(adultos, "adultos_no_obstetricos")), "15_cancer_vs_sin_cancer.csv")
+  guardar(data.table(egresos_validos = nrow(x), menores_de_18 = x[EDAD < 18, .N],
+                     adultos_obstetricos = x[EDAD >= 18 & OBSTETRICO, .N], adultos_no_obstetricos = nrow(adultos)),
+          "15_cancer_vs_sin_cancer_flujo.csv")
 
-  ## Odds ratios ajustados sobre conteos agregados por celda
-  x[, GRUPO_EDAD := pmin(floor(EDAD / 5) * 5, 85)]
-  x[, GRUPO_EDAD := factor(GRUPO_EDAD)]
+  ## Odds ratios ajustados sobre conteos agregados por celda (adultos no obstétricos)
+  adultos[, GRUPO_EDAD := factor(pmin(floor(EDAD / 5) * 5, 85))]
   ors <- rbindlist(lapply(c(MUERTE = "MUERTE", SEV3 = "SEV3", ALTO = "ALTO"), function(y) {
-    a <- x[, .(si = sum(get(y)), no = sum(!get(y))), by = .(CANCER, GRUPO_EDAD, SEXO, PREVISION)]
+    a <- adultos[, .(si = sum(get(y)), no = sum(!get(y))), by = .(CANCER, GRUPO_EDAD, SEXO, PREVISION)]
     a[, SEXO := relevel(factor(SEXO), ref = "MALE")]
     a[, PREVISION := relevel(factor(PREVISION), ref = names(sort(table(rep(a$PREVISION, a$si + a$no)), decreasing = TRUE))[1])]
     m <- glm(cbind(si, no) ~ CANCER + GRUPO_EDAD + SEXO + PREVISION, family = binomial, data = a)
@@ -443,7 +450,142 @@ comparar_sin_cancer <- function() {
                ic95_sup = exp(b[1] + 1.96 * b[2]), p_valor = b[4], celdas = nrow(a), egresos = sum(a$si + a$no))
   }))
   guardar(ors, "15_cancer_vs_sin_cancer_or.csv")
-  log_msg("Comparación con egresos sin cáncer:", nrow(x), "egresos válidos")
+  log_msg("Comparación con egresos sin cáncer:", nrow(x), "egresos válidos;", nrow(adultos), "adultos no obstétricos")
+  invisible(NULL)
+}
+
+## -----------------------------------------------------------------------------
+## 1.6 Ingreso de urgencia y muerte hospitalaria: odds ratio sin penalización
+## -----------------------------------------------------------------------------
+## Regresión logística sin penalización sobre la cohorte oncológica completa, con
+## los once atributos del ingreso. Entrega el odds ratio del ingreso de urgencia
+## frente al electivo con su intervalo de confianza de Wald (16_or_urgencia_muerte.csv).
+## Los coeficientes de la regresión penalizada (tabla 06) están encogidos y no
+## tienen intervalo, por lo que no se usan para reportar este odds ratio.
+or_urgencia_muerte <- function() {
+  coh <- fread(file.path(DIR_SALIDA, "modelos", "cohorte_oncologica.csv"))
+  coh[, ADMISSION_TYPE := relevel(factor(ADMISSION_TYPE), ref = "ELECTIVE")]
+  m <- glm(MORTALIDAD ~ ADMISSION_TYPE + AGE + SEX + INDIGENOUS + FOREIGN + INSURANCE + REGION +
+             HEALTH_SERVICE_ZONE + ADMISSION_SOURCE + ADMISSION_WARD + CANCER_GROUP, family = binomial, data = coh)
+  b <- coef(summary(m)); b <- b[grepl("^ADMISSION_TYPE", rownames(b)), , drop = FALSE]
+  cruda <- coh[, .(egresos = .N, muertes = sum(MORTALIDAD), pct_muerte = 100 * mean(MORTALIDAD)), by = ADMISSION_TYPE]
+  out <- data.table(termino = sub("^ADMISSION_TYPE", "", rownames(b)), or_ajustado = exp(b[, 1]),
+                    ic95_inf = exp(b[, 1] - 1.96 * b[, 2]), ic95_sup = exp(b[, 1] + 1.96 * b[, 2]), p_valor = b[, 4])
+  guardar(merge(cruda, out, by.x = "ADMISSION_TYPE", by.y = "termino", all.x = TRUE), "16_or_urgencia_muerte.csv")
+  invisible(NULL)
+}
+
+## -----------------------------------------------------------------------------
+## 1.7 Reingreso por urgencia después de un egreso por cáncer (2022-2024)
+## -----------------------------------------------------------------------------
+## Desde 2022 los archivos usan el mismo identificador de paciente, así que se
+## puede seguir a cada paciente entre hospitalizaciones de 2022, 2023 y 2024.
+## Egreso índice: egreso con diagnóstico principal C00-C97, paciente vivo al alta,
+##   con identificador y fechas válidas. Un paciente aporta todos sus egresos.
+## Reingreso por urgencia: siguiente hospitalización del mismo paciente en
+##   cualquier hospital de los archivos y por cualquier diagnóstico, con tipo de
+##   ingreso de urgencia y fecha de ingreso entre 1 y 30 (o 90) días después del
+##   alta del egreso índice. Los ingresos del mismo día del alta no se cuentan,
+##   porque no se distinguen de un traslado.
+## Seguimiento: para el reingreso a 30 días se usan los egresos índice con alta
+##   hasta 30 días antes de la última fecha de ingreso de los archivos, y para 90
+##   días, hasta 90 días antes, de modo que todos tengan el seguimiento completo.
+## Comorbilidades: condiciones crónicas en los diagnósticos secundarios del
+##   egreso índice (diabetes E10-E14, hipertensión I10-I15, insuficiencia cardíaca
+##   I50, enfermedad renal crónica N18, EPOC J44, obesidad E66) y metástasis
+##   (C77-C79) como marcador de enfermedad avanzada.
+##   17_reingreso_flujo.csv       conteo de cada filtro
+##   17_reingreso_urgencia.csv    reingreso a 30 y 90 días, global y por tipo de
+##       ingreso del egreso índice, grupo de cáncer, número de comorbilidades y
+##       cada condición; mediana de días hasta el reingreso (dentro de 90 días) y
+##       porcentaje de reingresos a 30 días que terminan con muerte hospitalaria.
+##   17_reingreso_urgencia_or.csv odds ratios del reingreso por urgencia a 30 días
+##       (regresión logística sin penalización) ajustados por grupo de edad, sexo,
+##       tipo de ingreso del egreso índice, grupo de cáncer y cada condición. Los
+##       intervalos no corrigen por la repetición de pacientes.
+CONDICIONES <- list(DIABETES = "^E1[0-4]", HYPERTENSION = "^I1[0-5]", HEART_FAILURE = "^I50",
+                    CHRONIC_KIDNEY_DISEASE = "^N18", COPD = "^J44", OBESITY = "^E66", METASTASIS = "^C7[7-9]")
+reingreso_urgencia <- function() {
+  partes <- list()
+  for (anio in 2022:2024) {
+    ruta <- list.files(DIR_DATOS, pattern = sprintf("GRD.*%d.*\\.txt$", anio), full.names = TRUE)
+    log_msg("Reingreso, leyendo", basename(ruta))
+    d <- leer_grd(ruta, c(COLUMNAS, paste0("DIAGNOSTICO", 2:35)))$dt
+    sec <- intersect(paste0("DIAGNOSTICO", 2:35), names(d))
+    ## El identificador se llama CIP_ENCRIPTADO en 2022 y 2023 e ID_BENEFICIARIO en
+    ## 2024; son el mismo código (98 % de los identificadores comunes entre años
+    ## coincide en sexo y fecha de nacimiento).
+    id <- if ("CIP_ENCRIPTADO" %in% names(d)) d$CIP_ENCRIPTADO else d$ID_BENEFICIARIO
+    id <- normalizar(id); id <- sub("\\.0$", "", id)
+    sexo <- normalizar(d$SEXO)
+    x <- data.table(ID = id, SIN_ID = is.na(id) | id %in% c("SIN INFORMACION", "DESCONOCIDO", ""),
+                    F_ING = parsear_fecha(d$FECHA_INGRESO), F_ALTA = parsear_fecha(d$FECHAALTA),
+                    F_NAC = parsear_fecha(d$FECHA_NACIMIENTO),
+                    URGENCIA = recodificar(d$TIPO_INGRESO, MAPA_INGRESO, DESC_INGRESO) == "EMERGENCY",
+                    TIPO = recodificar(d$TIPO_INGRESO, MAPA_INGRESO, DESC_INGRESO),
+                    MUERTE = normalizar(d$TIPOALTA) == "FALLECIDO",
+                    CANCER_GROUP = categoria_cancer(d$DIAGNOSTICO1),
+                    SEXO = fifelse(sexo == "HOMBRE", "MALE", fifelse(sexo == "MUJER", "FEMALE", "UNKNOWN")))
+    S <- as.matrix(d[, ..sec]); S[is.na(S)] <- ""; S <- toupper(trimws(S))
+    for (cnd in names(CONDICIONES)) {
+      hit <- matrix(grepl(CONDICIONES[[cnd]], S), nrow = nrow(S))
+      set(x, j = cnd, value = rowSums(hit) > 0)
+    }
+    partes[[as.character(anio)]] <- x
+    rm(d, S, x); gc(verbose = FALSE)
+  }
+  x <- rbindlist(partes); rm(partes); gc(verbose = FALSE)
+  x[, MUERTE := !is.na(MUERTE) & MUERTE]
+  fin_datos <- max(x$F_ING, na.rm = TRUE)
+  n_cancer <- x[!is.na(CANCER_GROUP), .N]
+  val <- x[!SIN_ID & !is.na(F_ING) & !is.na(F_ALTA) & F_ALTA >= F_ING]
+  n_cancer_val <- val[!is.na(CANCER_GROUP), .N]
+
+  ## Siguiente ingreso de urgencia de cada paciente después de cada alta
+  setorder(val, ID, F_ING, F_ALTA)
+  urg <- val[URGENCIA == TRUE, .(MUERTE_REING = any(MUERTE)), by = .(ID, F_URG = F_ING)]
+  urg[, F_BUSCA := F_URG]; setkey(urg, ID, F_BUSCA)
+  idx <- val[!is.na(CANCER_GROUP) & !MUERTE]
+  idx[, F_BUSCA := F_ALTA + 1L]
+  sig <- urg[idx, on = .(ID, F_BUSCA), roll = -Inf, mult = "first"]        # primer ingreso de urgencia con fecha >= alta + 1
+  idx[, DIAS := as.numeric(sig$F_URG - F_ALTA)][, MUERTE_REING := sig$MUERTE_REING]
+  idx[, EDAD := as.numeric(F_ING - F_NAC) / 365.25]
+  idx <- idx[!is.na(EDAD) & EDAD >= 0 & EDAD <= 110]
+  idx[, N_COND := rowSums(.SD), .SDcols = setdiff(names(CONDICIONES), "METASTASIS")]
+  idx[, N_COND_G := fifelse(N_COND >= 2, "2+", as.character(N_COND))]
+  idx[, SEG30 := F_ALTA <= fin_datos - 30][, SEG90 := F_ALTA <= fin_datos - 90]
+  idx[, R30 := !is.na(DIAS) & DIAS <= 30][, R90 := !is.na(DIAS) & DIAS <= 90]
+
+  guardar(data.table(paso = c("egresos 2022-2024", "egresos con cáncer", "con identificador y fechas válidas",
+                              "paciente vivo al alta y edad válida (egresos índice)", "pacientes distintos",
+                              "con 30 días de seguimiento", "con 90 días de seguimiento"),
+                     n = c(nrow(x), n_cancer, n_cancer_val, nrow(idx), uniqueN(idx$ID), idx[SEG30 == TRUE, .N], idx[SEG90 == TRUE, .N]),
+                     ultima_fecha_ingreso = as.character(fin_datos)), "17_reingreso_flujo.csv")
+
+  res <- function(z, estrato, nivel) data.table(
+    estrato = estrato, nivel = nivel, indice_30 = z[SEG30 == TRUE, .N],
+    reingreso_30 = z[SEG30 == TRUE, sum(R30)], pct_reingreso_30 = 100 * z[SEG30 == TRUE, mean(R30)],
+    indice_90 = z[SEG90 == TRUE, .N], pct_reingreso_90 = 100 * z[SEG90 == TRUE, mean(R90)],
+    dias_mediana = z[SEG90 == TRUE & R90 == TRUE, median(DIAS)],
+    pct_muerte_en_reingreso_30 = 100 * z[SEG30 == TRUE & R30 == TRUE, mean(MUERTE_REING)])
+  por <- function(v, nombre) rbindlist(lapply(sort(unique(as.character(idx[[v]]))), function(l) res(idx[as.character(get(v)) == l], nombre, l)))
+  tab <- rbind(res(idx, "todos", "todos"), por("TIPO", "tipo_ingreso_indice"), por("CANCER_GROUP", "grupo_cancer"),
+               por("N_COND_G", "n_condiciones_cronicas"),
+               rbindlist(lapply(names(CONDICIONES), function(cnd) rbind(res(idx[get(cnd) == TRUE], cnd, "si"), res(idx[get(cnd) == FALSE], cnd, "no")))))
+  guardar(tab, "17_reingreso_urgencia.csv")
+
+  ## Odds ratios ajustados del reingreso por urgencia a 30 días
+  m_dt <- idx[SEG30 == TRUE & TIPO %in% c("ELECTIVE", "EMERGENCY")]
+  m_dt[, GRUPO_EDAD := factor(pmin(floor(EDAD / 10) * 10, 80))][, GRUPO_EDAD := relevel(GRUPO_EDAD, ref = "60")]
+  m_dt[, TIPO := relevel(factor(TIPO), ref = "ELECTIVE")][, SEXO := relevel(factor(SEXO), ref = "MALE")]
+  m_dt[, CANCER_GROUP := relevel(factor(CANCER_GROUP), ref = "C50")]
+  f <- as.formula(paste("R30 ~ TIPO + GRUPO_EDAD + SEXO + CANCER_GROUP +", paste(names(CONDICIONES), collapse = " + ")))
+  m <- glm(f, family = binomial, data = m_dt)
+  b <- coef(summary(m))
+  guardar(data.table(termino = rownames(b), or_ajustado = exp(b[, 1]), ic95_inf = exp(b[, 1] - 1.96 * b[, 2]),
+                     ic95_sup = exp(b[, 1] + 1.96 * b[, 2]), p_valor = b[, 4], n = nrow(m_dt))[termino != "(Intercept)"],
+          "17_reingreso_urgencia_or.csv")
+  log_msg("Reingreso por urgencia:", nrow(idx), "egresos índice")
   invisible(NULL)
 }
 
@@ -453,8 +595,9 @@ if (ETAPA %in% c("preparacion", "todo")) {
   describir_cohorte(coh)
   log_msg("Cohorte oncológica:", nrow(coh), "episodios")
 }
-if (ETAPA %in% c("preparacion", "todo", "comparacion")) comparar_sin_cancer()
-if (ETAPA %in% c("preparacion", "comparacion")) quit(save = "no")
+if (ETAPA %in% c("preparacion", "todo", "comparacion")) { comparar_sin_cancer(); or_urgencia_muerte() }
+if (ETAPA %in% c("preparacion", "todo", "comparacion", "reingreso")) reingreso_urgencia()
+if (ETAPA %in% c("preparacion", "comparacion", "reingreso")) quit(save = "no")
 
 ## =============================================================================
 ## 2. MATRICES DE ATRIBUTOS Y CONTROL DE VARIABLES PROXY
@@ -928,6 +1071,14 @@ shap_xgb <- function(fit, Xs, K, clases = NULL, interacciones = FALSE) {
 }
 a_variables <- function(S, cols) S %*% G[cols, , drop = FALSE]   # suma de columnas one-hot por variable
 
+## Importancia de cada variable en un modelo: media del valor absoluto SHAP,
+## promediada sobre todas las clases del desenlace (en mortalidad hay una sola).
+## Así la importancia describe el desenlace completo y no solo su clase más alta.
+importancia_shap <- function(fit, Xs, cs, K) {
+  SVk <- lapply(shap_xgb(fit, Xs, K), a_variables, cols = cs)
+  Reduce(`+`, lapply(SVk, function(m) colMeans(abs(m)))) / length(SVk)
+}
+
 ## Submodelos dentro de cada categoría de la variable v (o tercil de edad), sin v
 ## como atributo y con la configuración elegida del modelo. Devuelve una fila por
 ## estrato con sus métricas en 2024 y los cinco atributos de mayor importancia SHAP.
@@ -962,8 +1113,7 @@ submodelos_estrato <- function(nm, de, fila, arbol, cols, v, prefijo) {
     P <- estimar_prob(arbol, ob, X_te[ite, cs], K)
     m <- metricas(y_te[ite], P, K, umb)
     ii <- ite[seq_len(min(1000, length(ite)))]
-    sv <- a_variables(shap_xgb(ob$fit, X_te[ii, cs], K, clases = de$foco)[[1]], cs)
-    top <- sort(colMeans(abs(sv[, setdiff(VARIABLES, v), drop = FALSE])), decreasing = TRUE)[1:5]
+    top <- sort(importancia_shap(ob$fit, X_te[ii, cs], cs, K)[setdiff(VARIABLES, v)], decreasing = TRUE)[1:5]
     cbind(data.table(variable_dominante = v, estrato = e, n_train = length(itr), n_test = length(ite),
                      min_clase_train = min(conteo), ajustado = TRUE, motivo = "", umbral_estrato = umb),
           m, data.table(top5_shap = paste(names(top), collapse = ", ")))
@@ -972,12 +1122,17 @@ submodelos_estrato <- function(nm, de, fila, arbol, cols, v, prefijo) {
   }), fill = TRUE)
 }
 
+## Libera los modelos de la etapa anterior (los Random Forest ocupan varios GB) antes
+## de la explicabilidad, para que la etapa "todo" quepa en la memoria del servidor.
+suppressWarnings(rm(finales, eval_te, fin, cal, dd, ors)); gc(verbose = FALSE)
+
 if (ETAPA %in% c("shap", "todo")) {
   for (nm in names(DESENLACES)) {
     de <- DESENLACES[[nm]]; K <- de$K; foco <- as.character(de$foco)
     fin <- readRDS(ruta_modelo("final_", nm)); cols <- fin$cols
     arbol <- "XGB"
     obj <- fin$finales[[arbol]]$obj; fit <- obj$fit
+    fin$finales <- fin$finales[arbol]; gc(verbose = FALSE)   # solo se necesita el XGBoost
     log_msg("SHAP", nm, "con XGBoost; modelo elegido por validación cruzada:", fin$elegido)
 
     set.seed(SEMILLA)
@@ -986,16 +1141,19 @@ if (ETAPA %in% c("shap", "todo")) {
     SV <- lapply(S, a_variables, cols = cols)
 
     ## Importancia global: media del valor absoluto SHAP por variable original
-    imp <- data.table(variable = VARIABLES, importancia_foco = colMeans(abs(SV[[foco]])))
-    if (K > 2) imp[, importancia_todas_clases := Reduce(`+`, lapply(SV, function(m) colMeans(abs(m)))) / K]
-    imp[, pct_foco := 100 * importancia_foco / sum(importancia_foco)]
-    imp <- imp[order(-importancia_foco)][, rank := .I]
-    imp[, top5 := rank <= 5][, supera_5pct := pct_foco >= 5]
-    imp[, candidata_revision_experta := top5 & supera_5pct]
+    ## (promediada sobre todas las clases). La regla de selección se aplica a esa
+    ## importancia; la de la clase foco se guarda solo como referencia.
+    imp <- data.table(variable = VARIABLES,
+                      importancia = Reduce(`+`, lapply(SV, function(m) colMeans(abs(m)))) / length(SV),
+                      importancia_foco = colMeans(abs(SV[[foco]])))
+    imp[, pct := 100 * importancia / sum(importancia)][, pct_foco := 100 * importancia_foco / sum(importancia_foco)]
+    imp <- imp[order(-importancia)][, rank := .I]
+    imp[, top5 := rank <= 5][, supera_5pct := pct >= 5]
+    imp[, seleccionada := top5 & supera_5pct]
     imp[, `:=`(desenlace = nm, modelo = arbol, clase_foco = foco)]
     guardar(imp, sprintf("07_shap_importancia_%s.csv", nm))
 
-    g <- ggplot(imp[rank <= 10], aes(reorder(variable, pct_foco), pct_foco)) +
+    g <- ggplot(imp[rank <= 10], aes(reorder(variable, pct), pct)) +
       geom_col(fill = PASTEL[3], width = 0.7) + coord_flip() +
       labs(x = NULL, y = "Share of mean |SHAP| (%)", title = sprintf("%s (%s)", de$etiqueta, arbol)) +
       theme_minimal(base_size = 12)
@@ -1043,36 +1201,39 @@ if (ETAPA %in% c("shap", "todo")) {
     guardar(loc, sprintf("10_casos_locales_%s.csv", nm))
 
     ## Estabilidad: B_BOOT réplicas bootstrap del entrenamiento con la misma configuración
-    f_boot <- ruta_modelo("boot_", nm)
+    f_boot <- ruta_modelo("bootk_", nm)
     if (!file.exists(f_boot)) {
       fila <- fin$finales[[arbol]]$fila; y_tr <- tr_dt[[de$col]]
       i_b <- i_shap[seq_len(min(N_SHAP_BOOT, length(i_shap)))]
       boot <- rbindlist(lapply(seq_len(B_BOOT), function(b) {
-        f_b <- ruta_modelo("boot_", nm, "_replica", b)
+        f_b <- ruta_modelo("bootk_", nm, "_replica", b)
         if (file.exists(f_b)) return(readRDS(f_b))
         set.seed(SEMILLA + b); s <- sample.int(nrow(X_tr), replace = TRUE)
         ob <- ajustar(arbol, fila, X_tr[s, cols], y_tr[s], K)
-        sv <- a_variables(shap_xgb(ob$fit, X_te[i_b, cols], K, clases = de$foco)[[1]], cols)
         log_msg("  bootstrap", nm, b)
-        r <- data.table(replica = b, variable = VARIABLES, importancia = colMeans(abs(sv)))[order(-importancia)][, rank := .I]
+        r <- data.table(replica = b, variable = VARIABLES, importancia = importancia_shap(ob$fit, X_te[i_b, cols], cols, K))[order(-importancia)][, rank := .I]
         guardar_rds(r, f_b); r
       }))
       guardar_rds(boot, f_boot)
     }
     boot <- readRDS(f_boot)
-    est <- boot[, .(frecuencia_top10 = mean(rank <= 10), importancia_media = mean(importancia),
+    ## En cada réplica se aplica la misma regla de selección (entre las cinco
+    ## primeras y al menos 5 % de la importancia) y se cuenta en cuántas réplicas
+    ## queda seleccionada cada variable.
+    boot[, pct := 100 * importancia / sum(importancia), by = replica]
+    est <- boot[, .(replicas = .N, replicas_seleccionada = sum(rank <= 5 & pct >= 5),
+                    pct_min = min(pct), pct_max = max(pct), importancia_media = mean(importancia),
                     cv_importancia = sd(importancia) / mean(importancia)), by = variable]
-    est[, regla_robusta := frecuencia_top10 >= 0.90 & cv_importancia < 0.20]
-    guardar(merge(imp[, .(variable, rank, pct_foco)], est, by = "variable")[order(rank)], sprintf("11_estabilidad_bootstrap_%s.csv", nm))
+    guardar(merge(imp[, .(variable, rank, pct, seleccionada)], est, by = "variable")[order(rank)], sprintf("11_estabilidad_bootstrap_%s.csv", nm))
     g <- ggplot(boot[variable %in% imp[rank <= 10, variable]], aes(reorder(variable, importancia), importancia)) +
       geom_boxplot(fill = PASTEL[1], width = 0.6) + coord_flip() +
       labs(x = NULL, y = "Mean |SHAP| across bootstrap replicates", title = de$etiqueta) + theme_minimal(base_size = 12)
     guardar_fig(g, sprintf("fig06_bootstrap_stability_%s.png", tolower(nm)), 7, 5)
 
     ## Variable dominante (> 30 %): submodelos por categoría (o tercil de edad)
-    dom <- imp[pct_foco > 100 * UMBRAL_DOMINANCIA, variable]
+    dom <- imp[pct > 100 * UMBRAL_DOMINANCIA, variable]
     if (length(dom)) {
-      sub <- submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, dom[1], "estrato_")
+      sub <- submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, dom[1], "estratok_")
       guardar(sub, sprintf("12_submodelos_estratificados_%s.csv", nm))
     }
 
@@ -1081,7 +1242,7 @@ if (ETAPA %in% c("shap", "todo")) {
     ## es la variable dominante del desenlace, se reutilizan esos submodelos.
     f_cg <- sprintf("14_submodelos_por_cancer_%s.csv", nm)
     cg <- if (length(dom) && dom[1] == "CANCER_GROUP") sub else
-      submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, "CANCER_GROUP", "cancer_")
+      submodelos_estrato(nm, de, fin$finales[[arbol]]$fila, arbol, cols, "CANCER_GROUP", "cancerk_")
     guardar(cg, f_cg)
 
     ## Sensibilidad: entrenamiento sin 2020 y 2021 (pandemia), prueba en 2024
@@ -1090,9 +1251,9 @@ if (ETAPA %in% c("shap", "todo")) {
     fila <- fin$finales[[arbol]]$fila
     ob <- ajustar(arbol, fila, X_tr[i_np, cols], tr_dt[[de$col]][i_np], K)
     P <- estimar_prob(arbol, ob, X_te[, cols], K)
-    sv <- a_variables(shap_xgb(ob$fit, X_te[i_shap[seq_len(min(N_SHAP_BOOT, length(i_shap)))], cols], K, clases = de$foco)[[1]], cols)
-    imp_np <- data.table(variable = VARIABLES, importancia = colMeans(abs(sv)))[, pct_sin_pandemia := 100 * importancia / sum(importancia)]
-    sens <- merge(imp[, .(variable, pct_foco)], imp_np[, .(variable, pct_sin_pandemia)], by = "variable")[order(-pct_foco)]
+    imp_np <- data.table(variable = VARIABLES, importancia = importancia_shap(ob$fit, X_te[i_shap[seq_len(min(N_SHAP_BOOT, length(i_shap)))], cols], cols, K))[, pct_sin_pandemia := 100 * importancia / sum(importancia)][order(-importancia)][, rank_sin_pandemia := .I]
+    imp_np[, seleccionada_sin_pandemia := rank_sin_pandemia <= 5 & pct_sin_pandemia >= 5]
+    sens <- merge(imp[, .(variable, pct, seleccionada)], imp_np[, .(variable, pct_sin_pandemia, seleccionada_sin_pandemia)], by = "variable")[order(-pct)]
     guardar(cbind(data.table(desenlace = nm, modelo = arbol, n_train = length(i_np)),
                   metricas(te_dt[[de$col]], P, K, fila$umbral)), sprintf("13_sensibilidad_pandemia_metricas_%s.csv", nm))
     guardar(sens, sprintf("13_sensibilidad_pandemia_shap_%s.csv", nm))

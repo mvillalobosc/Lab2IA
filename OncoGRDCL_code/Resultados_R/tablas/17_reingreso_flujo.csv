@@ -1,0 +1,8 @@
+paso,n,ultima_fecha_ingreso
+egresos 2022-2024,3058239,2024-12-31
+egresos con cáncer,151722,2024-12-31
+con identificador y fechas válidas,151705,2024-12-31
+paciente vivo al alta y edad válida (egresos índice),143655,2024-12-31
+pacientes distintos,104132,2024-12-31
+con 30 días de seguimiento,139216,2024-12-31
+con 90 días de seguimiento,130771,2024-12-31
