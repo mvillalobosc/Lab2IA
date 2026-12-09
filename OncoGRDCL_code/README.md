@@ -368,6 +368,8 @@ Reingreso por tipo de ingreso del egreso índice, grupo de cáncer, número de c
 | METASTASIS | si | 19.670 | 11,5 | 18,9 | 23 | 22,7 |
 | METASTASIS | no | 119.546 | 7,8 | 13,9 | 25 | 10,1 |
 
+El porcentaje acumulado de egresos índice con reingreso por urgencia, día a día hasta los 90 días, está en `17_reingreso_curva.csv` (todos los egresos, por tipo de ingreso del egreso índice y por número de condiciones crónicas; solo egresos con 90 días de seguimiento).
+
 Odds ratios del reingreso por urgencia a 30 días, ajustados por grupo de edad, sexo, tipo de ingreso, grupo de cáncer y cada condición (`17_reingreso_urgencia_or.csv`, que trae también los de edad, sexo y grupo de cáncer). Los intervalos no corrigen por los pacientes con varios egresos índice.
 
 | Término | OR ajustado | IC 95 % |
@@ -766,6 +768,8 @@ Readmission by admission type of the index discharge, cancer group, number of ch
 | OBESITY | no | 126,835 | 8.3 | 14.6 | 25 | 12.9 |
 | METASTASIS | si | 19,670 | 11.5 | 18.9 | 23 | 22.7 |
 | METASTASIS | no | 119,546 | 7.8 | 13.9 | 25 | 10.1 |
+
+The cumulative percentage of index discharges with an emergency readmission, day by day up to 90 days, is in `17_reingreso_curva.csv` (all discharges, by admission type of the index discharge and by number of chronic conditions; only discharges with 90 days of follow-up).
 
 Odds ratios of 30-day emergency readmission, adjusted for age group, sex, admission type, cancer group and each condition (`17_reingreso_urgencia_or.csv`, which also holds those of age, sex and cancer group). The intervals do not account for patients with several index discharges.
 

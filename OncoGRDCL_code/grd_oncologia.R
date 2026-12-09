@@ -574,6 +574,19 @@ reingreso_urgencia <- function() {
                rbindlist(lapply(names(CONDICIONES), function(cnd) rbind(res(idx[get(cnd) == TRUE], cnd, "si"), res(idx[get(cnd) == FALSE], cnd, "no")))))
   guardar(tab, "17_reingreso_urgencia.csv")
 
+  ## Porcentaje acumulado de egresos índice con reingreso por urgencia, día a día
+  ## hasta los 90 días, entre los egresos con 90 días de seguimiento
+  curva <- function(z, estrato, nivel) {
+    z <- z[SEG90 == TRUE]
+    acum <- vapply(1:90, function(d) z[, sum(!is.na(DIAS) & DIAS <= d)], numeric(1))
+    data.table(estrato = estrato, nivel = nivel, dia = 1:90, indice_90 = nrow(z),
+               reingresos_acumulados = acum, pct_acumulado = 100 * acum / nrow(z))
+  }
+  guardar(rbind(curva(idx, "todos", "todos"),
+                rbindlist(lapply(c("ELECTIVE", "EMERGENCY"), function(l) curva(idx[TIPO == l], "tipo_ingreso_indice", l))),
+                rbindlist(lapply(c("0", "1", "2+"), function(l) curva(idx[N_COND_G == l], "n_condiciones_cronicas", l)))),
+          "17_reingreso_curva.csv")
+
   ## Odds ratios ajustados del reingreso por urgencia a 30 días
   m_dt <- idx[SEG30 == TRUE & TIPO %in% c("ELECTIVE", "EMERGENCY")]
   m_dt[, GRUPO_EDAD := factor(pmin(floor(EDAD / 10) * 10, 80))][, GRUPO_EDAD := relevel(GRUPO_EDAD, ref = "60")]
