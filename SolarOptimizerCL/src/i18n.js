@@ -77,7 +77,7 @@ window.TEXTOS = {
     sin_tarifa: 'No tenemos el pliego tarifario de esta comuna. Cargamos como referencia los precios de {dist} en {x}; en el paso Tarifa puedes cambiarlos por los de tu boleta.',
     clima_aprox: 'Esta comuna no tiene un dato propio de radiación; usamos el de {x}, la comuna cercana de clima más parecido.',
     v1_titulo: 'Sol disponible en {x}',
-    v1_nota: 'Radiación global horizontal promedio de cada mes, en kWh/m² al día (NASA POWER, 2001–2025).',
+    v1_nota: 'Radiación global horizontal promedio de cada mes, en kWh/m² al día, calculada de los datos horarios de NASA POWER de 2025.',
     dato_radiacion: 'kWh/m² al año sobre horizontal',
     dato_temp: 'temperatura media anual',
     dato_rend: 'kWh al año por cada kWp instalado',
@@ -219,8 +219,6 @@ window.TEXTOS = {
     eta_label: 'Eficiencia de carga y descarga',
     perdidas_label: 'Pérdidas del sistema solar',
     perdidas_ayuda: 'Cables, inversor, suciedad y diferencias entre módulos.',
-    var_label: 'Simular días nublados y despejados',
-    var_ayuda: 'Reparte la radiación de cada mes en días distintos entre sí, como en la realidad.',
     usd_label: 'Dólar usado para los costos',
     emision_label: 'Factor de emisión de la red',
     v4_titulo: 'Lo que cabe en tu caso',
@@ -311,7 +309,7 @@ window.TEXTOS = {
     sup_eco: 'Evaluación a {anios} años con tasa real de {tasa}; alza real de tarifas {esc}; degradación {deg} al año.',
     sup_rem: 'Saldo a favor anual no descontado: {x}.',
     sup_punta: 'Horas de punta: {x}.',
-    pie: 'Tarifas vigentes desde el 1 de noviembre de 2026. Radiación NASA POWER 2001-2025. Solo el mapa y la búsqueda de direcciones usan internet; tus datos de consumo y tarifa no salen de tu computador.',
+    pie: 'Tarifas vigentes desde el 1 de noviembre de 2026. Radiación horaria NASA POWER 2025. Solo el mapa y la búsqueda de direcciones usan internet; tus datos de consumo y tarifa no salen de tu computador.',
     millones: 'millones',
     no_aplica: 'no aplica',
     alt_no_fv: 'En este caso los paneles solos no recuperan su costo.',
@@ -421,7 +419,7 @@ window.TEXTOS = {
 <h2>Cómo calcula esta app</h2>
 <p>La app simula un año completo, hora a hora, de tu empresa con y sin el sistema. Compara las dos boletas y evalúa la inversión durante su vida útil. Repite el cálculo para cientos de combinaciones de paneles y baterías y te muestra la de mayor valor actual neto.</p>
 <h3>Sol y generación</h3>
-<p>La radiación y la temperatura mensual de cada comuna vienen de la climatología NASA POWER 2001–2025. La radiación de cada día se reparte en horas con el modelo de Collares-Pereira y Rabl, se separa en directa y difusa con la correlación de Erbs y se lleva al plano de los paneles con el modelo HDKR (Duffie y Beckman). La generación descuenta la temperatura de las celdas y las pérdidas del sistema.</p>
+<p>La radiación global y difusa y la temperatura de cada comuna son datos horarios reales de NASA POWER para todo 2025, sin datos generados. La radiación de cada hora se lleva al plano de los paneles con el modelo HDKR (Duffie y Beckman). La generación descuenta la temperatura de las celdas y las pérdidas del sistema.</p>
 <h3>Ubicación y superficie</h3>
 <p>En el modo avanzado, cuando buscas la dirección o marcas tu empresa en el mapa, la app busca la comuna que contiene ese punto en los límites comunales de la Biblioteca del Congreso Nacional y usa sus coordenadas para la posición del sol; la radiación y la temperatura siguen siendo las de la comuna. La superficie de cada figura se calcula sobre el elipsoide WGS84, el modelo de la Tierra que usa el GPS, así que no depende de la proyección del mapa. Cada kWp ocupa la superficie por kWp que indiques en el paso 4 (6 m² por omisión, con pasillos).</p>
 <h3>Consumo</h3>
@@ -442,7 +440,7 @@ window.TEXTOS = {
 <li>Las imágenes satelitales pueden tener algunos años. Revisa que el techo que dibujas siga igual.</li>
 </ul>`,
     fuentes_html: `
-<li>NASA POWER, climatología 2001–2025 (radiación ALLSKY_SFC_SW_DWN y temperatura T2M), compilada por comuna por el proyecto energia-chile.</li>
+<li>NASA POWER, datos horarios de 2025 en las coordenadas de cada comuna (radiación global ALLSKY_SFC_SW_DWN, radiación difusa ALLSKY_SFC_SW_DIFF y temperatura T2M).</li>
 <li>Pliegos tarifarios vigentes desde el 1 de noviembre de 2026 de cada distribuidora: cargo fijo y cargos de energía de todas (lectura estructurada del proyecto energia-chile), y cargos de potencia e inyección en baja tensión de Enel y CGE. Los cargos que faltan se estiman con distribuidoras de la misma zona y la app los marca como estimados.</li>
 <li>Decreto 5T de 2024 del Ministerio de Energía: fórmulas tarifarias de distribución.</li>
 <li>Decreto 4T de 2026 y decretos 8T y 10T: horas de punta del Sistema Eléctrico Nacional y de los sistemas medianos.</li>
@@ -533,7 +531,7 @@ window.TEXTOS = {
     sin_tarifa: 'We do not have the tariff schedule for this municipality. We load {dist} prices in {x} as a reference; in the Tariff step you can replace them with the prices on your bill.',
     clima_aprox: 'This municipality has no solar data of its own; we use {x}, the nearby municipality with the most similar climate.',
     v1_titulo: 'Solar resource in {x}',
-    v1_nota: 'Average global horizontal irradiation for each month, in kWh/m² per day (NASA POWER, 2001–2025).',
+    v1_nota: 'Average global horizontal irradiation for each month, in kWh/m² per day, computed from the NASA POWER hourly data for 2025.',
     dato_radiacion: 'kWh/m² per year on a horizontal surface',
     dato_temp: 'mean annual temperature',
     dato_rend: 'kWh per year for each installed kWp',
@@ -672,8 +670,6 @@ window.TEXTOS = {
     eta_label: 'Round-trip efficiency',
     perdidas_label: 'Solar system losses',
     perdidas_ayuda: 'Cables, inverter, soiling and module mismatch.',
-    var_label: 'Simulate cloudy and clear days',
-    var_ayuda: 'Spreads each month’s irradiation over days that differ from each other, as in reality.',
     usd_label: 'Dollar rate used for costs',
     emision_label: 'Grid emission factor',
     v4_titulo: 'What fits in your case',
@@ -763,7 +759,7 @@ window.TEXTOS = {
     sup_eco: '{anios}-year evaluation at a {tasa} real rate; real tariff increase {esc}; degradation {deg} per year.',
     sup_rem: 'Unused annual credit: {x}.',
     sup_punta: 'Peak hours: {x}.',
-    pie: 'Tariffs in force since 1 November 2026. NASA POWER irradiation 2001-2025. Only the map and the address search use the internet; your consumption and tariff data never leave your computer.',
+    pie: 'Tariffs in force since 1 November 2026. NASA POWER hourly irradiation 2025. Only the map and the address search use the internet; your consumption and tariff data never leave your computer.',
     millones: 'million',
     no_aplica: 'n/a',
     alt_no_fv: 'In this case panels alone do not recover their cost.',
@@ -873,7 +869,7 @@ window.TEXTOS = {
 <h2>How this app calculates</h2>
 <p>The app simulates a full year of your business, hour by hour, with and without the system. It compares both bills and evaluates the investment over its lifetime. It repeats the calculation for hundreds of panel and battery combinations and shows the one with the highest net present value.</p>
 <h3>Sun and generation</h3>
-<p>Monthly irradiation and temperature for each municipality come from the NASA POWER 2001–2025 climatology. Each day’s irradiation is split into hours with the Collares-Pereira and Rabl model, separated into beam and diffuse with the Erbs correlation and transposed to the panel plane with the HDKR model (Duffie and Beckman). Generation accounts for cell temperature and system losses.</p>
+<p>Global and diffuse irradiation and temperature for each municipality are real hourly NASA POWER data for the whole of 2025, with no generated data. Each hour’s irradiation is transposed to the panel plane with the HDKR model (Duffie and Beckman). Generation accounts for cell temperature and system losses.</p>
 <h3>Location and area</h3>
 <p>In advanced mode, when you search for the address or mark your business on the map, the app finds the municipality that contains that point in the municipal boundaries of the Library of the National Congress of Chile (BCN) and uses its coordinates for the sun position; irradiation and temperature remain those of the municipality. The area of each shape is computed on the WGS84 ellipsoid, the Earth model used by GPS, so it does not depend on the map projection. Each kWp takes the area per kWp you set in step 4 (6 m² by default, walkways included).</p>
 <h3>Consumption</h3>
@@ -894,7 +890,7 @@ window.TEXTOS = {
 <li>Satellite images may be a few years old. Check that the roof you draw still looks the same.</li>
 </ul>`,
     fuentes_html: `
-<li>NASA POWER, 2001–2025 climatology (ALLSKY_SFC_SW_DWN irradiation and T2M temperature), compiled by municipality by the energia-chile project.</li>
+<li>NASA POWER, hourly data for 2025 at the coordinates of each municipality (ALLSKY_SFC_SW_DWN global irradiation, ALLSKY_SFC_SW_DIFF diffuse irradiation and T2M temperature).</li>
 <li>Tariff schedules in force since 1 November 2026 for each distribution company: fixed and energy charges for all of them (structured reading by the energia-chile project), plus low-voltage power and export charges for Enel and CGE. Missing charges are estimated from companies in the same area and the app flags them as estimated.</li>
 <li>Ministry of Energy Decree 5T of 2024: distribution tariff formulas.</li>
 <li>Decree 4T of 2026 and decrees 8T and 10T: peak hours of the National Electric System and the medium-sized systems.</li>
@@ -985,7 +981,7 @@ window.TEXTOS = {
     sin_tarifa: 'Não temos a tabela tarifária desta comuna. Carregamos como referência os preços de {dist} em {x}; na etapa Tarifa você pode trocá-los pelos da sua conta.',
     clima_aprox: 'Esta comuna não tem dado próprio de radiação; usamos o de {x}, a comuna próxima de clima mais parecido.',
     v1_titulo: 'Recurso solar em {x}',
-    v1_nota: 'Irradiação global horizontal média de cada mês, em kWh/m² por dia (NASA POWER, 2001–2025).',
+    v1_nota: 'Irradiação global horizontal média de cada mês, em kWh/m² por dia, calculada a partir dos dados horários da NASA POWER de 2025.',
     dato_radiacion: 'kWh/m² por ano no plano horizontal',
     dato_temp: 'temperatura média anual',
     dato_rend: 'kWh por ano para cada kWp instalado',
@@ -1124,8 +1120,6 @@ window.TEXTOS = {
     eta_label: 'Eficiência de carga e descarga',
     perdidas_label: 'Perdas do sistema solar',
     perdidas_ayuda: 'Cabos, inversor, sujeira e diferenças entre módulos.',
-    var_label: 'Simular dias nublados e limpos',
-    var_ayuda: 'Distribui a irradiação de cada mês em dias diferentes entre si, como na realidade.',
     usd_label: 'Dólar usado nos custos',
     emision_label: 'Fator de emissão da rede',
     v4_titulo: 'O que cabe no seu caso',
@@ -1215,7 +1209,7 @@ window.TEXTOS = {
     sup_eco: 'Avaliação em {anios} anos com taxa real de {tasa}; aumento real de tarifas {esc}; degradação {deg} ao ano.',
     sup_rem: 'Crédito anual não usado: {x}.',
     sup_punta: 'Horário de ponta: {x}.',
-    pie: 'Tarifas vigentes desde 1º de novembro de 2026. Irradiação NASA POWER 2001-2025. Só o mapa e a busca de endereços usam a internet; seus dados de consumo e tarifa não saem do seu computador.',
+    pie: 'Tarifas vigentes desde 1º de novembro de 2026. Irradiação horária NASA POWER 2025. Só o mapa e a busca de endereços usam a internet; seus dados de consumo e tarifa não saem do seu computador.',
     millones: 'milhões',
     no_aplica: 'não se aplica',
     alt_no_fv: 'Neste caso os painéis sozinhos não recuperam seu custo.',
@@ -1325,7 +1319,7 @@ window.TEXTOS = {
 <h2>Como esta app calcula</h2>
 <p>A app simula um ano inteiro da sua empresa, hora a hora, com e sem o sistema. Compara as duas contas e avalia o investimento ao longo da vida útil. Repete o cálculo para centenas de combinações de painéis e baterias e mostra a de maior valor presente líquido.</p>
 <h3>Sol e geração</h3>
-<p>A irradiação e a temperatura mensais de cada comuna vêm da climatologia NASA POWER 2001–2025. A irradiação de cada dia é distribuída em horas com o modelo de Collares-Pereira e Rabl, separada em direta e difusa com a correlação de Erbs e levada ao plano dos painéis com o modelo HDKR (Duffie e Beckman). A geração desconta a temperatura das células e as perdas do sistema.</p>
+<p>A irradiação global e difusa e a temperatura de cada comuna são dados horários reais da NASA POWER para todo 2025, sem dados gerados. A irradiação de cada hora é levada ao plano dos painéis com o modelo HDKR (Duffie e Beckman). A geração desconta a temperatura das células e as perdas do sistema.</p>
 <h3>Localização e área</h3>
 <p>No modo avançado, quando você busca o endereço ou marca sua empresa no mapa, a app procura a comuna que contém esse ponto nos limites comunais da Biblioteca do Congresso Nacional do Chile (BCN) e usa suas coordenadas para a posição do sol; a irradiação e a temperatura continuam sendo as da comuna. A área de cada figura é calculada sobre o elipsoide WGS84, o modelo da Terra usado pelo GPS, então não depende da projeção do mapa. Cada kWp ocupa a área por kWp que você indicar na etapa 4 (6 m² por padrão, com corredores).</p>
 <h3>Consumo</h3>
@@ -1346,7 +1340,7 @@ window.TEXTOS = {
 <li>As imagens de satélite podem ter alguns anos. Confira se o telhado que você desenha continua igual.</li>
 </ul>`,
     fuentes_html: `
-<li>NASA POWER, climatologia 2001–2025 (irradiação ALLSKY_SFC_SW_DWN e temperatura T2M), compilada por comuna pelo projeto energia-chile.</li>
+<li>NASA POWER, dados horários de 2025 nas coordenadas de cada comuna (irradiação global ALLSKY_SFC_SW_DWN, irradiação difusa ALLSKY_SFC_SW_DIFF e temperatura T2M).</li>
 <li>Tabelas tarifárias vigentes desde 1º de novembro de 2026 de cada distribuidora: encargo fixo e encargos de energia de todas (leitura estruturada do projeto energia-chile) e encargos de potência e de injeção em baixa tensão da Enel e da CGE. Os encargos que faltam são estimados com distribuidoras da mesma região e a app os marca como estimados.</li>
 <li>Decreto 5T de 2024 do Ministério de Energia: fórmulas tarifárias de distribuição.</li>
 <li>Decreto 4T de 2026 e decretos 8T e 10T: horário de ponta do Sistema Elétrico Nacional e dos sistemas médios.</li>

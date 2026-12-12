@@ -1,5 +1,7 @@
 // Casos con consumo en horas de punta para revisar el despacho de la batería
 const M = require('../src/motor.js');
+global.window = global.window || {}; require('../build/horario.js'); const HOR = window.HORARIO;
+const hor = cut => M.decodificarHorario(HOR.celdas[HOR.comuna[cut]], HOR.escala);
 const fs = require('fs');
 const com = JSON.parse(fs.readFileSync(__dirname + '/../data/comunas.json')).comunas;
 const tar = JSON.parse(fs.readFileSync(__dirname + '/../data/tarifas.json'));
@@ -8,7 +10,7 @@ const par = JSON.parse(fs.readFileSync(__dirname + '/../data/parametros.json'));
 const c = com.find(x => x.cut === '13101');
 const t = tar.sets[tar.por_comuna['13101'][0]];
 const cal = M.calendario(2027, { feriados: par.feriados_2027 });
-const g = M.generacionFV({ lat: c.lat, lon: c.lon, ghi: c.ghi, tmed: c.tmed, incl: 24, azim: 180, variabilidad: true, semilla: 13101 });
+const g = M.generacionFV({ lat: c.lat, lon: c.lon, hor: hor(c.cut), incl: 24, azim: 180 });
 const usd = par.usd_clp;
 const fmt = v => Math.round(v).toLocaleString('es-CL');
 for (const [pid, opcion, kwhMes] of [['PP1', 'BT4.3', 30000], ['PP1', 'AT4.3', 30000], ['DD7', 'BT4.3', 15000], ['PP1', 'BT3', 30000], ['DX3', 'BT1', 900]]) {

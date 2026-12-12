@@ -1,5 +1,7 @@
 // Pruebas numéricas del motor (se corren con: node test/test_motor.js)
 const M = require('../src/motor.js');
+global.window = global.window || {}; require('../build/horario.js'); const HOR = window.HORARIO;
+const hor = cut => M.decodificarHorario(HOR.celdas[HOR.comuna[cut]], HOR.escala);
 const fs = require('fs');
 const com = JSON.parse(fs.readFileSync(__dirname + '/../data/comunas.json')).comunas;
 const tar = JSON.parse(fs.readFileSync(__dirname + '/../data/tarifas.json'));
@@ -10,15 +12,15 @@ function ok(cond, msg) { console.log((cond ? '  OK  ' : '  FALLA ') + msg); if (
 const byCut = Object.fromEntries(com.map(c => [c.cut, c]));
 const DIAS = [31,28,31,30,31,30,31,31,30,31,30,31];
 
-console.log('1) Generación solar y conservación de la radiación mensual');
-const esperado = { '13101': [1500, 1800], '02201': [2100, 2600], '02101': [1800, 2250], '08101': [1400, 1750], '10101': [1050, 1350], '12101': [850, 1150] };
+console.log('1) Generación solar con datos horarios reales (NASA POWER 2025)');
+const esperado = { '13101': [1500, 1900], '02201': [2100, 2600], '02101': [1800, 2250], '08101': [1400, 1850], '10101': [1050, 1350], '12101': [850, 1150] };
 for (const [cut, [lo, hi]] of Object.entries(esperado)) {
   const c = byCut[cut];
-  const op = { lat: c.lat, lon: c.lon, ghi: c.ghi, tmed: c.tmed, azim: 180, husoFijo: c.region === '12' };
+  const op = { lat: c.lat, lon: c.lon, hor: hor(c.cut), azim: 180, husoFijo: c.region === '12' };
   const opt = M.inclinacionOptima(op);
-  const g = M.generacionFV(Object.assign({}, op, { incl: opt.incl, variabilidad: true, semilla: 7 }));
+  const g = M.generacionFV(Object.assign({}, op, { incl: opt.incl }));
   const kwh = g.pv.reduce((a, b) => a + b, 0);
-  const ghiIn = c.ghi.reduce((a, v, m) => a + v * DIAS[m], 0);
+  const ghiIn = hor(c.cut).g.reduce((a, v) => a + v, 0) / 1000;
   ok(Math.abs(g.ghiAnual - ghiIn) / ghiIn < 0.01, `${c.nombre}: GHI anual reconstruido ${g.ghiAnual.toFixed(0)} vs dato ${ghiIn.toFixed(0)} kWh/m2`);
   ok(kwh >= lo && kwh <= hi, `${c.nombre}: inclinación óptima ${opt.incl}°, ${kwh.toFixed(0)} kWh/kWp/año (rango esperado ${lo}-${hi}), POA ${g.poaAnual.toFixed(0)}`);
 }
@@ -45,8 +47,8 @@ ok(Math.abs(M.payback(fl, 0) - 3.3333) < 1e-3, `payback simple = ${M.payback(fl,
 console.log('5) Caso completo: empresa diurna en Santiago, BT4.3, 20.000 kWh/mes');
 const cal = M.calendario(2027, { feriados: par.feriados_2027 });
 const c = byCut['13101'];
-const opt = M.inclinacionOptima({ lat: c.lat, lon: c.lon, ghi: c.ghi, tmed: c.tmed, azim: 180 });
-const g = M.generacionFV({ lat: c.lat, lon: c.lon, ghi: c.ghi, tmed: c.tmed, incl: opt.incl, azim: 180, variabilidad: true, semilla: 13101 });
+const opt = M.inclinacionOptima({ lat: c.lat, lon: c.lon, hor: hor(c.cut), azim: 180 });
+const g = M.generacionFV({ lat: c.lat, lon: c.lon, hor: hor(c.cut), incl: opt.incl, azim: 180 });
 const forma = per.find(p => p.id === 'DX1').forma;
 const carga = M.cargaDesdePerfil(forma, Array(12).fill(20000), cal);
 const sumaCarga = carga.reduce((a, b) => a + b, 0);

@@ -1,6 +1,8 @@
 // Comprueba que la interfaz arma el caso igual que una llamada directa al motor (escenario por defecto:
 // Santiago, Enel, perfil diurno sin fin de semana, 10.000 kWh/mes, BT4.3) y compara con lo que muestra la app.
 const M = require('../src/motor.js');
+global.window = global.window || {}; require('../build/horario.js'); const HOR = window.HORARIO;
+const hor = cut => M.decodificarHorario(HOR.celdas[HOR.comuna[cut]], HOR.escala);
 global.window = {}; require('../build/datos.js'); const D = window.DATOS;
 const c = D.comunas.find(x => x.c === '13101'), t = D.tarifas.sets[c.d[0]], par = D.param;
 const cal = M.calendario(2027, { feriados: par.feriados_2027, dt: 1 });
@@ -9,8 +11,8 @@ const w = new Array(12).fill(0);
 for (let i = 0; i < cal.n; i++) w[cal.mes[i]] += perfil.forma[cal.mes[i]][cal.habil[i] ? 0 : 1][Math.floor(cal.hora[i])];
 const tot = w.reduce((a, b) => a + b, 0), meses = w.map(x => 12 * 10000 * x / tot);
 const carga = M.cargaDesdePerfil(perfil.forma, meses, cal);
-const incl = M.inclinacionOptima({ lat: c.lat, lon: c.lon, ghi: c.g, tmed: c.t, azim: 180, perdidas: 0.14 }).incl;
-const pv = M.generacionFV({ lat: c.lat, lon: c.lon, ghi: c.g, tmed: c.t, incl, azim: 180, perdidas: 0.14, variabilidad: true, semilla: 13101, anio: 2027 }).pv;
+const incl = M.inclinacionOptima({ lat: c.lat, lon: c.lon, hor: hor(c.c), azim: 180, perdidas: 0.14 }).incl;
+const pv = M.generacionFV({ lat: c.lat, lon: c.lon, hor: hor(c.c), incl, azim: 180, perdidas: 0.14, anio: 2027 }).pv;
 const r1000 = x => Math.round(x / 1000) * 1000;
 const caso = M.prepararCaso({ cal, carga, pv1: pv, punta: par.punta_sen, tarifa: t, opcion: 'BT4.3',
   cfg: { fet: D.tarifas.fet, iva: false, pagarRemanentes: false },

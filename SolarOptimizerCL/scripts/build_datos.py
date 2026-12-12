@@ -22,8 +22,7 @@ for c in com:
     # en Antofagasta y Taltal la distribuidora principal es CGE (ex Elecda)
     prior = ['cge'] + [d for d in PRIOR if d != 'cge'] if c['region'] == '02' else PRIOR
     refs = sorted(refs, key=lambda i: prior.index(tar['sets'][i]['dist']) if tar['sets'][i]['dist'] in prior else 99)
-    item = {'c': c['cut'], 'n': c['nombre'], 'r': c['region'], 'lat': round(lat, 3), 'lon': round(lon, 3),
-            'g': c['ghi'], 't': c['tmed'], 'd': refs}
+    item = {'c': c['cut'], 'n': c['nombre'], 'r': c['region'], 'lat': round(lat, 3), 'lon': round(lon, 3), 'd': refs}
     if 'climaDe' in c: item['cd'] = c['climaDe']
     if c['region'] in ('11', '12') or c['cut'] in MEDIANOS: item['sm'] = 1
     salida.append(item)
@@ -42,8 +41,8 @@ datos = {'regiones': [{'c': c, 'n': n} for c, n in REG], 'comunas': salida,
 CABECERA = '''/* Datos embebidos de la app (generados por scripts/build_datos.py).
    - Comunas, regiones y códigos CUT: TopoJSON de la BCN distribuido en react-chile-map 0.2.1
      (MIT License, Copyright (c) 2026 react-chile-map contributors); se usan códigos, nombres y centroides.
-   - Radiación y temperatura mensual: climatología NASA POWER 2001-2025 (ALLSKY_SFC_SW_DWN y T2M),
-     compilada por comuna en el proyecto energia-chile (licencia ISC), con sus coordenadas por localidad.
+   - Coordenadas de cada comuna: las de su localidad en el proyecto energia-chile (licencia ISC).
+     La radiación y la temperatura horarias están en build/horario.js (NASA POWER 2025).
    - Tarifas netas vigentes desde el 1 de noviembre de 2026: lectura estructurada de los pliegos oficiales
      en energia-chile (ISC), cargos de potencia CGE del repositorio tarifa-electrica-chile y valores de Enel
      leídos de su pliego. Cada cargo lleva su calidad en "q": p = del pliego, e = estimado.

@@ -107,7 +107,7 @@
       costosFV: p.fv_usd_kwp.map(function (x) { return [x[0], redondear(x[1] * usd, 1000)]; }),
       costosBat: bat.map(function (x) { return [x[0], redondear(x[1] * usd, 1000)]; }),
       eco: { tasa: 0.08, anios: 25, escal: 0, degr: 0.005, m2kwp: 6, omFV: 0.01, omBat: 0.015, invAnio: 12, invFrac: 0.12,
-             vidaBat: 15, ciclos: 6000, repos: 0.7, eta: 0.92, perdidas: 0.14, variab: true, usd: usd, emision: p.factor_emision_t_mwh },
+             vidaBat: 15, ciclos: 6000, repos: 0.7, eta: 0.92, perdidas: 0.14, usd: usd, emision: p.factor_emision_t_mwh },
       mesDia: 6, res: null
     };
   }
@@ -176,10 +176,18 @@
   function sitio(c) {
     return c.c === E.comuna && enModoAvanzado() && E.ubicacion ? E.ubicacion : { lat: c.lat, lon: c.lon };
   }
+  /** Series horarias reales (NASA POWER 2025) de la comuna, decodificadas una vez por serie */
+  function horarioComuna(c) {
+    var H = window.HORARIO, i = H.comuna[c.c];
+    if (i == null) throw new Error('Sin datos horarios para la comuna ' + c.c);
+    cache.hor = cache.hor || {};
+    if (!cache.hor[i]) cache.hor[i] = M.decodificarHorario(H.celdas[i], H.escala);
+    return cache.hor[i];
+  }
   function inclOptima(c) {
     var s = sitio(c), k = [c.c, s.lat.toFixed(3), s.lon.toFixed(3)].join('|');
     if (cache.incl[k] == null) {
-      cache.incl[k] = M.inclinacionOptima({ lat: s.lat, lon: s.lon, ghi: c.g, tmed: c.t, azim: 180, husoFijo: c.r === '12', perdidas: E.eco.perdidas }).incl;
+      cache.incl[k] = M.inclinacionOptima({ lat: s.lat, lon: s.lon, hor: horarioComuna(c), anio: ANIO, azim: 180, husoFijo: c.r === '12', perdidas: E.eco.perdidas }).incl;
     }
     return cache.incl[k];
   }
@@ -187,10 +195,10 @@
   /** Generación horaria por kWp instalado (kW/kWp), con la inclinación y orientación elegidas */
   function pvBase() {
     var c = comunaActual(), incl = inclUsada(), s = sitio(c);
-    var k = [c.c, s.lat.toFixed(3), s.lon.toFixed(3), incl, E.orient, E.eco.perdidas, E.eco.variab].join('|');
+    var k = [c.c, s.lat.toFixed(3), s.lon.toFixed(3), incl, E.orient, E.eco.perdidas].join('|');
     if (cache.pv && cache.pv.k === k) return cache.pv;
-    var g = M.generacionFV({ lat: s.lat, lon: s.lon, ghi: c.g, tmed: c.t, incl: incl, azim: AZIM[E.orient], perdidas: E.eco.perdidas,
-      variabilidad: E.eco.variab, semilla: parseInt(c.c, 10), anio: ANIO, husoFijo: c.r === '12' });
+    var g = M.generacionFV({ lat: s.lat, lon: s.lon, hor: horarioComuna(c), incl: incl, azim: AZIM[E.orient], perdidas: E.eco.perdidas,
+      anio: ANIO, husoFijo: c.r === '12' });
     cache.pv = { k: k, pv: g.pv, kwhKwp: suma(g.pv) };
     return cache.pv;
   }
@@ -719,10 +727,20 @@
     if (c.cd) { var v = comunaPorCodigo(c.cd); html += aviso('info', esc(t('clima_aprox', { x: v ? v.n : c.cd }))); }
     return html;
   }
+  /** Radiación media diaria (kWh/m2/día) y temperatura media de cada mes, calculadas de las series horarias
+   *  reales de la comuna (hora UTC llevada a UTC-4) */
+  function climaMensual(c) {
+    var H = horarioComuna(c), g = new Array(12).fill(0), t = new Array(12).fill(0), n = new Array(12).fill(0);
+    for (var i = 0; i < H.g.length; i++) {
+      var li = (i - 4 + H.g.length) % H.g.length, m = new Date(Date.UTC(2025, 0, 1 + Math.floor(li / 24))).getUTCMonth();
+      g[m] += H.g[i] / 1000; t[m] += H.t[i]; n[m]++;
+    }
+    return { g: g.map(function (x, m) { return x / DIAS_MES[m]; }), t: t.map(function (x, m) { return x / n[m]; }) };
+  }
   function renderVistaUbicacion() {
     var c = comunaActual(), v = document.getElementById('vista-0');
     if (!v) return;
-    var ghiAnual = c.g.reduce(function (s, x, m) { return s + x * DIAS_MES[m]; }, 0), tmed = suma(c.t) / 12;
+    var cm = climaMensual(c), ghiAnual = cm.g.reduce(function (s, x, m) { return s + x * DIAS_MES[m]; }, 0), tmed = suma(cm.t) / 12;
     var pv = pvBase(), p = E.punta, ms = p.meses.slice().sort(function (a, b) { return a - b; });
     v.innerHTML = '<h3>' + esc(t('v1_titulo', { x: c.n })) + '</h3>' +
       datos([dato(num(ghiAnual), t('dato_radiacion'), 'ay_radiacion'), dato(num(tmed, 1) + ' °C', t('dato_temp'), 'ay_temp'),
@@ -733,10 +751,10 @@
         var a = ayuda('ay_punta', t('punta_titulo'));
         return '<p class="nota">' + esc(t('punta_zona', { desde: p.desde, hasta: p.hasta, mi: nombreMes(ms[0] - 1), mf: nombreMes(ms[ms.length - 1] - 1) })) + a.btn + '</p>' + a.pop;
       })() +
-      tablaDatos([t('mes_label'), 'kWh/m²/día', '°C'], c.g.map(function (x, m) { return [tx().meses_cortos[m], num(x, 2), num(c.t[m], 1)]; }));
+      tablaDatos([t('mes_label'), 'kWh/m²/día', '°C'], cm.g.map(function (x, m) { return [tx().meses_cortos[m], num(x, 2), num(cm.t[m], 1)]; }));
     grafico('g-ghi', {
       type: 'bar',
-      data: { labels: tx().meses_cortos, datasets: [barra(C.sol, { label: t('s_radiacion'), data: c.g })] },
+      data: { labels: tx().meses_cortos, datasets: [barra(C.sol, { label: t('s_radiacion'), data: cm.g })] },
       options: { scales: { x: ejeX(), y: ejeY(t('eje_kwh_m2'), function (x) { return num(x, 0); }) },
         plugins: { tooltip: tooltipValor(function (y) { return num(y, 2) + ' kWh/m²'; }) } }
     });
@@ -1860,7 +1878,7 @@
       (compBat ? '<div>' + tablaCostos('bat', E.costosBat, 'kWh', t('costo_bat_label')) + '</div>' : '') + '</div>' +
       '<p class="ayuda">' + t('costos_interp') + ' ' + esc(t('costos_fuente', { x: pesos(E.eco.usd) })) + '</p></div>' +
       '<details class="avanzado"><summary>' + t('eco_titulo') + '</summary><div class="contenido"><div class="fila">' + eco + '</div>' +
-      '<label class="check"><input type="checkbox" id="f-variab"' + (E.eco.variab ? ' checked' : '') + '><span>' + t('var_label') + '</span></label><span class="ayuda">' + t('var_ayuda') + '</span></div></details>' +
+      '</div></details>' +
       acciones(2, '<button type="button" class="boton primario" data-ir="4">' + t('calcular') + '</button>') + '</div><div class="vista" id="vista-3"></div>';
     enlazarNavegacion(sec);
     sec.addEventListener('change', cambioSistema);
@@ -1872,7 +1890,6 @@
     if (el.name === 'comp') { E.componentes = el.value; invalidar(); renderSistema(); focoRadio('comp'); return; }
     if (el.id === 'f-orient') { E.orient = el.value; invalidar(); renderVistaSistema(); return; }
     if (el.name === 'dur') { E.dur = +el.value; invalidar(); renderVistaSistema(); return; }
-    if (el.id === 'f-variab') { E.eco.variab = el.checked; invalidar(); }
   }
   function entradaSistema(ev) {
     var el = ev.target, v = leerEntrada(el.value), id = el.id || '';

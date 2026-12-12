@@ -32,12 +32,13 @@ SolarOptimizerCL/
 │   └── parametros.json      costos, factores y normas
 ├── build/                   datos ya procesados que se incrustan en index.html
 │   ├── datos.js             comunas, tarifas, perfiles y parámetros (scripts/build_datos.py)
+│   ├── horario.js           radiación y temperatura horarias de 2025 (scripts/build_horario.py)
 │   └── limites.js           límites comunales simplificados (scripts/build_limites.py)
 ├── scripts/                 construcción de los datos y de index.html, ver scripts/README.md
 └── test/                    pruebas del motor y de la interfaz, ver test/README.md
 ```
 
-`build/` lo escriben los scripts; se versiona porque `index.html` se arma a partir de esos dos archivos y algunos de sus insumos no se distribuyen (ver [`scripts/README.md`](scripts/README.md)).
+`build/` lo escriben los scripts; se versiona porque `index.html` se arma a partir de esos archivos y algunos de sus insumos no se distribuyen (ver [`scripts/README.md`](scripts/README.md)).
 
 ### Pasos
 
@@ -75,7 +76,7 @@ El modo avanzado agrega un mapa con tres herramientas:
 
 ### Cálculo
 
-- **Sol.** Radiación y temperatura mensuales de cada comuna (climatología NASA POWER 2001-2025). La radiación de cada día se reparte en horas con Collares-Pereira y Rabl, se separa en directa y difusa con Erbs y se lleva al plano de los paneles con el modelo HDKR (Duffie y Beckman, 2013), descontando la temperatura de las celdas y las pérdidas del sistema.
+- **Sol.** Datos horarios reales de 2025 de cada comuna, descargados de NASA POWER en las coordenadas de la comuna: radiación global horizontal, radiación difusa y temperatura del aire, hora por hora (8.760 horas). La app no genera datos de radiación. Cada hora UTC se lleva a la hora local, la directa es la global menos la difusa, y la radiación se lleva al plano de los paneles con el modelo HDKR (Duffie y Beckman, 2013), descontando la temperatura de las celdas (modelo NOCT con la temperatura horaria) y las pérdidas del sistema. Es un solo año de datos satelitales, así que no recoge la variación entre años.
 - **Consumo.** El perfil elegido se escala para que cada mes sume los kWh ingresados; si se sube un archivo, se usa el año medido.
 - **Batería.** Se carga con el sol que sobra y, si conviene, desde la red fuera de punta; se descarga para bajar la demanda en punta y la máxima del mes.
 - **Boleta.** Fórmulas del Decreto 5T de 2024 para cada opción tarifaria, recargo FET por tramo y horas de punta del Sistema Eléctrico Nacional o de los sistemas medianos. La inyección se valora al precio del pliego y se descuenta de toda la boleta; el saldo anual se paga o se pierde, según se elija.
@@ -86,10 +87,11 @@ El modo avanzado agrega un mapa con tres herramientas:
 
 | Archivo | Qué trae | Fuente |
 |---|---|---|
-| `data/comunas.json` | 345 comunas (todas salvo la Antártica) con código, región, centroide, radiación y temperatura mensuales y distribuidoras. La app usa 343: deja fuera Isla de Pascua y Juan Fernández, que son sistemas eléctricos aislados. Las 15 comunas sin pliego propio usan el de una comuna vecina como referencia, y la app lo avisa. | Códigos y centroides del TopoJSON de la BCN en react-chile-map 0.2.1; clima NASA POWER 2001-2025 compilado por el proyecto energia-chile |
+| `data/comunas.json` | 345 comunas (todas salvo la Antártica) con código, región, centroide, radiación y temperatura mensuales (climatología, ya no la usa el cálculo) y distribuidoras. La app usa 343: deja fuera Isla de Pascua y Juan Fernández, que son sistemas eléctricos aislados. Las 15 comunas sin pliego propio usan el de una comuna vecina como referencia, y la app lo avisa. | Códigos y centroides del TopoJSON de la BCN en react-chile-map 0.2.1; clima NASA POWER 2001-2025 compilado por el proyecto energia-chile |
 | `data/tarifas.json` | 140 conjuntos tarifarios de 15 distribuidoras, netos y vigentes desde el 1 de noviembre de 2026, con la calidad de cada cargo (del pliego o estimado). | Pliegos oficiales de cada distribuidora, en las lecturas de energia-chile y tarifa-electrica-chile y del pliego de Enel |
 | `data/perfiles.json` | 38 formas de curva: 28 anonimizadas de la versión anterior (sin nombres de empresas ni potencias) y 10 de referencia. | Perfiles de 15 minutos de la app Shiny de 2019 |
 | `data/parametros.json` | Costos de paneles y baterías por tamaño, dólar, factor de emisión, horas de punta, FET, límite del net billing y feriados de 2027. | Índice de Precios de Sistemas Fotovoltaicos 2026 del Ministerio de Energía, Banco Central, Cochilco 2025, decretos 4T, 8T y 10T, Ley 21.118 |
+| `build/horario.js` | Series horarias de 2025 de las 343 comunas (radiación global y difusa, temperatura), 157 series distintas porque las comunas que caen en la misma celda comparten serie. | API horaria de NASA POWER (comunidad RE, hora UTC), con `scripts/build_horario.py` |
 | `build/limites.js` | Límites de las 343 comunas, simplificados entre 5 y 400 m según el tamaño de la comuna. | Capa de comunas de la BCN en el paquete comunas-chile-mjt-promesa 1.0.1 |
 
 Cada archivo de `data/` trae en sus campos `fuente_*` o `nota` el detalle de su origen. Las tarifas cambian cada semestre: hay que revisar que los precios coincidan con la boleta.
@@ -160,12 +162,13 @@ SolarOptimizerCL/
 │   └── parametros.json      costs, factors and regulations
 ├── build/                   processed data embedded in index.html
 │   ├── datos.js             municipalities, tariffs, profiles and parameters (scripts/build_datos.py)
+│   ├── horario.js           hourly 2025 irradiance and temperature (scripts/build_horario.py)
 │   └── limites.js           simplified municipal boundaries (scripts/build_limites.py)
 ├── scripts/                 build of the data and of index.html, see scripts/README.md
 └── test/                    tests of the engine and the interface, see test/README.md
 ```
 
-The scripts write `build/`; it is versioned because `index.html` is assembled from those two files and some of their inputs are not distributed (see [`scripts/README.md`](scripts/README.md)).
+The scripts write `build/`; it is versioned because `index.html` is assembled from those files and some of their inputs are not distributed (see [`scripts/README.md`](scripts/README.md)).
 
 ### Steps
 
@@ -203,7 +206,7 @@ Advanced mode adds a map with three tools:
 
 ### Calculation
 
-- **Sun.** Monthly irradiation and temperature of each municipality (NASA POWER climatology 2001-2025). Daily irradiation is split into hours with Collares-Pereira and Rabl, separated into beam and diffuse with Erbs and transposed to the panel plane with the HDKR model (Duffie and Beckman, 2013), discounting cell temperature and system losses.
+- **Sun.** Real hourly 2025 data of each municipality, downloaded from NASA POWER at the coordinates of the municipality: global horizontal irradiance, diffuse irradiance and air temperature, hour by hour (8,760 hours). The app generates no radiation data. Each UTC hour is moved to local time, beam irradiance is global minus diffuse, and irradiance is transposed to the panel plane with the HDKR model (Duffie and Beckman, 2013), discounting cell temperature (NOCT model with the hourly temperature) and system losses. It is a single year of satellite-derived data, so it does not cover the variation between years.
 - **Consumption.** The chosen profile is scaled so that each month adds up to the kWh entered; if a file is uploaded, the measured year is used.
 - **Battery.** It charges with surplus sun and, when it pays off, from the grid outside peak hours; it discharges to cut peak-hour demand and the monthly maximum.
 - **Bill.** Formulas of Decree 5T of 2024 for each tariff option, FET surcharge by consumption band and peak hours of the National Electric System or the medium-sized systems. Exported energy is valued at the schedule price and deducted from the whole bill; the yearly surplus is paid or lost, as chosen.
@@ -214,10 +217,11 @@ Advanced mode adds a map with three tools:
 
 | File | What it holds | Source |
 |---|---|---|
-| `data/comunas.json` | 345 municipalities (all except the Antarctic territory) with code, region, centroid, monthly irradiation and temperature and distribution companies. The app uses 343: it leaves out Easter Island and Juan Fernández, which are isolated power systems. The 15 municipalities without their own schedule use a neighbouring one as reference, and the app says so. | Codes and centroids from the BCN TopoJSON in react-chile-map 0.2.1; NASA POWER 2001-2025 climatology compiled by the energia-chile project |
+| `data/comunas.json` | 345 municipalities (all except the Antarctic territory) with code, region, centroid, monthly irradiation and temperature (climatology, no longer used by the calculation) and distribution companies. The app uses 343: it leaves out Easter Island and Juan Fernández, which are isolated power systems. The 15 municipalities without their own schedule use a neighbouring one as reference, and the app says so. | Codes and centroids from the BCN TopoJSON in react-chile-map 0.2.1; NASA POWER 2001-2025 climatology compiled by the energia-chile project |
 | `data/tarifas.json` | 140 tariff sets of 15 distribution companies, before VAT and in force since 1 November 2026, with the quality of each charge (from the schedule or estimated). | Official schedules of each company, as read by energia-chile and tarifa-electrica-chile and from the Enel schedule |
 | `data/perfiles.json` | 38 curve shapes: 28 anonymised from the previous version (without company names or power levels) and 10 reference shapes. | 15-minute profiles of the 2019 Shiny app |
 | `data/parametros.json` | Panel and battery costs by size, exchange rate, emission factor, peak hours, FET, net billing limit and 2027 public holidays. | Ministry of Energy 2026 Photovoltaic System Price Index, Central Bank of Chile, Cochilco 2025, decrees 4T, 8T and 10T, Law 21,118 |
+| `build/horario.js` | Hourly 2025 series of the 343 municipalities (global and diffuse irradiance, temperature), 157 distinct series because municipalities in the same grid cell share one. | NASA POWER hourly API (RE community, UTC), with `scripts/build_horario.py` |
 | `build/limites.js` | Boundaries of the 343 municipalities, simplified between 5 and 400 m depending on the size of the municipality. | BCN municipal layer in the comunas-chile-mjt-promesa 1.0.1 package |
 
 Each file in `data/` gives the detail of its origin in its `fuente_*` or `nota` fields. Tariffs change every six months: check that the prices match the bill.

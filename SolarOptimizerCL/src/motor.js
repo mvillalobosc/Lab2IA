@@ -9,32 +9,16 @@
        si el usuario elige ver precios con IVA.
      - Geometría solar según Duffie & Beckman (2013), "Solar Engineering
        of Thermal Processes", 4a ed.: declinación y ecuación del tiempo
-       de Spencer, distribución horaria de Collares-Pereira & Rabl,
-       fracción difusa diaria de Erbs et al. y transposición HDKR.
+       de Spencer y transposición HDKR.
+     - Radiación global y difusa horizontal y temperatura: series horarias
+       reales de NASA POWER (año 2025, hora UTC) de la comuna, embebidas en
+       window.HORARIO. No se generan datos sintéticos.
    ===================================================================== */
 (function (raiz) {
   'use strict';
 
   var RAD = Math.PI / 180;
   var GSC = 1367; // constante solar, W/m2
-
-  // ------------------------------------------------------------------
-  // Números pseudoaleatorios reproducibles (mulberry32) para que el mismo
-  // escenario entregue siempre el mismo resultado.
-  // ------------------------------------------------------------------
-  function rng(semilla) {
-    var a = semilla >>> 0;
-    return function () {
-      a |= 0; a = (a + 0x6D2B79F5) | 0;
-      var t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function normal(r) { // Box-Muller
-    var u = Math.max(r(), 1e-12), v = r();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
 
   // ------------------------------------------------------------------
   // Calendario del año de simulación (hora local de reloj)
@@ -121,32 +105,33 @@
   }
   function excentricidad(nDia) { return 1 + 0.033 * Math.cos(2 * Math.PI * nDia / 365); }
 
-  /** Radiación extraterrestre diaria sobre horizontal, kWh/m2/día */
-  function H0dia(phi, nDia) {
-    var d = declinacion(nDia);
-    var x = -Math.tan(phi) * Math.tan(d);
-    var ws = Math.acos(Math.max(-1, Math.min(1, x)));
-    return 24 / Math.PI * GSC * excentricidad(nDia) *
-      (Math.cos(phi) * Math.cos(d) * Math.sin(ws) + ws * Math.sin(phi) * Math.sin(d)) / 1000;
-  }
-
-  // Fracción difusa diaria (Erbs, Klein y Duffie 1982)
-  function fraccionDifusaDiaria(KT, ws) {
-    var wsg = ws / RAD;
-    if (wsg <= 81.4) {
-      return KT < 0.715 ? 1 - 0.2727 * KT + 2.4495 * KT * KT - 11.9514 * KT * KT * KT + 9.3879 * Math.pow(KT, 4) : 0.143;
+  /** Decodifica la serie horaria de una celda de window.HORARIO (bytes en base64). */
+  function decodificarHorario(celda, escala) {
+    function bytes(b64) {
+      var s = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+      var u = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+      return u;
     }
-    return KT < 0.722 ? 1 + 0.2832 * KT - 2.5557 * KT * KT + 0.8448 * KT * KT * KT : 0.175;
+    var g = bytes(celda.g), d = bytes(celda.d), t = bytes(celda.t), n = g.length;
+    var out = { g: new Float32Array(n), d: new Float32Array(n), t: new Float32Array(n) };
+    for (var i = 0; i < n; i++) {
+      out.g[i] = g[i] * escala.g; out.d[i] = Math.min(out.g[i], d[i] * escala.d); out.t[i] = t[i] / escala.t + escala.t0;
+    }
+    return out;
   }
 
   /**
-   * Generación FV horaria por kWp instalado (kWh/kWp en cada hora), año típico.
-   * op = {lat, lon, ghi:[12 kWh/m2/día], tmed:[12 °C], incl:°, azim:° (Duffie: 0 = mirando al ecuador
-   *       en el hemisferio norte; en Chile mirar al norte = 180), albedo, perdidas (0-1), coefT (1/°C),
-   *       noct (°C), amplitudT (°C), variabilidad (bool), semilla, anio, husoFijo, feriados}
+   * Generación FV horaria por kWp instalado (kWh/kWp en cada hora) con datos horarios reales.
+   * op = {lat, lon, hor:{g,d,t} (series UTC de NASA POWER, W/m2 y °C, ver decodificarHorario),
+   *       incl:°, azim:° (Duffie: 0 = mirando al ecuador en el hemisferio norte; en Chile mirar al norte = 180),
+   *       albedo, perdidas (0-1), coefT (1/°C), noct (°C), anio, husoFijo}
+   * La hora local de reloj i del año de simulación toma el dato UTC i - huso del año de los datos
+   * (mismo día del año; el año de los datos y el de simulación tienen 365 días).
    * Devuelve {pv: Float64Array (8760 u 8784), poaAnual, ghiAnual}
    */
   function generacionFV(op) {
+    if (!op.hor || !op.hor.g) throw new Error('generacionFV: faltan los datos horarios de radiación de la comuna');
     var anio = op.anio || 2027;
     var cal = calendario(anio, { husoFijo: op.husoFijo, dt: 1 });
     var phi = op.lat * RAD;
@@ -156,90 +141,34 @@
     var perdidas = op.perdidas == null ? 0.14 : op.perdidas;
     var coefT = op.coefT == null ? -0.0035 : op.coefT;
     var noct = op.noct == null ? 45 : op.noct;
-    var ampT = op.amplitudT == null ? 6 : op.amplitudT;
-    var r = rng(op.semilla || 12345);
-    var dias = cal.dias;
+    var H = op.hor, N = H.g.length;
     var pv = new Float64Array(cal.n);
-    // 1) índice de claridad diario
-    var H0 = new Float64Array(dias), KTd = new Float64Array(dias), mesDia = new Uint8Array(dias);
-    var sumaH0 = new Array(12).fill(0), nd = new Array(12).fill(0);
-    for (var d = 0; d < dias; d++) {
-      var f = new Date(Date.UTC(anio, 0, 1 + d)); var m = f.getUTCMonth();
-      var nDia = Math.min(365, d + 1);
-      H0[d] = H0dia(phi, nDia); mesDia[d] = m; sumaH0[m] += H0[d]; nd[m]++;
-    }
-    var KTm = sumaH0.map(function (s, m) { return Math.min(0.82, op.ghi[m] / (s / nd[m])); });
-    var z = 0;
-    for (d = 0; d < dias; d++) {
-      m = mesDia[d];
-      if (op.variabilidad) {
-        z = 0.5 * z + Math.sqrt(1 - 0.25) * normal(r); // AR(1) con memoria de un día
-        var sig = Math.max(0.03, Math.min(0.18, 0.45 * (0.80 - KTm[m])));
-        KTd[d] = Math.max(0.05, Math.min(0.80, KTm[m] + sig * z));
-      } else {
-        KTd[d] = KTm[m];
-      }
-    }
-    // reescalar para que cada mes conserve exactamente su radiación media
-    var Hd = new Float64Array(dias);
-    for (var it = 0; it < 3; it++) {
-      var sumH = new Array(12).fill(0);
-      for (d = 0; d < dias; d++) { Hd[d] = KTd[d] * H0[d]; sumH[mesDia[d]] += Hd[d]; }
-      for (d = 0; d < dias; d++) {
-        m = mesDia[d];
-        var s = op.ghi[m] * nd[m] / sumH[m];
-        KTd[d] = Math.min(0.82, KTd[d] * s);
-      }
-    }
-    for (d = 0; d < dias; d++) Hd[d] = KTd[d] * H0[d];
-    // 2) distribución horaria y transposición
     var poaAnual = 0, ghiAnual = 0;
-    var rt = new Float64Array(24), rd = new Float64Array(24), w = new Float64Array(24);
-    for (d = 0; d < dias; d++) {
-      nDia = Math.min(365, d + 1);
+    for (var d = 0; d < cal.dias; d++) {
+      var nDia = Math.min(365, d + 1);
       var dec = declinacion(nDia), eot = ecuacionTiempo(nDia), E0 = excentricidad(nDia);
-      var ws = Math.acos(Math.max(-1, Math.min(1, -Math.tan(phi) * Math.tan(dec))));
-      if (ws < 1e-3) continue; // noche polar (no ocurre en Chile continental)
-      var a = 0.409 + 0.5016 * Math.sin(ws - 60 * RAD), b = 0.6609 - 0.4767 * Math.sin(ws - 60 * RAD);
-      var den = Math.sin(ws) - ws * Math.cos(ws);
-      var huso = cal.huso[d * 24];
-      var lstd = 15 * huso; // meridiano del huso (-60 o -45)
-      var sumRt = 0, sumRd = 0;
       for (var h = 0; h < 24; h++) {
-        var tsol = h + 0.5 + (4 * (op.lon - lstd) + eot) / 60;
+        var idx = d * 24 + h;
+        var huso = cal.huso[idx];
+        var iu = ((idx - huso) % N + N) % N;          // hora UTC correspondiente en la serie de datos
+        var G = H.g[iu] / 1000;                       // kWh/m2 en la hora (W/m2 medio de la hora)
+        if (G <= 0) continue;
+        var Gd = Math.min(G, H.d[iu] / 1000), Gb = G - Gd;
+        var tsol = h + 0.5 + (4 * (op.lon - 15 * huso) + eot) / 60;
         var om = (15 * (tsol - 12)) * RAD;
-        w[h] = om;
-        if (Math.abs(om) < ws) {
-          rt[h] = Math.PI / 24 * (a + b * Math.cos(om)) * (Math.cos(om) - Math.cos(ws)) / den;
-          rd[h] = Math.PI / 24 * (Math.cos(om) - Math.cos(ws)) / den;
-        } else { rt[h] = 0; rd[h] = 0; }
-        sumRt += rt[h]; sumRd += rd[h];
-      }
-      if (sumRt <= 0) continue;
-      var KT = KTd[d];
-      var HdDif = fraccionDifusaDiaria(KT, ws) * Hd[d];
-      var mmes = mesDia[d];
-      for (h = 0; h < 24; h++) {
-        if (rt[h] <= 0) continue;
-        var G = Hd[d] * rt[h] / sumRt;                 // kWh/m2 en la hora
-        var Gd = Math.min(G, HdDif * rd[h] / sumRd);
-        var Gb = G - Gd;
-        om = w[h];
         var cz = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(om);
         if (cz < 0.02) cz = 0.02;
         var ct = Math.sin(dec) * Math.sin(phi) * Math.cos(beta) - Math.sin(dec) * Math.cos(phi) * Math.sin(beta) * Math.cos(gam) +
           Math.cos(dec) * Math.cos(phi) * Math.cos(beta) * Math.cos(om) + Math.cos(dec) * Math.sin(phi) * Math.sin(beta) * Math.cos(gam) * Math.cos(om) +
           Math.cos(dec) * Math.sin(beta) * Math.sin(gam) * Math.sin(om);
         var Rb = ct > 0 ? Math.min(5, ct / cz) : 0;
-        var G0h = GSC * E0 * cz / 1000;                 // extraterrestre horizontal en la hora, kWh/m2
+        var G0h = GSC * E0 * cz / 1000;               // extraterrestre horizontal en la hora, kWh/m2
         var Ai = G0h > 0 ? Math.min(1, Gb / G0h) : 0;
-        var fH = G > 0 ? Math.sqrt(Gb / G) : 0;
+        var fH = Math.sqrt(Gb / G);
         var GT = (Gb + Gd * Ai) * Rb + Gd * (1 - Ai) * (1 + Math.cos(beta)) / 2 * (1 + fH * Math.pow(Math.sin(beta / 2), 3)) +
           G * albedo * (1 - Math.cos(beta)) / 2;
         if (GT < 0) GT = 0;
-        var Ta = op.tmed[mmes] + ampT * Math.cos(2 * Math.PI * (h + 0.5 - 15) / 24);
-        var Tc = Ta + (noct - 20) / 800 * GT * 1000;
-        var idx = d * 24 + h;
+        var Tc = H.t[iu] + (noct - 20) / 800 * GT * 1000;
         pv[idx] = GT * (1 + coefT * (Tc - 25)) * (1 - perdidas);
         poaAnual += GT; ghiAnual += G;
       }
@@ -251,7 +180,7 @@
   function inclinacionOptima(op) {
     var mejor = { incl: 0, kwh: -1 };
     for (var b = 0; b <= 60; b += 2) {
-      var g = generacionFV(Object.assign({}, op, { incl: b, variabilidad: false }));
+      var g = generacionFV(Object.assign({}, op, { incl: b }));
       var s = 0; for (var i = 0; i < g.pv.length; i++) s += g.pv[i];
       if (s > mejor.kwh) mejor = { incl: b, kwh: s };
     }
@@ -784,11 +713,11 @@
   }
 
   var Motor = {
-    calendario: calendario, marcarPunta: marcarPunta, generacionFV: generacionFV, inclinacionOptima: inclinacionOptima,
+    calendario: calendario, marcarPunta: marcarPunta, decodificarHorario: decodificarHorario, generacionFV: generacionFV, inclinacionOptima: inclinacionOptima,
     aPaso: aPaso, cargaDesdePerfil: cargaDesdePerfil, simular: simular, resumenMensual: resumenMensual,
     facturar: facturar, tasaFET: tasaFET, costoTramo: costoTramo, costoInterp: costoInterp, precioUnitario: precioUnitario, van: van, tir: tir, payback: payback, evaluar: evaluar,
     prepararCaso: prepararCaso, evaluarDiseno: evaluarDiseno, optimizar: optimizar, crearOptimizador: crearOptimizador,
-    usosBateria: usosBateria, H0dia: H0dia, declinacion: declinacion
+    usosBateria: usosBateria, declinacion: declinacion
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Motor;
   else raiz.Motor = Motor;

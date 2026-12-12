@@ -39,6 +39,7 @@ partes = {
     '//__LEAFLET__': js_seguro(leer(f'{LEAFLET}/leaflet.js'), 'leaflet.js'),
     '//__LIMITES__': js_seguro(leer(f'{W}/build/limites.js'), 'limites.js'),
     '//__DATOS__': js_seguro(leer(f'{W}/build/datos.js'), 'datos.js'),
+    '//__HORARIO__': js_seguro(leer(f'{W}/build/horario.js'), 'horario.js'),
     '//__MOTOR__': js_seguro(leer(f'{W}/src/motor.js'), 'motor.js'),
     '//__I18N__': js_seguro(leer(f'{W}/src/i18n.js'), 'i18n.js'),
     '//__APP__': js_seguro(leer(f'{W}/src/app.js'), 'app.js'),
