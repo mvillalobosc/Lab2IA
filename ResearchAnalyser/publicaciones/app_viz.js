@@ -154,8 +154,7 @@ function plotSankey(rows) {
   merged.forEach((v, k) => { const a = k.split('||')[0]; srcTotals.set(a, (srcTotals.get(a) || 0) + v); });
   const sourcesSorted = [...srcTotals.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
 
-  const nodes = [], nodeColor = [], nodeX = [], nodeY = [];
-  const srcMax = Math.max(...srcTotals.values());
+  const nodes = [], nodeColor = [];
   const idx = (name, isSource) => {
     let i = nodes.indexOf(name);
     if (i < 0) {
@@ -169,26 +168,78 @@ function plotSankey(rows) {
     }
     return i;
   };
-  const s = [], t = [], v = [], lc = [];
+  const s = [], t = [], v = [];
   // ordenar links por volumen para apilado prolijo
   [...merged.entries()].sort((a, b) => b[1] - a[1]).forEach(([k, val]) => {
     const [a, b] = k.split('||');
     const si = idx(a, true), ti = idx(b, false);
     s.push(si); t.push(ti); v.push(val);
-    lc.push(hexA(C.emerald, 0.2)); // enlaces en un solo tono suave; al pasar el mouse se destaca el enlace
   });
+  // Especialidades a la izquierda y aplicaciones a la derecha, cada lista ordenada por volumen
+  const sources = sourcesSorted;
+  const targets = nodes.filter(n => !srcTotals.has(n)).sort((a, b) => (nodeTotal(b) - nodeTotal(a)));
+  function nodeTotal(name) { const i = nodes.indexOf(name); let tot = 0; s.forEach((si, j) => { if (si === i || t[j] === i) tot += v[j]; }); return tot; }
+  _sankey = { nodes, nodeColor, s, t, v, sources, targets };
+  if (_sankeyFocus && !nodes.includes(_sankeyFocus)) _sankeyFocus = '';
+  sankeyFilterBar();
+  drawSankey();
+}
 
+/* Filtro del Sankey: un selector con las especialidades y las aplicaciones. Al elegir un área, sus flujos
+   quedan con color pleno y el resto se atenúa; los nodos no cambian de posición, así el gráfico no salta
+   y se ve el contexto. Hacer clic en un nodo del gráfico elige esa área; "Todas las áreas" vuelve al inicio. */
+let _sankey = null, _sankeyFocus = '';
+function sankeyFilterBar() {
+  const gd = document.getElementById('v_sankey');
+  let bar = document.getElementById('sankey_filter');
+  if (!bar) {
+    bar = document.createElement('div'); bar.id = 'sankey_filter'; bar.className = 'sankey-filter';
+    bar.innerHTML = '<label for="sankey_focus">Resaltar área</label><select id="sankey_focus"></select><span id="sankey_status" class="sankey-status"></span>';
+    gd.parentElement.insertBefore(bar, gd);
+    bar.querySelector('select').addEventListener('change', e => { _sankeyFocus = e.target.value; drawSankey(); });
+  }
+  const sel = bar.querySelector('select');
+  const opt = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; return o; };
+  const grp = (label, names) => { const g = document.createElement('optgroup'); g.label = label; names.forEach(n => g.appendChild(opt(n, n))); return g; };
+  sel.innerHTML = '';
+  sel.appendChild(opt('', T('Todas las áreas')));
+  sel.appendChild(grp(T('Especialidades'), _sankey.sources));
+  sel.appendChild(grp(T('Aplicaciones'), _sankey.targets));
+  sel.value = _sankeyFocus;
+  if (typeof i18nDynamic === 'function') i18nDynamic(bar);
+}
+function drawSankey() {
+  const m = _sankey; if (!m) return;
+  const fi = _sankeyFocus ? m.nodes.indexOf(_sankeyFocus) : -1;
+  const isSource = fi >= 0 && m.sources.includes(_sankeyFocus);
+  const strong = isSource ? C.emerald : C.amber;
+  const touched = new Set();
+  const lc = m.s.map((si, j) => {
+    if (fi < 0) return hexA(C.emerald, 0.2); // enlaces en un solo tono suave; al pasar el mouse se destaca el enlace
+    if (si === fi || m.t[j] === fi) { touched.add(si); touched.add(m.t[j]); return hexA(strong, 0.55); }
+    return hexA(C.emerald, 0.05);
+  });
+  const nc = m.nodeColor.map((c, i) => (fi < 0 || touched.has(i)) ? c : hexA(c, 0.3));
+  const status = document.getElementById('sankey_status');
+  if (status) {
+    if (fi < 0) status.textContent = '';
+    else {
+      let tot = 0, other = 0;
+      m.s.forEach((si, j) => { if (si === fi || m.t[j] === fi) { tot += m.v[j]; other++; } });
+      status.textContent = tot.toLocaleString(S.lang === 'en' ? 'en-US' : S.lang === 'pt' ? 'pt-BR' : 'es-CL') + ' ' + T('publicaciones') + ' · ' + other + ' ' + T(isSource ? 'aplicaciones' : 'especialidades');
+    }
+  }
   Plotly.newPlot('v_sankey', [{
     type: 'sankey', orientation: 'h',
     arrangement: 'snap',
     valueformat: ',d', valuesuffix: ' pub.',
     node: {
-      label: nodes, color: nodeColor, pad: 22, thickness: 16,
+      label: m.nodes, color: nc, pad: 22, thickness: 16,
       line: { color: 'rgba(255,255,255,.6)', width: 1 },
       hovertemplate: '<b>%{label}</b><br>%{value}<extra></extra>'
     },
     link: {
-      source: s, target: t, value: v, color: lc,
+      source: m.s, target: m.t, value: m.v, color: lc,
       hovertemplate: '%{source.label} → %{target.label}<br><b>%{value}</b><extra></extra>'
     }
   }], Object.assign({}, PLAYOUT, {
@@ -200,7 +251,16 @@ function plotSankey(rows) {
       { x: 0.99, y: 1.06, xref: 'paper', yref: 'paper', text: 'APLICACIÓN', showarrow: false,
         font: { size: 10, color: C.muted, family: 'Inter' }, xanchor: 'right' }
     ]
-  }), PCFG);
+  }), PCFG).then(gd => {
+    gd.removeAllListeners && gd.removeAllListeners('plotly_click');
+    gd.on('plotly_click', ev => {
+      const p = ev && ev.points && ev.points[0]; if (!p || p.source) return; // solo nodos, no enlaces
+      const name = p.label; if (!name) return;
+      _sankeyFocus = (_sankeyFocus === name) ? '' : name;
+      const sel = document.getElementById('sankey_focus'); if (sel) sel.value = _sankeyFocus;
+      drawSankey();
+    });
+  });
 }
 function hexA(hex, a) {
   const h = hex.replace('#', '');

@@ -100,7 +100,8 @@
     const el = node(gd);
     if (!el || !el.id || !el.parentElement) return;
     const old = el.parentElement.querySelector('details.chart-table[data-for="' + el.id + '"]');
-    const usable = Array.isArray(data) && data.length > 0 && data.length <= 6 && data.every(t => t && (t.type === 'bar' || t.type === 'scatter' || t.type === undefined) && Array.isArray(t.x) && Array.isArray(t.y) && t.x.length === t.y.length && t.x.length > 0 && t.x.length <= 80);
+    const usable = Array.isArray(data) && data.length > 0 && data.length <= 6 && data.every(t => t && t.hoverinfo !== 'skip' && (t.type === 'bar' || t.type === 'scatter' || t.type === undefined) && Array.isArray(t.x) && Array.isArray(t.y) && t.x.length === t.y.length && t.x.length > 0 && t.x.length <= 80);
+    // Un trazo con hoverinfo 'skip' es un marcador invisible (dendrogramas dibujados con formas): no lleva tabla.
     // Los gráficos que ya traen su propia tabla (por ejemplo, la frecuencia anual de Tesis) no suman otra.
     const ownTable = [...el.parentElement.querySelectorAll('details')].some(d => !d.classList.contains('chart-table'));
     if (!usable || ownTable || el.dataset.noTable === 'true') { if (old) old.remove(); return; }
