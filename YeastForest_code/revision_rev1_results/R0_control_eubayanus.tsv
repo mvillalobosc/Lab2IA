@@ -1,0 +1,2 @@
+especie	arboles	biparticiones_distintas	n_splits_iguales	n_splits_max_dif	rf_ref_max_dif	respaldo_medio_max_dif	respaldo_nodo_max_dif
+eubayanus	3590	393398	3590	0	4.99999999999945e-05	0.000499985947556292	0.00498327759197315

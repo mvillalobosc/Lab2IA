@@ -1,0 +1,271 @@
+linaje	aislados	tramo	clase	pares_orf	pares_snp	r2_medio	kb_medio
+"African beer"	20	"[0,0.5]"	"one inside, one outside"	24	444	0.207968731505181	0.371852447089947
+"African beer"	20	"[0,0.5]"	"outside concentrated groups"	88	1577	0.183082536317181	0.356610826878299
+"African beer"	20	"[0,0.5]"	"same concentrated group"	55	1207	0.161332179965528	0.341563145473065
+"African beer"	20	"(0.5,1]"	"different concentrated groups"	14	587	0.18830439737305	0.822090764790765
+"African beer"	20	"(0.5,1]"	"one inside, one outside"	229	9482	0.162008181628554	0.788419372450731
+"African beer"	20	"(0.5,1]"	"outside concentrated groups"	348	15002	0.169512419948805	0.786308686451071
+"African beer"	20	"(0.5,1]"	"same concentrated group"	224	12447	0.165858302528237	0.794883806436625
+"African beer"	20	"(1,2]"	"different concentrated groups"	60	7814	0.157512717846568	1.54393251539074
+"African beer"	20	"(1,2]"	"one inside, one outside"	839	67821	0.160914040172846	1.48752961596202
+"African beer"	20	"(1,2]"	"outside concentrated groups"	1166	145823	0.162298889136954	1.50616031953359
+"African beer"	20	"(1,2]"	"same concentrated group"	1139	181311	0.160634088706429	1.55788435679941
+"African beer"	20	"(2,5]"	"different concentrated groups"	294	54775	0.148969069713844	3.62476463837636
+"African beer"	20	"(2,5]"	"one inside, one outside"	2205	265503	0.157541573512989	3.49282178026662
+"African beer"	20	"(2,5]"	"outside concentrated groups"	3178	728224	0.155821684584016	3.43921788565003
+"African beer"	20	"(2,5]"	"same concentrated group"	3439	1081323	0.15762524978188	3.44466698545203
+"African beer"	20	"(5,10]"	"different concentrated groups"	822	198132	0.148272704592796	7.72944140571633
+"African beer"	20	"(5,10]"	"one inside, one outside"	3999	596369	0.150248127853672	7.52744683840342
+"African beer"	20	"(5,10]"	"outside concentrated groups"	4960	1128446	0.152134988630373	7.48978470002061
+"African beer"	20	"(5,10]"	"same concentrated group"	4839	1619301	0.153555862613765	7.43309788533135
+"African beer"	20	"(10,20]"	"different concentrated groups"	2701	770382	0.144928860786745	15.4268492705249
+"African beer"	20	"(10,20]"	"one inside, one outside"	8820	1512953	0.148336284832259	15.106233156979
+"African beer"	20	"(10,20]"	"outside concentrated groups"	9228	2011939	0.147553696146248	14.9109176072815
+"African beer"	20	"(10,20]"	"same concentrated group"	7833	2573478	0.149854081933695	14.7451383162704
+"African beer"	20	"(20,50]"	"different concentrated groups"	16056	4542504	0.143185543687845	36.768727655831
+"African beer"	20	"(20,50]"	"one inside, one outside"	32106	6165027	0.145713206444538	36.0360728777466
+"African beer"	20	"(20,50]"	"outside concentrated groups"	24749	4905247	0.14557277706763	34.9417708114935
+"African beer"	20	"(20,50]"	"same concentrated group"	13355	4224413	0.145239385825677	33.3387998585476
+"African palm wine"	28	"[0,0.5]"	"one inside, one outside"	22	227	0.215746073579545	0.377413744588744
+"African palm wine"	28	"[0,0.5]"	"outside concentrated groups"	81	880	0.295301237859043	0.35437571816044
+"African palm wine"	28	"[0,0.5]"	"same concentrated group"	51	628	0.299257120323685	0.370174294768412
+"African palm wine"	28	"(0.5,1]"	"different concentrated groups"	15	616	0.241893444492492	0.867314858523119
+"African palm wine"	28	"(0.5,1]"	"one inside, one outside"	216	4102	0.275595122607523	0.794685997407412
+"African palm wine"	28	"(0.5,1]"	"outside concentrated groups"	313	6938	0.266487681933038	0.769279857739361
+"African palm wine"	28	"(0.5,1]"	"same concentrated group"	216	7183	0.322329591329947	0.797241411069851
+"African palm wine"	28	"(1,2]"	"different concentrated groups"	58	2919	0.245038543866731	1.56759390659059
+"African palm wine"	28	"(1,2]"	"one inside, one outside"	760	32187	0.249697093131747	1.49211325054618
+"African palm wine"	28	"(1,2]"	"outside concentrated groups"	1083	66186	0.262360296797459	1.51617073399856
+"African palm wine"	28	"(1,2]"	"same concentrated group"	1094	95907	0.277212745422638	1.54557419538622
+"African palm wine"	28	"(2,5]"	"different concentrated groups"	287	26909	0.249601088999758	3.62412365154581
+"African palm wine"	28	"(2,5]"	"one inside, one outside"	2059	128017	0.229035027751836	3.50091564138395
+"African palm wine"	28	"(2,5]"	"outside concentrated groups"	2992	305163	0.246864877885068	3.45508505399009
+"African palm wine"	28	"(2,5]"	"same concentrated group"	3364	552059	0.253344417039504	3.44938682438772
+"African palm wine"	28	"(5,10]"	"different concentrated groups"	782	91731	0.22833123135728	7.68758118497811
+"African palm wine"	28	"(5,10]"	"one inside, one outside"	3698	280881	0.223700211073662	7.54127584912439
+"African palm wine"	28	"(5,10]"	"outside concentrated groups"	4607	457968	0.233918143419223	7.49481956625704
+"African palm wine"	28	"(5,10]"	"same concentrated group"	4746	823814	0.234225029568882	7.44634720242181
+"African palm wine"	28	"(10,20]"	"different concentrated groups"	2662	367447	0.221412414524077	15.4241158390599
+"African palm wine"	28	"(10,20]"	"one inside, one outside"	8285	697470	0.215953425537056	15.1062574561807
+"African palm wine"	28	"(10,20]"	"outside concentrated groups"	8574	794796	0.225960371580889	14.9204542214034
+"African palm wine"	28	"(10,20]"	"same concentrated group"	7643	1284377	0.224281182263452	14.7603216367057
+"African palm wine"	28	"(20,50]"	"different concentrated groups"	15530	2175887	0.21193760765439	36.7474595829983
+"African palm wine"	28	"(20,50]"	"one inside, one outside"	30215	2734724	0.213291682449934	36.0092187301034
+"African palm wine"	28	"(20,50]"	"outside concentrated groups"	22782	1888417	0.215512198298449	34.8909961670085
+"African palm wine"	28	"(20,50]"	"same concentrated group"	13062	2110630	0.213182087914512	33.3046411468653
+"Asian fermentation"	39	"[0,0.5]"	"one inside, one outside"	21	144	0.302440989965986	0.382966099773243
+"Asian fermentation"	39	"[0,0.5]"	"outside concentrated groups"	46	229	0.296426650569358	0.360820936853002
+"Asian fermentation"	39	"[0,0.5]"	"same concentrated group"	38	291	0.282602086278196	0.349124686716792
+"Asian fermentation"	39	"(0.5,1]"	"different concentrated groups"	12	167	0.212437187962963	0.844430357142857
+"Asian fermentation"	39	"(0.5,1]"	"one inside, one outside"	132	1181	0.203533921398519	0.795758401404992
+"Asian fermentation"	39	"(0.5,1]"	"outside concentrated groups"	239	2378	0.221963025765529	0.78093447315121
+"Asian fermentation"	39	"(0.5,1]"	"same concentrated group"	185	2530	0.20803763481549	0.789082055769331
+"Asian fermentation"	39	"(1,2]"	"different concentrated groups"	46	1197	0.191313329285529	1.57646913153272
+"Asian fermentation"	39	"(1,2]"	"one inside, one outside"	551	8609	0.186739767674135	1.4930429098227
+"Asian fermentation"	39	"(1,2]"	"outside concentrated groups"	891	18868	0.178982782581173	1.53950560012453
+"Asian fermentation"	39	"(1,2]"	"same concentrated group"	904	25257	0.199041420153109	1.53160190174477
+"Asian fermentation"	39	"(2,5]"	"different concentrated groups"	242	7204	0.147161690082144	3.64313310022506
+"Asian fermentation"	39	"(2,5]"	"one inside, one outside"	1643	34318	0.156200407979249	3.51405259618328
+"Asian fermentation"	39	"(2,5]"	"outside concentrated groups"	2520	79865	0.149963345149909	3.46573092907444
+"Asian fermentation"	39	"(2,5]"	"same concentrated group"	3035	144466	0.159334879235817	3.43260160879862
+"Asian fermentation"	39	"(5,10]"	"different concentrated groups"	683	26641	0.132200838675304	7.72964003027292
+"Asian fermentation"	39	"(5,10]"	"one inside, one outside"	2961	70428	0.132690080621161	7.56028623548262
+"Asian fermentation"	39	"(5,10]"	"outside concentrated groups"	3877	122444	0.128638078453497	7.49516200930096
+"Asian fermentation"	39	"(5,10]"	"same concentrated group"	4232	208266	0.136709339296887	7.4355204208483
+"Asian fermentation"	39	"(10,20]"	"different concentrated groups"	2295	94463	0.123049459798399	15.4501539881884
+"Asian fermentation"	39	"(10,20]"	"one inside, one outside"	6704	184032	0.120878866541502	15.1304608541636
+"Asian fermentation"	39	"(10,20]"	"outside concentrated groups"	7065	206243	0.117811375668098	14.9183412135221
+"Asian fermentation"	39	"(10,20]"	"same concentrated group"	6859	339539	0.12302735859934	14.7527420635575
+"Asian fermentation"	39	"(20,50]"	"different concentrated groups"	13335	560603	0.113384662205691	36.7090182567088
+"Asian fermentation"	39	"(20,50]"	"one inside, one outside"	24748	709234	0.111997189496735	35.9107560862787
+"Asian fermentation"	39	"(20,50]"	"outside concentrated groups"	18696	502169	0.108940333854815	34.8963244621226
+"Asian fermentation"	39	"(20,50]"	"same concentrated group"	11675	551259	0.111057159877618	33.2688598408304
+"Brazilian bioethanol"	35	"[0,0.5]"	"one inside, one outside"	22	306	0.495251491374459	0.37799788961039
+"Brazilian bioethanol"	35	"[0,0.5]"	"outside concentrated groups"	65	632	0.387925198906607	0.345467127039627
+"Brazilian bioethanol"	35	"[0,0.5]"	"same concentrated group"	55	600	0.447805385530959	0.356454699593336
+"Brazilian bioethanol"	35	"(0.5,1]"	"different concentrated groups"	13	537	0.338959107980873	0.844518870722038
+"Brazilian bioethanol"	35	"(0.5,1]"	"one inside, one outside"	191	3012	0.392937890816176	0.800739431621618
+"Brazilian bioethanol"	35	"(0.5,1]"	"outside concentrated groups"	253	4950	0.375414139330617	0.787030067819348
+"Brazilian bioethanol"	35	"(0.5,1]"	"same concentrated group"	187	5067	0.394772065190008	0.797398561971644
+"Brazilian bioethanol"	35	"(1,2]"	"different concentrated groups"	52	2181	0.373729449475095	1.51412021668877
+"Brazilian bioethanol"	35	"(1,2]"	"one inside, one outside"	645	19638	0.334136844387092	1.4863910284051
+"Brazilian bioethanol"	35	"(1,2]"	"outside concentrated groups"	950	41539	0.340466517580877	1.52093729519664
+"Brazilian bioethanol"	35	"(1,2]"	"same concentrated group"	1019	70949	0.348947004573722	1.54113021417478
+"Brazilian bioethanol"	35	"(2,5]"	"different concentrated groups"	274	19474	0.255670941178294	3.60362246776425
+"Brazilian bioethanol"	35	"(2,5]"	"one inside, one outside"	1769	79206	0.251403713692047	3.51463613377673
+"Brazilian bioethanol"	35	"(2,5]"	"outside concentrated groups"	2625	195572	0.262921706355831	3.47371562589501
+"Brazilian bioethanol"	35	"(2,5]"	"same concentrated group"	3126	400688	0.27727137867785	3.44500965097124
+"Brazilian bioethanol"	35	"(5,10]"	"different concentrated groups"	752	64442	0.188948862729541	7.74546861554583
+"Brazilian bioethanol"	35	"(5,10]"	"one inside, one outside"	3198	180952	0.197522077749142	7.5554466129656
+"Brazilian bioethanol"	35	"(5,10]"	"outside concentrated groups"	3948	288837	0.203572110370577	7.49582251079141
+"Brazilian bioethanol"	35	"(5,10]"	"same concentrated group"	4419	568008	0.21305317574253	7.44621239516771
+"Brazilian bioethanol"	35	"(10,20]"	"different concentrated groups"	2469	257879	0.158832440578369	15.397809858793
+"Brazilian bioethanol"	35	"(10,20]"	"one inside, one outside"	7208	462243	0.152776914321918	15.1330109878225
+"Brazilian bioethanol"	35	"(10,20]"	"outside concentrated groups"	7333	490062	0.154371205574796	14.8952571404904
+"Brazilian bioethanol"	35	"(10,20]"	"same concentrated group"	7091	853145	0.160515311597245	14.7827643388703
+"Brazilian bioethanol"	35	"(20,50]"	"different concentrated groups"	14253	1483362	0.115789695969716	36.6562488599326
+"Brazilian bioethanol"	35	"(20,50]"	"one inside, one outside"	26459	1770384	0.118092959827683	35.9438045749073
+"Brazilian bioethanol"	35	"(20,50]"	"outside concentrated groups"	19422	1114883	0.111473792442346	34.8835535212739
+"Brazilian bioethanol"	35	"(20,50]"	"same concentrated group"	11939	1360528	0.126952953804312	33.3059380305417
+"French Guiana human"	31	"[0,0.5]"	"one inside, one outside"	14	39	0.441354666666667	0.365238095238095
+"French Guiana human"	31	"[0,0.5]"	"outside concentrated groups"	51	246	0.41638080821662	0.327390522875817
+"French Guiana human"	31	"[0,0.5]"	"same concentrated group"	27	145	0.450046511909661	0.379338653733098
+"French Guiana human"	31	"(0.5,1]"	"different concentrated groups"	8	62	0.373747947395833	0.827125
+"French Guiana human"	31	"(0.5,1]"	"one inside, one outside"	88	548	0.34128527543741	0.780564596861472
+"French Guiana human"	31	"(0.5,1]"	"outside concentrated groups"	183	1537	0.334214821372136	0.78811137920974
+"French Guiana human"	31	"(0.5,1]"	"same concentrated group"	129	1578	0.374048765368214	0.79794021261676
+"French Guiana human"	31	"(1,2]"	"different concentrated groups"	35	446	0.253996234798178	1.56310330372009
+"French Guiana human"	31	"(1,2]"	"one inside, one outside"	391	3706	0.258012550151133	1.51113933874488
+"French Guiana human"	31	"(1,2]"	"outside concentrated groups"	628	9886	0.250760570180081	1.50559654629194
+"French Guiana human"	31	"(1,2]"	"same concentrated group"	672	12518	0.276747670927628	1.5456132580773
+"French Guiana human"	31	"(2,5]"	"different concentrated groups"	171	2008	0.183464445839171	3.59787129627195
+"French Guiana human"	31	"(2,5]"	"one inside, one outside"	1133	13680	0.187588657031423	3.53429809261713
+"French Guiana human"	31	"(2,5]"	"outside concentrated groups"	1862	38924	0.17558191304325	3.44585793547815
+"French Guiana human"	31	"(2,5]"	"same concentrated group"	2235	58450	0.200204348399659	3.46688657230867
+"French Guiana human"	31	"(5,10]"	"different concentrated groups"	536	9515	0.140446521930419	7.76218589302906
+"French Guiana human"	31	"(5,10]"	"one inside, one outside"	2054	28546	0.12844083541094	7.55505014854708
+"French Guiana human"	31	"(5,10]"	"outside concentrated groups"	2864	58744	0.120758047564355	7.49408342596511
+"French Guiana human"	31	"(5,10]"	"same concentrated group"	3120	74259	0.153367343929747	7.44691908148126
+"French Guiana human"	31	"(10,20]"	"different concentrated groups"	1763	32709	0.108184445213824	15.4345525075599
+"French Guiana human"	31	"(10,20]"	"one inside, one outside"	4725	72913	0.105007069839415	15.1378488179626
+"French Guiana human"	31	"(10,20]"	"outside concentrated groups"	5254	96734	0.0925393449397259	14.901253750453
+"French Guiana human"	31	"(10,20]"	"same concentrated group"	5060	119264	0.117316770340213	14.7549711273525
+"French Guiana human"	31	"(20,50]"	"different concentrated groups"	10179	204706	0.0736544937395321	36.5898029894711
+"French Guiana human"	31	"(20,50]"	"one inside, one outside"	17469	280644	0.0759665221351981	35.9608134222775
+"French Guiana human"	31	"(20,50]"	"outside concentrated groups"	13296	222382	0.0683585506125255	34.7261756037305
+"French Guiana human"	31	"(20,50]"	"same concentrated group"	8379	183186	0.088784406577247	33.0703158617627
+"French dairy"	32	"[0,0.5]"	"one inside, one outside"	14	74	0.452569167063492	0.347092857142857
+"French dairy"	32	"[0,0.5]"	"outside concentrated groups"	74	542	0.34564327367278	0.380799034749035
+"French dairy"	32	"[0,0.5]"	"same concentrated group"	53	616	0.394901119979169	0.379717922015092
+"French dairy"	32	"(0.5,1]"	"different concentrated groups"	15	296	0.430879573395863	0.808904405964406
+"French dairy"	32	"(0.5,1]"	"one inside, one outside"	212	2979	0.355979509663063	0.805544081436507
+"French dairy"	32	"(0.5,1]"	"outside concentrated groups"	292	4435	0.326917311637421	0.797834558078629
+"French dairy"	32	"(0.5,1]"	"same concentrated group"	198	4661	0.37178284432321	0.777780997315416
+"French dairy"	32	"(1,2]"	"different concentrated groups"	54	2783	0.322543071544256	1.5559883611683
+"French dairy"	32	"(1,2]"	"one inside, one outside"	692	17908	0.315298028559482	1.49809816117043
+"French dairy"	32	"(1,2]"	"outside concentrated groups"	977	38801	0.29025855932786	1.51811692508458
+"French dairy"	32	"(1,2]"	"same concentrated group"	1068	58331	0.330041795197915	1.54477946453132
+"French dairy"	32	"(2,5]"	"different concentrated groups"	264	15353	0.263427520810658	3.61500681122425
+"French dairy"	32	"(2,5]"	"one inside, one outside"	1901	66238	0.273178786017149	3.50070872156217
+"French dairy"	32	"(2,5]"	"outside concentrated groups"	2893	180507	0.246497644665164	3.45401976100546
+"French dairy"	32	"(2,5]"	"same concentrated group"	3351	321321	0.280066582299276	3.45107805343336
+"French dairy"	32	"(5,10]"	"different concentrated groups"	787	61632	0.233711188362692	7.68249526085005
+"French dairy"	32	"(5,10]"	"one inside, one outside"	3420	140964	0.230443633107352	7.52634788280599
+"French dairy"	32	"(5,10]"	"outside concentrated groups"	4390	270753	0.212923762124427	7.51220267731166
+"French dairy"	32	"(5,10]"	"same concentrated group"	4657	453883	0.237635880490644	7.45406402920824
+"French dairy"	32	"(10,20]"	"different concentrated groups"	2599	233115	0.207427851569808	15.4110483241452
+"French dairy"	32	"(10,20]"	"one inside, one outside"	7751	367921	0.202458319457426	15.1236202602031
+"French dairy"	32	"(10,20]"	"outside concentrated groups"	8121	492107	0.188514933338206	14.9218606014565
+"French dairy"	32	"(10,20]"	"same concentrated group"	7565	709778	0.211541533028024	14.7730139007107
+"French dairy"	32	"(20,50]"	"different concentrated groups"	15236	1280037	0.179826247843765	36.7337298700199
+"French dairy"	32	"(20,50]"	"one inside, one outside"	28588	1543254	0.173814129134876	35.9870099287111
+"French dairy"	32	"(20,50]"	"outside concentrated groups"	21427	1170919	0.166750760007329	34.8761428144964
+"French dairy"	32	"(20,50]"	"same concentrated group"	12885	1175080	0.181913249513334	33.3125843881454
+"Sake"	47	"[0,0.5]"	"different concentrated groups"	1	1	0.001019	0.481
+"Sake"	47	"[0,0.5]"	"one inside, one outside"	9	60	0.55608100154321	0.382125925925926
+"Sake"	47	"[0,0.5]"	"outside concentrated groups"	24	102	0.332265414930556	0.381517939814815
+"Sake"	47	"[0,0.5]"	"same concentrated group"	28	111	0.4658591055839	0.381036224489796
+"Sake"	47	"(0.5,1]"	"different concentrated groups"	7	60	0.422889374603175	0.85422619047619
+"Sake"	47	"(0.5,1]"	"one inside, one outside"	84	435	0.308895069023998	0.791436781934996
+"Sake"	47	"(0.5,1]"	"outside concentrated groups"	133	791	0.386700751593697	0.771492161076184
+"Sake"	47	"(0.5,1]"	"same concentrated group"	114	737	0.356991521224067	0.795248980089113
+"Sake"	47	"(1,2]"	"different concentrated groups"	26	196	0.297873557342657	1.56421576340326
+"Sake"	47	"(1,2]"	"one inside, one outside"	294	2353	0.278997512619502	1.5018182800429
+"Sake"	47	"(1,2]"	"outside concentrated groups"	487	4972	0.333268701203427	1.53683983432067
+"Sake"	47	"(1,2]"	"same concentrated group"	556	7180	0.325552586805971	1.54470480451579
+"Sake"	47	"(2,5]"	"different concentrated groups"	151	1494	0.251544039051433	3.65660303006412
+"Sake"	47	"(2,5]"	"one inside, one outside"	897	8049	0.260455123771936	3.50893112685993
+"Sake"	47	"(2,5]"	"outside concentrated groups"	1513	21046	0.264790968632527	3.45072555239057
+"Sake"	47	"(2,5]"	"same concentrated group"	1998	33433	0.268876341864285	3.46129374571634
+"Sake"	47	"(5,10]"	"different concentrated groups"	452	5458	0.214651267630478	7.73500845993423
+"Sake"	47	"(5,10]"	"one inside, one outside"	1640	15244	0.212641794061977	7.52870236108602
+"Sake"	47	"(5,10]"	"outside concentrated groups"	2299	30591	0.229343090346844	7.49760508190455
+"Sake"	47	"(5,10]"	"same concentrated group"	2766	46471	0.239149937663758	7.4268378317266
+"Sake"	47	"(10,20]"	"different concentrated groups"	1527	20808	0.209263559664187	15.4567904046246
+"Sake"	47	"(10,20]"	"one inside, one outside"	3830	44394	0.200151818283463	15.1348740392006
+"Sake"	47	"(10,20]"	"outside concentrated groups"	4119	52089	0.21702793653159	14.8821174628211
+"Sake"	47	"(10,20]"	"same concentrated group"	4501	73614	0.211854762695253	14.7746458080211
+"Sake"	47	"(20,50]"	"different concentrated groups"	8689	121468	0.201403969623248	36.5972451372961
+"Sake"	47	"(20,50]"	"one inside, one outside"	14531	158721	0.196556038706822	35.9100429944374
+"Sake"	47	"(20,50]"	"outside concentrated groups"	10580	113063	0.204818572515809	34.6912008624693
+"Sake"	47	"(20,50]"	"same concentrated group"	7535	112549	0.204367120556091	33.1345688316253
+"Wine/European"	268	"[0,0.5]"	"different concentrated groups"	1	2	0.502453	0.4375
+"Wine/European"	268	"[0,0.5]"	"one inside, one outside"	21	94	0.145475858730159	0.392440476190476
+"Wine/European"	268	"[0,0.5]"	"outside concentrated groups"	30	111	0.186299131731602	0.371851298701299
+"Wine/European"	268	"[0,0.5]"	"same concentrated group"	28	85	0.120849825396825	0.361764880952381
+"Wine/European"	268	"(0.5,1]"	"different concentrated groups"	7	23	0.192537746031746	0.703261904761905
+"Wine/European"	268	"(0.5,1]"	"one inside, one outside"	92	499	0.109178200809305	0.825206846444618
+"Wine/European"	268	"(0.5,1]"	"outside concentrated groups"	134	583	0.121880327223191	0.785332030593784
+"Wine/European"	268	"(0.5,1]"	"same concentrated group"	128	598	0.140855301605644	0.801903701636905
+"Wine/European"	268	"(1,2]"	"different concentrated groups"	34	201	0.0385322846988795	1.49898321661998
+"Wine/European"	268	"(1,2]"	"one inside, one outside"	334	1839	0.0770726906083984	1.51038630612666
+"Wine/European"	268	"(1,2]"	"outside concentrated groups"	516	3816	0.089027857955508	1.50918481643878
+"Wine/European"	268	"(1,2]"	"same concentrated group"	650	5786	0.0908505172658917	1.54026361090664
+"Wine/European"	268	"(2,5]"	"different concentrated groups"	198	1504	0.0452491976882059	3.65674910209039
+"Wine/European"	268	"(2,5]"	"one inside, one outside"	944	6189	0.0428613667838385	3.49443208213973
+"Wine/European"	268	"(2,5]"	"outside concentrated groups"	1636	16821	0.0570718283578203	3.46340852667854
+"Wine/European"	268	"(2,5]"	"same concentrated group"	2279	28576	0.0530456658225722	3.44979579964772
+"Wine/European"	268	"(5,10]"	"different concentrated groups"	520	4543	0.0285771878546586	7.72165912560484
+"Wine/European"	268	"(5,10]"	"one inside, one outside"	1809	13096	0.029714177722704	7.53235147675877
+"Wine/European"	268	"(5,10]"	"outside concentrated groups"	2516	25081	0.0310513899610711	7.49784255510899
+"Wine/European"	268	"(5,10]"	"same concentrated group"	3261	40687	0.0311609044470993	7.44299086045433
+"Wine/European"	268	"(10,20]"	"different concentrated groups"	1730	17078	0.0187474455158072	15.4410040111545
+"Wine/European"	268	"(10,20]"	"one inside, one outside"	4108	31918	0.0188508336343676	15.1666365163483
+"Wine/European"	268	"(10,20]"	"outside concentrated groups"	4566	43674	0.020730148769234	14.940297948972
+"Wine/European"	268	"(10,20]"	"same concentrated group"	5311	66783	0.0202165530378644	14.7628345810507
+"Wine/European"	268	"(20,50]"	"different concentrated groups"	10172	105688	0.0139007810905848	36.5994702050571
+"Wine/European"	268	"(20,50]"	"one inside, one outside"	15764	137105	0.0140368447460281	35.9166283320193
+"Wine/European"	268	"(20,50]"	"outside concentrated groups"	11698	99915	0.0149808922741193	34.7328084014703
+"Wine/European"	268	"(20,50]"	"same concentrated group"	8795	113914	0.0153997982310112	33.0422205681362
+"Wine/European (subclade 3)"	24	"[0,0.5]"	"outside concentrated groups"	2	9	1	0.410625
+"Wine/European (subclade 3)"	24	"[0,0.5]"	"same concentrated group"	4	5	0.80434775	0.385625
+"Wine/European (subclade 3)"	24	"(0.5,1]"	"one inside, one outside"	4	7	0.86931825	0.878625
+"Wine/European (subclade 3)"	24	"(0.5,1]"	"outside concentrated groups"	6	11	1	0.778083333333333
+"Wine/European (subclade 3)"	24	"(0.5,1]"	"same concentrated group"	8	21	1	0.8370375
+"Wine/European (subclade 3)"	24	"(1,2]"	"different concentrated groups"	1	1	1	1.968
+"Wine/European (subclade 3)"	24	"(1,2]"	"one inside, one outside"	8	12	0.9701704375	1.6295625
+"Wine/European (subclade 3)"	24	"(1,2]"	"outside concentrated groups"	19	54	0.913908230263158	1.66005614035088
+"Wine/European (subclade 3)"	24	"(1,2]"	"same concentrated group"	25	72	0.977107136666667	1.52450333333333
+"Wine/European (subclade 3)"	24	"(2,5]"	"different concentrated groups"	11	30	0.863456636363636	3.60116883116883
+"Wine/European (subclade 3)"	24	"(2,5]"	"one inside, one outside"	33	73	0.910406992424242	3.40843737373737
+"Wine/European (subclade 3)"	24	"(2,5]"	"outside concentrated groups"	50	132	0.778972	3.327902
+"Wine/European (subclade 3)"	24	"(2,5]"	"same concentrated group"	96	358	0.908807453703704	3.49521070188492
+"Wine/European (subclade 3)"	24	"(5,10]"	"different concentrated groups"	20	77	0.855064186904762	8.16368154761905
+"Wine/European (subclade 3)"	24	"(5,10]"	"one inside, one outside"	60	146	0.866192746130953	7.40373793650794
+"Wine/European (subclade 3)"	24	"(5,10]"	"outside concentrated groups"	59	170	0.750404517514125	7.42335028248588
+"Wine/European (subclade 3)"	24	"(5,10]"	"same concentrated group"	150	552	0.896768618492064	7.3898656984127
+"Wine/European (subclade 3)"	24	"(10,20]"	"different concentrated groups"	63	179	0.838908953703704	15.3803055555556
+"Wine/European (subclade 3)"	24	"(10,20]"	"one inside, one outside"	145	377	0.792881566321839	15.3441344827586
+"Wine/European (subclade 3)"	24	"(10,20]"	"outside concentrated groups"	126	327	0.769619955687831	14.7296732804233
+"Wine/European (subclade 3)"	24	"(10,20]"	"same concentrated group"	215	823	0.886405981301218	14.529545393134
+"Wine/European (subclade 3)"	24	"(20,50]"	"different concentrated groups"	388	1171	0.841520921479151	36.9657537856474
+"Wine/European (subclade 3)"	24	"(20,50]"	"one inside, one outside"	477	1261	0.719780954227813	35.176488559449
+"Wine/European (subclade 3)"	24	"(20,50]"	"outside concentrated groups"	276	786	0.562374541243961	34.592389794686
+"Wine/European (subclade 3)"	24	"(20,50]"	"same concentrated group"	310	972	0.866072301003584	32.5805221236559
+"Wine/European (subclade 4)"	39	"[0,0.5]"	"one inside, one outside"	10	34	0.403389723333333	0.351843333333333
+"Wine/European (subclade 4)"	39	"[0,0.5]"	"outside concentrated groups"	17	37	0.263182895424837	0.345392156862745
+"Wine/European (subclade 4)"	39	"[0,0.5]"	"same concentrated group"	23	59	0.248544862318841	0.371416666666667
+"Wine/European (subclade 4)"	39	"(0.5,1]"	"different concentrated groups"	2	3	0.01797525	0.62175
+"Wine/European (subclade 4)"	39	"(0.5,1]"	"one inside, one outside"	69	174	0.182497346497585	0.803241304347826
+"Wine/European (subclade 4)"	39	"(0.5,1]"	"outside concentrated groups"	87	255	0.193673903362753	0.787789668856048
+"Wine/European (subclade 4)"	39	"(0.5,1]"	"same concentrated group"	91	268	0.203373331990232	0.795587362637362
+"Wine/European (subclade 4)"	39	"(1,2]"	"different concentrated groups"	16	63	0.1576066953125	1.42948958333333
+"Wine/European (subclade 4)"	39	"(1,2]"	"one inside, one outside"	271	995	0.185384198152053	1.51647795715457
+"Wine/European (subclade 4)"	39	"(1,2]"	"outside concentrated groups"	446	2072	0.185510422238683	1.53742956527155
+"Wine/European (subclade 4)"	39	"(1,2]"	"same concentrated group"	534	3091	0.178287943723349	1.56043962977825
+"Wine/European (subclade 4)"	39	"(2,5]"	"different concentrated groups"	131	656	0.134171131603703	3.61572835332606
+"Wine/European (subclade 4)"	39	"(2,5]"	"one inside, one outside"	767	3624	0.151653810403434	3.53403444760006
+"Wine/European (subclade 4)"	39	"(2,5]"	"outside concentrated groups"	1459	9054	0.149971178935363	3.4662280439577
+"Wine/European (subclade 4)"	39	"(2,5]"	"same concentrated group"	1911	14541	0.160576501744	3.4760695727897
+"Wine/European (subclade 4)"	39	"(5,10]"	"different concentrated groups"	394	2467	0.125523583432753	7.62381795054565
+"Wine/European (subclade 4)"	39	"(5,10]"	"one inside, one outside"	1472	7741	0.12333391425482	7.5865364775161
+"Wine/European (subclade 4)"	39	"(5,10]"	"outside concentrated groups"	2182	14439	0.12144287333063	7.49313867956014
+"Wine/European (subclade 4)"	39	"(5,10]"	"same concentrated group"	2696	21652	0.130783484072547	7.45082983126388
+"Wine/European (subclade 4)"	39	"(10,20]"	"different concentrated groups"	1351	10170	0.113937550048011	15.5182263946371
+"Wine/European (subclade 4)"	39	"(10,20]"	"one inside, one outside"	3555	19349	0.104721947923698	15.2166342111093
+"Wine/European (subclade 4)"	39	"(10,20]"	"outside concentrated groups"	3970	24245	0.0993183574142385	14.8726263381518
+"Wine/European (subclade 4)"	39	"(10,20]"	"same concentrated group"	4404	34928	0.112703424711425	14.7880520061949
+"Wine/European (subclade 4)"	39	"(20,50]"	"different concentrated groups"	8139	55837	0.0864604462799762	36.5951709396384
+"Wine/European (subclade 4)"	39	"(20,50]"	"one inside, one outside"	13364	75792	0.0846870166772228	35.8931306220361
+"Wine/European (subclade 4)"	39	"(20,50]"	"outside concentrated groups"	9919	56336	0.0828508414289746	34.5505638241141
+"Wine/European (subclade 4)"	39	"(20,50]"	"same concentrated group"	7631	58502	0.0933180709602927	33.148880329438

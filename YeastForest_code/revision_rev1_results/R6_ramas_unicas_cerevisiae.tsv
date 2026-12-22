@@ -1,0 +1,2 @@
+especie	ramas_total	ramas_unicas	pct_ramas_unicas	pct_unicas_por_arbol_mediana	lado_menor_unicas_mediana	pct_unicas_lado_2a3	pct_unicas_lado_hasta5	rf_ref_mediana	rf_ref_mediana_sin_unicas	pct_propias_en_ref_mediana	pct_propias_en_ref_sin_unicas_mediana
+"cerevisiae"	2040138	1365192	66.9166497560459	67.96875	15	5.59547668020322	15.5459451857321	0.949640287769784	0.938903863432165	10.3174603174603	32.5714285714286

@@ -1,0 +1,2 @@
+especie	arboles	biparticiones_distintas	n_splits_iguales	n_splits_max_dif	rf_ref_max_dif	respaldo_medio_max_dif	respaldo_nodo_max_dif
+cerevisiae	5904	1448186	5904	0	4.99999999999945e-05	0.000499910563968253	0.00498136225008472

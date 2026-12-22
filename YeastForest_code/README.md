@@ -29,6 +29,7 @@ YeastForest_code/
   revision_rev1b.R             análisis R7 y R8 de la revisión 1 (S. cerevisiae), a partir del VCF
   vcf2dos.c, ldpairs.c         programas en C que usa revision_rev1b.R
   figuras_rev1.R               Figuras 1, 3, 4 y 5 de la revisión 1
+  revision_rev1_results/       tablas de la corrida del manuscrito revisado y Data S1
   Bosque_cerevisiae/
     README.md
     bosque_SCerevisiae.R       bosque de S. cerevisiae
@@ -88,6 +89,8 @@ Rscript figuras_rev1.R
 `revision_rev1b.R` escribe en la misma carpeta el enriquecimiento de los grupos concentrados contra un fondo local (R7) y el desequilibrio de ligamiento dentro de las poblaciones (R8). Necesita `gcc` y `zcat`, porque compila `vcf2dos.c` y `ldpairs.c` y lee `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` una sola vez (unos cinco minutos); la matriz de dosis queda en `rev1_ld/` (cerca de 1,5 GB). El script se detiene si el número de SNP retenidos no es el del árbol de referencia. R7 usa las anotaciones GO y la tabla KEGG del paquete `org.Sc.sgd.db` instalado.
 
 `figuras_rev1.R` lee `rev1_out/` y escribe las figuras en `figs_rev1/`.
+
+La carpeta `revision_rev1_results/` trae las tablas de la corrida usada en el manuscrito revisado (los archivos `R0_` a `R8_` de `rev1_out/`) y `DataS1_bipartitions_by_group.tsv`, que es el Data S1 del manuscrito.
 
 ### Datos de entrada
 
@@ -164,6 +167,7 @@ YeastForest_code/
   revision_rev1b.R             analyses R7 and R8 of revision 1 (S. cerevisiae), from the VCF
   vcf2dos.c, ldpairs.c         C programs used by revision_rev1b.R
   figuras_rev1.R               Figures 1, 3, 4 and 5 of revision 1
+  revision_rev1_results/       tables of the run of the revised manuscript and Data S1
   Bosque_cerevisiae/
     README.md
     bosque_SCerevisiae.R       forest of S. cerevisiae
@@ -223,6 +227,8 @@ Rscript figuras_rev1.R
 `revision_rev1b.R` writes to the same folder the enrichment of the concentrated groups against a local background (R7) and the linkage disequilibrium within populations (R8). It needs `gcc` and `zcat`, since it compiles `vcf2dos.c` and `ldpairs.c` and reads `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` once (about five minutes); the dosage matrix is kept in `rev1_ld/` (about 1.5 GB). The script stops if the number of retained SNPs is not that of the reference tree. R7 uses the GO annotations and the KEGG table of the installed `org.Sc.sgd.db` package.
 
 `figuras_rev1.R` reads `rev1_out/` and writes the figures to `figs_rev1/`.
+
+The `revision_rev1_results/` folder holds the tables of the run used in the revised manuscript (the `R0_` to `R8_` files of `rev1_out/`) and `DataS1_bipartitions_by_group.tsv`, which is Data S1 of the manuscript.
 
 ### Input data
 
