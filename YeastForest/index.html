@@ -1617,10 +1617,10 @@ function renderMainTree(resetZoom) {
 }
 async function renderCompareTrees(resetZoom) {
   const a = S.currentTree, b = S.compareTree; if (!a || !b) return;
-  layoutRadial(a, RADIAL_SM.R, S.showBranch); layoutRadial(b, RADIAL_SM.R, S.showBranch);
-  const D = cur();
-  const bA = buildRadial(a, { ...RADIAL_SM, D, isolate: S.isolateGroup, branchColor: 'shared', sharedSet: b._splits, tip: S.tipQuery });
-  const bB = buildRadial(b, { ...RADIAL_SM, D, isolate: S.isolateGroup, branchColor: 'shared', sharedSet: a._splits, tip: S.tipQuery });
+  const D = cur(), rect = S.view === 'rect', dims = rect ? RECT : RADIAL_SM;
+  for (const t of [a, b]) { if (rect) layoutRect(t, RECT.W, RECT.H, S.showBranch); else layoutRadial(t, RADIAL_SM.R, S.showBranch); }
+  const build = (t, other) => (rect ? buildRect : buildRadial)(t, { ...dims, D, isolate: S.isolateGroup, branchColor: 'shared', sharedSet: other._splits, tip: S.tipQuery });
+  const bA = build(a, b), bB = build(b, a);
   const sA = el('dualSvgA'), gA = el('dualGA'), sB = el('dualSvgB'), gB = el('dualGB');
   sA.setAttribute('viewBox', bA.viewBox); gA.innerHTML = bA.content; sB.setAttribute('viewBox', bB.viewBox); gB.innerHTML = bB.content;
   if (resetZoom) { dualZoomA.reset(); dualZoomB.reset(); }
@@ -1747,7 +1747,7 @@ function toggleIsolate(group) {
 }
 
 /* ---------- controles del árbol ---------- */
-el('viewSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.view; if (v === S.view) return; S.view = v; el('viewSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); if (S.currentTree && S.mode === 'single') renderMainTree(true); });
+el('viewSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.view; if (v === S.view) return; S.view = v; el('viewSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); if (S.currentTree) refreshTrees(true); });
 el('branchSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.branchColor = b.dataset.bc; el('branchSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); if (S.currentTree && S.mode === 'single') renderMainTree(false); });
 el('tBranch').onclick = () => { S.showBranch = !S.showBranch; el('tBranch').classList.toggle('on', S.showBranch); if (S.currentTree) refreshTrees(true); };
 el('tNames').onclick = () => { S.showNames = !S.showNames; el('tNames').classList.toggle('on', S.showNames); if (S.currentTree && S.mode === 'single') renderMainTree(false); };
