@@ -28,7 +28,7 @@ YeastForest_code/
   revision_rev1.R              análisis de la revisión 1 (R0 a R6), a partir de los datos del visor
   revision_rev1b.R             análisis R7 y R8 de la revisión 1 (S. cerevisiae), a partir del VCF
   vcf2dos.c, ldpairs.c         programas en C que usa revision_rev1b.R
-  figuras_rev1.R               Figuras 1, 3, 4 y 5 de la revisión 1
+  figuras_rev1.R               Figuras 1 a 5 de la revisión 1
   revision_rev1_results/       tablas de la corrida del manuscrito revisado y Data S1
   Bosque_cerevisiae/
     README.md
@@ -166,7 +166,7 @@ YeastForest_code/
   revision_rev1.R              analyses of revision 1 (R0 to R6), from the data files of the viewer
   revision_rev1b.R             analyses R7 and R8 of revision 1 (S. cerevisiae), from the VCF
   vcf2dos.c, ldpairs.c         C programs used by revision_rev1b.R
-  figuras_rev1.R               Figures 1, 3, 4 and 5 of revision 1
+  figuras_rev1.R               Figures 1 to 5 of revision 1
   revision_rev1_results/       tables of the run of the revised manuscript and Data S1
   Bosque_cerevisiae/
     README.md

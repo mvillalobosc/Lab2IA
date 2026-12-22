@@ -1,10 +1,12 @@
 # =============================================================================
-# FIGURES OF THE REVISED MANUSCRIPT (revision 1): Fig1, Fig3, Fig4 and Fig5
+# FIGURES OF THE REVISED MANUSCRIPT (revision 1): Fig1 to Fig5
 # Same drawing code as figuras_MER.R, with (1) the term gene support frequency
-# (GSF) in Figures 1 and 4, (2) the finer grid of filters in Figure 3C-D and
-# (3) the alignment-based trees with collapsed zero-length branches in Figure 5A.
+# (GSF) in Figures 1 and 4, (2) the proportion of consecutive ORFs in the same
+# group as panel B of Figure 2 and the S. eubayanus map as panel C, (3) the finer
+# grid of filters in Figure 3C-D and (4) the alignment-based trees with collapsed
+# zero-length branches in Figure 5A.
 # Reads the viewer data (YeastForest/data) and the tables of revision_rev1.R.
-# Figures 2 and 6 do not change.
+# Figure 6 shows screenshots of YeastForest and is not produced here.
 # =============================================================================
 # Run after revision_rev1.R, from the same folder: Rscript figuras_rev1.R
 Sys.setenv(REVISION_LIBRARY_ONLY = "1")
@@ -24,7 +26,7 @@ genes <- list(); ref_sup <- list()
 for (k in c("cer", "eub")) {
   esp <- c(cer = "cerevisiae", eub = "eubayanus")[[k]]
   a <- leer_js(file.path(CONFIG$app_data, esp, "arboles.js"))
-  genes[[k]] <- data.table::data.table(tree_id = a$id, n_snps = a$n_snps, resolucion = a$resolucion, rf_ref = a$rf_ref, cluster = a$cluster)[tree_id != "REF_TOTAL"]
+  genes[[k]] <- data.table::data.table(tree_id = a$id, n_snps = a$n_snps, resolucion = a$resolucion, rf_ref = a$rf_ref, cluster = a$cluster, orf = a$orf)[tree_id != "REF_TOTAL"]
   tr <- ape::read.tree(text = leer_js(file.path(CONFIG$app_data, esp, "arboles", "REF_TOTAL.js")))
   s <- suppressWarnings(as.numeric(tr$node.label)); ref_sup[[k]] <- s[!is.na(s)]
 }
@@ -46,6 +48,79 @@ pdfpng("Fig1", 7.2, 3.6, function() {
   caja(35, 4, 29, 16, "Topological groups (MST-kNN)\nwith resolution controls;\nGO/KEGG enrichment; linkage test", cex = 0.68)
   caja(68, 4, 31, 16, "YeastForest: web application\nforest projection, trees with GSF,\npairwise comparison, groups, strains", "#fff5d6", COL$oro, cex = 0.68)
   segments(16, 24, 84, 24, lwd = 1.2, col = "#555d66"); flecha(84, 24, 84, 20.3); flecha(49, 24, 49, 20.3); flecha(16, 24, 16, 20.3)
+})
+
+# ---- Fig 2: genomic map of the groups in both species and adjacency statistic
+# positions: arm and order of the systematic name in S. cerevisiae, NCBI start coordinate in S. eubayanus
+pos_cer <- { o <- genes$cer$orf; w <- regmatches(o, regexec("^Y([A-P])([LR])([0-9]{3})[WC]", o)); ok <- lengths(w) == 4L
+  data.table::data.table(orf = o[ok], chr = match(vapply(w[ok], `[`, "", 2L), LETTERS[1:16]), brazo = vapply(w[ok], `[`, "", 3L), num = as.integer(vapply(w[ok], `[`, "", 4L)))[, pos := ifelse(brazo == "L", -num, num)][order(chr, pos)] }
+pos_eub <- { x <- data.table::fread(file.path(CONFIG$app_data, "gene_result_eubayanus.txt"), quote = "\"", colClasses = "character")
+  id <- ifelse(is.na(x$Symbol) | !nzchar(x$Symbol), x$GeneID, x$Symbol); dup <- id %in% id[duplicated(id)]; id[dup] <- paste0(id[dup], "_", x$GeneID[dup])
+  data.table::data.table(orf = id, chr = match(x$chromosome, as.character(as.roman(1:16))), pos = suppressWarnings(as.numeric(x$start_position_on_the_genomic_accession)))[!is.na(chr) & !is.na(pos) & orf %in% genes$eub$orf][order(chr, pos)] }
+# consecutive ORFs in the same group against 1,000 permutations of the group labels
+ligamiento_adyacente <- function(pos, genes, B = 1000L, semilla = 2026L) {
+  set.seed(semilla)
+  d <- merge(pos, genes[, .(orf, cluster)], by = "orf")[order(chr, pos)]
+  pares <- d[, .(a = cluster[-.N], b = cluster[-1L]), by = chr]
+  obs <- mean(pares$a == pares$b)
+  nulo <- replicate(B, { d2 <- copy(d); d2[, cluster := sample(cluster)]; p <- d2[, .(a = cluster[-.N], b = cluster[-1L]), by = chr]; mean(p$a == p$b) })
+  list(obs = obs, esperado = mean(nulo), razon = obs / mean(nulo), p = (1 + sum(nulo >= obs)) / (B + 1), pares = nrow(pares))
+}
+lig <- list(cer = ligamiento_adyacente(pos_cer, genes$cer), eub = ligamiento_adyacente(pos_eub, genes$eub))
+# groups with at least ten ORFs concentrated on one arm (chromosome in S. eubayanus), 2,000 random samples, BH
+ligamiento_grupos <- function(pos, genes, B = 2000L, semilla = 2026L) {
+  set.seed(semilla)
+  d <- merge(pos, genes[, .(orf, cluster)], by = "orf")
+  d[, brazo_id := if ("brazo" %in% names(d)) paste0(chr, brazo) else as.character(chr)]
+  tam <- d[, .N, by = cluster][N >= 10L]
+  out <- lapply(tam$cluster, function(k) {
+    g <- d[cluster == k]; n <- nrow(g); tb <- table(g$brazo_id); fmax <- max(tb) / n; dom <- names(which.max(tb))
+    nulo <- replicate(B, { s <- d[sample.int(nrow(d), n)]; max(table(s$brazo_id)) / n })
+    rango <- g[brazo_id == dom, range(pos)]
+    data.table(cluster = k, orfs = n, brazo_dominante = dom, pct_brazo = round(100 * fmax, 1), pct_esperado = round(100 * mean(nulo), 1),
+               p_perm = (1 + sum(nulo >= fmax)) / (B + 1), desde = rango[1], hasta = rango[2])
+  })
+  rbindlist(out)[order(-pct_brazo)]
+}
+ligg <- list(cer = ligamiento_grupos(pos_cer, genes$cer), eub = ligamiento_grupos(pos_eub, genes$eub))
+for (k in c("cer", "eub")) ligg[[k]][, ligado := p.adjust(p_perm, "BH") < 0.05 & pct_brazo >= 50]
+logmsg("Fig 2 | consecutive ORFs in the same group, observed/permuted: ", sprintf("%.1f/%.1f and %.1f/%.1f", 100 * lig$cer$obs, 100 * lig$cer$esperado, 100 * lig$eub$obs, 100 * lig$eub$esperado),
+       " | concentrated groups: ", sum(ligg$cer$ligado), " of ", nrow(ligg$cer), " and ", sum(ligg$eub$ligado), " of ", nrow(ligg$eub))
+mapa_genoma <- function(pos, genes, ligg, titulo, etiquetar = 10L) {
+  d <- merge(pos, genes[, .(orf, cluster)], by = "orf")[order(chr, pos)]; d[, idx := seq_len(.N), by = chr]
+  pal <- c("#c8102e", "#2e6fb0", "#2e8b3d", "#7e5ea8", "#ea7600", "#00a499", "#eaaa00", "#8a2043", "#59a8d2", "#5e7a46", "#b35a00", "#a06ab4", "#159c88", "#c56a6e", "#4a5fa6", "#8a9a34", "#e39a00", "#35673b", "#d98ba0", "#6e82be")
+  ids <- sort(unique(na.omit(d$cluster))); set.seed(7); colc <- setNames(pal[(sample(seq_along(ids)) - 1L) %% length(pal) + 1L], ids)
+  maxn <- max(d$idx); nchr <- max(d$chr)
+  plot(0, 0, type = "n", xlim = c(0, maxn * 1.02), ylim = c(0.5, nchr + 0.5), axes = FALSE, xlab = "", ylab = "")
+  axis(2, at = nchr:1, labels = as.roman(1:nchr), las = 1, tick = FALSE, cex.axis = 0.62, line = -0.4)
+  axis(1, at = pretty(c(0, maxn)), cex.axis = 0.62); mtext("ORFs in chromosomal order", 1, line = 1.2, cex = 0.68)
+  for (ch in 1:nchr) {
+    t <- d[chr == ch]; y <- nchr + 1 - ch
+    rect(t$idx - 1, y - 0.38, t$idx, y + 0.38, col = ifelse(is.na(t$cluster), "#e4e7ea", colc[as.character(t$cluster)]), border = NA)
+    # centromere (first ORF of the right arm); the right arm of XVI has no trees
+    if ("brazo" %in% names(t) && any(t$brazo == "R")) { cen <- t[brazo == "R", min(idx)]; points(cen - 0.5, y, pch = 21, bg = "white", col = "#1b2127", cex = 0.55, lwd = 0.7) }
+  }
+  # label of the largest linked blocks, at the centre of their dominant run
+  lg <- ligg[ligado == TRUE][order(-orfs)][seq_len(min(etiquetar, sum(ligg$ligado)))]
+  for (i in seq_len(nrow(lg))) {
+    k <- lg$cluster[i]; t <- d[cluster == k]; ch <- as.integer(names(which.max(table(t$chr)))); tt <- t[chr == ch]
+    text(median(tt$idx), nchr + 1 - ch + 0.66, paste0("G", k), cex = 0.48, col = "#1b2127", font = 2)
+  }
+  title(main = titulo, cex.main = 0.75, font.main = 3, adj = 0.04)
+  invisible(colc)
+}
+pdfpng("Fig2", 7.2, 7.6, function() {
+  layout(matrix(c(1, 1, 2, 3), 2, byrow = TRUE), heights = c(1.45, 1))
+  par(mar = c(2.3, 2.6, 1.6, 0.6), mgp = c(1.4, 0.35, 0))
+  mapa_genoma(pos_cer, genes$cer, ligg$cer, "S. cerevisiae: 1,011 strains, 5,903 ORF trees, 210 MST-kNN groups", 14L); mtext("A", side = 3, line = 0.3, adj = -0.03, font = 2, cex = 1.1)
+  par(mar = c(3.2, 3.4, 1.6, 0.6), cex.axis = 0.68, cex.lab = 0.76)
+  v <- rbind(c(lig$cer$esperado, lig$cer$obs), c(lig$eub$esperado, lig$eub$obs)) * 100
+  bp <- barplot(v, beside = TRUE, col = c(adjustcolor(COL$cer, .45), COL$cer, adjustcolor(COL$eub, .45), COL$eub)[c(1, 3, 2, 4)], border = NA,
+    names.arg = c("random assignment", "observed"), ylab = "Adjacent ORFs in the same group (%)", ylim = c(0, 70))
+  legend("topleft", bty = "n", cex = 0.68, fill = c(COL$cer, COL$eub), border = NA, legend = c("S. cerevisiae", "S. eubayanus"))
+  text(bp, v, sprintf("%.1f", v), pos = 3, cex = 0.6); panel("B")
+  par(mar = c(2.3, 2.6, 1.6, 0.6))
+  mapa_genoma(pos_eub, genes$eub, ligg$eub, "S. eubayanus: 471 strains, 3,589 ORF trees, 114 groups", 2L); mtext("C", side = 3, line = 0.3, adj = -0.06, font = 2, cex = 1.1)
 })
 
 # ---- Fig 3: resolution and groups
