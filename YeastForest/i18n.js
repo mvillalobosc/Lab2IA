@@ -10,7 +10,7 @@
   let language = 'es', scheduled = false;
   const changedRoots = new Set();
   try { const saved = localStorage.getItem('bf-interface-language'); if (['es','en','pt-BR'].includes(saved)) language = saved; } catch (_) {}
-  const phrases = Object.keys(dictionary).filter(k => k.length >= 5 || ['país'].includes(k)).sort((a,b) => b.length-a.length);
+  const phrases = Object.keys(dictionary).filter(k => k.length >= 5 || ['país','País'].includes(k)).sort((a,b) => b.length-a.length);
   const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const phrasePattern = new RegExp(phrases.map(escape).join('|'),'g');
   function translate(source) {
@@ -27,7 +27,8 @@
         return dictionary[key][column];
       });
     }
-    if(language==='en')result=result.replace(/([0-9.,]+) de (?=[0-9])/g,'$1 of ');
+    if(language==='en')result=result.replace(/([0-9.,]+) de (?=[0-9])/g,'$1 of ').replace(/(· )de (?=[0-9])/g,'$1of ');
+    result=result.replace(/(^|[^\p{L}])los (?=[0-9])/gu,(m,pre)=>pre+(language==='en'?'the ':'os '));
     return source.slice(0,source.length-source.trimStart().length)+result+source.slice(source.trimEnd().length);
   }
   function isSourceData(node) {
@@ -42,7 +43,10 @@
     if(node.nodeValue!==rendered)node.nodeValue=rendered;
   }
   function apply(roots = [document.body]) {
+    // disconnect() drops the mutations that are still queued (views rendered in several steps): they are translated in this pass.
+    const pending = observer.takeRecords();
     observer.disconnect();
+    if (pending.length) { roots = [...roots]; for (const r of pending) { if (r.type === 'childList') for (const n of r.addedNodes) roots.push(n); else roots.push(r.target); } }
     function process(node){
       if(node.nodeType===3){translateText(node);return;}
       if(node.nodeType!==1||node.closest('#languageSwitch'))return;

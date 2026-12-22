@@ -25,6 +25,10 @@ YeastForest_code/
   cepas_eubayanus.tsv          aislado, linaje y metadata geográfica y ecológica
   preparar_app.R               archivos de datos del visor YeastForest
   figuras_MER.R                Figuras 1 a 5 y las cifras del texto
+  revision_rev1.R              análisis de la revisión 1 (R0 a R6), a partir de los datos del visor
+  revision_rev1b.R             análisis R7 y R8 de la revisión 1 (S. cerevisiae), a partir del VCF
+  vcf2dos.c, ldpairs.c         programas en C que usa revision_rev1b.R
+  figuras_rev1.R               Figuras 1, 3, 4 y 5 de la revisión 1
   Bosque_cerevisiae/
     README.md
     bosque_SCerevisiae.R       bosque de S. cerevisiae
@@ -68,6 +72,22 @@ Los scripts también corren con `source()` o como RStudio Jobs. La configuració
 `clusters_Eubayanus.R` es una variante de `grupos_Eubayanus.R` que además prueba enriquecimiento GO/KEGG en *S. eubayanus*, llevando cada gen a su ORF de *S. cerevisiae*. No es parte del flujo del paper y escribe los mismos `Eubayanus_clusters.tsv` y `Eubayanus_clusters_resumen.tsv` (más `Eubayanus_enriquecimiento.tsv`), así que correr uno sobrescribe el resultado del otro. Su `CONFIG` apunta la anotación a `~/EvolutiveEubayanus/DATA/GCA_003327605.1_genomic.gff`, una ruta que hay que cambiar en otro equipo.
 
 El bosque de *S. cerevisiae* (1.011 aislados, 6.613 ORF) se calculó en un servidor. El número de procesos paralelos se fija con `workers` en `CONFIG`.
+
+#### Análisis de la revisión 1
+
+Los análisis que pidieron los revisores del manuscrito se corren desde esta carpeta, después del flujo anterior:
+
+```
+Rscript revision_rev1.R
+Rscript revision_rev1b.R
+Rscript figuras_rev1.R
+```
+
+`revision_rev1.R` lee los árboles y los grupos desde `../YeastForest/data` y escribe sus tablas en `rev1_out/`. Calcula la estabilidad de los grupos en una grilla más fina de filtros (R1), la distribución de las biparticiones recurrentes por grupo (R2), la frecuencia de respaldo génico sin los ORF ligados (R3), la comparación con el bosque por alineamientos después de colapsar las ramas de largo cero (R4), los subconjuntos de aislados (R5) y las ramas presentes en un solo árbol (R6). Demora cerca de una hora con dos núcleos.
+
+`revision_rev1b.R` escribe en la misma carpeta el enriquecimiento de los grupos concentrados contra un fondo local (R7) y el desequilibrio de ligamiento dentro de las poblaciones (R8). Necesita `gcc` y `zcat`, porque compila `vcf2dos.c` y `ldpairs.c` y lee `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` una sola vez (unos cinco minutos); la matriz de dosis queda en `rev1_ld/` (cerca de 1,5 GB). El script se detiene si el número de SNP retenidos no es el del árbol de referencia. R7 usa las anotaciones GO y la tabla KEGG del paquete `org.Sc.sgd.db` instalado.
+
+`figuras_rev1.R` lee `rev1_out/` y escribe las figuras en `figs_rev1/`.
 
 ### Datos de entrada
 
@@ -140,6 +160,10 @@ YeastForest_code/
   cepas_eubayanus.tsv          isolate, lineage and geographic/ecological metadata
   preparar_app.R               data files of the YeastForest viewer
   figuras_MER.R                Figures 1 to 5 and the numbers reported in the text
+  revision_rev1.R              analyses of revision 1 (R0 to R6), from the data files of the viewer
+  revision_rev1b.R             analyses R7 and R8 of revision 1 (S. cerevisiae), from the VCF
+  vcf2dos.c, ldpairs.c         C programs used by revision_rev1b.R
+  figuras_rev1.R               Figures 1, 3, 4 and 5 of revision 1
   Bosque_cerevisiae/
     README.md
     bosque_SCerevisiae.R       forest of S. cerevisiae
@@ -183,6 +207,22 @@ The scripts can also be run with `source()` or as RStudio Jobs. Settings are at 
 `clusters_Eubayanus.R` is a variant of `grupos_Eubayanus.R` that also tests GO/KEGG enrichment for *S. eubayanus* by mapping each gene to its *S. cerevisiae* ORF. It is not part of the workflow of the paper and it writes the same `Eubayanus_clusters.tsv` and `Eubayanus_clusters_resumen.tsv` (plus `Eubayanus_enriquecimiento.tsv`), so running one overwrites the output of the other. Its `CONFIG` points the annotation to `~/EvolutiveEubayanus/DATA/GCA_003327605.1_genomic.gff`, a path that has to be changed on another machine.
 
 The *S. cerevisiae* forest (1,011 isolates, 6,613 ORFs) was computed on a server. The number of parallel processes is set with `workers` in `CONFIG`.
+
+#### Analyses of revision 1
+
+The analyses requested by the reviewers of the manuscript are run from this folder, after the workflow above:
+
+```
+Rscript revision_rev1.R
+Rscript revision_rev1b.R
+Rscript figuras_rev1.R
+```
+
+`revision_rev1.R` reads the trees and the groups from `../YeastForest/data` and writes its tables to `rev1_out/`. It computes the stability of the groups on a finer grid of filters (R1), the distribution of the recurrent bipartitions across groups (R2), the gene support frequency without linked ORFs (R3), the comparison with the alignment-based forest after collapsing zero-length branches (R4), the subsets of isolates (R5) and the branches found in a single tree (R6). It takes about one hour with two cores.
+
+`revision_rev1b.R` writes to the same folder the enrichment of the concentrated groups against a local background (R7) and the linkage disequilibrium within populations (R8). It needs `gcc` and `zcat`, since it compiles `vcf2dos.c` and `ldpairs.c` and reads `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` once (about five minutes); the dosage matrix is kept in `rev1_ld/` (about 1.5 GB). The script stops if the number of retained SNPs is not that of the reference tree. R7 uses the GO annotations and the KEGG table of the installed `org.Sc.sgd.db` package.
+
+`figuras_rev1.R` reads `rev1_out/` and writes the figures to `figs_rev1/`.
 
 ### Input data
 

@@ -118,6 +118,9 @@ YeastForest_code/Bosque_cerevisiae/SCerevisiae_*
 YeastForest_code/Bosque_eubayanus/Eubayanus_*
 YeastForest_code/data/
 YeastForest_code/figs/
+YeastForest_code/rev1_out/
+YeastForest_code/rev1_ld/
+YeastForest_code/figs_rev1/
 
 # Zodiaco_grd_Code: archivos GRD de Fonasa, base preparada y resultados
 Zodiaco_grd_Code/datos_grd/

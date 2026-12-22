@@ -1602,5 +1602,69 @@ window.BF_TRANSLATIONS={
   "sin coordenadas en gene_result.txt": [
     "No coordinates in gene_result.txt",
     "Sem coordenadas em gene_result.txt"
+  ],
+  "RF media entre sus árboles": [
+    "Mean RF among its trees",
+    "RF média entre suas árvores"
+  ],
+  "todas las guardadas": [
+    "all stored",
+    "todas as guardadas"
+  ],
+  "de los ORFs": [
+    "of the ORFs",
+    "dos ORFs"
+  ],
+  "con ≥": [
+    "with ≥",
+    "com ≥"
+  ],
+  "Cómo leer esta comparación": [
+    "How to read this comparison",
+    "Como ler esta comparação"
+  ],
+  "SNPs por ORF": [
+    "SNPs per ORF",
+    "SNPs por ORF"
+  ],
+  "cuántos SNPs filtrados cayeron dentro de cada ORF": [
+    "how many filtered SNPs fell within each ORF",
+    "quantos SNPs filtrados caíram dentro de cada ORF"
+  ],
+  "Resolución de cada árbol": [
+    "Resolution of each tree",
+    "Resolução de cada árvore"
+  ],
+  "Términos más enriquecidos por especie": [
+    "Most enriched terms per species",
+    "Termos mais enriquecidos por espécie"
+  ],
+  "Las dos especies pasaron por el mismo pipeline, pero no son comparables punto a punto: el panel de": [
+    "The two species went through the same pipeline, but they are not comparable point by point: the panel of",
+    "As duas espécies passaram pelo mesmo pipeline, mas não são comparáveis ponto a ponto: o painel de"
+  ],
+  "tiene más cepas y SNPs, lo que da árboles más resueltos y más ramas que pueden coincidir. Compara las distribuciones (formas y medianas), no los valores absolutos. Los histogramas usan % de los ORFs de cada especie.": [
+    "has more strains and SNPs, which gives more resolved trees and more branches that can coincide. Compare the distributions (shapes and medians), not the absolute values. The histograms use % of the ORFs of each species.",
+    "tem mais cepas e SNPs, o que dá árvores mais resolvidas e mais ramos que podem coincidir. Compare as distribuições (formas e medianas), não os valores absolutos. Os histogramas usam % dos ORFs de cada espécie."
+  ],
+  "VCF filtered_eub sobre CBS12357 (GCA_003327605.1); genes de NCBI (FM1318) ubicados por secuencia": [
+    "VCF filtered_eub on CBS12357 (GCA_003327605.1); NCBI genes (FM1318) located by sequence",
+    "VCF filtered_eub sobre CBS12357 (GCA_003327605.1); genes do NCBI (FM1318) localizados por sequência"
+  ],
+  "linaje": [
+    "lineage",
+    "linhagem"
+  ],
+  "hospedero": [
+    "host",
+    "hospedeiro"
+  ],
+  "localidad": [
+    "locality",
+    "localidade"
+  ],
+  "otros": [
+    "other",
+    "outros"
   ]
 };
