@@ -60,6 +60,12 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | --- | --- | --- |
 | [SolarOptimizerCL](SolarOptimizerCL/) | Recomienda a una empresa chilena cuántos paneles solares y baterías instalar: simula un año hora a hora con las tarifas vigentes y el net billing de la Ley 21.118, y busca el tamaño de mayor valor actual neto. Tiene un modo avanzado con mapa para buscar la dirección y dibujar el techo. | App web |
 
+**Medio ambiente**
+
+| Proyecto | Qué hace | Tipo |
+| --- | --- | --- |
+| [LosBronces](LosBronces/) | Muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar: cuándo hubo descargas, qué se midió en el agua y cuánto manganeso estima el modelo en cada tramo del río, en los canales de riego y en la costa. | App web y código Python |
+
 **Docencia y gestión académica**
 
 | Proyecto | Qué hace | Tipo |
@@ -81,7 +87,7 @@ Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic
 
 | Proyecto | Punto de entrada |
 | --- | --- |
-| BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` abre la demostración; para guardar datos se publica en Apache con PHP 8.1 o superior |
 | PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
@@ -122,7 +128,7 @@ Los archivos de estos proyectos indican una versión publicada en el servidor de
 
 ### Licencias
 
-No hay una licencia común: cada proyecto trae la suya.
+No hay una licencia común: cada proyecto trae la suya. LosBronces no declara una licencia para su código, y su README indica los términos de los datos que usa.
 
 | Licencia | Proyectos |
 | --- | --- |
@@ -207,6 +213,12 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | --- | --- | --- |
 | [SolarOptimizerCL](SolarOptimizerCL/) | Recommends how many solar panels and batteries a Chilean business should install: it simulates a year hour by hour with current tariffs and the net billing of Law 21,118, and searches for the size with the highest net present value. It has an advanced mode with a map to search for the address and draw the roof. | Web app |
 
+**Environment**
+
+| Project | What it does | Type |
+| --- | --- | --- |
+| [LosBronces](LosBronces/) | Shows the Los Bronces spill in the Mapocho River from the mine to the sea: when there were discharges, what was measured in the water and how much manganese the model estimates in each stretch of the river, in the irrigation canals and on the coast. | Web app and Python code |
+
 **Teaching and academic management**
 
 | Project | What it does | Type |
@@ -228,7 +240,7 @@ The web apps open from their `index.html`. Almost all of them work with a double
 
 | Project | Entry point |
 | --- | --- |
-| BACPPlanner, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` opens the demonstration; to store data it is published on Apache with PHP 8.1 or later |
 | PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
@@ -269,7 +281,7 @@ The files of these projects point to a version published on the DIINF server:
 
 ### Licences
 
-There is no common licence: each project carries its own.
+There is no common licence: each project carries its own. LosBronces does not state a licence for its code, and its README gives the terms of the data it uses.
 
 | Licence | Projects |
 | --- | --- |

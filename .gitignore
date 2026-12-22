@@ -133,3 +133,6 @@ SolarOptimizerCL/test/capturas/
 
 # ActasConsejoDIINF: actas reales y adjuntos que guarda el servidor
 ActasConsejoDIINF/data/
+
+# LosBronces: tablas intermedias que escribe analisis/recalcular.py
+LosBronces/analisis/datos_dash/
