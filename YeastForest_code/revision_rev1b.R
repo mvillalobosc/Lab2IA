@@ -8,9 +8,9 @@
 # Run: Rscript revision_rev1b.R, in the folder of revision_rev1.R (its functions and
 # CONFIG are used). About 15 minutes with two cores; nearly all of it is the single
 # pass over the VCF, which is skipped if dos.bin already exists.
-# R7 needs the Bioconductor package org.Sc.sgd.db (its SQLite file is read with
-# DBI/RSQLite). The manuscript used version 3.18.0, the release of the enrichment of
-# the groups; the script warns if the installed release gives other GO counts. R8 needs gcc and zcat: vcf2dos.c and ldpairs.c (same folder) are
+# R7 needs the Bioconductor package org.Sc.sgd.db version 3.18.0, the release used by
+# clusters_SCerevisiae.R (its SQLite file is read with DBI/RSQLite).
+# R8 needs gcc and zcat: vcf2dos.c and ldpairs.c (same folder) are
 # compiled and run from here. vcf2dos applies the filters of bosque_SCerevisiae.R
 # (biallelic SNPs, FILTER PASS or '.', call rate >= 0.90, at least two dosages),
 # so it must keep the same number of SNPs as the reference tree; the run stops if not.
@@ -24,7 +24,7 @@ suppressPackageStartupMessages({ library(data.table) })
 CONFIG2 <- list(
   permutaciones = 2000L, min_orfs_grupo = 10L,    # concentration test of figuras_MER.R: groups with >= 10 ORFs, 2,000 random samples
   flanco_orfs = 25L,                              # R7: ORFs added on each side of the segment of a group
-  sgd_sqlite = "",                                # R7: org.Sc.sgd.sqlite; empty = the one of the installed org.Sc.sgd.db (manuscript: version 3.18.0)
+  sgd_sqlite = "",                                # R7: org.Sc.sgd.sqlite; empty = the one of the installed org.Sc.sgd.db
   vcf = "Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz",   # R8: the VCF used by bosque_SCerevisiae.R
   dosis = "rev1_ld",                              # R8: working folder of the dosage matrix (about 1.5 GB)
   linajes_min = 20L, maf = 0.05, tasa_llamado = 0.90,   # R8: lineage size; minor allele frequency and call rate within the lineage
@@ -86,10 +86,9 @@ etapa_R7 <- function(B, lig, cfg = CONFIG, cfg2 = CONFIG2) {
       ventanas = length(w), ventanas_con_k_o_mas = sum(w >= kg), p_ventanas = (1 + sum(w >= kg)) / (length(w) + 1), max_en_ventana = max(c(w, 0L)))
   }
   t <- rbindlist(filas); t[, p_local_adj := p.adjust(p_local, "BH")]
-  # The GO counts recomputed here must equal those stored with the groups (Table 2). They do with org.Sc.sgd.db 3.17.0 and 3.18.0,
-  # the release used by clusters_SCerevisiae.R for the manuscript; later releases change them by one or two genes.
+  # Check: the GO counts computed here equal those stored with the enrichment of the groups
   dif <- t[base != "KEGG" & (k_recalculado != k_global | n_recalculado != n_global | K_recalculado != K_global | N_recalculado != N_global)]
-  if (nrow(dif)) logmsg("WARNING: the installed org.Sc.sgd.db differs from the release used for the enrichment of the groups (groups ", paste(dif$cluster, collapse = ", "), "); use version 3.18.0 to reproduce the manuscript")
+  if (nrow(dif)) logmsg("WARNING: GO counts differ from those stored with the groups (groups ", paste(dif$cluster, collapse = ", "), "); R7 expects org.Sc.sgd.db 3.18.0")
   else logmsg("GO counts equal to those of the enrichment of the groups")
   write_tsv(t, file.path(cfg$salida, "R7_enriquecimiento_local_cerevisiae.tsv")); t
 }
