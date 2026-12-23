@@ -30,6 +30,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repite un análisis ingenuo del signo zodiacal frente a los registros GRD de Fonasa y prueba si las variables que retiene predicen el signo en datos que no usó. | Pipeline R |
 | [OncoGRDCL_code](OncoGRDCL_code/) | Caracteriza los egresos oncológicos GRD de Fonasa (2019-2024) mediante selección de características: con datos de ingreso, modelos supervisados y valores SHAP ordena los atributos asociados a la mortalidad, la severidad y el consumo de recursos, con validación en 2024. | Pipeline R |
 | [TE_worldwide_code](TE_worldwide_code/) | Estima con DEA la eficiencia técnica de los sistemas de salud de 120 países entre 2015 y 2020 y compara cómo cambia según el conjunto de referencia. | Pipeline R |
+| [PlataformaREM](PlataformaREM/) | Consulta, para el observatorio OPSIS, los REM, las camas y egresos, las urgencias, la categorización de pacientes y el gasto pagado de la red de salud de Chile por año, Servicio de Salud y establecimiento, con datos del DEIS y de Presupuesto Abierto, y descarga un informe en PDF. | App web |
 | [panel-eficiencia-hospitalaria](panel-eficiencia-hospitalaria/) | Muestra cuánto produce cada hospital público de Chile con sus camas y su gasto, año por año de 2016 a 2024, con DEA sobre datos de DEIS, FONASA y Presupuesto Abierto, y lo explica en palabras simples hospital por hospital. Trae el código R y los cuadernos que rehacen los datos. | App web y código R |
 | [RheumaCL](RheumaCL/) | Muestra los resultados de la 1.ª Encuesta de la Red de Pacientes Reumáticos de Chile por enfermedad y por región: perfil de los pacientes, enfermedades combinadas, tratamientos y brechas de acceso. | App web |
 | [RheumaCL_code](RheumaCL_code/) | Caracteriza 12 enfermedades reumáticas con esa encuesta: selecciona variables con chi-cuadrado, compara tres modelos de aprendizaje automático con validación cruzada repetida y explica el mejor con valores SHAP. | Código R de un artículo |
@@ -83,11 +84,11 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 
 ### Cómo abrir o correr cada proyecto
 
-Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic, sin servidor; PaleoColorCL necesita un servidor local porque usa módulos ES y la cámara, y PDF2JATS es una app Flask que se levanta con Python. Los pipelines en R se corren desde la carpeta del proyecto con el script que indica la tabla. Cada README detalla los requisitos, los paquetes y los datos que hacen falta.
+Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic, sin servidor; PaleoColorCL necesita un servidor local porque usa módulos ES y la cámara, y PDF2JATS es una app Flask que se levanta con Python. PlataformaREM abre con doble clic, pero necesita internet porque pide los datos al servicio de consultas de OPSIS. Los pipelines en R se corren desde la carpeta del proyecto con el script que indica la tabla. Cada README detalla los requisitos, los paquetes y los datos que hacen falta.
 
 | Proyecto | Punto de entrada |
 | --- | --- |
-| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` abre la demostración; para guardar datos se publica en Apache con PHP 8.1 o superior |
 | PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
@@ -183,6 +184,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 | [Zodiaco_grd_Code](Zodiaco_grd_Code/) | Repeats a naive analysis of zodiac sign against the FONASA DRG records and tests whether the variables it keeps predict the sign on data it did not use. | R pipeline |
 | [OncoGRDCL_code](OncoGRDCL_code/) | Characterises the FONASA DRG cancer discharges (2019-2024) through feature selection: with admission data, supervised models and SHAP values it ranks the attributes associated with mortality, severity and resource use, with validation on 2024. | R pipeline |
 | [TE_worldwide_code](TE_worldwide_code/) | Estimates with DEA the technical efficiency of the health systems of 120 countries from 2015 to 2020 and compares how it changes with the reference set. | R pipeline |
+| [PlataformaREM](PlataformaREM/) | Queries, for the OPSIS observatory, the REM forms, beds and discharges, emergency care, patient categorisation and spending paid of the Chilean health network by year, Health Service and facility, with data from DEIS and Presupuesto Abierto, and downloads a PDF report. | Web app |
 | [panel-eficiencia-hospitalaria](panel-eficiencia-hospitalaria/) | Shows how much each Chilean public hospital produces with its beds and spending, year by year from 2016 to 2024, with DEA on data from DEIS, FONASA and Presupuesto Abierto, and explains it in plain words hospital by hospital. It ships the R code and the notebooks that rebuild the data. | Web app and R code |
 | [RheumaCL](RheumaCL/) | Shows the results of the 1st Survey of the Chilean Network of Rheumatic Patients by disease and by region: patient profile, combined diseases, treatments and access gaps. | Web app |
 | [RheumaCL_code](RheumaCL_code/) | Characterises 12 rheumatic diseases with that survey: it selects variables with a chi-square test, compares three machine learning models with repeated cross-validation and explains the best one with SHAP values. | R code of a paper |
@@ -236,11 +238,11 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 
 ### How to open or run each project
 
-The web apps open from their `index.html`. Almost all of them work with a double click, without a server; PaleoColorCL needs a local server because it uses ES modules and the camera, and PDF2JATS is a Flask app started with Python. The R pipelines run from the project folder with the script given in the table. Each README lists the requirements, packages and data needed.
+The web apps open from their `index.html`. Almost all of them work with a double click, without a server; PaleoColorCL needs a local server because it uses ES modules and the camera, and PDF2JATS is a Flask app started with Python. PlataformaREM opens with a double click, but it needs an internet connection because it requests its data from the OPSIS query service. The R pipelines run from the project folder with the script given in the table. Each README lists the requirements, packages and data needed.
 
 | Project | Entry point |
 | --- | --- |
-| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
+| BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` opens the demonstration; to store data it is published on Apache with PHP 8.1 or later |
 | PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
