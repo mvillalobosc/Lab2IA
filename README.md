@@ -65,7 +65,7 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 
 | Proyecto | Qué hace | Tipo |
 | --- | --- | --- |
-| [LosBronces](LosBronces/) | Muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar: cuándo hubo descargas, qué se midió en el agua y cuánto manganeso estima el modelo en cada tramo del río, en los canales de riego y en la costa. | App web y código Python |
+| [LosBronces](LosBronces/) | Muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar: cuándo hubo descargas, qué se midió en el agua, qué estima el modelo en el río, los canales de riego y la costa, y qué especies se han registrado en esos lugares. | App web y código Python |
 
 **Docencia y gestión académica**
 
@@ -129,13 +129,14 @@ Los archivos de estos proyectos indican una versión publicada en el servidor de
 
 ### Licencias
 
-No hay una licencia común: cada proyecto trae la suya. LosBronces no declara una licencia para su código, y su README indica los términos de los datos que usa.
+No hay una licencia común: cada proyecto trae la suya.
 
 | Licencia | Proyectos |
 | --- | --- |
 | MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, panel-eficiencia-hospitalaria, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT para el código y CC BY 4.0 para los datos y protocolos | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
+| GPL 3.0 | LosBronces |
 | Licencia académica propia: permite revisión académica, docencia y reproducibilidad con atribución, y pide permiso para reutilizar o redistribuir | StrokeAccessCL |
 | Todos los derechos reservados | ActasConsejoDIINF, ResearchAnalyser |
 
@@ -219,7 +220,7 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 
 | Project | What it does | Type |
 | --- | --- | --- |
-| [LosBronces](LosBronces/) | Shows the Los Bronces spill in the Mapocho River from the mine to the sea: when there were discharges, what was measured in the water and how much manganese the model estimates in each stretch of the river, in the irrigation canals and on the coast. | Web app and Python code |
+| [LosBronces](LosBronces/) | Shows the Los Bronces spill in the Mapocho River from the mine to the sea: when there were discharges, what was measured in the water, what the model estimates in the river, the irrigation canals and the coast, and which species have been recorded there. | Web app and Python code |
 
 **Teaching and academic management**
 
@@ -283,13 +284,14 @@ The files of these projects point to a version published on the DIINF server:
 
 ### Licences
 
-There is no common licence: each project carries its own. LosBronces does not state a licence for its code, and its README gives the terms of the data it uses.
+There is no common licence: each project carries its own.
 
 | Licence | Projects |
 | --- | --- |
 | MIT | BACPPlanner, BookAnalyses, ConscienciaDiscreta_code, MOPhyloKmer, OncoGRDCL_code, PDF2JATS, PaleoColorCL, PaleoForest, panel-eficiencia-hospitalaria, Papelucho, PhyloGEOYeast, PichintunNLP, RheumaCL, RheumaCL_code, SolarOptimizerCL, StrokeAccessRM, StrokeGRDCL, TE_worldwide_code, YeastForest, YeastForest_code, Zodiaco_grd_Code |
 | MIT for the code and CC BY 4.0 for the data and protocols | PhyloOptReview_code, SNN_ANN_code |
 | CC BY-SA 4.0 | Phyli |
+| GPL 3.0 | LosBronces |
 | Own academic licence: it allows academic review, teaching and reproducibility with attribution, and asks for permission to reuse or redistribute | StrokeAccessCL |
 | All rights reserved | ActasConsejoDIINF, ResearchAnalyser |
 

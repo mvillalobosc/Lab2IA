@@ -27,7 +27,7 @@ h1,.lb .lb-sec>h2{color:#112c3c;font-size:clamp(30px,2.63vw,52px);font-weight:73
 .mapcard{overflow:hidden;display:flex;flex-direction:column}
 .scape{position:relative;isolation:isolate;background:#dfe5d6;flex:1;min-height:var(--hmap);overflow:hidden}
 #cuenca{position:absolute;inset:0;overflow:hidden;cursor:grab;user-select:none;touch-action:none}
-#cuenca.panning{cursor:grabbing}.basemap,#water{position:absolute;inset:0;display:block}.basemap{transform-origin:0 0;max-width:none;pointer-events:none}#water{width:100%;height:100%;overflow:hidden}
+#cuenca.panning{cursor:grabbing}.basemap,#water{position:absolute;inset:0;display:block}.basemap{transform-origin:0 0;max-width:none;pointer-events:none;filter:saturate(.32) brightness(1.1) contrast(.92)}#water{width:100%;height:100%;overflow:hidden}
 .casing,.riverflow{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.casing{stroke:#fff;stroke-width:9.6;filter:drop-shadow(0px 1px 1px #0f263c52)}.riverflow{stroke-width:6.3}
 .mark,.hit-label{cursor:pointer}.mark:hover,.mark:focus-visible{filter:drop-shadow(0 0 4px #00716f)}.mark:hover circle:first-child{stroke:#143649;stroke-width:2.4}
 .map-label,.label-origin,.label-chosen{font-family:"DM Sans",sans-serif;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#465755;pointer-events:none}
@@ -796,7 +796,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 
 /* Deriva costera */
 .ocn{grid-column:1/-1;color:#112f41;max-width:100%;min-width:0;font-size:14px;margin-bottom:12px}
-.ocn-head,.ocn-controls,.ocn-label,.ocn-key,.ocn-timebar>div,.ocn-modes,.ocn-scale{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ocn-head,.ocn-controls,.ocn-label,.ocn-key,.ocn-timebar>div,.ocn-modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ocn-head,.ocn-timebar>div,.ocn-label{justify-content:space-between}
 .ocn .ocn-head h2{font-size:clamp(21px,1.65vw,29px);margin:0 0 3px;letter-spacing:-.03em}
 .ocn-cred{font-size:13px;color:#4d6372}.ocn-cred a,.ocn a,.ocn-fuente a,.ocn-author a,.ocn-csv{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#00665e}
@@ -815,8 +815,9 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .ocn-mapkey,.ocn-modes,.ocn-more,.ocn-foot,.ocn-pop{position:absolute}
 .ocn-mapkey,.ocn-modes,.ocn-more{background:#fffffffa;border-radius:9px;box-shadow:0 2px 9px #18395217}
 .ocn-mapkey{top:13px;left:13px;padding:10px 12px;max-width:calc(100% - 26px);font-size:12px}
-.ocn-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:240px;max-width:100%;font-size:10px;text-align:center;font-weight:630;color:#3d5164;margin-top:7px}
-.ocn-scale span{border-top:6px solid var(--oc);padding:3px 1px 0;white-space:nowrap}
+/* La leyenda del mar es la barra continua del río, con las décadas del mar. */
+.ocn-scale{display:block;width:240px;max-width:100%;margin-top:7px}
+.ocn-scale .cortes-cont{color:#3d5164}
 .ocn-hour{color:#536d78;line-height:1.3;margin-top:4px;font-size:11px}
 .ocn-modes{right:12px;top:13px;gap:2px;padding:3px}
 .ocn-modes button{border:none;font-size:12px;padding:6px 8px}.ocn-more{right:13px;top:107px;display:grid;overflow:hidden}
@@ -1148,7 +1149,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explore[data-vista=mar] .scape .tools button:not(#expand){display:none}
 #explore.expanded[data-vista=mar] .mapcard{grid-column:1/-1}
 #ley-movil-mar .ocn-scale{width:100%;margin-top:1px}
-#ley-movil-mar .ocn-scale span{padding-top:1px}
+
 
 /* La exploración empieza en el mapa. El desglose se consulta dentro de cada tema. */
 .lb #mapa-rio{padding-block:clamp(16px,1.55vw,30px) 0}
@@ -1355,17 +1356,8 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explore .pie-recorrido #datos-tramo>summary{display:flex;align-items:center;gap:8px;height:45px;padding:0 4px;font-size:13px;color:#254a5b;white-space:nowrap}
 #explore .pie-recorrido #datos-tramo>summary .ico{width:17px;height:17px;color:#006e69}
 #explore .pie-recorrido #datos-tramo[open]>.detalle-interior{margin-top:10px}
-#explore .atajos-entorno{width:fit-content;grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:center;gap:clamp(9px,1.5vw,36px);min-height:45px;z-index:1}
 #explore .pie-recorrido:has(#datos-tramo[open]){grid-template-rows:45px auto}
 #explore .pie-recorrido:has(#datos-tramo[open]) #datos-tramo{align-self:start}
-#explore .atajos-entorno button{border:0;display:inline-flex;gap:7px;align-items:center;justify-content:center;font-size:clamp(12px,.91vw,15px);padding:4px 0;color:#274b5d;font-weight:590}
-#explore .atajos-entorno button:hover span{color:#007571;text-decoration:underline;text-underline-offset:3px}
-#explore .atajos-entorno .ico{color:#036d78;background:#dcefed;box-sizing:border-box;padding:7px;width:34px;height:34px;border-radius:50%;transition:transform .14s ease}
-#explore .atajos-entorno button:hover .ico{transform:translateY(-2px)}
-#explore .atajos-entorno [data-go=af-mar] .ico{background:#e1ecf9;color:#346293}
-#explore .atajos-entorno [data-go=af-plantas] .ico{background:#e1f0e2;color:#447843}
-#explore .atajos-entorno [data-go=af-cultivos] .ico{background:#f8ead4;color:#976016}
-#explore .atajos-entorno [data-go=du-meses] .ico{background:#e8e6f6;color:#675799}
 .lb .lb-foot{display:block;padding-block:20px}
 .lb .lb-foot .creditos-principales{display:flex;justify-content:space-between;gap:20px 35px;align-items:flex-start}
 .lb .firma-pie{display:flex;align-items:flex-start;gap:12px;line-height:1.38}
@@ -1392,9 +1384,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
  #explore .cinta-mapa .medallon{display:none}
  #explore .indicador-ruta{flex-basis:224px}
  #explore .cinta-mapa #santiago-mn:not([hidden]){flex-basis:19%}
- #explore .atajos-entorno{gap:12px}
- #explore .atajos-entorno button{gap:5px}
- #explore .atajos-entorno button .ico{width:29px;height:29px;padding:5px}
  #explore .cinta-mapa .onda-mini{width:39px}
 }
 @media(max-width:1000px){
@@ -1404,7 +1393,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
  .lb .firma-pie .ico{display:none}
  .lb .lb-foot .creditos-principales{flex-wrap:wrap}
  #explore .pie-recorrido{display:flex;align-items:stretch;flex-direction:column}
- #explore .atajos-entorno{display:flex;justify-content:space-evenly;width:100%}
  #explore .pie-recorrido #datos-tramo>summary{height:37px}
 }
 @media(max-width:800px){
@@ -1432,8 +1420,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
  #explore .cinta-mapa #santiago-mn b,#explore .cinta-mapa #zona-numeros>div>span,#explore .cinta-mapa #zona-numeros button.ir-extremo,#explore .cinta-mapa #cifras-costa span{font-size:10.5px;line-height:1.18;min-height:25px;align-items:end;padding-bottom:1px}
  #explore .cinta-mapa #zona-numeros b,#explore .cinta-mapa #santiago-mn strong,#explore #cifras-costa b{font-size:clamp(11px,3.16vw,15px)}
  #explore .cinta-mapa .mini-serie,#explore #santiago-mn b .ico,#explore .ir-extremo .ico{display:none!important}
- #explore .atajos-entorno{gap:5px;align-items:flex-start}
- #explore .atajos-entorno button{flex-direction:column;flex:1;line-height:1.22;max-width:100px;justify-content:flex-start;font-size:11px}
  .lb .lb-foot .creditos-principales{display:grid}
  .lb .firma-pie p,.lb .firma-pie p a{font-size:12px}
  #explore .cinta-mapa{min-height:95px;gap:3px;padding:6px 1px}
@@ -1442,7 +1428,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 @media(max-width:370px){
  #explore .tramo-menu button .ico{display:none}
  #explore .cinta-mapa #zona-numeros>div,#explore .cinta-mapa #santiago-mn:not([hidden]),#explore #cifras-costa>div{padding-inline:3px}
- #explore .atajos-entorno button{font-size:10px}
 }
 /* El recuadro deja a la vista la red completa incluso al cambiar de dispositivo. */
 @media(min-width:1091px){
@@ -1455,7 +1440,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
  #mapa-rio .firma-mar{padding-left:0;border-left:0}
 }
 @media(max-width:690px){
- #explore .atajos-entorno button{min-width:0;font-size:10.5px;line-height:1.35}
  #explore .tramo-menu button[data-vista=todo]{font-size:11.5px}
  #explore .cinta-mapa #zona-numeros>div>span,#explore .cinta-mapa #zona-numeros button.ir-extremo,#explore .cinta-mapa #santiago-mn b{align-items:flex-end;min-height:24px}
  #explore .cinta-mapa #zona-numeros>div:last-child{padding-right:4px}
@@ -1466,3 +1450,75 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
  #explore .tramo-menu button[data-vista=todo] span{white-space:nowrap;font-size:11px}
 }
 .lb .firma-pie .ico:not(:first-child){width:14px;height:14px;vertical-align:middle;margin:0 0 0 2px}.lb .firma-pie a .ico{width:14px;height:14px;vertical-align:middle;margin:0}
+
+.barra-mn{position:relative;height:9px;margin:4px 0 2px}
+.barra-mn span{position:absolute;inset:0;border-radius:4px}
+.barra-mn i.banda{background:none;border:2px solid #163547;border-radius:4px;width:auto}
+.barra-mn i.banda::after{display:none}
+#nota-mn-canales{margin-top:5px;font-size:10.5px;line-height:1.35;color:#6a7f8b}
+.metric i{font-style:normal}
+.barra-mn i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#163547;transform:translateX(-1px)}
+.barra-mn i::after{content:'';position:absolute;left:-3px;top:-3px;border:4px solid transparent;border-top-color:#163547}
+.cortes-cont{position:relative;height:15px;font-size:10px;font-weight:600;color:#526d7a}
+.cortes-cont span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* ---------------------------------------------------------------- pestaña del simulador
+   Reusa las tarjetas, el relieve, la leyenda y la barra de tiempo del mapa del resumen; lo propio
+   es el formulario del escenario y el gráfico de series. */
+.sim-grid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:18px;align-items:start}
+.sim-grid>.sim-serie{grid-column:1/-1}
+.sim-form h3{font-size:15px;margin:16px 0 8px}
+.sim-form h3:first-child{margin-top:0}
+.sim-presets{display:grid;gap:6px}
+.sim-preset{text-align:left;padding:9px 12px;border:1px solid var(--linea);border-radius:9px;background:#fff;font-size:13.5px;font-weight:560;line-height:1.3;cursor:pointer}
+.sim-preset:hover{border-color:var(--teal)}
+.sim-preset[aria-pressed=true]{background:#00706a;border-color:#00706a;color:#fff}
+.sim-campos{display:grid;gap:9px}
+.sim-campo{display:grid;gap:3px;font-size:13px}
+.sim-campo>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--tinta2)}
+.sim-campo>span i{font-style:normal;color:var(--faint)}
+.sim-campo input{padding:6px 9px;border:1px solid var(--linea);border-radius:7px;font:inherit;font-size:14px;width:100%}
+.sim-campo input:disabled{background:#f4f7f8;color:var(--faint)}
+.sim-campo small{color:var(--faint);font-size:11.5px;line-height:1.35}
+.sim-campo .lb-sello{font-size:10.5px;padding:2px 6px}
+.sim-card{min-height:520px}
+.sim-barra{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;border-bottom:1px solid #dee6e7}
+.sim-chips{display:flex;gap:6px;flex-wrap:wrap}
+.sim-chip{padding:7px 13px;border:1px solid var(--linea);border-radius:999px;background:#fff;font-size:13px;font-weight:560;cursor:pointer}
+.sim-chip[aria-pressed=true]{background:#00706a;border-color:#00706a;color:#fff}
+.sim-ref{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tinta2)}
+.sim-ref select{padding:6px 9px;border:1px solid var(--linea);border-radius:7px;font:inherit;font-size:13px;max-width:330px}
+#sim-numeros{display:flex;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #dee6e7}
+#sim-numeros>div{display:grid;gap:2px;padding:0 20px;border-left:1px solid #cfdddf;align-content:center}
+#sim-numeros>div:first-child{padding-left:0;border-left:0}
+#sim-numeros span{font-size:12.5px;color:#4e6874;font-weight:535}
+#sim-numeros b{font-size:clamp(17px,1.3vw,25px);letter-spacing:-.023em;font-variant-numeric:tabular-nums}
+#sim-numeros>div:first-child b{color:#006f68}
+.sim-card .scape{min-height:430px}
+#sim-cuenca{position:absolute;inset:0;overflow:hidden;background:#e7f2f2}
+#sim-cuenca .basemap,#sim-water{position:absolute;inset:0;display:block}
+#sim-cuenca .basemap{transform-origin:0 0;max-width:none;pointer-events:none;filter:saturate(.32) brightness(1.1) contrast(.92)}
+#sim-water{width:100%;height:100%;overflow:hidden}
+.sim-hito{font-size:11.5px;font-weight:620;fill:#163547;paint-order:stroke;stroke:#ffffffd9;stroke-width:3.4px}
+.sim-serie svg{width:100%;height:auto}
+.sim-eje text{font-size:11px;fill:#4c606d}
+.sim-eje path,.sim-eje line{stroke:#cfdddf}
+.sim-umbral{stroke:#810831;stroke-width:1.3;stroke-dasharray:5 4;opacity:.8}
+.sim-umbral-t{font-size:10.5px;fill:#810831}
+.sim-ahora{stroke:#163547;stroke-width:1.2;opacity:.45}
+.sim-ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--tinta2);margin-top:6px}
+.sim-ley i{display:inline-block;width:11px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sim-barra-caja{position:relative;margin:8px 0 2px}
+.sim-escala{height:9px;border-radius:4px}
+.sim-leymarca{position:absolute;top:-3px;bottom:-3px;width:2px;background:#163547;transform:translateX(-1px)}
+.sim-leymarca.banda{background:none;border:2px solid #163547;border-radius:4px;width:auto}
+.sim-leymarca.banda::after{display:none}
+.sim-leymarca::after{content:'';position:absolute;left:-3px;top:-3px;border:4px solid transparent;border-top-color:#163547}
+.sim-leynums{position:relative;height:15px;font-size:10.5px;font-weight:600;color:#4c606d}
+.sim-leynums span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sim-video{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border-top:1px solid #dee6e7;font-size:13px;color:var(--tinta2)}
+.sim-video b{font-size:13px;color:var(--tinta)}
+.sim-video select{padding:5px 8px;border:1px solid var(--linea);border-radius:7px;font:inherit;font-size:13px;margin-left:5px}
+.sim-video button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid #00706a;border-radius:8px;background:#00706a;color:#fff;font:inherit;font-size:13px;font-weight:560;cursor:pointer}
+.sim-video button:disabled{opacity:.6;cursor:progress}
+.sim-video #sim-vid-est{flex:1 1 100%;color:var(--faint);font-size:12px}
+@media (max-width:900px){.sim-grid{grid-template-columns:minmax(0,1fr)}.sim-card .scape{min-height:340px}}
