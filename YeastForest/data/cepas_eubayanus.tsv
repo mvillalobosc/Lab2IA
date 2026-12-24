@@ -7,7 +7,7 @@ cepa	Linaje	País	Localidad	Hospedero	Sustrato	Continente
 AA3	PA	Chile	Alto Bio Bio	N. pumilio	Bark	SouthAmerica
 AA4	PA	Chile	Alto Bio Bio	N. pumilio	Bark	SouthAmerica
 ABFM5L	Admix	China	Himalayan	Oak	Bark	Asia
-C12	PB4	Chile	Valdivia	N. antarctica	Bark	SouthAmerica
+C12	SoAm1	Chile	Valdivia	N. antarctica	Bark	SouthAmerica
 CDFM21L	Admix	China	Himalayan	Oak	Bark	Asia
 CL1001.1	PB1	Chile	Torres del Paine	N. pumilio	Bark	SouthAmerica
 CL1002.1	PB1	Chile	Torres del Paine	N. pumilio	Bark	SouthAmerica
@@ -146,11 +146,11 @@ CO142	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO143	Admix	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO144	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO145	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
-CO146	PB5	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
+CO146	PB4	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO147	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO148	Admix	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
-CO149	PB5	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
-CO150	PB5	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
+CO149	PB4	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
+CO150	PB4	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO151	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO152	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
 CO153	PB3	Chile	Antillanca	N. pumilio	Bark	SouthAmerica
@@ -209,14 +209,14 @@ CO97	PB3	Chile	Villarrica	N. pumilio	Bark	SouthAmerica
 CO98	PB3	Chile	Villarrica	N. pumilio	Bark	SouthAmerica
 CO99	PB3	Chile	Villarrica	N. pumilio	Bark	SouthAmerica
 LV1	Admix	Chile	Lago Verde	N. pumilio	Bark	SouthAmerica
-NR1	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR2	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR3	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR4	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR5	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR6	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR7	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
-NR8	PB4	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR1	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR2	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR3	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR4	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR5	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR6	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR7	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
+NR8	SoAm1	Chile	Ñielol	N. antarctica	Bark	SouthAmerica
 P1C1	Admix	New Zealand	Kaimanawa Forest Park	Unknown	Unknown	Oceania
 PT1	PB1	Chile	Puerto Tranquilo	N. pumilio	Bark	SouthAmerica
 PT2	PB1	Chile	Puerto Tranquilo	N. pumilio	Bark	SouthAmerica
@@ -243,15 +243,15 @@ yHAB110	Admix	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
 yHAB111	Admix	Argentina	Lanin	N. obliqua	Bark	SouthAmerica
 yHAB112	Admix	Argentina	Tierra del Fuego	N. antarctica	Bark	SouthAmerica
 yHAB113	Admix	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
-yHAB114	PB6	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
-yHAB115	PB6	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
+yHAB114	SoAm2	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
+yHAB115	SoAm2	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
 yHAB116	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHAB117	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
-yHAB118	PB6	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
+yHAB118	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
 yHAB119	Admix	Argentina	Lanin	N. obliqua	Soil	SouthAmerica
-yHAB120	PB6	Argentina	Tierra del Fuego	N. pumilio	Soil	SouthAmerica
+yHAB120	SoAm2	Argentina	Tierra del Fuego	N. pumilio	Soil	SouthAmerica
 yHAB121	Admix	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
-yHAB122	PB6	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
+yHAB122	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
 yHAB124	PB2	Argentina	Nahuel Huapi	N. pumilio	Leaves	SouthAmerica
 yHAB125	PB2	Argentina	Nahuel Huapi	N. pumilio	Leaves	SouthAmerica
 yHAB126	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
@@ -259,8 +259,8 @@ yHAB47	Admix	Netherlands	Netherlands	brewing strain	Unknown	Europe
 yHAB489	Admix	Argentina	Santa Cruz	N. antarctica	Fungi	SouthAmerica
 yHAB491	Admix	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
 yHAB505	Admix	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
-yHAB54	PB5	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
-yHAB55	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB54	PB4	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
+yHAB55	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB56	Admix	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
 yHAB564	Admix	Argentina	Área Lago La Plata	N. pumilio	Bark	SouthAmerica
 yHAB565	Admix	Argentina	Área Lago La Plata	N. pumilio	Bark	SouthAmerica
@@ -268,48 +268,48 @@ yHAB566	PB1	Argentina	Área Lago La Plata	N. pumilio	Bark	SouthAmerica
 yHAB567	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB568	PA	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB569	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
-yHAB57	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB57	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB570	Admix	Chile	Nahuelbuta	N. pumilio	Bark	SouthAmerica
 yHAB571	Admix	Chile	Nahuelbuta	N. pumilio	Bark	SouthAmerica
 yHAB572	Admix	Chile	Nahuelbuta	N. pumilio	Bark	SouthAmerica
 yHAB573	Admix	Chile	Nahuelbuta	N. pumilio	Bark	SouthAmerica
 yHAB574	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
-yHAB576	PB4	Chile	Nielol	N. dombeyi	Bark	SouthAmerica
+yHAB576	SoAm1	Chile	Nielol	N. dombeyi	Bark	SouthAmerica
 yHAB577	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB578	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB58	Admix	Argentina	Nahuel Huapi	Discaria chacaye	Bark	SouthAmerica
-yHAB59	PB5	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
+yHAB59	PB4	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB61	Admix	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
-yHAB62	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB62	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB63	PA	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB64	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
-yHAB65	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB65	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB66	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
 yHAB67	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
-yHAB68	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB68	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB69	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB70	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB71	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB73	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHAB74	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
-yHAB75	PB5	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
+yHAB75	PB4	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
 yHAB76	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
-yHAB77	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHAB77	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHAB78	Admix	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
 yHAB79	PA	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
-yHAB80	PB6	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
-yHAB81	PB6	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
-yHAB82	PB6	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
-yHAB83	PB6	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
-yHAB84	PB6	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
+yHAB80	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
+yHAB81	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
+yHAB82	SoAm2	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
+yHAB83	SoAm2	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
+yHAB84	SoAm2	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
 yHAB85	Admix	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
-yHAB86	PB6	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
+yHAB86	SoAm2	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
 yHAB87	PB1	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHAB88	PB1	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHAB89	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHAB90	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHAB91	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
-yHAB92	PB6	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
+yHAB92	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
 yHAB93	Admix	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
 yHAB94	PA	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
 yHAB95	PA	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
@@ -324,15 +324,15 @@ yHCT104	PA	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
 yHCT105	PB3	Argentina	Nahuel Huapi	N. pumilio	Soil	SouthAmerica
 yHCT106	Admix	Argentina	Glaciares	N. antarctica	Soil	SouthAmerica
 yHCT107	PB2	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
-yHCT108	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
-yHCT112	PB6	Argentina	Tierra del Fuego	N. antarctica	Bark	SouthAmerica
-yHCT113	PB6	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
+yHCT108	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHCT112	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Bark	SouthAmerica
+yHCT113	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Soil	SouthAmerica
 yHCT114	PA	Argentina	Lanin	N. obliqua	Seed	SouthAmerica
 yHCT115	PB3	Argentina	Nahuel Huapi	N. dombeyi	Soil	SouthAmerica
 yHCT116	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHCT117	PB2	Argentina	Nahuel Huapi	N. pumilio	Fungi	SouthAmerica
 yHCT119	PB2	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
-yHCT120	PB5	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
+yHCT120	PB4	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
 yHCT129	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT160	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT46	PA	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
@@ -343,14 +343,14 @@ yHCT50	PB1	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHCT51	Admix	Argentina	Glaciares	N. pumilio	Bark	SouthAmerica
 yHCT52	Admix	Argentina	Tierra del Fuego	N. pumilio	Bark	SouthAmerica
 yHCT53	Admix	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
-yHCT54	PB6	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
-yHCT55	PB6	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
+yHCT54	SoAm2	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
+yHCT55	SoAm2	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
 yHCT56	Admix	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
 yHCT57	Admix	Argentina	Tierra del Fuego	N. pumilio	Fungi	SouthAmerica
 yHCT58	Admix	Argentina	Tierra del Fuego	N. betuloides	Fungi	SouthAmerica
-yHCT59	PB6	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
-yHCT60	PB6	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
-yHCT61	PB5	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
+yHCT59	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
+yHCT60	SoAm2	Argentina	Tierra del Fuego	N. antarctica	Fungi	SouthAmerica
+yHCT61	PB4	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
 yHCT62	Admix	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
 yHCT63	Admix	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
 yHCT64	PB1	Argentina	Perito Moreno	N. pumilio	Bark	SouthAmerica
@@ -363,15 +363,15 @@ yHCT72	PA	Argentina	Lanin	N. antarctica	Bark	SouthAmerica
 yHCT75	PB1	Argentina	Glaciares	N. pumilio	Fungi	SouthAmerica
 yHCT76	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT81	Admix	Denmark	Carlsberg brewery	brewing strain	Unknown	Europe
-yHCT87	PB5	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
+yHCT87	PB4	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT88	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
 yHCT89	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
 yHCT90	PA	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT91	PB2	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
 yHCT92	Admix	Argentina	Nahuel Huapi	N. antarctica	Fungi	SouthAmerica
-yHCT93	PB5	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
-yHCT94	PB5	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
-yHCT95	PB5	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
+yHCT93	PB4	Argentina	Nahuel Huapi	N. dombeyi	Fungi	SouthAmerica
+yHCT94	PB4	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
+yHCT95	PB4	Argentina	Nahuel Huapi	N. antarctica	Soil	SouthAmerica
 yHCT96	Admix	Argentina	Nahuel Huapi	N. antarctica	Bark	SouthAmerica
 yHCT97	PB2	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica
 yHCT98	Admix	Argentina	Nahuel Huapi	N. pumilio	Bark	SouthAmerica

@@ -4,8 +4,8 @@
 # (Eubayanus_RF.csv.gz and Eubayanus_resumen.tsv) and
 # run it with source("grupos_Eubayanus.R"). It groups the trees with the same
 # MST-kNN functions as clusters_SCerevisiae.R (singletons return as 1-ORF groups)
-# and does not test functional enrichment, which the paper does not report for
-# S. eubayanus. It writes
+# and does not test functional enrichment, which is computed for S. eubayanus
+# by ../revision_rev1c.R. It writes
 # Eubayanus_clusters.tsv and Eubayanus_clusters_resumen.tsv; in the summary,
 # enriquecido = "pendiente" is the flag that preparar_app.R and the app read as
 # "not computed".

@@ -27,7 +27,9 @@ YeastForest_code/
   figuras_MER.R                Figuras 1 a 5 y las cifras del texto
   revision_rev1.R              análisis de la revisión 1 (R0 a R6), a partir de los datos del visor
   revision_rev1b.R             análisis R7 y R8 de la revisión 1 (S. cerevisiae), a partir del VCF
+  revision_rev1c.R             análisis R9 a R11 de la revisión 1 (S. eubayanus: función de los genes y grupo SoAm1), a partir de los datos del visor
   vcf2dos.c, ldpairs.c         programas en C que usa revision_rev1b.R
+  funcpairs.c                  programa en C que usa revision_rev1c.R
   figuras_rev1.R               Figuras 1 a 5 de la revisión 1
   revision_rev1_results/       tablas de la corrida del manuscrito revisado y Data S1
   Bosque_cerevisiae/
@@ -81,6 +83,7 @@ Los análisis que pidieron los revisores del manuscrito se corren desde esta car
 ```
 Rscript revision_rev1.R
 Rscript revision_rev1b.R
+Rscript revision_rev1c.R
 Rscript figuras_rev1.R
 ```
 
@@ -88,9 +91,11 @@ Rscript figuras_rev1.R
 
 `revision_rev1b.R` escribe en la misma carpeta el enriquecimiento de los grupos concentrados contra un fondo local (R7) y el desequilibrio de ligamiento dentro de las poblaciones (R8). Necesita `gcc` y `zcat`, porque compila `vcf2dos.c` y `ldpairs.c` y lee `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` una sola vez (unos cinco minutos); la matriz de dosis queda en `rev1_ld/` (cerca de 1,5 GB). El script se detiene si el número de SNP retenidos no es el del árbol de referencia. R7 usa las anotaciones GO y la tabla KEGG del paquete `org.Sc.sgd.db` versión 3.18.0, la misma de `clusters_SCerevisiae.R`.
 
+`revision_rev1c.R` prueba el enriquecimiento GO y KEGG de los grupos de *S. eubayanus* con las anotaciones de los ortólogos de *S. cerevisiae* (R9), compara la similitud topológica entre los árboles de los genes de cada término funcional con conjuntos al azar del mismo tamaño y la misma resolución, solo con pares de genes de cromosomas distintos (R10), y cuenta las tres relaciones posibles entre NR1-NR8, C12 y yHAB576, los aislados de la única bipartición recurrente de *S. eubayanus* (R11). Compila `funcpairs.c` con `R CMD SHLIB` y usa la misma versión de `org.Sc.sgd.db`.
+
 `figuras_rev1.R` lee `rev1_out/` y escribe las figuras en `figs_rev1/`.
 
-La carpeta `revision_rev1_results/` trae las tablas de la corrida usada en el manuscrito revisado (los archivos `R0_` a `R8_` de `rev1_out/`) y `DataS1_bipartitions_by_group.tsv`, que es el Data S1 del manuscrito.
+La carpeta `revision_rev1_results/` trae las tablas de la corrida usada en el manuscrito revisado (los archivos `R0_` a `R11_` de `rev1_out/`) y `DataS1_bipartitions_by_group.tsv`, que es el Data S1 del manuscrito.
 
 ### Datos de entrada
 
@@ -165,7 +170,9 @@ YeastForest_code/
   figuras_MER.R                Figures 1 to 5 and the numbers reported in the text
   revision_rev1.R              analyses of revision 1 (R0 to R6), from the data files of the viewer
   revision_rev1b.R             analyses R7 and R8 of revision 1 (S. cerevisiae), from the VCF
+  revision_rev1c.R             analyses R9 to R11 of revision 1 (S. eubayanus: gene function and SoAm1 group), from the data files of the viewer
   vcf2dos.c, ldpairs.c         C programs used by revision_rev1b.R
+  funcpairs.c                  C program used by revision_rev1c.R
   figuras_rev1.R               Figures 1 to 5 of revision 1
   revision_rev1_results/       tables of the run of the revised manuscript and Data S1
   Bosque_cerevisiae/
@@ -219,6 +226,7 @@ The analyses requested by the reviewers of the manuscript are run from this fold
 ```
 Rscript revision_rev1.R
 Rscript revision_rev1b.R
+Rscript revision_rev1c.R
 Rscript figuras_rev1.R
 ```
 
@@ -226,9 +234,11 @@ Rscript figuras_rev1.R
 
 `revision_rev1b.R` writes to the same folder the enrichment of the concentrated groups against a local background (R7) and the linkage disequilibrium within populations (R8). It needs `gcc` and `zcat`, since it compiles `vcf2dos.c` and `ldpairs.c` and reads `Bosque_cerevisiae/DATA/1011Matrix.gvcf.gz` once (about five minutes); the dosage matrix is kept in `rev1_ld/` (about 1.5 GB). The script stops if the number of retained SNPs is not that of the reference tree. R7 uses the GO annotations and the KEGG table of the `org.Sc.sgd.db` package version 3.18.0, the same as `clusters_SCerevisiae.R`.
 
+`revision_rev1c.R` tests the GO and KEGG enrichment of the *S. eubayanus* groups with the annotations of the *S. cerevisiae* orthologues (R9), compares the topological similarity between the trees of the genes of each functional term with random sets of the same size and resolution, using only pairs of genes on different chromosomes (R10), and counts the three possible relationships among NR1-NR8, C12 and yHAB576, the isolates of the only recurrent bipartition of *S. eubayanus* (R11). It compiles `funcpairs.c` with `R CMD SHLIB` and uses the same version of `org.Sc.sgd.db`.
+
 `figuras_rev1.R` reads `rev1_out/` and writes the figures to `figs_rev1/`.
 
-The `revision_rev1_results/` folder holds the tables of the run used in the revised manuscript (the `R0_` to `R8_` files of `rev1_out/`) and `DataS1_bipartitions_by_group.tsv`, which is Data S1 of the manuscript.
+The `revision_rev1_results/` folder holds the tables of the run used in the revised manuscript (the `R0_` to `R11_` files of `rev1_out/`) and `DataS1_bipartitions_by_group.tsv`, which is Data S1 of the manuscript.
 
 ### Input data
 

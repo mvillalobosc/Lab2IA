@@ -824,7 +824,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
         <h3><span class="n">7</span>Enriquecimiento funcional</h3>
         <p>Para cada grupo con dos o más genes anotados se probó si tiene <b>más genes con un término</b> de lo esperado por azar, con una prueba hipergeométrica de una cola contra GO (procesos biológicos, funciones moleculares y componentes celulares, con los ancestros de cada término) y las rutas KEGG de <i>S. cerevisiae</i>.</p>
         <p>El universo es el conjunto de ORFs del bosque con anotación en esa base; se prueban términos con 5 a 500 genes. El <b>FDR</b> es Benjamini–Hochberg sobre todas las pruebas de cada base. La <b>razón</b> es (k/n)/(K/N): cuántas veces más frecuente es el término en el grupo que en el universo.</p>
-        <div class="callout">En <i>S. eubayanus</i> los genes se llevan a su ortólogo de <i>S. cerevisiae</i> para usar las mismas bases; mientras eso no esté calculado la app lo marca como <b>pendiente</b>.</div>
+        <div class="callout">En <i>S. eubayanus</i> los genes se llevan a su ortólogo de <i>S. cerevisiae</i> para usar las mismas bases. Ninguno de sus grupos tiene términos enriquecidos (FDR &lt; 0,05).</div>
       </div>
       <div class="help-sec" data-sec="7">
         <h3><span class="n">8</span>La referencia</h3>
@@ -916,7 +916,7 @@ const KNOWN_GROUP_COLORS = {
   'CHNI': '#8a54a2', 'CHNII': '#a06ab4', 'CHNIII': '#b884c6', 'CHN V': '#cfa3d8',
   'Mixed origin': '#8c99a3', 'Mosaic region 1': '#a6a29a', 'Mosaic region 2': '#b7ada0', 'Mosaic region 3': '#96a0a6',
   /* linajes de S. eubayanus */
-  'PA': '#2e6fb0', 'PB': '#00a499', 'PB1': '#00a499', 'PB2': '#59a8d2', 'PB3': '#46a56f', 'PB4': '#8a9a34', 'PB5': '#eaaa00', 'PB6': '#35673b',
+  'PA': '#2e6fb0', 'PB': '#00a499', 'PB1': '#00a499', 'PB2': '#59a8d2', 'PB3': '#46a56f', 'PB4': '#eaaa00', 'SoAm1': '#8a9a34', 'SoAm2': '#35673b',
   'NoAm': '#ea7600', 'Holarctic': '#7e5ea8', 'Admix': '#8c99a3', 'Admixed': '#8c99a3',
 };
 const KNOWN_GROUP_ORDER = [
@@ -924,7 +924,7 @@ const KNOWN_GROUP_ORDER = [
   'African beer', 'African palm wine', 'Ale beer', 'Mosaic beer', 'Brazilian bioethanol', 'Ecuadorean', 'Mexican agave', 'French Guiana human', 'French dairy',
   'Mediterranean oak', 'North American oak', 'West African cocoa', 'Alpechin', 'Sake', 'Asian fermentation', 'Asian islands', 'Malaysian', 'Far East Asia', 'Far East Russian', 'Taiwanese',
   'CHNI', 'CHNII', 'CHNIII', 'CHN V', 'Mixed origin', 'Mosaic region 1', 'Mosaic region 2', 'Mosaic region 3',
-  'PA', 'PB', 'PB1', 'PB2', 'PB3', 'PB4', 'PB5', 'PB6', 'NoAm', 'Holarctic', 'Admix', 'Admixed'];
+  'PA', 'PB', 'PB1', 'PB2', 'PB3', 'PB4', 'NoAm', 'Holarctic', 'SoAm1', 'SoAm2', 'Admix', 'Admixed'];
 const CAT20 = ['#ea7600', '#00a499', '#2e6fb0', '#c8102e', '#7e5ea8', '#eaaa00', '#46a56f', '#c56a6e', '#5e7a46', '#8a2043',
   '#59a8d2', '#e39a00', '#159c88', '#a06ab4', '#b35a00', '#35673b', '#6e82be', '#d98ba0', '#8a9a34', '#4a5fa6'];
 const NO_GROUP = { name: 'Sin grupo', color: '#d7d9db' };
