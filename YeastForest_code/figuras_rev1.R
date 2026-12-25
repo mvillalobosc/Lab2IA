@@ -158,7 +158,7 @@ pdfpng("Fig4", 7.2, 5.4, function() {
     b <- barplot(rev(t$portadores), horiz = TRUE, col = COL[[k]], border = NA, names.arg = rev(lab), las = 1, xlab = "ORF trees that contain the branch", cex.names = 0.62, xlim = c(0, max(t$portadores) * 1.25), ylim = c(0, 9.8), width = 0.85, space = 0.18)
     text(rev(t$portadores), b, sprintf("%.1f%%", rev(t$respaldo)), pos = 4, cex = 0.58, xpd = TRUE)
     mtext(if (k == "cer") "S. cerevisiae" else "S. eubayanus", side = 3, line = 0.9, cex = 0.72, font = 3, adj = 0)
-    mtext("supported branches absent from the reference tree", side = 3, line = 0.15, cex = 0.55, adj = 0)
+    mtext("supported branches absent from the reference tree", side = 3, line = 0.15, cex = 0.5, adj = 0)
     mtext(if (k == "cer") "A" else "B", side = 3, line = 0.9, adj = -0.42, font = 2, cex = 1.1)
   }
   par(mar = c(3.4, 3.6, 2.2, 0.8))
