@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.25.8. La simulación llega hasta el 25 de diciembre de 2026 a las 14:00 y usa solo datos anteriores a ese día.
+Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.25.9. La simulación llega hasta el 25 de diciembre de 2026 a las 23:00. Las horas de ese día son una proyección con datos hasta el 24, y las lecturas oficiales del 25 se muestran aparte para comparar.
 
 Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. La simulación del río y la deriva en el mar vienen del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez, con los ajustes que describe [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) hizo el análisis oceanográfico previo.
 
@@ -32,6 +32,7 @@ Se abre con doble clic en `index.html`. Ese archivo trae integrados los mapas, l
 - La cifra de cobre que llega al mar probablemente está sobreestimada. En el Maipo bajo, el 20 de diciembre, el modelo da más cobre que el mayor valor medido.
 - El modelo no descuenta el agua que toman los canales.
 - El color de un canal supone que la toma estuvo abierta. No confirma que el agua del derrame haya entrado ni que haya llegado a un cultivo.
+- Los mapas del mar llegan hasta el 23 de diciembre a las 08:00, porque dependen de las corrientes disponibles.
 - El color de los pozos sale de un cálculo con supuestos. No es una medición, y no se encontraron muestras publicadas de esos pozos después del derrame.
 - El límite de 0,20 mg/L es la referencia de manganeso para agua de riego de la NCh 1333. Los otros cortes de la escala son ayudas visuales y no son categorías oficiales de riesgo.
 - La muerte de un animal no se atribuye al derrame mientras un organismo competente no la confirme.
@@ -79,7 +80,7 @@ El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos
 
 ## English
 
-This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.25.8. The simulation ends on 25 December 2026 at 14:00 and only uses data from before that day.
+This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.25.9. The simulation ends on 25 December 2026 at 23:00. The hours of that day are a projection with data up to the 24th, and the official readings of the 25th are shown separately for comparison.
 
 The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The river simulation and the ocean drift come from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez, with the adjustments described in [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) (in Spanish). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) made the earlier oceanographic analysis.
 
@@ -107,6 +108,7 @@ Double-click `index.html`. That file contains the maps, charts, tables and font,
 - The amount of copper reaching the sea is probably overestimated. In the lower Maipo, on 20 December, the model gives more copper than the highest measured value.
 - The model does not subtract the water taken by the canals.
 - The colour of a canal assumes that its intake was open. It does not confirm that water from the spill entered the canal or reached a crop.
+- The sea maps end on 23 December at 08:00, because they depend on the available currents.
 - The colour of the wells comes from a calculation with assumptions. It is not a measurement, and no published samples of those wells after the spill were found.
 - The 0.20 mg/L limit is the manganese reference for irrigation water in the Chilean standard NCh 1333. The other breaks of the scale are visual aids and not official risk categories.
 - The death of an animal is not attributed to the spill until a competent authority confirms it.
