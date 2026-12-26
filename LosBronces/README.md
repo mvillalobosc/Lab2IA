@@ -4,9 +4,9 @@
 
 ## Español
 
-Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Los datos del mapa llegan hasta el 22 de diciembre de 2026 a las 06:00.
+Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.25.8. La simulación llega hasta el 25 de diciembre de 2026 a las 14:00 y usa solo datos anteriores a ese día.
 
-Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. El análisis de la deriva oceánica es de Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) y usa OpenDrift. La simulación del río viene del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez.
+Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. La simulación del río y la deriva en el mar vienen del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez, con los ajustes que describe [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) hizo el análisis oceanográfico previo.
 
 ### Cómo abrirla
 
@@ -16,48 +16,54 @@ Se abre con doble clic en `index.html`. Ese archivo trae integrados los mapas, l
 
 | Pestaña | Contenido |
 | --- | --- |
-| Resumen | El mapa de los 216,72 km entre Los Bronces y Llolleo, con los canales de riego y el mar, una línea de tiempo y la lectura del punto elegido. |
-| Canales | El directorio de los canales de riego y la simulación del tiempo que tarda el agua en recorrer cada uno. |
+| Resumen | El mapa de los 216,72 km entre Los Bronces y Llolleo, con los canales de riego, los pozos y el mar, una línea de tiempo y la lectura del punto elegido. |
+| Simulador | El cálculo de qué habría pasado en el río con una descarga distinta, y un simulador para otros ríos de Chile. |
+| Mediciones | Las muestras publicadas por la SMA, las lecturas de la DGA en Los Almendros y los resultados de otras instituciones. |
+| Canales | El directorio de los canales de riego, el estado de las bocatomas y la simulación del tiempo que tarda el agua en recorrer cada canal. |
+| Impacto | Los 107 casos publicados sobre animales, plantas, cultivos y sectores del río, con su nivel de evidencia y el enlace a cada fuente. Incluye además la vida acuática, el riego, las especies marinas y la salud de las personas. |
 | Cronología | Los hechos, las descargas y las cifras principales, con sus fuentes. |
-| Mediciones | Las muestras publicadas por la SMA y las lecturas de la DGA en Los Almendros. |
-| Impacto | La vida acuática, los cultivos y el riego, las especies marinas y la salud de las personas, con 631 fichas de especies y otros grupos registrados en el Mapocho, el humedal y el litoral. |
 | Recuperación | La última muestra comparada con los niveles previos al derrame y la proyección del manganeso. |
-| Metodología | Las ecuaciones, los supuestos, las limitaciones y los análisis interactivos del río, del canal Las Mercedes y del mar. |
-| Simulador | El cálculo de qué habría pasado en el río con una descarga distinta. |
+| Metodología | Las ecuaciones, los supuestos, las limitaciones, la comparación del modelo con las muestras y los ajustes que se descartaron. |
 | Fuentes | Las referencias con sus enlaces. |
 
 ### Límites
 
 - El color del río corresponde a una simulación calibrada con muestras. No es una medición en cada punto.
+- La cifra de cobre que llega al mar probablemente está sobreestimada. En el Maipo bajo, el 20 de diciembre, el modelo da más cobre que el mayor valor medido.
+- El modelo no descuenta el agua que toman los canales.
 - El color de un canal supone que la toma estuvo abierta. No confirma que el agua del derrame haya entrado ni que haya llegado a un cultivo.
+- El color de los pozos sale de un cálculo con supuestos. No es una medición, y no se encontraron muestras publicadas de esos pozos después del derrame.
 - El límite de 0,20 mg/L es la referencia de manganeso para agua de riego de la NCh 1333. Los otros cortes de la escala son ayudas visuales y no son categorías oficiales de riesgo.
-- Las fichas de especies muestran el agua del lugar donde se registraron. No demuestran daño ni mortalidad.
+- La muerte de un animal no se atribuye al derrame mientras un organismo competente no la confirme.
 - Las simulaciones del océano no se han validado con muestras tomadas en el mar.
 
-Los supuestos completos están en [`LEEME.txt`](LEEME.txt) y en la pestaña Metodología.
+El detalle de los cálculos y los supuestos está en [`codigo/panel/LEEME.txt`](codigo/panel/LEEME.txt) y en la pestaña Metodología.
 
 ### Archivos
 
 | Ruta | Qué es |
 | --- | --- |
-| `index.html` | La aplicación completa en un solo archivo. La arma `generar.py`. |
-| `fuentes/` | La plantilla, los estilos, el código JavaScript, los datos integrados, los textos en los tres idiomas y las imágenes. |
-| `generar.py` | Une los archivos de `fuentes/` y escribe `index.html`. Usa solo la biblioteca estándar de Python. |
-| `datos.json` | Los datos del panel antes de los cálculos que hace la página. |
-| `biodiversidad/` | El inventario de especies, sus estaciones y sus referencias, con el script `inventario.py` que escribe `fuentes/inventario.js`. |
-| `modelo-miguel-dc9cbce6.zip` | El repositorio [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim/tree/dc9cbce6e7fa0cb1c7d76bf3939ce6869a0b02ff) de Miguel Cárcamo Vásquez, con los datos de origen, la calibración, los análisis y las pruebas. |
-| `LEEME.txt` | El detalle del uso, los cálculos, los supuestos y las fuentes. |
+| `index.html` | La aplicación completa en un solo archivo. |
+| `codigo/` | El proyecto completo: el modelo, los datos, el panel, la documentación y las pruebas. |
+| [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) | La revisión científica, numérica y de uso, con el archivo de donde sale cada cifra. |
+| [`codigo/CHANGELOG.md`](codigo/CHANGELOG.md) | Los cambios de cada versión. |
+| [`codigo/docs/COMPARACION_PLATAFORMAS.md`](codigo/docs/COMPARACION_PLATAFORMAS.md) | La comparación con otras plataformas sobre el derrame. |
+| `FUENTES_ACTUALIZADAS.csv` | Las fuentes consultadas, con la fecha, el enlace y si se pudieron abrir. |
+| `EVIDENCIA_AMBIENTAL.csv` | Las publicaciones sobre animales, plantas y sectores, con su nivel de evidencia. |
 | `LICENSE` | La licencia GPL 3.0. |
 
 ### Rehacer la aplicación
 
-Después de editar algo en `fuentes/`, se reconstruye `index.html` con Python 3.11 o posterior:
+Se necesita Python 3.12 con las dependencias de `codigo/pyproject.toml`. Desde la carpeta `codigo/`:
 
 ```
-python generar.py
+python scripts/build.py
+python scripts/panel_datos.py
+cd panel/analisis && python -X utf8 recalcular.py && cd ../..
+python panel/generar.py
 ```
 
-Para repetir el cálculo del río hay que descomprimir `modelo-miguel-dc9cbce6.zip` y seguir su README. Para repetir la extracción de especies, `LEEME.txt` explica qué documentos necesita `inventario.py`.
+El resultado queda en `codigo/panel/index.html`. Las pruebas se corren con `pytest` y necesitan Node.js.
 
 ### Licencias y créditos
 
@@ -66,15 +72,16 @@ El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos
 - Cartografía © colaboradores de OpenStreetMap (ODbL), OpenMapTiles y OpenFreeMap. El relieve es de Mapzen Terrain Tiles.
 - La serie de la DGA en Los Almendros la recopiló Minería Transparente (CC BY 4.0).
 - Los trazados de los canales son de la Comisión Nacional de Riego y de la Asociación de Canalistas de Mallarauco.
-- Los registros de especies vienen de los estudios citados en `biodiversidad/referencias.csv`.
-- La letra DM Sans usa la licencia SIL OFL, incluida en `fuentes/assets/OFL.txt`. Los gráficos usan D3, © Mike Bostock.
+- Los registros de especies vienen de los estudios citados en `codigo/panel/biodiversidad/referencias.csv`.
+- Los reportes ciudadanos son del Observatorio Ciudadano Río Mapocho y se citan con su folio.
+- La letra DM Sans usa la licencia SIL OFL, incluida en `codigo/panel/fuentes/assets/OFL.txt`. Los gráficos usan D3, © Mike Bostock.
 - El logo es del DIINF USACH.
 
 ## English
 
-This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. The map data end on 22 December 2026 at 06:00.
+This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.25.8. The simulation ends on 25 December 2026 at 14:00 and only uses data from before that day.
 
-The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The ocean drift analysis is by Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) and uses OpenDrift. The river simulation comes from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez.
+The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The river simulation and the ocean drift come from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez, with the adjustments described in [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) (in Spanish). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) made the earlier oceanographic analysis.
 
 ### How to open it
 
@@ -84,48 +91,54 @@ Double-click `index.html`. That file contains the maps, charts, tables and font,
 
 | Tab | Contents |
 | --- | --- |
-| Overview | The map of the 216.72 km between Los Bronces and Llolleo, with the irrigation canals and the sea, a timeline and the reading at the selected point. |
-| Canals | The directory of irrigation canals and the simulation of how long the water takes to travel along each one. |
+| Overview | The map of the 216.72 km between Los Bronces and Llolleo, with the irrigation canals, the wells and the sea, a timeline and the reading at the selected point. |
+| Simulator | The calculation of what would have happened in the river with a different discharge, and a simulator for other rivers in Chile. |
+| Measurements | The samples published by the environmental regulator (SMA), the readings of the water authority (DGA) at Los Almendros and the results of other institutions. |
+| Canals | The directory of irrigation canals, the status of the intakes and the simulation of how long the water takes to travel along each canal. |
+| Impact | The 107 published cases about animals, plants, crops and stretches of the river, with their level of evidence and a link to each source. It also covers aquatic life, irrigation, marine species and human health. |
 | Timeline | The events, the discharges and the main figures, with their sources. |
-| Measurements | The samples published by the environmental regulator (SMA) and the readings of the water authority (DGA) at Los Almendros. |
-| Impact | Aquatic life, crops and irrigation, marine species and human health, with 631 records of species and other groups reported in the Mapocho, the wetland and the coast. |
 | Recovery | The latest sample compared with the levels before the spill and the projection of manganese. |
-| Methods | The equations, assumptions, limitations and the interactive analyses of the river, the Las Mercedes canal and the sea. |
-| Simulator | The calculation of what would have happened in the river with a different discharge. |
+| Methods | The equations, assumptions, limitations, the comparison of the model with the samples and the adjustments that were discarded. |
 | Sources | The references with their links. |
 
 ### Limits
 
 - The colour of the river comes from a simulation calibrated with samples. It is not a measurement at each point.
+- The amount of copper reaching the sea is probably overestimated. In the lower Maipo, on 20 December, the model gives more copper than the highest measured value.
+- The model does not subtract the water taken by the canals.
 - The colour of a canal assumes that its intake was open. It does not confirm that water from the spill entered the canal or reached a crop.
+- The colour of the wells comes from a calculation with assumptions. It is not a measurement, and no published samples of those wells after the spill were found.
 - The 0.20 mg/L limit is the manganese reference for irrigation water in the Chilean standard NCh 1333. The other breaks of the scale are visual aids and not official risk categories.
-- The species records show the water at the place where they were reported. They do not prove harm or mortality.
+- The death of an animal is not attributed to the spill until a competent authority confirms it.
 - The ocean simulations have not been validated with samples taken at sea.
 
-The full assumptions are in [`LEEME.txt`](LEEME.txt) (in Spanish) and in the Methods tab.
+The details of the calculations and assumptions are in [`codigo/panel/LEEME.txt`](codigo/panel/LEEME.txt) (in Spanish) and in the Methods tab.
 
 ### Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The complete application in a single file, built by `generar.py`. |
-| `fuentes/` | The template, styles, JavaScript code, embedded data, texts in the three languages and images. |
-| `generar.py` | Joins the files in `fuentes/` and writes `index.html`. It only uses the Python standard library. |
-| `datos.json` | The data of the dashboard before the calculations made by the page. |
-| `biodiversidad/` | The species inventory, its stations and its references, with the script `inventario.py` that writes `fuentes/inventario.js`. |
-| `modelo-miguel-dc9cbce6.zip` | The repository [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim/tree/dc9cbce6e7fa0cb1c7d76bf3939ce6869a0b02ff) by Miguel Cárcamo Vásquez, with the source data, calibration, analyses and tests. |
-| `LEEME.txt` | The details of use, calculations, assumptions and sources, in Spanish. |
+| `index.html` | The complete application in a single file. |
+| `codigo/` | The complete project: the model, the data, the dashboard, the documentation and the tests. |
+| [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) | The scientific, numerical and usability review, with the file behind each figure, in Spanish. |
+| [`codigo/CHANGELOG.md`](codigo/CHANGELOG.md) | The changes in each version, in Spanish. |
+| [`codigo/docs/COMPARACION_PLATAFORMAS.md`](codigo/docs/COMPARACION_PLATAFORMAS.md) | The comparison with other platforms about the spill, in Spanish. |
+| `FUENTES_ACTUALIZADAS.csv` | The sources consulted, with the date, the link and whether they could be opened. |
+| `EVIDENCIA_AMBIENTAL.csv` | The publications about animals, plants and stretches of the river, with their level of evidence. |
 | `LICENSE` | The GPL 3.0 licence. |
 
 ### Rebuild the application
 
-After editing anything in `fuentes/`, rebuild `index.html` with Python 3.11 or later:
+It needs Python 3.12 with the dependencies in `codigo/pyproject.toml`. From the `codigo/` folder:
 
 ```
-python generar.py
+python scripts/build.py
+python scripts/panel_datos.py
+cd panel/analisis && python -X utf8 recalcular.py && cd ../..
+python panel/generar.py
 ```
 
-To repeat the river calculation, unzip `modelo-miguel-dc9cbce6.zip` and follow its README. To repeat the species extraction, `LEEME.txt` explains which documents `inventario.py` needs.
+The result is `codigo/panel/index.html`. The tests run with `pytest` and need Node.js.
 
 ### Licences and credits
 
@@ -134,6 +147,7 @@ The code uses the GPL 3.0 licence, included in [`LICENSE`](LICENSE). Third-party
 - Cartography © OpenStreetMap contributors (ODbL), OpenMapTiles and OpenFreeMap. The relief comes from Mapzen Terrain Tiles.
 - The DGA series at Los Almendros was compiled by Minería Transparente (CC BY 4.0).
 - The canal layouts come from the National Irrigation Commission and the Asociación de Canalistas de Mallarauco.
-- The species records come from the studies cited in `biodiversidad/referencias.csv`.
-- The DM Sans font uses the SIL OFL licence, included in `fuentes/assets/OFL.txt`. The charts use D3, © Mike Bostock.
+- The species records come from the studies cited in `codigo/panel/biodiversidad/referencias.csv`.
+- The citizen reports belong to the Observatorio Ciudadano Río Mapocho and are cited with their folio number.
+- The DM Sans font uses the SIL OFL licence, included in `codigo/panel/fuentes/assets/OFL.txt`. The charts use D3, © Mike Bostock.
 - The logo belongs to DIINF USACH.

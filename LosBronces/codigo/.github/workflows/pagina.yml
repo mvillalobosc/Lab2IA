@@ -1,0 +1,61 @@
+name: página
+
+# Reconstruye el sitio desde los datos del repo (sin volver a calibrar: usa
+# data/calibracion.json) y lo publica en GitHub Pages. Así la página muestra el
+# commit con que se construyó.
+#
+# Tres pasos encadenados: scripts/build.py arma web/datos.json; con esos datos,
+# panel/analisis/recalcular.py recalcula las tablas del panel y scripts/panel_datos.py
+# prepara el motor del simulador; panel/generar.py lo incrusta todo en un index.html.
+# El sitio es esa sola página: el panel, con el simulador en una de sus pestañas.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Construir el simulador y los datos
+        run: uv run python scripts/build.py
+      - name: Preparar el motor del simulador para el panel
+        run: uv run python scripts/panel_datos.py
+      - name: Recalcular las tablas del panel
+        run: uv run --group panel python -X utf8 recalcular.py
+        working-directory: panel/analisis
+      - name: Armar el panel
+        run: uv run python generar.py
+        working-directory: panel
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site
+          cp panel/index.html _site/
+          cp web/datos.json _site/          # los datos con que se armó, para quien quiera rehacerlo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

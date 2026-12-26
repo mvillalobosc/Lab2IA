@@ -1,0 +1,718 @@
+{
+ "_nota": "Modelo del evento real con los datos entregados por el titular a la SMA (SNIFA, medida provisional MP-016-2026). Todo lo que no viene de esos datos está marcado como supuesto.",
+ "t0": "2026-11-24T14:00",
+ "horas": 744,
+ "dx": 400,
+ "salida_min": 30,
+ "sinuosidad": 1.25,
+ "temperatura_c": 12,
+ "log10_pco2_atm": -3.0,
+ "acidez_mineral": {
+  "activa": true,
+  "aporte_fondo": "sf",
+  "punto": "SF-VTO",
+  "desde": "2026-11-25",
+  "nota": "El pH se calcula con la acidez de Al, Fe(III) y Cu(II) según el pH y con el HSO₄⁻ (riosim/quimica.py, #31). El Cu se transporta; el Al y el Fe se siguen con el SO₄ sobre el fondo, que no se pierde, con sus razones a ΔSO₄ en SF-VTO (los efluentes no informan Al ni SO₄). log10_pco2_atm queda solo para las fuentes sin pares de pH y alcalinidad: las demás usan el suyo (Evento.pco2_fuente)."
+ },
+ "otros_metales": {
+  "candidatos": [
+   "zn",
+   "cd",
+   "ni",
+   "as",
+   "mo",
+   "pb",
+   "al",
+   "fe"
+  ],
+  "simulables": [
+   "zn",
+   "cd",
+   "ni",
+   "as",
+   "mo",
+   "pb"
+  ],
+  "base": "mn",
+  "factor_fondo": 5.0,
+  "punto": "SF-VTO",
+  "puntos": [
+   "SF-VTO",
+   "SF-PMS",
+   "SF-AYL",
+   "RM-LA"
+  ],
+  "desde": "2026-11-25",
+  "aporte_fondo": "sf",
+  "min_muestras": 8,
+  "umbral_deriva": 1.5,
+  "n_boot": 2000,
+  "semilla": 13,
+  "nota": "Metales que el modelo no transporta (#13): se estiman como r · ΔMn, el Mn simulado que trajo la descarga, con r el cociente metal/ΔMn medido en SF-VTO (el Mn es lo calibrado; el SO₄ simulado queda 1,2–1,5 veces alto). Solo los «simulables» cuyo cociente se mantiene hasta RM-LA (dentro de un factor umbral_deriva); los que crecen aguas abajo tienen otras fuentes. El Al y el Fe se muestran como referencia: ya entran en la química del pH (acidez_mineral)."
+ },
+ "mar_deriva": {
+  "espesor_m": [2.0, 10.0],
+  "remocion_dia": {"mn": [0.002, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "remocion_log": ["mn"],
+  "fuentes": {"espesor_m": "La pluma del Maipo alcanza 10–15 m de espesor con los caudales altos de invierno (isohalina de 34 a 10–15 m en julio y septiembre: Salcedo-Castro et al., 2020, Regional Studies in Marine Science 38, 101389, doi:10.1016/j.rsma.2020.101389; hasta 15 m con la isohalina de 34,2 en crecidas: Salcedo-Castro et al., 2023, Ocean Science 19, 1687–1703, doi:10.5194/os-19-1687-2023) y en verano y otoño se reduce tanto que a veces no se detecta (2023). El máximo de 10 m queda en el borde inferior de ese rango; el mínimo de 2 m es un supuesto sin medición directa.", "mn": "Sin bacterias, la vida media del Mn(II) en agua de mar a pH ≈ 8 y aire saturado es de unos 340 días, ≈ 0,002 por día (Morgan, 2005, Geochimica et Cosmochimica Acta 69, 35–48, doi:10.1016/j.gca.2004.06.013). Con oxidación microbiana, el Mn disuelto de un estuario se renovó en 0,7 a 11 días, 0,09 a 1,4 por día (Sunda y Huntsman, 1987, Limnology and Oceanography 32, 552–564, doi:10.4319/lo.1987.32.3.0552). El rango es log-uniforme desde el valor sin bacterias hasta 0,30 por día, la mitad en escala logarítmica del rango microbiano; en ese estudio la tasa aumentaba con la temperatura (Q10 = 2).", "cu": "Sin fuente aplicable al Maipo: el rango es un supuesto (#64).", "zn": "Sin fuente aplicable al Maipo: el rango es un supuesto (#64).", "cd": "Casi conservativo: al mezclarse el agua de río con el mar, el Cd se moviliza desde las partículas por procesos de complejación (Comans y van Dijk, 1988, Nature 336, 151–154, doi:10.1038/336151a0).", "ni": "Casi conservativo: supuesto sin fuente verificada (#64).", "so4": "Conservativo: es un ion mayor del agua de mar (Millero et al., 2008, en fondo_mar)."},
+  "semilla": 63,
+  "fondo_mar": {"so4": {"mol_kg": 0.0282354, "masa_molar_g_mol": 96.06, "densidad_kg_L": 1.02476,
+                        "fuente": "Composición de referencia del agua de mar, salinidad 35: Millero et al. (2008), Deep-Sea Research I 55, 50–72, doi:10.1016/j.dsr.2007.10.001; densidad a 20 °C (TEOS-10)"}},
+  "umbral_mg_L": {"mn": 0.0001, "cu": 0.0001, "so4": 0.125, "zn": 0.001, "cd": 0.000005, "ni": 0.0001},
+  "nota": "Supuestos de la ponderación en el mar (#63, #64): espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día: uniforme, salvo las especies de remocion_log, que es log-uniforme. Las fuentes de cada rango están en fuentes; el Cu y el Zn no tienen una fuente aplicable al Maipo."
+ },
+ "nodo_descarga": "DESC",
+ "nodos": {
+  "DESC": {
+   "punto_sma": "Agua Neutralizada",
+   "z": 2700,
+   "nombre": "Descarga (salida agua neutralizada)",
+   "corto": "Descarga",
+   "nota_z": "altitud supuesta"
+  },
+  "PMS": {
+   "punto_sma": "SF-PMS",
+   "z": 2100,
+   "nombre": "San Francisco en Paso Marchant",
+   "corto": "Paso Marchant",
+   "nota_z": "altitud supuesta (interpolada)"
+  },
+  "C-YL": {
+   "punto_sma": "SF-AYL",
+   "z": 1340,
+   "nombre": "San Francisco antes de Yerba Loca",
+   "corto": "Antes Yerba Loca",
+   "nota_z": "DGA 05721002"
+  },
+  "C-MOL": {
+   "punto_sma": "RM-LA",
+   "z": 1120,
+   "nombre": "Junta con el Molina (punto RCA 'Mapocho en Los Almendros')",
+   "corto": "Junta Molina",
+   "nota_z": "DGA 05721004"
+  },
+  "LA": {
+   "lon": -70.45111,
+   "lat": -33.37056,
+   "z": 966,
+   "nombre": "Mapocho en Los Almendros (estación DGA)",
+   "corto": "Los Almendros DGA",
+   "nota_z": "DGA 05722002"
+  },
+  "C-ARR": {
+   "lon": -70.48528,
+   "lat": -33.36139,
+   "z": 870,
+   "nombre": "Junta con estero Arrayán",
+   "corto": "Junta Arrayán",
+   "nota_z": "DGA 05722006"
+  },
+  "HUA": {
+   "lon": -70.52083,
+   "lat": -33.37111,
+   "z": 792,
+   "nombre": "Mapocho después de Hualtatas",
+   "corto": "Después Hualtatas",
+   "nota_z": "DGA 05730060",
+   "km_trazado": 13.6141
+  },
+  "COL": {
+   "km_trazado": 50.7669,
+   "z": 463,
+   "nombre": "Mapocho después de la junta con el Estero Colina",
+   "corto": "Mapocho Colina",
+   "nota_z": "DGA 05730058",
+   "codigo_dga": "05730058"
+  },
+  "ZAN": {
+   "km_trazado": 57.582,
+   "z": 414,
+   "nombre": "Mapocho después de la junta con el Zanjón de la Aguada",
+   "corto": "Zanjón de la Aguada",
+   "nota_z": "DGA 05737020",
+   "codigo_dga": "05737020"
+  },
+  "MAI": {
+   "km_trazado": 98.3,
+   "z": 244,
+   "nombre": "Confluencia Mapocho–Maipo",
+   "corto": "Confluencia Maipo",
+   "nota_z": "interpolada por distancia entre DGA 05737020 (414 m) y 05740010 (122 m)"
+  },
+  "CHO": {
+   "km_trazado": 127.6503,
+   "z": 122,
+   "nombre": "Maipo después de la junta con el Estero Cholqui",
+   "corto": "Maipo Cholqui",
+   "nota_z": "DGA 05740010",
+   "codigo_dga": "05740010"
+  },
+  "PUA": {
+   "km_trazado": 132.84,
+   "z": 109,
+   "nombre": "Junta con el Estero Puangue",
+   "corto": "Junta Puangue",
+   "nota_z": "interpolada entre DGA 05740010 (122 m) y 05748001 (35 m); junta ubicada en el punto del trazado más cercano a la estación Puangue en ruta 78 (7,5 km aguas arriba)"
+  },
+  "CAB": {
+   "km_trazado": 162.2441,
+   "z": 35,
+   "nombre": "Maipo en Cabimbao",
+   "corto": "Cabimbao",
+   "nota_z": "DGA 05748001",
+   "codigo_dga": "05748001"
+  },
+  "MAR": {
+   "km_trazado": 186.24,
+   "z": 0,
+   "nombre": "Desembocadura del Maipo (Llolleo)",
+   "corto": "Mar",
+   "nota_z": "nivel del mar"
+  }
+ },
+ "tramos": [
+  {
+   "id": "sf-a",
+   "de": "DESC",
+   "a": "PMS",
+   "pasa_por": [
+    "SF-VTO"
+   ]
+  },
+  {
+   "id": "sf-b",
+   "de": "PMS",
+   "a": "C-YL"
+  },
+  {
+   "id": "sf-c",
+   "de": "C-YL",
+   "a": "C-MOL"
+  },
+  {
+   "id": "map-1",
+   "de": "C-MOL",
+   "a": "LA"
+  },
+  {
+   "id": "map-2",
+   "de": "LA",
+   "a": "C-ARR"
+  },
+  {
+   "id": "map-3",
+   "de": "C-ARR",
+   "a": "HUA"
+  },
+  {
+   "id": "mb-1",
+   "de": "HUA",
+   "a": "COL",
+   "trazado": true
+  },
+  {
+   "id": "mb-2",
+   "de": "COL",
+   "a": "ZAN",
+   "trazado": true
+  },
+  {
+   "id": "mb-3",
+   "de": "ZAN",
+   "a": "MAI",
+   "trazado": true
+  },
+  {
+   "id": "my-1",
+   "de": "MAI",
+   "a": "CHO",
+   "trazado": true
+  },
+  {
+   "id": "my-2",
+   "de": "CHO",
+   "a": "PUA",
+   "trazado": true
+  },
+  {
+   "id": "my-3",
+   "de": "PUA",
+   "a": "CAB",
+   "trazado": true
+  },
+  {
+   "id": "my-4",
+   "de": "CAB",
+   "a": "MAR",
+   "trazado": true
+  }
+ ],
+ "aportes": {
+  "sf": {
+   "nodo": "DESC",
+   "nombre": "San Francisco sobre la descarga",
+   "punto_sma": "SF-VTO",
+   "desde": "2026-11-21",
+   "hasta": "2026-11-24",
+   "nota": "mediana en Túnel Ortiga del 21 al 24-11, antes del rebalse"
+  },
+  "yl": {
+   "nodo": "C-YL",
+   "nombre": "Estero Yerba Loca",
+   "punto_sma": "YL-ASF",
+   "desde": "2026-11-21",
+   "hasta": "2026-11-24",
+   "nota": "mediana del 21 al 24-11"
+  },
+  "mol": {
+   "nodo": "C-MOL",
+   "nombre": "Río Molina",
+   "fija": {
+    "ph": 7.74,
+    "mn": 0.057,
+    "cu": 0.01,
+    "so4": 20.5
+   },
+   "nota": "sin punto SMA: mediana DGA nov–feb 2016–2025 (estación 05720001)",
+   "dga_pco2": "05720001"
+  },
+  "arr": {
+   "nodo": "C-ARR",
+   "nombre": "Estero Arrayán",
+   "fija": {
+    "ph": 7.75,
+    "mn": 0.069,
+    "cu": 0.01,
+    "so4": 79.6
+   },
+   "nota": "mediana DGA nov–feb 2016–2025 (estación 05722001)",
+   "dga_pco2": "05722001"
+  },
+  "col": {
+   "nodo": "COL",
+   "nombre": "Mapocho urbano hasta el Estero Colina",
+   "dga": "05730058",
+   "mn_supuesto": 0.1,
+   "nota": "Canales que devuelven agua, Estero Colina–Lampa y efluentes; composición: mediana DGA nov–feb 2016–2025 en 05730058 (el Mn no se mide ahí: 0,1 mg/L supuesto)"
+  },
+  "zan": {
+   "nodo": "ZAN",
+   "nombre": "Zanjón de la Aguada y aguas servidas tratadas",
+   "dga": "05737020",
+   "mn_supuesto": 0.1,
+   "nota": "composición: mediana DGA nov–feb en 05737020 (Mn no medido: 0,1 mg/L supuesto)"
+  },
+  "mai": {
+   "nodo": "MAI",
+   "nombre": "Río Maipo (antes del Mapocho)",
+   "dga": "05717005",
+   "nota": "composición: mediana DGA nov–feb 2016–2025 en Maipo en Naltahua"
+  },
+  "pua": {
+   "nodo": "PUA",
+   "nombre": "Estero Puangue",
+   "dga": "05746001",
+   "nota": "composición: mediana DGA nov–feb 2016–2025 en Puangue en ruta 78"
+  }
+ },
+ "fuentes": {
+  "neutralizada": {
+   "punto": "Agua Neutralizada",
+   "so4_desde_razon": {
+    "punto": "SF-VTO",
+    "desde": "2026-11-27",
+    "hasta": "2026-12-12"
+   },
+   "nota": "muestra diaria del efluente neutralizado (ETFA); SO4 no se mide en el efluente: se estima con la razón SO4/Mn en Túnel Ortiga"
+  },
+  "pls": {
+   "punto": "PLS Afluente Planta Neutralización",
+   "so4_razon_fija": 38.5,
+   "nota": "muestra diaria del PLS afluente a neutralización (ETFA); SO4 no se mide: razón SO4/Mn = 38,5 del control de proceso del 23-11 (anexo 4)"
+  },
+  "pls_rebalse": {
+   "fija": {
+    "ph": 3.05,
+    "mn": 1172.3,
+    "cu": 1627.7,
+    "so4": 45147,
+    "fe": 148.0
+   },
+   "nota": "PLS del 23-11-2026 (anexo 4 del reporte N°3, control de proceso del titular; no es ETFA); Fe = mediana de las muestras ETFA del PLS (148 mg/L), el anexo no lo informa"
+  }
+ },
+ "intervalos_pls": [
+  {
+   "desde": "2026-12-18T22:00",
+   "hasta": "2026-12-21T00:00"
+  },
+  {
+   "desde": "2026-12-23T11:00",
+   "hasta": "2026-12-23T18:18"
+  }
+ ],
+ "rebalse": {
+  "ventana": [
+   "2026-11-24T20:00",
+   "2026-11-27T14:00"
+  ],
+  "nota": "El balance del titular no informa caudal hacia el río entre el 25-11 y el 27-11 14:00 ('LB no cuenta con mediciones de flujómetro'), pero el río muestra la descarga: primero PLS (razón Cu/Mn ≈ 1,5 en Túnel Ortiga el 25-11) y luego agua neutralizada (≈ 0,5 el 27-11). Se representa como un pulso de PLS seguido de un caudal constante de agua neutralizada; inicio, duración y caudales se estiman con las mediciones del río."
+ },
+ "puntos_control": [
+  {
+   "punto_sma": "SF-VTO",
+   "tramo": "sf-a",
+   "pos": "SF-VTO",
+   "corto": "Túnel Ortiga",
+   "nombre": "Estero San Francisco en Trampa de Piedra Túnel Ortiga"
+  },
+  {
+   "punto_sma": "SF-PMS",
+   "tramo": "sf-a",
+   "pos": "fin",
+   "corto": "Paso Marchant",
+   "nombre": "Estero San Francisco en Paso Marchant"
+  },
+  {
+   "punto_sma": "SF-AYL",
+   "tramo": "sf-b",
+   "pos": "fin",
+   "corto": "Antes Yerba Loca",
+   "nombre": "Estero San Francisco antes del Yerba Loca"
+  },
+  {
+   "punto_sma": "RM-LA",
+   "tramo": "map-1",
+   "pos": "inicio",
+   "corto": "Junta Molina (RM-LA)",
+   "nombre": "Río Mapocho en Los Almendros (punto RCA, en la junta con el Molina)",
+   "puntaje": true,
+   "nota": "Punto en la misma junta, donde el agua del Molina todavía no se mezcla del todo con la del San Francisco, así que la muestra lee más que el promedio de la sección, que es lo que calcula un modelo 1D. Cuánto más se mide con la conductividad, que en los dos brazos es muy distinta y nadie la consume: el exceso de la muestra sobre el agua ya mezclada (la estación DGA de Los Almendros, 6 km más abajo) es una fracción fija del exceso que trae el San Francisco en SF-AYL. La regresión por el origen de 25 parejas da esa fracción: beta = 0,244 ± 0,018, R² 0,88, estable en todo el rango de contraste. En vez de corregir lo medido, la calibración compara la muestra con lo que el modelo predice que se leería ahí: el agua mezclada más beta veces lo que SF-AYL excede a esa agua mezclada. Antes se dividía lo medido por 1,48, la razón de conductividad entre la junta y Los Almendros; esa razón vale para la conductividad pero subestima el exceso de los metales, porque el Molina aporta sales propias y casi nada de manganeso. Para el manganeso el factor que resulta es 2,2 y el observado 2,3.",
+   "mezcla": {
+    "beta": 0.244,
+    "ee": 0.018,
+    "n": 25,
+    "r2": 0.88,
+    "desde": "SF-AYL",
+    "trazador": "conductividad",
+    "nota": "beta no depende de ningún caudal: sale solo de las tres conductividades medidas."
+   }
+  },
+  {
+   "punto_sma": "DGA-LA",
+   "tramo": "map-1",
+   "pos": "fin",
+   "corto": "Los Almendros (DGA)",
+   "nombre": "Río Mapocho en Los Almendros (estación DGA 05722002, en línea cada 30 min)",
+   "nota": "Mn estimado desde la conductividad en línea con la relación ajustada en RM-LA; agua mezclada"
+  }
+ ],
+ "puntos_sin_datos": [
+  {
+   "id": "C-ARR",
+   "nombre": "Mapocho en la junta con el Arrayán (El Arrayán, Lo Barnechea)",
+   "corto": "El Arrayán",
+   "tramo": "map-2",
+   "pos": "fin"
+  },
+  {
+   "id": "HUA",
+   "tramo": "map-3",
+   "pos": "fin",
+   "corto": "Después Hualtatas",
+   "nombre": "Mapocho después de la junta con el estero Hualtatas (estación DGA 05730060)"
+  },
+  {
+   "id": "COL",
+   "nombre": "Mapocho después de la junta con el Estero Colina",
+   "corto": "Mapocho Colina",
+   "tramo": "mb-1",
+   "pos": "fin"
+  },
+  {
+   "id": "MAI",
+   "nombre": "Confluencia Mapocho–Maipo",
+   "corto": "Confluencia Maipo",
+   "tramo": "mb-3",
+   "pos": "fin"
+  },
+  {
+   "id": "CAB",
+   "nombre": "Maipo en Cabimbao",
+   "corto": "Cabimbao",
+   "tramo": "my-3",
+   "pos": "fin"
+  },
+  {
+   "id": "MAR",
+   "nombre": "Desembocadura del Maipo (Llolleo)",
+   "corto": "Mar",
+   "tramo": "my-4",
+   "pos": "fin"
+  },
+  {
+   "id": "NIL",
+   "nombre": "Mapocho en Puente Ñilhue (Lo Barnechea)",
+   "corto": "Puente Ñilhue",
+   "tramo": "map-1",
+   "fraccion": 0.864
+  },
+  {
+   "id": "PFA",
+   "nombre": "Mapocho en el Parque de la Familia (Quinta Normal)",
+   "corto": "Parque de la Familia",
+   "tramo": "mb-1",
+   "km_trazado": 32.8
+  },
+  {
+   "id": "EBAJO",
+   "nombre": "Mapocho en Camino El Bajo 17.300 (Lo Barnechea), bajo la junta con el Molina",
+   "corto": "Camino El Bajo",
+   "tramo": "map-2",
+   "nota": "Ubicado proyectando la calle sobre el trazado OSM (Nominatim): queda a 78 m del cauce, en el km 39,1 desde la descarga, o el 85 % del tramo entre Los Almendros y la junta con el Arrayán.",
+   "fraccion": 0.851
+  },
+  {
+   "id": "MERC",
+   "nombre": "Bocatoma del canal Las Mercedes (Mapocho, sector poniente de la RM)",
+   "corto": "Canal Las Mercedes",
+   "tramo": "mb-3",
+   "km_trazado": 60.64,
+   "nota": "Coordenadas de la captación en la cartografía de canales de la Comisión Nacional de Riego, a 45 m del cauce, km 91,1 desde la descarga. El punto exacto no está confirmado: la nota de prensa asocia el sistema de Mallarauco a una captación a la altura de Peñaflor."
+  }
+ ],
+ "nota_pls": "En los intervalos de PLS, el agua neutralizada es la descarga total al río menos la columna «Descarga PLS» del balance del titular (hoja «Destino PLS y Neutralizada», desde el reporte del 19-12): 451 − 381 = 70 L/s del 19-12 18:00 al 20-12 14:00 (35.968 m³ de PLS y 5.040 m³ neutralizados, como en sus volúmenes) y 175 − 130 = 45 L/s del 20-12 14:00 a las 00:00 del 21-12. Si el titular no informa esa columna, todo el intervalo es PLS. Minería Transparente hace la misma lectura (github.com/estepaLabs/mineriatransparente, descargas.csv).",
+ "cierre_bocatomas": {
+  "fecha": "2026-12-19",
+  "hora": "00:00",
+  "nota": "Desde aquí vale el multiplicador de velocidad del Mapocho bajo Los Almendros (fU_bajo). La DGA ordenó el 19-12 cerrar las bocatomas que reciben agua del tramo afectado (Resolución Exenta DGA RMS N°2425) y ese día se cerraron las 19 del Mapocho. El modelo no representa lo que toman los canales. No se publicó la hora de cada cierre, así que se usa el inicio del día."
+ },
+ "tramos_fU": [
+  "sf-a",
+  "sf-b",
+  "sf-c",
+  "map-1"
+ ],
+ "fijos": {
+  "cierre_frac": 0.3,
+  "Q_col": 4.0,
+  "Q_zan": 8.0,
+  "Q_mai": 234.6,
+  "Q_pua": 14.3
+ },
+ "fijos_notas": {
+  "Q_mai": "DGA en línea, medianas del 1 al 22-12-2026: Maipo en Cabimbao (280.6) menos Mapocho en Puente Rinconada de Maipú (31.7) menos Estero Puangue en Ruta 78 (14.3) m³/s (data/dga_linea). Antes, 30 m³/s ilustrativos.",
+  "Q_pua": "DGA en línea, Estero Puangue en Ruta 78 (05746001-6): mediana 14.3 m³/s del 1 al 22-12-2026. Antes, 2 m³/s ilustrativos."
+ },
+ "rangos": {
+  "escala_Q_LA": {
+   "min": 0.95,
+   "max": 1.05,
+   "nombre": "Escala del caudal medido en Los Almendros",
+   "nota": "El caudal en Los Almendros sigue la mediana diaria DGA en línea (serie revisada por la DGA, consulta del 24-12-2026), multiplicada por esta escala: ±5 % por la curva de descarga. El Molina completa la diferencia cada día. Reemplaza el caudal constante Q_LA (17,47–24,31), armado con la serie preliminar anterior, que la DGA corrigió hacia abajo (hasta ×2,1 el 22-12); medido, el caudal baja de ~20 m³/s a fines de noviembre a ~10 m³/s desde el 13-12."
+  },
+  "Q_SF": {
+   "min": 1.27,
+   "max": 9.0,
+   "nombre": "Caudal del San Francisco antes de Yerba Loca (m³/s)",
+   "nota": "DGA en línea, 1 al 19-12: p05–p95 2,15–3,78 m³/s, mediana 2,57 (n=864; serie revisada por la DGA al 24-12, antes 1,41–3,27). Se deja subir hasta 9 m³/s y lo fija el sulfato, que no se pierde. Durante el evento, el sulfato del San Francisco medido por la SMA mezclado con el del Molina da 4,25 m³/s (p10–p90 3,85–6,55; 11 días), ×1,65 la mediana en línea, y la carga de conductividad en Los Almendros es 1,85 veces la del San Francisco con los caudales en línea. En muestras DGA históricas del mismo día el San Francisco aporta el 25–40 % del caudal de Los Almendros. El valor calibrado cae dentro de ese rango (issue #18). Incluye la descarga; el caudal natural es la diferencia. El modelo lo supone constante"
+  },
+  "Q_yl": {
+   "min": 0.1,
+   "max": 3.0,
+   "log": true,
+   "nombre": "Caudal del Yerba Loca (m³/s)"
+  },
+  "factor": {
+   "min": 0.5,
+   "max": 5.0,
+   "log": true,
+   "nombre": "Factor sobre el caudal de descarga informado (agua neutralizada, 27-11 al 18-12)"
+  },
+  "factor_pls": {
+   "min": 0.5,
+   "max": 5.0,
+   "log": true,
+   "nombre": "Factor sobre el caudal de PLS informado (19 y 20-12)"
+  },
+  "k_mn": {
+   "min": 0.0,
+   "max": 0.1,
+   "nombre": "Pérdida de Mn (1/h)"
+  },
+  "k_cu": {
+   "min": 0.0,
+   "max": 0.5,
+   "nombre": "Pérdida de Cu (1/h)"
+  },
+  "fK": {
+   "min": 0.2,
+   "max": 5.0,
+   "log": true,
+   "nombre": "Multiplicador de la dispersión"
+  },
+  "rebalse_inicio_h": {
+   "min": 13.667,
+   "max": 13.667,
+   "nombre": "Inicio del rebalse del 25-11 (h desde t0)",
+   "nota": "Fijo: 03:40 del 25-11, cuando la solución superó el muro Cut Off 2800 (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 37). El corte eléctrico fue a las 02:24 y la descarga hacia el muro se abrió a las 03:25. Antes el rango partía en 12,4 h (el corte) y el mejor ajuste se iba a ese borde: compensaba un agua simulada demasiado lenta, que ahora corrige fU."
+  },
+  "rebalse_duracion_h": {
+   "min": 3.167,
+   "max": 3.167,
+   "nombre": "Duración del rebalse (h)",
+   "nota": "Fija: 3 h 10 min, hasta las 06:50, según el titular (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 38). El flujo desde las piscinas al muro se interrumpió a las 06:30 (considerando 37)."
+  },
+  "rebalse_Q": {
+   "min": 0.088,
+   "max": 0.746,
+   "nombre": "Caudal del rebalse que llegó al río (m³/s)",
+   "nota": "Equivale a 1.000–8.500 m³ en 3 h 10 min. El titular estimó primero 5.600 m³ y después 6.500–8.500 m³ derramados (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 52). Nadie ha informado cuánto llegó al río: por eso el rango parte más abajo y su techo es el máximo derramado."
+  },
+  "fU": {
+   "min": 1.0,
+   "max": 1.8,
+   "nombre": "Velocidad del agua sobre Los Almendros (multiplicador)",
+   "nota": "La hidráulica de Leopold y Maddock es genérica y dejaba el agua lenta. El 19-12 la descarga partió a las 00:15 y la conductividad DGA en Los Almendros subió entre las 07:44 y las 08:14; el modelo llegaba unas 2 h después. El 25-11 el rebalse partió a las 03:40 y a las 09:05 ya había 60,8 mg/L de Mn antes de Yerba Loca. No se aplica aguas abajo de Los Almendros, donde no hay tiempos medidos."
+  },
+  "no_informada_Q": {
+   "min": 0.01,
+   "max": 1.0,
+   "log": true,
+   "nombre": "Caudal neutralizado no informado, 25–27-11 (m³/s)"
+  },
+  "residual_Q": {
+   "min": 0.002,
+   "max": 0.3,
+   "log": true,
+   "nombre": "Fuente residual al 07-12 (m³/s equivalentes de agua neutralizada)"
+  },
+  "residual_tau_h": {
+   "min": 24,
+   "max": 3000,
+   "log": true,
+   "nombre": "Tiempo de decaimiento de la fuente residual (h)",
+   "nota": "Máximo subido de 800 a 3000 h: en E1 y E2 el posterior quedaba pegado al tope, que ya supera las 664 h simuladas."
+  },
+  "Q_arr": {
+   "min": 3.0,
+   "max": 6.0,
+   "nombre": "Caudal del estero Arrayán (m³/s)",
+   "nota": "DGA en línea, Estero Arrayán en La Montosa (05722001-5): mediana 4,4 m³/s del 1 al 22-12 (3,3–7,2). Las captaciones de agua potable del Arrayán toman parte antes de la junta. Antes, 1 m³/s fijo."
+  }
+ },
+ "control_calidad": [
+  {
+   "si": {
+    "punto": "PLS Afluente Planta Neutralización",
+    "fecha": "2026-12-04",
+    "parametro": "ce"
+   },
+   "motivo": "CE 2.350 µS/cm, diez veces menor que el resto de las muestras del PLS (~23.000): probable dígito perdido"
+  }
+ ],
+ "control_yl": {
+  "punto_sma": "YL-ASF",
+  "nombre": "Estero Yerba Loca antes de la junta con el San Francisco",
+  "corto": "Yerba Loca (control)"
+ },
+ "descarga_supuesta": [],
+ "descarga_supuesta_reemplazada": {
+  "nota": "El balance del titular del 22-12 (SNIFA, documento 49, hoja «Destino PLS y Neutralizada», fila 50) informa el tramo que faltaba: 175 L/s hacia el San Francisco entre las 14:00 del 20 y las 00:00 del 21-12, de los que 130 L/s son PLS contenido en diques; el resto (45 L/s) se atribuye a agua neutralizada. Después, 0. Ya no se supone nada; se conserva el supuesto anterior como referencia.",
+  "antes": [
+   {
+    "inicio": "2026-12-20T14:00",
+    "fin": "2026-12-20T23:51",
+    "descarga_sf": 451,
+    "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
+   }
+  ]
+ },
+ "cierre": {
+  "desde": "2026-12-20T23:51",
+  "nota": "Cese informado por la empresa (SMA, expediente 536). Las muestras del 21 al 24-12 en el estero, en Junta Molina y en San Enrique muestran que el aporte que quedó después cae en días. Su nivel y su decaimiento se ajustan en scripts/ajuste_cierre.py."
+ },
+ "residual": {
+  "desde": "2026-12-07T14:00",
+  "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."
+ },
+ "decaimiento_fondo": {"tramos": {"map-2": {"cu": 0.65}, "map-3": {"cu": 0.65}, "mb-1": {"cu": 0.11}, "mb-2": {"cu": 0.47}}, "nota": "El modelo aplica la pérdida de Cu (k_cu) solo al exceso sobre el fondo, así que el Cu natural del San Francisco y del Yerba Loca (medianas DGA de 3,4 y 2,9 mg/L) bajaría hasta el mar solo por dilución. La DGA histórica sin derrame (data/dga_mapocho_alto.csv) lo ve caer mucho más rápido: Los Almendros 1,31 mg/L (n = 163), después del Hualtatas 0,185 (n = 13), después del Colina 0,071 (n = 11), después del Zanjón 0,035 (n = 13). Por eso el fondo de Cu se pierde en estos tramos con una constante propia (1/h), ajustada para que el régimen permanente de la simulación mediana llegue a esas medianas al final de cada grupo de tramos (map-2 y map-3 hasta el Hualtatas, mb-1 hasta el Colina, mb-2 hasta el Zanjón). Del Zanjón al Maipo (mb-3) no hay mediciones y el fondo no se toca; en el Maipo la mezcla deja el fondo cerca de la mediana DGA (Cholqui 0,01, Cabimbao 0,02). Un sumidero mantiene ese fondo: sin derrame, la red no se mueve (riosim/red.py, decaimiento_fondo). El exceso del derrame sigue perdiéndose con k_cu. Ajuste y comparación: scripts/contraste/fondo_cu.py en la rama contraste-cu-mn (#84).", "fuente": "https://github.com/miguelcarcamov/mapocho_sim/issues/84"},
+ "nota_mar": "Los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud (no hay aforos cargados) y no se modelan las extracciones de canales; el trazado viene de OpenStreetMap y la química de fondo de la DGA. Sirve para ver órdenes de magnitud y tiempos de viaje, no concentraciones precisas.",
+ "acidez_metales": {},
+ "nota_acidez": "Se probó sumar a la acidez de la descarga la acidez mineral de Fe (3 meq/mmol) y Cu (2 meq/mmol) (Kirby y Cravotta 2005), entera o como fracción f liberada (0,05 a 1). Ninguna versión reproduce el pH medido en todo el río: con Fe el San Francisco, casi sin alcalinidad propia, cae a pH ~2,5 (medido 4 a 6), mientras en Los Almendros el pH sigue quedando alto. Durante la descarga el agua tiene a la vez acidez (295 mg/L CaCO3 en Túnel Ortiga) y alcalinidad (42 mg/L): está amortiguada por metales y sulfato, química que un modelo de carbonatos no representa. Se deja solo el H⁺ libre y el pH simulado durante la descarga no es confiable; el pH medido (SMA y DGA en línea) es la referencia.",
+ "prensa_aguas_abajo": [
+  {
+   "punto": "C-ARR",
+   "lugar": "El Arrayán, Lo Barnechea",
+   "fecha": "2026-12-04",
+   "mn": 18.772,
+   "quien": "estudio encargado por el Gobierno de Santiago",
+   "fuente": "El Desconcierto, 17-12-2026",
+   "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+   "nota": "forma del Mn (total o disuelto) y hora no informadas; ubicado en la junta con el Arrayán"
+  },
+  {
+   "punto": "PFA",
+   "lugar": "Parque de la Familia, Quinta Normal",
+   "fecha": "2026-12-04",
+   "mn": 14.446,
+   "quien": "estudio encargado por el Gobierno de Santiago",
+   "fuente": "El Desconcierto, 17-12-2026",
+   "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+   "nota": "forma del Mn y hora no informadas"
+  },
+  {
+   "punto": "NIL",
+   "lugar": "Puente Ñilhue, Lo Barnechea",
+   "fecha": "2026-12-18",
+   "mn_rango": [
+    0.4,
+    0.8
+   ],
+   "quien": "Anglo American (comunicado)",
+   "fuente": "Canal 9, 18-12-2026",
+   "url": "https://www.canal9.cl/episodios/2026/12/18/tras-visita-de-pdi-a-los-bronces-anglo-american-asegura-que-manganeso-disminuyo-en-el-rio-mapocho",
+   "nota": "dato de la empresa, «esta mañana»; sin informe de laboratorio publicado"
+  },
+  {
+   "punto": "EBAJO",
+   "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+   "fecha": "2026-11-26",
+   "mn": 1.542,
+   "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+   "fuente": "La Tercera, 16-12-2026",
+   "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+   "nota": "Primera de las dos muestras del laboratorio AirTestLab por encargo de la Municipalidad de Lo Barnechea; el segundo informe compara muestras del 26-11 y del 01-12 en el mismo punto; hora y forma del Mn no informadas."
+  },
+  {
+   "punto": "EBAJO",
+   "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+   "fecha": "2026-12-01",
+   "mn": 8.233,
+   "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+   "fuente": "La Tercera, 16-12-2026",
+   "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+   "nota": "Segunda muestra del mismo punto: el Mn subió 434 % en cinco días. Hora y forma del Mn no informadas."
+  },
+  {
+   "punto": "MERC",
+   "lugar": "Bocatoma del canal Las Mercedes",
+   "fecha": "2026-12-02",
+   "mn": 5.56,
+   "quien": "SEREMI de Salud RM",
+   "fuente": "ADN Radio, 16-12-2026",
+   "url": "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/",
+   "nota": "Informe del 07-12 a los canalistas de Mallarauco, no publicado por la autoridad: cuatro metales sobre la NCh 1333 de riego (Mn 5,56, Cu 3,98, Fe 31,02 y Al 25,24 mg/L). Son concentraciones totales; el modelo simula el disuelto. Hora no informada."
+  },
+  {
+   "punto": "DGA-LA",
+   "lugar": "Mapocho en Los Almendros",
+   "fecha": "2026-12-03",
+   "mn": 18.73,
+   "quien": "Centro de Ecología Aplicada, muestra de las 11:22 (análisis encargados por la minera)",
+   "fuente": "BioBioChile, BBCL Investiga, 08-12-2026",
+   "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml",
+   "nota": "Mn total, que es lo que simula el modelo. En la misma muestra, el Mn disuelto fue de 15,13 mg/L y el cobre llegó a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
+  }
+ ]
+}
