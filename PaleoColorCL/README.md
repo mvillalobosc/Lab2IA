@@ -36,23 +36,29 @@ La versión incluida contiene **50 animales prehistóricos**, con especies terre
 - Reconocimiento del personaje mediante QR.
 - Registro geométrico de la hoja con cuatro marcadores negros.
 - Captura de los colores reales del dibujo, sin crear texturas artificiales.
-- Animación 2D con caminata, saltos, giros, saludo, voz y globo de diálogo.
+- Lectura de una foto de la hoja (JPG o PNG) como alternativa a la cámara en vivo.
+- Animación 2D con movimientos propios de cada una de las 50 especies, voz y globo de diálogo.
+- Vista de la animación sin la hoja a la vista, comparación con los trazos originales y descarga del dibujo como PNG transparente.
 - Actualización de la textura mientras se continúa coloreando.
 - Galería con búsqueda y filtros por hábitat y periodo geológico.
 - Generación de plantillas imprimibles directamente desde los manifiestos JSON.
 - Editor interno de textos y datos paleontológicos.
 - Interfaz adaptable a computadores, tabletas y teléfonos.
-- Procesamiento local en el navegador: la cámara no se transmite a un servidor.
+- Procesamiento local en el navegador: ni el video ni las fotos se envían a un servidor.
+- Edición portátil en un único archivo HTML.
 
 ### Uso
 
 1. Abre `plantillas.html` y elige un animal.
 2. Imprime la hoja al 100 %, sin recortarla ni alterar su proporción.
 3. Colorea el animal sin cubrir el QR ni los cuatro marcadores negros.
-4. Abre `index.html`, enciende la cámara y apunta a la hoja completa.
+4. Abre `index.html`, pulsa **Escanear mi dibujo** y enfoca la hoja completa. También puedes elegir **Usar una foto de mi hoja**.
 5. Mantén visibles el QR, las cuatro marcas y el dibujo hasta que aparezca la animación.
+6. Pulsa **Ver mi animación** para retirar la hoja y **Guardar dibujo** para descargarlo como imagen.
 
-La cámara requiere un contexto seguro. Usa **HTTPS** al publicar la aplicación o `localhost` durante el desarrollo.
+La guía completa para talleres está en [LEEME.md](LEEME.md) (en castellano).
+
+La cámara requiere un contexto seguro. Usa **HTTPS** al publicar la aplicación o `localhost` durante el desarrollo. La opción de foto no pide acceso a la cámara.
 
 ### Ejecución local
 
@@ -66,7 +72,7 @@ Luego abre:
 http://localhost:8000
 ```
 
-No abras `index.html` directamente con `file://`, porque los módulos JavaScript y la cámara pueden ser bloqueados por el navegador.
+No abras `index.html` directamente con `file://`, porque los módulos JavaScript y la cámara pueden ser bloqueados por el navegador. Para abrir la aplicación sin servidor, genera la edición portátil, que se explica en [Empaquetado](#empaquetado).
 
 ### Publicación
 
@@ -81,20 +87,24 @@ PaleoColorCL/
 ├── index.html                  # Visor de realidad aumentada
 ├── plantillas.html             # Galería e impresión de plantillas
 ├── textos.html                 # Editor de contenidos
+├── styles.css                  # Estilos del visor
+├── shell.css                   # Estilos de las plantillas y del editor
 ├── js/                         # Seguimiento, captura, animación e interfaz
 │   └── vendor/                 # Lector y generador de códigos QR
 ├── assets/
-│   ├── styles.css              # Estilos del visor
-│   ├── shell.css               # Estilos de herramientas auxiliares
 │   ├── brand/                  # Identidad visual DIINF-USACH
 │   └── characters/             # Catálogo y 50 manifiestos de personajes
-├── tools/                      # Sellado de versión y empaquetado
+├── tests/                      # Pruebas automáticas con Node
+├── tools/                      # Sellado de versión, edición portátil y empaquetado
 ├── docs/screenshots/           # Capturas usadas en este README
+├── historial/                  # Notas de versiones anteriores
+├── LEEME.md                    # Guía de uso y mantenimiento
+├── VERIFICACION.md             # Pruebas realizadas y sus límites
 ├── CITATION.cff
 └── LICENSE
 ```
 
-Las carpetas tienen su propio `README.md` con el detalle de cada archivo: [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tools/](tools/README.md) y [docs/](docs/README.md).
+Las carpetas tienen su propio `README.md` con el detalle de cada archivo: [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tests/](tests/README.md), [tools/](tools/README.md), [docs/](docs/README.md) e [historial/](historial/README.md).
 
 ### Añadir o modificar un personaje
 
@@ -110,15 +120,20 @@ python tools/sellar_version.py
 
 Esto actualiza las referencias versionadas de HTML y JavaScript para evitar que el navegador mezcle archivos antiguos y nuevos desde la caché. El script reescribe en el mismo repositorio los `import` de `js/*.js` (salvo `js/vendor/`), la constante `BUILD` de `js/app.js` y los `href` y `src` de los HTML de la raíz, y al final verifica que todos los módulos queden con la misma versión.
 
+### Pruebas
+
+Las pruebas necesitan Node 22.12 o superior y una sola dependencia de desarrollo. Los comandos están en [tests/](tests/README.md), y los resultados y sus límites en [VERIFICACION.md](VERIFICACION.md). Las pruebas usan cámara y hojas simuladas, por lo que no reemplazan una revisión con papel impreso y un dispositivo real.
+
 ### Empaquetado
 
-Para armar un zip con la aplicación, ejecuta:
+Para generar la edición portátil, un único HTML que se abre sin servidor, y el zip con la aplicación, ejecuta:
 
 ```bash
+python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-El script sella la versión antes de empaquetar (salvo que reciba `--no-stamp`) y escribe `ColoreaEnRA_v<versión>.zip` en la carpeta que contiene a `PaleoColorCL/`. Dentro de este monorepo esa carpeta es la raíz del repositorio, donde el `.gitignore` ignora el zip. Si recibe una ruta como argumento, deja el zip ahí. La opción `--include-tests` incluiría una carpeta `tests/`, pero el proyecto no tiene esa carpeta. Las dos herramientas de `tools/` usan solo la biblioteca estándar de Python 3.
+El segundo script sella la versión antes de empaquetar (salvo que reciba `--no-stamp`) y escribe `PaleoColorCL_v<versión>.zip` en la carpeta que contiene a `PaleoColorCL/`. Dentro de este monorepo esa carpeta es la raíz del repositorio, donde el `.gitignore` ignora el zip y el HTML portátil. Si recibe una ruta como argumento, deja el zip ahí. La opción `--include-tests` agrega la carpeta `tests/`. Las tres herramientas de `tools/` usan solo la biblioteca estándar de Python 3.
 
 ### Compatibilidad y privacidad
 
@@ -149,23 +164,29 @@ This version includes **50 prehistoric animals**, covering terrestrial, aquatic 
 - Character identification through QR codes.
 - Geometric sheet registration using four black markers.
 - Capture of the real colours from the drawing without invented textures.
-- 2D animation with walking, jumping, turning, waving, speech and dialogue bubbles.
+- Reading of a photo of the sheet (JPG or PNG) as an alternative to the live camera.
+- 2D animation with movements specific to each of the 50 species, speech and dialogue bubbles.
+- Animation view that no longer needs the sheet, comparison with the original strokes and download of the drawing as a transparent PNG.
 - Texture updates while the child continues colouring.
 - Searchable gallery with habitat and geological-period filters.
 - Printable templates generated directly from character JSON manifests.
 - Built-in editor for palaeontological texts and facts.
 - Responsive interface for computers, tablets and phones.
-- Local browser processing: camera images are not sent to a server.
+- Local browser processing: neither video nor photos are sent to a server.
+- Portable edition in a single HTML file.
 
 ### How to use it
 
 1. Open `plantillas.html` and choose an animal.
 2. Print the sheet at 100% scale without cropping or changing its proportions.
 3. Colour the animal without covering the QR code or the four black markers.
-4. Open `index.html`, enable the camera and point it at the complete sheet.
+4. Open `index.html`, press **Scan my drawing** and frame the complete sheet. You can also choose **Use a photo of my sheet**.
 5. Keep the QR code, all four markers and the drawing visible until the animation appears.
+6. Press **View my animation** to put the sheet away and **Save drawing** to download the drawing as an image.
 
-Camera access requires a secure context. Use **HTTPS** in production or `localhost` during development.
+The full workshop guide is in [LEEME.md](LEEME.md) (in Spanish).
+
+Camera access requires a secure context. Use **HTTPS** in production or `localhost` during development. The photo option does not request camera access.
 
 ### Local execution
 
@@ -179,7 +200,7 @@ Then open:
 http://localhost:8000
 ```
 
-Do not open `index.html` directly through `file://`, because JavaScript modules and camera access may be blocked by the browser.
+Do not open `index.html` directly through `file://`, because JavaScript modules and camera access may be blocked by the browser. To open the application without a server, generate the portable edition described in [Packaging](#packaging).
 
 ### Deployment
 
@@ -194,20 +215,24 @@ PaleoColorCL/
 ├── index.html                  # Augmented-reality viewer
 ├── plantillas.html             # Template gallery and printing
 ├── textos.html                 # Content editor
+├── styles.css                  # Viewer styles
+├── shell.css                   # Styles of the gallery and the editor
 ├── js/                         # Tracking, capture, animation and interface
 │   └── vendor/                 # QR code reader and generator
 ├── assets/
-│   ├── styles.css              # Viewer styles
-│   ├── shell.css               # Auxiliary-tool styles
 │   ├── brand/                  # DIINF-USACH visual identity
 │   └── characters/             # Catalogue and 50 character manifests
-├── tools/                      # Version stamping and packaging
+├── tests/                      # Automated tests with Node
+├── tools/                      # Version stamping, portable edition and packaging
 ├── docs/screenshots/           # README screenshots
+├── historial/                  # Notes from earlier versions
+├── LEEME.md                    # Usage and maintenance guide (Spanish)
+├── VERIFICACION.md             # Tests carried out and their limits (Spanish)
 ├── CITATION.cff
 └── LICENSE
 ```
 
-Each folder has its own `README.md` that describes its files: [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tools/](tools/README.md) and [docs/](docs/README.md).
+Each folder has its own `README.md` that describes its files: [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tests/](tests/README.md), [tools/](tools/README.md), [docs/](docs/README.md) and [historial/](historial/README.md).
 
 ### Adding or modifying a character
 
@@ -223,15 +248,20 @@ python tools/sellar_version.py
 
 This updates versioned HTML and JavaScript references so that browsers do not combine old and new modules from their cache. The script rewrites, in place, the `import` statements of `js/*.js` (except `js/vendor/`), the `BUILD` constant in `js/app.js` and the `href` and `src` attributes of the HTML files at the project root, and then checks that every module carries the same version.
 
+### Tests
+
+The tests need Node 22.12 or later and a single development dependency. The commands are in [tests/](tests/README.md), and the results and their limits in [VERIFICACION.md](VERIFICACION.md) (in Spanish). The tests use a simulated camera and simulated sheets, so they do not replace a check with printed paper and a real device.
+
 ### Packaging
 
-To build a zip with the application, run:
+To generate the portable edition, a single HTML file that opens without a server, and the zip with the application, run:
 
 ```bash
+python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-The script stamps the version before packaging (unless it receives `--no-stamp`) and writes `ColoreaEnRA_v<version>.zip` to the folder that contains `PaleoColorCL/`. Inside this monorepo that folder is the repository root, where `.gitignore` ignores the zip. If it receives a path as an argument, it writes the zip there. The `--include-tests` option would include a `tests/` folder, but the project has no such folder. Both tools in `tools/` use only the Python 3 standard library.
+The second script stamps the version before packaging (unless it receives `--no-stamp`) and writes `PaleoColorCL_v<version>.zip` to the folder that contains `PaleoColorCL/`. Inside this monorepo that folder is the repository root, where `.gitignore` ignores the zip and the portable HTML. If it receives a path as an argument, it writes the zip there. The `--include-tests` option adds the `tests/` folder. The three tools in `tools/` use only the Python 3 standard library.
 
 ### Compatibility and privacy
 
@@ -262,23 +292,29 @@ Esta versão inclui **50 animais pré-históricos**, com formas terrestres, aqu�
 - Identificação da personagem por código QR.
 - Registro geométrico da folha com quatro marcadores pretos.
 - Captura das cores reais do desenho, sem criar texturas artificiais.
-- Animação 2D com caminhada, saltos, giros, aceno, voz e balão de diálogo.
+- Leitura de uma foto da folha (JPG ou PNG) como alternativa à câmera ao vivo.
+- Animação 2D com movimentos próprios de cada uma das 50 espécies, voz e balão de diálogo.
+- Visualização da animação sem a folha, comparação com os traços originais e download do desenho como PNG transparente.
 - Atualização da textura enquanto a criança continua pintando.
 - Galeria com busca e filtros por habitat e período geológico.
 - Modelos imprimíveis gerados diretamente a partir dos manifestos JSON.
 - Editor interno de textos e informações paleontológicas.
 - Interface responsiva para computadores, tablets e celulares.
-- Processamento local no navegador: as imagens da câmera não são enviadas a um servidor.
+- Processamento local no navegador: nem o vídeo nem as fotos são enviados a um servidor.
+- Edição portátil em um único arquivo HTML.
 
 ### Como usar
 
 1. Abra `plantillas.html` e escolha um animal.
 2. Imprima a folha em escala de 100%, sem recortar nem alterar suas proporções.
 3. Pinte o animal sem cobrir o QR ou os quatro marcadores pretos.
-4. Abra `index.html`, ligue a câmera e aponte para a folha completa.
+4. Abra `index.html`, toque em **Escanear meu desenho** e enquadre a folha completa. Você também pode escolher **Usar uma foto da minha folha**.
 5. Mantenha visíveis o QR, as quatro marcas e o desenho até que a animação apareça.
+6. Toque em **Ver minha animação** para retirar a folha e em **Salvar desenho** para baixá-lo como imagem.
 
-O acesso à câmera exige um contexto seguro. Use **HTTPS** ao publicar a aplicação ou `localhost` durante o desenvolvimento.
+O guia completo para oficinas está em [LEEME.md](LEEME.md) (em espanhol).
+
+O acesso à câmera exige um contexto seguro. Use **HTTPS** ao publicar a aplicação ou `localhost` durante o desenvolvimento. A opção de foto não pede acesso à câmera.
 
 ### Execução local
 
@@ -292,7 +328,7 @@ Depois, abra:
 http://localhost:8000
 ```
 
-Não abra `index.html` diretamente com `file://`, pois os módulos JavaScript e o acesso à câmera podem ser bloqueados pelo navegador.
+Não abra `index.html` diretamente com `file://`, pois os módulos JavaScript e o acesso à câmera podem ser bloqueados pelo navegador. Para abrir a aplicação sem servidor, gere a edição portátil descrita em [Empacotamento](#empacotamento).
 
 ### Publicação
 
@@ -307,20 +343,24 @@ PaleoColorCL/
 ├── index.html                  # Visualizador de realidade aumentada
 ├── plantillas.html             # Galeria e impressão de modelos
 ├── textos.html                 # Editor de conteúdo
+├── styles.css                  # Estilos do visualizador
+├── shell.css                   # Estilos da galeria e do editor
 ├── js/                         # Rastreamento, captura, animação e interface
 │   └── vendor/                 # Leitor e gerador de códigos QR
 ├── assets/
-│   ├── styles.css              # Estilos do visualizador
-│   ├── shell.css               # Estilos das ferramentas auxiliares
 │   ├── brand/                  # Identidade visual DIINF-USACH
 │   └── characters/             # Catálogo e 50 manifestos de personagens
-├── tools/                      # Versionamento e empacotamento
+├── tests/                      # Testes automáticos com Node
+├── tools/                      # Versionamento, edição portátil e empacotamento
 ├── docs/screenshots/           # Capturas usadas neste README
+├── historial/                  # Notas de versões anteriores
+├── LEEME.md                    # Guia de uso e manutenção (em espanhol)
+├── VERIFICACION.md             # Testes realizados e seus limites (em espanhol)
 ├── CITATION.cff
 └── LICENSE
 ```
 
-Cada pasta tem seu próprio `README.md` com o detalhe dos arquivos (em espanhol e inglês): [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tools/](tools/README.md) e [docs/](docs/README.md).
+Cada pasta tem seu próprio `README.md` com o detalhe dos arquivos (em espanhol e inglês): [assets/](assets/README.md), [assets/characters/](assets/characters/README.md), [js/](js/README.md), [js/vendor/](js/vendor/README.md), [tests/](tests/README.md), [tools/](tools/README.md), [docs/](docs/README.md) e [historial/](historial/README.md).
 
 ### Adicionar ou modificar uma personagem
 
@@ -336,15 +376,20 @@ python tools/sellar_version.py
 
 Isso atualiza as referências versionadas de HTML e JavaScript para impedir que o navegador misture módulos antigos e novos armazenados em cache. O script reescreve no próprio repositório os `import` de `js/*.js` (exceto `js/vendor/`), a constante `BUILD` de `js/app.js` e os `href` e `src` dos HTML da raiz do projeto e, no final, verifica que todos os módulos fiquem com a mesma versão.
 
+### Testes
+
+Os testes precisam do Node 22.12 ou superior e de uma única dependência de desenvolvimento. Os comandos estão em [tests/](tests/README.md), e os resultados e seus limites em [VERIFICACION.md](VERIFICACION.md) (em espanhol). Os testes usam câmera e folhas simuladas, por isso não substituem uma revisão com papel impresso e um dispositivo real.
+
 ### Empacotamento
 
-Para montar um zip com a aplicação, execute:
+Para gerar a edição portátil, um único HTML que abre sem servidor, e o zip com a aplicação, execute:
 
 ```bash
+python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-O script sela a versão antes de empacotar (a menos que receba `--no-stamp`) e grava `ColoreaEnRA_v<versão>.zip` na pasta que contém `PaleoColorCL/`. Dentro deste monorepo essa pasta é a raiz do repositório, onde o `.gitignore` ignora o zip. Se receber um caminho como argumento, grava o zip ali. A opção `--include-tests` incluiria uma pasta `tests/`, mas o projeto não tem essa pasta. As duas ferramentas de `tools/` usam apenas a biblioteca padrão do Python 3.
+O segundo script sela a versão antes de empacotar (a menos que receba `--no-stamp`) e grava `PaleoColorCL_v<versão>.zip` na pasta que contém `PaleoColorCL/`. Dentro deste monorepo essa pasta é a raiz do repositório, onde o `.gitignore` ignora o zip e o HTML portátil. Se receber um caminho como argumento, grava o zip ali. A opção `--include-tests` acrescenta a pasta `tests/`. As três ferramentas de `tools/` usam apenas a biblioteca padrão do Python 3.
 
 ### Compatibilidade e privacidade
 

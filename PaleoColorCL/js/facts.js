@@ -1,6 +1,6 @@
-import { BRAND } from "./credits.js?v=100";
-import { drawIcon, iconFor } from "./icons.js?v=100";
-import { HABITAT_COLOUR, HABITAT_LABEL } from "./ambient.js?v=100";
+import { BRAND } from "./credits.js?v=101";
+import { drawIcon, iconFor } from "./icons.js?v=101";
+import { HABITAT_COLOUR, HABITAT_LABEL } from "./ambient.js?v=101";
 
 /**
  * Datos en realidad aumentada.
@@ -56,6 +56,19 @@ function layout(context, text, maxWidth) {
     context.font = token.bold ? FONT.bold : FONT.normal;
     const w = context.measureText(token.text).width;
     const espacio = /^\s+$/.test(token.text);
+    if (w > maxWidth && !espacio) {
+      // Cadenas sin espacios en fichas editadas, como un nombre muy largo.
+      for (const char of token.text) {
+        const advance = context.measureText(char).width;
+        if (width + advance > maxWidth && width) {
+          lines.push([]);
+          width = 0;
+        }
+        lines[lines.length - 1].push({ ...token, text: char, w: advance });
+        width += advance;
+      }
+      continue;
+    }
     if (espacio && !lines[lines.length - 1].length) continue;   // sin espacios al inicio de línea
     if (width + w > maxWidth && lines[lines.length - 1].length) {
       if (espacio) continue;
@@ -80,59 +93,59 @@ function drawLines(context, lines, x, y, lineHeight) {
   });
 }
 
-/**
- * Franja de identidad: grupo, tamaño comparado y edad.
- *
- * "8 metros" no le dice nada a nadie. Al lado de la silueta de un niño de 1,3 m, sí.
- */
-function drawStrip(context, facts, x, y, width, character, reservaEquis) {
+/** Dos filas con huecos reservados. El hábitat comparte la primera con el grupo
+ * y la edad comparte la segunda con la escala de tamaño, libre del botón de cierre. */
+function drawStrip(context, facts, x, y, width, character, reserveClose) {
+  const group = String(facts.group ?? "").toUpperCase();
+  const habitat = String(HABITAT_LABEL[character.habitat] ?? character.habitat ?? "").toUpperCase();
+  const age = facts.age || facts.age === 0 ? String(facts.age).replace(".", ",") + " Ma" : "";
   context.textAlign = "left";
   context.textBaseline = "top";
 
-  drawIcon(context, "huella", x, y, 16, BRAND.teal);
-  context.font = "800 13px system-ui, sans-serif";
-  context.fillStyle = BRAND.teal;
-  let cx = x + 22;
-  if (facts.group) {
-    context.fillText(facts.group.toUpperCase(), cx, y + 3);
-    cx += context.measureText(facts.group.toUpperCase()).width + 10;
+  const topWidth = width - reserveClose;
+  context.font = "800 12px system-ui, sans-serif";
+  const habitatWidth = Math.min(context.measureText(habitat).width, topWidth * 0.42);
+  if (habitat) {
+    context.fillStyle = HABITAT_COLOUR[character.habitat] ?? "#607080";
+    context.fillText(habitat, x + topWidth - habitatWidth, y + 4, habitatWidth);
   }
-  // El hábitat es lo que explica el ambiente que se escucha de fondo.
-  if (character?.habitat) {
-    const etiqueta = HABITAT_LABEL[character.habitat] ?? character.habitat;
-    context.fillStyle = HABITAT_COLOUR[character.habitat] ?? "#7d858e";
-    context.font = "800 12px system-ui, sans-serif";
-    context.fillText(etiqueta.toUpperCase(), cx, y + 4);
-  }
-
-  if (facts.age) {
-    // La edad va a la derecha, y ahí arriba está la ✕. Medido comparando la tarjeta con y sin
-    // ✕: tapaba 84 px de texto en el primer dato y 220 en el segundo. Se le deja su hueco.
-    const edad = `${facts.age} Ma`;
-    context.font = "800 13px system-ui, sans-serif";
-    const w = context.measureText(edad).width;
-    const derecha = x + width - (reservaEquis ?? 0);
-    drawIcon(context, "reloj", derecha - w - 20, y + 1, 14, "#a6adb5");
-    context.fillStyle = "#79818a";
-    context.fillText(edad, derecha - w, y + 3);
+  if (group) {
+    const room = Math.max(1, topWidth - 21 - (habitat ? habitatWidth + 8 : 0));
+    drawIcon(context, "huella", x, y, 16, BRAND.teal);
+    const size = fitFont(context, group, room, 13, 10);
+    context.font = "800 " + size + "px system-ui, sans-serif";
+    context.fillStyle = "#00796f";
+    context.fillText(group, x + 21, y + 3, room);
   }
 
-  // Comparación de tamaño: un niño de 1,3 m contra el largo del bicho.
   const base = y + 48;
-  const alto = 24;
-  drawIcon(context, "nino", x, base - alto, alto, "#c8cfd6");
-  const escala = alto / 1.3;
-  const largo = Math.min((facts.sizeM ?? 2) * escala, width - 96);
-  const bx = x + 24;
-  context.fillStyle = BRAND.teal;
-  context.fillRect(bx, base - 10, largo, 10);
-  context.fillStyle = "#aeb6bf";
-  context.fillRect(bx, base - 14, 2, 18);
-  context.fillRect(bx + largo - 2, base - 14, 2, 18);
+  let right = x + width;
+  if (age) {
+    context.font = "800 13px system-ui, sans-serif";
+    const ageWidth = Math.min(width * 0.35, context.measureText(age).width);
+    context.fillStyle = "#576370";
+    context.fillText(age, right - ageWidth, base - 9, ageWidth);
+    drawIcon(context, "reloj", right - ageWidth - 18, base - 9, 14, "#7b8794");
+    right -= ageWidth + 26;
+  }
+  const meters = Number(facts.sizeM);
+  if (!Number.isFinite(meters) || meters <= 0) return;
+  const text = String(meters).replace(".", ",") + " m";
   context.font = "800 14px system-ui, sans-serif";
+  const labelWidth = Math.min((right - x) * 0.46, context.measureText(text).width);
+  const start = x + 24;
+  // Para animales largos se reduce también la figura de 1,3 m a la misma escala.
+  const perMeter = Math.min(24 / 1.3, Math.max(1, right - start - labelWidth - 8) / meters);
+  const length = meters * perMeter;
+  const child = 1.3 * perMeter;
+  drawIcon(context, "nino", x + (24 - child) / 2, base - child, child, "#8999a5");
+  context.fillStyle = BRAND.teal;
+  context.fillRect(start, base - 10, length, 10);
+  context.fillStyle = "#9dacb7";
+  context.fillRect(start, base - 14, 1.5, 18);
+  context.fillRect(start + length - 1, base - 14, 1.5, 18);
   context.fillStyle = "#454d56";
-  context.fillText(`${facts.sizeM} m`, bx + largo + 9, base - 13);
-  return y + 56;
+  context.fillText(text, start + length + 8, base - 13, labelWidth);
 }
 
 /** Baja el cuerpo de la letra hasta que el texto quepa en `maxWidth`. */
@@ -150,62 +163,51 @@ function roundRect(context, x, y, w, h, r) {
   else context.rect(x, y, w, h);
 }
 
-/**
- * @param character personaje activo (trae facts en su manifiesto)
- * @param viewport  {width, height} de la escena
- */
-/**
- * @param state {index, since} — cuál dato y hace cuánto cambió, para el fundido de entrada.
- */
-/**
- * Devuelve las zonas tocables: { card, hide }, o null si no dibujó nada.
- *
- * NO recibe la pose, y eso es deliberado: la tarjeta va siempre abajo y centrada. Es texto en
- * pantalla, no está pegada al papel.
- *
- * Antes avanzaba tocando CUALQUIER parte de la pantalla, y eso era peor que el temporizador:
- * acomodar el agarre pasaba el dato sin querer. Ahora sólo cuenta el toque sobre la tarjeta,
- * que mide 55-63 mm (el mínimo recomendado son 9), así que acertarle no es el problema.
- */
+function cardLayout(context, character, index, viewport) {
+  const facts = character.facts;
+  const item = facts.items[index];
+  const margin = viewport.width < 340 ? 10 : 20;
+  const wide = viewport.height <= 420 && viewport.width > 480;
+  const width = Math.max(126, Math.min(wide ? 528 : 344, viewport.width - margin * 2));
+  const lines = layout(context, String(item?.text ?? ""), width - 30);
+  const headerHeight = index === 0 && (facts.pronunciation || facts.meaning) ? 48 : 0;
+  const stripHeight = facts.group || character.habitat || facts.age || facts.sizeM ? 56 : 0;
+  const height = 15 + headerHeight + stripHeight + 27 + lines.length * 23 + 70;
+  return { width, height, lines, headerHeight, stripHeight };
+}
+
+/** El editor calcula el alto necesario antes de redimensionar el lienzo. */
+export function factCardHeight(context, character, index, width) {
+  if (!character?.facts?.items?.length) return 0;
+  context.save();
+  const { height } = cardLayout(context, character, index, { width, height: 720 });
+  context.restore();
+  return height;
+}
+
+/** Tarjeta fija en pantalla. Devuelve sus zonas tocables en coordenadas del visor. */
 export function drawFactCard(context, character, state, viewport) {
   const facts = character?.facts;
   const items = facts?.items ?? [];
   if (!items.length) return null;
-
-  // Escondida: sólo queda un botoncito para traerla de vuelta. La tarjeta ocupa el tercio de
-  // abajo y a veces uno quiere ver al bicho y nada más.
   if (state.hidden) return { chip: drawChip(context, viewport) };
-
   const index = ((state.index % items.length) + items.length) % items.length;
   const item = items[index];
   const alpha = Math.min(1, Math.max(0, state.since) / FADE_MS);
   if (alpha <= 0.02) return null;
-
-  // 14 px era ilegible para un niño a un brazo de distancia. 17 con interlínea de 23.
-  // El margen contra el borde tiene que ser mayor que el difuminado de la sombra (18 px) o
-  // la sombra se asoma: con 14 px, dos personajes daban 9-11 px de tinta en el borde derecho.
-  const margen = 22;
-  const width = Math.min(344, viewport.width - margen * 2);
   context.save();
-  const lines = layout(context, item.text, width - 30);
-  const first = index === 0 && facts.pronunciation;
-  const headerHeight = first ? 48 : 0;
-  // La franja de identidad va SIEMPRE. El grupo, el tamaño y la edad no son un dato más que
-  // haya que esperar siete segundos: son quién es el bicho.
-  const stripHeight = facts.group ? 56 : 0;
-  const height = 15 + headerHeight + stripHeight + 25 + lines.length * 23 + 62;
-
-  // Se busca dónde no tape el dibujo: debajo de la hoja, si no arriba, si no al costado.
-  // SIEMPRE abajo y centrada. No sigue a la hoja, y es a propósito.
-  //
-  // Antes se colocaba respecto de la pose: debajo de la hoja, o encima si no cabía, o pegada al
-  // fondo si tampoco. Tres reglas encadenadas que hacían que **saltara de lugar** al mover el
-  // teléfono, justo mientras el niño estaba leyendo. Es texto en pantalla, no está pegada al
-  // papel: no tiene por qué moverse.
-  //
-  // Y de paso deja de depender de la pose, que es lo que la hacía desaparecer al perder el QR.
-  const x = Math.round((viewport.width - width) / 2);
-  const y = Math.round(viewport.height - height - 20);
+  const { width, height, lines, headerHeight, stripHeight } = cardLayout(context, character, index, viewport);
+  const first = headerHeight > 0;
+  // El modo apaisado usa una tarjeta más ancha. Si falta espacio vertical,
+  // la vista y las zonas táctiles se ajustan con el mismo factor.
+  const scale = Math.max(0.01, Math.min(1, (viewport.height - 30) / height, viewport.width / width));
+  const x = Math.round((viewport.width - width * scale) / 2);
+  const y = Math.round(viewport.height - height * scale - 20);
+  if (scale < 1) {
+    context.translate(x, y);
+    context.scale(scale, scale);
+    context.translate(-x, -y);
+  }
 
   context.globalAlpha = alpha;
   context.shadowColor = "rgba(0,0,0,.35)";
@@ -225,11 +227,11 @@ export function drawFactCard(context, character, state, viewport) {
     // La pronunciación se encoge hasta caber. Sin esto, un nombre largo se sale del cuadro:
     // "bur·ke·SU·chus ma·llin·gran·DEN·sis" mide 372 px a 18 px, en una tarjeta de 344.
     context.fillStyle = BRAND.teal;
-    context.font = `800 ${fitFont(context, facts.pronunciation, width - 78, 18, 11)}px system-ui, sans-serif`;
-    context.fillText(facts.pronunciation, x + 15, cursor);
+    context.font = `800 ${fitFont(context, facts.pronunciation ?? "", width - 78, 18, 11)}px system-ui, sans-serif`;
+    context.fillText(facts.pronunciation ?? "", x + 15, cursor, width - 78);
     context.fillStyle = "#98a0aa";
     context.font = `italic 400 ${fitFont(context, facts.meaning ?? "", width - 78, 15, 10)}px system-ui, sans-serif`;
-    context.fillText(facts.meaning ?? "", x + 15, cursor + 23);
+    context.fillText(facts.meaning ?? "", x + 15, cursor + 23, width - 78);
     cursor += headerHeight;
     context.strokeStyle = "#e6eaed";
     context.lineWidth = 1;
@@ -242,14 +244,19 @@ export function drawFactCard(context, character, state, viewport) {
   // La ✕ sólo estorba a la franja cuando NO hay encabezado que la empuje hacia abajo: con
   // encabezado la franja va a y+63 y la ✕ termina en y+46.
   const reserva = first ? 0 : 46;
-  if (facts.group || character.habitat) cursor = drawStrip(context, facts, x + 15, cursor, width - 30, character, reserva);
+  if (stripHeight) {
+    drawStrip(context, facts, x + 15, cursor, width - 30, character, reserva);
+    cursor += stripHeight;
+  }
 
-  drawIcon(context, iconFor(item.label), x + 15, cursor, 16, BRAND.orange);
-  context.font = "800 15px system-ui, sans-serif";
+  const title = String(item?.label ?? "");
+  const titleWidth = width - 53 - (stripHeight ? 0 : reserva);
+  drawIcon(context, iconFor(title), x + 15, cursor, 16, BRAND.orange);
+  context.font = "800 " + fitFont(context, title.toUpperCase(), titleWidth, 15, 11) + "px system-ui, sans-serif";
   context.fillStyle = BRAND.orange;
   context.textAlign = "left";
   context.textBaseline = "top";
-  context.fillText(item.label.toUpperCase(), x + 38, cursor + 1);
+  context.fillText(title.toUpperCase(), x + 38, cursor + 1, titleWidth);
   drawLines(context, lines, x + 15, cursor + 27, 23);
 
   // Botones de VERDAD: con fondo, altos y con contraste. Antes eran texto suelto de 11-12 px
@@ -266,7 +273,7 @@ export function drawFactCard(context, character, state, viewport) {
   context.fillStyle = "#fff";
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.fillText(label, bx + bw / 2, by + bh / 2 + 1);
+  context.fillText(label, bx + bw / 2, by + bh / 2 + 1, bw - 12);
 
   // Cerrar: una ✕ y nada más. La pastilla "OCULTAR ✕" medía 5-6 mm de alto (bajo el mínimo
   // de 9) y encima gastaba una palabra en algo que una ✕ dice sola.
@@ -303,15 +310,19 @@ export function drawFactCard(context, character, state, viewport) {
   // Puntitos: cuántos datos hay y en cuál va.
   const dotY = y + height - bh - 22;
   const total = items.length;
-  const dotsWidth = total * 10 - 4;
+  const step = Math.min(10, (width - 36) / Math.max(1, total - 1));
+  const dotsWidth = (total - 1) * step;
   items.forEach((_, i) => {
     context.fillStyle = i === index ? BRAND.teal : "#dfe4e8";
     context.beginPath();
-    context.arc(x + width / 2 - dotsWidth / 2 + i * 10 + 2, dotY, 2.5, 0, Math.PI * 2);
+    context.arc(x + width / 2 - dotsWidth / 2 + i * step, dotY, Math.min(2.5, step * 0.4), 0, Math.PI * 2);
     context.fill();
   });
   context.restore();
-  return { card: { x, y, w: width, h: height }, hide };
+  return {
+    card: { x, y, w: width * scale, h: height * scale },
+    hide: { x: x + (hide.x - x) * scale, y: y + (hide.y - y) * scale, w: zona * scale, h: zona * scale },
+  };
 }
 
 /**

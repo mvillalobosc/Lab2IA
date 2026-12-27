@@ -1,0 +1,257 @@
+/*
+ * Paleta institucional USACH.
+ * El teal del logo mide #00A79A y el token institucional es #00A499: ΔE = 1,68, o sea
+ * imperceptibles. Se usa el institucional y el logo no desentona al lado.
+ */
+:root {
+  --teal: #00A499;
+  --teal-dark: #007f77;
+  --orange: #EA7600;
+  --slate: #394049;
+  --slate-deep: #262c33;
+  --ink: #1c2126;
+  --line: rgba(255, 255, 255, .12);
+  --muted: #9aa4ae;
+  font-family: Inter, ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: #fff; overscroll-behavior: none; }
+button, a { font: inherit; }
+#stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+#cam, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cam { object-fit: cover; }
+#arCanvas, #overlay { pointer-events:none }
+#arCanvas { position:absolute; top:0; left:0; transform-origin:0 0; will-change:transform }
+#overlay { z-index:1 }
+[hidden] { display:none!important }
+button { touch-action:manipulation }
+button:focus-visible, select:focus-visible { outline:3px solid #ef913d; outline-offset:2px }
+
+.topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
+  background: linear-gradient(180deg, rgba(28,33,38,.92), rgba(28,33,38,0)); }
+.brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.bar-logo { height: 30px; width: auto; filter: brightness(0) invert(1); opacity: .95; }
+.bar-sep { width: 1px; height: 26px; background: var(--line); }
+.brand h1 { margin: 0; font-size: .92rem; font-weight: 900; letter-spacing: -.01em; }
+.brand p { margin: 1px 0 0; color: var(--muted); font-size: .68rem; font-weight: 600; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.28); }
+.lang button { border: 0; background: transparent; color: var(--muted); padding: 7px 9px; font-size: .68rem; font-weight: 900; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+
+.status { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 58px); left: 50%; transform: translateX(-50%); z-index: 3; display: flex;
+  align-items: center; gap: 8px; width:max-content; max-width: calc(100% - 28px); padding: 8px 13px; border: 1px solid var(--line);
+  border-radius: 999px; background: rgba(28,33,38,.9); backdrop-filter: blur(12px); font-size: .72rem; font-weight: 700; text-align: center; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.status.searching .status-dot { background: var(--orange); animation: pulse 1.3s infinite; }
+.status.ready .status-dot { background: var(--teal); }
+.status.off .status-dot { background: var(--muted); }
+@keyframes pulse { 50% { opacity: .25; } }
+
+.switch { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: #fff; cursor: pointer; padding: 0; }
+.switch-track { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #4a545e; transition: background .18s; }
+.switch-track i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .18s; }
+.switch.on .switch-track { background: var(--teal); }
+.switch.on .switch-track i { transform: translateX(20px); }
+.switch b { font-size: .7rem; font-weight: 900; min-width: 26px; }
+.modal { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; padding: 20px;
+  background: rgba(16,20,24,.74); backdrop-filter: blur(6px); }
+.modal.open { display: grid; }
+.modal-card { position: relative; width: 100%; max-width: 400px; max-height: 86vh; overflow: auto; padding: 24px 22px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--slate-deep); }
+.modal-card h2 { margin: 0 0 12px; font-size: 1.2rem; letter-spacing: -.02em; }
+.modal-card ol { margin: 0; padding-left: 18px; color: #cfd6dd; font-size: .8rem; line-height: 1.65; }
+.modal-card ol li { margin-bottom: 6px; }
+.note { margin: 14px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+.close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.1); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.cite { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: rgba(255,255,255,.4); font-size: .64rem; line-height: 1.6; }
+.cite strong { color: rgba(255,255,255,.58); }
+
+/* El toast va ARRIBA, bajo la barra. A 116 px del fondo caía justo encima de la
+   tarjeta de datos y le tapaba el texto. */
+#toast { position: fixed; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 105px); z-index: 7; transform: translate(-50%, 12px); padding: 9px 15px;
+  border-radius: 999px; background: var(--teal-dark); font-size: .74rem; font-weight: 800; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#fatal { position: fixed; inset: 0; z-index: 9; display: none; place-items: center; padding: 26px; background: var(--ink);
+  color: #ffb08a; font-size: .82rem; font-weight: 700; line-height: 1.6; text-align: center; }
+.debug-texture { position: fixed; right: 8px; bottom: 116px; z-index: 6; width: 96px; border: 2px solid var(--teal);
+  border-radius: 8px; background: #fff; }
+
+/* --------------------------------------------------------------------- menú */
+
+/* Todo lo que no se usa apuntando la cámara vive acá: la animación ON/OFF, ir a las
+   plantillas y la ayuda. Apilado abajo, el fondo ocupaba el 70% de la pantalla. */
+.menu-btn {
+  display: grid;
+  gap: 4px;
+  width: 42px;
+  height: 38px;
+  padding: 10px 9px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+}
+.menu-btn span { height: 2px; border-radius: 2px; background: #fff; }
+.menu-btn[aria-expanded="true"] { background: var(--teal); border-color: var(--teal); }
+
+.menu {
+  position: absolute;
+  max-height:calc(100dvh - 96px); overflow:auto;
+  top: calc(100% + 8px);
+  right: 12px;
+  z-index: 9;
+  display: grid;
+  gap: 8px;
+  width: 262px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: rgba(28, 33, 38, .97);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+}
+.menu[hidden] { display: none; }
+.menu > button {
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 9px;
+  padding: 11px;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.menu-row div { flex: 1; }
+.menu-row strong { display: block; font-size: .8rem; font-weight: 800; }
+.menu-row small { display: block; color: #9aa4ae; font-size: .62rem; }
+
+/* Inicio y galería. El encuadre de la cámara conserva su propia capa. */
+.gate {
+  position:absolute; inset:0; z-index:5; overflow:auto;
+  background:#ecf4f1;
+  display:flex; padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
+  color:#183d42;
+}
+.gate-card, #gallery {
+  width:min(100%, 940px); margin:auto; border:1px solid #d6e6e1;
+  border-radius:26px; background:#fff; box-shadow:0 22px 68px #0f46451a;
+  color:#193d42; padding:clamp(20px,3vw,38px);
+}
+.gate-head,.gallery-top { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#gateLogo { width:min(48%,210px); height:auto; display:block }
+.gate .lang { background:#eef6f4; border-color:#d8ebe5 }
+.gate .lang button { color:#336764; min-width:33px; min-height:34px; padding:5px 7px }
+.gate .lang button[aria-pressed=true] { background:#007f77; color:white }
+.gate-body { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:5%; margin:28px 0 }
+.gate-brand { text-align:center; min-width:0 }
+.eyebrow { margin:0 0 8px; color:#017168; text-transform:uppercase; letter-spacing:.15em; font-size:.67rem; font-weight:850 }
+.modal-card .eyebrow { color:#83e0cf }
+.wordmark { font-size:clamp(2.3rem,5.1vw,3.85rem); line-height:1; margin:0; font-weight:950; letter-spacing:-.06em }
+.wordmark b { color:var(--teal); font-weight:inherit }
+.wordmark i { font-size:.28em; padding:.24em .4em; font-style:normal; letter-spacing:.02em; display:inline-block;
+  color:white; background:#cf5e09; vertical-align:middle; border-radius:7px; margin-left:.52em; transform:translateY(-.32em) }
+.cover-art { display:block; max-width:100%; width:auto; height:auto; max-height:242px; margin:18px auto 0 }
+.gate-actions h2 { font-size:clamp(1.45rem,2.75vw,2.1rem); line-height:1.1; margin:0; letter-spacing:-.04em }
+#gateCopy { font-size:.95rem; line-height:1.55; color:#476267; margin:12px 0 20px; text-wrap:pretty }
+.gate-actions button,#gallery button { border:1px solid #c7e0dd; background:white; color:#006c65; font:inherit; font-weight:760;
+  font-size:.9rem; cursor:pointer; padding:12px; border-radius:12px; min-height:44px }
+.gate-actions button { width:100%; font-size:.95rem; margin-top:8px }
+.gate-actions button:hover, #gallery button:hover { background:#ebf7f4 }
+.gate-actions #startBtn, #gallery #openSheet { background:#007f77; border-color:#007f77; color:white }
+.gate-actions #startBtn:hover, #gallery #openSheet:hover { background:#00635e }
+.gate-actions #gateModels { background:transparent; border:0; font-size:.84rem; text-decoration:underline; text-underline-offset:3px }
+.gate-actions #photoBtn { background:#eaf7f4; border-color:#c8e7e1 }
+#keepDrawing { flex:none; font-size:.83rem; font-weight:800; border:0; border-radius:24px;
+  min-height:44px; margin:-5px -10px -5px 0; padding:9px 14px; color:white; background:#007b70; cursor:pointer }
+#keepDrawing:hover { background:#00635e }
+#statusText { overflow-wrap:anywhere }
+#gallery #compareArt { background:#e5f6f2 }
+@media(max-width:370px) {
+  #keepDrawing { font-size:.75rem; padding:8px }
+  .status { max-width:calc(100% - 12px); font-size:.67rem }
+}
+.gate-actions #gateModels:hover { background:#c4eee4 }
+.gate-actions button:disabled { opacity:.55; cursor:wait }
+#gateMsg { font-size:.86rem; color:#a04423; line-height:1.4; margin-bottom:0 }
+#gateMsg:empty { display:none }
+.credits { border-top:1px solid #e3eeeb; padding-top:16px; font-size:.77rem; line-height:1.5; color:#526f70 }
+.credits summary { cursor:pointer; font-weight:680 }
+#gateContact { overflow-wrap:anywhere; color:#006c65; margin-bottom:0 }
+#gateVersion { float:right; font-variant-numeric:tabular-nums }
+#gallery { width:min(710px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px);
+  padding:clamp(15px,2.5vw,24px); overflow:auto; overscroll-behavior:contain }
+#gallery::backdrop { background:#183d42b5; backdrop-filter:blur(4px) }
+.gallery-top h2 { margin:0; font-size:1.25rem; letter-spacing:-.035em }
+#gallery #galleryBack { border:0; font-size:.82rem; padding:6px 10px }
+.modelPicker { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:6px; margin:10px 0 0 }
+#gallery .modelPicker button { padding:0; font-size:1.5rem; line-height:1 }
+#chooseSpecies { width:100%; border:1px solid #bedbd5; border-radius:12px; background:#f3f9f7; color:#164941;
+  font:inherit; font-size:1rem; font-weight:790; padding:0 10px; text-overflow:ellipsis }
+#modelInfo,#galleryNote { font-size:.79rem; color:#546e71; margin:9px auto 12px; text-align:center; line-height:1.4 }
+#modelInfo { min-height:1.4em; font-weight:700 }
+#galleryStage { position:relative; display:grid; place-items:center; background:#fff; border:1px solid #e0eeeb;
+  width:100%; height:clamp(180px,35vh,345px); border-radius:16px; overflow:hidden }
+#galleryArt { position:absolute; inset:0; width:100%; height:100% }
+#galleryState { font-size:.91rem; padding:16px }
+.galleryControls { display:flex; gap:6px; justify-content:center; margin:12px 0 0; flex-wrap:wrap }
+#gallery .galleryControls button { padding:7px 12px; font-size:.8rem; min-height:39px; border-radius:9px }
+#modelFacts { border-top:1px solid #d6e6e1; padding-top:14px }
+#modelFacts>div { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#factTitle { color:#b04d05 }
+#factCount { color:#5f7573; font-size:.78rem; flex:none }
+#factText { margin:7px 0 14px; line-height:1.42; font-size:.97rem }
+#factText strong { color:#00736a }
+#gallery #openSheet { float:right }
+.menu { overflow:auto; max-height:calc(100dvh - 95px) }
+#stopBtn { color:#ffbf98 }
+#anchorBtn[aria-pressed=true] { border-color:#5fd6cb }
+@media(max-width:730px){
+  .gate-card { max-width:450px; padding:20px }
+  .gate-body { display:block; margin:22px 0 18px; text-align:center }
+  .wordmark { font-size:clamp(1.9rem,10.4vw,3rem) }
+  .cover-art { max-height:clamp(120px,23vh,210px); margin:12px auto 16px }
+  #gateCopy { font-size:.87rem; margin:8px 0 9px }
+  .gate-actions button { font-size:.9rem; margin-top:7px }
+}
+@media(max-width:490px){
+  .brand>div:not(.bar-sep) { display:none }
+  .bar-sep { display:none }
+  .bar-logo { height:auto; max-width:100%; width:162px }
+  .topbar { gap:7px }
+  .topbar .lang button { padding:8px }
+  .gallery-top h2 { font-size:1.05rem }
+  #galleryStage { height:clamp(166px,55vw,255px) }
+  #gallery .galleryControls button { flex:1 1 0; padding:5px; font-size:.72rem }
+  #gallery #nextFact,#gallery #openSheet { font-size:.8rem; padding:9px }
+  #chooseSpecies { font-size:.91rem; padding:0 5px }
+  #galleryNote { font-size:.74rem }
+  .gate-head .lang button { min-width:28px; font-size:.64rem }
+}
+@media(max-height:690px) and (max-width:730px) {
+  .gate-card { padding:14px }
+  .gate-body { margin:10px 0 }
+  .cover-art { max-height:19vh; margin:6px auto 10px }
+  .gate-actions h2 { font-size:1.27rem }
+  #gateCopy { font-size:.8rem; line-height:1.4 }
+  .gate-actions button { padding:9px; margin-top:5px }
+  .credits { padding-top:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .status.searching .status-dot { animation:none }
+}
+#gallery:not([open]) { display:none }
+#gallery[open] { display:block; position:fixed; inset:0; z-index:8; height:fit-content }
+@supports not (height:100dvh) {
+  #gallery { max-height:calc(100vh - 24px) }
+  .menu { max-height:calc(100vh - 95px) }
+}

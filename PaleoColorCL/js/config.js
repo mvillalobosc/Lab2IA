@@ -1,4 +1,4 @@
-export const APP_VERSION = "100";
+export const APP_VERSION = "101";
 
 export const TEMPLATE = Object.freeze({
   width: 1200,
@@ -45,53 +45,21 @@ export const ASSETS = Object.freeze({
 // El QR ya no identifica a UN personaje: lleva el prefijo y el id del que hay que cargar.
 export const QR_PREFIX = "clr2:";
 
-/** Nombres de las partes, en el orden de dibujado (de atrás hacia adelante). */
-
 export const UNIT_SQUARE = Object.freeze([[0, 0], [1, 0], [1, 1], [0, 1]]);
 
 export const CAPTURE = Object.freeze({
   detectionIntervalMs: 55,
-  // Búsqueda en frío: el binarizador de jsQR es sensible a la resolución de forma no monótona
-  // (hay giros que enganchan a 640 y fallan a 960, y al revés), y a 640 se pierde la hoja
-  // sostenida lejos. Se rota entre las tres resoluciones en barridos sucesivos.
-  qrColdWidths: [640, 960, 1920],
+  // Lado largo del barrido inicial. Al encontrar el QR se analiza sólo la región próxima.
+  qrColdWidths: [800, 960, 1280],
   qrColdIntervalMs: 110,
-  qrWarmWidth: 640,
-  markerScanIntervalMs: 90,
-  // El QR sólo dice QUIÉN es el personaje, no dónde. Perderlo un rato no desalinea nada, así
-  // que puede sostenerse largo.
-  // El QR sólo dice QUIÉN es el personaje, no dónde. Perderlo un rato no desalinea nada, así
-  // que puede sostenerse largo: está para que no parpadee si una mano lo tapa un instante.
+  qrWarmWidth: 272,
+  markerScanIntervalMs: 55,
+  // Caducidad de la identidad. La pose tiene un límite separado y más breve.
   qrHoldMs: 1200,
-  // PERO sostener la identidad tiene un límite, y no es el tiempo: es el SALTO.
-  //
-  // Las 4 marcas negras son IDÉNTICAS en las 50 hojas: sólo el QR distingue una de otra. Al
-  // cambiar de hoja, las marcas se encuentran al instante y el QR nuevo tarda en leerse
-  // —necesita foco, luz, un frame nítido—. Durante ese hueco, `isQrVisible` seguía diciendo
-  // que sí (era el QR VIEJO sostenido) y el personaje anterior se dibujaba sobre la hoja
-  // nueva. De ahí el saurópodo que aparecía "por defecto": era el Arackar de la hoja de antes.
-  //
-  // Si el QR salta más que esto entre dos lecturas, no es la misma hoja: se suelta el
-  // personaje y se espera a leer el QR nuevo. Un QR mide ~200 px de página; medio QR de salto
-  // es muchísimo más de lo que se mueve una hoja quieta entre exploraciones.
+  // Un salto brusco obliga a alinear desde cero incluso si se repite la especie.
   maxQrJumpPage: 100,
-  // El sostén de la pose NO es fijo, y ése era el error.
-  //
-  // 900 ms dibujaba al bicho medio marco fuera de su hoja al mover el teléfono. Bajarlo a
-  // 220 lo hizo desaparecer con cualquier parpadeo del detector. Ninguno de los dos está
-  // bien, porque la pregunta correcta no es cuánto sostener: es **cuánto se corrió la hoja**.
-  //
-  // Así que el sostén se DEDUCE, no se elige: se sostiene mientras el arrastre acumulado se
-  // mantenga bajo `maxArrastrePage`. Con el teléfono apoyado, eso es para siempre (se corta en
-  // `markerHoldMaxMs`); con la mano temblando, medio segundo; sacudiendo, dos frames.
-  //
-  //   arrastre = (movimiento por exploración / detectionIntervalMs) * sostén
-  //   sostén   = maxArrastrePage * detectionIntervalMs / movimiento
-  //
-  // 88 px de página es el 10% del ancho del marco apaisado: por debajo de eso el bicho se ve
-  // pegado a su dibujo. Interpolar linealmente entre "quieto" y "moviendo" no servía: con un
-  // temblor normal de 20 px daba 770 ms de sostén y la hoja se corría 280 px, un tercio del
-  // marco.
+  // Tiempo de retención acotado por distancia / velocidad y por la edad de la pose.
+  // Si el seguimiento se pierde se limita además a poseGraceMs + poseFadeMs.
   maxArrastrePage: 88,
   markerHoldMaxMs: 900,
   markerHoldMinMs: 110,   // 2 exploraciones: cubre un parpadeo del detector sin desaparecer
@@ -134,12 +102,6 @@ export const REGISTRATION = Object.freeze({
   // para validar. Se valida reproyectando el QR: un ajuste correcto da ~25-45 px de página
   // (es el ruido propio de jsQR); haber enganchado una marca falsa dispara a 47-71.
   maxQrSanityPage: 58,
-  // No hay umbral de movimiento y es a propósito. La geometría sale del mismo frame que se
-  // muestrea, así que moverse no desalinea, sólo desenfoca; y el desenfoque ya se auto-regula:
-  // a ~16 px de arrastre jsQR deja de leer el QR y a las marcas se les dispara la elongación,
-  // así que un frame demasiado movido no produce geometría y nunca llega a capturarse.
-  // Un umbral explícito sólo rechazaba frames buenos: mostrar la hoja a la cámara con la mano
-  // da 40-60 px de página entre exploraciones, y la textura no se refrescaba nunca.
   // Resolución máxima del recorte por marca. Acota costo y evita descartar recortes grandes.
   roiRaster: 200,
   refineIterations: 2,
@@ -152,17 +114,7 @@ export const DISPLAY = Object.freeze({
   // dibujo cobrando vida ahí, no una copia flotando en otro lado. Antes esto era relativo al
   // QR y lo plantaba sobre el código, en la mitad opuesta de la hoja al dibujo.
   characterHeightInFrame: 1,
-  // Antes 0.22: el personaje recorría 40 px midiendo 210 de alto, menos de un quinto de su
-  // altura, y se leía como maniquí deslizándose.
-  // Recorrido de la caminata, en fracción del ancho del marco.
-  // Cuánto recorre a cada lado, en anchos del marco.
-  //
-  // 0,12 y no más, porque el AGUJERO tiene que contenerlo. El agujero mide el marco más un
-  // margen a cada lado, y tiene que caber en la hoja: con 0,28 pedía **1373 px en una hoja de
-  // 1200** —se salía por los dos lados—; con 0,12 mide 1091 y cabe con margen.
-  //
-  // El bicho recorre menos que antes, pero nunca se sale de su agujero, que era el problema:
-  // barre 3 a 5 veces su propia silueta por ciclo y cada paso destapaba el borde impreso.
+  // Amplitud máxima de recorrido en fracciones del ancho del dibujo.
   walkHalfSpanInFrame: 0.12,
 });
 

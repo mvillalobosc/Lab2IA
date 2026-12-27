@@ -89,7 +89,7 @@ function buildNormalizer(points) {
  */
 export function homographyLS(source, destination, weights = null) {
   const count = source.length;
-  if (count < 4 || destination.length !== count) return null;
+  if (count < 4 || destination.length !== count || (weights && weights.length !== count)) return null;
 
   const normalizeSource = buildNormalizer(source);
   const normalizeDestination = buildNormalizer(destination);
@@ -104,6 +104,7 @@ export function homographyLS(source, destination, weights = null) {
     const [u, v] = d[index];
     if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(u) || !Number.isFinite(v)) return null;
     const weight = weights ? Math.max(0, weights[index]) : 1;
+    if (!Number.isFinite(weight)) return null;
     if (weight <= 0) continue;
     const rows = [
       { row: [x, y, 1, 0, 0, 0, -x * u, -y * u], value: u },
@@ -125,7 +126,7 @@ export function homographyLS(source, destination, weights = null) {
   const inverseDestination = matInverse3(normalizeDestination);
   if (!inverseDestination) return null;
   const matrix = matMul3(inverseDestination, matMul3(normalized, normalizeSource));
-  if (Math.abs(matrix[8]) < 1e-12) return null;
+  if (!matrix.every(Number.isFinite) || Math.abs(matrix[8]) < 1e-12) return null;
   return matrix.map((value) => value / matrix[8]);
 }
 
@@ -155,13 +156,17 @@ export function localScale(matrix, x, y, delta = 20) {
 }
 
 export function isConvexQuad(points) {
+  if (!points || points.length !== 4 || points.some((point) => !point || point.length !== 2
+      || !Number.isFinite(point[0]) || !Number.isFinite(point[1]))) return false;
   let sign = 0;
   for (let index = 0; index < 4; index += 1) {
     const a = points[index];
     const b = points[(index + 1) % 4];
     const c = points[(index + 2) % 4];
     const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
-    if (Math.abs(cross) < 1e-6) continue;
+    // Un punto colineal, repetido o casi coincidente no determina una pose estable.
+    const norm = Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]);
+    if (!Number.isFinite(cross) || Math.abs(cross) <= Math.max(1e-6, norm * 0.01)) return false;
     const current = Math.sign(cross);
     if (sign === 0) sign = current;
     else if (current !== sign) return false;

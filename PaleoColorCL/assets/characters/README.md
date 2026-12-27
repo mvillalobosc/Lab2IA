@@ -30,6 +30,8 @@ Esta carpeta guarda el catálogo de personajes de [PaleoColor CL](../../README.m
 
 `js/characters.js` valida al cargar que el `id` coincida con el archivo, que existan `lineart`, `silhouette` y al menos una parte, que cada parte tenga `id` único, `mask` y un `pivot` de dos números, y que `motion` sea uno de los movimientos de `js/rig.js`. El código también acepta un campo opcional `rear` (con `pivot` y `angle`) para alzarse sobre las patas traseras, que hoy no trae ningún manifiesto. Los campos de imagen admiten un data URL o una ruta relativa a esta carpeta.
 
+`js/motion-profiles.js` complementa los manifiestos: asigna a cada parte su función en el movimiento (pata, aleta, cola, etc.), el sentido y la duración del ciclo, y en algunas especies cambia la coreografía. Esos valores tienen prioridad sobre `motion`, `phase` y `animation` al animar, y los manifiestos no se modifican.
+
 ### Cómo se modifica
 
 Para cambiar textos, abre `textos.html`, elige el personaje, edita la ficha y descarga el JSON; después reemplaza aquí el archivo con el mismo nombre. Un personaje nuevo necesita un manifiesto completo (dibujo, silueta, máscaras y pivotes) más su entrada en `index.json`. El repositorio no trae una herramienta que produzca el dibujo y las máscaras desde cero.
@@ -61,6 +63,8 @@ This folder stores the character catalogue of [PaleoColor CL](../../README.md). 
 | `parts` | Between 4 and 9 articulated parts per character (320 in total). Each part has `id` (for example `cuerpo`, `cabeza-1`, `pata-1`, `cola`), `mask` (PNG mask as a data URL), `pivot` (rotation point `[x, y]`), `motion`, `amount` (amplitude), `phase` (offset) and `z` (drawing order, back to front). `motion` takes the values `pendulo` (limbs, flippers and wings), `cabeceo` (head or neck), `arrastre` (tails) and `respira` (body). The part with `anchor: true` holds the rest; in all 50 manifests it is `cuerpo`. |
 
 When it loads a manifest, `js/characters.js` checks that the `id` matches the file, that `lineart`, `silhouette` and at least one part exist, that every part has a unique `id`, a `mask` and a two-number `pivot`, and that `motion` is one of the movements in `js/rig.js`. The code also accepts an optional `rear` field (with `pivot` and `angle`) for rearing up on the hind legs, which no manifest uses today. Image fields accept a data URL or a path relative to this folder.
+
+`js/motion-profiles.js` complements the manifests: it gives each part its role in the movement (leg, flipper, tail and so on), sets the facing direction and the cycle length, and changes the choreography of some species. Those values take priority over `motion`, `phase` and `animation` during the animation, and the manifests stay unchanged.
 
 ### How to change it
 

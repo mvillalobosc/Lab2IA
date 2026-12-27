@@ -1,8 +1,8 @@
-import { DISPLAY } from "./config.js?v=100";
-import { animationOf, segmentAt, transformFor } from "./rig.js?v=100";
-import { TRANSLATIONS } from "./i18n.js?v=100";
-import { VoiceBox } from "./voice.js?v=100";
-import { AmbientBox } from "./ambient.js?v=100";
+import { DISPLAY } from "./config.js?v=101";
+import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=101";
+import { TRANSLATIONS } from "./i18n.js?v=101";
+import { VoiceBox } from "./voice.js?v=101";
+import { AmbientBox } from "./ambient.js?v=101";
 
 // Nombres de voces que suelen ser femeninas o agudas en cada idioma. No hay una API para
 // pedir "voz linda", así que se elige por nombre y se cae con elegancia a lo que haya.
@@ -72,39 +72,33 @@ export class CharacterAnimator {
 
   /** Configura el rig sin alterar los lienzos coloreados del personaje. */
   setCharacter(character) {
+    this.stop();
+    const rig = prepareRig(character);
     this.character = character;
-    this.parts = character.parts;
+    this.parts = rig.parts;
     this.rear = character.rear;
     this.texture = character.frame.texture;
     this.content = character.content;
-    this.animation = animationOf(character.animation);
-    this.groundY = character.groundY;
-    this.startedAt = typeof performance !== "undefined" ? performance.now() : 0;
-
-    // Los dibujos no vienen orientados todos hacia el mismo lado. La posición de la cabeza
-    // respecto del cuerpo permite descubrir la orientación original y evita que algunos
-    // animales caminen hacia atrás al reutilizar la misma coreografía.
-    const body = this.#bodyPivot();
-    const heads = this.parts.filter((part) => String(part.id).startsWith("cabeza"));
-    if (heads.length) {
-      const headX = heads.reduce((sum, part) => sum + part.pivot[0], 0) / heads.length;
-      this.nativeFacing = headX >= body[0] ? 1 : -1;
-    } else {
-      this.nativeFacing = 1;
-    }
-
-    // El saludo se asigna a una sola extremidad delantera visible. Las demás conservan su
-    // apoyo y el personaje no parece despegar todas las patas a la vez.
-    const frontLimbs = this.parts.filter((part) => part.motion === "pendulo"
-      && (part.pivot[0] - body[0]) * this.nativeFacing > -4);
-    this.wavePartId = frontLimbs.length ? frontLimbs[frontLimbs.length - 1].id : null;
-
+    this.animation = rig.animation;
+    this.groundY = rig.groundY;
+    this.nativeFacing = rig.nativeFacing;
+    this.wavePartId = rig.wavePartId;
+    this.startedAt = performance.now();
     if (this.audioContext) {
       this.voiceBox.attach(this.audioContext);
       this.ambient.attach(this.audioContext);
     }
-    if (character.habitat) this.ambient.start(character.habitat);
+
     this.voiceBox.load(character.voice, character.baseDir ?? "");
+  }
+
+  stop() {
+    this.lastStepBucket = -1;
+    this.lastSpeechKey = "";
+    this.celebrateUntil = this.helloUntil = -Infinity;
+    this.voiceBox.stop();
+    this.ambient.stop();
+    if (this.audioUnlocked) window.speechSynthesis?.cancel();
   }
 
   setLanguage(language) {
@@ -140,7 +134,9 @@ export class CharacterAnimator {
   /** No se espera con await desde startCamera: el arranque no puede depender del audio. */
   async unlockAudio() {
     try {
-      if (!this.audioContext) this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      if (!this.audioContext && AudioEngine) this.audioContext = new AudioEngine();
+      if (!this.audioContext) return;
       if (this.audioContext.state === "suspended") await this.audioContext.resume();
       this.voiceBox.attach(this.audioContext);
       this.ambient.attach(this.audioContext);
@@ -167,7 +163,7 @@ export class CharacterAnimator {
     this.startedAt = now;
     this.helloUntil = now + 1600;
     this.celebrateUntil = now + 900;
-    this.#say();
+    if (this.audioUnlocked) this.#say();
   }
 
   /**
@@ -181,7 +177,10 @@ export class CharacterAnimator {
     if (!Number.isFinite(pose.height) || !Number.isFinite(pose.width) || pose.height < 40) return;
 
     const state = this.#animationState(now);
-    this.#handleAudio(state, now);
+    if (this.audioUnlocked && !pose.silent) {
+      if (this.character.habitat) this.ambient.start(this.character.habitat);
+      this.#handleAudio(state, now);
+    }
 
     const [textureWidth, textureHeight] = this.texture;
     const displayHeight = pose.height * DISPLAY.characterHeightInFrame;
@@ -194,8 +193,13 @@ export class CharacterAnimator {
       pose.center[0] - half - edge,
       viewport.width - pose.center[0] - half - edge,
     ));
-    const travel = Math.min(pose.width * DISPLAY.walkHalfSpanInFrame, screenRoom);
-    const margin = Math.max(0, (pose.width - contentWidth) / 2);
+    const travel = pose.anchored ? 0 : Math.min(pose.width * DISPLAY.walkHalfSpanInFrame, screenRoom);
+    if (pose.anchored) {
+      state.direction = this.nativeFacing;
+      state.turning = false;
+      state.rear = 0;
+    }
+    const margin = Math.max(0, screenRoom - travel);
     const anchorX = pose.center[0] + state.x * travel;
     const anchorY = pose.center[1];
 
@@ -257,13 +261,12 @@ export class CharacterAnimator {
     };
 
     if (state.turning) {
-      // El giro simula perspectiva comprimiendo el ancho hasta casi cero. El cambio de espejo
-      // ocurre justo ahí y deja de verse como un salto instantáneo de una pose a la otra.
+      // El giro se hace sobre el eje vertical sin colapsar el ancho de las piezas.
       const progress = smoother(state.turnProgress);
       const arc = Math.sin(progress * Math.PI);
-      const widthScale = Math.max(0.08, Math.abs(Math.cos(progress * Math.PI)));
+      const widthScale = Math.sqrt(0.07 + 0.93 * Math.cos(progress * Math.PI) ** 2);
       const direction = progress < 0.5 ? state.fromDirection : state.toDirection;
-      const sign = progress < 0.5 ? -1 : 1;
+      const sign = -Math.cos(progress * Math.PI);
       const tilt = sign * 0.09 * arc * Math.max(0.35, room);
       context.save();
       context.translate(0, -arc * Math.min(pose.height * 0.075, headroom * scale));
@@ -273,7 +276,7 @@ export class CharacterAnimator {
       drawFacing(state.direction, 0, 1 + celebrate * 0.035);
     }
 
-    if (state.speech || now < this.helloUntil) {
+    if (!pose.hideBubble && (state.speech || now < this.helloUntil)) {
       const size = displayHeight * textureWidth / textureHeight;
       const bubble = this.#speechSize(size);
       let offsetX = size * 0.34 * state.direction;
@@ -282,7 +285,8 @@ export class CharacterAnimator {
       if (right > viewport.width - 6) offsetX -= right - (viewport.width - 6);
       if (left < 6) offsetX += 6 - left;
       const bubbleBob = Math.sin(now / 190) * Math.min(3, size * 0.008);
-      const offsetY = Math.max(-size * 0.52, -(anchorY - bubble.height / 2 - 6)) + bubbleBob;
+      const offsetY = Math.max(contentTop - anchorY - bubble.height*.7 - 10 - celebrate*scale*50,
+        -(anchorY - bubble.height/2 - 6)) + bubbleBob;
       context.save();
       context.translate(anchorX, anchorY);
       context.rotate(pose.angle);
@@ -298,7 +302,7 @@ export class CharacterAnimator {
     const cycleIndex = Math.floor(cyclePosition);
     const t = cyclePosition - cycleIndex;
     const segment = segmentAt(animation, t);
-    const gait = cyclePosition * animation.gaitPerCycle * TAU;
+    const gait = gaitAt(animation, segment, cyclePosition);
     const progress = clamp01(segment.progress);
     const eased = smoother(progress);
 
@@ -319,10 +323,15 @@ export class CharacterAnimator {
       if (Math.abs(velocity) > 1e-5) direction = velocity > 0 ? 1 : -1;
     }
 
+    // El primer cuadro respeta la orientación impresa, también en las especies que miran a la izquierda.
+    x *= this.nativeFacing;
+    direction *= this.nativeFacing;
+    velocity *= this.nativeFacing;
+    acceleration *= this.nativeFacing;
     velocity = Math.max(-22, Math.min(22, velocity));
     acceleration = Math.max(-180, Math.min(180, acceleration));
     const motionWeight = segment.walking
-      ? Math.pow(Math.max(0, Math.sin(progress * Math.PI)), 0.32)
+      ? Math.pow(Math.max(0, Math.sin(progress * Math.PI)), 1.25)
       : 0;
     const stride = Math.sin(gait);
     const contact = Math.abs(Math.cos(gait));
@@ -344,16 +353,16 @@ export class CharacterAnimator {
       body = 0.018 * stride * motionWeight + velocity * 0.0018;
       shadowScale = 1 - hop * 0.12;
     } else if (style === "swim") {
-      y = -5.5 * (0.5 - 0.5 * Math.cos(t * TAU)) - 2.2 * Math.sin(gait * 0.52);
+      y = -5.5 * (0.5 - 0.5 * Math.cos(t * TAU)) - 2.2 * Math.sin(t * TAU * 2);
       body = 0.028 * Math.sin(t * TAU - 0.5) + velocity * 0.0014;
-      squashY = 1 + 0.012 * Math.sin(gait * 0.5);
-      squashX = 1 - 0.008 * Math.sin(gait * 0.5);
+      squashY = 1 + 0.012 * Math.sin(t * TAU * 2);
+      squashX = 1 - 0.008 * Math.sin(t * TAU * 2);
       shadowAlpha = 0.075;
       shadowScale = 0.88;
     } else if (style === "fly") {
       const lift = 0.5 - 0.5 * Math.cos(t * TAU);
       y = -13 * lift - 3.8 * Math.abs(Math.sin(gait)) * motionWeight;
-      body = -0.018 * Math.sin(gait * 0.5) + velocity * 0.0019;
+      body = -0.018 * Math.sin(t * TAU * 2) + velocity * 0.0019;
       squashY = 1 + 0.016 * Math.sin(gait);
       squashX = 1 - 0.011 * Math.sin(gait);
       shadowAlpha = 0.065;
@@ -366,7 +375,7 @@ export class CharacterAnimator {
       shadowAlpha = 0.19;
     } else if (style === "idle") {
       y = -1.4 * Math.sin(t * TAU) - gesture * 1.2;
-      body = 0.006 * Math.sin(t * TAU * 0.6);
+      body = 0.006 * Math.sin(t * TAU);
       shadowAlpha = 0.13;
     } else {
       y = -3.2 * contact * motionWeight;
@@ -400,8 +409,8 @@ export class CharacterAnimator {
       direction,
       turning,
       turnProgress: progress,
-      fromDirection: segment.from ?? direction,
-      toDirection: segment.to ?? direction,
+      fromDirection: turning ? segment.from * this.nativeFacing : direction,
+      toDirection: turning ? segment.to * this.nativeFacing : direction,
       waving: Boolean(segment.waving),
       looking: Boolean(segment.looking),
       waveProgress: progress,
@@ -445,6 +454,7 @@ export class CharacterAnimator {
       const move = transformFor(part, state.t, state.gait, {
         bodyPivot: body,
         nativeFacing: this.nativeFacing,
+        direction: state.direction,
         isWavePart: part.id === this.wavePartId,
         style: state.style,
         swims: state.swims,
@@ -536,11 +546,11 @@ export class CharacterAnimator {
     else context.rect(-width / 2, -height / 2, width, height);
     context.fill();
     context.stroke();
-    context.fillStyle = "#7c3aed";
+    context.fillStyle = "#00695e";
     context.font = `900 ${Math.max(15, size * 0.055)}px system-ui`;
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(text, 0, 1);
+    context.fillText(text, 0, 1, width - 16);
     context.restore();
   }
 

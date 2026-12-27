@@ -6,9 +6,10 @@ import {
   framePagePoints,
   markerPagePoints,
   qrPagePoints,
-} from "./config.js?v=100";
+} from "./config.js?v=101";
 import {
   averageSideLength,
+  easeInOut,
   homographyLS,
   isConvexQuad,
   localScale,
@@ -16,8 +17,8 @@ import {
   reprojectionError,
   smoothPointSet,
   transformPoint,
-} from "./geometry.js?v=100";
-import { idFromPayload } from "./characters.js?v=100";
+} from "./geometry.js?v=101";
+import { idFromPayload } from "./characters.js?v=101";
 
 function grayscale(r, g, b) {
   return (r * 77 + g * 150 + b * 29) >> 8;
@@ -95,18 +96,35 @@ function polygonArea(points) {
  * paralelogramo girado, y medirlo con un bounding box alineado a los ejes lo rechaza en
  * cuanto la hoja se inclina.
  */
-function findSquare(gray, width, height, expectedSide, targetX, targetY) {
+function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers) {
   const total = width * height;
-  const histogram = new Uint32Array(256);
+  const { histogram, labels, stack } = buffers;
+  histogram.fill(0);
   for (let index = 0; index < total; index += 1) histogram[gray[index]] += 1;
   const stats = otsu(histogram, total);
   if (stats.lightMean - stats.darkMean < REGISTRATION.minContrast) return null;
   if (stats.darkFraction < 0.01 || stats.darkFraction > 0.72) return null;
 
-  const cut = stats.threshold;
-  const labels = new Int32Array(total).fill(-1);
-  const stack = new Int32Array(total);
-  const expectedArea = expectedSide * expectedSide;
+  // Una sombra que cruza la marca puede formar una única mancha con la
+  // tinta. Si el área oscura excede la de la marca estimamos el negro en el
+  // cuarto más oscuro de esa área esperada y separamos de nuevo ambas clases.
+  let cut = stats.threshold;
+  const expectedArea = expectedSide ** 2;
+  if (stats.darkFraction * total > 1.8 * expectedArea) {
+    let inside = 0;
+    let sum = 0;
+    for (let i = 0; i <= cut && inside < expectedArea * 0.25; i++) {
+      inside += histogram[i];
+      sum += i * histogram[i];
+    }
+    const ink = sum / Math.max(inside, 1);
+    if (stats.darkMean - ink > 25) {
+      cut = Math.min(cut, 0.5 * (ink + stats.darkMean));
+      stats.lightMean = cut;
+      stats.darkMean = ink;
+    }
+  }
+  labels.fill(-1, 0, total);
   const minArea = expectedArea * REGISTRATION.minSideRatio ** 2;
   const maxArea = expectedArea * REGISTRATION.maxSideRatio ** 2;
   let best = null;
@@ -176,7 +194,9 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY) {
     }
     const hullArea = polygonArea(convexHull(hullPoints));
     const solidity = hullArea > 0 ? count / hullArea : 0;
-    if (solidity < REGISTRATION.minSolidity) continue;
+    // En una marca pequeña, media fila de píxeles discretizados puede dejar
+    // la solidez por debajo del umbral, especialmente cerca de los 45°.
+    if (solidity < REGISTRATION.minSolidity - Math.min(0.08, 0.85 / expectedSide)) continue;
 
     const equivalentSide = Math.sqrt(count);
     const distance = Math.hypot(meanX - targetX, meanY - targetY) / Math.max(1, expectedSide);
@@ -202,7 +222,9 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY) {
   let sumY = 0;
   for (let y = y0; y <= y1; y += 1) {
     for (let x = x0; x <= x1; x += 1) {
-      const value = gray[y * width + x];
+      const i = y * width + x;
+      if (labels[i] !== -1 && labels[i] !== best.label) continue;
+      const value = gray[i];
       const weight = Math.max(0, Math.min(1, (stats.lightMean - value) / span));
       if (weight <= 0) continue;
       weightSum += weight;
@@ -211,7 +233,7 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY) {
     }
   }
   if (weightSum < 1) return null;
-  return { point: [sumX / weightSum, sumY / weightSum], side: best.side, score: best.score };
+  return { point: [sumX / weightSum + 0.5, sumY / weightSum + 0.5], side: best.side, score: best.score };
 }
 
 export class SheetTracker {
@@ -222,86 +244,98 @@ export class SheetTracker {
     this.roiCanvas = document.createElement("canvas");
     this.roiContext = this.roiCanvas.getContext("2d", { willReadFrequently: true });
 
+    const capacity = REGISTRATION.roiRaster ** 2;
+    this.buffers = {
+      gray: new Uint8Array(capacity),
+      histogram: new Uint32Array(256),
+      labels: new Int32Array(capacity),
+      stack: new Int32Array(capacity),
+    };
+    this.reset();
+  }
+
+  reset() {
+    this.videoWidth = this.video.videoWidth;
+    this.videoHeight = this.video.videoHeight;
     this.characterId = null;
     this.qrCornersRaw = null;
     this.qrCornersSmooth = null;
-    this.markersRaw = null;
-    this.markerCount = 0;
-    /** El QR saltó: es otra hoja distinta. Lo consume app.js y lo baja. */
+    this.#clearPose();
     this.sheetChanged = false;
-    this.pageTransform = null;
-    this.motion = Infinity;
-    this.diagnostics = null;
-    this.previousMarkers = null;
-
     this.lastQrSeen = Number.NEGATIVE_INFINITY;
-    this.lastMarkersSeen = Number.NEGATIVE_INFINITY;
     this.lastDetection = Number.NEGATIVE_INFINITY;
-    this.lastMarkerScan = Number.NEGATIVE_INFINITY;
     this.lastColdScan = Number.NEGATIVE_INFINITY;
     this.coldWidthIndex = 0;
   }
 
+  #clearPose() {
+    this.markersRaw = null;
+    this.markerCount = 0;
+    this.pageTransform = null;    // Datos sin filtrar, para la textura.
+    this.displayTransform = null; // Datos filtrados, para mostrar sobre el video.
+    this.filteredMarkers = null;
+    this.motion = Infinity;
+    this.speed = 0;
+    this.diagnostics = null;
+    this.previousMarkers = null;
+    this.lastMarkersSeen = Number.NEGATIVE_INFINITY;
+    this.lastMarkerScan = Number.NEGATIVE_INFINITY;
+    this.verifiedAt = Number.NEGATIVE_INFINITY;
+  }
+
   update(now) {
-    if (!this.video.videoWidth || now - this.lastDetection < CAPTURE.detectionIntervalMs) return;
+    const { videoWidth, videoHeight, readyState } = this.video;
+    if (videoWidth !== this.videoWidth || videoHeight !== this.videoHeight) this.reset();
+    if (!videoWidth || !videoHeight || readyState < 2 || now - this.lastDetection < CAPTURE.detectionIntervalMs) return;
     this.lastDetection = now;
-    const qr = this.#detectQr(now);
-    if (!qr) return;
-    const id = idFromPayload(qr.data);
-    if (!id) return;
-    this.characterId = id;
-
-    if (!this.isQrVisible(now)) {
+    this.verifiedAt = Number.NEGATIVE_INFINITY;
+    this.diagnostics = null;
+    if (this.qrCornersRaw && !this.isQrVisible(now)) {
+      this.qrCornersRaw = null;
       this.qrCornersSmooth = null;
-      this.markersRaw = null;
-      this.pageTransform = null;
-      this.previousMarkers = null;
-      this.motion = Infinity;
-      this.markerCount = 0;
-      }
-      // ¿Saltó el QR? Entonces es OTRA hoja, no la misma movida un poco.
-      //
-      // Acá todavía no hay homografía —se calcula después, con las marcas— así que no sirve
-      // localScale. Pero el propio QR es la regla: mide 240 px de página impreso, y de su
-      // tamaño en el video sale la escala.
-      if (this.qrCornersRaw) {
-        const lado = Math.hypot(qr.corners[1][0] - qr.corners[0][0], qr.corners[1][1] - qr.corners[0][1]);
-        const ladoPage = TEMPLATE.qr.x1 - TEMPLATE.qr.x0;
-        if (lado > 1) {
-          const saltoPage = pointSetMovement(this.qrCornersRaw, qr.corners) * (ladoPage / lado);
-          if (saltoPage > CAPTURE.maxQrJumpPage) this.sheetChanged = true;
-        }
-      }
-      this.qrCornersRaw = qr.corners;
-      this.qrCornersSmooth = smoothPointSet(this.qrCornersSmooth, qr.corners, 0.34);
-      this.lastQrSeen = now;
-
-    if (now - this.lastMarkerScan >= CAPTURE.markerScanIntervalMs) {
-      this.lastMarkerScan = now;
-      this.#scanMarkers(now);
+      this.#clearPose();
     }
+
+    const qr = this.#detectQr(now);
+    if (!qr) {
+      // Con un QR tapado sólo se sigue un registro muy reciente. No se acepta
+      // una textura nueva ni se vuelve a iniciar la cuenta del sostén.
+      if (this.hasMarkers(now)) this.#scanMarkers(now, false);
+      return;
+    }
+
+    const id = idFromPayload(qr.data);
+    const scale = averageSideLength(qr.corners) / (TEMPLATE.qr.x1 - TEMPLATE.qr.x0);
+    const jump = this.qrCornersRaw && pointSetMovement(this.qrCornersRaw, qr.corners) / scale > CAPTURE.maxQrJumpPage;
+    if ((this.characterId && id !== this.characterId) || jump) {
+      // Dos hojas pueden ocupar exactamente el mismo lugar. Nunca se mezclan
+      // marcas ni filtros de especies distintas.
+      this.sheetChanged = true;
+      this.#clearPose();
+      this.qrCornersSmooth = null;
+    }
+    this.characterId = id;
+    this.qrCornersRaw = qr.corners;
+    this.qrCornersSmooth = smoothPointSet(this.qrCornersSmooth, qr.corners, 0.34);
+    this.lastQrSeen = now;
+    if (now - this.lastMarkerScan >= CAPTURE.markerScanIntervalMs) this.#scanMarkers(now, true);
   }
 
   isQrVisible(now) {
     return Boolean(this.qrCornersSmooth && now - this.lastQrSeen < CAPTURE.qrHoldMs);
   }
 
-  /**
-   * Cuánto se puede sostener la última pose, según lo que se esté moviendo el teléfono.
-   *
-   * Quieto: largo, porque la hoja no se movió y sostener no desalinea nada.
-   * Moviéndose: corto, porque cada milisegundo sostenido dibuja al bicho más lejos de su hoja.
-   */
   #holdMs() {
-    const m = this.motion;
-    if (!Number.isFinite(m) || m <= 0.5) return CAPTURE.markerHoldMaxMs;
-    // Se sostiene mientras la hoja no se haya corrido más de maxArrastrePage.
-    const ms = (CAPTURE.maxArrastrePage * CAPTURE.detectionIntervalMs) / m;
-    return Math.max(CAPTURE.markerHoldMinMs, Math.min(CAPTURE.markerHoldMaxMs, ms));
+    // Velocidad en px de página/ms con el intervalo medido, incluso en móviles
+    // que no alcanzan la cadencia objetivo. Al perder el papel, salida breve.
+    const dragLimit = this.speed > 0 ? CAPTURE.maxArrastrePage / this.speed : CAPTURE.markerHoldMaxMs;
+    const visibleLimit = this.lastDetection > this.lastMarkersSeen
+      ? CAPTURE.poseGraceMs + CAPTURE.poseFadeMs : CAPTURE.markerHoldMaxMs;
+    return Math.max(CAPTURE.markerHoldMinMs, Math.min(visibleLimit, dragLimit));
   }
 
   hasMarkers(now) {
-    return Boolean(this.pageTransform && now - this.lastMarkersSeen < this.#holdMs());
+    return Boolean(this.displayTransform && this.isQrVisible(now) && now - this.lastMarkersSeen < this.#holdMs());
   }
 
   /** Pose suavizada del QR, sólo para dibujar la animación. */
@@ -309,26 +343,12 @@ export class SheetTracker {
     return this.qrCornersSmooth ? this.qrCornersSmooth.map((point) => point.slice()) : null;
   }
 
-  /**
-   * Geometría del dibujo en el frame ACTUAL, sin suavizado, para muestrear color.
-   * Devuelve null si el registro no es fiable.
-   */
-  /** @param frame marco del personaje activo (rect en coordenadas de página). */
-  /**
-   * 0..1: cuán fresca es la pose, para desvanecer al personaje si envejece.
-   *
-   * La gracia NO es opcional: el tracker explora cada `detectionIntervalMs`, así que con la
-   * hoja quieta la pose siempre tiene algo de edad. Sin gracia, el bicho parpadea estando
-   * todo bien.
-   */
+  /** La opacidad llega a cero exactamente cuando caduca la pose. */
   poseFreshness(now) {
-    if (!this.pageTransform) return 0;
+    if (!this.hasMarkers(now)) return 0;
     const hold = this.#holdMs();
-    // Se desvanece en el último tramo del sostén, no en un tiempo fijo: si el sostén es
-    // largo porque el teléfono está quieto, el bicho se queda entero todo ese rato.
-    const age = now - this.lastMarkersSeen - Math.max(CAPTURE.poseGraceMs, hold - CAPTURE.poseFadeMs);
-    if (age <= 0) return 1;
-    return Math.max(0, 1 - age / CAPTURE.poseFadeMs);
+    const fade = Math.min(CAPTURE.poseFadeMs, hold - CAPTURE.detectionIntervalMs);
+    return Math.min(1, (hold - (now - this.lastMarkersSeen)) / Math.max(1, fade));
   }
 
   /**
@@ -339,7 +359,7 @@ export class SheetTracker {
    * más chico y depende de la especie; las marcas son de la HOJA y son siempre las mismas.
    */
   getSheetGeometry(now) {
-    if (!this.hasMarkers(now) || !this.pageTransform) return null;
+    if (!this.hasMarkers(now)) return null;
     const xs = TEMPLATE.markers.map((p) => p[0]);
     const ys = TEMPLATE.markers.map((p) => p[1]);
     const h = TEMPLATE.markerSize / 2;
@@ -349,15 +369,23 @@ export class SheetTracker {
       [Math.max(...xs) - h, Math.max(...ys) - h],
       [Math.min(...xs) + h, Math.max(...ys) - h],
     ];
-    return rect.map(([x, y]) => transformPoint(this.pageTransform, x, y));
+    return rect.map(([x, y]) => transformPoint(this.displayTransform, x, y));
   }
 
+  /** Pose visual. Puede usar unos instantes la última lectura fiable. */
   getCharacterGeometry(now, frame) {
     if (!this.hasMarkers(now)) return null;
-    if (this.markerCount < REGISTRATION.minMarkers) return null;
+    return this.#geometry(this.displayTransform, frame, this.lastDetection > this.lastMarkersSeen ? "held" : "markers");
+  }
 
-    const corners = framePagePoints(frame).map(([x, y]) => transformPoint(this.pageTransform, x, y));
-    if (corners.some(([x, y]) => !Number.isFinite(x) || !Number.isFinite(y))) return null;
+  /** Sólo el fotograma actual, con QR y 4 marcas verificados y sin filtrar. */
+  getCaptureGeometry(now, frame) {
+    if (now !== this.verifiedAt || this.markerCount < REGISTRATION.minMarkers || !this.pageTransform) return null;
+    return this.#geometry(this.pageTransform, frame, "markers");
+  }
+
+  #geometry(matrix, frame, mode) {
+    const corners = framePagePoints(frame).map(([x, y]) => transformPoint(matrix, x, y));
     if (!isConvexQuad(corners)) return null;
     const transform = homographyLS(UNIT_SQUARE, corners);
     if (!transform) return null;
@@ -365,8 +393,8 @@ export class SheetTracker {
     return {
       corners,
       transform,
-      pageTransform: this.pageTransform.slice(),
-      mode: "markers",
+      pageTransform: matrix.slice(),
+      mode,
       markerCount: this.markerCount,
       error: this.diagnostics?.qrErrorPage ?? null,
       motion: this.motion,
@@ -381,9 +409,11 @@ export class SheetTracker {
     const width = this.video.videoWidth;
     const height = this.video.videoHeight;
     let localResult = null;
-    if (this.qrCornersSmooth) {
-      const xs = this.qrCornersSmooth.map((point) => point[0]);
-      const ys = this.qrCornersSmooth.map((point) => point[1]);
+    if (this.qrCornersRaw) {
+      // Para predecir dónde buscar conviene usar el dato más reciente y evitar
+      // el retraso del suavizado de la guía en pantalla.
+      const xs = this.qrCornersRaw.map((point) => point[0]);
+      const ys = this.qrCornersRaw.map((point) => point[1]);
       const minX = Math.min(...xs);
       const minY = Math.min(...ys);
       const boxWidth = Math.max(30, Math.max(...xs) - minX);
@@ -393,56 +423,65 @@ export class SheetTracker {
         y: Math.max(0, minY - boxHeight * 0.9),
         width: boxWidth * 2.8,
         height: boxHeight * 2.8,
-      }, CAPTURE.qrWarmWidth);
+      }, CAPTURE.qrWarmWidth, true);
     }
     if (localResult) return localResult;
     // El barrido completo es caro; se limita mientras no hay enganche y se rota la resolución.
     if (now - this.lastColdScan < CAPTURE.qrColdIntervalMs) return null;
     this.lastColdScan = now;
     const widths = CAPTURE.qrColdWidths;
-    const target = widths[this.coldWidthIndex % widths.length];
-    this.coldWidthIndex += 1;
+    const index = this.coldWidthIndex++ % (widths.length + 1);
+    if (index === widths.length) {
+      // Un QR pequeño situado en el centro gana resolución sin procesar
+      // una fotografía completa a tamaño nativo.
+      return this.#readQrRegion({ x: width / 4, y: height / 4, width: width / 2, height: height / 2 }, widths[1]);
+    }
+    const target = widths[index];
     return this.#readQrRegion({ x: 0, y: 0, width, height }, target);
   }
 
-  #readQrRegion(region, maxWidth) {
+  #readQrRegion(region, maxSide, local = false) {
     // Todo entero: jsQR exige data.length === width * height * 4 y el canvas trunca los decimales.
     const originX = Math.max(0, Math.floor(region.x));
     const originY = Math.max(0, Math.floor(region.y));
     const sourceWidth = Math.floor(Math.min(region.width, this.video.videoWidth - originX));
     const sourceHeight = Math.floor(Math.min(region.height, this.video.videoHeight - originY));
     if (sourceWidth < 35 || sourceHeight < 35) return null;
-    const targetWidth = Math.round(Math.min(maxWidth, Math.max(320, sourceWidth)));
-    const scale = targetWidth / sourceWidth;
+    // El límite se aplica al lado largo para ambas orientaciones. En cámaras de
+    // baja resolución se varía ligeramente la escala al reintentar, para que
+    // los módulos del QR no caigan siempre sobre los mismos píxeles.
+    const longest = Math.max(sourceWidth, sourceHeight);
+    const requested = local ? Math.max(256, longest) : longest * 2;
+    const scale = Math.min(maxSide, requested) / longest;
+    const targetWidth = Math.max(1, Math.round(sourceWidth * scale));
     const targetHeight = Math.max(1, Math.round(sourceHeight * scale));
-    this.qrCanvas.width = targetWidth;
-    this.qrCanvas.height = targetHeight;
+    if (this.qrCanvas.width !== targetWidth) this.qrCanvas.width = targetWidth;
+    if (this.qrCanvas.height !== targetHeight) this.qrCanvas.height = targetHeight;
     this.qrContext.drawImage(this.video, originX, originY, sourceWidth, sourceHeight, 0, 0, targetWidth, targetHeight);
     const image = this.qrContext.getImageData(0, 0, targetWidth, targetHeight);
     let result = null;
     try {
-      result = window.jsQR(image.data, targetWidth, targetHeight, { inversionAttempts: "attemptBoth" });
+      result = window.jsQR(image.data, targetWidth, targetHeight, { inversionAttempts: "dontInvert" });
     } catch (error) {
       return null;
     }
-    if (!result?.location) return null;
+    if (!result?.location || !idFromPayload(result.data)) return null;
     const scaleX = sourceWidth / targetWidth;
     const scaleY = sourceHeight / targetHeight;
     const map = (point) => [originX + point.x * scaleX, originY + point.y * scaleY];
-    return {
-      data: result.data,
-      corners: [
-        map(result.location.topLeftCorner),
-        map(result.location.topRightCorner),
-        map(result.location.bottomRightCorner),
-        map(result.location.bottomLeftCorner),
-      ],
-    };
+    const corners = [
+      map(result.location.topLeftCorner),
+      map(result.location.topRightCorner),
+      map(result.location.bottomRightCorner),
+      map(result.location.bottomLeftCorner),
+    ];
+    if (!isConvexQuad(corners) || averageSideLength(corners) < 20) return null;
+    return { data: result.data, corners };
   }
 
   /**
    * Lee un recorte cuadrado del video alrededor de un punto y lo devuelve en escala de grises.
-   * El rástrer se acota a `roiRaster` px: con la hoja cerca de la cámara el recorte puede
+   * El ráster se acota a `roiRaster` px: con la hoja cerca de la cámara el recorte puede
    * medir cientos de px y no hace falta esa resolución para centrar un cuadrado.
    */
   #readRoi(centerX, centerY, radius) {
@@ -456,11 +495,11 @@ export class SheetTracker {
     const y0 = Math.max(0, Math.min(Math.round(centerY - radius), videoHeight - size));
     const raster = Math.min(size, REGISTRATION.roiRaster);
     const scale = raster / size;
-    this.roiCanvas.width = raster;
-    this.roiCanvas.height = raster;
+    if (this.roiCanvas.width !== raster) this.roiCanvas.width = raster;
+    if (this.roiCanvas.height !== raster) this.roiCanvas.height = raster;
     this.roiContext.drawImage(this.video, x0, y0, size, size, 0, 0, raster, raster);
     const data = this.roiContext.getImageData(0, 0, raster, raster).data;
-    const gray = new Uint8Array(raster * raster);
+    const gray = this.buffers.gray.subarray(0, raster * raster);
     for (let index = 0, pixel = 0; index < gray.length; index += 1, pixel += 4) {
       gray[index] = grayscale(data[pixel], data[pixel + 1], data[pixel + 2]);
     }
@@ -491,7 +530,7 @@ export class SheetTracker {
       if (!roi) continue;
       const square = findSquare(
         roi.gray, roi.size, roi.size, expectedSide * roi.scale,
-        (prediction[0] - roi.x0) * roi.scale, (prediction[1] - roi.y0) * roi.scale,
+        (prediction[0] - roi.x0) * roi.scale, (prediction[1] - roi.y0) * roi.scale, this.buffers,
       );
       if (!square) continue;
       found[index] = {
@@ -530,83 +569,94 @@ export class SheetTracker {
     return { matrix, count };
   }
 
-  #scanMarkers(now) {
-    if (!this.qrCornersRaw) return;
-    const qrPage = qrPagePoints();
-    const qrOnly = homographyLS(qrPage, this.qrCornersRaw);
-    if (!qrOnly) return;
-
+  #scanMarkers(now, hasQr) {
+    this.lastMarkerScan = now;
     const R = REGISTRATION;
-    const warm = this.pageTransform && now - this.lastMarkersSeen < this.#holdMs();
+    const warm = this.hasMarkers(now);
+    const qrPage = qrPagePoints();
     const countOf = (list) => list.filter(Boolean).length;
+    const qrOnly = hasQr ? homographyLS(qrPage, this.qrCornersRaw) : null;
+    if (!warm && !qrOnly) return;
 
-    // Pasada 1: se predice con el ajuste del frame anterior si sigue fresco, si no con el QR.
+    // En seguimiento normal basta un recorte por marca. El margen absorbe el
+    // movimiento de mano entre lecturas sin volver a leer doce recortes.
     let found = this.#locateMarkers(
       warm ? this.pageTransform : qrOnly,
-      warm ? R.searchRadiusWarm : R.searchRadiusCold,
+      warm ? R.searchRadiusWarm + 0.65 : R.searchRadiusCold,
     );
-    if (countOf(found) < 4 && warm) {
-      const cold = this.#locateMarkers(qrOnly, R.searchRadiusCold);
-      if (countOf(cold) > countOf(found)) found = cold;
+    if (qrOnly && warm && countOf(found) < 4) {
+      const cold = this.#locateMarkers(qrOnly, found.map((entry) => entry ? 0 : R.searchRadiusCold));
+      found = found.map((entry, index) => entry || cold[index]);
     }
 
-    // Pasadas siguientes: se re-predice con un ajuste que ya incorpora las marcas halladas.
-    // Radio por marca: estrecho para reafinar las encontradas, ancho para las que faltan.
-    // Predecir las que faltan con radio estrecho fue justamente lo que las perdía: extrapolar
-    // sólo desde el QR erra hasta 3 lados de marca en las inferiores, en vistas oblicuas.
-    for (let iteration = 0; iteration < R.refineIterations; iteration += 1) {
+    for (let iteration = 0; hasQr && countOf(found) < 4 && iteration < R.refineIterations; iteration += 1) {
       const provisional = this.#fitForPrediction(found);
       if (!provisional) break;
-      const radii = found.map((entry) => (entry ? R.searchRadiusWarm : R.searchRadiusMedium));
+      const radii = found.map((entry) => entry ? 0 : R.searchRadiusMedium);
       const refined = this.#locateMarkers(provisional.matrix, radii);
       const merged = refined.map((entry, index) => entry || found[index]);
-      if (countOf(merged) < countOf(found)) break;
+      if (countOf(merged) <= countOf(found)) break;
       found = merged;
-      if (countOf(found) === 4 && iteration > 0) break;
     }
 
-    const points = found.map((entry) => (entry ? entry.point : null));
-    const count = countOf(points);
-    this.markerCount = count;
+    const points = found.map((entry) => entry?.point ?? null);
+    this.markerCount = countOf(points);
     this.markersRaw = points;
-
-    if (count < 4) {
-      this.pageTransform = null;
-      this.diagnostics = { markerCount: count, missing: this.#missingLabels(points), qrErrorPage: null, motionPage: null };
-      return;
-    }
-
-    // Ajuste FINAL: sólo las 4 marcas. Las esquinas del QR se excluyen a propósito;
-    // jsQR las entrega con un sesgo del orden de un módulo (~11 px de página) y meterlas
-    // aquí degrada el ajuste de 0,8 a 5 px de error e inutiliza cualquier gate de residuo.
-    const matrix = homographyLS(markerPagePoints(), points);
-    if (!matrix || !isConvexQuad(points)) {
-      this.pageTransform = null;
-      return;
-    }
-
-    const pageScale = localScale(matrix, TEMPLATE.width / 2, TEMPLATE.height / 2, 100) || 1;
-    const qrErrorPage = reprojectionError(matrix, qrPage, this.qrCornersRaw).max / pageScale;
-    const motionVideo = pointSetMovement(this.previousMarkers, points);
-    const motionPage = motionVideo / pageScale;
-    this.previousMarkers = points.map((point) => point.slice());
     this.diagnostics = {
-      markerCount: count,
-      missing: [],
-      qrErrorPage: Number(qrErrorPage.toFixed(1)),
-      motionPage: Number.isFinite(motionPage) ? Number(motionPage.toFixed(1)) : null,
+      markerCount: this.markerCount,
+      missing: this.#missingLabels(points),
+      qrErrorPage: null,
+      motionPage: null,
+      verified: false,
     };
+    if (this.markerCount < 4 || !isConvexQuad(points)) return;
 
-    // Cordura: si las marcas y el QR describen hojas distintas, se enganchó algo que no es
-    // una marca. No es un gate de precisión, es un cortafuegos.
-    if (!(qrErrorPage <= R.maxQrSanityPage)) {
-      this.pageTransform = null;
-      return;
+    // El ajuste final usa sólo las cuatro marcas. El QR verifica la identidad y
+    // sirve de control independiente del error de reproyección.
+    const matrix = homographyLS(markerPagePoints(), points);
+    if (!matrix) return;
+    const pageScale = localScale(matrix, TEMPLATE.width / 2, TEMPLATE.height / 2, 100);
+    if (!pageScale) return;
+    const qrErrorPage = reprojectionError(matrix, qrPage, this.qrCornersRaw).max / pageScale;
+    const motionPage = pointSetMovement(this.previousMarkers, points) / pageScale;
+    this.diagnostics.qrErrorPage = Number(qrErrorPage.toFixed(1));
+    this.diagnostics.motionPage = Number.isFinite(motionPage) ? Number(motionPage.toFixed(1)) : null;
+    if (!(qrErrorPage <= R.maxQrSanityPage)) return;
+    // Comparar el tamaño observado con el esperado de la homografía final
+    // permite descartar una letra/mancha cercana incluso con QR plausible.
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = TEMPLATE.markers[i];
+      const side = TEMPLATE.markerSize * localScale(matrix, x, y);
+      const ratio = found[i].side / side;
+      if (!(ratio >= 0.64 && ratio <= 1.35)) return;
     }
 
+    const elapsed = now - this.lastMarkersSeen;
+    const prior = warm && elapsed < CAPTURE.poseGraceMs + CAPTURE.poseFadeMs && this.filteredMarkers;
+    if (!hasQr) {
+      // No se renueva la confianza sólo por encontrar cuatro cuadrados.
+      if (!prior || motionPage > CAPTURE.maxArrastrePage / 2) return;
+    }
+    // Amortiguar el ruido subpíxel con el teléfono quieto. Ante movimiento
+    // claro se sigue toda la medida actual para evitar un retardo visible.
+    const delta = pointSetMovement(prior, points) / pageScale;
+    const gain = 0.2 + 0.8 * easeInOut((delta - 2) / 10);
+    const alpha = 1 - (1 - gain) ** Math.max(1, elapsed / CAPTURE.detectionIntervalMs);
+    const filtered = prior ? points.map(([x, y], i) => [
+      prior[i][0] + (x - prior[i][0]) * alpha,
+      prior[i][1] + (y - prior[i][1]) * alpha,
+    ]) : points;
+    this.displayTransform = filtered === points ? matrix : homographyLS(markerPagePoints(), filtered) || matrix;
+    if (!hasQr) return;
+
+    this.filteredMarkers = filtered;
+    this.previousMarkers = points;
     this.motion = motionPage;
+    this.speed = prior && elapsed > 0 ? motionPage / elapsed : 0;
     this.pageTransform = matrix;
     this.lastMarkersSeen = now;
+    this.verifiedAt = now;
+    this.diagnostics.verified = true;
   }
 
   #missingLabels(points) {
@@ -624,6 +674,6 @@ export class SheetTracker {
   }
 
   getDiagnostics() {
-    return this.diagnostics || { markerCount: 0, missing: [], qrErrorPage: null, motionPage: null };
+    return this.diagnostics || { markerCount: 0, missing: [], qrErrorPage: null, motionPage: null, verified: false };
   }
 }

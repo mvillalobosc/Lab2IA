@@ -1,143 +1,241 @@
-import { APP_VERSION } from "./config.js?v=100";
-import { BRAND, citationText, contactText } from "./credits.js?v=100";
-import { listCharacters, loadCharacter } from "./characters.js?v=100";
-import { loadBrandLogo, renderSheet } from "./template.js?v=100";
+import { APP_VERSION } from "./config.js?v=101";
+import { BRAND, citationText, contactText } from "./credits.js?v=101";
+import { listCharacters, loadTemplate } from "./characters.js?v=101";
+import { loadBrandLogo, renderSheet } from "./template.js?v=101";
 
-/**
- * Las hojas no se guardan como PNG: se generan desde el manifiesto de cada personaje.
- * Así un personaje es UN archivo y la plantilla nunca puede quedar desincronizada del rig.
- */
 const $ = (id) => document.getElementById(id);
 const grid = $("grid");
-let logo = null;
+const logoReady = loadBrandLogo();
+const HABITAT = { agua: "🌊 En el mar", tierra: "🌋 En la tierra", aire: "💨 Por el aire" };
+const filtro = { habitat: null, epoch: null, texto: "", id: null };
+let indice = [];
 
-function download(name, url) {
+// Sólo hay una hoja de alta resolución en memoria durante una operación.
+let exporting = false;
+
+async function download(canvas, id) {
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) throw new Error("No se pudo generar la imagen");
   const a = document.createElement("a");
+  const url = URL.createObjectURL(blob);
   a.href = url;
-  a.download = name;
+  a.download = `plantilla_${id}.png`;
   document.body.appendChild(a);
   a.click();
   a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function printCanvas(canvas, name) {
-  const frame = document.createElement("iframe");
-  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-  document.body.appendChild(frame);
-  const doc = frame.contentWindow.document;
-  doc.open();
-  doc.write(`<style>@page{size:A4 portrait;margin:0}html,body{margin:0}img{width:100%;display:block}</style>`
-    + `<img alt="${name}" src="${canvas.toDataURL("image/png")}">`);
-  doc.close();
-  frame.contentWindow.focus();
-  const img = doc.querySelector("img");
-  img.onload = () => {
-    frame.contentWindow.print();
-    setTimeout(() => frame.remove(), 1000);
-  };
+function finishPrint() {
+  document.body.classList.remove("printing");
+  const canvas = $("printSheet").querySelector("canvas");
+  if (canvas) {
+    canvas.width = canvas.height = 1;
+    canvas.remove();
+  }
+}
+window.addEventListener("afterprint", finishPrint);
+
+async function exportSheet(box, button) {
+  if (exporting) return;
+  exporting = true;
+  const message = box.querySelector(".message");
+  const label = button.textContent;
+  message.textContent = "";
+  button.textContent = "Preparando…";
+  button.disabled = true;
+  let sheet;
+  try {
+    finishPrint();
+    const [model, logo] = await Promise.all([loadTemplate(box.dataset.id), logoReady]);
+    sheet = renderSheet({
+      id: model.id, name: model.name, lineart: model.lineart, logo,
+      frame: model.frameId, number: model.number,
+    }).canvas;
+    if (button.classList.contains("dl")) {
+      await download(sheet, model.id);
+    } else {
+      // Evita carreras entre la carga de una imagen en un iframe y print().
+      // La hoja conserva sus proporciones dentro del área imprimible A4.
+      $("printSheet").replaceChildren(sheet);
+      document.body.classList.add("printing");
+      window.print();
+    }
+  } catch (error) {
+    finishPrint();
+    message.textContent = "No se pudo preparar la hoja. Vuelve a intentarlo.";
+    console.warn(error);
+  } finally {
+    if (sheet && !sheet.isConnected) sheet.width = sheet.height = 1;
+    button.textContent = label;
+    button.disabled = false;
+    exporting = false;
+  }
 }
 
-async function card(entry) {
+// Se leen dos dibujos como máximo a la vez. Se conserva sólo la miniatura
+// mientras está cerca de la pantalla. Ni el QR ni las máscaras son necesarios.
+const queue = new Set();
+const loading = new Set();
+const nearby = new Set();
+
+async function drawPreview(box) {
+  const target = box.querySelector(".thumb");
+  try {
+    const { lineart, name } = await loadTemplate(box.dataset.id);
+    if (!nearby.has(box) || box.hidden) return;
+    const preview = document.createElement("canvas");
+    const scale = Math.min(1, 480 / lineart.width, 300 / lineart.height);
+    preview.width = Math.max(1, Math.round(lineart.width * scale));
+    preview.height = Math.max(1, Math.round(lineart.height * scale));
+    preview.setAttribute("role", "img");
+    preview.setAttribute("aria-label", `Dibujo de ${name}`);
+    const ctx = preview.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(lineart, 0, 0, preview.width, preview.height);
+    target.replaceChildren(preview);
+  } catch {
+    if (!nearby.has(box)) return;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "retry";
+    retry.textContent = "Reintentar vista previa";
+    retry.onclick = () => {
+      retry.remove();
+      enqueue(box, true);
+    };
+    target.replaceChildren(retry);
+  }
+}
+
+function drainQueue() {
+  while (loading.size < 2 && queue.size) {
+    const box = queue.values().next().value;
+    queue.delete(box);
+    if (box.hidden || !nearby.has(box)) continue;
+    loading.add(box);
+    drawPreview(box).finally(() => {
+      loading.delete(box);
+      drainQueue();
+    });
+  }
+}
+
+function enqueue(box, visible) {
+  if (!visible || box.hidden) {
+    queue.delete(box);
+    nearby.delete(box);
+    const preview = box.querySelector(".thumb canvas");
+    if (preview) {
+      preview.width = preview.height = 1;
+      preview.remove();
+    }
+    return;
+  }
+  nearby.add(box);
+  if (loading.has(box) || box.querySelector(".thumb canvas, .retry")) return;
+  queue.add(box);
+  drainQueue();
+}
+
+const observer = typeof IntersectionObserver === "function"
+  ? new IntersectionObserver((entries) => {
+    for (const entry of entries) enqueue(entry.target, entry.isIntersecting);
+  }, { rootMargin: "180px 0px" }) : null;
+
+function checkViewport() {
+  for (const box of grid.children) {
+    const rect = box.getBoundingClientRect();
+    enqueue(box, rect.bottom >= -180 && rect.top <= window.innerHeight + 180);
+  }
+}
+
+function card(entry) {
   const box = document.createElement("article");
   box.className = "sheet";
   box.dataset.id = entry.id;
-  box.innerHTML = `<div class="head"><b class="num">${entry.number ?? "·"}</b><strong>${entry.name}</strong><small>${entry.habitat ?? ""}</small></div>
-    <div class="thumb"><span>Generando…</span></div>
-    <div class="acts"><button class="dl" type="button">Descargar PNG</button><button class="pr" type="button">Imprimir</button></div>`;
-  grid.appendChild(box);
-  try {
-    const character = await loadCharacter(entry.id);
-    const { canvas } = renderSheet({
-      id: character.id, name: character.name, lineart: character.lineart, logo,
-      frame: character.frameId, number: character.number,
-    });
-    const thumb = box.querySelector(".thumb");
-    thumb.innerHTML = "";
-    const img = new Image();
-    img.src = canvas.toDataURL("image/png");
-    img.alt = `Plantilla de ${character.name}`;
-    thumb.appendChild(img);
-    box.querySelector(".dl").onclick = () => download(`plantilla_${character.id}.png`, canvas.toDataURL("image/png"));
-    box.querySelector(".pr").onclick = () => printCanvas(canvas, character.name);
-  } catch (error) {
-    box.querySelector(".thumb").innerHTML = `<span class="err">${error.message}</span>`;
-    box.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+  box.innerHTML = `<div class="head"><b class="num"></b><strong></strong><small></small></div>
+    <div class="thumb"></div>
+    <div class="acts"><button class="dl" type="button">Descargar PNG</button><button class="pr" type="button">Imprimir</button></div>
+    <a class="model">Ver animación</a>
+    <span class="message" role="status"></span>`;
+  box.querySelector(".num").textContent = entry.number ?? "·";
+  box.querySelector("strong").textContent = entry.name;
+  box.querySelector("small").textContent = entry.habitat ?? "";
+  const link = box.querySelector(".model");
+  link.href = `index.html?model=${encodeURIComponent(entry.id)}`;
+  link.setAttribute("aria-label", `Ver animación de ${entry.name}`);
+  for (const button of box.querySelectorAll(".acts button")) {
+    button.setAttribute("aria-label", `${button.textContent} · ${entry.name}`);
+    button.onclick = () => exportSheet(box, button);
   }
+  grid.appendChild(box);
 }
-
-/**
- * Filtros.
- *
- * Pensados para un niño de 8 años, no para un taxónomo: primero DÓNDE VIVÍA (que es lo que se
- * ve y se escucha), después qué tipo de animalito, después cuándo. Los chips muestran cuántos
- * hay en cada uno: un filtro que deja la lista vacía es una trampa.
- *
- * El buscador va sin acentos ni mayúsculas: "estegouros" tiene que encontrar a Stegouros.
- */
-const HABITAT = { agua: "🌊 En el mar", tierra: "🌋 En la tierra", aire: "💨 Por el aire" };
-const filtro = { habitat: null, epoch: null, texto: "" };
-let indice = [];
 
 const normal = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-/**
- * Búsqueda tolerante. Un niño escribe "estegouros" y el bicho se llama "Stegouros": la
- * subcadena falla justo al revés de lo que uno espera, porque lo escrito CONTIENE al nombre.
- * Así que se compara en las dos direcciones, palabra por palabra. Y sin acentos ni mayúsculas.
- */
 function calza(entry, q) {
-  const campos = normal(`${entry.name} ${entry.group} ${entry.epoch} ${entry.number}`);
-  if (campos.includes(q)) return true;
-  for (const palabra of campos.split(/\s+/)) {
-    if (palabra.length >= 4 && q.includes(palabra)) return true;
-  }
-  return false;
+  if (/^\d+$/.test(q)) return entry.number === Number(q);
+  const campos = normal(`${entry.name} ${entry.group} ${entry.epoch} ${entry.id}`);
+  const words = campos.split(/\s+/);
+  return q.split(/\s+/).every((token) => campos.includes(token)
+    || words.some((word) => word.length >= 4 && token.includes(word)));
 }
 
-function pasa(entry) {
-  if (filtro.habitat && entry.habitat !== filtro.habitat) return false;
-  if (filtro.epoch && entry.epoch !== filtro.epoch) return false;
-  if (filtro.texto) return calza(entry, filtro.texto);
-  return true;
+function pasa(entry, except = "") {
+  if (filtro.id && entry.id !== filtro.id) return false;
+  if (except !== "habitat" && filtro.habitat && entry.habitat !== filtro.habitat) return false;
+  if (except !== "epoch" && filtro.epoch && entry.epoch !== filtro.epoch) return false;
+  return !filtro.texto || calza(entry, filtro.texto);
 }
 
 function chips(box, campo, valores, etiqueta) {
-  box.innerHTML = "";
-  const todos = document.createElement("button");
-  todos.type = "button";
-  todos.className = filtro[campo] === null ? "chip on" : "chip";
-  todos.textContent = `Todos (${indice.length})`;
-  todos.onclick = () => { filtro[campo] = null; refresh(); };
-  box.appendChild(todos);
-  for (const v of valores) {
-    // se cuenta con los OTROS filtros puestos: el número dice lo que pasaría al tocar
-    const n = indice.filter((e) => pasa({ ...e, [campo]: v }) && e[campo] === v).length;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = filtro[campo] === v ? "chip on" : "chip";
-    b.disabled = n === 0;
-    b.textContent = `${etiqueta(v)} (${n})`;
-    b.onclick = () => { filtro[campo] = filtro[campo] === v ? null : v; refresh(); };
-    box.appendChild(b);
+  // El subtotal debe ignorar sólo la dimensión que se está cambiando.
+  const candidates = indice.filter((entry) => pasa(entry, campo));
+  box.replaceChildren();
+  for (const value of [null, ...valores]) {
+    const count = value === null ? candidates.length : candidates.filter((e) => e[campo] === value).length;
+    const active = filtro[campo] === value;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = active ? "chip on" : "chip";
+    button.setAttribute("aria-pressed", String(active));
+    button.disabled = value !== null && count === 0 && !active;
+    button.textContent = `${value === null ? "Todos" : etiqueta(value)} (${count})`;
+    button.onclick = () => {
+      filtro[campo] = active ? null : value;
+      refresh();
+      box.querySelector(".on")?.focus({ preventScroll: true });
+    };
+    box.appendChild(button);
   }
 }
 
 function refresh() {
-  // Sólo dos filtros, y es a propósito. El de grupo daba **29 chips** y 17 de ellos filtraban
-  // UNA sola especie: eso no es un filtro, es una lista con botones. El buscador ya lo hace
-  // mejor —"plesio" da 3, "mosasaurio" da 1— y sin ocupar media pantalla.
   const habitats = [...new Set(indice.map((e) => e.habitat))];
   const epocas = [...new Set(indice.map((e) => e.epoch))].sort();
   chips($("fHabitat"), "habitat", habitats, (v) => HABITAT[v] ?? v);
   chips($("fEpoch"), "epoch", epocas, (v) => v);
-  const visibles = indice.filter(pasa);
-  $("result").textContent = visibles.length === indice.length
-    ? `${indice.length} especies`
-    : `${visibles.length} de ${indice.length}`;
+  const visibles = new Set(indice.filter((e) => pasa(e)).map((e) => e.id));
+  $("result").textContent = visibles.size === indice.length
+    ? `${indice.length} especies` : `${visibles.size} de ${indice.length}`;
   for (const box of grid.children) {
-    box.hidden = !visibles.some((e) => e.id === box.dataset.id);
+    box.hidden = !visibles.has(box.dataset.id);
+    if (box.hidden) {
+      observer?.unobserve(box);
+      enqueue(box, false);
+    } else observer?.observe(box);
   }
-  $("empty").hidden = visibles.length > 0;
+  $("empty").hidden = visibles.size > 0;
+  if (!observer) checkViewport();
+}
+
+function clearSelection() {
+  filtro.id = null;
+  const url = new URL(location.href);
+  if (!url.searchParams.has("id")) return;
+  url.searchParams.delete("id");
+  try { history.replaceState(history.state, "", url.href); } catch { /* Archivo local */ }
 }
 
 (async () => {
@@ -145,21 +243,34 @@ function refresh() {
   $("contact").textContent = contactText();
   $("unit").textContent = BRAND.unit;
   $("build").textContent = `v${APP_VERSION}`;
-  logo = await loadBrandLogo();
-  if (logo) $("logo").src = BRAND.logo;
+  logoReady.then((logo) => { if (logo) $("logo").src = BRAND.logo; });
   indice = await listCharacters();
   if (!indice.length) {
-    grid.innerHTML = `<p class="empty">No hay personajes en <code>assets/characters/index.json</code>.</p>`;
+    grid.innerHTML = '<p class="empty">No se pudo leer la lista de personajes. <a href="">Reintentar</a></p>';
     return;
   }
-  $("search").addEventListener("input", (e) => { filtro.texto = normal(e.target.value.trim()); refresh(); });
+  const id = new URLSearchParams(location.search).get("id");
+  const choice = indice.find((entry) => entry.id === id);
+  if (choice) {
+    filtro.id = choice.id;
+    $("search").value = choice.name;
+  }
+  $("search").addEventListener("input", (e) => {
+    clearSelection();
+    filtro.texto = normal(e.target.value.trim());
+    refresh();
+  });
   $("clear").addEventListener("click", () => {
+    clearSelection();
     filtro.habitat = filtro.epoch = null;
     filtro.texto = "";
     $("search").value = "";
     refresh();
   });
-  refresh();
-  for (const entry of indice) await card(entry);
+  if (!observer) {
+    window.addEventListener("scroll", checkViewport, { passive: true });
+    window.addEventListener("resize", checkViewport);
+  }
+  for (const entry of indice) card(entry);
   refresh();
 })();

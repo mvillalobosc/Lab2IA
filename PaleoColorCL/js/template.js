@@ -1,5 +1,5 @@
-import { FRAMES, TEMPLATE, QR_PREFIX, frameOf, framePagePoints, markerPagePoints, qrPagePoints } from "./config.js?v=100";
-import { BRAND, CONTACT, citationLines } from "./credits.js?v=100";
+import { FRAMES, TEMPLATE, QR_PREFIX, frameOf, framePagePoints, markerPagePoints, qrPagePoints } from "./config.js?v=101";
+import { BRAND, CONTACT, citationLines } from "./credits.js?v=101";
 
 /**
  * Genera la hoja imprimible. La geometría (QR, marcas, rectángulo del personaje) es la misma
@@ -170,7 +170,7 @@ export function renderSheet({ id, name, lineart, logo, frame, number }) {
   context.font = "600 22px system-ui, sans-serif";
   context.fillText("Colorea el dibujo · no pintes el QR ni las 4 marcas negras", TEMPLATE.width / 2, 548);
   context.font = "600 24px system-ui, sans-serif";
-  context.fillText("Después apunta la cámara: sus datos aparecen alrededor", TEMPLATE.width / 2, 586);
+  context.fillText("Enfoca la hoja completa y verás tu dibujo en movimiento", TEMPLATE.width / 2, 586);
 
   drawFooter(context, logo);
   return { canvas, qr };

@@ -1,5 +1,5 @@
-import { ASSETS, QR_PREFIX, frameOf } from "./config.js?v=100";
-import { MOTION_NAMES } from "./rig.js?v=100";
+import { APP_VERSION, ASSETS, QR_PREFIX, frameOf, FRAMES } from "./config.js?v=101";
+import { MOTION_NAMES } from "./rig.js?v=101";
 
 /**
  * Un personaje vive en un manifiesto JSON. Los campos de imagen aceptan tanto una ruta
@@ -8,6 +8,28 @@ import { MOTION_NAMES } from "./rig.js?v=100";
  */
 
 const cache = new Map();
+const MAX_CACHED = 3;
+
+// La edición portátil incorpora los mismos manifiestos y prescinde del servidor.
+async function readJSON(path) {
+  if (window.PALEO_ASSETS) {
+    if (!Object.hasOwn(window.PALEO_ASSETS, path)) throw new Error("Recurso ausente");
+    return JSON.parse(window.PALEO_ASSETS[path]);
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(path + "?v=" + APP_VERSION, { signal: controller.signal });
+    if (!response.ok) throw new Error("No se pudo cargar " + path);
+    return await response.json();
+  } finally { clearTimeout(timeout); }
+}
+export async function readManifest(id) {
+  if (!/^[a-z0-9-]{1,9}$/.test(id)) throw new Error("Identificador inválido");
+  const manifest = await readJSON(ASSETS.characterDir + id + ".json");
+  validate(manifest, id);
+  return manifest;
+}
 
 /** Devuelve el id del personaje, o null si el QR no es de esta aplicación. */
 export function idFromPayload(data) {
@@ -19,16 +41,18 @@ export function idFromPayload(data) {
 function loadImage(source, baseDir) {
   return new Promise((resolve, reject) => {
     const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`No se pudo cargar la imagen del personaje: ${String(source).slice(0, 48)}`));
+    const timeout=setTimeout(() => reject(new Error("Se agotó el tiempo de carga de la imagen")),12000);
+    image.onload = () => { clearTimeout(timeout); resolve(image); };
+    image.onerror = () => { clearTimeout(timeout); reject(new Error("No se pudo cargar una imagen del modelo")); };
     image.src = source.startsWith("data:") ? source : baseDir + source;
   });
 }
 
 function validate(manifest, id) {
   if (manifest.id !== id) throw new Error(`El manifiesto dice id "${manifest.id}" pero se pidió "${id}"`);
-  if (!manifest.silhouette) throw new Error("Al manifiesto le falta la silueta");
-  if (!manifest.lineart) throw new Error("Al manifiesto le falta el dibujo");
+  if (!Object.hasOwn(FRAMES, manifest.frame ?? "vertical")) throw new Error("Marco desconocido");
+  if (typeof manifest.silhouette !== "string" || !manifest.silhouette) throw new Error("Al manifiesto le falta la silueta");
+  if (typeof manifest.lineart !== "string" || !manifest.lineart) throw new Error("Al manifiesto le falta el dibujo");
   if (!Array.isArray(manifest.parts) || !manifest.parts.length) {
     throw new Error("El manifiesto no declara partes");
   }
@@ -36,7 +60,7 @@ function validate(manifest, id) {
   for (const part of manifest.parts) {
     if (!part.id || seen.has(part.id)) throw new Error(`Parte sin id o repetida: "${part.id}"`);
     seen.add(part.id);
-    if (!part.mask) throw new Error(`La parte "${part.id}" no trae máscara`);
+    if (typeof part.mask !== "string" || !part.mask) throw new Error(`La parte "${part.id}" no trae máscara`);
     const pivot = part.pivot;
     if (!Array.isArray(pivot) || pivot.length !== 2 || !pivot.every(Number.isFinite)) {
       throw new Error(`Pivote inválido en "${part.id}"`);
@@ -69,55 +93,48 @@ function contentBox(image) {
   return x1 < 0 ? { x0: 0, y0: 0, x1: canvas.width, y1: canvas.height } : { x0, y0, x1: x1 + 1, y1: y1 + 1 };
 }
 
-function silhouetteBottom(image) {
-  const canvas = document.createElement("canvas");
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  context.drawImage(image, 0, 0);
-  const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-  for (let y = canvas.height - 1; y >= 0; y -= 1) {
-    for (let x = 0; x < canvas.width; x += 1) {
-      if (pixels[(y * canvas.width + x) * 4 + 3] > 15) return y + 1;
-    }
-  }
-  return canvas.height;
-}
-
-/**
- * Sólo la silueta y su marco. Para quien no necesita el personaje entero.
- *
- * `loadCharacter` decodifica el dibujo, la silueta y las 5-9 máscaras. La portada sólo usa la
- * silueta, así que llamarlo 50 veces significaba parsear **11 MB de JSON y decodificar 420
- * PNG** para dibujar 50 siluetas de 40 px de alto. Eso es lo que hacía que la app tardara en
- * abrir.
- */
-export async function loadSilhouette(id) {
-  const response = await fetch(`${ASSETS.characterDir}${id}.json`);
-  if (!response.ok) throw new Error(`No se pudo leer ${id}.json`);
-  const manifest = await response.json();
-  return {
-    id: manifest.id,
-    name: manifest.name,
-    frame: frameOf(manifest.frame),
-    silhouette: await loadImage(manifest.silhouette),
+/** Corrige la quinta pata de la lámina antigua sin cambiar su QR ni su marco. */
+function correctSheet(manifest, silhouette, lineart, masks) {
+  if (manifest.id !== "orretheri" || !masks["pata-3"] || !masks["pata-5"]) return { silhouette, lineart };
+  const [w,h] = frameOf(manifest.frame).texture;
+  const project = (source, drawLine) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(source, 0, 0, w, h);
+    ctx.globalCompositeOperation = "destination-out";
+    for (let x=-1;x<=1;x++) for (let y=-1;y<=1;y++) ctx.drawImage(masks["pata-3"], x, y, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    if (!drawLine) return canvas;
+    ctx.strokeStyle = "#171a1d";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(251,233);
+    ctx.quadraticCurveTo(274, 237, 300, 238);
+    ctx.stroke();
+    return canvas;
   };
+  return { silhouette: project(silhouette, false), lineart: project(lineart, true) };
 }
 
-export async function loadCharacter(id) {
-  if (cache.has(id)) return cache.get(id);
-  const response = await fetch(`${ASSETS.characterDir}${id}.json`);
-  if (!response.ok) throw new Error(`No existe el personaje "${id}"`);
-  const manifest = await response.json();
-  validate(manifest, id);
+export async function loadTemplate(id) {
+  const manifest = await readManifest(id);
+  if (id==="orretheri") return loadCharacter(id);
+  return { id, name: manifest.name, frameId: manifest.frame, number: manifest.number,
+    lineart: await loadImage(manifest.lineart, ASSETS.characterDir) };
+}
 
+async function decodeCharacter(id) {
+  const manifest = await readManifest(id);
   // Orden de dibujo: el z de cada parte, de atrás hacia adelante.
   const declared = manifest.parts.slice().sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
-  const [silhouette, lineart, ...masks] = await Promise.all([
+  const [rawSilhouette, rawArt, ...layers] = await Promise.all([
     loadImage(manifest.silhouette, ASSETS.characterDir),
     loadImage(manifest.lineart, ASSETS.characterDir),
     ...declared.map((part) => loadImage(part.mask, ASSETS.characterDir)),
   ]);
+  const masks = Object.fromEntries(declared.map((part, i) => [part.id, layers[i]]));
+  const {silhouette, lineart} = correctSheet(manifest, rawSilhouette, rawArt, masks);
+  const content = contentBox(silhouette);
   const character = {
     id,
     name: manifest.name || id,
@@ -133,12 +150,12 @@ export async function loadCharacter(id) {
     frameId: manifest.frame ?? "vertical",
     animation: manifest.animation ?? "parada",
     baseDir: ASSETS.characterDir,
-    groundY: Number.isFinite(manifest.groundY) ? manifest.groundY : silhouetteBottom(silhouette),
-    content: contentBox(silhouette),
+    groundY: Number.isFinite(manifest.groundY) ? manifest.groundY : content.y1,
+    content,
     silhouette,
     lineart,
     // parts: la lista que consume el animador. masks: las imágenes, por id.
-    parts: declared.map((part) => ({
+    parts: declared.filter(p => !(id === "orretheri" && p.id === "pata-3" && masks["pata-5"])).map((part) => ({
       id: part.id,
       pivot: part.pivot.slice(),
       motion: part.motion ?? "fija",
@@ -146,17 +163,30 @@ export async function loadCharacter(id) {
       phase: Number.isFinite(part.phase) ? part.phase : 0,
       anchor: Boolean(part.anchor),
     })),
-    masks: Object.fromEntries(declared.map((part, index) => [part.id, masks[index]])),
+    masks,
   };
-  cache.set(id, character);
   return character;
+}
+
+/** Caché LRU acotada. Dos solicitudes del mismo modelo comparten la decodificación. */
+export function loadCharacter(id) {
+  let pending = cache.get(id);
+  if (!pending) {
+    pending = decodeCharacter(id).catch(error => {
+      if (cache.get(id) === pending) cache.delete(id);
+      throw error;
+    });
+  }
+  cache.delete(id);
+  cache.set(id, pending);
+  while (cache.size > MAX_CACHED) cache.delete(cache.keys().next().value);
+  return pending;
 }
 
 export async function listCharacters() {
   try {
-    const response = await fetch(ASSETS.characterIndex);
-    if (!response.ok) return [];
-    return await response.json();
+    const list = await readJSON(ASSETS.characterIndex);
+    return Array.isArray(list) ? list.filter(entry => entry?.id && /^[a-z0-9-]{1,9}$/.test(entry.id)) : [];
   } catch (error) {
     return [];
   }

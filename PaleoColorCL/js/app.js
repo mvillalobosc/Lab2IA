@@ -1,18 +1,20 @@
-import { APP_VERSION, ASSETS, CAPTURE } from "./config.js?v=100";
-import { averageSideLength } from "./geometry.js?v=100";
-import { createTranslator } from "./i18n.js?v=100";
-import { listCharacters, loadCharacter } from "./characters.js?v=100";
-import { renderCover } from "./cover.js?v=100";
-import { BRAND, citationText, contactText } from "./credits.js?v=100";
-import { drawFactCard } from "./facts.js?v=100";
-import { drawPaperPatch } from "./tear.js?v=100";
-import { SheetTracker } from "./tracker.js?v=100";
-import { TextureSampler } from "./texture.js?v=100";
-import { CharacterAnimator } from "./animation.js?v=100";
+import { scanPhoto } from "./photo.js?v=101";
+import { APP_VERSION, CAPTURE } from "./config.js?v=101";
+import { planeFor, projectPlane } from "./projection.js?v=101";
+import { setupGallery } from "./gallery.js?v=101";
+import { createTranslator } from "./i18n.js?v=101";
+import { listCharacters, loadCharacter } from "./characters.js?v=101";
+import { renderCover } from "./cover.js?v=101";
+import { BRAND, citationText, contactText } from "./credits.js?v=101";
+import { drawFactCard } from "./facts.js?v=101";
+import { drawPaperPatch } from "./tear.js?v=101";
+import { SheetTracker } from "./tracker.js?v=101";
+import { TextureSampler } from "./texture.js?v=101";
+import { CharacterAnimator } from "./animation.js?v=101";
 
 // Sellado por tools/sellar_version.py. Debe coincidir con APP_VERSION de config.js:
 // si no coinciden, el navegador mezcló módulos de dos versiones desde su caché.
-const BUILD = "100";
+const BUILD = "101";
 
 const $ = (id) => document.getElementById(id);
 const stage = $("stage");
@@ -39,79 +41,28 @@ if (BUILD !== APP_VERSION) {
   fatal.style.display = "grid";
 }
 
-/** Lee píxeles del video en coordenadas de pantalla. Para copiar el papel del papel. */
-const videoSampler = {
-  canvas: document.createElement("canvas"),
-  read(sx, sy) {
-    const rect = stage.getBoundingClientRect();
-    const vw = video.videoWidth;
-    const vh = video.videoHeight;
-    if (!vw || !vh) return null;
-    const scale = Math.max(rect.width / vw, rect.height / vh);
-    const x = Math.round((sx - (rect.width - vw * scale) / 2) / scale);
-    const y = Math.round((sy - (rect.height - vh * scale) / 2) / scale);
-    if (x < 1 || y < 1 || x >= vw - 1 || y >= vh - 1) return null;
-    this.canvas.width = 3;
-    this.canvas.height = 3;
-    const c = this.canvas.getContext("2d", { willReadFrequently: true });
-    c.drawImage(video, x - 1, y - 1, 3, 3, 0, 0, 3, 3);
-    const d = c.getImageData(0, 0, 3, 3).data;
-    let r = 0, g = 0, b = 0;
-    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-    return [r / 9 | 0, g / 9 | 0, b / 9 | 0];
-  },
-};
-
 const tracker = new SheetTracker(video);
 
-const textureSampler = new TextureSampler();
+let textureSampler = new TextureSampler();
 const animator = new CharacterAnimator();
 
 let language = "es";
 let translate = createTranslator(language);
 let running = false;
 let animationEnabled = true;
-let textureBusy = false;
-let lastTextureCapture = Number.NEGATIVE_INFINITY;
-let currentStatusKey = "";
-let firstTextureCaptured = false;
-let lastGeometry = null;
-let captureCount = 0;
-let lastColoured = 0;
-let lastInkRatio = 1;
-// El dato que se muestra y cuándo cambió. Lo maneja el niño, no un temporizador.
-let factIndex = 0;
-let factSince = 0;
-/**
- * La tarjeta se muestra la PRIMERA vez de cada especie y después manda el "?".
- *
- * Es un punto medio con costo medido. Que aparezca sola tapa el 29-38% de la pantalla justo
- * cuando llega la magia —tu dibujo caminando—. Que sólo aparezca apretando el "?" deja al niño
- * que nunca lo aprieta sin aprender nada, y los 91 datos verificados son para lo que existe
- * esta app, no un extra. Así que se muestra una vez para que se descubra, y de ahí decide él.
- */
-let factHidden = false;
-const yaVista = new Set();
-let factZones = null;
-/**
- * El hueco que deja el bicho al levantarse del papel: gris OPACO.
- *
- * Opaco, y ésa es toda la idea. Se probó translúcido —una sombra al 22%— y **no tapaba nada**:
- * medido, el trazo negro impreso seguía visible y encima el resto se oscurecía, dejando un
- * **284%** de píxeles oscuros contra el dibujo sin tapar. Una sombra oscurece, no tapa.
- *
- * Y opaco resuelve lo que mató al camuflaje. El camuflaje tenía que **adivinar el color del
- * papel** de la propia foto, y ese color cambia con la luz, el ángulo, la sombra de la mesa y
- * la cámara: en una foto de terreno el parche salió 25 tonos más oscuro que el papel de al
- * lado. Un gris opaco **no le acierta a nada**: es gris y ya. No puede fallar porque no está
- * adivinando.
- *
- * Se lee como un hueco, a propósito: el dinosaurio se levantó y ahí quedó su silueta.
- */
-
-let activeCharacter = null;
-let loadingCharacter = null;
-
+let starting = false, session = 0, animationFrame = 0, startupTimeout = 0;
+let anchored = false, plane = null, frameSerial = 0, lastProcessed = -1;
+let stream = null, videoRequest = null, lastFrameAt = 0, loadingToken = 0;
+let lastTextureCapture = -Infinity, lastNotice = -Infinity;
+let overlayKey = "";
+let currentStatusKey = "", failure = "", lastReason = "";
+let firstTextureCaptured = false, lastGeometry = null, captureCount = 0, lastColoured = 0, lastInkRatio = 0;
+let factIndex = 0, factSince = 0, factHidden = false, factZones = null;
+let activeCharacter = null, loadingCharacter = null, retryAt = 0;
+let viewport = {width: 1, height: 1}, screen = {scale: 1, x: 0, y: 0};
+let previousQR = -Infinity, readingPhoto = false;
+const initialList = listCharacters();
+const gallery = setupGallery(key => translate(key), initialList);
 const debugEnabled = new URLSearchParams(window.location.search).get("debug") === "1";
 const debugImage = debugEnabled ? document.body.appendChild(Object.assign(document.createElement("img"), {
   className: "debug-texture",
@@ -154,7 +105,17 @@ function applyLanguage() {
   $("modalEyebrow").textContent = translate("modalEyebrow");
   $("modalTitle").textContent = translate("modalTitle");
   $("modalNote").textContent = translate("modalNote");
-  if (!running) startButton.textContent = translate("start");
+  $("gateModels").textContent = translate("models");
+  $("photoBtn").textContent = translate("photo");
+  $("keepDrawing").textContent = translate("keep");
+  $("newDrawing").textContent = translate("newDrawing");
+  $("creditToggle").textContent = translate("credits");
+  $("stopBtn").textContent = translate("stop");
+  $("anchorBtn").textContent = translate(anchored ? "roam" : "anchor");
+  toggle.setAttribute("aria-label", translate("animationLabel"));
+  if (!running) startButton.textContent = translate(starting ? "cancel" : "start");
+  gateMessage.textContent = failure || starting || readingPhoto ? translate(failure || (readingPhoto ? "photoReading":"starting")) : "";
+  gallery.labels();
   const steps = $("modalSteps");
   steps.innerHTML = "";
   for (const text of translate("modalSteps")) {
@@ -164,18 +125,14 @@ function applyLanguage() {
   }
 }
 
-/** Lista de personajes instalados: la app ya no sabe de ninguno en particular. */
-/**
- * Portada: sólo las siluetas.
- *
- * Había además una lista con los 15 nombres en chips. Sobraba: las siluetas ya dicen quiénes
- * están, y mejor. Los nombres son un muro de texto que nadie lee antes de encender la cámara,
- * y para eso está plantillas.html, que además los deja filtrar.
- */
 async function renderCharacterList() {
-  const list = await listCharacters();
-  const art = $("coverArt");
-  if (!(await renderCover(art, list))) art.hidden = true;
+  const canvas = $("coverArt");
+  try {
+    if (!await renderCover(canvas, await initialList)) canvas.hidden = true;
+  } catch (error) {
+    canvas.hidden = true;
+    console.warn(error);
+  }
 }
 
 function setAnimation(enabled, announce = false) {
@@ -183,46 +140,28 @@ function setAnimation(enabled, announce = false) {
   toggle.classList.toggle("on", enabled);
   toggle.setAttribute("aria-checked", enabled ? "true" : "false");
   switchText.textContent = enabled ? "ON" : "OFF";
-  if (!enabled) clearCanvas(arCanvas, arContext);
+  if (!enabled) {
+    arCanvas.hidden = true;
+    animator.stop();
+  } else lastTextureCapture = -Infinity;
   if (announce) showToast(enabled ? translate("onToast") : translate("offToast"));
 }
 
 function resizeCanvases() {
-  const rectangle = stage.getBoundingClientRect();
+  const {width, height} = stage.getBoundingClientRect();
+  viewport = {width, height};
+  overlayKey = "";
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  for (const canvas of [arCanvas, overlay]) {
-    const width = Math.max(1, Math.round(rectangle.width * ratio));
-    const height = Math.max(1, Math.round(rectangle.height * ratio));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-    }
-    canvas.style.width = `${rectangle.width}px`;
-    canvas.style.height = `${rectangle.height}px`;
-  }
-}
-
-function clearCanvas(canvas, context) {
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  context.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
+  overlay.width = Math.max(1, Math.round(width * ratio));
+  overlay.height = Math.max(1, Math.round(height * ratio));
+  overlayContext.setTransform(ratio,0,0,ratio,0,0);
+  const vw=video.videoWidth || 1, vh=video.videoHeight || 1;
+  const scale=Math.max(width/vw,height/vh);
+  screen={scale,x:(width-vw*scale)/2,y:(height-vh*scale)/2};
 }
 
 function videoToStage(x, y) {
-  const rectangle = stage.getBoundingClientRect();
-  const width = video.videoWidth || 1;
-  const height = video.videoHeight || 1;
-  const scale = Math.max(rectangle.width / width, rectangle.height / height);
-  return [(rectangle.width - width * scale) / 2 + x * scale, (rectangle.height - height * scale) / 2 + y * scale];
-}
-
-/** Cuadrilátero del QR, sólo para la guía en pantalla. */
-function qrPose(now) {
-  if (!tracker.isQrVisible(now)) return null;
-  const corners = tracker.getQrCorners();
-  if (!corners) return null;
-  const points = corners.map(([x, y]) => videoToStage(x, y));
-  return { points, side: averageSideLength(points) };
+  return [screen.x + x*screen.scale, screen.y + y*screen.scale];
 }
 
 function strokeQuad(context, points, colour, width) {
@@ -236,11 +175,12 @@ function strokeQuad(context, points, colour, width) {
 }
 
 function drawQrGuide(now) {
-  clearCanvas(overlay, overlayContext);
-  const pose = qrPose(now);
-  if (!pose) return;
+  if (!tracker.isQrVisible(now)) return;
+  const corners = tracker.getQrCorners();
+  if (!corners) return;
   overlayContext.save();
-  strokeQuad(overlayContext, pose.points, textureSampler.ready ? "rgba(52,211,153,.9)" : "rgba(255,196,35,.92)", 3);
+  strokeQuad(overlayContext, corners.map(([x,y]) => videoToStage(x,y)),
+    firstTextureCaptured ? "rgba(0,164,153,.85)" : "rgba(255,184,52,.9)", 2.5);
   if (debugEnabled) {
     const geometry = lastGeometry;
     if (geometry) {
@@ -259,66 +199,56 @@ function drawQrGuide(now) {
     }
   }
   overlayContext.restore();
-  drawDebugHud(now);
+
 }
 
 function updateStatus(now) {
-  if (!animationEnabled) return setStatus("off", translate("off"), `off:${language}`);
-  if (!tracker.isQrVisible(now)) return setStatus("searching", translate("search"), `search:${language}`);
-  if (!activeCharacter) return setStatus("searching", translate("loadingCharacter"), `loading:${language}`);
-  // Sin tinta dentro de la silueta: el dibujo impreso no está donde el personaje dice.
-  if (textureSampler.ready && lastInkRatio < 0.03) {
-    return setStatus("searching", translate("sheetMismatch"), `mismatch:${language}`);
+  if (!animationEnabled) return setStatus("off",translate("off"));
+  if (!tracker.isQrVisible(now)) return setStatus("searching",translate("search"));
+  if (!activeCharacter) return setStatus("searching",translate(retryAt > now ? "unknownCharacter" : "loadingCharacter"));
+  if (!lastGeometry || lastGeometry.mode === "held") {
+    const {markerCount}=tracker.getDiagnostics();
+    return setStatus("searching",translate("markers")+" ("+markerCount+"/4)");
   }
-  if (!lastGeometry) {
-    const { markerCount } = tracker.getDiagnostics();
-    return setStatus("searching", `${translate("markers")} (${markerCount}/4)`, `markers:${language}:${markerCount}`);
-  }
-  if (textureBusy) return setStatus("searching", translate("reading"), `reading:${language}`);
-  if (!textureSampler.ready) return setStatus("searching", translate("reading"), `reading:${language}`);
-  setStatus("ready", translate("ready"), `ready:${language}`);
+  const hint = { "sheet-mismatch":"sheetMismatch", "low-light":"lowLight",
+    "unstable-capture":"steady", "character-out-of-frame":"markers" }[lastReason];
+  if (hint) return setStatus("searching",translate(hint));
+  if (!firstTextureCaptured) return setStatus("searching",translate("reading"));
+  setStatus("ready",activeCharacter.name);
 }
 
 function captureTexture(now) {
-  // La geometría debe salir del MISMO frame que se muestrea, no de una detección de hace 90 ms.
-  if (!activeCharacter) return;
-  tracker.sync(now);
-  // La cadencia se respeta pase lo que pase: si esto se marcara sólo tras una captura exitosa,
-  // un intento fallido dejaría la condición del ciclo en verdadero y tracker.sync() correría
-  // en cada frame, con una detección completa de jsQR por frame.
-  lastTextureCapture = now;
-  const geometry = tracker.getCharacterGeometry(now, activeCharacter.frame);
-  lastGeometry = geometry;
+  if (!activeCharacter || tracker.characterId !== activeCharacter.id) return;
+  const geometry=tracker.getCaptureGeometry(now,activeCharacter.frame);
   if (!geometry) return;
-  textureBusy = true;
-  try {
-    const result = textureSampler.capture(video, geometry);
-    if (!result.ok) return;
-    captureCount += 1;
-    lastInkRatio = result.inkRatio;
-    lastColoured = result.colouredPixels;
-    window.__COLOREA_DEBUG__ = {
-      version: APP_VERSION,
-      textureReady: true,
-      geometryMode: result.mode,
-      markerCount: result.markerCount,
-      qrSanityErrorPage: result.error,
-      motionPage: geometry.motion,
-      colouredPixels: result.colouredPixels,
-      darkPixels: result.darkPixels,
-      visiblePixels: result.visiblePixels,
-      paperColour: result.paperColour,
-      textureDataUrl: textureSampler.getDebugDataUrl(),
-    };
-    if (debugImage) debugImage.src = window.__COLOREA_DEBUG__.textureDataUrl;
-    if (!firstTextureCaptured) {
-      firstTextureCaptured = true;
-      animator.greet(now);
-    } else if (result.colouredPixels > 0) {
-      showToast(translate("updated"));
-    }
-  } finally {
-    textureBusy = false;
+  lastTextureCapture=now;
+  const result=textureSampler.capture(video,geometry);
+  lastReason=result.reason || "";
+  if (!result.ok) {
+    if (lastReason === "unstable-capture") lastTextureCapture -= CAPTURE.textureRefreshMs - 145;
+    return;
+  }
+  captureCount++;
+  lastInkRatio=result.inkRatio;
+  lastColoured=result.colouredPixels;
+  if (debugEnabled) {
+    const textureDataUrl=textureSampler.getDebugDataUrl();
+    window.__COLOREA_DEBUG__={version:APP_VERSION,characterId:activeCharacter.id,textureReady:true,
+      geometryMode:result.mode,markerCount:result.markerCount,qrSanityErrorPage:result.error,
+      motionPage:geometry.motion,colouredPixels:lastColoured,darkPixels:result.darkPixels,
+      visiblePixels:result.visiblePixels,paperColour:result.paperColour,captureCount,textureDataUrl};
+    debugImage.src=textureDataUrl;
+    debugImage.hidden=false;
+  }
+  if (!firstTextureCaptured) {
+    firstTextureCaptured=true;
+    factSince=now;
+    $("keepDrawing").hidden=false;
+    animator.greet(now);
+    lastNotice=now;
+  } else if (result.changed && now-lastNotice>6500) {
+    showToast(translate("updated"));
+    lastNotice=now;
   }
 }
 
@@ -343,165 +273,225 @@ function drawDebugHud(now) {
   overlayContext.restore();
 }
 
-/**
- * Pose del DIBUJO en pantalla, no del QR. El personaje animado tiene que ocupar el lugar
- * exacto del dibujo impreso: es ese dibujo cobrando vida ahí mismo.
- */
-function framePose() {
-  if (!lastGeometry) return null;
-  const points = lastGeometry.corners.map(([x, y]) => videoToStage(x, y));
-  const center = points.reduce((sum, p) => [sum[0] + p[0] / 4, sum[1] + p[1] / 4], [0, 0]);
-  const top = Math.hypot(points[1][0] - points[0][0], points[1][1] - points[0][1]);
-  const bottom = Math.hypot(points[2][0] - points[3][0], points[2][1] - points[3][1]);
-  const left = Math.hypot(points[3][0] - points[0][0], points[3][1] - points[0][1]);
-  const right = Math.hypot(points[2][0] - points[1][0], points[2][1] - points[1][1]);
-  return {
-    points,
-    center,
-    width: (top + bottom) / 2,
-    height: (left + right) / 2,
-    angle: Math.atan2(points[1][1] - points[0][1], points[1][0] - points[0][0]),
-  };
-}
-
-/**
- * Aclara el dibujo impreso para que el animado destaque, sin borrarlo.
- *
- * Va con la transformación del MARCO del personaje —igual que el bicho— porque el velo sigue a
- * su silueta, no a la hoja.
- */
-function paperPatch(context, pose) {
-  if (!activeCharacter) return;
-  const [tw, th] = activeCharacter.frame.texture;
-  context.save();
-  context.translate(pose.center[0], pose.center[1]);
-  context.rotate(pose.angle);
-  context.scale(pose.width / tw, pose.height / th);
-  context.translate(-tw / 2, -th / 2);
-  drawPaperPatch(context, activeCharacter, textureSampler.paperColour);
-  context.restore();
-}
-
 function render(now) {
-  clearCanvas(arCanvas, arContext);
-  const viewport = stage.getBoundingClientRect();
-  const pose = framePose();
-
-  // EL PERSONAJE depende de todo esto: de la animación, de tener colores capturados y de una
-  // pose fresca. Si falta algo, no se dibuja.
-  if (animationEnabled && textureSampler.ready && pose) {
-    // Se desvanece con la edad de la pose: si envejece, mejor que no esté a que esté corrido.
+  const projection = animationEnabled && activeCharacter && lastGeometry && firstTextureCaptured
+    && projectPlane(plane,lastGeometry.transform,screen);
+  if (projection) {
+    arCanvas.style.transform = "matrix3d(" + projection.join(",") + ")";
+    arCanvas.style.opacity = String(tracker.poseFreshness(now));
+    arCanvas.hidden = false;
+    arContext.clearRect(0,0,plane.width,plane.height);
     arContext.save();
-    arContext.globalAlpha = tracker.poseFreshness(now);
-    // El agujero primero: el bicho salió DE ahí, así que va encima.
-    paperPatch(arContext, pose);
-    animator.render(arContext, textureSampler.getParts(), pose, viewport, now);
+    arContext.translate(plane.left,plane.top);
+    drawPaperPatch(arContext,activeCharacter,textureSampler.paperColour);
     arContext.restore();
-  }
-
-  // LA TARJETA no depende de nada de eso, y ése era el error: `render` se salía antes con
-  // `if (!pose) return`. Es texto en pantalla, no está pegada a la hoja. Si el QR se pierde un
-  // segundo —una sombra, un parpadeo, mover el teléfono— el dato que el niño está leyendo NO
-  // tiene por qué desaparecerle en la cara.
-  //
-  // Se va por tres razones, y las tres son decisiones de alguien:
-  //   - el niño toca la ✕
-  //   - aparece OTRO QR: es otro bicho y sus datos son otros (lo maneja syncCharacter)
-  //   - todavía no hay personaje
-  if (activeCharacter) {
-    factZones = drawFactCard(arContext, activeCharacter,
-      { index: factIndex, since: now - factSince, hidden: factHidden }, viewport);
+    plane.pose.anchored = anchored;
+    animator.render(arContext,textureSampler.getParts(),plane.pose,plane,now);
   } else {
-    factZones = null;
+    arCanvas.hidden = true;
+    if (animator.ambient.nodes) animator.stop();
+  }
+  // La ficha es independiente del movimiento de las piezas. Redibujar la capa sólo
+  // al cambiar la guía, el estado de la tarjeta o durante el fundido de entrada.
+  const key = [animationEnabled, tracker.lastDetection, tracker.isQrVisible(now),
+    activeCharacter?.id, firstTextureCaptured, factIndex, factSince, factHidden, language].join("|");
+  if (!debugEnabled && now-factSince > 430 && key===overlayKey) return;
+  overlayKey = key;
+  overlayContext.clearRect(0,0,viewport.width,viewport.height);
+  if (animationEnabled) drawQrGuide(now);
+  // La ficha permanece estable aunque la hoja salga del encuadre.
+  factZones=activeCharacter && animationEnabled && firstTextureCaptured ?
+    drawFactCard(overlayContext, activeCharacter, {index:factIndex,since:now-factSince,hidden:factHidden},viewport) : null;
+  drawDebugHud(now);
+}
+
+function forgetDrawing() {
+  overlayKey="";
+  animator.stop();
+  lastGeometry = factZones = null;
+  $("keepDrawing").hidden=true;
+  factHidden=true;
+  factIndex=0;
+  arCanvas.hidden = true;
+  lastTextureCapture = -Infinity;
+  firstTextureCaptured = false;
+  lastReason = "";
+  captureCount = lastColoured = lastInkRatio = 0;
+  if (debugImage) {
+    debugImage.hidden = true;
+    debugImage.removeAttribute("src");
+    delete window.__COLOREA_DEBUG__;
   }
 }
 
-async function syncCharacter() {
-  // El QR saltó: es OTRA hoja. Se suelta el personaje y se espera a leer el QR nuevo.
-  //
-  // Sin esto, las 4 marcas —que son idénticas en las 50 hojas— daban pose al instante mientras
-  // el QR viejo se sostenía 1,2 s, y el personaje anterior se dibujaba sobre la hoja nueva. Eso
-  // era el saurópodo que aparecía "por defecto": el Arackar de la hoja de antes.
-  if (tracker.sheetChanged) {
-    tracker.sheetChanged = false;
-    if (tracker.characterId !== activeCharacter?.id) {
-      activeCharacter = null;
-      factZones = null;
-      firstTextureCaptured = false;
-      lastTextureCapture = Number.NEGATIVE_INFINITY;
-    }
+function clearCharacter() {
+  loadingToken++;
+  activeCharacter=loadingCharacter=null;
+  previousQR=-Infinity;
+  forgetDrawing();
+}
+
+async function syncCharacter(now) {
+  const id=tracker.characterId;
+  if (!id || !tracker.isQrVisible(now)) return;
+  // Al retirar la hoja queda disponible la última toma. Cuando el QR reaparece
+  // después de una pausa, puede ser otra copia de la misma especie.
+  const changed=tracker.sheetChanged || tracker.lastQrSeen-previousQR>CAPTURE.qrHoldMs;
+  tracker.sheetChanged=false;
+  if (changed && id===activeCharacter?.id) {
+    textureSampler.resetCapture();
+    forgetDrawing();
   }
-  const id = tracker.characterId;
-  if (!id || id === activeCharacter?.id || id === loadingCharacter) return;
-  loadingCharacter = id;
+  previousQR=tracker.lastQrSeen;
+  if (id===activeCharacter?.id || id===loadingCharacter) return;
+  if (id===syncCharacter.failed && now<retryAt) {
+    if (activeCharacter || loadingCharacter) clearCharacter();
+    return;
+  }
+  clearCharacter();
+  previousQR=tracker.lastQrSeen;
+  const token=loadingToken;
+  loadingCharacter=id;
+  retryAt=0;
   try {
-    const character = await loadCharacter(id);
-    activeCharacter = character;
+    const character=await loadCharacter(id);
+    if (!running || token!==loadingToken || tracker.characterId!==id) return;
     textureSampler.load(character);
     animator.setCharacter(character);
-    firstTextureCaptured = false;
-    factIndex = 0;
-    factSince = performance.now();
-    // primera vez de esta especie: se muestra. Después, lo que el niño haya decidido.
-      factHidden = yaVista.has(id);
-    yaVista.add(id);
-    lastTextureCapture = Number.NEGATIVE_INFINITY;
-    showToast(character.name);
+    plane=planeFor(character.frame.texture);
+    arCanvas.width=plane.width;
+    arCanvas.height=plane.height;
+    activeCharacter=character;
+    factIndex=0;
+    factHidden=true;
+    lastTextureCapture=-Infinity;
+    syncCharacter.failed=null;
   } catch (error) {
+    if (token!==loadingToken) return;
     console.warn(error);
-    setStatus("searching", `${translate("unknownCharacter")} (${id})`, `unknown:${id}`);
+    syncCharacter.failed=id;
+    retryAt=performance.now()+3500;
   } finally {
-    loadingCharacter = null;
+    if (token===loadingToken) loadingCharacter=null;
   }
+}
+
+// El visor sólo analiza fotogramas de video nuevos. La animación sigue su propio reloj.
+function frameArrived() {
+  if (!running || document.hidden) return;
+  frameSerial++;
+  videoRequest=video.requestVideoFrameCallback(frameArrived);
+}
+function schedule() {
+  cancelAnimationFrame(animationFrame);
+  if (videoRequest!=null) video.cancelVideoFrameCallback?.(videoRequest);
+  videoRequest=null;
+  if (!running || document.hidden) return;
+  lastFrameAt=performance.now();
+  lastProcessed=-1;
+  if (video.requestVideoFrameCallback) frameArrived();
+  animationFrame=requestAnimationFrame(loop);
 }
 
 function loop(now) {
-  requestAnimationFrame(loop);
-  if (!running) return;
-  tracker.update(now);
-  syncCharacter();
-  lastGeometry = activeCharacter ? tracker.getCharacterGeometry(now, activeCharacter.frame) : null;
-  if (activeCharacter && tracker.isQrVisible(now) && now - lastTextureCapture >= CAPTURE.textureRefreshMs) captureTexture(now);
-  render(now);
-  drawQrGuide(now);
-  updateStatus(now);
+  if (!running || document.hidden) return;
+  try {
+    const key=video.requestVideoFrameCallback ? frameSerial : video.currentTime;
+    if (video.readyState>=2 && key!==lastProcessed) {
+      lastProcessed=key;
+      lastFrameAt=now;
+      if (animationEnabled) {
+        tracker.update(now);
+        syncCharacter(now);
+        if (now-lastTextureCapture>=CAPTURE.textureRefreshMs) captureTexture(now);
+      }
+    }
+    if(now-lastFrameAt>7000) return stopCamera("ended");
+    lastGeometry=activeCharacter && tracker.characterId===activeCharacter.id ?
+      tracker.getCharacterGeometry(now,activeCharacter.frame) : null;
+    render(now);
+    updateStatus(now);
+    animationFrame=requestAnimationFrame(loop);
+  } catch(error) {
+    console.error(error);
+    stopCamera("genericError");
+  }
+}
+
+function releaseTracks(source) {
+  for(const track of source?.getTracks() ?? []) track.stop();
+}
+function stopCamera(reason="") {
+  ++session;
+  running=starting=false;
+  clearTimeout(startupTimeout);
+  schedule();
+  releaseTracks(stream);
+  stream=null;
+  // Descartar la captura anterior y los lienzos temporales de lectura al salir.
+  textureSampler = new TextureSampler();
+  arCanvas.width = arCanvas.height = 1;
+  video.pause();
+  video.srcObject=null;
+  tracker.reset();
+  clearCharacter();
+  animator.audioContext?.suspend().catch(()=>{});
+  cerrarMenu();
+  closeHelp();
+  $("topbar").hidden=status.hidden=true;
+  gate.hidden=false;
+  failure=reason;
+  gateMessage.textContent=reason ? translate(reason) : "";
+  startButton.textContent=translate("start");
+  $("photoBtn").disabled=$("gateModels").disabled=false;
+  toastElement.classList.remove("show");
+  overlayContext.clearRect(0,0,viewport.width,viewport.height);
 }
 
 async function startCamera() {
-  if (running) return;
-  startButton.disabled = true;
-  startButton.textContent = translate("starting");
-  gateMessage.textContent = "";
+  if (starting) return stopCamera();
+  if (running || readingPhoto || BUILD!==APP_VERSION) return;
+  const epoch=++session;
+  starting=true;
+  failure="";
+  gateMessage.textContent=translate("starting");
+  startButton.textContent=translate("cancel");
+  $("photoBtn").disabled=$("gateModels").disabled=true;
+  startupTimeout=setTimeout(()=>{if(epoch===session) stopCamera("timeout");},30000);
   try {
-    // Sin await: el desbloqueo de audio tiene que ocurrir DENTRO del gesto del usuario, y eso
-    // se cumple con sólo invocarlo acá. Esperarlo no aporta nada y sí puede colgar el arranque:
-    // con un <audio> sin fuente, play() deja la promesa pendiente para siempre y la cámara
-    // nunca se llegaba a pedir.
+    if (!window.isSecureContext) throw new Error("insecure");
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("noCamera");
     animator.unlockAudio();
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error("NO_CAMERA_API");
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+    const acquired=await navigator.mediaDevices.getUserMedia({
+      audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}
     });
-    video.srcObject = stream;
+    if (epoch!==session) return releaseTracks(acquired);
+    stream=acquired;
+    const track=stream.getVideoTracks()[0];
+    if (!track || track.readyState==="ended") throw new Error("noCamera");
+    track.addEventListener("ended",()=>{ if(epoch===session) stopCamera("ended"); },{once:true});
+    video.srcObject=stream;
     await video.play();
-    running = true;
-    gate.classList.add("hidden");
-    resizeCanvases();
+    if (epoch!==session) return;
+    if (document.hidden) return stopCamera("ended");
+    clearTimeout(startupTimeout);
+    starting=false; running=true;
+    gateMessage.textContent="";
+    gate.hidden=true;
+    $("topbar").hidden=status.hidden=false;
+    tracker.reset(); resizeCanvases(); setAnimation(true); schedule();
   } catch (error) {
-    console.error(error);
-    startButton.disabled = false;
-    startButton.textContent = translate("start");
-    if (error?.name === "NotAllowedError" || error?.name === "SecurityError") gateMessage.textContent = translate("denied");
-    else if (error?.name === "NotFoundError" || error?.message === "NO_CAMERA_API") gateMessage.textContent = translate("noCamera");
-    else gateMessage.textContent = translate("genericError");
+    if(epoch!==session) return;
+    const reason={NotAllowedError:"denied",SecurityError:"denied",NotFoundError:"noCamera",
+      NotReadableError:"busy",AbortError:"busy"}[error.name];
+    stopCamera(reason || (["noCamera","insecure"].includes(error.message) ? error.message : "genericError"));
   }
 }
 
 for (const button of document.querySelectorAll("[data-lang]")) {
   button.addEventListener("click", () => {
     language = button.dataset.lang;
-    for (const item of document.querySelectorAll("[data-lang]")) item.setAttribute("aria-pressed", item === button ? "true" : "false");
+    for (const item of document.querySelectorAll("[data-lang]")) item.setAttribute("aria-pressed", item.dataset.lang === language ? "true" : "false");
     applyLanguage();
   });
 }
@@ -512,8 +502,8 @@ for (const button of document.querySelectorAll("[data-lang]")) {
  * porque es impredecible. La tarjeta mide 55-63 mm; el mínimo recomendado son 9.
  */
 stage.addEventListener("pointerdown", (event) => {
-  if (!running || !factZones) return;
-  if (event.target.closest(".controls, .gate, .topbar, .modal, .menu")) return;
+  if (!running || !factZones || !menu.hidden || !animationEnabled) return;
+  if (event.target.closest(".controls, .gate, .topbar, .modal, .menu, .status")) return;
   const rect = stage.getBoundingClientRect();
   const px = event.clientX - rect.left;
   const py = event.clientY - rect.top;
@@ -551,18 +541,88 @@ menu.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON" && e.t
 $("templateBtn").addEventListener("click", () => window.open(`plantillas.html?v=${APP_VERSION}`, "_blank", "noopener"));
 $("gateTemplate").addEventListener("click", () => window.open(`plantillas.html?v=${APP_VERSION}`, "_blank", "noopener"));
 $("helpBtn").addEventListener("click", () => { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); });
-$("closeModal").addEventListener("click", () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); });
-modal.addEventListener("click", (event) => { if (event.target === modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); } });
-toggle.addEventListener("click", () => setAnimation(!animationEnabled, true));
-startButton.addEventListener("click", startCamera);
-window.addEventListener("resize", resizeCanvases);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && running && video.paused) video.play().catch(() => {}); });
-window.addEventListener("error", (event) => { fatal.textContent = `Error de la aplicación: ${event.message}`; fatal.style.display = "grid"; });
-
+function closeHelp() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+}
+$("closeModal").addEventListener("click",closeHelp);
+modal.addEventListener("click",event=>{if(event.target===modal) closeHelp();});
+toggle.addEventListener("click",()=>{setAnimation(!animationEnabled,true);tracker.reset();});
+$("stopBtn").onclick=()=>stopCamera();
+$("newDrawing").onclick=()=>{
+  if (!running) return;
+  clearCharacter();
+  tracker.reset();
+  textureSampler=new TextureSampler();
+  setAnimation(true);
+  updateStatus(performance.now());
+};
+$("keepDrawing").onclick=()=>{
+  if (!running || !activeCharacter || !firstTextureCaptured || !textureSampler.ready) return;
+  const character=activeCharacter, take=textureSampler;
+  // Retener sólo la silueta y sus partes para el visor, sin la toma de la cámara.
+  take.frameCanvas.width=take.frameCanvas.height=1;
+  stopCamera();
+  gallery.openCapture(character,take);
+};
+const photoInput=$("photoInput");
+$("photoBtn").onclick=()=>photoInput.click();
+photoInput.addEventListener("change",async()=>{
+  const file=photoInput.files?.[0];
+  photoInput.value="";
+  if (!file || readingPhoto || starting || running || BUILD!==APP_VERSION) return;
+  readingPhoto=true;
+  failure="";
+  startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=true;
+  gateMessage.textContent=translate("photoReading");
+  try {
+    const {character,sampler}=await scanPhoto(file);
+    gateMessage.textContent="";
+    gallery.openCapture(character,sampler);
+  } catch (error) {
+    failure=["photoMissingQR","photoMarkers","photoLighting","photoInvalid"].includes(error.message) ?
+      error.message : "photoInvalid";
+    gateMessage.textContent=translate(failure);
+  } finally {
+    readingPhoto=false;
+    startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=false;
+  }
+});
+$("anchorBtn").onclick=()=>{
+  anchored=!anchored;
+  $("anchorBtn").setAttribute("aria-pressed",String(anchored));
+  $("anchorBtn").textContent=translate(anchored ? "roam":"anchor");
+  if (firstTextureCaptured) animator.startedAt=performance.now();
+};
+startButton.addEventListener("click",startCamera);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarMenu();closeHelp();}});
+window.addEventListener("resize",resizeCanvases);
+video.addEventListener("resize",resizeCanvases);
+window.addEventListener("pagehide",()=>{if(starting || running) stopCamera();});
+document.addEventListener("visibilitychange",()=>{
+  if(!running) return;
+  tracker.reset();
+  arCanvas.hidden=true;
+  animator.stop();
+  if (document.hidden) {
+    video.pause();
+    animator.audioContext?.suspend().catch(()=>{});
+  } else {
+    const epoch=session;
+    if (stream?.getVideoTracks()[0]?.readyState!=="live") return stopCamera("ended");
+    video.play().catch(()=>{if(epoch===session) stopCamera("ended");});
+    animator.audioContext?.resume().catch(()=>{});
+    lastTextureCapture=-Infinity;
+  }
+  schedule();
+});
 $("gateLogo").src = BRAND.logo;
 $("barLogo").src = BRAND.logo;
 renderCharacterList();
 setAnimation(true);
 applyLanguage();
 resizeCanvases();
-requestAnimationFrame(loop);
+arCanvas.hidden=true;
+if(debugImage) debugImage.hidden=true;
+const previewId = new URLSearchParams(location.search).get("model");
+if (previewId) gallery.open(previewId);

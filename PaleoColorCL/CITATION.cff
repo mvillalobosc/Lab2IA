@@ -7,8 +7,8 @@ authors:
     given-names: "A. A."
   - family-names: "Villalobos Cid"
     given-names: "Manuel José"
-version: "100"
-date-released: "2026-10-20"
+version: "101"
+date-released: "2026-12-26"
 license: MIT
 keywords:
   - augmented reality

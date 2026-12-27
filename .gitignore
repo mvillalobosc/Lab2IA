@@ -56,8 +56,10 @@ OncoGRDCL_code/Resultados_R/modelos/estrato_*.rds
 OncoGRDCL_code/Resultados_R/modelos/*.tmp
 OncoGRDCL_code/salida_prueba/
 
-# PaleoColorCL: tools/reempacar_proyecto.py deja el zip en la carpeta padre del proyecto
-/ColoreaEnRA_v*.zip
+# PaleoColorCL: tools/reempacar_proyecto.py y tools/portatil.py dejan el zip y el HTML
+# portátil en la carpeta padre del proyecto
+/PaleoColorCL_v*.zip
+/PaleoColorCL_v*.html
 
 # Papelucho: corpus descomprimido, intermedios y modelo udpipe. El corpus se
 # versiona solo cifrado (data/raw/corpus.7z); el tarball sin cifrar no se sube.

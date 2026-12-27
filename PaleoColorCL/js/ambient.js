@@ -1,4 +1,4 @@
-import { BRAND } from "./credits.js?v=100";
+import { BRAND } from "./credits.js?v=101";
 
 /**
  * Ambiente por hábitat, sintetizado. Cero bytes de audio, igual que las voces.
@@ -58,7 +58,7 @@ export class AmbientBox {
     const ctx = this.context;
     const now = ctx.currentTime;
     try {
-      if (ctx.state === "suspended") ctx.resume();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
       const source = ctx.createBufferSource();
       source.buffer = this.#noiseBuffer(4);
       source.loop = true;

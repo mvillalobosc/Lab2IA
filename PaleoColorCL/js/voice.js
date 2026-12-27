@@ -161,7 +161,7 @@ export class VoiceBox {
     if (!this.context) return false;
     if (this.config?.type === "rugido" || this.config?.type === "gruñido") {
       try {
-        if (this.context.state === "suspended") this.context.resume();
+        if (this.context.state === "suspended") this.context.resume().catch(() => {});
         return this.#synth();
       } catch (error) {
         console.warn("No se pudo sintetizar la voz del personaje.", error);
@@ -170,7 +170,7 @@ export class VoiceBox {
     }
     if (!this.available) return false;
     try {
-      if (this.context.state === "suspended") this.context.resume();
+      if (this.context.state === "suspended") this.context.resume().catch(() => {});
       this.stop();
       const source = this.context.createBufferSource();
       source.buffer = this.clips[this.index % this.clips.length];
