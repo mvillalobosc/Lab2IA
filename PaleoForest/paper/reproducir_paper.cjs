@@ -96,7 +96,8 @@ function analyse(key, opts = {}) {
   const perTree = bipartitions(trees[0], Object.fromEntries(taxa.map((x, i) => [x, i]))).length;
   let strict = 0, major = 0; for (const c of counts.values()) { if (c === n) strict++; if (c > n / 2) major++; }
   const mt = nodeSupport(parseNewick(newicks[gm]), trees, taxa);
-  const sup = []; (function rec(nd) { if (!nd.children.length) return; sup.push(nd.support); nd.children.forEach(rec); })(mt);
+  // Soporte de los nodos internos del medoide, sin contar la raíz (cuya frecuencia es trivialmente 1): así el número de nodos coincide con el de biparticiones no triviales.
+  const sup = []; (function rec(nd) { if (!nd.children.length) return; if (nd !== mt) sup.push(nd.support); nd.children.forEach(rec); })(mt);
   const medoidKeys = new Set([...cladeKeys(trees[gm], Object.fromEntries(taxa.map((x, i) => [x, i])))]);
   // ¿todas las biparticiones del consenso estricto están en el medoide? (por construcción sí si freq = n)
   const unordScorer = PFMakeTreeScorer(data.matrix, { ...cfg, ordered: [] });

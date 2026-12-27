@@ -2315,10 +2315,10 @@
    }
   },
   "support": {
-   "nodes": 87,
-   "mean": 87.2,
+   "nodes": 86,
+   "mean": 87,
    "median": 100,
-   "full": 63,
+   "full": 62,
    "below50": 11
   },
   "candidates": 72,
@@ -2388,7 +2388,7 @@
     "ConHyp": 10.492
    }
   ],
-  "seconds": 2.2
+  "seconds": 2.9
  },
  "burkesuchus": {
   "app1": [
@@ -4754,10 +4754,10 @@
    }
   },
   "support": {
-   "nodes": 110,
+   "nodes": 109,
    "mean": 96.1,
    "median": 100,
-   "full": 87,
+   "full": 86,
    "below50": 2
   },
   "candidates": 72,
@@ -4827,7 +4827,7 @@
     "ConHyp": 10.636
    }
   ],
-  "seconds": 2.2
+  "seconds": 2.7
  },
  "chilesaurus": {
   "app1": [
@@ -5856,10 +5856,10 @@
    }
   },
   "support": {
-   "nodes": 61,
+   "nodes": 60,
    "mean": 96.7,
    "median": 100,
-   "full": 56,
+   "full": 55,
    "below50": 0
   },
   "candidates": 72,
@@ -5929,7 +5929,7 @@
     "ConHyp": 8.289
    }
   ],
-  "seconds": 0.4
+  "seconds": 0.5
  },
  "gonkoken": {
   "app1": [
@@ -6346,10 +6346,10 @@
    }
   },
   "support": {
-   "nodes": 76,
+   "nodes": 75,
    "mean": 98.7,
    "median": 100,
-   "full": 73,
+   "full": 72,
    "below50": 0
   },
   "candidates": 22,
@@ -8779,10 +8779,10 @@
    }
   },
   "support": {
-   "nodes": 74,
-   "mean": 89.2,
+   "nodes": 73,
+   "mean": 89.1,
    "median": 100,
-   "full": 48,
+   "full": 47,
    "below50": 5
   },
   "candidates": 72,
@@ -8852,7 +8852,7 @@
     "ConHyp": 10.984
    }
   ],
-  "seconds": 1.6
+  "seconds": 2
  },
  "stegouros-f": {
   "app1": [
@@ -11215,10 +11215,10 @@
    }
   },
   "support": {
-   "nodes": 65,
+   "nodes": 64,
    "mean": 96.4,
    "median": 98,
-   "full": 26,
+   "full": 25,
    "below50": 0
   },
   "candidates": 72,
@@ -11288,7 +11288,7 @@
     "ConHyp": 7.523
    }
   ],
-  "seconds": 0.9
+  "seconds": 1.2
  },
  "chilesaurus-all": {
   "app1": [
@@ -13665,10 +13665,10 @@
    }
   },
   "support": {
-   "nodes": 61,
-   "mean": 86.3,
+   "nodes": 60,
+   "mean": 86.1,
    "median": 99,
-   "full": 29,
+   "full": 28,
    "below50": 4
   },
   "candidates": 72,
@@ -16055,10 +16055,10 @@
    }
   },
   "support": {
-   "nodes": 87,
-   "mean": 87.2,
+   "nodes": 86,
+   "mean": 87,
    "median": 100,
-   "full": 63,
+   "full": 62,
    "below50": 11
   },
   "candidates": 72,
@@ -16658,10 +16658,10 @@
    }
   },
   "support": {
-   "nodes": 61,
+   "nodes": 60,
    "mean": 96.3,
    "median": 100,
-   "full": 56,
+   "full": 55,
    "below50": 0
   },
   "candidates": 32,
