@@ -1,13 +1,13 @@
 /* Vary only the master seed. Node.js 24, no packages. Run: node seeds.cjs R 2
-   Keys G, R, F. Original seeds 1, 1, 17. Extra seeds 2, 3 or 18, 19.
-   With no arguments run all nine searches sequentially. */
+   Keys G, R, F, A. Original seeds 1, 1, 17, 2. Extra seeds 2, 3; 18, 19; or 3, 4 for A.
+   With no arguments run all twelve searches sequentially. */
 'use strict';
 const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
 process.chdir(__dirname);
 global.window=global;
 vm.runInThisContext(fs.readFileSync('js/pipeline.js','utf8'),{filename:'pipeline.js'});
 require('./js/search.js');
-const folders={G:'Gonkoken_nanoi', R:'Stegouros_elengassen', F:'Stegouros_Frauenfelder'};
+const folders={G:'Gonkoken_nanoi', R:'Stegouros_elengassen', F:'Stegouros_Frauenfelder', A:'Atacamatitan_chilensis'};
 async function run(key,seed){
   const base='examples/'+folders[key]+'/';
   const meta=JSON.parse(fs.readFileSync(base+'info.json','utf8'));
@@ -36,6 +36,6 @@ async function run(key,seed){
 }
 async function main(){
   if(process.argv[2]) return run(process.argv[2],Number(process.argv[3]));
-  for(const key of Object.keys(folders))for(let i=0;i<3;i++)await run(key,(key==='F'?17:1)+i);
+  for(const key of Object.keys(folders))for(let i=0;i<3;i++)await run(key,(key==='F'?17:key==='A'?2:1)+i);
 }
 main().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});

@@ -4,15 +4,16 @@
 
 Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. Para estudiar una especie se carga la matriz completa de su grupo. Concatenar las filas de *Gonkoken* y *Stegouros* produciría una comparación sin homología de caracteres establecida. Tampoco se deben comparar directamente los largos de matrices diferentes.
 
-**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a las tres nuevas matrices fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
+**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a las cuatro nuevas matrices fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
 
 | Especie y fuente | Taxones × caracteres | Ordenados | Árboles retenidos | Pasos por árbol | Rangos disponibles |
 |---|---:|---:|---:|---:|---:|
 | *Gonkoken nanoi* · Alarcón-Muñoz et al. (2023) | 77 × 365 | 0 | 6 | 1335 | 77 de 77 · S8 |
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 × 383 | 21 | 100 | 1268 | 71 de 75 · PBDB |
 | *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 × 190 | 0 | 100 | 698 | 58 de 66 · PBDB |
+| *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 × 364 | 0 | 100 | 811 | 0 de 34 |
 
-Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
+Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros* y la de *Atacamatitan* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
 ## Procedencia y comparación con las publicaciones
 
@@ -31,6 +32,12 @@ Soto-Acuña et al. (2021). [Bizarre tail weaponry in a transitional ankylosaur f
 **Riguetti, Apesteguía y Pereda-Suberbiola (2022).** [A new Cretaceous thyreophoran from Patagonia supports a South American lineage of armoured dinosaurs](https://doi.org/10.1038/s41598-022-15535-6). *Scientific Reports* 12, 11621. [Suplemento DOCX](https://pmc-oa-opendata.s3.amazonaws.com/PMC9372066.1/41598_2022_15535_MOESM1_ESM.docx). Se extrajo el bloque de Soto-Acuña de la sección de matrices morfológicas, se unieron los renglones de cada taxón y se preservó el `ccode` de 21 caracteres ordenados con numeración desde cero. Incluye *Jakapil*. Se usó *Marasuchus lilloensis* como grupo externo. La figura 5 del artículo indica 1267 pasos. La figura suplementaria 6 indica 1268, igual que la corrida incluida.
 
 **Frauenfelder et al. (2022).** [New Ankylosaurian Cranial Remains From the Lower Cretaceous (Upper Albian) Toolebuc Formation of Queensland, Australia](https://doi.org/10.3389/feart.2022.803505). *Frontiers in Earth Science* 10, 803505. [Suplemento](https://doi.org/10.3389/feart.2022.803505.s001). Se conservó `Soto.nex` con SAMA P40536 y se convirtió a TNT con pesos iguales y caracteres no ordenados. Se empleó *Lesothosaurus diagnosticus* como grupo externo. El texto del artículo indica 693 pasos y el pie de la figura 8 indica 696. La búsqueda aquí incluida alcanzó 698. La diferencia queda abierta y esta corrida debe tratarse como exploratoria.
+
+### Atacamatitan chilensis
+
+Kellner, Rubilar-Rogers, Vargas y Suárez (2011). [A new titanosaur sauropod from the Atacama Desert, Chile](https://doi.org/10.1590/S0001-37652011000100011). *Anais da Academia Brasileira de Ciências* 83, 211-219. La descripción no incluyó análisis filogenético. Rubilar-Rogers y Gutstein (2012). [Los titanosaurios de Chile y su contexto filogenético y biogeográfico](https://doi.org/10.54830/bmnhn.v61.2012.162). *Boletín del Museo Nacional de Historia Natural, Chile* 61, 55-73. Ese artículo codifica a *Atacamatitan* (SGO.PV.961) y al ejemplar SNGM-1 en la matriz de Curry Rogers (2005) modificada, de 34 taxones y 364 caracteres, y remite la matriz a un apéndice que no acompaña al PDF publicado. La matriz se transcribió del apéndice escaneado (páginas 116 a 122) de la tesis doctoral de Rubilar-Rogers (2008), [Relaciones filogenéticas y biogeográficas de los titanosaurios de Chile](https://repositorio.uchile.cl/handle/2250/192109), Universidad de Chile, con un lector de glifos sobre las páginas rasterizadas y comprobación visual de las filas con estados 2 y 3. *Atacamatitan* tiene 28 caracteres codificados (7,69 %), igual que informa el artículo; SNGM-1 tiene 70, frente a los 72 del texto y los 69 del Cuadro 1 del artículo.
+
+Se usaron pesos iguales, caracteres no ordenados y *Camarasaurus* como grupo externo. El artículo informa 100 árboles de 811 pasos en PAUP (IC 0,48; IR 0,44). La corrida incluida (64 réplicas, semilla 2) alcanzó 811 pasos y el límite de 100 árboles; con 16 réplicas la búsqueda se detuvo en 812. El índice de consistencia calculado sobre la matriz transcrita es 0,485. Las semillas 3 y 4 también alcanzaron 811 pasos con conjuntos de árboles disjuntos. No hay archivo de edades; los rangos se completan en el paso Edades.
 
 Los estados múltiples de los NEXUS se convirtieron a conjuntos TNT entre corchetes. El motor los interpreta como estados posibles y pierde la distinción original entre polimorfismo e incertidumbre. Los signos `?` y `-` se tratan como datos faltantes en estas corridas. En los caracteres ordenados el motor usa intervalos. Para replicaciones formales deben cotejarse las convenciones de codificación y los comandos del programa de referencia.
 

@@ -20,7 +20,8 @@ vm.runInThisContext(read('js/pipeline.js'), {filename:'js/pipeline.js'});
 const files = {
   Arackar:'Arackar_licanantay', Burkesuchus:'Burkesuchus_mallingrandensis',
   Chilesaurus:'Chilesaurus_diegosuarezi', Gonkoken:'Gonkoken_nanoi',
-  Stegouros_R:'Stegouros_elengassen', Stegouros_F:'Stegouros_Frauenfelder'
+  Stegouros_R:'Stegouros_elengassen', Stegouros_F:'Stegouros_Frauenfelder',
+  Atacamatitan:'Atacamatitan_chilensis'
 };
 const scores = [], rankings = [], assignments = [], summaries = [], medoids = [], nwk = [], sets = [];
 const sum = a => a.reduce((s,x) => s+x,0);

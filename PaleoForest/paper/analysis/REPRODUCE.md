@@ -1,6 +1,6 @@
 # Reproducing the PaleoForest tree-set analyses
 
-These scripts use the JavaScript functions from PaleoForest 2.1. Tested with Node.js 24.24.0 on Linux. The JavaScript scripts use no npm packages. Analyses run locally. Use a trusted copy of the source. Run the following commands from the analysis/ directory containing this document. Work in an extracted copy. Commands replace generated outputs. The nine search runs are already provided in replicates/.
+These scripts use the JavaScript functions from PaleoForest 2.1. Tested with Node.js 24.24.0 on Linux. The JavaScript scripts use no npm packages. Analyses run locally. Use a trusted copy of the source. Run the following commands from the analysis/ directory containing this document. Work in an extracted copy. Commands replace generated outputs. The twelve search runs are already provided in replicates/.
 
 ```sh
 node reproduce.cjs . results
@@ -19,7 +19,7 @@ The Python scripts were tested with Python 3.12.16, NumPy 2.3.5 and Matplotlib 3
 - The native treatment uses ordered characters exactly as declared in the zero-based TNT block. The shifted treatment subtracts one from each index marked as ordered, leaving other settings unchanged. This is a sensitivity analysis. It would be invalid to shift an entire zero-based block that explicitly includes character 0.
 - The Arackar preset reads the separate ordered-character list in `data/arackar/dataset.js`. The first ten entries are one index higher than their counterparts in the TNT file, and the other fourteen are unchanged. The script checks this difference. Arackar tree 97 is excluded because it has a polytomy and its clade set equals the intersection of the fully resolved trees.
 - The Chilesaurus `matrix.tnt` contains an eight-tree `tread` block in addition to the separate 100-tree file. The script compares canonical split sets and checks that the embedded trees are exactly the eight file minima under the native treatment. A minimum is always conditional on the input set and scoring configuration.
-- The six input matrices yield nine analyses. Arackar uses all 96 resolved trees and Arackar_native retains the 67 native minima. Chilesaurus_8 contains the native minima, Chilesaurus_16 contains the shifted minima, also identical to the unordered minima, and Chilesaurus_100 contains the full file. Stegouros_R and Stegouros_F refer to the Riguetti and Frauenfelder matrices. Burkesuchus and Gonkoken use all supplied trees.
+- The seven input matrices yield ten analyses. Arackar uses all 96 resolved trees and Arackar_native retains the 67 native minima. Chilesaurus_8 contains the native minima, Chilesaurus_16 contains the shifted minima, also identical to the unordered minima, and Chilesaurus_100 contains the full file. Stegouros_R and Stegouros_F refer to the Riguetti and Frauenfelder matrices. Burkesuchus, Gonkoken and Atacamatitan use all supplied trees. The Atacamatitan matrix was transcribed from the scanned appendix of Rubilar-Rogers (2008); see METODOS.md.
 - Normalised Robinson–Foulds distances use the symmetric difference of non-trivial unrooted splits divided by the sum of both split counts, equal to 2(n−3) for the binary trees analysed here. PaleoForest rounds individual distances to two decimals. The off-diagonal mean counts each unordered pair once.
 - For clade frequencies the root itself is excluded. All trees in a given set are rooted on the same single terminal. Counting the ingroup clade gives n−2 nonroot internal clades per binary tree. The ingroup clade does not enter the unrooted RF calculation. Strict consensus requires every tree and majority rule requires more than half. Frequencies are calculated across the entire analysed set, even for cluster representatives.
 
@@ -38,10 +38,10 @@ The calls and candidate order match `runPipelineAsync` in `js/app.js` with every
 | File | Contents |
 | --- | --- |
 | inputs.csv | SHA-256 digests of the source and data files read by reproduce.cjs |
-| scores.csv | 502 trees with native, shifted, unordered and, where applicable, Arackar preset lengths and flags for each file minimum |
-| summary.csv | Nine tree sets, clade counts, RF and PCA summaries, candidate counts, winning methods and medoid IDs. A vertical bar separates clusters |
-| partitions.csv | 558 ranked runs. Labels follow the subset order in assignments.csv. The flags distinguish a tied winning score from agreement in membership up to relabelling |
-| assignments.csv | 593 tree records across the nine sets, including cluster, medoid status and mean distances including or excluding the zero self-distance |
+| scores.csv | 602 trees with native, shifted, unordered and, where applicable, Arackar preset lengths and flags for each file minimum |
+| summary.csv | Ten tree sets, clade counts, RF and PCA summaries, candidate counts, winning methods and medoid IDs. A vertical bar separates clusters |
+| partitions.csv | 630 ranked runs. Labels follow the subset order in assignments.csv. The flags distinguish a tied winning score from agreement in membership up to relabelling |
+| assignments.csv | 693 tree records across the ten sets, including cluster, medoid status and mean distances including or excluding the zero self-distance |
 | medoids.csv | One record per representative role, including ties. Frequencies are proportions. The last column gives the one-based line in medoids.nwk |
 | medoids.nwk | 41 trees including repeated roles. Internal labels give clade frequency in percent to one decimal, with the root unlabelled |
 | ranking_sensitivity.csv | Post hoc comparison after excluding DBSCAN, restricting realised group counts to the tested parameter range, or both. Scaling is recomputed within each pool |
@@ -50,14 +50,14 @@ The calls and candidate order match `runPipelineAsync` in `js/app.js` with every
 | characters.csv, sankoff.csv | Input dimensions and ordered indices, independent scoring table from check.py. The project column uses the Arackar preset there and the native configuration elsewhere |
 | checks.csv, sums.csv, ties.csv | Independent clade counts, mean distances, integer sums in hundredths and unrounded half-RF units, and minimisers with each precision |
 | rarefaction.csv, clades.csv, subsets.csv | Selected Chilesaurus trees, clade counts and exact distributions by subset size. Read subset counts as integers because some exceed spreadsheet precision |
-| seeds.csv, overlap.csv | Nine searches and within-matrix comparisons for all pairs of seeds, using unrounded RF. IDs in these files follow each replicate file |
+| seeds.csv, overlap.csv | Twelve searches and within-matrix comparisons for all pairs of seeds, using unrounded RF. IDs in these files follow each replicate file |
 | published.csv, focal.csv | Post hoc checks of relationships in the three earlier tree files and three replicated searches. Counts refer to the archived trees. Published baselines and citations appear in Tables 7 and 8 |
 | comparison2026.csv | Tree-level comparison of the three Burkesuchus clades and the number of edges separating Trigonosaurus and Tapuiasaurus in Arackar, including the two pendant edges |
-| replicates/*.nwk and *.json | Trees and search outcomes for each seed. G = Gonkoken, R = Stegouros (Riguetti), F = Stegouros (Frauenfelder) |
+| replicates/*.nwk and *.json | Trees and search outcomes for each seed. G = Gonkoken, R = Stegouros (Riguetti), F = Stegouros (Frauenfelder), A = Atacamatitan |
 
 ## Import tests and optional repeat searches
 
-Run from the same directory. The first two commands run local parser and file exchange tests. The third command regenerates all nine searches (single thread per search). To repeat just one, for example, use **node seeds.cjs F 17**. After regenerating the runs, execute the commands above again. The tests do not launch Mesquite or TNT.
+Run from the same directory. The first two commands run local parser and file exchange tests. The third command regenerates all twelve searches (single thread per search). To repeat just one, for example, use **node seeds.cjs F 17**. After regenerating the runs, execute the commands above again. The tests do not launch Mesquite or TNT.
 
 ~~~sh
 node tests/imports.cjs
@@ -65,6 +65,6 @@ node tests/mesquite.cjs
 node seeds.cjs
 ~~~
 
-Search parameters are read from each example's info.json. The stored seeds are G1, R1 and F17. For those seeds the script checks equality of topology sets with the stored examples, ignoring rotation and order. Each run checks the number of distinct topologies and the lengths of retained trees. The search archive is limited to 100 trees. No claim of search completeness is intended.
+Search parameters are read from each example's info.json. The stored seeds are G1, R1, F17 and A2. For those seeds the script checks equality of topology sets with the stored examples, ignoring rotation and order. Each run checks the number of distinct topologies and the lengths of retained trees. The search archive is limited to 100 trees. No claim of search completeness is intended.
 
 The accompanying review archive includes the computational modules that these commands call. It omits the browser interface. The full application is preserved separately in the author package. For a source and data crosswalk see Tables 1, 2, 7 and 8, the data availability statement and the original attributions in the example files. The two journal source supplements for Burkesuchus can be identified by DOI 10.1038/s41598-021-93994-z (supplementary information and supplementary data). The file 41598_2021_93994_MOESM2_ESM.txt has the same SHA-256 as examples/Burkesuchus_mallingrandensis/matrix.tnt in inputs.csv.

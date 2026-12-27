@@ -1,4 +1,4 @@
-"""Independent checks for the six fixed PaleoForest 2.1 examples.
+"""Independent checks for the seven fixed PaleoForest 2.1 examples.
 Run python check.py after node reproduce.cjs . results. Python 3.10+ and NumPy.
 The parsers here deliberately target only the syntax of the supplied matrices and trees.
 """
@@ -16,7 +16,8 @@ OUT = BASE/'results'
 OUT.mkdir(exist_ok=True)
 PATHS = dict(Arackar='Arackar_licanantay',Burkesuchus='Burkesuchus_mallingrandensis',
              Chilesaurus='Chilesaurus_diegosuarezi',Gonkoken='Gonkoken_nanoi',
-             Stegouros_R='Stegouros_elengassen',Stegouros_F='Stegouros_Frauenfelder')
+             Stegouros_R='Stegouros_elengassen',Stegouros_F='Stegouros_Frauenfelder',
+             Atacamatitan='Atacamatitan_chilensis')
 def save(name,cols,rows):
     with (OUT/name).open('w',newline='',encoding='utf-8') as f:
         w=csv.writer(f,lineterminator='\n')
@@ -190,7 +191,7 @@ def rarefaction(trees,subsets):
     save('subsets.csv','scenario m strict subsets total proportion',distribution_rows)
     save('clades.csv','tips taxa count_all strict_all strict_native strict_shift',supports)
 def seedchecks(key,folder,rows,ordered,original):
-    code={'Stegouros_R':'R','Stegouros_F':'F','Gonkoken':'G'}[key]
+    code={'Stegouros_R':'R','Stegouros_F':'F','Gonkoken':'G','Atacamatitan':'A'}[key]
     baseline=set(map(clusters,original))
     blocks=[]
     for path in sorted((BASE/'replicates').glob(code+'*.json')):
@@ -249,13 +250,13 @@ if __name__=='__main__':
             if memberships:
                 assert list(map(lambda r:int(r[1]),mat))==ids,(name,ids,mat[:1])
                 distchecks(name,trees,ids,[int(x[2]) for x in mat],mat)
-        if key in ('Stegouros_R','Stegouros_F','Gonkoken'):seedchecks(key,folder,rows,ordered,trees)
+        if key in ('Stegouros_R','Stegouros_F','Gonkoken','Atacamatitan'):seedchecks(key,folder,rows,ordered,trees)
     native=read('scores.csv')
-    assert len(native)==len(scoring)==502
+    assert len(native)==len(scoring)==602
     for j,(key,i,project,a,b,c) in zip(native,scoring):
         assert j[:5]==[key,str(i),str(a),str(b),str(c)]
         if key=='Arackar':assert int(j[5])==project
-    assert len(memberships)==593 and len(runs)==9
+    assert len(memberships)==693 and len(runs)==12
     save('sankoff.csv' ,'dataset tree project native shift unordered',scoring)
     save('characters.csv','dataset taxa characters unknown gaps sets ordered_native ordered_shift ordered_project',chars)
     save('seeds.csv','dataset seed steps trees capped shared_with_original strict majority mean_RF_unrounded medoid_full_RF_in_seed_file',runs)

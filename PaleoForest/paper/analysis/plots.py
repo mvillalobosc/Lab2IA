@@ -65,10 +65,11 @@ for j,(m,color) in enumerate([(8,teal),(16,red)]):
 fig.text(.019,.308,'Proportion of subsets',rotation=90,ha='center',va='center')
 export(fig,'fig3')
 runs=load('seeds.csv');pairs=load('overlap.csv')
+purple='#5B4A8A'
 fig=plt.figure(figsize=(6.5,5.15))
-for j,(key,name,color) in enumerate([('Gonkoken','Gonkoken',ink),('Stegouros_R','Stegouros (R)',teal),('Stegouros_F','Stegouros (F)',red)]):
-    left=.115+.299*j
-    ax=fig.add_axes([left,.535,.244,.323])
+for j,(key,name,color) in enumerate([('Gonkoken','Gonkoken',ink),('Stegouros_R','Stegouros (R)',teal),('Stegouros_F','Stegouros (F)',red),('Atacamatitan','Atacamatitan',purple)]):
+    left=.095+.228*j
+    ax=fig.add_axes([left,.535,.186,.323])
     data=[r for r in runs if r['dataset']==key]
     pv=[r for r in pairs if r['dataset']==key]
     idx={int(r['seed']):k for k,r in enumerate(data)}
@@ -87,18 +88,18 @@ for j,(key,name,color) in enumerate([('Gonkoken','Gonkoken',ink),('Stegouros_R',
     for side in ax.spines:ax.spines[side].set_visible(False)
     ax.tick_params(length=0,labelsize=9,pad=2);ax.set_xlabel('Seed',labelpad=2)
     if not j:ax.set_ylabel('Seed',labelpad=2)
-    ax=fig.add_axes([left,.095,.244,.267])
+    ax=fig.add_axes([left,.095,.186,.267])
     cats=['Within runs','Medoids']
     for x,vals,mark in [(0,[float(r['mean_RF_unrounded']) for r in data],'o'),(1,[float(r['RF_medoid']) for r in pv],'D')]:
         ax.scatter(np.array([x-.115,x,x+.115]),vals,s=25,marker=mark,color=color,zorder=4)
     ax.set_axisbelow(True);ax.grid(axis='y',color=grid,lw=.7)
-    ax.set_ylim(-.035,.61);ax.set_xlim(-.45,1.45);ax.set_yticks([0,.2,.4,.6])
+    ax.set_ylim(-.035,.81);ax.set_xlim(-.45,1.45);ax.set_yticks([0,.2,.4,.6,.8])
     ax.set_xticks([0,1],cats);ax.tick_params(labelsize=8.2,length=2)
     if not j:ax.set_ylabel('Normalised RF',labelpad=4)
     else:ax.set_yticklabels([])
 fig.text(.014,.946,'A',weight='bold',size=12)
-fig.text(.14,.462,'Dark cells   Shared strict clades',weight='bold',color=teal,fontsize=9)
-fig.text(.58,.462,'Light cells   Identical trees',weight='bold',color=grey,fontsize=9)
+fig.text(.12,.462,'Dark cells   Shared strict clades',weight='bold',color=teal,fontsize=9)
+fig.text(.56,.462,'Light cells   Identical trees',weight='bold',color=grey,fontsize=9)
 fig.text(.014,.404,'B',weight='bold',size=12)
-fig.text(.115,.404,'Within-run mean distance and between-run medoid distance',fontsize=9.5,weight='bold')
+fig.text(.095,.404,'Within-run mean distance and between-run medoid distance',fontsize=9.5,weight='bold')
 export(fig,'fig4')

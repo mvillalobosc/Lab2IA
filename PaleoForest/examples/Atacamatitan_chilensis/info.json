@@ -1,0 +1,480 @@
+{
+  "species": "Atacamatitan chilensis",
+  "nTrees": 100,
+  "nTaxa": 34,
+  "nAges": 0,
+  "matrixCredit": "Rubilar-Rogers (2008), Curry Rogers (2005) matrix modified; published in Rubilar-Rogers and Gutstein (2012)",
+  "doi": "10.54830/bmnhn.v61.2012.162",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Camarasaurus",
+  "cfg": {
+    "mode": "SPR",
+    "replicates": 64,
+    "seed": 2,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 34,
+  "nChar": 364,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 811,
+  "scores": [
+    811
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 844,
+      "final": 814,
+      "best": 814,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 851,
+      "final": 819,
+      "best": 814,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 841,
+      "final": 812,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 853,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 847,
+      "final": 815,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 5,
+      "wagner": 838,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 838,
+      "final": 820,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 7,
+      "wagner": 833,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 8,
+      "wagner": 836,
+      "final": 814,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 9,
+      "wagner": 831,
+      "final": 816,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 10,
+      "wagner": 843,
+      "final": 819,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 11,
+      "wagner": 845,
+      "final": 814,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 12,
+      "wagner": 846,
+      "final": 813,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 13,
+      "wagner": 838,
+      "final": 814,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 14,
+      "wagner": 841,
+      "final": 813,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 15,
+      "wagner": 861,
+      "final": 819,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 16,
+      "wagner": 839,
+      "final": 814,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 17,
+      "wagner": 852,
+      "final": 818,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 18,
+      "wagner": 867,
+      "final": 825,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 19,
+      "wagner": 850,
+      "final": 819,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 20,
+      "wagner": 836,
+      "final": 819,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 21,
+      "wagner": 851,
+      "final": 813,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 22,
+      "wagner": 832,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 23,
+      "wagner": 845,
+      "final": 823,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 24,
+      "wagner": 841,
+      "final": 818,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 25,
+      "wagner": 846,
+      "final": 818,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 26,
+      "wagner": 841,
+      "final": 821,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 27,
+      "wagner": 842,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 28,
+      "wagner": 847,
+      "final": 816,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 29,
+      "wagner": 843,
+      "final": 814,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 30,
+      "wagner": 855,
+      "final": 817,
+      "best": 812,
+      "archive": 2
+    },
+    {
+      "rep": 31,
+      "wagner": 850,
+      "final": 812,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 32,
+      "wagner": 846,
+      "final": 814,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 33,
+      "wagner": 859,
+      "final": 814,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 34,
+      "wagner": 862,
+      "final": 818,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 35,
+      "wagner": 845,
+      "final": 815,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 36,
+      "wagner": 858,
+      "final": 815,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 37,
+      "wagner": 840,
+      "final": 816,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 38,
+      "wagner": 849,
+      "final": 815,
+      "best": 812,
+      "archive": 3
+    },
+    {
+      "rep": 39,
+      "wagner": 859,
+      "final": 812,
+      "best": 812,
+      "archive": 4
+    },
+    {
+      "rep": 40,
+      "wagner": 846,
+      "final": 819,
+      "best": 812,
+      "archive": 4
+    },
+    {
+      "rep": 41,
+      "wagner": 844,
+      "final": 816,
+      "best": 812,
+      "archive": 4
+    },
+    {
+      "rep": 42,
+      "wagner": 860,
+      "final": 817,
+      "best": 812,
+      "archive": 4
+    },
+    {
+      "rep": 43,
+      "wagner": 847,
+      "final": 811,
+      "best": 811,
+      "archive": 2
+    },
+    {
+      "rep": 44,
+      "wagner": 836,
+      "final": 817,
+      "best": 811,
+      "archive": 2
+    },
+    {
+      "rep": 45,
+      "wagner": 834,
+      "final": 821,
+      "best": 811,
+      "archive": 2
+    },
+    {
+      "rep": 46,
+      "wagner": 866,
+      "final": 811,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 47,
+      "wagner": 844,
+      "final": 818,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 48,
+      "wagner": 839,
+      "final": 819,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 49,
+      "wagner": 856,
+      "final": 813,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 50,
+      "wagner": 850,
+      "final": 812,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 51,
+      "wagner": 843,
+      "final": 813,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 52,
+      "wagner": 860,
+      "final": 819,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 53,
+      "wagner": 830,
+      "final": 818,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 54,
+      "wagner": 838,
+      "final": 814,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 55,
+      "wagner": 839,
+      "final": 817,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 56,
+      "wagner": 846,
+      "final": 814,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 57,
+      "wagner": 841,
+      "final": 814,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 58,
+      "wagner": 862,
+      "final": 818,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 59,
+      "wagner": 835,
+      "final": 814,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 60,
+      "wagner": 842,
+      "final": 818,
+      "best": 811,
+      "archive": 3
+    },
+    {
+      "rep": 61,
+      "wagner": 859,
+      "final": 811,
+      "best": 811,
+      "archive": 4
+    },
+    {
+      "rep": 62,
+      "wagner": 853,
+      "final": 813,
+      "best": 811,
+      "archive": 4
+    },
+    {
+      "rep": 63,
+      "wagner": 837,
+      "final": 814,
+      "best": 811,
+      "archive": 4
+    }
+  ]
+}

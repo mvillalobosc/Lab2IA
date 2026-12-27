@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta trae los seis conjuntos de datos morfológicos de *Fósiles de Chile* de [PaleoForest](../README.md), una carpeta por matriz publicada. Son los archivos fuente del selector de casos: `tools/build.cjs` los empaqueta en [`../data/cases.js`](../data/README.md) y la aplicación los carga desde ahí, no desde esta carpeta. También se pueden cargar a mano en el módulo 1 (**Abrir matriz**) o en el paso Datos del módulo 2.
+Esta carpeta trae los siete conjuntos de datos morfológicos de *Fósiles de Chile* de [PaleoForest](../README.md), una carpeta por matriz publicada. Son los archivos fuente del selector de casos: `tools/build.cjs` los empaqueta en [`../data/cases.js`](../data/README.md) y la aplicación los carga desde ahí, no desde esta carpeta. También se pueden cargar a mano en el módulo 1 (**Abrir matriz**) o en el paso Datos del módulo 2.
 
 | Carpeta | Fuente de la matriz | Taxones | Caracteres | Ordenados | Árboles | Pasos | Edades |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -14,8 +14,9 @@ Esta carpeta trae los seis conjuntos de datos morfológicos de *Fósiles de Chil
 | `Gonkoken_nanoi/` | Alarcón-Muñoz et al. (2023) | 77 | 365 | 0 | 6 | 1335 | 77 |
 | `Stegouros_elengassen/` | Riguetti et al. (2022) | 75 | 383 | 21 | 100 | 1268 | 71 |
 | `Stegouros_Frauenfelder/` | Frauenfelder et al. (2022) | 66 | 190 | 0 | 100 | 698 | 58 |
+| `Atacamatitan_chilensis/` | Rubilar-Rogers y Gutstein (2012) | 34 | 364 | 0 | 100 | 811 | 0 |
 
-Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken* y de las dos matrices de *Stegouros* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
+Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken*, de las dos matrices de *Stegouros* y de *Atacamatitan* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
 
 ### Archivos de cada carpeta
 
@@ -31,7 +32,7 @@ Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R d
 
 ## English
 
-This folder holds the six *Fossils of Chile* morphological datasets of [PaleoForest](../README.md), one folder per published matrix. They are the source files of the case selector: `tools/build.cjs` packs them into [`../data/cases.js`](../data/README.md) and the application loads them from there, not from this folder. They can also be loaded by hand in module 1 (**Open matrix**) or in the Data step of module 2.
+This folder holds the seven *Fossils of Chile* morphological datasets of [PaleoForest](../README.md), one folder per published matrix. They are the source files of the case selector: `tools/build.cjs` packs them into [`../data/cases.js`](../data/README.md) and the application loads them from there, not from this folder. They can also be loaded by hand in module 1 (**Open matrix**) or in the Data step of module 2.
 
 | Folder | Matrix source | Taxa | Characters | Ordered | Trees | Steps | Ages |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -41,8 +42,9 @@ This folder holds the six *Fossils of Chile* morphological datasets of [PaleoFor
 | `Gonkoken_nanoi/` | Alarcón-Muñoz et al. (2023) | 77 | 365 | 0 | 6 | 1335 | 77 |
 | `Stegouros_elengassen/` | Riguetti et al. (2022) | 75 | 383 | 21 | 100 | 1268 | 71 |
 | `Stegouros_Frauenfelder/` | Frauenfelder et al. (2022) | 66 | 190 | 0 | 100 | 698 | 58 |
+| `Atacamatitan_chilensis/` | Rubilar-Rogers and Gutstein (2012) | 34 | 364 | 0 | 100 | 811 | 0 |
 
-The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken* and of the two *Stegouros* matrices were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
+The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken*, of the two *Stegouros* matrices and of *Atacamatitan* were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
 
 ### Files in each folder
 

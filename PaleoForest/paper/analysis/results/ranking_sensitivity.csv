@@ -35,3 +35,7 @@ Stegouros_F,original,72,K-Means,2,8.692804769349998,true
 Stegouros_F,exclude_dbscan,71,PAM,13,9.0218259432,false
 Stegouros_F,restrict_realized_k,61,K-Means,2,8.579809790578,true
 Stegouros_F,both,60,K-Means,2,7.9952,true
+Atacamatitan,original,72,SOM,3,15.70121856,true
+Atacamatitan,exclude_dbscan,71,SOM,3,15.70121856,true
+Atacamatitan,restrict_realized_k,61,SOM,3,15.209413280000001,true
+Atacamatitan,both,60,SOM,3,15.209413280000001,true
