@@ -1,0 +1,503 @@
+dataset,tree,L_reported,L_ccode_from_one,L_ccode_from_zero,L_unordered,optimal
+Arackar,1,1322,1321,1339,1306,yes
+Arackar,2,1322,1321,1339,1306,yes
+Arackar,3,1322,1321,1340,1306,yes
+Arackar,4,1322,1321,1339,1306,yes
+Arackar,5,1322,1321,1339,1306,yes
+Arackar,6,1322,1321,1340,1306,yes
+Arackar,7,1322,1321,1340,1306,yes
+Arackar,8,1322,1321,1339,1306,yes
+Arackar,9,1322,1321,1339,1306,yes
+Arackar,10,1322,1321,1340,1306,yes
+Arackar,11,1322,1321,1340,1306,yes
+Arackar,12,1322,1321,1339,1306,yes
+Arackar,13,1322,1321,1340,1306,yes
+Arackar,14,1322,1321,1339,1306,yes
+Arackar,15,1322,1321,1339,1306,yes
+Arackar,16,1322,1321,1339,1306,yes
+Arackar,17,1322,1321,1339,1306,yes
+Arackar,18,1322,1321,1339,1306,yes
+Arackar,19,1322,1321,1339,1306,yes
+Arackar,20,1322,1321,1339,1306,yes
+Arackar,21,1322,1321,1339,1306,yes
+Arackar,22,1322,1321,1339,1306,yes
+Arackar,23,1322,1321,1339,1306,yes
+Arackar,24,1322,1321,1339,1306,yes
+Arackar,25,1322,1321,1339,1306,yes
+Arackar,26,1322,1321,1339,1306,yes
+Arackar,27,1322,1321,1339,1306,yes
+Arackar,28,1322,1321,1339,1306,yes
+Arackar,29,1322,1321,1339,1306,yes
+Arackar,30,1322,1321,1339,1306,yes
+Arackar,31,1322,1321,1339,1306,yes
+Arackar,32,1322,1321,1339,1306,yes
+Arackar,33,1322,1321,1339,1306,yes
+Arackar,34,1322,1321,1339,1306,yes
+Arackar,35,1322,1321,1339,1306,yes
+Arackar,36,1322,1321,1339,1306,yes
+Arackar,37,1322,1321,1339,1306,yes
+Arackar,38,1322,1321,1339,1306,yes
+Arackar,39,1322,1321,1339,1306,yes
+Arackar,40,1322,1321,1340,1306,yes
+Arackar,41,1322,1321,1339,1306,yes
+Arackar,42,1322,1321,1339,1306,yes
+Arackar,43,1322,1321,1340,1306,yes
+Arackar,44,1322,1321,1340,1306,yes
+Arackar,45,1322,1321,1339,1306,yes
+Arackar,46,1322,1321,1339,1306,yes
+Arackar,47,1322,1321,1340,1306,yes
+Arackar,48,1322,1321,1339,1306,yes
+Arackar,49,1322,1321,1339,1306,yes
+Arackar,50,1322,1321,1339,1306,yes
+Arackar,51,1322,1321,1340,1306,yes
+Arackar,52,1322,1321,1339,1306,yes
+Arackar,53,1322,1321,1339,1306,yes
+Arackar,54,1322,1321,1340,1306,yes
+Arackar,55,1322,1321,1339,1306,yes
+Arackar,56,1322,1321,1340,1306,yes
+Arackar,57,1322,1321,1340,1306,yes
+Arackar,58,1322,1321,1340,1306,yes
+Arackar,59,1322,1321,1340,1306,yes
+Arackar,60,1322,1321,1339,1306,yes
+Arackar,61,1322,1321,1339,1306,yes
+Arackar,62,1322,1321,1340,1306,yes
+Arackar,63,1322,1321,1340,1306,yes
+Arackar,64,1322,1321,1340,1306,yes
+Arackar,65,1322,1321,1339,1306,yes
+Arackar,66,1322,1321,1339,1306,yes
+Arackar,67,1322,1321,1339,1306,yes
+Arackar,68,1322,1321,1339,1306,yes
+Arackar,69,1322,1321,1339,1306,yes
+Arackar,70,1322,1321,1339,1306,yes
+Arackar,71,1322,1321,1339,1306,yes
+Arackar,72,1322,1321,1340,1306,yes
+Arackar,73,1322,1321,1339,1306,yes
+Arackar,74,1322,1321,1339,1306,yes
+Arackar,75,1322,1321,1340,1306,yes
+Arackar,76,1322,1321,1340,1306,yes
+Arackar,77,1322,1321,1339,1306,yes
+Arackar,78,1322,1321,1340,1306,yes
+Arackar,79,1322,1321,1340,1306,yes
+Arackar,80,1322,1321,1339,1306,yes
+Arackar,81,1322,1321,1340,1306,yes
+Arackar,82,1322,1321,1339,1306,yes
+Arackar,83,1322,1321,1339,1306,yes
+Arackar,84,1322,1321,1340,1306,yes
+Arackar,85,1322,1321,1340,1306,yes
+Arackar,86,1322,1321,1339,1306,yes
+Arackar,87,1322,1321,1339,1306,yes
+Arackar,88,1322,1321,1340,1306,yes
+Arackar,89,1322,1321,1339,1306,yes
+Arackar,90,1322,1321,1339,1306,yes
+Arackar,91,1322,1321,1339,1306,yes
+Arackar,92,1322,1321,1340,1306,yes
+Arackar,93,1322,1321,1339,1306,yes
+Arackar,94,1322,1321,1339,1306,yes
+Arackar,95,1322,1321,1339,1306,yes
+Arackar,96,1322,1321,1339,1306,yes
+Burkesuchus,1,1669,1669,1669,1669,yes
+Burkesuchus,2,1669,1669,1669,1669,yes
+Burkesuchus,3,1669,1669,1669,1669,yes
+Burkesuchus,4,1669,1669,1669,1669,yes
+Burkesuchus,5,1669,1669,1669,1669,yes
+Burkesuchus,6,1669,1669,1669,1669,yes
+Burkesuchus,7,1669,1669,1669,1669,yes
+Burkesuchus,8,1669,1669,1669,1669,yes
+Burkesuchus,9,1669,1669,1669,1669,yes
+Burkesuchus,10,1669,1669,1669,1669,yes
+Burkesuchus,11,1669,1669,1669,1669,yes
+Burkesuchus,12,1669,1669,1669,1669,yes
+Burkesuchus,13,1669,1669,1669,1669,yes
+Burkesuchus,14,1669,1669,1669,1669,yes
+Burkesuchus,15,1669,1669,1669,1669,yes
+Burkesuchus,16,1669,1669,1669,1669,yes
+Burkesuchus,17,1669,1669,1669,1669,yes
+Burkesuchus,18,1669,1669,1669,1669,yes
+Burkesuchus,19,1669,1669,1669,1669,yes
+Burkesuchus,20,1669,1669,1669,1669,yes
+Burkesuchus,21,1669,1669,1669,1669,yes
+Burkesuchus,22,1669,1669,1669,1669,yes
+Burkesuchus,23,1669,1669,1669,1669,yes
+Burkesuchus,24,1669,1669,1669,1669,yes
+Burkesuchus,25,1669,1669,1669,1669,yes
+Burkesuchus,26,1669,1669,1669,1669,yes
+Burkesuchus,27,1669,1669,1669,1669,yes
+Burkesuchus,28,1669,1669,1669,1669,yes
+Burkesuchus,29,1669,1669,1669,1669,yes
+Burkesuchus,30,1669,1669,1669,1669,yes
+Burkesuchus,31,1669,1669,1669,1669,yes
+Burkesuchus,32,1669,1669,1669,1669,yes
+Burkesuchus,33,1669,1669,1669,1669,yes
+Burkesuchus,34,1669,1669,1669,1669,yes
+Burkesuchus,35,1669,1669,1669,1669,yes
+Burkesuchus,36,1669,1669,1669,1669,yes
+Burkesuchus,37,1669,1669,1669,1669,yes
+Burkesuchus,38,1669,1669,1669,1669,yes
+Burkesuchus,39,1669,1669,1669,1669,yes
+Burkesuchus,40,1669,1669,1669,1669,yes
+Burkesuchus,41,1669,1669,1669,1669,yes
+Burkesuchus,42,1669,1669,1669,1669,yes
+Burkesuchus,43,1669,1669,1669,1669,yes
+Burkesuchus,44,1669,1669,1669,1669,yes
+Burkesuchus,45,1669,1669,1669,1669,yes
+Burkesuchus,46,1669,1669,1669,1669,yes
+Burkesuchus,47,1669,1669,1669,1669,yes
+Burkesuchus,48,1669,1669,1669,1669,yes
+Burkesuchus,49,1669,1669,1669,1669,yes
+Burkesuchus,50,1669,1669,1669,1669,yes
+Burkesuchus,51,1669,1669,1669,1669,yes
+Burkesuchus,52,1669,1669,1669,1669,yes
+Burkesuchus,53,1669,1669,1669,1669,yes
+Burkesuchus,54,1669,1669,1669,1669,yes
+Burkesuchus,55,1669,1669,1669,1669,yes
+Burkesuchus,56,1669,1669,1669,1669,yes
+Burkesuchus,57,1669,1669,1669,1669,yes
+Burkesuchus,58,1669,1669,1669,1669,yes
+Burkesuchus,59,1669,1669,1669,1669,yes
+Burkesuchus,60,1669,1669,1669,1669,yes
+Burkesuchus,61,1669,1669,1669,1669,yes
+Burkesuchus,62,1669,1669,1669,1669,yes
+Burkesuchus,63,1669,1669,1669,1669,yes
+Burkesuchus,64,1669,1669,1669,1669,yes
+Burkesuchus,65,1669,1669,1669,1669,yes
+Burkesuchus,66,1669,1669,1669,1669,yes
+Burkesuchus,67,1669,1669,1669,1669,yes
+Burkesuchus,68,1669,1669,1669,1669,yes
+Burkesuchus,69,1669,1669,1669,1669,yes
+Burkesuchus,70,1669,1669,1669,1669,yes
+Burkesuchus,71,1669,1669,1669,1669,yes
+Burkesuchus,72,1669,1669,1669,1669,yes
+Burkesuchus,73,1669,1669,1669,1669,yes
+Burkesuchus,74,1669,1669,1669,1669,yes
+Burkesuchus,75,1669,1669,1669,1669,yes
+Burkesuchus,76,1669,1669,1669,1669,yes
+Burkesuchus,77,1669,1669,1669,1669,yes
+Burkesuchus,78,1669,1669,1669,1669,yes
+Burkesuchus,79,1669,1669,1669,1669,yes
+Burkesuchus,80,1669,1669,1669,1669,yes
+Burkesuchus,81,1669,1669,1669,1669,yes
+Burkesuchus,82,1669,1669,1669,1669,yes
+Burkesuchus,83,1669,1669,1669,1669,yes
+Burkesuchus,84,1669,1669,1669,1669,yes
+Burkesuchus,85,1669,1669,1669,1669,yes
+Burkesuchus,86,1669,1669,1669,1669,yes
+Burkesuchus,87,1669,1669,1669,1669,yes
+Burkesuchus,88,1669,1669,1669,1669,yes
+Burkesuchus,89,1669,1669,1669,1669,yes
+Burkesuchus,90,1669,1669,1669,1669,yes
+Burkesuchus,91,1669,1669,1669,1669,yes
+Burkesuchus,92,1669,1669,1669,1669,yes
+Burkesuchus,93,1669,1669,1669,1669,yes
+Burkesuchus,94,1669,1669,1669,1669,yes
+Burkesuchus,95,1669,1669,1669,1669,yes
+Burkesuchus,96,1669,1669,1669,1669,yes
+Burkesuchus,97,1669,1669,1669,1669,yes
+Burkesuchus,98,1669,1669,1669,1669,yes
+Burkesuchus,99,1669,1669,1669,1669,yes
+Burkesuchus,100,1669,1669,1669,1669,yes
+Chilesaurus,1,1233,1233,1256,1231,no
+Chilesaurus,2,1233,1233,1256,1231,no
+Chilesaurus,3,1233,1233,1256,1231,no
+Chilesaurus,4,1233,1233,1256,1231,no
+Chilesaurus,5,1233,1233,1257,1231,no
+Chilesaurus,6,1233,1233,1257,1231,no
+Chilesaurus,7,1233,1233,1257,1231,no
+Chilesaurus,8,1233,1233,1257,1231,no
+Chilesaurus,9,1232,1232,1257,1230,yes
+Chilesaurus,10,1233,1233,1257,1231,no
+Chilesaurus,11,1233,1233,1257,1231,no
+Chilesaurus,12,1232,1232,1257,1230,yes
+Chilesaurus,13,1233,1233,1257,1231,no
+Chilesaurus,14,1232,1232,1257,1230,yes
+Chilesaurus,15,1233,1233,1257,1231,no
+Chilesaurus,16,1233,1233,1257,1231,no
+Chilesaurus,17,1233,1233,1257,1231,no
+Chilesaurus,18,1232,1232,1257,1230,yes
+Chilesaurus,19,1232,1232,1257,1230,yes
+Chilesaurus,20,1232,1232,1257,1230,yes
+Chilesaurus,21,1233,1233,1257,1231,no
+Chilesaurus,22,1233,1233,1257,1231,no
+Chilesaurus,23,1232,1232,1257,1230,yes
+Chilesaurus,24,1232,1232,1257,1230,yes
+Chilesaurus,25,1233,1233,1257,1231,no
+Chilesaurus,26,1233,1233,1257,1231,no
+Chilesaurus,27,1232,1232,1257,1230,yes
+Chilesaurus,28,1232,1232,1257,1230,yes
+Chilesaurus,29,1233,1233,1257,1231,no
+Chilesaurus,30,1233,1233,1257,1231,no
+Chilesaurus,31,1233,1233,1257,1231,no
+Chilesaurus,32,1232,1232,1257,1230,yes
+Chilesaurus,33,1232,1232,1257,1230,yes
+Chilesaurus,34,1232,1232,1257,1230,yes
+Chilesaurus,35,1233,1233,1257,1231,no
+Chilesaurus,36,1232,1232,1257,1230,yes
+Chilesaurus,37,1233,1233,1257,1231,no
+Chilesaurus,38,1232,1232,1257,1230,yes
+Chilesaurus,39,1233,1233,1257,1231,no
+Chilesaurus,40,1232,1232,1257,1230,yes
+Chilesaurus,41,1235,1235,1258,1233,no
+Chilesaurus,42,1233,1233,1256,1231,no
+Chilesaurus,43,1233,1233,1256,1231,no
+Chilesaurus,44,1233,1233,1256,1231,no
+Chilesaurus,45,1233,1233,1256,1231,no
+Chilesaurus,46,1237,1237,1260,1235,no
+Chilesaurus,47,1237,1237,1260,1235,no
+Chilesaurus,48,1237,1237,1260,1235,no
+Chilesaurus,49,1237,1237,1260,1235,no
+Chilesaurus,50,1233,1233,1258,1231,no
+Chilesaurus,51,1233,1233,1258,1231,no
+Chilesaurus,52,1233,1233,1258,1231,no
+Chilesaurus,53,1234,1234,1258,1232,no
+Chilesaurus,54,1234,1234,1258,1232,no
+Chilesaurus,55,1233,1233,1258,1231,no
+Chilesaurus,56,1234,1234,1258,1232,no
+Chilesaurus,57,1234,1234,1258,1232,no
+Chilesaurus,58,1234,1234,1258,1232,no
+Chilesaurus,59,1234,1234,1258,1232,no
+Chilesaurus,60,1234,1234,1258,1232,no
+Chilesaurus,61,1234,1234,1258,1232,no
+Chilesaurus,62,1234,1234,1258,1232,no
+Chilesaurus,63,1234,1234,1258,1232,no
+Chilesaurus,64,1234,1234,1258,1232,no
+Chilesaurus,65,1234,1234,1258,1232,no
+Chilesaurus,66,1234,1234,1258,1232,no
+Chilesaurus,67,1234,1234,1258,1232,no
+Chilesaurus,68,1234,1234,1258,1232,no
+Chilesaurus,69,1234,1234,1258,1232,no
+Chilesaurus,70,1234,1234,1258,1232,no
+Chilesaurus,71,1234,1234,1258,1232,no
+Chilesaurus,72,1234,1234,1258,1232,no
+Chilesaurus,73,1234,1234,1258,1232,no
+Chilesaurus,74,1234,1234,1258,1232,no
+Chilesaurus,75,1234,1234,1258,1232,no
+Chilesaurus,76,1235,1235,1258,1233,no
+Chilesaurus,77,1234,1234,1258,1232,no
+Chilesaurus,78,1235,1235,1258,1233,no
+Chilesaurus,79,1234,1234,1258,1232,no
+Chilesaurus,80,1235,1235,1258,1233,no
+Chilesaurus,81,1235,1235,1258,1233,no
+Chilesaurus,82,1238,1238,1259,1236,no
+Chilesaurus,83,1237,1237,1259,1235,no
+Chilesaurus,84,1238,1238,1259,1236,no
+Chilesaurus,85,1238,1238,1259,1236,no
+Chilesaurus,86,1238,1238,1259,1236,no
+Chilesaurus,87,1238,1238,1259,1236,no
+Chilesaurus,88,1236,1236,1259,1234,no
+Chilesaurus,89,1237,1237,1259,1235,no
+Chilesaurus,90,1237,1237,1259,1235,no
+Chilesaurus,91,1235,1235,1259,1233,no
+Chilesaurus,92,1237,1237,1259,1235,no
+Chilesaurus,93,1237,1237,1259,1235,no
+Chilesaurus,94,1237,1237,1259,1235,no
+Chilesaurus,95,1238,1238,1259,1236,no
+Chilesaurus,96,1238,1238,1259,1236,no
+Chilesaurus,97,1236,1236,1259,1234,no
+Chilesaurus,98,1238,1238,1259,1236,no
+Chilesaurus,99,1238,1238,1259,1236,no
+Chilesaurus,100,1238,1238,1259,1236,no
+Gonkoken,1,1335,1335,1335,1335,yes
+Gonkoken,2,1335,1335,1335,1335,yes
+Gonkoken,3,1335,1335,1335,1335,yes
+Gonkoken,4,1335,1335,1335,1335,yes
+Gonkoken,5,1335,1335,1335,1335,yes
+Gonkoken,6,1335,1335,1335,1335,yes
+Stegouros (Riguetti et al. 2022 matrix),1,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),2,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),3,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),4,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),5,1268,1260,1268,1255,yes
+Stegouros (Riguetti et al. 2022 matrix),6,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),7,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),8,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),9,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),10,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),11,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),12,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),13,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),14,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),15,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),16,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),17,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),18,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),19,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),20,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),21,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),22,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),23,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),24,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),25,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),26,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),27,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),28,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),29,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),30,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),31,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),32,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),33,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),34,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),35,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),36,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),37,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),38,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),39,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),40,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),41,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),42,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),43,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),44,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),45,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),46,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),47,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),48,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),49,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),50,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),51,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),52,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),53,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),54,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),55,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),56,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),57,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),58,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),59,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),60,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),61,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),62,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),63,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),64,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),65,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),66,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),67,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),68,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),69,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),70,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),71,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),72,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),73,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),74,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),75,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),76,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),77,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),78,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),79,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),80,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),81,1268,1262,1268,1257,yes
+Stegouros (Riguetti et al. 2022 matrix),82,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),83,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),84,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),85,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),86,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),87,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),88,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),89,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),90,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),91,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),92,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),93,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),94,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),95,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),96,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),97,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),98,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),99,1268,1261,1268,1256,yes
+Stegouros (Riguetti et al. 2022 matrix),100,1268,1261,1268,1256,yes
+Stegouros (Frauenfelder et al. 2022 matrix),1,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),2,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),3,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),4,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),5,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),6,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),7,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),8,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),9,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),10,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),11,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),12,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),13,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),14,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),15,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),16,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),17,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),18,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),19,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),20,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),21,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),22,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),23,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),24,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),25,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),26,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),27,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),28,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),29,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),30,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),31,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),32,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),33,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),34,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),35,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),36,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),37,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),38,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),39,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),40,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),41,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),42,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),43,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),44,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),45,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),46,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),47,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),48,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),49,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),50,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),51,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),52,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),53,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),54,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),55,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),56,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),57,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),58,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),59,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),60,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),61,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),62,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),63,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),64,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),65,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),66,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),67,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),68,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),69,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),70,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),71,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),72,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),73,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),74,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),75,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),76,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),77,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),78,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),79,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),80,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),81,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),82,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),83,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),84,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),85,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),86,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),87,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),88,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),89,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),90,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),91,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),92,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),93,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),94,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),95,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),96,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),97,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),98,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),99,698,698,698,698,yes
+Stegouros (Frauenfelder et al. 2022 matrix),100,698,698,698,698,yes
