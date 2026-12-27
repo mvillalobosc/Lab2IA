@@ -1,4 +1,4 @@
-"""Post hoc checks of published focal relationships in the nine saved searches.
+"""Post hoc checks of published focal relationships in the twelve saved searches.
 Run from analysis/ using Python 3.10 or later. No additional packages needed.
 Input Newicks are the supplied unlabelled binary trees without branch lengths.
 """
@@ -88,9 +88,27 @@ def frauenfelder(nodes):
             'Stegouros_Antarctopelta_pair_reduced':{ST,A} in reduced,
             'Antarctopelta_SAMA_pair_reduced':{A,S} in reduced}
 
+
+AT = 'Atacamatitan_chilensis'
+SN = 'SNGM1'
+CORE = {SN,'Malawisaurus','Nemegtosaurus','Rapetosaurus'}
+
+def atacamatitan(nodes):
+    # Rubilar-Rogers and Gutstein (2012) describe polytomies for both Chilean
+    # specimens. Record the immediate sister group of Atacamatitan in each
+    # binary tree: the smallest clade containing it, minus the taxon itself.
+    sister = min((c for c in nodes if AT in c and len(c) > 1), key=len) - {AT}
+    pair = min((c for c in nodes if {AT,SN} <= c), key=len)
+    return {'sister_is_core_four':sister == CORE,
+            'sister_is_core_plus_Aegyptosaurus':sister == CORE|{'Aegyptosaurus'},
+            'sister_contains_SNGM1':SN in sister,
+            'sister_has_at_most_five_taxa':len(sister) <= 5,
+            'Atacamatitan_SNGM1_clade_at_most_seven_taxa':len(pair) <= 7,
+            'sister_has_at_least_twenty_taxa':len(sister) >= 20}
+
 def main():
     rows = []
-    for k, seeds, test in [('G',[1,2,3],gonkoken),('R',[1,2,3],riguetti),('F',[17,18,19],frauenfelder)]:
+    for k, seeds, test in [('G',[1,2,3],gonkoken),('R',[1,2,3],riguetti),('F',[17,18,19],frauenfelder),('A',[2,3,4],atacamatitan)]:
         sample = None
         for seed in seeds:
             p = REPLICATES / f'{k}{seed}.nwk'
