@@ -48,11 +48,11 @@
       ],
       tour: [
         ["Nueve pasos, un pipeline", "La barra superior es tu mapa. Cada pestaña es una etapa del método; avanza con los botones inferiores o con las flechas del teclado."],
-        ["Los datos ya están cargados", "El ejemplo Arackar licanantay está listo. Aquí también puedes cargar tus propios árboles TNT, la matriz de caracteres y, si las tienes, edades fósiles."],
+        ["Elegir datos", "Elige una especie o carga árboles propios. Puedes añadir la matriz y las edades fósiles."],
         ["Edades: PaleoDB o a mano", "Si a un taxón le falta el rango fósil, se consulta la Paleobiology Database con un clic. Lo que quede ambiguo o sin resultado lo escribes tú en la tabla."],
         ["Tú eliges el análisis", "Métodos de agrupamiento y rango de k. El cálculo ocurre en tu navegador: no hay backend que espere resultados."],
         ["Agrupar para decidir", "«Agrupamiento» no es adorno: el hipervolumen elige el par método–k sobre cuatro objetivos, y de esa partición salen los medoides de clúster. Aquí se decide todo lo que viene después."],
-        ["El paisaje, ya explicado", "«Bosque» proyecta la matriz RF en 2D con MDS: cada punto es un árbol completo. Los colores no los inventa el gráfico, vienen del agrupamiento del paso anterior."],
+        ["Bosque de árboles", "Cada punto corresponde a un árbol. Alterna entre PCA y MDS para explorar las mismas agrupaciones."],
         ["¿Perdido? Pregunta", "Cualquier símbolo «?» abre una explicación en lenguaje llano. La tecla G abre el glosario completo cuando lo necesites."]
       ],
       gloss: {
@@ -126,11 +126,11 @@
       ],
       tour: [
         ["Nine steps, one pipeline", "The top bar is your map. Each tab is a stage of the method; move with the buttons below or the keyboard arrows."],
-        ["Data is already loaded", "The Arackar licanantay example is ready. You can also load your own TNT trees, character matrix and, if you have them, fossil ages."],
+        ["Choose data", "Choose a species or upload trees. You can also include a matrix and fossil ages."],
         ["Ages: PaleoDB or by hand", "If a taxon is missing its fossil range, the Paleobiology Database is one click away. Anything ambiguous or not found, you type into the table."],
         ["You choose the analysis", "Clustering methods and the k range. Computation runs in your browser: there is no backend waiting on results."],
         ["Cluster to decide", "“Clustering” is not decoration: the hypervolume picks the method–k pair over four objectives, and that partition yields the cluster medoids. Everything downstream is decided here."],
-        ["The landscape, already explained", "“Forest” projects the RF matrix into 2D with MDS: each point is a whole tree. The colours are not invented by the plot, they come from the previous clustering."],
+        ["Explore the forest", "Each point represents a tree. Switch between PCA and MDS to explore the same clusters."],
         ["Lost? Just ask", "Any “?” symbol opens a plain-language explanation. Press G for the full glossary whenever you need it."]
       ],
       gloss: {
@@ -204,11 +204,11 @@
       ],
       tour: [
         ["Nove passos, um pipeline", "A barra superior é o seu mapa. Cada aba é uma etapa do método; avance com os botões inferiores ou as setas do teclado."],
-        ["Os dados já estão carregados", "O exemplo Arackar licanantay está pronto. Você também pode carregar suas próprias árvores TNT, a matriz de caracteres e, se tiver, idades fósseis."],
+        ["Escolher dados", "Escolha uma espécie ou carregue árvores. Você pode incluir a matriz e as idades fósseis."],
         ["Idades: PaleoDB ou à mão", "Se falta o intervalo fóssil de um táxon, consulta-se a Paleobiology Database com um clique. O que ficar ambíguo ou sem resultado, você digita na tabela."],
         ["Você escolhe a análise", "Métodos de agrupamento e intervalo de k. O cálculo ocorre no seu navegador: não há backend à espera de resultados."],
         ["Agrupar para decidir", "«Agrupamento» não é enfeite: o hipervolume escolhe o par método–k sobre quatro objetivos, e dessa partição saem os medoides de cluster. Aqui se decide tudo o que vem depois."],
-        ["A paisagem, já explicada", "«Floresta» projeta a matriz RF em 2D com MDS: cada ponto é uma árvore inteira. As cores não são invenção do gráfico, vêm do agrupamento do passo anterior."],
+        ["Explorar a floresta", "Cada ponto corresponde a uma árvore. Alterne entre PCA e MDS para explorar os mesmos grupos."],
         ["Perdido? Pergunte", "Qualquer símbolo «?» abre uma explicação em linguagem simples. A tecla G abre o glossário completo quando precisar."]
       ],
       gloss: {
@@ -382,17 +382,8 @@
   /* ======================================================================
    * 4. Estado global
    * ==================================================================== */
-  /* El idioma se comparte con la portada y el módulo 1 por la clave pf_lang. Si el
-     navegador bloquea el almacenamiento, leerlo lanza una excepción y se usa el idioma
-     del navegador, como en las otras dos páginas. */
-  function savedLang() { try { return localStorage.getItem('pf_lang'); } catch (e) { return null; } }
-
-  /* La app carga un único conjunto de ejemplo: Arackar licanantay
-     (data/arackar/dataset.js). Los demás casos de la memoria viven en
-     examples/, una carpeta por especie, y se cargan por el paso «Datos». */
   const S = {
-    lang: (savedLang() || (navigator.language || 'es').slice(0, 2).toLowerCase()),
-    step: 0, data: null, trees: null, D: null, coords: null,
+    lang: PFUI.lang(), step: 0, data: null, trees: null, D: null, coords: null,
     tsType: 'basic', tsVar: 1, clades: null, tmq: '',
     // los siete métodos del pipeline original (Acosta Méndez, 2024)
     methods: { 'PAM': true, 'K-Means': true, 'FANNY': true, 'CLARA': true, 'SOM': true, 'DBSCAN': true, 'MST-kNN': true },
@@ -408,7 +399,6 @@
     pars: null, parsBest: null, notMP: [], deg: null,  // parsimonia
     parsCfg: null, applied: null, consensus: [], keepConsensus: false
   };
-  if (['es', 'en', 'pt'].indexOf(S.lang) < 0) S.lang = 'es';
   const METHOD_KEYS = ['PAM', 'K-Means', 'FANNY', 'CLARA', 'SOM', 'DBSCAN', 'MST-kNN'];
   const NO_K = ['DBSCAN', 'MST-kNN'];   // determinan k por sí mismos
   const GLOSS_OF = { 'PAM': 'pam', 'K-Means': 'kmeans', 'FANNY': 'fanny', 'CLARA': 'clara', 'SOM': 'som', 'DBSCAN': 'dbscan', 'MST-kNN': 'mstknn' };
@@ -420,6 +410,30 @@
    * ==================================================================== */
   const $ = (s, r) => (r || document).querySelector(s);
   const t = k => I18N[S.lang][k];
+  const tr=(...a)=>PFCases.pick(S.lang,...a);
+  const activeCase=()=>PFCases.get(S.data?.exampleKey || S.data?.key);
+  const kLimit=()=>Math.max(2,Math.min(30,(S.trees?.length||3)-1));
+  const setDirty=()=>{S.computed=false;S.applied=null;renderSteps()};
+  const chooseCase=k=>{
+    if(S.data && !confirm(tr('¿Reemplazar los datos y resultados actuales?','Replace current data and results?','Substituir os dados e resultados atuais?')))return;
+    try{
+      const d=PFCases.data(k,S.lang);
+      S.keepConsensus=false;S.handFailed=false;loadDataset(d);go(2);
+    }catch(err){toast(err.message,false)}
+  };
+  function exportRun(){
+    const d=S.data;
+    const summary={
+      format:'PaleoForest.landscape',version:1,
+      name:d.name,taxa:d.taxa,source:activeCase()?.doi||null,inputRun:d.run||d._handoff||null,
+      trees:d.newicks,ages:d.ages,ageSources:S.ageSrc,
+      characterSettings:S.applied||S.parsCfg,matrix:d.matrix,excludedConsensus:S.consensus,
+      analysis:{methods:Object.keys(S.methods).filter(k=>S.trees.length>=3&&S.methods[k]&&(k!=="DBSCAN"||S.trees.length>=5)),k:[S.kmin,S.kmax],projection:S.proj,rfDecimals:2},
+      results:{scores:S.pars,medoid:S.gm+1,clusterMedoids:Object.fromEntries(Object.entries(S.cm).map(([k,v])=>[k,v+1])),groups:S.labels,metrics:S.rows.map(({_labels,...r})=>r)}
+    };
+    download(d.name.replace(/[^a-z0-9_-]+/gi,'_')+'.landscape.json',JSON.stringify(summary),'application/json');
+  }
+
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pretty = n => String(n).replace(/_/g, ' ');
   const gl = id => I18N[S.lang].gloss[id]; // [term, def]
@@ -483,7 +497,7 @@
     raf(() => el.classList.add('on'));
     setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 250); }, 2100);
   }
-  function copy(txt) { navigator.clipboard.writeText(txt).then(() => toast(t('copied'))).catch(() => toast(t('copied'))); }
+  function copy(txt){PFUI.copy(txt,t('copied'),toast)}
   function download(name, content, mime) {
     const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -564,6 +578,11 @@
   /* ======================================================================
    * 6. Pipeline (usa funciones globales de pipeline.js)
    * ==================================================================== */
+  function ageSource(a,tag) {
+    if(/^Paleobiology Database ·/.test(a.source||''))return 'pbdb';
+    if(['env','pbdb','manual','strat'].includes(a.source))return a.source;
+    return tag||'csv';
+  }
   function loadDataset(d, srcTag) {
     /* El conjunto de origen, tal cual llegó. Sin esto, cualquier recarga interna
        tenía que ir a buscar window.PF_DATA —el ejemplo— y borraba lo que el
@@ -571,7 +590,7 @@
     S.source = d; S.sourceTag = srcTag;
     S.data = JSON.parse(JSON.stringify(d));   // copia: las edades se editan en vivo
     S.data.ages = S.data.ages || {};
-    S.isExample = d.key === 'arackar';
+    S.isExample=!!PFCases.get(d.key); S.clades=null; S.hlCluster=null; S.reorder=false;
     S.trees = S.data.newicks.map(parseNewick);
 
     /* Los .tre de TNT traen el consenso pegado al final. No es un árbol más
@@ -592,22 +611,23 @@
       }
     }
 
+    S.kmin=2;S.kmax=Math.min(15,kLimit());
     S.D = S.coords = S.rows = S.best = S.labels = S.gm = S.cm = null;
     S.computed = false; S.curTreeIdx = null; S.pbdb = null;
     S.pars = null; S.parsBest = null; S.notMP = []; S.deg = null;
     S.parsCfg = defaultParsCfg(); S.applied = null;
     S.ageSrc = {};
-    Object.keys(S.data.ages).forEach(k => { S.ageSrc[k] = srcTag || 'csv'; });
-    // Imputación automática: sin edad, el taxón queda fuera del árbol temporal.
-    S.imputed = imputeMissing();
+    Object.keys(S.data.ages).forEach(k => { S.ageSrc[k] = ageSource(S.data.ages[k],srcTag); });
+    // Solo imputar edades cuando se solicite.
+    S.imputed=0;
   }
   function hasAges() { return S.data && S.data.ages && Object.keys(S.data.ages).length > 0; }
 
   /* El pipeline completo (7 métodos × k=2..15) es pesado: con ~100 árboles son
      decenas de segundos de cálculo. Se ejecuta por trozos, cediendo el hilo entre
      cada paso, para que la barra avance de verdad y la pestaña no se congele. */
-  function runPipelineAsync(onStep, done) {
-    const yieldy = fn => new Promise(res => setTimeout(() => res(fn()), 0));
+  function runPipelineAsync(onStep, done, onError) {
+    const yieldy = fn => new Promise(res => setTimeout(res, 0)).then(fn);
     const rows = [];
     let D, E, coords;
     const push = (method, labels) => {
@@ -627,7 +647,7 @@
         // caracteres aditivos (Wagner) segun el dataset; el resto va Fitch
         const pc = S.applied || S.parsCfg || defaultParsCfg();
         S.ordered = pc.ordered || S.data.ordered || [];
-        S.pars = S.trees.map(t => parsimonyScoreEx(t, S.data.matrix, pc));
+        S.pars = S.trees.map(PFMakeTreeScorer(S.data.matrix,{...pc,lang:S.lang}));
         S.deg = S.trees.map(t => maxDegree(t));
         const best = Math.min.apply(null, S.pars);
         S.parsBest = best;
@@ -639,7 +659,7 @@
     tasks.push(['proj', () => {
       coords = S.proj === 'pca' ? pcaRows(D, 2) : { scores: classicalMDS(D, 2), pct: null };
     }]);
-    for (let k = S.kmin; k <= S.kmax; k++) {
+    for (let k = S.kmin; k <= Math.min(S.kmax,S.trees.length-1); k++) {
       const kk = k;
       METHOD_KEYS.forEach(m => {
         if (!S.methods[m] || NO_K.indexOf(m) >= 0) return;
@@ -652,7 +672,7 @@
         }]);
       });
     }
-    if (S.methods['DBSCAN']) tasks.push(['DBSCAN', () => {
+    if (S.trees.length>=5 && S.methods['DBSCAN']) tasks.push(['DBSCAN', () => {
       const lb = dbscan(E, dbscanEps(E, 4), 5);
       rows.push({
         method: 'DBSCAN', k: new Set(lb).size, _labels: lb,
@@ -660,8 +680,9 @@
         Connectivity: connectivity(D, lb), Silhouette: silhouette(D, lb)
       });
     }]);
-    if (S.methods['MST-kNN']) tasks.push(['MST-kNN', () => push('MST-kNN', mstknn(E))]);
+    if (S.trees.length>=3 && S.methods['MST-kNN']) tasks.push(['MST-kNN', () => push('MST-kNN', mstknn(E))]);
     tasks.push(['hv', () => {
+      if(!rows.length)rows.push({method:'—',k:1,_labels:S.trees.map(()=>1),Dunn:0,Connectivity:0,Silhouette:0});
       const hv = hypervolume(rows); rows.forEach((r, i) => r.ConHyp = hv[i]);
     }]);
     tasks.push(['med', () => {
@@ -675,10 +696,11 @@
 
     let i = 0;
     (function next() {
+      if (S.cancelRun) return onError();
       if (i >= tasks.length) return done();
       const [label, fn] = tasks[i];
       onStep(i / tasks.length, label);
-      yieldy(fn).then(() => { i++; next(); });
+      yieldy(fn).then(() => { i++; next(); }).catch(onError);
     })();
   }
 
@@ -695,20 +717,25 @@
   let scrim;
   function computeThen(after) {
     if (S.computing) return;
-    S.computing = true;
+    S.computing = true; S.cancelRun=false;
+    S.computed=false;renderSteps();
     if (!scrim) {
       scrim = document.createElement('div'); scrim.className = 'loadscrim';
       document.body.appendChild(scrim);
     }
-    const stages = [t('c_rf'), t('c_mds'), t('c_clu'), t('c_hv'), t('c_med')];
+    const stages = [t('c_rf'), S.proj.toUpperCase(), t('c_clu'), t('c_hv'), t('c_med')];
     scrim.innerHTML = `<div class="loadcard"><div class="spinner"></div><h4>${esc(t('computing'))}</h4>
       <div class="lbar"><i id="lbar-i"></i></div>
       <div class="lnow mono" id="lbar-now"></div>
       <div class="lsteps">${stages.map((s, i) => `<div class="ls" id="ls-${i}"><span class="mk">${ic(SVGI.check)}</span>${esc(s)}</div>`).join('')}</div></div>`;
-    RAF(() => scrim.classList.add('on'));
+    const stop=document.createElement('button');stop.className='btn ghost';stop.style.marginTop='16px';stop.id='stop-analysis';
+    stop.textContent=tr('Cancelar','Cancel','Cancelar');
+    stop.onclick=()=>{S.cancelRun=true;stop.disabled=true};
+    $('.loadcard',scrim).append(stop);
+    RAF(() => {if(S.computing)scrim.classList.add('on')});
     const bar = $('#lbar-i', scrim), now = $('#lbar-now', scrim);
     // etapa visible según la tarea en curso: progreso real, no animación de adorno
-    const stageOf = label => label === 'rf' ? 0 : label === 'proj' ? 1
+    const stageOf = label => label === 'rf' || label === 'pars' ? 0 : label === 'proj' ? 1
       : label === 'hv' ? 3 : label === 'med' ? 4 : 2;
     runPipelineAsync(
       (frac, label) => {
@@ -718,13 +745,19 @@
         for (let i = 0; i < st; i++) { const e = $('#ls-' + i, scrim); if (e) e.classList.add('done'); }
       },
       () => {
-        bar.style.width = '100%';
+        stop.disabled=true;bar.style.width = '100%';
         for (let i = 0; i < 5; i++) { const e = $('#ls-' + i, scrim); if (e) e.classList.add('done'); }
         setTimeout(() => {
           scrim.classList.remove('on'); S.computing = false;
           toast(t('compute_done'));
           after && after();
-        }, 260);
+        }, 170);
+      },
+      err=>{
+        scrim.classList.remove('on'); S.computing=false;S.computed=false;
+        const msg=err?String(err.message||err):tr('Análisis cancelado','Analysis cancelled','Análise cancelada');
+        go(2);const el=document.createElement('div');el.className='warnbox';el.setAttribute('role','alert');el.textContent=msg;
+        $('.panel .section-top').append(el);
       }
     );
   }
@@ -764,16 +797,15 @@
   }
 
   function setLang(l) {
-    S.lang = l;
-    try { localStorage.setItem('pf_lang', l); } catch (e) {}   // lo leen la portada y el módulo 1
-    document.documentElement.lang = l;
+    S.lang = l;document.documentElement.lang=l;try{localStorage.setItem('pf_lang',l)}catch{}
     endTour(); closeModal(); closePop(); hideTip();  // la guía se relanza ya en el idioma nuevo
     renderChrome(); render();
   }
   // acción explícita del usuario: ejecuta el análisis y luego navega
-  function runThenGo(i) { computeThen(() => { S.step = i; renderSteps(); render(); }); }
+  function runThenGo(i) { computeThen(()=>go(i)); }
 
   function go(i) {
+    if(S.computing)return;
     if (!S.data && i !== 0) { S.step = 0; renderSteps(); render(); toast(I18N[S.lang].none_first); return; }
     // Los pasos de resultados están bloqueados hasta ejecutar el análisis.
     // Antes el clic los auto-ejecutaba: el candado no gateaba nada y disparaba
@@ -801,10 +833,11 @@
   function navBar(mount) {
     const total = I18N[S.lang].steps.length;
     const prev = S.step > 0, next = S.step < total - 1;
+    if(S.step===0||S.step===2)return;
     const wrap = document.createElement('div'); wrap.className = 'navbtns';
     wrap.innerHTML =
       `<button class="navbtn" ${prev ? '' : 'disabled'} id="nb-prev">${ic(SVGI.arrowL)}<span>${esc(t('nav_prev'))}</span></button>
-       <button class="navbtn primary" ${next ? '' : 'disabled'} id="nb-next"><span>${esc(t('nav_next'))}</span>${ic(SVGI.arrowR)}</button>`;
+       <button class="navbtn primary" ${next ? '' : 'disabled'} id="nb-next"><span>${esc(I18N[S.lang].steps[S.step+1]||t('nav_next'))}</span>${ic(SVGI.arrowR)}</button>`;
     mount.appendChild(wrap);
     if (prev) $('#nb-prev', wrap).onclick = () => go(S.step - 1);
     if (next) $('#nb-next', wrap).onclick = () => {
@@ -869,7 +902,26 @@
     const fn = [pHome, pData, pConfig, pDistances, pMethod, pForest, pMedoid, pAges, pTemporality][S.step];
     const el = fn();
     MAIN.appendChild(el);
-    navBar(el);
+    if(S.data){
+      if(S.step>0){
+        const line=document.createElement('div'); line.className='work-belt';
+        const c=activeCase();
+        line.innerHTML=`<b>${esc(S.data.name)}</b> · ${S.trees.length} ${esc(t('st_trees').toLowerCase())} · ${S.data.taxa.length} ${esc(t('st_taxa').toLowerCase())}
+          ${S.data.run?.truncated||S.data._handoff?.truncated?`<span>· ${tr('Muestra limitada','Capped sample','Amostra limitada')}</span>`:''}
+          ${S.parsCfg.implied?'· '+tr('Pesos implícitos','Implied weights','Pesos implícitos')+' k='+S.parsCfg.implied:''}
+          ${S.computed?`<button class="toolbtn" id="pf-record">↓ ${tr('Informe JSON','JSON report','Relatório JSON')}</button>`:''}`;
+        el.prepend(line); if(S.computed)$('#pf-record').onclick=exportRun;
+        if(S.step===6||S.step===8){
+          const input=$('#md-search,#tm-search',el), box=$('#md-viz,#tm-viz',el);
+          if(c&&input&&box){
+            const btn=document.createElement('button');btn.className='toolbtn';btn.textContent=tr('Ubicar ','Locate ','Localizar ')+c.name.split(' ')[0];
+            btn.onclick=()=>{input.value=c.name.split(' ')[0];input.dispatchEvent(new Event('input'));};
+            input.parentElement.before(btn);
+          }
+        }
+      }
+      navBar(el);
+    }
     renderFooter();
   }
 
@@ -887,73 +939,93 @@
       `<p>${esc(L.hand_p.replace('{n}', S.data.nTrees).replace('{l}', S.data.parsRef == null ? '?' : S.data.parsRef))}</p></div></div>`;
   }
 
-  /* Inicio sin conjunto: el hero y los dos botones, nada más. */
-  function pHomeEmpty() {
-    const L = I18N[S.lang];
-    const p = panel(`
-      <div class="section-top">
-        <div class="hero"><div class="hero-forest">${heroForestSVG()}</div><div class="hero-in">
-          <div class="eyebrow" style="color:#8ee6dc">${esc(L.hero_eye)}</div>
-          <h1>${esc(L.hero_h)}</h1>
-          <p class="lead">${esc(L.hero_p)}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:24px">
-            <button class="btn" id="e-ex">${ic(SVGI.arrowR)}${esc(L.hero_run)}</button>
-            <button class="btn ghost" id="e-load">${esc(L.hero_load)}</button>
-          </div>
-        </div></div>
-        ${handBanner()}
+  function uploadHTML(){
+    return `<div class="card pad">
+      <div class="drop" id="drop">${tr('Arrastra aquí tus archivos o selecciónalos abajo.','Drop files here or select them below.','Arraste os arquivos aqui ou selecione abaixo.')}</div>
+      <div class="upload-slot">
+        <label>${t('st_trees')} · TRE / Newick<input type="file" id="f-tre" accept=".tre,.tree,.nwk,.newick"></label>
+        <label>${tr('Matriz','Matrix','Matriz')} · TNT / NEXUS<input type="file" id="f-tnt" accept=".tnt,.txt,.nex,.nexus"></label>
+        <label>${t('st_ages')} · CSV<input type="file" id="f-csv" accept=".csv"></label>
       </div>
-      <div class="card pad" style="margin-top:18px">
-        <div class="empty">
-          <div class="ei">${ic(SVGI.info)}</div>
-          <h4>${esc(L.none_h)}</h4>
-          <p>${esc(L.none_p)}</p>
-        </div>
-      </div>`);
-    $('#e-ex', p).onclick = () => { loadDataset(window.PF_DATA); toast(L.ds_loaded_ex); renderSteps(); render(); };
-    $('#e-load', p).onclick = () => { loadDataset(window.PF_DATA); S.step = 1; renderSteps(); render(); };
-    return p;
+      <p class="worklead" style="font-size:13px">${tr('Para calcular parsimonia, añade la matriz. Si los árboles usan números, la matriz permite recuperar los nombres. El CSV de edades es opcional.','Add a matrix for parsimony scores and to resolve numeric tree labels. Fossil ages are optional.','Inclua a matriz para calcular parcimônia e recuperar nomes numéricos. O CSV de idades é opcional.')}</p>
+      <div class="upload-btns"><button class="btn" id="d-analyze" disabled>${tr('Cargar datos','Load data','Carregar dados')} →</button>
+      <button class="btn ghost" id="d-reset">${tr('Limpiar selección','Clear selection','Limpar seleção')}</button><div id="d-status" role="status"></div></div>
+    </div>`;
   }
-
-  function pHome() {
-    const L = I18N[S.lang];
-    if (!S.data) return pHomeEmpty();
-    const st = [
-      [L.st_trees, S.data.nTrees],
-      [L.st_taxa, S.data.nTaxa],
-      [L.st_ages, Object.keys(S.data.ages || {}).length],
-      [L.st_time, S.computed ? '✓' : '—']
-    ];
-    const p = panel(`
-      <div class="section-top">
-        <div class="hero"><div class="hero-forest">${heroForestSVG()}</div><div class="hero-in">
-          <div class="eyebrow" style="color:#8ee6dc">${esc(L.hero_eye)}</div>
-          <h1>${esc(L.hero_h)}</h1>
-          <p class="lead">${esc(L.hero_p)}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:24px">
-            <button class="btn" id="h-run">${ic(SVGI.arrowR)}${esc(L.hero_run)}</button>
-            <button class="btn ghost" id="h-load">${esc(L.hero_load)}</button>
-          </div>
-        </div></div>
-        ${handBanner()}
-      </div>
-      <div class="statrow" style="margin-bottom:18px">${st.map(([l, v]) => `<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
-      <div class="grid g2">
-        <div class="card pad">
-          <div class="eyebrow">${esc(L.ctx_h)} ${hchip('consensus')}</div>
-          <p style="margin-top:12px;font-size:14.5px;color:var(--ink);line-height:1.65">${esc(L.ctx_p)}</p>
-          <div class="notice" style="margin-top:14px">${ic(SVGI.info)}<div>${esc(L.ctx_p2)}</div></div>
-        </div>
-        <div class="card pad">
-          <div class="eyebrow">${esc(L.how_h)}</div>
-          <div class="flow" style="margin-top:8px">
-            ${L.how.map((h, i) => `<div class="flow-step"><div class="flow-ic">${[flowI(0), flowI(1), flowI(2), flowI(3), flowI(4)][i]}</div><div><h4>${esc(h[0])} ${hchip(['rf', 'sil', 'hv', 'medoid', 'support'][i])}</h4><p>${esc(h[1])}</p></div></div>`).join('')}
-          </div>
-        </div>
-      </div>`);
-    $('#h-run', p).onclick = () => runThenGo(4);
-    $('#h-load', p).onclick = () => go(1);
-    return p;
+  function wireUpload(p){
+    const files={}, status=$('#d-status',p), btn=$('#d-analyze',p);
+    const update=()=>{
+      btn.disabled=!files.tre;
+      status.textContent=Object.values(files).filter(Boolean).map(f=>f.name).join(' · ');
+    };
+    const keys=['tre','tnt','csv'];
+    keys.forEach(k=>$('#f-'+k,p).onchange=e=>{files[k]=e.target.files[0];update()});
+    $('#d-reset',p).onclick=()=>{keys.forEach(k=>{files[k]=null;$('#f-'+k,p).value=''});update()};
+    const drop=$('#drop',p);
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add('hi')};
+    drop.ondragleave=()=>drop.classList.remove('hi');
+    drop.ondrop=e=>{
+      e.preventDefault();drop.classList.remove('hi');
+      const batch={};
+      for(const f of e.dataTransfer.files){
+        const ext=f.name.toLowerCase().split('.').pop();
+        const k=['tre','tree','nwk','newick'].includes(ext)?'tre':['txt','tnt','nex','nexus'].includes(ext)?'tnt':ext==='csv'?'csv':'';
+        if(!k||batch[k]){status.textContent=tr('Formato no reconocido o duplicado','Unknown or duplicate format','Formato desconhecido ou duplicado')+' · '+f.name;return}
+        batch[k]=f;
+      }
+      for(const [k,f] of Object.entries(batch)){
+        files[k]=f;const input=$('#f-'+k,p);input.value='';
+        try{const dl=new DataTransfer();dl.items.add(f);input.files=dl.files}catch{}
+      }
+      update();
+    };
+    btn.onclick=async()=>{
+      const {tre,tnt,csv}=files; if(!tre)return;
+      btn.disabled=true;
+      try{
+        const [nw,tn,ag]=await Promise.all([tre,tnt,csv].map(f=>f?PFImport.text(f):''));
+        if(!p.isConnected)return;
+        const m=tnt?PFExchange.matrix(tn,S.lang):{};
+        const newicks=PFImport.trees(nw,m.taxa||null,S.lang);
+        const taxa=m.taxa||PFImport.taxa(newicks[0]),ages=csv?PFImport.ages(ag,taxa,S.lang):{};
+        if(S.data&&!confirm(tr('¿Reemplazar el conjunto actual?','Replace current data?','Substituir o conjunto atual?')))return;
+        S.handFailed=false;S.keepConsensus=false;
+        loadDataset({...m,key:null,name:tre.name.replace(/\.[^.]+$/,''),taxa,newicks,ages,nTaxa:taxa.length,nTrees:newicks.length});
+        go(2);if(m.warnings?.length)toast(m.warnings.join(" · "));
+      }catch(e){status.textContent=String(e.message||e);status.style.color='#a53920'}
+      finally{btn.disabled=!files.tre}
+    };
+    PFCases.wire(p,S.lang,'forest',chooseCase);
+  }
+  function pHomeEmpty(){
+    const p=panel(`<h1 class="worktitle"><small class="eyebrow">${I18N_HUB[S.lang].m2Kicker}</small>${I18N_HUB[S.lang].m2Name}</h1>
+      <p class="worklead">${tr('Carga un conjunto de árboles o elige uno de los ejemplos de Chile.','Load a set of trees or choose a Chilean example.','Carregue um conjunto de árvores ou escolha um exemplo do Chile.')}</p>
+      ${handBanner()}${uploadHTML()}${PFCases.shelf(S.lang)}`);
+    wireUpload(p);return p;
+  }
+  function cardActive(){
+    const L=I18N[S.lang],d=S.data,c=activeCase();
+    return `<section class="case-current card pad">
+      <div class="case-head">${c?PFCases.img(c.key):''}<div><div class="eyebrow">${esc(L.ds_current)}</div><h2>${esc(d.name)}</h2></div></div>
+      ${handBanner()}
+      <div class="statrow">${[[d.nTaxa,L.st_taxa],[d.matrix?.[d.taxa[0]]?.length??'—',tr('Caracteres','Characters','Caracteres')],[d.nTrees,L.st_trees],[Object.keys(d.ages).length,L.st_ages]].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
+      ${c?`<div class="case-info" style="margin-top:14px">${S.data.key==='handoff'?`<a href="https://doi.org/${c.doi}" target="_blank" rel="noopener">${c.ref} ↗</a>`:PFCases.note(c,S.lang)}</div>`:''}
+      <button class="btn" id="h-cfg">${L.steps[2]} →</button>
+      ${S.computed?`<button class="btn ghost" id="h-forest">${L.steps[5]} →</button>`:''}
+    </section>`;
+  }
+  function wireActive(p){
+    $('#h-cfg',p).onclick=()=>go(2);
+    if($('#h-forest',p))$('#h-forest',p).onclick=()=>go(5);
+  }
+  function pHome(){
+    const L=I18N[S.lang];if(!S.data)return pHomeEmpty();
+    const p=panel(`<h1 class="worktitle">${I18N_HUB[S.lang].m2Name}</h1>
+      <div class="grid g2" style="margin-top:20px">${cardActive()}
+      <div class="card pad"><div class="eyebrow">${L.how_h}</div><div class="flow">
+      ${L.how.map((h,i)=>`<div class="flow-step"><div class="flow-ic">${flowI(i)}</div><div><h4>${esc(h[0])}</h4><p>${esc(h[1])}</p></div></div>`).join('')}</div>
+      <button class="btn ghost" id="h-load">${L.steps[1]} →</button></div></div>${PFCases.shelf(S.lang)}`);
+    wireActive(p);$('#h-load',p).onclick=()=>go(1);PFCases.wire(p,S.lang,'forest',chooseCase);return p;
   }
   function flowI(i) {
     const paths = [
@@ -967,199 +1039,19 @@
   }
 
   /* ---- Paso 1: Datos ---- */
-  function pData() {
-    const L = I18N[S.lang];
-    const p = panel(`
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[1])}</div><h2>${esc(L.data_h)}</h2>
-        <p class="lead" style="margin-top:8px">${esc(L.data_p)}</p></div>
-      <div class="grid g2">
-        <div class="card pad">
-          <div class="drop" id="drop"><p style="font-size:13.5px;color:var(--muted)">${esc(L.up_drop)}</p></div>
-          <div style="margin-top:16px;display:grid;gap:14px">
-            <div><label class="field">${esc(L.up_tre)} ${hchip('parsimony')}</label><input type="file" id="f-tre" accept=".tre,.tree,.nwk,.newick"></div>
-            <div><label class="field">${esc(L.up_tnt)} ${hchip('clade')}</label><input type="file" id="f-tnt" accept=".tnt"></div>
-            <div><label class="field">${esc(L.up_csv)} ${hchip('support')}</label><input type="file" id="f-csv" accept=".csv"></div>
-          </div>
-          <div style="display:flex;gap:11px;margin-top:18px">
-            <button class="btn" id="d-analyze" disabled>${esc(L.btn_analyze)}</button>
-            <button class="btn ghost" id="d-reset">${esc(L.btn_reset)}</button>
-          </div>
-          <div id="d-status"></div>
-        </div>
-        <div class="card pad">
-          <div class="eyebrow">${esc(L.ds_example)}</div>
-          <div class="exhero ${S.isExample ? '' : 'off'}">
-            <div class="exh-top">
-              <div>
-                <div class="exh-name">Arackar licanantay</div>
-                <div class="exh-group">Sauropoda (Titanosauria) · Rubilar-Rogers et al., 2021</div>
-              </div>
-              <span class="exh-badge">${esc(S.isExample ? L.ds_active : L.ds_example)}</span>
-            </div>
-            <p class="exh-desc">${esc(L.ds_example_p)}</p>
-            <div class="exh-stats">
-              <span><b>97</b> ${esc(L.st_trees.toLowerCase())}</span>
-              <span><b>88</b> ${esc(L.st_taxa.toLowerCase())}</span>
-              <span class="ok"><b>88</b> ${esc(L.st_ages.toLowerCase())}</span>
-            </div>
-            ${S.isExample ? '' : `<button class="btn ghost" id="d-back" style="margin-top:12px">${esc(L.btn_reset)}</button>`}
-          </div>
-          <div class="notice" style="margin-top:16px">${ic(SVGI.info)}<div>${L.ds_more_p}</div></div>
-        </div>
-      </div>
-      <div class="card pad" style="margin-top:18px">
-        ${handBanner()}
-        <div class="eyebrow">${esc(L.ds_current)}</div>
-        <div style="font-size:22px;font-weight:800;color:var(--usach-slate);margin:8px 0 2px;font-style:italic">${esc(S.data.name)}</div>
-        <div class="statrow" style="margin-top:14px">
-          <div class="stat"><div class="v">${S.data.nTrees}</div><div class="l">${esc(L.st_trees)}</div></div>
-          <div class="stat"><div class="v">${S.data.nTaxa}</div><div class="l">${esc(L.st_taxa)}</div></div>
-          <div class="stat"><div class="v">${Object.keys(S.data.ages || {}).length}</div><div class="l">${esc(L.st_ages)}</div></div>
-          <div class="stat"><div class="v">${hasAges() ? '✓' : '—'}</div><div class="l">${esc(L.steps[8])}</div></div>
-        </div>
-        <div class="tbl-wrap" style="margin-top:16px;max-height:260px;overflow:auto">
-          <table><thead><tr><th>${esc(L.st_taxa)}</th><th>FAD</th><th>LAD</th><th style="text-align:left">${esc(L.geo_hier)}</th></tr></thead><tbody>
-          ${S.data.taxa.slice(0, 40).map(tx => { const a = (S.data.ages || {})[tx]; return `<tr><td style="font-style:italic">${esc(pretty(tx))}</td><td>${a ? a.fad : '—'}</td><td>${a ? a.lad : '—'}</td><td style="text-align:left">${a ? esc(geoLabel(a)) : '—'}</td></tr>`; }).join('')}
-          </tbody></table>
-        </div>
-        ${S.data.taxa.length > 40 ? `<p class="hint" style="margin-top:8px">+ ${S.data.taxa.length - 40} ${esc(L.st_taxa.toLowerCase())}</p>` : ''}
-      </div>
-      ${parsConfigCard()}
-      ${charEditorCard()}`);
-    parsConfigWire(p);
-    charEditorWire(p);
-    const back = $('#d-back', p);
-    if (back) back.onclick = () => confirmReset(() => {
-      loadDataset(window.PF_DATA); S.handFailed = false; toast(L.btn_reset); renderSteps(); render();
-    });
-    // manejo de carga
-    const files = { tre: null, tnt: null, csv: null };
-    const chk = () => $('#d-analyze', p).disabled = !(files.tre && files.tnt);
-    ['tre', 'tnt', 'csv'].forEach(k => { $('#f-' + k, p).onchange = e => { files[k] = e.target.files[0]; chk(); }; });
-    $('#d-reset', p).onclick = () => confirmReset(() => {
-      loadDataset(window.PF_DATA); S.handFailed = false; toast(L.btn_reset); render(); renderSteps();
-    });
-    $('#d-analyze', p).onclick = () => handleUpload(files, $('#d-status', p));
-    // drag&drop
-    const drop = $('#drop', p);
-    ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('hi'); }));
-    ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('hi'); }));
-    drop.addEventListener('drop', e => {
-      [...e.dataTransfer.files].forEach(f => {
-        const n = f.name.toLowerCase();
-        if (n.endsWith('.tnt')) { files.tnt = f; $('#f-tnt', p).files = mkFL(f); }
-        else if (n.endsWith('.csv')) { files.csv = f; }
-        else { files.tre = f; }
-      }); chk();
-    });
+  function pData(){
+    const L=I18N[S.lang];
+    const p=panel(`<div class="section-top"><h2>${esc(L.data_h)}</h2></div>
+      ${cardActive()}
+      <details class="pf-fold"><summary>${tr('Cargar otros archivos','Load other files','Carregar outros arquivos')}</summary>${uploadHTML()}</details>
+      <details class="pf-fold"><summary>${tr('Cambiar de ejemplo','Change example','Trocar exemplo')}</summary>${PFCases.shelf(S.lang)}</details>
+      ${parsConfigCard()}${charEditorCard()}
+      <details class="pf-fold"><summary>${L.st_taxa} · ${L.st_ages}</summary><div class="tbl-wrap" style="max-height:400px">
+      <table><thead><tr><th>${L.st_taxa}</th><th>FAD</th><th>LAD</th><th>${L.geo_hier}</th></tr></thead>
+      <tbody>${S.data.taxa.map(tx=>{const a=ageOf(tx);return `<tr><td><i>${esc(pretty(tx))}</i></td><td>${a?.fad??'—'}</td><td>${a?.lad??'—'}</td><td>${a?esc(geoLabel(a)):'—'}</td></tr>`}).join('')}</tbody></table></div></details>`);
+    wireActive(p);wireUpload(p);parsConfigWire(p);charEditorWire(p);
     return p;
   }
-  function mkFL() { return undefined; } // (algunos navegadores no permiten set files; se ignora visualmente)
-
-  function handleUpload(files, statusEl) {
-    const rd = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(f, 'latin1'); });
-    Promise.all([rd(files.tre), rd(files.tnt), files.csv ? rd(files.csv) : Promise.resolve('')]).then(([treTxt, tntTxt, csvTxt]) => {
-      try {
-        const taxa = parseTNTtaxa(tntTxt);
-        const newicks = parseTREfile(treTxt, taxa);
-        if (!newicks.length) throw new Error('trees');
-        const ages = csvTxt ? parseAges(csvTxt) : {};
-        loadDataset({ key: null, name: files.tre.name.replace(/\.[^.]+$/, ''), group: '', taxa, newicks, ages, nTrees: newicks.length, nTaxa: taxa.length });
-        statusEl.innerHTML = `<div class="notice" style="margin-top:14px">${ic(SVGI.check)}<div>${newicks.length} ${esc(t('st_trees').toLowerCase())} · ${taxa.length} ${esc(t('st_taxa').toLowerCase())}</div></div>`;
-        toast(t('compute_done')); renderSteps(); setTimeout(() => go(2), 400);   // -> Configuración
-      } catch (err) {
-        statusEl.innerHTML = `<div class="notice" style="margin-top:14px;background:rgba(214,69,69,.08);border-color:rgba(214,69,69,.3)">${ic(SVGI.info)}<div>${esc(t('run_first'))} (${esc(String(err.message || err))})</div></div>`;
-      }
-    });
-  }
-  // parsers de subida (espejo de prep.py, tolerantes)
-
-  /* Matriz de caracteres TNT -> { taxon: [tokens] }.
-     Tolera nombres entre comillas y polimorfismos [01]; el nº de columnas se
-     cuenta DESPUÉS de tokenizar, porque "[01]" son 4 caracteres y 1 columna. */
-  function parseTNTMatrix(raw) {
-    const lines = raw.split(/\r?\n/);
-    let di = -1, ntax = 0;
-    for (let i = 0; i < lines.length; i++) if (/^\s*xread/i.test(lines[i])) {
-      for (let j = i + 1; j < i + 6 && j < lines.length; j++) {
-        const m = lines[j].match(/^\s*'*\s*(\d+)\s+(\d+)\s*$/);
-        if (m) { di = j; ntax = +m[2]; break; }
-      }
-      break;
-    }
-    if (di < 0) return null;
-    const out = {}; let k = di + 1, n = 0;
-    while (k < lines.length && n < ntax) {
-      const l = lines[k].replace(/\r$/, ''); k++;
-      const t = l.trim();
-      if (!t || t.startsWith('&')) continue;
-      if (t === ';' || /^\s*proc/i.test(l)) break;
-      const m = l.match(/^(\S+)\s+(.+)$/);
-      if (m) { out[m[1].replace(/^'|'$/g, '')] = tntTokens(m[2].trim()); n++; }
-    }
-    return out;
-  }
-
-  function parseTNTtaxa(raw) {
-    const lines = raw.split(/\r?\n/); let di = -1, ntax = 0;
-    for (let i = 0; i < lines.length; i++) if (/^\s*xread/i.test(lines[i])) {
-      for (let j = i + 1; j < i + 6 && j < lines.length; j++) { const m = lines[j].match(/^\s*(\d+)\s+(\d+)\s*$/); if (m) { di = j; ntax = +m[2]; break; } } break;
-    }
-    if (di < 0) throw new Error('TNT xread');
-    const taxa = []; let k = di + 1;
-    while (k < lines.length && taxa.length < ntax) {
-      const l = lines[k].replace(/\r$/, ''); k++;
-      if (!l.trim() || l.trim().startsWith('&')) continue;
-      if (l.trim() === ';' || /^\s*proc/i.test(l)) break;
-      const m = l.match(/^(\S+)\s+(.+)$/); if (m) taxa.push(m[1].replace(/^'|'$/g, ''));
-    }
-    return taxa;
-  }
-  function parseTREfile(raw, taxa) {
-    const lines = raw.split(/\r?\n/).filter(l => l.trim().startsWith('('));
-    // Si los árboles ya usan nombres (contienen letras), se dejan; si son índices TNT, se mapean.
-    return lines.map(l => {
-      if (/[A-Za-z_]{2,}/.test(l.replace(/tread|proc/gi, ''))) return l.trim().replace(/\*?;?\s*$/, '') + ';';
-      return tntToNewick(l, taxa);
-    });
-  }
-  function tntToNewick(s, names) {
-    s = s.trim().replace(/\*?;?\s*$/, ''); let pos = 0;
-    function parse() {
-      pos++; const ch = [];
-      while (true) {
-        while (s[pos] === ' ') pos++;
-        if (s[pos] === '(') ch.push(parse());
-        else if (s[pos] === ')') { pos++; break; }
-        else { const m = s.slice(pos).match(/^\d+/); const num = +m[0]; pos += m[0].length; ch.push((names[num] || ('t' + num)).replace(/ /g, '_')); }
-      }
-      return '(' + ch.join(',') + ')';
-    }
-    while (s[pos] === ' ') pos++;
-    return parse() + ';';
-  }
-  function parseAges(raw) {
-    const lines = raw.split(/\r?\n/); const sep = lines[0].indexOf(';') >= 0 ? ';' : ','; const h = lines[0].replace(/\r$/, '').split(sep).map(x => x.trim().toUpperCase());
-    const ci = n => h.indexOf(n); const cT = ci('TIPS'), cF = ci('FIRST'), cL = ci('LAST'),
-      cEon = ci('INI_EON'), cEra = ci('INI_ERA'), cPer = ci('INI_PERIOD'), cEp = ci('INI_EPOCH'), cAge = ci('INI_AGE'), cD = ci('DIET');
-    const g = (c, i) => (i >= 0 && i < c.length ? (c[i] || '').trim() : '');
-    const out = {};
-    for (let i = 1; i < lines.length; i++) {
-      const r = lines[i].replace(/\r$/, ''); if (!r.trim()) continue;
-      const c = r.split(sep); const fad = parseFloat(c[cF]), lad = parseFloat(c[cL]);
-      if (isNaN(fad) || isNaN(lad)) continue;
-      out[c[cT].trim()] = {
-        fad, lad, eon: g(c, cEon), era: g(c, cEra), period: g(c, cPer),
-        epoch: g(c, cEp), stage: g(c, cAge), diet: g(c, cD)
-      };
-    }
-    return out;
-  }
-
-
-  /* Aviso: el consenso estricto venía en el .tre y se excluyó del análisis.
-     TNT lo deja pegado al final; no es un árbol más parsimonioso y, por
-     monotonía de Fitch/Wagner, nunca puede costar menos que los resueltos. */
   function consensusNotice() {
     const L = I18N[S.lang];
     if (!S.consensus || !S.consensus.length) return '';
@@ -1194,7 +1086,9 @@
     const keep = $('#cons-keep', p);
     if (keep) keep.onclick = () => {
       S.keepConsensus = true;
-      loadDataset(S.source || window.PF_DATA, S.sourceTag);   // el conjunto actual, no el ejemplo
+      const src=S.ageSrc,n=S.imputed,pc=S.parsCfg;
+      loadDataset({...S.data,newicks:S.source.newicks,nTrees:S.source.newicks.length},S.sourceTag);
+      S.ageSrc=src;S.imputed=n;S.parsCfg=pc;   // el conjunto actual, no el ejemplo
       toast(I18N[S.lang].cons_kept);
       go(2);   // Configuración
     };
@@ -1205,7 +1099,8 @@
       d.newicks = idx.map(i => S.data.newicks[i]);
       d.nTrees = d.newicks.length;
       S.keepConsensus = true;   // ya están filtrados; no volver a tocar
-      loadDataset(d);
+      const src=S.ageSrc,n=S.imputed,pc=S.parsCfg;
+      loadDataset(d,S.sourceTag);S.ageSrc=src;S.imputed=n;S.parsCfg=pc;
       toast(I18N[S.lang].pars_dropped.replace('{n}', d.nTrees));
       go(2);   // Configuración
     };
@@ -1230,7 +1125,7 @@
       <div class="eyebrow">${esc(L.pc_h)}</div>
       <p class="hint" style="margin-top:8px">${ic(SVGI.info)}${esc(L.pc_nomatrix)}</p>
       <button class="toolbtn" id="pc-load" style="margin-top:10px">${esc(L.pc_load)}</button>
-      <input type="file" id="pc-file" accept=".tnt,.txt" hidden></div>`;
+      <input type="file" id="pc-file" accept=".tnt,.txt,.nex,.nexus" hidden></div>`;
     return `<div class="card pad" style="margin-top:18px">
       <div class="eyebrow">${esc(L.pc_h)} ${hchip('ccode')}</div>
       <p class="hint" style="margin:8px 0 14px">${ic(SVGI.info)}${esc(L.pc_p)}</p>
@@ -1251,7 +1146,7 @@
         <button class="btn" id="pc-run">${ic(SVGI.check)}${esc(L.pc_check)}</button>
         <button class="toolbtn" id="pc-load">${esc(L.pc_load)}</button>
         <button class="toolbtn" id="pc-reset">${esc(L.pc_reset)}</button>
-        <input type="file" id="pc-file" accept=".tnt,.txt" hidden>
+        <input type="file" id="pc-file" accept=".tnt,.txt,.nex,.nexus" hidden>
       </div>
       <div id="pc-out"></div>
     </div>`;
@@ -1261,36 +1156,31 @@
     const L = I18N[S.lang], cfg = S.parsCfg;
     const file = $('#pc-file', p), load = $('#pc-load', p);
     if (load) load.onclick = () => file.click();
-    if (file) file.onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const m = parseTNTMatrix(r.result);
-        if (!m || !Object.keys(m).length) { toast(L.pc_badmatrix); return; }
-        const miss = S.data.taxa.filter(t => !m[t]).length;
-        S.data.matrix = m;
-        S.parsCfg.matrixName = f.name;
-        const cc = parseCcode(r.result);
-        if (cc && cc.length) { S.parsCfg.ordered = cc.slice(); S.parsCfg.base = 0; toast(L.pc_ccode_ok.replace('{n}', cc.length)); }
-        else toast(L.pc_matrix_ok.replace('{n}', Object.keys(m).length));
-        if (miss) toast(L.pc_missing.replace('{n}', miss));
-        render();
-      };
-      r.readAsText(f);
+    if(file)file.onchange=async e=>{
+      const f=e.target.files[0];if(!f)return;
+      try{
+        const m=PFExchange.matrix(await PFImport.text(f),S.lang);
+        if(!p.isConnected)return;
+        PFImport.trees(S.data.newicks.join('\n'),m.taxa,S.lang);
+        Object.assign(S.data,{rawCcode:"",polymorphs:{},warnings:[],format:"TNT"},m,{costs:{},implied:null,gapAsState:!!m.gapAsState,parsRef:null});
+        S.parsCfg=defaultParsCfg();S.parsCfg.matrixName=f.name;
+        setDirty();render();toast([L.pc_matrix_ok.replace('{n}',m.taxa.length),...(m.warnings||[])].join(' · '));
+      }catch(err){file.value='';toast(err.message,false)}
     };
     if (!$('#pc-run', p)) return;
     p.querySelectorAll('[data-gap]').forEach(b => b.onclick = () => {
-      cfg.gapAsState = b.dataset.gap === '1';
+      setDirty();cfg.gapAsState = b.dataset.gap === '1';
       p.querySelectorAll('[data-gap]').forEach(x => x.classList.toggle('on', (x.dataset.gap === '1') === cfg.gapAsState));
     });
     $('#pc-reset', p).onclick = () => {
-      S.parsCfg = defaultParsCfg(); render();
+      S.parsCfg = defaultParsCfg(); setDirty();render();
     };
     $('#pc-run', p).onclick = () => {
       const out = $('#pc-out', p);
       out.innerHTML = `<p class="hint" style="margin-top:12px">${esc(L.pc_running)}</p>`;
       setTimeout(() => {
-        const sc = S.trees.map(t => parsimonyScoreEx(t, S.data.matrix, cfg));
+        let sc;
+        try{sc=S.trees.map(PFMakeTreeScorer(S.data.matrix,{...cfg,lang:S.lang}))}catch(e){out.textContent=e.message;return}
         const tally = {};
         sc.forEach(v => tally[v] = (tally[v] || 0) + 1);
         const vals = Object.keys(tally).map(Number).sort((a, b) => a - b);
@@ -1312,14 +1202,14 @@
               <p class="hint" style="margin-top:8px">${esc(L.pc_cfg_now
                 .replace('{o}', cfg.ordered.length)
                 .replace('{g}', cfg.gapAsState ? L.pc_gap_state : L.pc_gap_missing))}</p>
-              ${uniform ? `<button class="toolbtn" id="pc-apply">${esc(L.pc_apply)}</button>` : ''}
+              <button class="toolbtn" id="pc-apply">${esc(L.pc_apply)}</button>
             </div>
           </div>`;
         const ap = $('#pc-apply', p);
         if (ap) ap.onclick = () => {
-          S.applied = { ordered: cfg.ordered.slice(), inactive: cfg.inactive.slice(),
+          S.applied = { costs:cfg.costs,implied:cfg.implied,ordered: cfg.ordered.slice(), inactive: cfg.inactive.slice(),
             weights: Object.assign({}, cfg.weights), nst: cfg.nst, gapAsState: cfg.gapAsState };
-          S.data.ordered = cfg.ordered.slice();
+          
           S.computed = false;
           toast(L.pc_applied); renderSteps(); go(2);   // Configuración
         };
@@ -1330,8 +1220,8 @@
   function defaultParsCfg() {
     return {
       ordered: (S.data && S.data.ordered ? S.data.ordered.slice() : []),
-      inactive: [], weights: {},
-      base: 0, gapAsState: false, nst: 8,
+      inactive:[...(S.data.inactive||[])], weights:{...S.data.weights}, costs:S.data.costs||{},implied:S.data.implied||null,
+      base:0,gapAsState:!!S.data.gapAsState,nst:S.data.nst||8,
       matrixName: null, filter: 'all', page: 0
     };
   }
@@ -1365,7 +1255,7 @@
         <td class="mono">${i}<span class="c1">/${i + 1}</span></td>
         <td><button class="pcb ${ord.has(i) ? 'on' : ''}" data-tog="ord" data-c="${i}">${ord.has(i) ? '+' : '−'}</button></td>
         <td><button class="pcb ${off.has(i) ? 'no' : 'on'}" data-tog="act" data-c="${i}">${off.has(i) ? ']' : '['}</button></td>
-        <td><input class="pcw" type="number" min="0" step="1" value="${w}" data-c="${i}"></td>
+        <td><input class="pcw" type="number" min="0" step="any" value="${w}" data-c="${i}"></td>
         <td class="mono st">${st.states.join(' ') || '—'}</td>
         <td class="mono dim">${st.missing}?${st.gaps ? ' · ' + st.gaps + '-' : ''}${st.poly ? ' · ' + st.poly + '[]' : ''}</td>
       </tr>`;
@@ -1422,12 +1312,13 @@
         if (i >= 0) cfg.inactive.splice(i, 1); else cfg.inactive.push(c);
         cfg.inactive.sort((x, y) => x - y);
       }
-      render();
+      setDirty();render();
     });
     p.querySelectorAll('.pcw').forEach(inp => inp.onchange = () => {
-      const c = +inp.dataset.c, v = parseInt(inp.value, 10);
-      if (isNaN(v) || v === 1) delete cfg.weights[c]; else cfg.weights[c] = v;
-      render();
+      const c=+inp.dataset.c, v=inp.value===''?1:Number(inp.value);
+      if(!inp.checkValidity()||!Number.isFinite(v)||v<0){inp.value=cfg.weights[c]??1;toast(tr('Usa un peso no negativo','Use a non-negative weight','Use um peso não negativo'));return}
+      if(v===1)delete cfg.weights[c];else cfg.weights[c]=v;
+      setDirty();render();
     });
     const ex = $('#ce-export', p);
     if (ex) ex.onclick = () => copy(buildCcode());
@@ -1444,7 +1335,7 @@
       const list = raw ? parseCcode(raw) : null;
       if (!list || !list.length) { toast(L.pc_noccode); return; }
       cfg.ordered = list.slice(); cfg.base = 0; cfg.filter = 'ord'; cfg.page = 0;
-      toast(L.pc_ccode_ok.replace('{n}', list.length));
+      setDirty();toast(L.pc_ccode_ok.replace('{n}', list.length));
       render();
     };
 
@@ -1461,7 +1352,7 @@
       $('#ce-pt-ok', modalBk).onclick = () => {
         cfg.ordered = parseCharList($('#ce-pt', modalBk).value, cfg.base);
         cfg.filter = 'ord'; cfg.page = 0;
-        closeModal(); toast(L.ce_paste_done.replace('{n}', cfg.ordered.length)); render();
+        setDirty();closeModal(); toast(L.ce_paste_done.replace('{n}', cfg.ordered.length)); render();
       };
       $('#ce-pt-no', modalBk).onclick = closeModal;
     };
@@ -1525,8 +1416,7 @@
     const mean = v => v.reduce((x, y) => x + y, 0) / v.length;
     return { fad: Math.round(mean(fs) * 100) / 100, lad: Math.round(mean(ls) * 100) / 100 };
   }
-  /* Se corre sola al cargar el conjunto: si falta una edad, imputarla es mejor
-     que dejar al taxón fuera del árbol temporal. No hay botón. */
+  /* Acción explícita en el paso Edades. */
   function imputeMissing() {
     const m = ageStats();
     if (!m) return 0;
@@ -1538,6 +1428,7 @@
   function pAges() {
     const L = I18N[S.lang];
     const withAge = S.data.taxa.filter(tx => S.data.ages[tx]).length;
+    S.imputed=Object.values(S.ageSrc).filter(x=>x==='env').length;
     const missing = missingTaxa().length;
     const p = panel(`
       ${S.imputed ? `<div class="warnbox" style="margin-bottom:16px">${ic(SVGI.info)}<div><b>${esc(L.ag_imp_t.replace('{n}', S.imputed))}</b><p>${L.ag_imp_p}</p></div></div>` : ''}
@@ -1552,7 +1443,9 @@
         </div>
         <div class="toolbar" style="margin-top:16px">
           <button class="btn" id="ag-pbdb"${missing ? '' : ' disabled'}>${ic(SVGI.globe)}${esc(L.ag_query)}</button>
-          <button class="toolbtn" id="ag-pbdb-all">${esc(L.ag_query_all)}</button>
+          <button class="toolbtn" id="ag-import">${tr('Cargar CSV','Load CSV','Carregar CSV')}</button><input type="file" id="ag-file" accept=".csv" hidden>
+          <button class="toolbtn" id="ag-impute" ${missing&&withAge?'':'disabled'}>${tr('Imputar faltantes con la media','Impute missing ages with means','Imputar lacunas com as médias')}</button>
+          <button class="toolbtn" id="ag-pbdb-all" >${esc(L.ag_query_all)}</button>
           <span style="flex:1"></span>
           <button class="toolbtn" id="ag-strat">${ic(SVGI.globe)}${esc(L.ms_btn)}</button>
           <button class="toolbtn" id="ag-csv"${withAge ? '' : ' disabled'}>${ic(SVGI.copy)}${esc(L.ag_export)}</button>
@@ -1601,7 +1494,7 @@
       if (!list.length) return `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">${esc(q ? L.ag_no_hits : L.ag_all_done)}</td></tr>`;
       return list.map(tx => {
         const a = ageOf(tx), src = S.ageSrc[tx] || '';
-        const badge = src ? `<span class="srcb ${src}">${esc(L['src_' + src] || src)}</span>` : `<span class="srcb none">${esc(L.src_none)}</span>`;
+        const badge = src ? `<span title="${esc(a?.source||'')}" class="srcb ${src}">${esc(L['src_' + src] || src)}</span>` : `<span class="srcb none">${esc(L.src_none)}</span>`;
         return `<tr data-tx="${esc(tx)}">
           <td style="text-align:left;font-style:italic">${esc(pretty(tx))}</td>
           <td><input class="ain" type="number" step="0.1" min="0" data-f="fad" value="${a ? a.fad : ''}" placeholder="—"></td>
@@ -1618,24 +1511,39 @@
           const fad = parseFloat($('.ain[data-f="fad"]', tr).value);
           const lad = parseFloat($('.ain[data-f="lad"]', tr).value);
           if (isNaN(fad) || isNaN(lad)) { toast(L.ag_need_both); return; }
+          if(fad<lad||lad<0){toast('FAD ≥ LAD ≥ 0',false);paint();return}
           setAge(tx, fad, lad, 'manual');
           toast(L.ag_saved); paint(); refreshHead();
         };
       });
     }
-    function refreshHead() { renderSteps(); const w = S.data.taxa.filter(tx => S.data.ages[tx]).length; const m = S.data.nTaxa - w; const st = p.querySelectorAll('.stat .v'); if (st[1]) st[1].textContent = w; if (st[2]) st[2].textContent = m; $('#ag-pbdb', p).disabled = !m; $('#ag-csv', p).disabled = !w; $('#ag-clear', p).disabled = !w; }
+    function refreshHead() { renderSteps(); const w = S.data.taxa.filter(tx => S.data.ages[tx]).length; const m = S.data.nTaxa - w; const st = p.querySelectorAll('.stat .v'); if (st[1]) st[1].textContent = w; if (st[2]) st[2].textContent = m; $('#ag-pbdb', p).disabled = !m; $('#ag-csv', p).disabled = !w; $('#ag-clear', p).disabled = !w; $('#ag-impute',p).disabled=!m||!w; }
     paint();
 
     $('#ag-filter', p).onchange = e => { only.src = e.target.value; paint(); };
     $('#ag-q', p).oninput = e => { only.q = e.target.value; paint(); };
     $('#ag-q', p).onkeydown = e => { if (e.key === 'Escape') { e.target.value = ''; only.q = ''; paint(); } };
+    $('#ag-import',p).onclick=()=>$('#ag-file',p).click();
+    $('#ag-file',p).onchange=async e=>{
+      const f=e.target.files[0];if(!f)return;
+      try{
+        const text=await PFImport.text(f);if(!p.isConnected)return;
+        const added=PFImport.ages(text,S.data.taxa,S.lang),names=Object.keys(added);
+        if(!names.length)throw Error(tr('Faltan registros con edades','No age records','Não há registros de idades'));
+        const overlap=names.filter(n=>ageOf(n)).length;
+        if(overlap&&!confirm(tr('¿Reemplazar los rangos coincidentes?','Replace overlapping ranges?','Substituir os intervalos coincidentes?')+' ('+overlap+')'))return;
+        for(const n of names){S.data.ages[n]=added[n];S.ageSrc[n]=ageSource(added[n])}
+        render();toast(L.ag_saved+' · '+names.length);
+      }catch(err){toast(err.message,false)}finally{e.target.value=''}
+    };
+    if($('#ag-impute',p))$('#ag-impute',p).onclick=()=>{S.imputed=imputeMissing();render()};
     $('#ag-pbdb', p).onclick = () => queryPBDB(missingTaxa(), $('#ag-status', p), () => {
-      S.imputed = imputeMissing();   // lo que PaleoDB no resuelve, se imputa
+
       render();
     });
     $('#ag-pbdb-all', p).onclick = () => queryPBDB(S.data.taxa.slice(), $('#ag-status', p), () => { paint(); refreshHead(); });
     $('#ag-strat', p).onclick = () => openStrat();
-    $('#ag-clear', p).onclick = () => { S.data.ages = {}; S.ageSrc = {}; toast(L.ag_cleared); paint(); refreshHead(); };
+    $('#ag-clear', p).onclick = () => {if(!confirm(tr('¿Borrar todas las edades?','Clear all ages?','Apagar todas as idades?')))return; S.data.ages = {}; S.ageSrc = {}; toast(L.ag_cleared);render(); };
     $('#ag-csv', p).onclick = () => download((S.data.name || 'dataset').replace(/\s+/g, '_') + '_ages.csv', agesToCSV(), 'text/csv');
     return p;
   }
@@ -1722,7 +1630,7 @@
     const head = ['TIPS', 'INI_EON', 'INI_ERA', 'INI_PERIOD', 'INI_EPOCH', 'INI_AGE', 'FIRST', 'LAST', 'DIET', 'SOURCE'];
     const rows = S.data.taxa.filter(tx => S.data.ages[tx]).map(tx => {
       const a = S.data.ages[tx];
-      return [tx, a.eon || '', a.era || '', a.period || '', a.epoch || '', a.stage || '', a.fad, a.lad, a.diet || '', S.ageSrc[tx] || ''].join(';');
+      return [tx, a.eon || '', a.era || '', a.period || '', a.epoch || '', a.stage || '', a.fad, a.lad, a.diet || '', a.source||S.ageSrc[tx] || ''].map(x=>/[;"\r\n]/.test(String(x))?'"'+String(x).replace(/"/g,'""')+'"':x).join(';');
     });
     return head.join(';') + '\n' + rows.join('\n') + '\n';
   }
@@ -1785,9 +1693,11 @@
 
   /* ---- Paso 3: Configuración ---- */
   function pConfig() {
+    const available=METHOD_KEYS.filter(m=>m!=='DBSCAN'||S.trees.length>=5);
+    if(!available.some(m=>S.methods[m]))S.methods.PAM=true;
     const L = I18N[S.lang];
     const p = panel(`
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[3])}</div><h2>${esc(L.cfg_h)}</h2>
+      <div class="section-top"><div class="eyebrow">${esc(L.steps[2])}</div><h2>${esc(L.cfg_h)}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.cfg_p)}</p></div>
       <div class="grid g2">
         <div class="card pad">
@@ -1809,15 +1719,15 @@
           <label class="field" style="font-size:13.5px;margin-top:22px">${esc(L.cfg_k)}</label>
           <div class="kbox">
             <div class="kfield"><label for="kmin">${esc(L.cfg_kfrom)}</label>
-              <input type="number" id="kmin" min="2" max="30" step="1" value="${S.kmin}"></div>
+              <input type="number" id="kmin" min="2" max="${kLimit()}" step="1" value="${S.kmin}"></div>
             <span class="kdash">→</span>
             <div class="kfield"><label for="kmax">${esc(L.cfg_kto)}</label>
-              <input type="number" id="kmax" min="2" max="30" step="1" value="${S.kmax}"></div>
+              <input type="number" id="kmax" min="2" max="${kLimit()}" step="1" value="${S.kmax}"></div>
             <div class="ktrack" aria-hidden="true"><i id="kspan"></i></div>
           </div>
           <p class="hint" style="margin-top:8px">${ic(SVGI.info)}<span id="cfg-rows"></span></p>
           <div class="notice" style="margin-top:18px">${ic(SVGI.info)}<div>${esc(L.cfg_note)}
-            ${(S.data.ordered && S.data.ordered.length) ? `<br><br><b>${S.data.ordered.length}</b> ${esc(L.pars_ordered)}.` : ''}</div></div>
+            ${(S.parsCfg.ordered.length) ? `<br><br><b>${S.parsCfg.ordered.length}</b> ${esc(L.pars_ordered)}.` : ''}</div></div>
           <button class="btn" id="cfg-run" style="margin-top:18px">${ic(SVGI.arrowR)}${esc(L.cfg_run)}</button>
         </div>
         <div class="card pad">
@@ -1828,30 +1738,37 @@
         </div>
       </div>`);
     const L2 = I18N[S.lang];
+    if(S.trees.length<5)$('[data-m="DBSCAN"]',p)?.remove();
+    if(S.trees.length<3){
+      const warn=document.createElement('p');warn.className='notice';warn.textContent=tr('Con menos de tres árboles se muestran las distancias y el árbol representativo sin evaluar agrupamientos.','Fewer than three trees. Distances and representative trees are available without clustering.','Com menos de três árvores, as distâncias e a árvore representativa ficam disponíveis sem agrupamento.');
+      const area=$('#cfg-methods',p).parentElement;Array.from(area.children).forEach(e=>{if(e.id!=='cfg-run')e.hidden=true});
+      area.replaceChildren(warn,$('#cfg-run',p));$('#cfg-run',p).onclick=()=>runThenGo(S.trees.length===1?6:3);return p;
+    }
+    const hdr=$('.section-top',p);hdr.classList.add('cfg-head');hdr.append($('#cfg-run',p));
     const kmin = $('#kmin', p), kmax = $('#kmax', p);
     // nº de filas que se van a calcular + aviso de duración
     function refreshCount() {
-      const withK = METHOD_KEYS.filter(m => S.methods[m] && NO_K.indexOf(m) < 0).length;
-      const auto = METHOD_KEYS.filter(m => S.methods[m] && NO_K.indexOf(m) >= 0).length;
+      const withK = available.filter(m => S.methods[m] && NO_K.indexOf(m) < 0).length;
+      const auto = available.filter(m => S.methods[m] && NO_K.indexOf(m) >= 0).length;
       const nk = Math.max(0, S.kmax - S.kmin + 1);
       const rows = withK * nk + auto;
       const cnt = $('#cfg-count', p);
       if (cnt) cnt.textContent = L2.cfg_sel
-        .replace('{on}', METHOD_KEYS.filter(m => S.methods[m]).length)
-        .replace('{tot}', METHOD_KEYS.length);
+        .replace('{on}', available.filter(m => S.methods[m]).length)
+        .replace('{tot}', available.length);
       const el = $('#cfg-rows', p);
       if (el) el.textContent = L2.cfg_rows.replace('{n}', rows).replace('{k}', nk);
       const span = $('#kspan', p);
       if (span) {
-        const lo = (S.kmin - 2) / 28 * 100, hi = (S.kmax - 2) / 28 * 100;
+        const lo = (S.kmin - 2) / Math.max(1,kLimit()-2) * 100, hi = (S.kmax - 2) / Math.max(1,kLimit()-2) * 100;
         span.style.left = lo + '%'; span.style.width = Math.max(1, hi - lo) + '%';
       }
     }
     $('#cfg-methods', p).querySelectorAll('.mtoggle').forEach(btn => btn.onclick = () => {
       const m = btn.dataset.m;
-      const on = Object.values(S.methods).filter(Boolean).length;
+      const on = available.filter(m=>S.methods[m]).length;
       if (S.methods[m] && on <= 1) { toast(L2.cfg_min1); return; }
-      S.methods[m] = !S.methods[m];
+      S.methods[m] = !S.methods[m];setDirty();
       const row = btn.closest('.mrow');
       row.classList.toggle('on', S.methods[m]);
       btn.setAttribute('aria-checked', S.methods[m] ? 'true' : 'false');
@@ -1859,13 +1776,13 @@
       refreshCount();
     });
     const clampK = () => {
-      let a = Math.max(2, Math.min(30, parseInt(kmin.value, 10) || 2));
-      let b = Math.max(2, Math.min(30, parseInt(kmax.value, 10) || 2));
+      let a = Math.max(2, Math.min(kLimit(), parseInt(kmin.value, 10) || 2));
+      let b = Math.max(2, Math.min(kLimit(), parseInt(kmax.value, 10) || 2));
       if (a > b) { if (document.activeElement === kmin) b = a; else a = b; }
-      kmin.value = a; kmax.value = b; S.kmin = a; S.kmax = b;
+      if(a!==S.kmin||b!==S.kmax)setDirty();kmin.value = a; kmax.value = b; S.kmin = a; S.kmax = b;
       refreshCount();
     };
-    kmin.oninput = clampK; kmax.oninput = clampK;
+    kmin.onchange = clampK; kmax.onchange = clampK;
     kmin.onblur = clampK; kmax.onblur = clampK;
     refreshCount();
     $('#cfg-run', p).onclick = () => runThenGo(4);
@@ -1879,7 +1796,7 @@
     const p = panel(`
       ${consensusNotice()}
       ${parsNotice()}
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[4])}</div><h2>${esc(L.hm_h)} ${hchip('rf')}</h2>
+      <div class="section-top"><div class="eyebrow">${esc(L.steps[3])}</div><h2>${esc(L.hm_h)} ${hchip('rf')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.hm_p)}</p>${progressStrip()}</div>
       <div class="card pad">
         <div id="hm-tools"></div>
@@ -1905,10 +1822,10 @@
     return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * tt)).join(',')})`;
   }
   function drawHeatmap(mount, order) {
-    const n = order.length, cell = Math.max(3, Math.min(9, Math.floor(520 / n)));
+    const n = order.length, cell = Math.max(1, Math.min(80, Math.floor(520 / n)));
     const size = n * cell;
     const cv = document.createElement('canvas'); cv.width = cv.height = size;
-    cv.style.width = cv.style.height = Math.min(520, size) + 'px'; cv.style.cursor = 'crosshair';
+    cv.style.cssText='display:block;margin:auto;max-width:100%;height:auto;width:'+ Math.min(520,size)+'px'; cv.style.cursor = 'crosshair';
     const cx = cv.getContext('2d');
     const mx = Math.max(...S.D.map(r => Math.max(...r))) || 1;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { cx.fillStyle = rampColor(S.D[order[i]][order[j]] / mx); cx.fillRect(j * cell, i * cell, cell, cell); }
@@ -1923,7 +1840,7 @@
     cv.onmouseleave = hideTip;
   }
   function exportHeatmapPNG(order) {
-    const n = order.length, cell = 10, size = n * cell;
+    const n = order.length, cell = Math.max(1,Math.min(128,Math.floor(1300/n))), size = n * cell;
     const cv = document.createElement('canvas'); cv.width = cv.height = size; const cx = cv.getContext('2d');
     const mx = Math.max(...S.D.map(r => Math.max(...r))) || 1;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { cx.fillStyle = rampColor(S.D[order[i]][order[j]] / mx); cx.fillRect(j * cell, i * cell, cell, cell); }
@@ -1935,133 +1852,377 @@
     return s;
   }
 
-  /* ---- Paso 4: Bosque (MDS scatter) ---- */
-  function pForest() {
-    const L = I18N[S.lang];
-    const p = panel(`
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[6])}</div><h2>${esc(L.for_h)} ${hchip('mds')}</h2>
-        <p class="lead" style="margin-top:8px">${esc(L.for_p)}</p></div>
-      <div class="card pad">
-        <div class="toolbar" style="margin-bottom:12px">
-          <span class="eyebrow" style="margin-right:2px">${esc(L.for_proj)} ${hchip('proj')}</span>
-          <div class="lvls" id="fo-proj">
-            <button class="lvl${S.proj === 'pca' ? ' on' : ''}" data-p="pca">PCA</button>
-            <button class="lvl${S.proj === 'mds' ? ' on' : ''}" data-p="mds">MDS</button>
-          </div>
-          <div class="searchbox">${ic(SVGI.search)}<input id="fo-search" type="number" min="1" max="${S.trees.length}" placeholder="${esc(L.search_tree)}"></div>
-          <span style="flex:1"></span>
-          <div id="fo-tools"></div>
-        </div>
-        <div class="viz" id="fo-viz"></div>
-        ${swipeHint()}
-        <div class="legend" id="fo-legend" style="margin-top:14px"></div>
-        <div class="hint" style="margin-top:10px">${ic(SVGI.info)}${esc(L.for_hint)}</div>
-        <div class="hint" style="margin-top:6px">${ic(SVGI.info)}${esc(S.proj === 'pca' ? L.for_pca_p : L.for_mds_p)}</div>
-        <div class="hint" style="margin-top:6px">${ic(SVGI.info)}${esc(L.for_after)}</div>
-      </div>`);
-    toolbar($('#fo-tools', p), [
-      { label: t('export_svg'), onClick: () => download('forest_' + S.proj + '.svg', svgString(resolveVars($('#fo-viz svg', p))), 'image/svg+xml') },
-      { label: t('export_png'), onClick: () => svgToPng($('#fo-viz svg', p), 'forest_' + S.proj + '.png') }
-    ]);
-    drawForest($('#fo-viz', p), $('#fo-legend', p));
-    $('#fo-search', p).oninput = e => highlightTree($('#fo-viz', p), e.target.value);
-    p.querySelectorAll('#fo-proj .lvl').forEach(b => {
-      b.onclick = () => {
-        if (b.dataset.p === S.proj) return;
-        S.proj = b.dataset.p;
-        // reproyecta sin recalcular RF ni el agrupamiento
-        const r = S.proj === 'pca' ? pcaRows(S.D, 2) : { scores: classicalMDS(S.D, 2), pct: null };
-        S.coords = r.scores; S.projPct = r.pct;
-        render();
-      };
-    });
-    return p;
+  /* ---- Paso 6: bosque, selección y comparación Robinson–Foulds ---- */
+  // Cada ejecución tiene su propia selección. Cambiar de idioma o proyección
+  // no pierde la pareja y una nueva matriz RF no hereda el estado anterior.
+  const forestViews = new WeakMap();
+  function forestText(es, en, pt) {
+    return S.lang === 'en' ? en : S.lang === 'pt' ? pt : es;
+  }
+  function forestColor(cl) {
+    return cl > 0 ? CLUSTER_COLORS[(cl - 1) % CLUSTER_COLORS.length] : '#77818c';
+  }
+  function forestGroup(cl) {
+    return cl === 0 && S.best.method === 'DBSCAN' ? forestText('Ruido', 'Noise', 'Ruído') : `${t('clu_lbl')} ${cl}`;
   }
 
-  // resalta un árbol por su número (1-based) en el bosque MDS
-  function highlightTree(mount, q) {
-    const n = parseInt(q, 10);
-    mount.querySelectorAll('.fpt').forEach(el => el.classList.remove('hit'));
-    const halo = mount.querySelector('#fo-halo');
-    if (halo) halo.remove();
-    if (!q || isNaN(n)) return;
-    const el = mount.querySelector('.fpt[data-i="' + (n - 1) + '"]');
-    if (!el) { toast(I18N[S.lang].tree_nf); return; }
-    el.classList.add('hit');
-    const svg = mount.querySelector('svg');
-    const cx = el.dataset.cx, cy = el.dataset.cy;
-    if (cx != null && cy != null) {
-      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      ring.setAttribute('id', 'fo-halo');
-      ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', 13);
-      ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', 'var(--usach-orange)');
-      ring.setAttribute('stroke-width', '2.5');
-      svg.appendChild(ring);
-    }
-  }
-  function drawForest(mount, legendEl) {
-    const L = I18N[S.lang];
-    const W = 700, H = 460, pad = 34;
-    const xs = S.coords.map(c => c[0]), ys = S.coords.map(c => c[1]);
-    const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
-    const sx = v => pad + (v - xmin) / (xmax - xmin || 1) * (W - 2 * pad);
-    const sy = v => H - pad - (v - ymin) / (ymax - ymin || 1) * (H - 2 * pad);
-    const cmVals = Object.values(S.cm);
-    let s = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block;margin:0 auto">`;
-    s += `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface)"/>`;
-    // ejes con su rótulo real: PCA -> Dim1/Dim2 (% varianza); MDS -> coordenadas
-    s += `<line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="var(--line)"/><line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H - pad}" stroke="var(--line)"/>`;
-    const ax = (i) => S.proj === 'pca'
-      ? `Dim${i + 1}` + (S.projPct ? ` (${S.projPct[i].toFixed(1)}%)` : '')
-      : `${L.for_coord} ${i + 1}`;
-    s += `<text x="${W - pad}" y="${H - pad + 16}" font-size="10.5" font-family="var(--mono)" text-anchor="end" fill="var(--muted)">${esc(ax(0))}</text>`;
-    s += `<text x="${pad - 6}" y="${pad + 2}" font-size="10.5" font-family="var(--mono)" text-anchor="start" fill="var(--muted)" transform="rotate(-90 ${pad - 6} ${pad + 2})">${esc(ax(1))}</text>`;
-    // orden de pintado: primero los árboles normales, después los medoides (para que queden encima)
-    const marks = [];
-    S.coords.forEach((c, i) => {
-      const cl = S.labels[i], col = CLUSTER_COLORS[(cl - 1) % CLUSTER_COLORS.length];
-      const isCM = cmVals.indexOf(i) >= 0, isGM = i === S.gm;
-      const dim = S.hlCluster && S.hlCluster !== cl;
-      const px = +sx(c[0]).toFixed(1), py = +sy(c[1]).toFixed(1);
-      const common = `class="fpt" data-i="${i}" data-cx="${px}" data-cy="${py}" style="cursor:pointer"`;
-      if (isGM) {
-        // medoide general: estrella naranja con anillo, siempre encima
-        marks.push({ z: 3, s: `<g ${common} opacity="${dim ? .25 : 1}">
-          <circle cx="${px}" cy="${py}" r="12" fill="none" stroke="var(--usach-orange)" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
-          <path d="${star(px, py, 5, 9, 4.2)}" fill="var(--usach-orange)" stroke="var(--usach-slate)" stroke-width="1.3" stroke-linejoin="round"/>
-        </g>` });
-        marks.push({ z: 4, s: `<text x="${px + 14}" y="${py - 9}" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--usach-orange)" pointer-events="none">#${i + 1}</text>` });
-      } else if (isCM) {
-        // medoide de clúster: relleno del clúster + anillo oscuro grueso (igual que la leyenda)
-        marks.push({ z: 2, s: `<circle cx="${px}" cy="${py}" r="7.5" fill="${col}" stroke="var(--usach-slate)" stroke-width="2.4" opacity="${dim ? .25 : 1}" ${common}/>` });
-        marks.push({ z: 4, s: `<text x="${px + 11}" y="${py - 8}" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--usach-slate)" pointer-events="none">#${i + 1}</text>` });
-      } else {
-        marks.push({ z: 1, s: `<circle cx="${px}" cy="${py}" r="4.6" fill="${col}" stroke="rgba(0,0,0,.15)" stroke-width="1" opacity="${dim ? .16 : .8}" ${common}/>` });
+  // Preservar las dos cifras de la matriz usada para agrupar, pero calcular
+  // la comparación directamente de las ramas, sin invertir ese redondeo.
+  function forestCompare(a, b) {
+    const taxa = S.data.taxa, n = taxa.length;
+    const index = Object.create(null);
+    taxa.forEach((tx, i) => index[tx] = i);
+    function splits(i) {
+      const keys = new Set();
+      for (const bs of bipartitions(S.trees[i], index)) {
+        let count = 0;
+        for (let word of bs) while (word) { word &= word - 1; count++; }
+        if (count >= 2 && count <= n - 2) keys.add(canonicalKey(bs, bs.length, n));
       }
+      return keys;
+    }
+    const A = splits(a), B = a === b ? A : splits(b);
+    const groups = { A: [], B: [], AB: [] };
+    A.forEach(key => groups[B.has(key) ? 'AB' : 'A'].push(key));
+    B.forEach(key => { if (!A.has(key)) groups.B.push(key); });
+    const raw = groups.A.length + groups.B.length, total = A.size + B.size;
+    function minorSide(key) {
+      const words = key.split(',').map(Number);
+      const parts = [[], []];
+      taxa.forEach((tx, i) => parts[(words[i >> 5] >>> (i & 31)) & 1].push(tx));
+      return parts[0].length < parts[1].length ? parts[0] : parts[1];
+    }
+    return { groups, raw, total, rf: total ? raw / total : 0, minorSide };
+  }
+
+  function pForest() {
+    const L = I18N[S.lang], tr = forestText, n = S.trees.length;
+    if (!forestViews.has(S.D)) {
+      const a = curIdx();
+      const b = [S.gm, ...Object.values(S.cm), 0, n - 1].find(i => i !== a) ?? a;
+      forestViews.set(S.D, { pair: [a, b], compare: false, target: 1, filter: null, projections: {}, search: '' });
+    }
+    const f = forestViews.get(S.D);
+    f.projections[S.proj] = { scores: S.coords, pct: S.projPct };
+    const open = tr('Abrir árbol', 'Open tree', 'Abrir árvore');
+    const compare = tr('Comparar árboles', 'Compare trees', 'Comparar árvores');
+    const splitTitle = tr('Biparticiones', 'Splits', 'Bipartições');
+    const groupNames = { A: tr('Solo A', 'A only', 'Só A'), B: tr('Solo B', 'B only', 'Só B'), AB: tr('Compartidas', 'Shared', 'Compartilhadas') };
+    const groups = [...new Set(S.labels)].sort((a, b) => a - b);
+    const counts = new Map();
+    S.labels.forEach(cl => counts.set(cl, (counts.get(cl) || 0) + 1));
+    const heading = tr('Cada punto representa un árbol. Los colores indican los grupos y la estrella identifica al medoide general.',
+      'Each point represents a tree. Colours indicate clusters and the star marks the general medoid.',
+      'Cada ponto representa uma árvore. As cores indicam os grupos e a estrela identifica o medoide geral.');
+    const hint = tr('Selecciona un punto para abrir el árbol o búscalo por número y pulsa Intro.',
+      'Select a point to open its tree, or enter a tree number and press Enter.',
+      'Selecione um ponto para abrir a árvore ou digite o número da árvore e pressione Enter.');
+    const choose = tr('Elige A o B y selecciona un punto en el gráfico, o usa las listas.', 'Choose A or B and select a point on the plot, or use the lists.', 'Escolha A ou B e selecione um ponto no gráfico ou use as listas.');
+    const projection = S.proj === 'pca'
+      ? tr('PCA proyecta las filas de la matriz RF. Los porcentajes indican la varianza que explica cada eje.', 'PCA projects the rows of the RF matrix. Percentages show the variance explained by each axis.', 'A PCA projeta as linhas da matriz RF. As porcentagens indicam a variância explicada por cada eixo.')
+      : tr('El MDS clásico busca conservar en el plano las distancias RF entre árboles.', 'Classical MDS seeks to preserve RF distances between trees in the plane.', 'O MDS clássico busca preservar no plano as distâncias RF entre as árvores.');
+    const p = panel(`
+      <div class="section-top"><div class="eyebrow">${esc(L.steps[5])}</div><h2>${esc(L.for_h)} ${hchip('proj')}</h2>
+        <p class="lead" style="margin-top:8px">${heading}</p></div>
+      <div class="card pad fo-card">
+        <div class="toolbar fo-bar">
+          <div class="lvls" id="fo-proj" role="group" aria-label="${esc(L.for_proj)}">
+            ${['pca','mds'].map(k => `<button class="lvl${S.proj === k ? ' on' : ''}" data-p="${k}" aria-pressed="${S.proj === k}">${k.toUpperCase()}</button>`).join('')}
+          </div>
+          <form class="searchbox" id="fo-find">${ic(SVGI.search)}<input id="fo-search" type="number" min="1" max="${n}" required value="${esc(f.search)}" aria-label="${esc(L.search_tree)}" placeholder="${esc(L.search_tree)}"><button aria-label="${open}" title="${open}">${ic(SVGI.arrowR)}</button></form>
+          <button id="fo-zoom" class="toolbtn"></button><div id="fo-tools"></div>
+        </div>
+        <div class="fo-grid">
+          <div class="fo-plot">
+            <div class="viz" id="fo-viz"></div>
+            <p id="fo-action" class="hint">${ic(SVGI.info)}<span></span></p>
+          </div>
+          <aside class="fo-side">
+            <div class="seg" id="fo-mode">
+              <button aria-pressed="${!f.compare}" data-mode="0">${tr('Grupos','Groups','Grupos')}</button>
+              <button aria-pressed="${f.compare}" data-mode="1" ${n < 2 ? 'disabled' : ''}>${compare}</button>
+            </div>
+            <div id="fo-overview">
+              <div class="fo-count"><strong>${n}</strong> ${esc(L.st_trees.toLowerCase())} <span>${esc(S.best.method)} · k = ${S.best.k}</span></div>
+              <div class="fo-summary"><span><svg width="18" height="18" viewBox="0 0 18 18"><path d="${star(9,9,5,8,3.9)}" fill="var(--usach-orange)" stroke="var(--usach-slate)"/></svg>${esc(L.for_general)}</span>
+                <button data-open="${S.gm}" aria-label="${open} #${S.gm + 1}">#${S.gm + 1} ${ic(SVGI.arrowR)}</button></div>
+              <div class="fo-columns"><span>${esc(L.clu_lbl)}</span><span>${esc(L.st_trees)}</span><span>${esc(L.med_lbl)}</span></div>
+              <div id="fo-legend">${groups.map(cl => `<div class="fo-group">
+                <button data-cl="${cl}" aria-pressed="${f.filter===cl}"><span class="lg-dot" style="background:${forestColor(cl)}"></span>${esc(forestGroup(cl))}</button>
+                <span>${counts.get(cl)}</span><button data-open="${S.cm[cl]}" aria-label="${open} #${S.cm[cl]+1}">#${S.cm[cl]+1} ${ic(SVGI.arrowR)}</button>
+              </div>`).join('')}</div>
+              <p class="fo-note">${tr('Pulsa el nombre de un grupo para destacarlo o su número de medoide para abrirlo.', 'Select a group name to highlight its trees or a medoid number to open it.', 'Selecione o nome de um grupo para destacá-lo ou o número do medoide para abri-lo.')}</p>
+            </div>
+            <div id="fo-compare">
+              ${['A','B'].map((letter,i) => `<div class="fo-pair">
+                <button data-target="${i}" aria-label="${tr('Asignar punto a', 'Assign point to', 'Atribuir ponto a')} ${letter}">${letter}</button>
+                ${treePickerHTML('fo-pick-' + i)}
+                <button data-show="${i}">${ic(SVGI.arrowR)}</button>
+              </div>`).join('')}
+              <div id="fo-result" role="status"></div>
+              <button id="fo-expand" class="toolbtn" aria-controls="fo-details" aria-expanded="false">${tr('Ver biparticiones', 'View splits', 'Ver bipartições')} ${ic(SVGI.arrowR)}</button>
+            </div>
+          </aside>
+        </div>
+        <section id="fo-details" hidden></section>
+        <div class="fo-note fo-method">${projection} ${tr('Al cambiar de proyección se mantienen los grupos. Los puntos superpuestos se pueden elegir por separado.', 'Changing the projection preserves the groups. You can select overlapping points individually.', 'A troca de projeção mantém os grupos. Pontos sobrepostos podem ser selecionados separadamente.')}</div>
+        <dialog id="fo-overlap" aria-labelledby="fo-overlap-title">
+          <div><h3 id="fo-overlap-title">${tr('Árboles superpuestos', 'Overlapping trees', 'Árvores sobrepostas')}</h3><button class="modal-x" aria-label="${esc(t('close'))}">×</button></div>
+          <div class="fo-choices"></div>
+        </dialog>
+      </div>`);
+    const el = id => $('#' + id, p);
+    const viz = el('fo-viz'), search = el('fo-search'), dialog = el('fo-overlap'), detail = el('fo-details');
+    const showTree = i => { hideTip(); S.curTreeIdx = i; go(6); };
+    const toCSV = () => {
+      const header = 'tree,cluster,general_medoid,cluster_medoid,projection,x,y,parsimony';
+      const rows = S.coords.map((c,i) => [i+1, S.labels[i], +(i===S.gm), +(i===S.cm[S.labels[i]]), S.proj, c[0], c[1], S.pars?.[i] ?? ''].join(','));
+      download('forest_' + S.proj + '.csv', [header,...rows].join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    function exportPlot() {
+      const plot = resolveVars($('svg', viz));
+      plot.querySelectorAll('#fo-halo, .fo-pair-mark, .fo-link').forEach(node => node.remove());
+      plot.querySelectorAll('.fpt').forEach(node => { node.removeAttribute('tabindex'); node.removeAttribute('role'); node.classList.remove('hit'); node.setAttribute('opacity', node.dataset.opacity); });
+      plot.removeAttribute('style');
+      // Conserva los ejes y la escala de la vista. Añade una leyenda autónoma
+      // para que la figura descargada se pueda leer fuera de la aplicación.
+      const vb=plot.viewBox.baseVal;
+      const height=vb.height+86+23*Math.ceil(groups.length/3);
+      const title=S.data.name || L.for_h;
+      const names=groups.map((cl,i)=>{
+        const x=18+226*(i%3), y=vb.height+22+23*Math.floor(i/3);
+        return `<circle cx="${x}" cy="${y-4}" r="5.5" fill="${forestColor(cl)}"/><text x="${x+12}" y="${y}">${esc(forestGroup(cl))} · n=${counts.get(cl)} · ${esc(L.med_lbl)} #${S.cm[cl]+1}</text>`;
+      });
+      plot.insertAdjacentHTML('beforeend',`<g font-size="12" fill="var(--usach-slate)">
+        <text x="14" y="-22" font-size="16" font-weight="700">${esc(title.length>43?title.slice(0,42)+'…':title)}</text>
+        <text x="685" y="-22" text-anchor="end">${esc(S.proj.toUpperCase())} · ${esc(S.best.method)} · k=${S.best.k} · n=${n}</text>
+        ${names.join('')}
+        <path d="${star(18,height-64,5,7.5,3.4)}" fill="var(--usach-orange)" stroke="var(--usach-slate)"/>
+        <text x="30" y="${height-60}">${esc(L.for_general)} #${S.gm+1}</text>
+        <text x="685" y="${height-60}" text-anchor="end">PaleoForest</text></g>`);
+      plot.setAttribute('viewBox',`0 -44 ${vb.width} ${height}`);
+      plot.setAttribute('width',vb.width); plot.setAttribute('height',height);
+      const bg=$('rect',plot);
+      bg.setAttribute('y',-44); bg.setAttribute('height',height);
+      return resolveVars(plot);
+    }
+    toolbar(el('fo-tools'), [
+      { label: 'SVG', onClick: () => download('forest_' + S.proj + '.svg', svgString(exportPlot()), 'image/svg+xml') },
+      { label: 'PNG', onClick: () => svgToPng(exportPlot(), 'forest_' + S.proj + '.png') },
+      { label: 'CSV', onClick: toCSV }
+    ]).querySelectorAll('button').forEach((b,i) => {
+      const title = [t('export_svg'),t('export_png'),tr('Descargar coordenadas y grupos en CSV','Download coordinates and groups as CSV','Baixar coordenadas e grupos em CSV')][i];
+      b.title=title; b.setAttribute('aria-label',title);
     });
-    marks.sort((a, b) => a.z - b.z).forEach(m => { s += m.s; });
-    s += `</svg>`;
-    mount.innerHTML = s;
-    const svg = mount.querySelector('svg');
-    svg.querySelectorAll('.fpt').forEach(el => {
-      const i = +el.dataset.i;
-      el.onmousemove = e => {
-        const cl = S.labels[i];
-        const both = i === S.gm && Object.values(S.cm).indexOf(i) >= 0;
-        const role = i === S.gm ? (both ? L.for_both : L.for_general)
-          : (Object.values(S.cm).indexOf(i) >= 0 ? L.for_cluster : L.for_tree);
-        showTip(`<b>${role}</b><br><span class="mono">${L.for_tree} #${i + 1} · ${esc(L.clu_lbl)} ${cl}</span>`, e.clientX, e.clientY);
+    let result;
+    function inspect(i) {
+      hideTip();
+      if (!f.compare) return showTree(i);
+      f.pair[f.target] = i;
+      f.target = 1 - f.target;
+      update();
+    }
+    function choosePoint(indexes) {
+      if (indexes.length === 1) return inspect(indexes[0]);
+      hideTip();
+      $('.fo-choices',dialog).innerHTML = indexes.map(i => `<button class="toolbtn" data-pick="${i}">#${i+1} · ${esc(treeRole(i))}</button>`).join('');
+      dialog.showModal();
+    }
+    dialog.onclick = evt => {
+      const b = evt.target.closest('[data-pick]');
+      if (b || evt.target.closest('.modal-x') || evt.target === dialog) dialog.close();
+      if (b) inspect(+b.dataset.pick);
+    };
+    dialog.onkeydown = evt => evt.stopPropagation();
+    drawForest(viz, choosePoint);
+    const points = Array.from(viz.querySelectorAll('.fpt')).sort((a,b) => +a.dataset.i - +b.dataset.i);
+    function showDetail() {
+      const { groups, minorSide } = result;
+      const [a,b] = f.pair;
+      const rows = Object.keys(groups).flatMap(group => groups[group].map(key => ({ group, side: minorSide(key) })));
+      detail.innerHTML = `
+        <div class="toolbar">
+          <h3 tabindex="-1">${splitTitle} · A #${a+1} / B #${b+1}</h3>
+          <button class="toolbtn" id="fo-split-csv">${ic(SVGI.dl)}${esc(t('export_csv'))}</button>
+          <button class="modal-x" id="fo-collapse" aria-label="${esc(t('close'))}">×</button>
+        </div>
+        <p class="fo-note">${tr('Cada fila muestra el lado menor de una bipartición no trivial. Los demás taxones forman el lado opuesto.', 'Each row shows the smaller side of a non-trivial split. All remaining taxa form its other side.', 'Cada linha mostra o lado menor de uma bipartição não trivial. Os demais táxons formam o lado oposto.')}</p>
+        <div class="tbl-wrap" tabindex="0"><table><thead><tr><th>${tr('Presencia','Presence','Presença')}</th><th>${esc(L.st_taxa)} (${S.data.taxa.length})</th><th>${tr('Lado menor','Smaller side','Lado menor')}</th></tr></thead>
+          <tbody>${rows.map(row=>`<tr><td>${groupNames[row.group]}</td><td>${row.side.length}</td><td>${row.side.map(esc).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+      el('fo-split-csv').onclick = () => {
+        const cols = ['tree_a,tree_b,rf_raw,rf_denominator,rf_normalized,presence,n_minor,n_total,minor_taxa_json'];
+        rows.forEach(row => cols.push([a+1,b+1,result.raw,result.total,result.rf,row.group,row.side.length,S.data.taxa.length,`"${JSON.stringify(row.side).replace(/"/g,'""')}"`].join(',')));
+        download(`splits_${a+1}_${b+1}.csv`, cols.join('\r\n'), 'text/csv;charset=utf-8');
       };
-      el.onmouseleave = hideTip;
-      el.onclick = () => { S.curTreeIdx = i; hideTip(); toast(L.show_medoid); go(6); };   // Árbol medoide
+      el('fo-collapse').onclick = () => { toggleDetail(false); el('fo-expand').focus(); };
+    }
+    function toggleDetail(show) {
+      detail.hidden = !show;
+      el('fo-expand').setAttribute('aria-expanded',show);
+      if (show) {
+        showDetail();
+        $('h3',detail).focus({preventScroll:true});
+        detail.scrollIntoView({block:'nearest'});
+      }
+    }
+    function update() {
+      el('fo-overview').hidden=f.compare;
+      const modeLabel=f.compare?compare:open;
+      $('button',el('fo-find')).title=modeLabel;
+      $('button',el('fo-find')).setAttribute('aria-label',modeLabel);
+      el('fo-compare').hidden=!f.compare;
+      $('#fo-action span', p).textContent = f.compare ? choose : hint;
+      p.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.mode === f.compare));
+      p.querySelectorAll('[data-cl]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cl === f.filter));
+      points.forEach((pt,i) => {
+        const dim = !f.compare && f.filter !== null && f.filter !== S.labels[i];
+        pt.setAttribute('opacity', dim ? '.14' : pt.dataset.opacity);
+      });
+      viz.querySelectorAll('.fo-pair-mark, .fo-link').forEach(marker => marker.remove());
+      if (!f.compare) return toggleDetail(false);
+      const [a,b] = f.pair;
+      f.pair.forEach((idx, i) => {
+        const select = el('fo-pick-' + i), show = $(`[data-show="${i}"]`,p);
+        select.value = idx;
+        select.setAttribute('aria-label', `${L.for_tree} ${i ? 'B' : 'A'}`);
+        show.title = `${open} #${idx+1}`; show.setAttribute('aria-label', show.title);
+        $(`[data-target="${i}"]`,p).setAttribute('aria-pressed', i===f.target);
+      });
+      const pa=points[a].dataset, pb=points[b].dataset, svg=$('svg',viz);
+      svg.insertAdjacentHTML('beforeend', `<g class="fo-link" pointer-events="none"><path d="M${pa.cx} ${pa.cy} L${pb.cx} ${pb.cy}" stroke="#36485c" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/></g>`);
+      [pa,pb].forEach(({cx,cy},i) => {
+        const dy = (+pa.cy <= +pb.cy) === (i===0) ? -20 : 20;
+        svg.insertAdjacentHTML('beforeend', `<g class="fo-pair-mark" transform="translate(${cx} ${cy})" pointer-events="none" fill="#243c43">
+          <circle r="13" stroke="#243c43" stroke-width="1.7" fill="none"/>
+          <circle cy="${dy}" r="10"/><text text-anchor="middle" fill="white" font-size="13" font-weight="700" y="${dy+4.5}">${i?'B':'A'}</text></g>`);
+      });
+      result=forestCompare(a,b);
+      const {raw,total,rf,groups} = result;
+      el('fo-result').innerHTML = `<div class="fo-rf"><strong>${rf.toFixed(4)}</strong><span>${tr('RF normalizada','Normalized RF','RF normalizada')}</span></div>
+        <p class="fo-note">${total ? `${raw} / ${total} · ${tr('Matriz RF','RF matrix','Matriz RF')} ${S.D[a][b].toFixed(2)}` : tr('Sin biparticiones no triviales.','No non-trivial splits.','Sem bipartições não triviais.')}</p>
+        <div class="fo-totals">${['A','AB','B'].map(k=>`<div><strong>${groups[k].length}</strong>${groupNames[k]}</div>`).join('')}</div>`;
+      el('fo-expand').disabled = !total;
+      if (!total) toggleDetail(false);
+      if (!detail.hidden) showDetail();
+    }
+    p.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { f.compare=!!+b.dataset.mode; update(); });
+    p.querySelectorAll('[data-target]').forEach(b => b.onclick = () => { f.target=+b.dataset.target; update(); });
+    p.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => { f.filter=f.filter===+b.dataset.cl ? null : +b.dataset.cl; update(); });
+    p.querySelectorAll('[data-open]').forEach(b => b.onclick = () => showTree(+b.dataset.open));
+    p.querySelectorAll('[data-show]').forEach(b => b.onclick = () => showTree(f.pair[+b.dataset.show]));
+    [0,1].forEach(i=>el('fo-pick-'+i).onchange = e => { f.pair[i]=+e.target.value; f.target=1-i; update(); });
+    el('fo-expand').onclick = () => toggleDetail(detail.hidden);
+    function centerOn(point) {
+      if (!viz.isConnected || !point) return;
+      const {cx,cy}=point.dataset, vb=$('svg',viz).viewBox.baseVal;
+      viz.scrollLeft=(+cx/vb.width)*viz.scrollWidth-viz.clientWidth/2;
+      viz.scrollTop=(+cy/vb.height)*viz.scrollHeight-viz.clientHeight/2;
+    }
+    function zoom() {
+      viz.classList.toggle('fo-zoomed', !!f.zoom);
+      el('fo-zoom').setAttribute('aria-pressed', !!f.zoom);
+      el('fo-zoom').textContent=f.zoom ? t('fit') : tr('Ampliar','Zoom in','Ampliar');
+      if(f.zoom) RAF(()=>centerOn($('.hit',viz) || points[f.compare?f.pair[f.target]:S.gm]));
+    }
+    el('fo-zoom').onclick=()=>{ f.zoom=!f.zoom; zoom(); };
+    zoom();
+    function locate() {
+      viz.querySelectorAll('.hit').forEach(el=>el.classList.remove('hit'));
+      $('#fo-halo',viz)?.remove();
+      f.search=search.value;
+      search.setAttribute('aria-invalid', !!f.search && !search.validity.valid);
+      if (!f.search || !search.validity.valid) return;
+      const target=points[search.valueAsNumber-1];
+      const {cx,cy}=target.dataset;
+      target.classList.add('hit');
+      $('svg',viz).insertAdjacentHTML('beforeend',`<circle id="fo-halo" cx="${cx}" cy="${cy}" r="13" stroke="var(--usach-orange)" stroke-width="2.5" fill="none" pointer-events="none"/>`);
+      centerOn(target);
+    }
+    search.oninput=locate;
+    el('fo-find').onsubmit=e=>{ e.preventDefault(); inspect(search.valueAsNumber-1); };
+    p.querySelectorAll('#fo-proj .lvl').forEach(b => b.onclick = () => {
+      if (b.dataset.p === S.proj) return;
+      S.proj = b.dataset.p;
+      const r = f.projections[S.proj] || (S.proj === 'pca' ? pcaRows(S.D, 2) : { scores: classicalMDS(S.D, 2), pct: null });
+      S.coords = r.scores; S.projPct = r.pct;
+      hideTip(); render();
+      document.querySelector('#fo-proj .on')?.focus({preventScroll:true});
     });
-    // leyenda: los símbolos replican exactamente los del gráfico
-    const uniq = [...new Set(S.labels)].sort((a, b) => a - b);
-    legendEl.innerHTML = uniq.map(cl => `<button class="lg-item" data-cl="${cl}" style="background:none;border:none;cursor:pointer;${S.hlCluster === cl ? 'font-weight:800' : ''}"><span class="lg-dot" style="background:${CLUSTER_COLORS[(cl - 1) % CLUSTER_COLORS.length]}"></span>${esc(L.clu_lbl)} ${cl}</button>`).join('') +
-      `<span class="lg-item"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="7.4" fill="none" stroke="var(--usach-orange)" stroke-width="1.2" stroke-dasharray="2 2"/><path d="${star(8.5, 8.5, 5, 5.6, 2.6)}" fill="var(--usach-orange)" stroke="var(--usach-slate)" stroke-width=".9" stroke-linejoin="round"/></svg>${L.for_general}</span>` +
-      `<span class="lg-item"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="8.5" cy="8.5" r="5.6" fill="${CLUSTER_COLORS[0]}" stroke="var(--usach-slate)" stroke-width="2.2"/></svg>${L.for_cluster}</span>` +
-      `<span class="lg-item" style="color:var(--muted);font-size:11px">${esc(L.for_note)}</span>`;
-    legendEl.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => { const cl = +b.dataset.cl; S.hlCluster = S.hlCluster === cl ? null : cl; render(); });
+    update(); locate();
+    return p;
+  }
+  function drawForest(mount, choosePoint) {
+    const L = I18N[S.lang];
+    const W=700, H=470, l=69,r=W-29, top=20, bottom=H-58;
+    const xs=S.coords.map(c=>c[0]), ys=S.coords.map(c=>c[1]);
+    const xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(...ys), ymax=Math.max(...ys);
+    const dx=xmax-xmin, dy=ymax-ymin;
+    // Misma escala en ambos ejes, también si uno es constante.
+    const unit = Math.max(dx/(r-l-76),dy/(bottom-top-68)) || 1/300;
+    const xmid=(xmax+xmin)/2, ymid=(ymax+ymin)/2;
+    const x=v=>(l+r)/2 + (v-xmid)/unit, y=v=>(top+bottom)/2 - (v-ymid)/unit;
+    const cm=new Set(Object.values(S.cm));
+    const dots = S.coords.map((c,i)=>({i, px:+x(c[0]).toFixed(2), py:+y(c[1]).toFixed(2), rank:i===S.gm?2:cm.has(i)?1:0})).sort((a,b)=>a.rank-b.rank);
+    const ax=i=>S.proj==='pca' ? `PC${i+1}${S.projPct ? ` (${S.projPct[i].toFixed(1)}%)` : ''}` : `${L.for_coord} ${i+1}`;
+    let s=`<svg viewBox="0 0 ${W} ${H}" aria-label="${esc(L.for_h)} · ${S.proj.toUpperCase()}" role="group" font-family="system-ui,sans-serif" font-size="12" fill="var(--muted)">
+      <rect width="${W}" height="${H}" fill="#fff"/>`;
+    const magnitude=10**Math.floor(Math.log10(unit*82));
+    const tick=[1,2,2.5,5,10].map(v=>v*magnitude).find(v=>v>=unit*82) || magnitude*10;
+    for (let j=-8; j<=8; j++) {
+      const v=+(j*tick).toPrecision(4), px=x(v), py=y(v);
+      const attr=`stroke="var(--line)" ${j===0?'stroke-width="1.6"':'stroke-dasharray="3 4"'}`;
+      if (px>=l && px<=r) s+=`<path d="M${px} ${top}V${bottom}" ${attr}/><text text-anchor="middle" x="${px}" y="${bottom+18}">${v}</text>`;
+      if (py>=top && py<=bottom) s+=`<path d="M${l} ${py}H${r}" ${attr}/><text text-anchor="end" x="${l-8}" y="${py+4}">${v}</text>`;
+    }
+    s+=`<path d="M${l} ${top}V${bottom}H${r}" fill="none" stroke="var(--line)"/>
+      <text text-anchor="middle" font-size="13" font-weight="600" x="${(l+r)/2}" y="${H-13}">${esc(ax(0))}</text>
+      <text text-anchor="middle" font-size="13" font-weight="600" transform="translate(17 ${(top+bottom)/2}) rotate(-90)">${esc(ax(1))}</text>`;
+    for (const {i,px,py,rank} of dots) {
+      const col=forestColor(S.labels[i]), opacity=rank?1:.83;
+      const attr=`class="fpt" role="button" aria-label="${esc(`${L.for_tree} #${i+1} · ${treeRole(i)}${parsTag(i)}`)}" tabindex="${rank===2?0:-1}" data-i="${i}" data-cx="${px}" data-cy="${py}" data-opacity="${opacity}" opacity="${opacity}"`;
+      if (rank===2) s+=`<g ${attr}><circle cx="${px}" cy="${py}" r="12" fill="transparent" stroke="var(--usach-orange)" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><path d="${star(px,py,5,9.4,4.4)}" fill="var(--usach-orange)" stroke="var(--usach-slate)" stroke-width="1.3" stroke-linejoin="round"/></g>`;
+      else s+=`<circle cx="${px}" cy="${py}" r="${rank?7.5:5}" fill="${col}" stroke="${rank?'var(--usach-slate)':'#fff'}" stroke-width="${rank?2.4:.85}" ${attr}/>`;
+    }
+    // Los rótulos evitan puntos vecinos sin desplazar las coordenadas.
+    const placed=[];
+    for (const {i,px,py,rank} of dots.slice().reverse()) {
+      if (!rank) continue;
+      const text='#'+(i+1), w=text.length*8;
+      const candidates=[[13,-12],[-13-w,-12],[13,12],[-13-w,12],[-w/2,-23],[-w/2,23]];
+      const pos=candidates.map(([u,v])=>({x:px+u,y:py+v})).find(a =>
+        a.x>l && a.x+w<r && a.y>top+7 && a.y<bottom-7 &&
+        !dots.some(p=>p.i!==i && p.px>a.x-7 && p.px<a.x+w+7 && Math.abs(p.py-a.y)<13) &&
+        !placed.some(b=>b.x<a.x+w+3 && a.x<b.x+b.w+3 && Math.abs(b.y-a.y)<16));
+      if (!pos && rank!==2) continue;
+      const tx=pos?.x ?? px+12, ty=pos?.y ?? py-15;
+      placed.push({x:tx,y:ty,w});
+      s+=`<text x="${tx}" y="${ty+4}" fill="var(--usach-slate)" font-size="13" font-weight="700" stroke="white" stroke-width="3" paint-order="stroke" pointer-events="none">${text}</text>`;
+    }
+    mount.innerHTML=s+'</svg>';
+    const pts=Array.from(mount.querySelectorAll('.fpt')).sort((a,b)=>+a.dataset.i-+b.dataset.i);
+    function tip(i,x,y) {
+      showTip(`<b>${esc(L.for_tree)} #${i+1}</b> · ${esc(treeRole(i))}<br><span class="mono">${S.proj.toUpperCase()} (${S.coords[i].map(v=>v.toFixed(4)).join(', ')})${esc(parsTag(i))}</span>`,x,y);
+    }
+    for (const [i,pt] of pts.entries()) {
+      pt.onmousemove=e=>tip(i,e.clientX,e.clientY);
+      pt.onmouseleave=pt.onblur=hideTip;
+      pt.onfocus=()=>{
+        pts.forEach(p=>p.setAttribute('tabindex',p===pt?0:-1));
+        const b=pt.getBoundingClientRect();
+        tip(i,b.right,b.top);
+      };
+      pt.onkeydown=e=>{
+        if (['Enter',' '].includes(e.key)) { e.preventDefault(); return choosePoint([i]); }
+        const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];
+        if (d) { e.preventDefault(); e.stopPropagation(); pts[(i+d+pts.length)%pts.length].focus(); }
+      };
+      pt.onclick=e=>{
+        if(!e.detail) return choosePoint([i]);
+        const reach=e.pointerType==='touch' ? 14 : 7;
+        const overlap=dots.filter(d=>d.i!==i && Math.hypot(d.px-pt.dataset.cx,d.py-pt.dataset.cy)<reach);
+        choosePoint([i,...overlap.map(d=>d.i)]);
+      };
+    }
   }
   function star(cx, cy, n, R, r) {
     let d = ''; for (let i = 0; i < n * 2; i++) { const ang = Math.PI / n * i - Math.PI / 2; const rad = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + Math.cos(ang) * rad).toFixed(1) + ' ' + (cy + Math.sin(ang) * rad).toFixed(1); } return d + 'Z';
@@ -2071,7 +2232,7 @@
   function pMethod() {
     const L = I18N[S.lang];
     const p = panel(`
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[5])}</div><h2>${esc(L.met_h)} ${hchip('hv')}</h2>
+      <div class="section-top"><div class="eyebrow">${esc(L.steps[4])}</div><h2>${esc(L.met_h)} ${hchip('hv')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.met_p)}</p></div>
       <div class="card pad">
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px">
@@ -2181,7 +2342,7 @@
     const L = I18N[S.lang];
     const idx = curIdx();
     const p = panel(`
-      <div class="section-top"><div class="eyebrow">${esc(L.steps[7])}</div><h2>${esc(L.md_h)} ${hchip('support')}</h2>
+      <div class="section-top"><div class="eyebrow">${esc(L.steps[6])}</div><h2>${esc(L.md_h)} ${hchip('support')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.md_p)}</p></div>
       <div class="card pad">
         <div class="pickbar">
@@ -2265,7 +2426,7 @@
   function countLeaves(n) { if (!n.children.length) return 1; return n.children.reduce((s, c) => s + countLeaves(c), 0); }
   function rampSupport(v) { const c0 = [214, 69, 69], c1 = [224, 165, 58], c2 = [58, 166, 87]; let a, b, tt; if (v < .5) { a = c0; b = c1; tt = v / .5; } else { a = c1; b = c2; tt = (v - .5) / .5; } return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * tt)).join(',')})`; }
   function highlightTaxon(mount, q) {
-    q = q.trim().toLowerCase();
+    q = q.trim().toLowerCase().replace(/\s+/g,'_');
     let hit = 0;
     mount.querySelectorAll('.tlabel').forEach(el => {
       const m = q && el.dataset.name.toLowerCase().indexOf(q) >= 0;
@@ -2287,6 +2448,14 @@
       el.setAttribute('stroke-opacity', m ? '1' : '.35');
     });
     if (q && !hit) toast(t('no_match'), false);
+    else if(q) {
+      const first=Array.from(mount.querySelectorAll('.tlabel')).find(el=>el.dataset.name.toLowerCase().includes(q));
+      if(first){
+        const r=first.getBoundingClientRect(),m=mount.getBoundingClientRect();
+        mount.scrollTop+=r.top-m.top-m.height/2;
+        mount.scrollLeft+=r.left-m.left-m.width/2;
+      }
+    }
   }
 
   /* ---- Paso 7: Temporalidad ---- */
@@ -2385,7 +2554,8 @@
 
   function pTemporality() {
     const L = I18N[S.lang];
-    if (!hasAges()) {
+    const missing=missingTaxa(), n=S.data.taxa.length-missing.length, imp=Object.values(S.ageSrc).filter(x=>x==='env').length;
+    if(n<2){
       const e = panel(`
         <div class="section-top"><div class="eyebrow">${esc(L.steps[8])}</div><h2>${esc(L.tm_h)} ${hchip('parsimony')}</h2></div>
         <div class="card"><div class="empty"><div class="ei">${ic(SVGI.clock)}</div>
@@ -2395,9 +2565,15 @@
       return e;
     }
     const idx = curIdx();
+    const partial=missing.length?`<details class="pf-partial"><summary>${tr('Vista temporal parcial','Partial time tree','Árvore temporal parcial')} · ${n}/${S.data.taxa.length} ${esc(L.st_taxa)} · ${tr('Ver taxones sin edad','Show taxa without ages','Ver táxons sem idades')}</summary>
+      <p>${tr('Solo se omiten en esta figura. La parsimonia y el agrupamiento usan todos los taxones.','These tips are hidden only in this figure. Parsimony and clustering use all taxa.','Omitidos apenas nesta figura. A parcimônia e os grupos usam todos os táxons.')}</p>
+      <p><i>${missing.map(tx=>esc(pretty(tx))).join(', ')}</i></p>
+      <button class="toolbtn" id="tm-go">${esc(L.tm_goages)}</button></details>`:'';
     const p = panel(`
       <div class="section-top"><div class="eyebrow">${esc(L.steps[8])}</div><h2>${esc(L.tm_h)} ${hchip('clade')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.tm_p)}</p></div>
+      ${partial}
+      ${imp?`<div class="pf-partial">${esc(L.ag_imp_t.replace('{n}',imp))}</div>`:''}
       <div class="card pad">
         <div class="pickbar">
           <label class="field" for="tm-pick">${esc(L.md_pick)}</label>
@@ -2437,12 +2613,19 @@
         <div class="hint" style="margin-top:6px">${ic(SVGI.info)}${esc(L.pick_sync)}</div>
       </div>`);
     const redraw = () => {
-      drawTimeTree($('#tm-viz', p), medoidTreeWithSupport(curIdx()), $('#tm-legend', p));
+      // El subárbol temporal se vuelve a construir sin tocar topologías ni puntajes.
+      const keepDated=node=>{
+        if(!node.children.length)return ageOf(node.name)?node:null;
+        node.children=node.children.map(keepDated).filter(Boolean);
+        return node.children.length>1?node:node.children[0]||null;
+      };
+      drawTimeTree($('#tm-viz', p), keepDated(parseNewick(S.data.newicks[curIdx()])), $('#tm-legend', p));
       $('#tm-role', p).textContent = treeRole(curIdx()) + parsTag(curIdx());
       const q = $('#tm-search', p).value;
       if (q) highlightTaxon($('#tm-viz', p), q);
     };
     redraw();
+    if($('#tm-go',p))$('#tm-go',p).onclick=()=>go(7);
     $('#tm-pick', p).onchange = e => { S.curTreeIdx = +e.target.value; redraw(); };
     $('#tm-search', p).oninput = e => highlightTaxon($('#tm-viz', p), e.target.value);
     $('#tm-clades', p).onclick = e => fetchClades(e.currentTarget);
@@ -2458,7 +2641,7 @@
       };
     });
     toolbar($('#tm-tools', p), [
-      { label: t('export_nwk'), onClick: () => downloadNwk(curIdx()) },
+      { label: tr('Newick completo','Full Newick','Newick completo'), onClick: () => downloadNwk(curIdx()) },
       { label: t('export_svg'), onClick: () => download('time_tree.svg', svgString(resolveVars($('#tm-viz svg', p))), 'image/svg+xml') },
       { label: t('export_png'), onClick: () => svgToPng($('#tm-viz svg', p), 'time_tree.png') }
     ]);
@@ -2507,6 +2690,9 @@
     let s = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;display:block">`;
     s += `<rect width="${W}" height="${H}" fill="var(--surface)"/>`;
 
+    const nImp=Object.values(S.ageSrc).filter(x=>x==='env').length;
+    const stamp=`${leaves.length}/${S.data.taxa.length} ${L.st_taxa} · ${S.tsType} · ${tr('Imputados','Imputed','Imputados')} ${nImp}`;
+    s+=`<text x="${left}" y="11" font-size="10" fill="#435e53">${esc(stamp)}</text>`;
     // tinte de fondo con el nivel más fino activo (columnas estratigráficas)
     const finest = bandsByLevel.length ? bandsByLevel[bandsByLevel.length - 1] : null;
     if (finest) finest.items.forEach(b => {
@@ -2666,6 +2852,7 @@
     $('#cp-acite', FOOT).onclick = () => copy(ARACKAR.cite());
     $('#cp-abib', FOOT).onclick = () => copy(ARACKAR.bibtex());
     $('#cp-bib', FOOT).onclick = () => copy(bibtex);
+    PFCite.extra(FOOT);
     FOOT.querySelectorAll('[data-th]').forEach(b => {
       b.onclick = () => {
         const th = THESES[+b.dataset.th];
@@ -2721,6 +2908,7 @@
    * 13. Atajos de teclado
    * ==================================================================== */
   addEventListener('keydown', e => {
+    if(S.computing||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'Escape') { closeModal(); closePop(); endTour(); hideTip(); return; }
     if (e.key === 'ArrowRight') { if (S.step < I18N[S.lang].steps.length - 1) go(S.step + 1); }
@@ -2744,29 +2932,42 @@
     // un envío de hace horas no es lo que el usuario está mirando ahora
     if (h.at && Date.now() - h.at > 10 * 60 * 1000) { localStorage.removeItem('pf_handoff'); return null; }
     localStorage.removeItem('pf_handoff');   // se consume una vez
+    const c=PFCases.get(h.exampleKey);
+    const ages={};
+    if(c&&c.ages){
+      const source=PFCases.data(c.key,S.lang);
+      for(const tx of h.taxa)if(source.ages[tx])ages[tx]=source.ages[tx];
+    }
+    if(c&&!Object.keys(h.costs||{}).length){
+      const out=PFCases.data(c.key,S.lang).taxa[0];if(h.taxa.includes(out))h.newicks=h.newicks.map(nw=>PFRootNewick(nw,out,S.lang));
+    }
     return {
-      key: 'handoff',
+      key: 'handoff',exampleKey:c?.key,
       name: h.name || '—',
       group: '',
       desc: { es: '', en: '', pt: '' },
       taxa: h.taxa,
       newicks: h.newicks,
-      ages: {},
+      ages, inactive:h.inactive,weights:h.weights,costs:h.costs,gapAsState:h.gapAsState,nst:h.nst,implied:h.implied,
       matrix: h.matrix,
       ordered: h.ordered || [],
       parsRef: h.best,
-      parsRefSrc: 'módulo 1',
+      parsRefSrc: tr('módulo 1','module 1','módulo 1'),
       nTrees: h.newicks.length,
       nTaxa: h.taxa.length,
-      _handoff: { seed: h.seed, truncated: !!h.truncated, best: h.best }
+      _handoff: { cfg:h.cfg,seed: h.seed, truncated: !!h.truncated, best: h.best }
     };
   }
 
   function boot() {
     // Sin onboarding automático: la guía se inicia con un clic ("Ver guía"),
     // ya con el idioma elegido por el usuario.
-    document.documentElement.lang = S.lang;
-    const hand = readHandoff();
+    document.documentElement.lang=S.lang;
+    const params=new URLSearchParams(location.search);
+    const hand = params.get('from')==='inferencia'?readHandoff():null;
+    if(!hand&&PFCases.get(params.get('example'))){
+      try{loadDataset(PFCases.data(params.get('example'),S.lang));S.step=2;renderChrome();render();return}catch(err){toast(err.message,false)}
+    }
     if (hand) {
       loadDataset(hand);
       renderChrome();

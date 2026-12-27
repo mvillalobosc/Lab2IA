@@ -32,7 +32,7 @@ function shuffleIn(a, rnd) {
 /* ========================= empaquetado de matriz ========================= */
 
 const ALLF = 0xFFFFFFFF | 0;
-const GAP_STATE = 15;
+const GAP_STATE = 31;
 
 function tokMaskF(tok, gap) {
   if (tok === '?') return ALLF;
@@ -72,20 +72,55 @@ function complement(n, keep) {
 function packData(matrix, taxa, opts) {
   opts = opts || {};
   const nTax = taxa.length;
+  const msg = (es, en, pt) => opts.lang === 'en' ? en : opts.lang === 'pt' ? pt : es;
+  if (nTax < 2 || new Set(taxa).size !== nTax || !matrix[taxa[0]] || !matrix[taxa[0]].length) {
+    throw new Error(msg('Revise la matriz y los taxones', 'Check the matrix and taxa', 'Confira a matriz e os táxons'));
+  }
   const nchar = matrix[taxa[0]].length;
   const ord = new Set(opts.ordered || []);
   const off = new Set(opts.inactive || []);
   const wts = opts.weights || {};
-  const nst = opts.nst || 8;
+  let nst = opts.nst || 8;
   const gap = !!opts.gapAsState;
   const strip = opts.stripUninformative !== false;
 
   const costs = opts.costs || {};             // { idxCarácter: matriz kxk }
+  // Evita desplazar un bit fuera de su máscara o propagar Infinity cuando
+  // una edición deja estados sin costo de transición definido.
+  const hasGap = new Set(), hasV = new Set();
+  for (const tx of taxa) {
+    const row = matrix[tx];
+    if (!row || row.length !== nchar) throw new Error(tx + ' · ' + msg('Fila incompleta', 'Inconsistent row length', 'Linha incompleta'));
+    for (let c = 0; c < nchar; c++) {
+      const tok = row[c];
+      if (off.has(c) || wts[c] === 0 || tok === '?') continue;
+      if (tok === '-') { if (gap) hasGap.add(c); continue; }
+      if (typeof tok !== 'string' || !/^[0-9a-v]+$/i.test(tok.replace(/\s+/g, ''))) {
+        throw new Error(tx + ' · ' + msg('Estado no válido', 'Invalid state', 'Estado inválido') + ' #' + c);
+      }
+      for (const ch of tok) {
+        const state = parseInt(ch, 36);
+        if (state === GAP_STATE) hasV.add(c);
+        if (state >= nst) nst = state + 1;
+        if (costs[c] && state >= costs[c].length) throw new Error(tx + ' · Sankoff #' + c + ' · ' + msg('Falta el costo de un estado', 'Missing state cost', 'Falta o custo de um estado'));
+      }
+    }
+  }
   const keepF = [], keepW = [], keepS = [], dropF = [], dropW = [];
   for (let c = 0; c < nchar; c++) {
     if (off.has(c)) continue;
     if ((wts[c] == null ? 1 : wts[c]) === 0) continue;
-    if (costs[c]) { keepS.push(c); continue; }   // Sankoff: no se filtra ni se poda
+    if (wts[c] != null && (!Number.isFinite(wts[c]) || wts[c] < 0)) throw new Error(msg('Peso no válido', 'Invalid weight', 'Peso inválido') + ' #' + c);
+    if (costs[c]) {
+      if (hasGap.has(c)) throw new Error('Sankoff #' + c + ' · ' + msg('Trate los guiones como datos faltantes', 'Treat gaps as missing data', 'Trate lacunas como dados ausentes'));
+      if (opts.implied > 0) throw new Error('Sankoff · ' + msg('Use pesos iguales', 'Use equal weights', 'Use pesos iguais'));
+      const table = costs[c];
+      if (!Array.isArray(table) || !table.length || table.some(row => !Array.isArray(row) || row.length !== table.length || row.some(v => !Number.isFinite(v) || v < 0))) {
+        throw new Error('Sankoff #' + c + ' · ' + msg('Revise los costos', 'Check costs', 'Confira os custos'));
+      }
+      keepS.push(c); continue;
+    }
+    if (!ord.has(c) && hasGap.has(c) && hasV.has(c)) throw new Error('V + - · ' + msg('Trate los guiones como datos faltantes', 'Treat gaps as missing data', 'Trate lacunas como dados ausentes') + ' #' + c);
     const inf = !strip || isInformative(matrix, taxa, c, gap);
     if (ord.has(c)) (inf ? keepW : dropW).push(c); else (inf ? keepF : dropF).push(c);
   }
@@ -1167,7 +1202,7 @@ function searchMP(D, opts) {
 
 /* ====================== Newick / consenso / colapsado ====================== */
 
-function nwName(s) { return /[\s(),:;'\[\]]/.test(s) ? "'" + String(s).replace(/'/g, "''") + "'" : s; }
+function nwName(s) { return /[\s(),:;'"*\[\]]/.test(s) ? "'" + String(s).replace(/'/g, "''") + "'" : s; }
 
 /** Árbol binario -> Newick. */
 function toNewick(t, taxa) {

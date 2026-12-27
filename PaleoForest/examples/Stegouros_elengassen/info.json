@@ -1,0 +1,153 @@
+{
+  "species": "Stegouros elengassen",
+  "nTrees": 100,
+  "nTaxa": 75,
+  "nAges": 71,
+  "matrixCredit": "Riguetti et al. (2022)",
+  "doi": "10.1038/s41598-022-15535-6",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Marasuchus_lilloensis",
+  "cfg": {
+    "mode": "SPR",
+    "replicates": 14,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 75,
+  "nChar": 383,
+  "ordered": [
+    1,
+    22,
+    30,
+    38,
+    124,
+    162,
+    195,
+    202,
+    203,
+    221,
+    226,
+    237,
+    242,
+    246,
+    267,
+    291,
+    295,
+    301,
+    305,
+    319,
+    360
+  ],
+  "unique": 100,
+  "truncated": true,
+  "best": 1268,
+  "scores": [
+    1268
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 1366,
+      "final": 1269,
+      "best": 1269,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 1323,
+      "final": 1268,
+      "best": 1268,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 1328,
+      "final": 1273,
+      "best": 1268,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 1342,
+      "final": 1281,
+      "best": 1268,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 1369,
+      "final": 1272,
+      "best": 1268,
+      "archive": 2
+    },
+    {
+      "rep": 5,
+      "wagner": 1328,
+      "final": 1272,
+      "best": 1268,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 1354,
+      "final": 1268,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 7,
+      "wagner": 1349,
+      "final": 1269,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 8,
+      "wagner": 1342,
+      "final": 1269,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 9,
+      "wagner": 1367,
+      "final": 1271,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 10,
+      "wagner": 1351,
+      "final": 1275,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 11,
+      "wagner": 1372,
+      "final": 1277,
+      "best": 1268,
+      "archive": 3
+    },
+    {
+      "rep": 12,
+      "wagner": 1309,
+      "final": 1268,
+      "best": 1268,
+      "archive": 4
+    },
+    {
+      "rep": 13,
+      "wagner": 1317,
+      "final": 1268,
+      "best": 1268,
+      "archive": 5
+    }
+  ],
+  "agesSource": "Paleobiology Database · occs/taxa · 2026-12-26 · exact accepted species · firstapp_max_ma, lastapp_min_ma · CC BY 4.0"
+}

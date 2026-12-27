@@ -27,8 +27,15 @@ function toFlat(nw, taxIdx, nTax) {
       return { kids: k };
     }
     let nm = '';
-    if (nw[i] === "'") { i++; while (i < nw.length && nw[i] !== "'") { nm += nw[i]; i++; } i++; }
-    else while (i < nw.length && ',();'.indexOf(nw[i]) < 0) { nm += nw[i]; i++; }
+    if (nw[i] === "'") {
+      i++;
+      while (i < nw.length) {
+        const c = nw[i++];
+        if (c !== "'") nm += c;
+        else if (nw[i] === "'") { nm += "'"; i++; }
+        else break;
+      }
+    } else while (i < nw.length && ',();'.indexOf(nw[i]) < 0) { nm += nw[i]; i++; }
     return { kids: [], name: nm.trim() };
   }
   const r = node();
@@ -37,14 +44,20 @@ function toFlat(nw, taxIdx, nTax) {
   if (!ok) return null;
   const t = PFSearch.newTree(nTax);
   const ints = []; for (let k = nTax; k < t.nNode; k++) ints.push(k);
+  const used = new Set();
   let bad = false;
   function build(x) {
-    if (!x.kids.length) { const ix = taxIdx[x.name]; if (ix == null) { bad = true; return 0; } return ix; }
+    if (!x.kids.length) {
+      const ix = taxIdx[x.name];
+      if (!Number.isInteger(ix) || used.has(ix)) { bad = true; return 0; }
+      used.add(ix);
+      return ix;
+    }
     const m = ints.pop(), a = build(x.kids[0]), b = build(x.kids[1]);
     t.left[m] = a; t.right[m] = b; t.up[a] = m; t.up[b] = m; return m;
   }
   const rt = build(r);
-  if (bad) return null;
+  if (bad || used.size !== nTax || ints.length) return null;
   t.root = rt; t.up[rt] = -1; t.free = ints;
   return t;
 }
@@ -77,11 +90,12 @@ self.onmessage = async function (e) {
 
     if (m.cmd === 'expand') {
       const D = PFSearch.packData(m.matrix, m.taxa, m.pack);
-      const taxIdx = {}; m.taxa.forEach(function (n, i) { taxIdx[n] = i; });
+      const taxIdx = Object.create(null); m.taxa.forEach(function (n, i) { taxIdx[n] = i; });
       const arc = new PFSearch.Archive(m.hold || 10000);
       m.newicks.forEach(function (nw) {
         const t = toFlat(nw, taxIdx, m.taxa.length);
-        if (t) arc.add(t, PFSearch.splitKey(t, D));
+        if (!t) throw new Error('Newick · ' + (m.pack.lang === 'en' ? 'Inconsistent taxa' : m.pack.lang === 'pt' ? 'Táxons inconsistentes' : 'Taxones inconsistentes'));
+        arc.add(t, PFSearch.splitKey(t, D));
       });
       const rnd = PFSearch.mulberry32(m.seed || 1);
       let best = m.best;

@@ -13,8 +13,16 @@
 (function (root) {
 'use strict';
 
+let localURL;
+function createWorker() {
+  if (root.PFWorkerSource && location.protocol === 'file:') {
+    localURL ||= URL.createObjectURL(new Blob([root.PFWorkerSource], {type:'text/javascript'}));
+    return new Worker(localURL);
+  }
+  return new Worker('js/search-worker.js');
+}
 function canWork() {
-  try { const w = new Worker('js/search-worker.js'); w.terminate(); return true; }
+  try { const w = createWorker(); w.terminate(); return true; }
   catch (e) { return false; }
 }
 
@@ -50,35 +58,44 @@ function runPool(opts) {
   let done = 0, failed = null;
   const results = [];
   const t0 = Date.now();
-  const seen = {};   // rep -> último aviso, para no pisar el progreso entre hilos
-
   return new Promise(function (resolve, reject) {
     function killAll() { workers.forEach(function (w) { try { w.terminate(); } catch (e) {} }); }
+    function fail(error) {
+      if (failed) return;
+      failed = error || new Error('Worker');
+      killAll(); reject(failed);
+    }
+    function post(worker, data) {
+      try { worker.postMessage(data); } catch (e) { fail(e); }
+    }
 
     parts.forEach(function (sl, i) {
+      if (failed) return;
       let w;
-      try { w = new Worker('js/search-worker.js'); }
-      catch (e) { failed = e; return; }
+      try { w = createWorker(); }
+      catch (e) { fail(e); return; }
       workers.push(w);
-      w.onerror = function (e) { if (!failed) { failed = e; killAll(); reject(e); } };
+      w.onerror = w.onmessageerror = fail;
       w.onmessage = function (e) {
+        if (failed) return;
         const d = e.data;
         if (d.type === 'progress') {
           if (opts.onProgress) {
             const p = d.p;
-            if (p.phase === 'replicate') { seen[p.rep] = p; p.threads = parts.length; }
+            if (p.phase === 'replicate') p.threads = parts.length;
             opts.onProgress(p);
           }
           return;
         }
-        if (d.type === 'error') { if (!failed) { failed = new Error(d.message); killAll(); reject(failed); } return; }
+        if (d.type === 'error') { fail(new Error(d.message)); return; }
         if (d.type === 'slice') {
-          results.push(d);
+          // El orden de llegada no debe decidir qué topologías se conservan.
+          results[i] = d;
           w.terminate();
           if (++done === parts.length) merge();
         }
       };
-      w.postMessage({
+      post(w, {
         cmd: 'run', matrix: opts.matrix, taxa: opts.taxa, pack: opts.pack,
         search: Object.assign({}, search, {
           replicates: sl.count, repFrom: sl.from, repTotal: search.replicates, expand: false
@@ -86,7 +103,8 @@ function runPool(opts) {
       });
     });
 
-    if (!workers.length) { reject(new Error('sin workers')); return; }
+    if (failed) return;
+    if (!workers.length) { fail(new Error('sin workers')); return; }
 
     function merge() {
       // el mejor global manda: lo que traiga un hilo con un largo peor se tira
@@ -104,13 +122,14 @@ function runPool(opts) {
 
       if (opts.onPhase) opts.onPhase('expand');
       let ex;
-      try { ex = new Worker('js/search-worker.js'); }
-      catch (e) { reject(e); return; }
-      ex.onerror = function (e) { ex.terminate(); reject(e); };
+      try { ex = createWorker(); }
+      catch (e) { fail(e); return; }
+      ex.onerror = ex.onmessageerror = fail;
       ex.onmessage = function (e) {
+        if (failed) return;
         const d = e.data;
         if (d.type === 'progress') { if (opts.onProgress) opts.onProgress(d.p); return; }
-        if (d.type === 'error') { ex.terminate(); reject(new Error(d.message)); return; }
+        if (d.type === 'error') { fail(new Error(d.message)); return; }
         if (d.type === 'done') {
           ex.terminate();
           d.threads = parts.length;
@@ -119,7 +138,7 @@ function runPool(opts) {
         }
       };
       workers.push(ex);
-      ex.postMessage({
+      post(ex, {
         cmd: 'expand', matrix: opts.matrix, taxa: opts.taxa, pack: opts.pack,
         newicks: nwk, best: best, hold: search.hold, seed: search.seed,
         mode: search.mode, log: log, ms: Date.now() - t0

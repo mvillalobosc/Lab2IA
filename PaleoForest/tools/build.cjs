@@ -1,0 +1,59 @@
+// Node.js 18+. Reconstruye los dos recursos locales. No recalcula árboles.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const home = path.resolve(__dirname,'..');
+const read = rel => {
+  const bytes = fs.readFileSync(path.join(home,rel));
+  try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+  catch (_) { return new TextDecoder('windows-1252').decode(bytes); }
+};
+global.window = global;
+for (const f of ['js/pipeline.js','js/nexus.js','js/cases.js']) vm.runInThisContext(read(f),{filename:f});
+
+const samples = window.PFSamples = {};
+const runFields = ['cfg','nTax','nChar','ordered','unique','truncated','best','scores','log'];
+for (const sample of PFCases.cases) {
+  // Arackar usa la matriz y la configuración de referencia en data/arackar/.
+  if (sample.key === 'arackar') continue;
+  const dir = 'examples/' + sample.path + '/';
+  const info = JSON.parse(read(dir + 'info.json'));
+  const tnt = read(dir + 'matrix.tnt');
+  const csv = sample.ages ? read(dir + 'ages.csv') : '';
+  const nwk = read(dir + 'trees.nwk');
+  const item = samples[sample.key] = {tnt,csv,nwk};
+  if (['stegouros','stegouros-f','gonkoken'].includes(sample.key)) {
+    for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
+    item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
+  }
+  const original={gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
+  if(original){
+    const m=PFNexus.read(read(dir+original),'es'), t=PFImport.matrix(tnt,'es');
+    for(const k of ['matrix','taxa','weights','ordered','inactive'])assert.deepEqual(JSON.parse(JSON.stringify(m[k])),JSON.parse(JSON.stringify(t[k])),dir+' · '+k);
+    item.polymorphs=m.polymorphs;
+  }
+  const data = PFCases.data(sample.key,'es');
+  assert.deepEqual(PFImport.trees(read(dir + 'trees.tre'),data.taxa,'es'),data.newicks,dir + 'TRE y NWK no coinciden');
+  if (item.run) {
+    assert.equal(data.nTrees,info.unique);
+    assert.equal(data.nTaxa,info.nTax);
+    assert.equal(data.nchar,info.nChar);
+    assert.deepEqual(data.ordered,info.ordered);
+    const score = PFMakeTreeScorer(data.matrix,data);
+    const values = [...new Set(data.newicks.map(parseNewick).map(score))];
+    assert.deepEqual(values,info.scores,dir + 'Puntajes no reproducibles');
+    assert.equal(values[0],info.best);
+  }
+  console.log(sample.key, '·',data.nTaxa,'taxones ·',data.nTrees,'árboles');
+}
+const loader = /importScripts\('search\.js'\);/;
+const worker = read('js/search-worker.js');
+assert.ok(loader.test(worker),'Revise la ruta del motor en search-worker.js');
+const source = read('js/search.js') + '\n' + worker.replace(loader,'');
+new vm.Script(source, {filename:'local-worker.js'});
+fs.mkdirSync(path.join(home,'data'),{recursive:true});
+fs.writeFileSync(path.join(home,'data/cases.js'),'window.PFSamples='+JSON.stringify(samples)+';\n');
+fs.writeFileSync(path.join(home,'js/local-worker.js'),'/* Local worker · see tools/build.cjs */\nwindow.PFWorkerSource='+JSON.stringify(source)+';\n');
+console.log('Listos · data/cases.js · js/local-worker.js');

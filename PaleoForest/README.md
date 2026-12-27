@@ -1,330 +1,64 @@
-# PaleoForest
+# PaleoForest 2.1
 
-<p align="center">
-  <img src="assets/favicon.svg" width="86" alt="PaleoForest logo">
-</p>
+**Filogenia morfológica y paisajes topológicos · DIINF, Universidad de Santiago de Chile**
 
-<p align="center">
-  <b>Suite web para inferencia filogenética morfológica y análisis de paisajes topológicos</b><br>
-  <b>Web suite for morphological phylogenetic inference and topological-landscape analysis</b><br>
-  <b>Suíte web para inferência filogenética morfológica e análise de paisagens topológicas</b>
-</p>
-
-<p align="center">
-  <a href="https://mvillalobosc.diinf.usach.cl/PaleoForest/">Live application / Aplicación en línea</a> ·
-  <a href="#español">Español</a> ·
-  <a href="#english">English</a> ·
-  <a href="#português">Português</a>
-</p>
-
-<p align="center">
-  <img src="assets/readme/screenshot-home.png" alt="PaleoForest main interface" width="920">
-</p>
-
----
+[Español](#español) · [English](#english) · [Português](#português) · [Métodos, fuentes y reproducibilidad de los nuevos casos](METODOS.md)
 
 ## Español
 
-### 1. ¿Qué es PaleoForest?
-
-**PaleoForest** es una aplicación web estática para trabajar con datos filogenéticos morfológicos desde la matriz de caracteres hasta la exploración de un conjunto de árboles igualmente parsimoniosos.
-
-La suite se divide en dos módulos independientes y conectados:
-
-| Módulo | Propósito |
-|---|---|
-| **Inferencia filogenética** | Permite cargar, crear y editar matrices TNT, configurar el tratamiento de los caracteres y buscar árboles más parsimoniosos. |
-| **Paisajes topológicos** | Calcula distancias Robinson-Foulds, agrupa topologías, selecciona árboles medoides y representa los resultados en el tiempo geológico. |
-
-Toda la ejecución ocurre en el navegador. La aplicación no necesita backend, base de datos, compilación ni instalación de dependencias para usar los archivos incluidos.
-
-### 2. Funcionalidades principales
-
-#### Módulo 1: inferencia filogenética
-
-- Carga matrices morfológicas en formato `.tnt`.
-- Incluye un editor de celdas, taxones y caracteres.
-- Permite añadir o eliminar taxones y caracteres.
-- Gestiona datos faltantes (`?`), vacíos (`-`) y polimorfismos.
-- Configura caracteres no aditivos, aditivos y Sankoff.
-- Permite activar, desactivar y ponderar caracteres.
-- Lee, edita y exporta bloques `ccode`.
-- Busca árboles mediante adición aleatoria, Neighbor Joining o árboles iniciales aleatorios.
-- Implementa rearreglos NNI, SPR y TBR.
-- Incluye ratchet, múltiples réplicas, semilla reproducible y fusión de árboles.
-- Puede distribuir las réplicas entre Web Workers.
-- Conserva las topologías empatadas en el mejor puntaje encontrado.
-- Genera consensos estricto, de mayoría y de mayoría extendida.
-- Calcula soporte de biparticiones dentro del conjunto.
-- Puede puntuar la meseta de árboles con Mk/Mkv como análisis complementario.
-- Exporta matrices, árboles, consensos y resultados en formatos reutilizables.
-
-#### Módulo 2: paisajes topológicos
-
-- Carga árboles en `.tre`, `.tree`, `.nwk` o `.newick`.
-- Usa una matriz TNT para comprobar parsimonia y configuración de caracteres.
-- Lee rangos fósiles desde `ages.csv`.
-- Calcula la matriz de distancias Robinson-Foulds normalizadas.
-- Detecta y excluye automáticamente un consenso estricto agregado al final del archivo de árboles.
-- Implementa **PAM, K-Means, FANNY, CLARA, SOM, DBSCAN y MST-kNN**.
-- Evalúa las particiones mediante Dunn, Connectivity y Silhouette.
-- Selecciona la combinación de método y número de clústeres mediante hipervolumen multiobjetivo.
-- Identifica el medoide general y los medoides de cada clúster.
-- Proyecta el conjunto con PCA o MDS clásico.
-- Muestra el bosque filogenético como un gráfico interactivo.
-- Calcula soporte de nodos para el árbol seleccionado.
-- Consulta opcionalmente PaleoDB y Macrostrat para completar edades fósiles.
-- Escala el árbol en el tiempo geológico con varios métodos.
-- Exporta tablas y visualizaciones en formatos como CSV, SVG y PNG.
-- Ofrece interfaz completa en **español**, **inglés** y **portugués**.
-
-### 3. Estructura del repositorio
-
-```text
-.
-├── index.html
-├── inferencia.html
-├── pipeline.html
-├── LICENSE
-├── README.md
-├── assets/
-│   ├── README.md
-│   ├── favicon.svg
-│   ├── styles.css
-│   └── readme/
-│       ├── screenshot-home.png
-│       ├── screenshot-inference.png
-│       ├── screenshot-pipeline.png
-│       └── screenshot-forest.png
-├── js/
-│   ├── README.md
-│   ├── hub.js
-│   ├── inferencia.js
-│   ├── search.js
-│   ├── search-pool.js
-│   ├── search-worker.js
-│   ├── mk.js
-│   ├── app.js
-│   ├── pipeline.js
-│   ├── paleodb.js
-│   ├── macrostrat.js
-│   ├── geoscale.js
-│   ├── i18n.js
-│   ├── i18n-inf.js
-│   ├── cite.js
-│   └── tour.js
-├── data/
-│   ├── README.md
-│   └── arackar/
-│       ├── dataset.js
-│       ├── matrix.tnt
-│       ├── trees.tre
-│       ├── trees.nwk
-│       ├── ages.csv
-│       └── meta.json
-├── examples/
-│   ├── README.md
-│   ├── Arackar_licanantay/
-│   ├── Burkesuchus_mallingrandensis/
-│   └── Chilesaurus_diegosuarezi/
-└── tools/
-    ├── README.md
-    └── prep.py
-```
+### Inicio rápido
 
-| Archivo o carpeta | Rol |
-|---|---|
-| `index.html` | Portada que conecta ambos módulos. |
-| `inferencia.html` | Interfaz del editor de matrices y de la búsqueda de árboles. |
-| `pipeline.html` | Interfaz del análisis de paisajes topológicos. |
-| `assets/styles.css` | Diseño visual, respuesta móvil y paleta institucional. |
-| `js/hub.js` | Lógica de la portada y navegación entre módulos. |
-| `js/inferencia.js` | Estado, interfaz y flujo del módulo de inferencia. |
-| `js/search.js` | Motor de búsqueda parsimoniosa, rearreglos, ratchet, consensos y soporte. |
-| `js/search-pool.js` y `js/search-worker.js` | Paralelización de réplicas mediante Web Workers. |
-| `js/mk.js` | Puntaje complementario Mk/Mkv sobre los árboles encontrados. |
-| `js/app.js` | Estado, interfaz, visualizaciones y exportación del módulo topológico. |
-| `js/pipeline.js` | Distancias, proyecciones, agrupamiento, hipervolumen, medoides y parsimonia. |
-| `js/paleodb.js` | Consulta y emparejamiento de taxones con Paleobiology Database. |
-| `js/macrostrat.js` | Consulta opcional de unidades estratigráficas en Macrostrat. |
-| `js/geoscale.js` | Escala cronoestratigráfica usada en la temporalidad. |
-| `js/i18n.js` y `js/i18n-inf.js` | Diccionarios ES/EN/PT de la aplicación. El bloque `UX` al inicio de `js/app.js` guarda otros textos del módulo 2. |
-| `js/cite.js` | Pie de referencias compartido; arma la cita y el BibTeX del artículo. |
-| `js/tour.js` | Recorrido guiado que usan ambos módulos. |
-| `data/arackar/` | Conjunto precargado de *Arackar licanantay*. |
-| `examples/` | Conjuntos adicionales para carga manual. |
-| `tools/prep.py` | Utilidad para preparar los archivos web desde datos de origen. Depende de carpetas que no están en este repositorio (ver 13.1). |
+1. **Descomprime el ZIP y abre [index.html](index.html)** en un navegador moderno. Mantén juntas las carpetas de la aplicación. Los ejemplos funcionan sin conexión.
+2. En **Fósiles de Chile**, elige una especie. Para *Stegouros*, selecciona también la matriz publicada que quieres estudiar.
+3. Para ver resultados con los árboles incluidos, pulsa **Analizar árboles** y luego **Ejecutar análisis** en Configuración. Prueba *Arackar* para explorar el bosque y el árbol en el tiempo geológico.
+4. Para repetir la búsqueda o modificar los datos, pulsa **Abrir matriz**. Revisa los caracteres, pasa a **Búsqueda** y pulsa **Ejecutar**. Una búsqueda grande puede tardar varios minutos.
 
-Las carpetas tienen su propio `README.md` con el detalle de cada archivo: [assets/](assets/README.md), [data/](data/README.md), [examples/](examples/README.md), [js/](js/README.md) y [tools/](tools/README.md).
+También puedes entrar directamente en [Inferencia](inferencia.html) o [Paisajes](pipeline.html) con archivos propios. La portada incluye una guía rápida y referencias.
 
-### 4. Capturas
+### Intercambio con Mesquite y TNT
 
-| Portada de la suite | Editor de matriz morfológica |
-|---|---|
-| ![Portada de PaleoForest](assets/readme/screenshot-home.png) | ![Editor de matriz](assets/readme/screenshot-inference.png) |
+1. En **Inferencia**, abre un NEXUS morfológico de Mesquite (`.nex` o `.nexus`) o una matriz TNT (`.tnt`). La pantalla muestra los avisos sobre bloques omitidos.
+2. Revisa las celdas y los caracteres. **Mesquite · .nex** descarga la matriz en NEXUS. **TNT · .tnt** genera `xread` y `ccode` con índices desde cero.
+3. Tras la búsqueda, usa **Matriz y árboles · .nex** para abrir el conjunto en un lector NEXUS. Para TNT abre la matriz `.tnt` y luego el `.tre` de la misma búsqueda. Cada número de hoja identifica una fila de esa matriz. El archivo Newick conserva los nombres.
+4. Para puntuar árboles externos en **Paisajes topológicos**, combina un `.tre` o `.nwk` con su matriz NEXUS o TNT. Si la matriz está dentro de un NEXUS combinado, el lector de matrices utiliza únicamente sus caracteres y ajustes. Selecciona los árboles por separado.
 
-| Pipeline topológico | Bosque filogenético |
-|---|---|
-| ![Pipeline de paisajes topológicos](assets/readme/screenshot-pipeline.png) | ![Bosque filogenético](assets/readme/screenshot-forest.png) |
+La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivos. Esta versión admite una sola matriz `STANDARD` etiquetada, sin intercalado. Guarda el proyecto JSON para preservar el tratamiento de vacíos y los costos Sankoff. Consulta [los límites del intercambio](METODOS.md) antes de comparar resultados.
 
-Las capturas fueron generadas directamente desde los archivos HTML, CSS, JavaScript y datos incluidos en esta aplicación. No corresponden a imágenes tomadas de las tesis.
+### Casos disponibles en ambos módulos
 
-### 5. Manual de uso
+| Especie y matriz | Taxones | Caracteres | Árboles incluidos en el análisis | Taxones con edades |
+|---|---:|---:|---:|---:|
+| *Arackar licanantay* | 88 | 405 | 96 | 88 |
+| *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
+| *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 | 190 | 100¹ | 58 (PBDB) |
+| *Gonkoken nanoi* | 77 | 365 | 6 | 77 |
+| *Chilesaurus diegosuarezi* | 62 | 412 | 100 | 0 |
+| *Burkesuchus mallingrandensis* | 111 | 448 | 100 | 111 |
 
-#### 5.1 Elegir un módulo
+¹ Las dos búsquedas de *Stegouros* alcanzaron el límite de almacenamiento de 100 topologías. Las matrices son ampliaciones distintas publicadas en 2022. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
 
-La portada permite entrar por cualquiera de los dos módulos:
+En *Arackar* se excluye por defecto el consenso estricto al final del archivo de 97 árboles. El ejemplo integrado conserva los 24 caracteres ordenados del proyecto original y su referencia de 1322 pasos. El bloque `ccode` del TNT de origen difiere. Para repetir el ejemplo elígelo desde la portada.
 
-1. **Inferencia filogenética**, para comenzar desde una matriz morfológica.
-2. **Paisajes topológicos**, para comenzar desde un conjunto de árboles ya disponible.
+### Editar, guardar y buscar
 
-Los módulos pueden usarse por separado. Cuando una búsqueda termina en el módulo 1, los árboles encontrados pueden enviarse directamente al módulo 2 desde el navegador.
+- En **Celdas**, busca un taxón, salta al número de carácter o pulsa **Ampliar tabla**. Usa las flechas y Enter para recorrerla. Puedes pegar una selección rectangular desde una planilla y deshacer o rehacer cambios. Un clic en el nombre permite renombrar o eliminar un taxón.
+- Usa `?` para datos faltantes, `-` para vacíos y `01` para polimorfismo. En **Caracteres**, ajusta la activación, el peso y el modelo de costo. La tabla comienza en 1. La exportación TNT utiliza índices desde 0.
+- **Guardar proyecto** descarga un archivo `.inference.json` con la matriz, los costos Sankoff, el tratamiento de vacíos y la configuración. Vuelve a abrirlo en la zona de carga de Inferencia. Descarga los árboles, los consensos y la bitácora CSV por separado. Editar la matriz invalida los resultados previos.
+- Registra la semilla, los hilos, las réplicas, la fusión, el ratchet y el tope de árboles. La búsqueda heurística puede omitir otras soluciones óptimas aunque no alcance el tope.
 
-#### 5.2 Construir o cargar una matriz
+### Comparar árboles y revisar edades
 
-En **Inferencia filogenética → Matriz** existen tres opciones:
+**Enviar al módulo 2** transfiere la matriz, sus parámetros y los árboles retenidos, sin los consensos. La transferencia se consume una vez mediante el almacenamiento local del navegador y caduca a los diez minutos. Se recuperan las edades disponibles del ejemplo para los taxones coincidentes. Si tu navegador bloquea la transferencia, exporta los archivos y ábrelos desde **Datos**.
 
-| Opción | Uso |
-|---|---|
-| **Cargar archivo** | Lee una matriz TNT propia. |
-| **Usar el ejemplo** | Carga la matriz de *Arackar licanantay*. |
-| **Matriz vacía** | Crea una matriz nueva para edición manual. |
+En **Bosque**, cada punto representa un árbol. Selecciona un grupo o usa **Comparar árboles** para examinar dos topologías. La distancia RF se calcula con los árboles completos. La proyección PCA o MDS puede distorsionar las distancias. **Informe JSON** descarga un registro `.landscape.json` con datos, parámetros, fuentes de edades, métricas y medoides.
 
-La vista **Celdas** muestra taxones por filas y caracteres por columnas. La vista **Caracteres** resume estados observados, cobertura, polimorfismos, tipo, activación y peso de cada carácter.
+La vista temporal muestra solo los taxones con rango disponible e identifica los que quedan fuera de la figura. El agrupamiento y los puntajes se mantienen sobre el conjunto completo.
 
-El símbolo `?` representa un dato faltante. El símbolo `-` puede tratarse como faltante o como un estado propio. Esta elección modifica el cálculo y no es solo visual.
+**Edades** permite cargar un CSV, editar rangos o consultar PaleoDB y Macrostrat. Estas consultas opcionales requieren conexión. La aplicación conserva los valores ausentes. Cuando hay rangos disponibles, **Imputar faltantes con la media** asigna las medias de primera y última aparición solo si lo solicitas. Los valores imputados son estimaciones. Revisa su procedencia antes de interpretar la temporalidad.
 
-#### 5.3 Configurar los caracteres
+### Métodos implementados
 
-Cada carácter puede usar uno de estos modelos de costo:
-
-| Tipo | Interpretación |
-|---|---|
-| **Fitch / no aditivo** | Cualquier cambio de estado cuesta un paso. |
-| **Wagner / aditivo** | El costo depende de la distancia entre los estados. |
-| **Sankoff** | El usuario define una matriz de costos de transición. |
-
-La interfaz también permite desactivar caracteres, cambiar sus pesos y editar el bloque `ccode`. Las ediciones se incorporan al `.tnt` exportado.
-
-#### 5.4 Ejecutar la búsqueda de árboles
-
-En **Búsqueda** se configuran:
-
-- Número de réplicas.
-- Tipo de árbol inicial: adición aleatoria, NJ o aleatorio.
-- Operador de rearreglo: NNI, SPR o TBR.
-- Iteraciones y fuerza del ratchet.
-- Pesos iguales o pesos implícitos.
-- Concavidad `k` para pesos implícitos.
-- Fusión de árboles.
-- Número de hilos.
-- Tope de topologías guardadas.
-- Semilla aleatoria.
-
-La misma semilla, matriz y parametrización permiten repetir la búsqueda. El tope de árboles es un límite de memoria; si se alcanza, la interfaz informa que el conjunto quedó truncado.
-
-#### 5.5 Revisar y exportar los resultados
-
-El panel **Resultados** muestra el mejor puntaje, la cantidad de topologías distintas, la bitácora por réplica, los consensos y el soporte de biparticiones.
-
-Desde allí se pueden descargar o copiar:
-
-- Árboles en `.tre` y `.nwk`.
-- Archivo NEXUS.
-- Consensos.
-- Newick del árbol seleccionado.
-- Resultados Mk/Mkv en CSV.
-
-El botón **Enviar al módulo 2** transfiere solo los árboles óptimos encontrados. Los árboles de consenso no se incorporan al análisis de paisajes.
-
-#### 5.6 Cargar datos en el módulo topológico
-
-El módulo 2 puede recibir los árboles desde el módulo 1 o cargar manualmente:
-
-| Entrada | Contenido |
-|---|---|
-| Árboles | `.tre`, `.tree`, `.nwk` o `.newick`. |
-| Matriz | `.tnt`, usada para comprobar parsimonia y tipos de caracteres. |
-| Edades | `.csv` con al menos taxón, primera aparición y última aparición. |
-
-El ejemplo de *Arackar licanantay* viene precargado y puede activarse con un botón.
-
-#### 5.7 Ejecutar el análisis topológico
-
-El orden del módulo 2 es:
-
-```text
-Inicio → Datos → Configuración → Distancias → Agrupamiento
-       → Bosque → Árbol medoide → Edades → Temporalidad
-```
-
-Los pasos de resultados permanecen bloqueados hasta pulsar **Ejecutar análisis** en Configuración. Esto evita iniciar un cálculo largo por accidente.
-
-#### 5.8 Interpretar el bosque filogenético
-
-Cada punto del bosque representa un árbol completo. La posición en dos dimensiones se obtiene desde la matriz RF mediante:
-
-- **PCA**, opción predeterminada y compatible con el comportamiento del pipeline original en R.
-- **MDS clásico**, alternativa que intenta conservar las distancias RF en el plano.
-
-Los colores corresponden a los clústeres seleccionados. La estrella marca el medoide general y los puntos destacados representan los medoides de clúster. Al seleccionar un punto, la aplicación abre esa topología en las vistas de árbol.
-
-#### 5.9 Completar edades y escalar el árbol
-
-La aplicación utiliza primero las edades incluidas en `ages.csv`. Los taxones sin rango pueden completarse de tres maneras:
-
-1. Consulta opcional a PaleoDB.
-2. Consulta por unidad estratigráfica en Macrostrat.
-3. Edición manual.
-
-La temporalidad permite usar los métodos `basic`, `equal`, `aba`, `zlba` y `mbl`, además de activar distintos niveles de la escala geológica.
-
-### 6. Arquitectura técnica
-
-```mermaid
-flowchart LR
-    H[index.html<br/>Portada] --> I[inferencia.html<br/>Módulo 1]
-    H --> P[pipeline.html<br/>Módulo 2]
-
-    I --> IM[inferencia.js<br/>Interfaz y estado]
-    IM --> S[search.js<br/>Parsimonia y consensos]
-    S --> W[Web Workers<br/>Réplicas paralelas]
-    IM --> MK[mk.js<br/>Mk/Mkv]
-
-    I --> X[Transferencia local<br/>de árboles]
-    X --> P
-
-    P --> A[app.js<br/>Interfaz y visualización]
-    A --> PL[pipeline.js<br/>RF, clustering y medoides]
-    A --> PB[PaleoDB / Macrostrat<br/>consultas opcionales]
-    A --> GS[geoscale.js<br/>escala temporal]
-
-    D[data/arackar<br/>ejemplo] --> I
-    D --> P
-    E[examples/<br/>conjuntos adicionales] --> P
-```
-
-PaleoForest usa HTML, CSS y JavaScript nativo. Los cálculos, las tablas y los SVG se generan en el cliente. No existe una API propia ni un servicio de almacenamiento en el servidor.
-
-### 7. Flujo de datos
-
-```mermaid
-flowchart TD
-    M[Matriz morfológica TNT] --> C[Configurar Fitch, Wagner, Sankoff,<br/>pesos, activación y gaps]
-    C --> B[Búsqueda parsimoniosa]
-    B --> T[Conjunto de árboles óptimos]
-    T --> R[Matriz Robinson-Foulds]
-    R --> G[Agrupamiento con siete métodos]
-    G --> H[Selección por hipervolumen]
-    H --> MD[Medoide general y medoides de clúster]
-    MD --> F[PCA o MDS<br/>bosque filogenético]
-    MD --> A[Edades fósiles]
-    A --> TS[Árbol escalado en el tiempo]
-```
-
-### 8. Métodos implementados
-
-#### 8.1 Inferencia morfológica
+#### Inferencia morfológica
 
 | Componente | Métodos disponibles |
 |---|---|
@@ -338,11 +72,11 @@ flowchart TD
 
 El cálculo Mk/Mkv no realiza una búsqueda completa de máxima verosimilitud. Optimiza una longitud de rama global para ordenar los árboles de la meseta parsimoniosa.
 
-#### 8.2 Paisaje topológico
+#### Paisaje topológico
 
 | Componente | Métodos disponibles |
 |---|---|
-| Distancia | Robinson-Foulds normalizada. |
+| Distancia | Robinson–Foulds normalizada. |
 | Agrupamiento | PAM, K-Means, FANNY, CLARA, SOM, DBSCAN y MST-kNN. |
 | Evaluación | Dunn, Connectivity y Silhouette. |
 | Selección | Hipervolumen sobre cuatro objetivos: minimizar `k`, maximizar Dunn, minimizar Connectivity y maximizar Silhouette. |
@@ -352,12 +86,13 @@ El cálculo Mk/Mkv no realiza una búsqueda completa de máxima verosimilitud. O
 
 DBSCAN y MST-kNN determinan su número de grupos de manera interna. Los demás métodos se evalúan en el rango de `k` definido por el usuario.
 
-### 9. Formatos de entrada y salida
+### Formatos de entrada y salida
 
 #### Entradas
 
 | Formato | Uso |
 |---|---|
+| `.nex`, `.nexus` | Matriz NEXUS de caracteres morfológicos de Mesquite. |
 | `.tnt` | Matriz de caracteres, `xread`, `ccode`, pesos y activación. |
 | `.tre`, `.tree` | Conjunto de árboles en sintaxis compatible con TNT/Newick. |
 | `.nwk`, `.newick` | Árboles en Newick. |
@@ -370,150 +105,24 @@ El archivo de edades incluido usa `;` como separador y contiene, entre otras, la
 | Formato | Contenido |
 |---|---|
 | `.tnt` | Matriz editada y configuración `ccode`. |
-| `.tre`, `.nwk`, `.nex` | Árboles óptimos y consensos. |
+| `.tre`, `.nwk`, `.nex` | Árboles retenidos y consensos. |
 | `.csv` | Edades, métricas, resultados de agrupamiento o puntajes Mk/Mkv. |
 | `.svg`, `.png` | Bosque filogenético, árboles y otras visualizaciones. |
 
-### 10. Conjuntos incluidos
+### Ejecución local y mantenimiento
 
-| Carpeta | Árboles | Taxones | Caracteres | Edades |
-|---|---:|---:|---:|---:|
-| `data/arackar/` | 97 líneas de árbol; 96 MPT después de excluir el consenso estricto | 88 | 405 | 88 |
-| `examples/Arackar_licanantay/` | 97 | 88 | 405 | 88 |
-| `examples/Burkesuchus_mallingrandensis/` | 100 | 111 | 448 | 111 |
-| `examples/Chilesaurus_diegosuarezi/` | 100 | 62 | 412 | No incluidas |
+La aplicación se ejecuta en el navegador. Si hay restricciones al abrir archivos locales, ejecuta `python3 -m http.server 8000` en la carpeta del proyecto y abre [localhost](http://localhost:8000/). Para GitHub Pages, conserva la estructura de carpetas con `index.html` en la raíz.
 
-Los conjuntos de `examples/` se cargan manualmente. El conjunto de `data/arackar/` es el ejemplo integrado en la interfaz. `examples/Arackar_licanantay/` es una copia exacta de `data/arackar/` (sus cuatro archivos de datos tienen el mismo contenido) más un `info.json`. Los archivos `meta.json` e `info.json` solo registran conteos y procedencia; la aplicación no los lee.
-
-### 11. Ejecución local
-
-No se necesita instalar paquetes. Se recomienda servir la carpeta mediante HTTP para evitar restricciones de `file://`, CORS y Web Workers.
-
-Con Python 3:
+El catálogo está en `js/cases.js` y los archivos fuente en `examples/`. El caso de *Arackar* se conserva aparte en `data/arackar/`. Ejecuta `node tools/build.cjs` para regenerar `data/cases.js` y `js/local-worker.js` tras editar los datos o el motor. Para verificar los archivos sin repetir la búsqueda añade `--solo-verificar` al final del comando de cálculo. Con Node.js 18 o posterior, las siguientes órdenes repiten las búsquedas documentadas y comparan puntajes y topologías con los archivos guardados.
 
 ```bash
-python3 -m http.server 8000
+node tests/mesquite.cjs
+node tools/calcular.cjs gonkoken
+node tools/calcular.cjs stegouros
+node tools/calcular.cjs stegouros-f
 ```
 
-Luego abre:
-
-```text
-http://localhost:8000/
-```
-
-También se puede usar cualquier servidor estático, como Apache, nginx, `http-server` o la extensión Live Server de Visual Studio Code.
-
-### 12. Despliegue manual en GitHub Pages
-
-1. Crea un repositorio vacío en GitHub.
-2. Sube el contenido de la carpeta `PaleoForest`, no el ZIP.
-3. Comprueba que `index.html` y `README.md` estén en la raíz.
-4. Entra a `Settings → Pages`.
-5. En **Build and deployment**, selecciona `Deploy from a branch`.
-6. Elige la rama `main` y la carpeta `/root`.
-7. Guarda la configuración.
-
-GitHub Pages utilizará `index.html` como portada de la aplicación. El README se mostrará en la página principal del repositorio.
-
-El código se distribuye con licencia MIT ([LICENSE](LICENSE)). Los conjuntos de ejemplo conservan los términos de los estudios de donde vienen.
-
-### 13. Mantención y actualización
-
-#### 13.1 Cambiar el ejemplo predeterminado
-
-El ejemplo integrado se encuentra en `data/arackar/`. Para reemplazarlo, se deben mantener coordinados:
-
-- `dataset.js`
-- `matrix.tnt`
-- `trees.tre`
-- `trees.nwk`
-- `ages.csv`
-- `meta.json`
-
-El script `tools/prep.py` generó estos archivos desde los datos de origen de la memoria y sirve como base para regenerarlos. Usa rutas relativas al directorio desde el que se ejecuta: lee `codigo/tesis-disenio_final/data/`, borra `project/data/` y `project/examples/` y vuelve a escribir allí `arackar/` y una carpeta por especie, más un `README.md` para los ejemplos. Esas carpetas no existen en este repositorio, así que el script no se puede ejecutar aquí sin los datos de origen, y su salida se copia a mano en `data/` y `examples/`. Su catálogo `CASES` incluye cinco especies, de las cuales tres vienen en `examples/`. El detalle está en [tools/README.md](tools/README.md).
-
-#### 13.2 Añadir conjuntos adicionales
-
-Crea una carpeta dentro de `examples/` con:
-
-```text
-matrix.tnt
-trees.tre
-trees.nwk
-ages.csv      # opcional
-info.json
-```
-
-Los conjuntos de esta carpeta no aparecen automáticamente en un selector; se cargan manualmente desde el módulo 2. El `info.json` documenta conteos y procedencia para quien revise la carpeta, porque la aplicación no lo lee.
-
-#### 13.3 Actualizar textos o idiomas
-
-- Textos del módulo 2 y elementos compartidos: `js/i18n.js`.
-- Textos de la portada y del módulo 1: `js/i18n-inf.js`.
-- Referencias y botones de cita: `js/cite.js`.
-- Ayudas, recorrido guiado, glosario y atajos del módulo 2: bloque `UX` al inicio de `js/app.js`.
-
-Cada clave debe mantenerse en los tres idiomas para evitar que la interfaz muestre el nombre interno de la clave.
-
-#### 13.4 Actualizar estilos
-
-Toda la identidad visual se concentra en `assets/styles.css`. El diseño usa variables CSS, tarjetas, tablas, SVG responsivos y reglas específicas para dispositivos móviles.
-
-### 14. Validación y reproducibilidad
-
-Para *Arackar licanantay*, la aplicación reproduce elementos centrales del pipeline de referencia:
-
-| Resultado | Referencia | Aplicación web |
-|---|---:|---:|
-| Árboles binarios más parsimoniosos | 96 | 96 |
-| Puntaje de parsimonia | 1322 | 1322 |
-| Método seleccionado | FANNY, `k = 3` | FANNY, `k = 3` |
-| Medoide general | Árbol 92 | Árbol 92 |
-| Medoides de clúster | 90, 15, 72 | 90, 63, 72 |
-
-El tercer medoide difiere porque la implementación JavaScript y `fanny()` de R no necesariamente convergen al mismo óptimo local.
-
-El archivo original contiene 97 líneas: 96 árboles binarios igualmente parsimoniosos y un consenso estricto al final. PaleoForest verifica las biparticiones y excluye ese consenso por defecto antes de construir la matriz RF.
-
-Para documentar una ejecución reproducible se recomienda registrar:
-
-- Versión de la matriz y de los árboles.
-- Tratamiento del símbolo `-`.
-- Lista de caracteres aditivos, inactivos y ponderados.
-- Tipo de pesos y valor de `k` cuando corresponda.
-- Número de réplicas.
-- Operador de rearreglo.
-- Parámetros del ratchet.
-- Tope de árboles.
-- Semilla.
-- Rango de `k` y métodos de agrupamiento habilitados.
-
-### 15. Red, almacenamiento y privacidad
-
-La aplicación funciona localmente y no envía matrices ni árboles a un servidor propio.
-
-Las únicas consultas externas se realizan cuando el usuario solicita información de edades:
-
-| Servicio | Uso |
-|---|---|
-| Paleobiology Database | Buscar ocurrencias y rangos temporales por taxón. |
-| Macrostrat | Buscar la edad de una formación o unidad estratigráfica. |
-
-La transferencia entre módulos usa el almacenamiento local del navegador con la clave `pf_handoff`: el módulo 1 la escribe al pulsar **Enviar al módulo 2** y el módulo 2 la lee y la borra cada vez que se abre, descartando los envíos con más de 10 minutos. La portada y los dos módulos guardan el idioma elegido con la clave `pf_lang` y lo recuperan al abrirse; si no hay uno guardado, usan el idioma del navegador cuando es castellano, inglés o portugués, y castellano en los demás casos. Si el navegador bloquea el almacenamiento local, las páginas siguen funcionando, pero no recuerdan el idioma ni pueden enviar árboles al módulo 2. Los datos no se guardan en una base de datos remota.
-
-### 16. Limitaciones conocidas
-
-- El tiempo de cálculo aumenta con el número de taxones, caracteres, árboles, réplicas y valores de `k`.
-- Las búsquedas TBR y las configuraciones con muchas réplicas pueden tardar varios minutos.
-- Un tope bajo de árboles puede truncar la meseta de soluciones óptimas.
-- PaleoDB y Macrostrat dependen de servicios externos y pueden devolver coincidencias ambiguas.
-- El escalamiento temporal depende de la calidad de los rangos fósiles.
-- Mk/Mkv se usa para puntuar árboles existentes con una longitud de rama global; no sustituye una búsqueda completa de máxima verosimilitud.
-- La reproducción exacta de métodos estocásticos de R no está garantizada aunque se use una semilla equivalente.
-- Bajo `file://`, algunos navegadores limitan Web Workers o la lectura de archivos; se recomienda un servidor local.
-- La plataforma original no especificaba una licencia; esta versión se distribuye con licencia MIT ([LICENSE](LICENSE)).
-
-### 17. Cita sugerida
+### Cita sugerida
 
 #### Publicación del método
 
@@ -521,7 +130,7 @@ La transferencia entre módulos usa el almacenamiento local del navegador con la
 
 #### Plataforma original
 
-> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Tesis para optar al título de Ingeniero Civil en Informática. Profesor guía: Manuel Villalobos Cid. Departamento de Ingeniería en Informática, Universidad de Santiago de Chile.
+> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Tesis para optar al título de Ingeniero Civil en Informática. Bajo la guía de Manuel Villalobos Cid. Departamento de Ingeniería en Informática, Universidad de Santiago de Chile.
 
 #### Pipeline de medoides
 
@@ -531,11 +140,11 @@ La transferencia entre módulos usa el almacenamiento local del navegador con la
 
 > Rubilar-Rogers, D., Vargas, A. O., González Riga, B., Soto-Acuña, S., Alarcón-Muñoz, J., Iriarte-Díaz, J., Arévalo, C., & Gutstein, C. S. (2021). *Arackar licanantay gen. et sp. nov. a new lithostrotian (Dinosauria, Sauropoda) from the Upper Cretaceous of the Atacama Region, northern Chile*. Cretaceous Research, 124, 104802.
 
-### 18. Créditos
+### Créditos
 
-Desarrollo académico vinculado al **Departamento de Ingeniería en Informática de la Universidad de Santiago de Chile (DIINF-USACH)**.
+Desarrollo académico vinculado al **Departamento de Ingeniería en Informática de la Universidad de Santiago de Chile (DIINF–USACH)**.
 
-Fuentes y servicios complementarios:
+#### Fuentes y servicios complementarios
 
 - Paleobiology Database para ocurrencias y edades fósiles.
 - Macrostrat para unidades estratigráficas.
@@ -546,306 +155,54 @@ Fuentes y servicios complementarios:
 
 ## English
 
-### 1. What is PaleoForest?
-
-**PaleoForest** is a static web application for working with morphological phylogenetic data, from the character matrix to the exploration of a set of equally parsimonious trees.
-
-The suite is divided into two independent but connected modules:
-
-| Module | Purpose |
-|---|---|
-| **Phylogenetic inference** | Loads, creates and edits TNT matrices, configures character treatment and searches for most-parsimonious trees. |
-| **Topological landscapes** | Computes Robinson-Foulds distances, clusters topologies, selects medoid trees and represents results in geological time. |
-
-Everything runs in the browser. The application requires no backend, database, build process or dependency installation to use the included files.
-
-### 2. Main features
-
-#### Module 1: phylogenetic inference
-
-- Loads morphological matrices in `.tnt` format.
-- Includes a cell, taxon and character editor.
-- Adds or removes taxa and characters.
-- Handles missing data (`?`), gaps (`-`) and polymorphisms.
-- Configures unordered, ordered and Sankoff characters.
-- Activates, deactivates and weights characters.
-- Reads, edits and exports `ccode` blocks.
-- Builds starting trees through random addition, Neighbor Joining or random generation.
-- Implements NNI, SPR and TBR rearrangements.
-- Includes ratchet, multiple replicates, reproducible seeds and tree fusing.
-- Can distribute replicates across Web Workers.
-- Keeps topologies tied at the best score found.
-- Generates strict, majority-rule and extended-majority consensuses.
-- Computes split support within the tree set.
-- Can score the tree plateau with Mk/Mkv as a complementary analysis.
-- Exports matrices, trees, consensuses and reusable results.
-
-#### Module 2: topological landscapes
-
-- Loads trees from `.tre`, `.tree`, `.nwk` or `.newick` files.
-- Uses a TNT matrix to check parsimony and character settings.
-- Reads fossil ranges from `ages.csv`.
-- Computes a normalised Robinson-Foulds distance matrix.
-- Automatically detects and excludes a strict consensus appended to the tree file.
-- Implements **PAM, K-Means, FANNY, CLARA, SOM, DBSCAN and MST-kNN**.
-- Evaluates partitions with Dunn, Connectivity and Silhouette.
-- Selects the combination of method and number of clusters through multiobjective hypervolume.
-- Identifies the global medoid and each cluster medoid.
-- Projects the tree set with PCA or classical MDS.
-- Displays the phylogenetic forest as an interactive plot.
-- Computes node support for the selected tree.
-- Optionally queries PaleoDB and Macrostrat to complete fossil ages.
-- Time-scales the tree with several methods.
-- Exports tables and visualisations in formats such as CSV, SVG and PNG.
-- Provides complete interfaces in **Spanish**, **English** and **Portuguese**.
-
-### 3. Repository structure
-
-```text
-.
-├── index.html
-├── inferencia.html
-├── pipeline.html
-├── LICENSE
-├── README.md
-├── assets/
-│   ├── README.md
-│   ├── favicon.svg
-│   ├── styles.css
-│   └── readme/
-│       ├── screenshot-home.png
-│       ├── screenshot-inference.png
-│       ├── screenshot-pipeline.png
-│       └── screenshot-forest.png
-├── js/
-│   ├── README.md
-│   ├── hub.js
-│   ├── inferencia.js
-│   ├── search.js
-│   ├── search-pool.js
-│   ├── search-worker.js
-│   ├── mk.js
-│   ├── app.js
-│   ├── pipeline.js
-│   ├── paleodb.js
-│   ├── macrostrat.js
-│   ├── geoscale.js
-│   ├── i18n.js
-│   ├── i18n-inf.js
-│   ├── cite.js
-│   └── tour.js
-├── data/
-│   ├── README.md
-│   └── arackar/
-│       ├── dataset.js
-│       ├── matrix.tnt
-│       ├── trees.tre
-│       ├── trees.nwk
-│       ├── ages.csv
-│       └── meta.json
-├── examples/
-│   ├── README.md
-│   ├── Arackar_licanantay/
-│   ├── Burkesuchus_mallingrandensis/
-│   └── Chilesaurus_diegosuarezi/
-└── tools/
-    ├── README.md
-    └── prep.py
-```
+### Quick start
 
-| File or folder | Role |
-|---|---|
-| `index.html` | Landing page connecting both modules. |
-| `inferencia.html` | Matrix editor and tree-search interface. |
-| `pipeline.html` | Topological-landscape analysis interface. |
-| `assets/styles.css` | Visual design, mobile behaviour and institutional palette. |
-| `js/hub.js` | Landing-page logic and module navigation. |
-| `js/inferencia.js` | State, interface and workflow of the inference module. |
-| `js/search.js` | Parsimony engine, rearrangements, ratchet, consensus and support. |
-| `js/search-pool.js` and `js/search-worker.js` | Replicate parallelisation with Web Workers. |
-| `js/mk.js` | Complementary Mk/Mkv scoring of discovered trees. |
-| `js/app.js` | State, interface, visualisation and export for the landscape module. |
-| `js/pipeline.js` | Distances, projections, clustering, hypervolume, medoids and parsimony. |
-| `js/paleodb.js` | Taxon queries and matching against the Paleobiology Database. |
-| `js/macrostrat.js` | Optional stratigraphic-unit queries to Macrostrat. |
-| `js/geoscale.js` | Chronostratigraphic scale used for time-scaling. |
-| `js/i18n.js` and `js/i18n-inf.js` | ES/EN/PT application dictionaries. The `UX` block at the top of `js/app.js` holds further module 2 texts. |
-| `js/cite.js` | Shared references footer; it builds the article citation and BibTeX. |
-| `js/tour.js` | Guided tour used by both modules. |
-| `data/arackar/` | Preloaded *Arackar licanantay* dataset. |
-| `examples/` | Additional datasets for manual loading. |
-| `tools/prep.py` | Utility for preparing browser-ready files from source data. It depends on folders that are not in this repository (see 13.1). |
+1. Extract the ZIP and open [index.html](index.html) in a modern browser. Keep the folders together. The examples work offline.
+2. Under **Fossils of Chile**, select a species. For *Stegouros*, choose which published matrix to explore.
+3. Choose **Analyze trees**, then **Run analysis** in Settings to explore the bundled trees. Try *Arackar* for both a forest and a time-scaled tree.
+4. Choose **Open matrix** to edit the data or repeat the search. Check character settings and select **Run** in Search. Large searches may take several minutes.
 
-Each folder has its own `README.md` that describes its files: [assets/](assets/README.md), [data/](data/README.md), [examples/](examples/README.md), [js/](js/README.md) and [tools/](tools/README.md).
+For your own data open [Inference](inferencia.html) or [Landscapes](pipeline.html). The home page includes a quick guide and references.
 
-### 4. Screenshots
+### Exchanging files with Mesquite and TNT
 
-| Suite landing page | Morphological matrix editor |
-|---|---|
-| ![PaleoForest landing page](assets/readme/screenshot-home.png) | ![Matrix editor](assets/readme/screenshot-inference.png) |
+Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**. Edit and export it as NEXUS or TNT. **Matrix and trees · .nex** saves the resulting topologies with their matrix. In TNT open the matching `.tnt` before the numeric `.tre`. In the landscape module, select a tree file and its matrix separately. Search runs inside PaleoForest. The two external programs are not invoked. Keep the project JSON to preserve custom costs and gap settings.
 
-| Topological pipeline | Phylogenetic forest |
-|---|---|
-| ![Topological-landscape pipeline](assets/readme/screenshot-pipeline.png) | ![Phylogenetic forest](assets/readme/screenshot-forest.png) |
+### Cases available in both modules
 
-The screenshots were generated directly from the HTML, CSS, JavaScript and data files included in this application. They were not taken from the theses.
+| Species and matrix | Taxa | Characters | Trees analysed | Taxa with ages |
+|---|---:|---:|---:|---:|
+| *Arackar licanantay* | 88 | 405 | 96 | 88 |
+| *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
+| *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 | 190 | 100¹ | 58 (PBDB) |
+| *Gonkoken nanoi* | 77 | 365 | 6 | 77 |
+| *Chilesaurus diegosuarezi* | 62 | 412 | 100 | 0 |
+| *Burkesuchus mallingrandensis* | 111 | 448 | 100 | 111 |
 
-### 5. User guide
+¹ Both *Stegouros* searches reached the storage limit of 100 topologies. These are two distinct extensions published in 2022. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
 
-#### 5.1 Choose a module
+For *Arackar*, the final strict consensus in the 97-tree file is excluded by default. The built-in case preserves the original project’s 24 ordered characters and 1322-step reference. The source TNT has different `ccode` settings. Select the built-in case to reproduce that reference.
 
-The landing page provides access to either module:
+### Edit, save and search
 
-1. **Phylogenetic inference**, when starting from a morphological matrix.
-2. **Topological landscapes**, when a tree set is already available.
+- In **Cells**, search for a taxon, jump to a character or expand the grid. Navigate with arrows and Enter. Paste a rectangular spreadsheet range, undo or redo edits and click a taxon name to rename or delete it.
+- Use `?` for missing data, `-` for gaps and `01` for polymorphism. In **Characters**, set activity, weights and cost models. Table numbering starts at 1. TNT exports use zero-based indices.
+- **Save project** downloads an `.inference.json` file with matrix, Sankoff costs, gap handling and search settings. Reopen it in Inference. Download trees, consensus trees and the CSV log separately. Editing the matrix invalidates previous results.
+- Record the seed, thread count, replicates, fusion, ratchet and tree limit. Even below this limit a heuristic search may miss optimal solutions.
 
-The modules can be used independently. When a search finishes in module 1, the discovered trees can be sent directly to module 2 through the browser.
+### Compare trees and check ages
 
-#### 5.2 Build or load a matrix
+**Send to module 2** transfers the matrix, settings and retained trees, excluding consensus trees. The browser reads the local transfer once within ten minutes. Available example ages are restored for matching taxa. If browser storage is blocked, export the files and open them under **Data**.
 
-Under **Phylogenetic inference → Matrix**, three options are available:
+In **Forest** each point represents a tree. Select a cluster or use **Compare trees** to examine two topologies. RF distances are computed from full trees. PCA and MDS projections may distort these distances. **JSON report** exports a `.landscape.json` record with data, settings, age sources, metrics and medoids.
 
-| Option | Use |
-|---|---|
-| **Load file** | Reads a user-provided TNT matrix. |
-| **Use the example** | Loads the *Arackar licanantay* matrix. |
-| **Empty matrix** | Creates a new matrix for manual editing. |
+The time tree shows taxa with ranges and identifies missing taxa. Clusters and scores use the full trees.
 
-The **Cells** view displays taxa as rows and characters as columns. The **Characters** view summarises observed states, coverage, polymorphisms, type, activation and weight for each character.
+In **Ages**, load a CSV, enter ranges or optionally query PaleoDB and Macrostrat online. Missing ages remain empty unless you explicitly select **Impute missing ages with means**. This uses mean first and last appearances from available ranges. Review imputed estimates before interpreting time-scaled trees.
 
-The `?` symbol represents missing data. The `-` symbol can be treated as missing or as a separate state. This choice changes the calculation and is not merely visual.
+### Implemented methods
 
-#### 5.3 Configure characters
-
-Each character can use one of the following cost models:
-
-| Type | Interpretation |
-|---|---|
-| **Fitch / unordered** | Any state change costs one step. |
-| **Wagner / ordered** | Cost depends on the distance between states. |
-| **Sankoff** | The user defines a transition-cost matrix. |
-
-The interface also deactivates characters, changes their weights and edits the `ccode` block. Changes are included in the exported `.tnt` file.
-
-#### 5.4 Run the tree search
-
-The **Search** panel configures:
-
-- Number of replicates.
-- Starting-tree mode: random addition, NJ or random.
-- Rearrangement operator: NNI, SPR or TBR.
-- Ratchet iterations and strength.
-- Equal or implied weights.
-- Concavity `k` for implied weights.
-- Tree fusing.
-- Number of threads.
-- Maximum number of retained topologies.
-- Random seed.
-
-The same seed, matrix and parameter settings make the search repeatable. The tree cap is a memory limit; when reached, the interface reports that the set is truncated.
-
-#### 5.5 Review and export results
-
-The **Results** panel shows the best score, number of distinct topologies, replicate log, consensus trees and split support.
-
-It can download or copy:
-
-- Trees in `.tre` and `.nwk` formats.
-- A NEXUS file.
-- Consensus trees.
-- Newick for the selected tree.
-- Mk/Mkv scores as CSV.
-
-The **Send to module 2** button transfers only the optimal trees found. Consensus trees are not included in the landscape analysis.
-
-#### 5.6 Load data into the landscape module
-
-Module 2 can receive trees from module 1 or manually load:
-
-| Input | Content |
-|---|---|
-| Trees | `.tre`, `.tree`, `.nwk` or `.newick`. |
-| Matrix | `.tnt`, used to check parsimony and character types. |
-| Ages | `.csv` with at least taxon, first appearance and last appearance. |
-
-The *Arackar licanantay* example is bundled and can be activated with one button.
-
-#### 5.7 Run the topological analysis
-
-The module 2 order is:
-
-```text
-Home → Data → Settings → Distances → Clustering
-     → Forest → Medoid tree → Ages → Temporality
-```
-
-Result steps remain locked until **Run analysis** is pressed under Settings. This prevents an expensive calculation from starting accidentally.
-
-#### 5.8 Interpret the phylogenetic forest
-
-Each point in the forest represents a complete tree. Its two-dimensional position is obtained from the RF matrix through:
-
-- **PCA**, the default option and the one matching the original R pipeline behaviour.
-- **Classical MDS**, an alternative that attempts to preserve RF distances in the plane.
-
-Colours represent the selected clusters. The star marks the global medoid, and highlighted points are cluster medoids. Selecting a point opens that topology in the tree views.
-
-#### 5.9 Complete ages and time-scale the tree
-
-The application first uses ages included in `ages.csv`. Missing ranges can be completed through:
-
-1. An optional PaleoDB query.
-2. A Macrostrat query by stratigraphic unit.
-3. Manual editing.
-
-The temporality view supports the `basic`, `equal`, `aba`, `zlba` and `mbl` methods and allows different geological-scale levels to be activated.
-
-### 6. Technical architecture
-
-```mermaid
-flowchart LR
-    H[index.html<br/>Landing page] --> I[inferencia.html<br/>Module 1]
-    H --> P[pipeline.html<br/>Module 2]
-
-    I --> IM[inferencia.js<br/>Interface and state]
-    IM --> S[search.js<br/>Parsimony and consensus]
-    S --> W[Web Workers<br/>Parallel replicates]
-    IM --> MK[mk.js<br/>Mk/Mkv]
-
-    I --> X[Local tree<br/>handoff]
-    X --> P
-
-    P --> A[app.js<br/>Interface and visualisation]
-    A --> PL[pipeline.js<br/>RF, clustering and medoids]
-    A --> PB[PaleoDB / Macrostrat<br/>optional queries]
-    A --> GS[geoscale.js<br/>time scale]
-
-    D[data/arackar<br/>example] --> I
-    D --> P
-    E[examples/<br/>additional datasets] --> P
-```
-
-PaleoForest uses native HTML, CSS and JavaScript. Calculations, tables and SVG graphics are generated on the client. There is no proprietary API or server-side storage service.
-
-### 7. Data flow
-
-```mermaid
-flowchart TD
-    M[Morphological TNT matrix] --> C[Configure Fitch, Wagner, Sankoff,<br/>weights, activation and gaps]
-    C --> B[Parsimony search]
-    B --> T[Set of optimal trees]
-    T --> R[Robinson-Foulds matrix]
-    R --> G[Clustering with seven methods]
-    G --> H[Hypervolume selection]
-    H --> MD[Global and cluster medoids]
-    MD --> F[PCA or MDS<br/>phylogenetic forest]
-    MD --> A[Fossil ages]
-    A --> TS[Time-scaled tree]
-```
-
-### 8. Implemented methods
-
-#### 8.1 Morphological inference
+#### Morphological inference
 
 | Component | Available methods |
 |---|---|
@@ -859,11 +216,11 @@ flowchart TD
 
 The Mk/Mkv calculation is not a full maximum-likelihood search. It optimises one global branch length to rank trees on the parsimony plateau.
 
-#### 8.2 Topological landscape
+#### Topological landscape
 
 | Component | Available methods |
 |---|---|
-| Distance | Normalised Robinson-Foulds. |
+| Distance | Normalised Robinson–Foulds. |
 | Clustering | PAM, K-Means, FANNY, CLARA, SOM, DBSCAN and MST-kNN. |
 | Evaluation | Dunn, Connectivity and Silhouette. |
 | Selection | Hypervolume over four objectives: minimise `k`, maximise Dunn, minimise Connectivity and maximise Silhouette. |
@@ -873,12 +230,13 @@ The Mk/Mkv calculation is not a full maximum-likelihood search. It optimises one
 
 DBSCAN and MST-kNN determine their number of groups internally. The remaining methods are evaluated across the user-defined `k` range.
 
-### 9. Input and output formats
+### Input and output formats
 
 #### Inputs
 
 | Format | Use |
 |---|---|
+| `.nex`, `.nexus` | Morphological NEXUS matrix from Mesquite. |
 | `.tnt` | Character matrix, `xread`, `ccode`, weights and activation. |
 | `.tre`, `.tree` | Tree set in TNT/Newick-compatible syntax. |
 | `.nwk`, `.newick` | Trees in Newick format. |
@@ -895,146 +253,20 @@ The bundled age file uses `;` as delimiter and includes the `TIPS`, `FIRST` and 
 | `.csv` | Ages, metrics, clustering results or Mk/Mkv scores. |
 | `.svg`, `.png` | Phylogenetic forest, trees and other visualisations. |
 
-### 10. Bundled datasets
+### Local use and maintenance
 
-| Folder | Trees | Taxa | Characters | Ages |
-|---|---:|---:|---:|---:|
-| `data/arackar/` | 97 tree lines; 96 MPTs after excluding the strict consensus | 88 | 405 | 88 |
-| `examples/Arackar_licanantay/` | 97 | 88 | 405 | 88 |
-| `examples/Burkesuchus_mallingrandensis/` | 100 | 111 | 448 | 111 |
-| `examples/Chilesaurus_diegosuarezi/` | 100 | 62 | 412 | Not included |
+The app runs in your browser. If local file access is restricted, run `python3 -m http.server 8000` in the project directory and open [localhost](http://localhost:8000/). For GitHub Pages keep the folder structure and `index.html` at the root.
 
-Datasets under `examples/` are loaded manually. `data/arackar/` is the example integrated into the interface. `examples/Arackar_licanantay/` is an exact copy of `data/arackar/` (its four data files have the same content) plus an `info.json`. The `meta.json` and `info.json` files only record counts and provenance; the application does not read them.
-
-### 11. Local execution
-
-No packages need to be installed. Serving the folder through HTTP is recommended to avoid `file://`, CORS and Web Worker restrictions.
-
-With Python 3:
+The catalogue is in `js/cases.js` and source files are in `examples/`. The *Arackar* case is stored separately in `data/arackar/`. Run `node tools/build.cjs` to rebuild `data/cases.js` and `js/local-worker.js` after editing data or the engine. Append `--solo-verificar` to a calculation command to check files without rerunning the search. With Node.js 18 or newer, the following commands repeat the documented searches and check scores and topologies against saved files.
 
 ```bash
-python3 -m http.server 8000
+node tests/mesquite.cjs
+node tools/calcular.cjs gonkoken
+node tools/calcular.cjs stegouros
+node tools/calcular.cjs stegouros-f
 ```
 
-Then open:
-
-```text
-http://localhost:8000/
-```
-
-Any static server can be used, including Apache, nginx, `http-server` or the Visual Studio Code Live Server extension.
-
-### 12. Manual deployment to GitHub Pages
-
-1. Create an empty GitHub repository.
-2. Upload the contents of the `PaleoForest` folder, not the ZIP file.
-3. Check that `index.html` and `README.md` are at the repository root.
-4. Open `Settings → Pages`.
-5. Under **Build and deployment**, select `Deploy from a branch`.
-6. Choose the `main` branch and `/root` folder.
-7. Save the configuration.
-
-GitHub Pages will use `index.html` as the application landing page. The README will appear on the repository home page.
-
-The code is distributed under the MIT licence ([LICENSE](LICENSE)). The example datasets keep the terms of the studies they come from.
-
-### 13. Maintenance and updates
-
-#### 13.1 Change the default example
-
-The integrated example is stored under `data/arackar/`. Replacing it requires keeping the following files aligned:
-
-- `dataset.js`
-- `matrix.tnt`
-- `trees.tre`
-- `trees.nwk`
-- `ages.csv`
-- `meta.json`
-
-The `tools/prep.py` script generated these files from the thesis source data and provides a basis for regenerating them. It uses paths relative to the directory it runs from: it reads `codigo/tesis-disenio_final/data/`, deletes `project/data/` and `project/examples/` and writes `arackar/` and one folder per species there again, plus a `README.md` for the examples. Those folders do not exist in this repository, so the script cannot run here without the source data, and its output is copied by hand into `data/` and `examples/`. Its `CASES` catalogue lists five species, three of which are included in `examples/`. Details are in [tools/README.md](tools/README.md).
-
-#### 13.2 Add extra datasets
-
-Create a folder under `examples/` containing:
-
-```text
-matrix.tnt
-trees.tre
-trees.nwk
-ages.csv      # optional
-info.json
-```
-
-Datasets in this folder are not automatically added to a selector; they are loaded manually from module 2. The `info.json` file documents counts and provenance for whoever reviews the folder, because the application does not read it.
-
-#### 13.3 Update text or languages
-
-- Module 2 and shared text: `js/i18n.js`.
-- Landing page and module 1 text: `js/i18n-inf.js`.
-- References and citation buttons: `js/cite.js`.
-- Help, guided tour, glossary and shortcuts of module 2: the `UX` block at the top of `js/app.js`.
-
-Every key should be maintained in all three languages to prevent the interface from displaying an internal key name.
-
-#### 13.4 Update styles
-
-The complete visual identity is concentrated in `assets/styles.css`. It contains CSS variables, cards, tables, responsive SVG behaviour and mobile-specific rules.
-
-### 14. Validation and reproducibility
-
-For *Arackar licanantay*, the application reproduces central elements of the reference pipeline:
-
-| Result | Reference | Web application |
-|---|---:|---:|
-| Binary most-parsimonious trees | 96 | 96 |
-| Parsimony score | 1322 | 1322 |
-| Selected method | FANNY, `k = 3` | FANNY, `k = 3` |
-| Global medoid | Tree 92 | Tree 92 |
-| Cluster medoids | 90, 15, 72 | 90, 63, 72 |
-
-The third medoid differs because the JavaScript implementation and R's `fanny()` do not necessarily converge to the same local optimum.
-
-The original file contains 97 lines: 96 equally parsimonious binary trees and one strict consensus at the end. PaleoForest checks the splits and excludes that consensus by default before building the RF matrix.
-
-A reproducible run should record:
-
-- Matrix and tree-set version.
-- Treatment of the `-` symbol.
-- Ordered, inactive and weighted characters.
-- Weighting mode and `k` value where applicable.
-- Number of replicates.
-- Rearrangement operator.
-- Ratchet settings.
-- Tree cap.
-- Seed.
-- `k` range and enabled clustering methods.
-
-### 15. Network, storage and privacy
-
-The application runs locally and does not upload matrices or trees to a proprietary server.
-
-External requests occur only when the user asks for age information:
-
-| Service | Use |
-|---|---|
-| Paleobiology Database | Search occurrences and temporal ranges by taxon. |
-| Macrostrat | Search the age of a formation or stratigraphic unit. |
-
-The module handoff uses browser-local storage under the `pf_handoff` key: module 1 writes it when the user clicks **Send to module 2**, and module 2 reads and deletes it every time it opens, discarding handoffs older than 10 minutes. The landing page and both modules store the chosen language under the `pf_lang` key and restore it when they open; when none is stored, they use the browser language if it is Spanish, English or Portuguese, and Spanish otherwise. When the browser blocks local storage, the pages keep working, but they do not remember the language and cannot send trees to module 2. Data are not stored in a remote database.
-
-### 16. Known limitations
-
-- Runtime increases with the number of taxa, characters, trees, replicates and `k` values.
-- TBR searches and high-replicate configurations may take several minutes.
-- A low tree cap can truncate the optimal-tree plateau.
-- PaleoDB and Macrostrat depend on external services and may return ambiguous matches.
-- Time-scaling depends on the quality of fossil ranges.
-- Mk/Mkv scores existing trees with a global branch length and does not replace a complete maximum-likelihood search.
-- Exact reproduction of stochastic R methods is not guaranteed even with an equivalent seed.
-- Under `file://`, some browsers restrict Web Workers or file access; a local server is recommended.
-- The original platform did not specify a licence; this version is distributed under the MIT licence ([LICENSE](LICENSE)).
-
-### 17. Suggested citation
+### Suggested citation
 
 #### Method publication
 
@@ -1042,7 +274,7 @@ The module handoff uses browser-local storage under the `pf_handoff` key: module
 
 #### Original platform
 
-> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Thesis submitted for the degree of Civil Engineer in Computer Science. Supervisor: Manuel Villalobos Cid. Department of Computer Science, Universidad de Santiago de Chile.
+> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Thesis submitted for the degree of Civil Engineer in Computer Science. Supervised by Manuel Villalobos Cid. Department of Computer Science, Universidad de Santiago de Chile.
 
 #### Medoid pipeline
 
@@ -1052,11 +284,11 @@ The module handoff uses browser-local storage under the `pf_handoff` key: module
 
 > Rubilar-Rogers, D., Vargas, A. O., González Riga, B., Soto-Acuña, S., Alarcón-Muñoz, J., Iriarte-Díaz, J., Arévalo, C., & Gutstein, C. S. (2021). *Arackar licanantay gen. et sp. nov. a new lithostrotian (Dinosauria, Sauropoda) from the Upper Cretaceous of the Atacama Region, northern Chile*. Cretaceous Research, 124, 104802.
 
-### 18. Credits
+### Credits
 
-Academic development associated with the **Department of Computer Science, Universidad de Santiago de Chile (DIINF-USACH)**.
+Academic development associated with the **Department of Computer Science, Universidad de Santiago de Chile (DIINF–USACH)**.
 
-Complementary sources and services:
+#### Complementary sources and services
 
 - Paleobiology Database for fossil occurrences and ages.
 - Macrostrat for stratigraphic units.
@@ -1067,306 +299,54 @@ Complementary sources and services:
 
 ## Português
 
-### 1. O que é o PaleoForest?
-
-**PaleoForest** é uma aplicação web estática para trabalhar com dados filogenéticos morfológicos, desde a matriz de caracteres até a exploração de um conjunto de árvores igualmente parcimoniosas.
-
-A suíte é dividida em dois módulos independentes, mas conectados:
-
-| Módulo | Finalidade |
-|---|---|
-| **Inferência filogenética** | Carrega, cria e edita matrizes TNT, configura o tratamento dos caracteres e busca árvores mais parcimoniosas. |
-| **Paisagens topológicas** | Calcula distâncias Robinson-Foulds, agrupa topologias, seleciona árvores medoides e representa os resultados no tempo geológico. |
-
-Toda a execução ocorre no navegador. A aplicação não precisa de backend, banco de dados, compilação nem instalação de dependências para usar os arquivos incluídos.
-
-### 2. Funcionalidades principais
-
-#### Módulo 1: inferência filogenética
-
-- Carrega matrizes morfológicas em formato `.tnt`.
-- Inclui editor de células, táxons e caracteres.
-- Adiciona ou remove táxons e caracteres.
-- Gerencia dados faltantes (`?`), lacunas (`-`) e polimorfismos.
-- Configura caracteres não ordenados, ordenados e Sankoff.
-- Ativa, desativa e pondera caracteres.
-- Lê, edita e exporta blocos `ccode`.
-- Constrói árvores iniciais por adição aleatória, Neighbor Joining ou geração aleatória.
-- Implementa rearranjos NNI, SPR e TBR.
-- Inclui ratchet, múltiplas réplicas, sementes reproduzíveis e fusão de árvores.
-- Pode distribuir réplicas entre Web Workers.
-- Mantém as topologias empatadas no melhor escore encontrado.
-- Gera consensos estrito, de maioria e de maioria estendida.
-- Calcula suporte de bipartições dentro do conjunto.
-- Pode pontuar o platô de árvores com Mk/Mkv como análise complementar.
-- Exporta matrizes, árvores, consensos e resultados reutilizáveis.
-
-#### Módulo 2: paisagens topológicas
-
-- Carrega árvores em `.tre`, `.tree`, `.nwk` ou `.newick`.
-- Usa uma matriz TNT para verificar parcimônia e configuração dos caracteres.
-- Lê intervalos fósseis de `ages.csv`.
-- Calcula a matriz de distâncias Robinson-Foulds normalizadas.
-- Detecta e exclui automaticamente um consenso estrito anexado ao final do arquivo de árvores.
-- Implementa **PAM, K-Means, FANNY, CLARA, SOM, DBSCAN e MST-kNN**.
-- Avalia as partições com Dunn, Connectivity e Silhouette.
-- Seleciona a combinação de método e número de clusters por hipervolume multiobjetivo.
-- Identifica o medoide global e os medoides de cada cluster.
-- Projeta o conjunto com PCA ou MDS clássico.
-- Exibe a floresta filogenética como gráfico interativo.
-- Calcula suporte de nós para a árvore selecionada.
-- Consulta opcionalmente PaleoDB e Macrostrat para completar idades fósseis.
-- Escala a árvore no tempo geológico com vários métodos.
-- Exporta tabelas e visualizações em formatos como CSV, SVG e PNG.
-- Oferece interfaces completas em **espanhol**, **inglês** e **português**.
-
-### 3. Estrutura do repositório
-
-```text
-.
-├── index.html
-├── inferencia.html
-├── pipeline.html
-├── LICENSE
-├── README.md
-├── assets/
-│   ├── README.md
-│   ├── favicon.svg
-│   ├── styles.css
-│   └── readme/
-│       ├── screenshot-home.png
-│       ├── screenshot-inference.png
-│       ├── screenshot-pipeline.png
-│       └── screenshot-forest.png
-├── js/
-│   ├── README.md
-│   ├── hub.js
-│   ├── inferencia.js
-│   ├── search.js
-│   ├── search-pool.js
-│   ├── search-worker.js
-│   ├── mk.js
-│   ├── app.js
-│   ├── pipeline.js
-│   ├── paleodb.js
-│   ├── macrostrat.js
-│   ├── geoscale.js
-│   ├── i18n.js
-│   ├── i18n-inf.js
-│   ├── cite.js
-│   └── tour.js
-├── data/
-│   ├── README.md
-│   └── arackar/
-│       ├── dataset.js
-│       ├── matrix.tnt
-│       ├── trees.tre
-│       ├── trees.nwk
-│       ├── ages.csv
-│       └── meta.json
-├── examples/
-│   ├── README.md
-│   ├── Arackar_licanantay/
-│   ├── Burkesuchus_mallingrandensis/
-│   └── Chilesaurus_diegosuarezi/
-└── tools/
-    ├── README.md
-    └── prep.py
-```
+### Início rápido
 
-| Arquivo ou pasta | Função |
-|---|---|
-| `index.html` | Página inicial que conecta os dois módulos. |
-| `inferencia.html` | Interface do editor de matrizes e da busca de árvores. |
-| `pipeline.html` | Interface da análise de paisagens topológicas. |
-| `assets/styles.css` | Design visual, comportamento móvel e paleta institucional. |
-| `js/hub.js` | Lógica da página inicial e navegação entre módulos. |
-| `js/inferencia.js` | Estado, interface e fluxo do módulo de inferência. |
-| `js/search.js` | Motor de parcimônia, rearranjos, ratchet, consenso e suporte. |
-| `js/search-pool.js` e `js/search-worker.js` | Paralelização de réplicas com Web Workers. |
-| `js/mk.js` | Pontuação complementar Mk/Mkv das árvores encontradas. |
-| `js/app.js` | Estado, interface, visualização e exportação do módulo topológico. |
-| `js/pipeline.js` | Distâncias, projeções, agrupamento, hipervolume, medoides e parcimônia. |
-| `js/paleodb.js` | Consultas e correspondência de táxons com a Paleobiology Database. |
-| `js/macrostrat.js` | Consulta opcional de unidades estratigráficas no Macrostrat. |
-| `js/geoscale.js` | Escala cronoestratigráfica usada na temporalidade. |
-| `js/i18n.js` e `js/i18n-inf.js` | Dicionários ES/EN/PT da aplicação. O bloco `UX` no início de `js/app.js` guarda outros textos do módulo 2. |
-| `js/cite.js` | Rodapé de referências compartilhado; monta a citação e o BibTeX do artigo. |
-| `js/tour.js` | Tour guiado usado pelos dois módulos. |
-| `data/arackar/` | Conjunto pré-carregado de *Arackar licanantay*. |
-| `examples/` | Conjuntos adicionais para carregamento manual. |
-| `tools/prep.py` | Utilitário para preparar arquivos web a partir dos dados de origem. Depende de pastas que não estão neste repositório (ver 13.1). |
+1. Extraia o ZIP e abra [index.html](index.html) em um navegador moderno. Mantenha as pastas juntas. Os exemplos funcionam sem conexão.
+2. Em **Fósseis do Chile**, escolha uma espécie. Para *Stegouros*, selecione também a matriz publicada.
+3. Clique em **Analisar árvores** e em **Executar análise** na Configuração para explorar as árvores incluídas. Experimente *Arackar* para ver a floresta e a árvore no tempo geológico.
+4. Para editar os dados ou repetir a busca, clique em **Abrir matriz**. Confira os caracteres e selecione **Executar** em Busca. Buscas grandes podem levar vários minutos.
 
-Cada pasta tem seu próprio `README.md` com o detalhe dos arquivos (em espanhol e inglês): [assets/](assets/README.md), [data/](data/README.md), [examples/](examples/README.md), [js/](js/README.md) e [tools/](tools/README.md).
+Para usar arquivos próprios, abra [Inferência](inferencia.html) ou [Paisagens](pipeline.html). A página inicial inclui um guia rápido e referências.
 
-### 4. Capturas de tela
+### Intercâmbio com Mesquite e TNT
 
-| Página inicial da suíte | Editor da matriz morfológica |
-|---|---|
-| ![Página inicial do PaleoForest](assets/readme/screenshot-home.png) | ![Editor de matriz](assets/readme/screenshot-inference.png) |
+Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **Inferência**. Edite e exporte em NEXUS ou TNT. **Matriz e árvores · .nex** reúne os resultados e a matriz. No TNT, abra a matriz `.tnt` antes do `.tre` com índices numéricos. No módulo de paisagens, escolha separadamente o arquivo de árvores e sua matriz. A busca ocorre no PaleoForest. O intercâmbio é feito por arquivos. Guarde o projeto JSON para manter os custos personalizados e o tratamento das lacunas.
 
-| Pipeline topológico | Floresta filogenética |
-|---|---|
-| ![Pipeline de paisagens topológicas](assets/readme/screenshot-pipeline.png) | ![Floresta filogenética](assets/readme/screenshot-forest.png) |
+### Casos disponíveis nos dois módulos
 
-As capturas foram geradas diretamente a partir dos arquivos HTML, CSS, JavaScript e dados incluídos nesta aplicação. Elas não foram retiradas das teses.
+| Espécie e matriz | Táxons | Caracteres | Árvores analisadas | Táxons com idades |
+|---|---:|---:|---:|---:|
+| *Arackar licanantay* | 88 | 405 | 96 | 88 |
+| *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
+| *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 | 190 | 100¹ | 58 (PBDB) |
+| *Gonkoken nanoi* | 77 | 365 | 6 | 77 |
+| *Chilesaurus diegosuarezi* | 62 | 412 | 100 | 0 |
+| *Burkesuchus mallingrandensis* | 111 | 448 | 100 | 111 |
 
-### 5. Manual de uso
+¹ As duas buscas de *Stegouros* atingiram o limite de armazenamento de 100 topologias. As matrizes são ampliações distintas publicadas em 2022. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
 
-#### 5.1 Escolher um módulo
+Em *Arackar*, o consenso estrito no fim do arquivo de 97 árvores é excluído por padrão. O exemplo integrado conserva os 24 caracteres ordenados do projeto original e a referência de 1322 passos. O `ccode` do TNT de origem difere. Escolha o exemplo integrado para reproduzir a referência.
 
-A página inicial permite entrar por qualquer um dos módulos:
+### Editar, salvar e buscar
 
-1. **Inferência filogenética**, para começar por uma matriz morfológica.
-2. **Paisagens topológicas**, para começar por um conjunto de árvores já disponível.
+- Em **Células**, procure um táxon, vá até o número do caractere ou amplie a tabela. Use as setas e Enter para navegar. Cole um bloco retangular de uma planilha, desfaça ou refaça alterações e clique no nome de um táxon para renomeá-lo ou excluí-lo.
+- Use `?` para dados ausentes, `-` para lacunas e `01` para polimorfismo. Em **Caracteres**, ajuste a ativação, os pesos e os custos. A tabela começa em 1. A exportação TNT usa índices a partir de 0.
+- **Salvar projeto** baixa um arquivo `.inference.json` com matriz, custos Sankoff, tratamento de lacunas e configurações de busca. Reabra o arquivo em Inferência. Baixe separadamente as árvores, os consensos e o registro CSV. Editar a matriz invalida os resultados anteriores.
+- Registre a semente, o número de threads, as réplicas, a fusão, o ratchet e o limite de árvores. Mesmo abaixo desse limite a busca heurística pode deixar soluções ótimas inexploradas.
 
-Os módulos podem ser usados separadamente. Quando uma busca termina no módulo 1, as árvores encontradas podem ser enviadas diretamente ao módulo 2 pelo navegador.
+### Comparar árvores e conferir idades
 
-#### 5.2 Construir ou carregar uma matriz
+**Enviar ao módulo 2** transfere a matriz, as configurações e as árvores salvas, sem os consensos. O navegador lê a transferência local uma vez em até dez minutos. As idades disponíveis no exemplo são recuperadas para os táxons correspondentes. Se o armazenamento estiver bloqueado, exporte os arquivos e abra-os em **Dados**.
 
-Em **Inferência filogenética → Matriz**, há três opções:
+Em **Floresta**, cada ponto representa uma árvore. Selecione um grupo ou use **Comparar árvores** para examinar duas topologias. A distância RF usa as árvores completas. As projeções PCA e MDS podem distorcer essas distâncias. **Relatório JSON** exporta um registro `.landscape.json` com dados, parâmetros, fontes das idades, métricas e medoides.
 
-| Opção | Uso |
-|---|---|
-| **Carregar arquivo** | Lê uma matriz TNT do usuário. |
-| **Usar o exemplo** | Carrega a matriz de *Arackar licanantay*. |
-| **Matriz vazia** | Cria uma nova matriz para edição manual. |
+A árvore temporal mostra os táxons com intervalos e identifica os ausentes. Grupos e pontuações usam as árvores completas.
 
-A vista **Células** mostra táxons nas linhas e caracteres nas colunas. A vista **Caracteres** resume estados observados, cobertura, polimorfismos, tipo, ativação e peso de cada caractere.
+Em **Idades**, carregue um CSV, edite os intervalos ou consulte PaleoDB e Macrostrat pela internet. Os dados ausentes permanecem vazios até que você escolha **Imputar lacunas com as médias**. A opção usa as médias da primeira e da última ocorrência dos intervalos disponíveis. Confira as estimativas imputadas antes de interpretar a escala temporal.
 
-O símbolo `?` representa dado faltante. O símbolo `-` pode ser tratado como faltante ou como estado próprio. Essa escolha altera o cálculo e não é apenas visual.
+### Métodos implementados
 
-#### 5.3 Configurar os caracteres
-
-Cada caractere pode usar um destes modelos de custo:
-
-| Tipo | Interpretação |
-|---|---|
-| **Fitch / não ordenado** | Qualquer mudança de estado custa um passo. |
-| **Wagner / ordenado** | O custo depende da distância entre os estados. |
-| **Sankoff** | O usuário define uma matriz de custos de transição. |
-
-A interface também desativa caracteres, modifica pesos e edita o bloco `ccode`. As alterações são incluídas no arquivo `.tnt` exportado.
-
-#### 5.4 Executar a busca de árvores
-
-O painel **Busca** configura:
-
-- Número de réplicas.
-- Tipo de árvore inicial: adição aleatória, NJ ou aleatória.
-- Operador de rearranjo: NNI, SPR ou TBR.
-- Iterações e intensidade do ratchet.
-- Pesos iguais ou pesos implícitos.
-- Concavidade `k` para pesos implícitos.
-- Fusão de árvores.
-- Número de threads.
-- Limite de topologias mantidas.
-- Semente aleatória.
-
-A mesma semente, matriz e parametrização tornam a busca repetível. O limite de árvores é um teto de memória; quando ele é atingido, a interface informa que o conjunto foi truncado.
-
-#### 5.5 Revisar e exportar os resultados
-
-O painel **Resultados** mostra o melhor escore, a quantidade de topologias distintas, o registro por réplica, os consensos e o suporte de bipartições.
-
-É possível baixar ou copiar:
-
-- Árvores em `.tre` e `.nwk`.
-- Arquivo NEXUS.
-- Consensos.
-- Newick da árvore selecionada.
-- Escores Mk/Mkv em CSV.
-
-O botão **Enviar ao módulo 2** transfere apenas as árvores ótimas encontradas. Os consensos não entram na análise de paisagens.
-
-#### 5.6 Carregar dados no módulo topológico
-
-O módulo 2 pode receber árvores do módulo 1 ou carregar manualmente:
-
-| Entrada | Conteúdo |
-|---|---|
-| Árvores | `.tre`, `.tree`, `.nwk` ou `.newick`. |
-| Matriz | `.tnt`, usada para verificar parcimônia e tipos de caracteres. |
-| Idades | `.csv` com pelo menos táxon, primeira ocorrência e última ocorrência. |
-
-O exemplo de *Arackar licanantay* está incluído e pode ser ativado com um botão.
-
-#### 5.7 Executar a análise topológica
-
-A ordem do módulo 2 é:
-
-```text
-Início → Dados → Configuração → Distâncias → Agrupamento
-       → Floresta → Árvore medoide → Idades → Temporalidade
-```
-
-As etapas de resultados permanecem bloqueadas até que **Executar análise** seja pressionado em Configuração. Isso evita iniciar um cálculo longo por acidente.
-
-#### 5.8 Interpretar a floresta filogenética
-
-Cada ponto da floresta representa uma árvore completa. Sua posição em duas dimensões é obtida a partir da matriz RF por:
-
-- **PCA**, opção padrão e compatível com o comportamento do pipeline original em R.
-- **MDS clássico**, alternativa que tenta preservar as distâncias RF no plano.
-
-As cores representam os clusters selecionados. A estrela marca o medoide global, e os pontos destacados representam os medoides dos clusters. Ao selecionar um ponto, a aplicação abre essa topologia nas visualizações de árvore.
-
-#### 5.9 Completar idades e escalar a árvore
-
-A aplicação usa primeiro as idades incluídas em `ages.csv`. Os intervalos ausentes podem ser completados por:
-
-1. Consulta opcional ao PaleoDB.
-2. Consulta ao Macrostrat por unidade estratigráfica.
-3. Edição manual.
-
-A temporalidade oferece os métodos `basic`, `equal`, `aba`, `zlba` e `mbl`, além da ativação de diferentes níveis da escala geológica.
-
-### 6. Arquitetura técnica
-
-```mermaid
-flowchart LR
-    H[index.html<br/>Página inicial] --> I[inferencia.html<br/>Módulo 1]
-    H --> P[pipeline.html<br/>Módulo 2]
-
-    I --> IM[inferencia.js<br/>Interface e estado]
-    IM --> S[search.js<br/>Parcimônia e consenso]
-    S --> W[Web Workers<br/>Réplicas paralelas]
-    IM --> MK[mk.js<br/>Mk/Mkv]
-
-    I --> X[Transferência local<br/>de árvores]
-    X --> P
-
-    P --> A[app.js<br/>Interface e visualização]
-    A --> PL[pipeline.js<br/>RF, agrupamento e medoides]
-    A --> PB[PaleoDB / Macrostrat<br/>consultas opcionais]
-    A --> GS[geoscale.js<br/>escala temporal]
-
-    D[data/arackar<br/>exemplo] --> I
-    D --> P
-    E[examples/<br/>conjuntos adicionais] --> P
-```
-
-PaleoForest usa HTML, CSS e JavaScript nativos. Cálculos, tabelas e gráficos SVG são gerados no cliente. Não existe API própria nem serviço de armazenamento no servidor.
-
-### 7. Fluxo de dados
-
-```mermaid
-flowchart TD
-    M[Matriz morfológica TNT] --> C[Configurar Fitch, Wagner, Sankoff,<br/>pesos, ativação e lacunas]
-    C --> B[Busca por parcimônia]
-    B --> T[Conjunto de árvores ótimas]
-    T --> R[Matriz Robinson-Foulds]
-    R --> G[Agrupamento com sete métodos]
-    G --> H[Seleção por hipervolume]
-    H --> MD[Medoide global e medoides de cluster]
-    MD --> F[PCA ou MDS<br/>floresta filogenética]
-    MD --> A[Idades fósseis]
-    A --> TS[Árvore escalada no tempo]
-```
-
-### 8. Métodos implementados
-
-#### 8.1 Inferência morfológica
+#### Inferência morfológica
 
 | Componente | Métodos disponíveis |
 |---|---|
@@ -1380,11 +360,11 @@ flowchart TD
 
 O cálculo Mk/Mkv não realiza uma busca completa de máxima verossimilhança. Ele otimiza um único comprimento global de ramo para ordenar as árvores do platô parcimonioso.
 
-#### 8.2 Paisagem topológica
+#### Paisagem topológica
 
 | Componente | Métodos disponíveis |
 |---|---|
-| Distância | Robinson-Foulds normalizada. |
+| Distância | Robinson–Foulds normalizada. |
 | Agrupamento | PAM, K-Means, FANNY, CLARA, SOM, DBSCAN e MST-kNN. |
 | Avaliação | Dunn, Connectivity e Silhouette. |
 | Seleção | Hipervolume com quatro objetivos: minimizar `k`, maximizar Dunn, minimizar Connectivity e maximizar Silhouette. |
@@ -1394,12 +374,13 @@ O cálculo Mk/Mkv não realiza uma busca completa de máxima verossimilhança. E
 
 DBSCAN e MST-kNN determinam internamente o número de grupos. Os demais métodos são avaliados no intervalo de `k` definido pelo usuário.
 
-### 9. Formatos de entrada e saída
+### Formatos de entrada e saída
 
 #### Entradas
 
 | Formato | Uso |
 |---|---|
+| `.nex`, `.nexus` | Matriz morfológica NEXUS do Mesquite. |
 | `.tnt` | Matriz de caracteres, `xread`, `ccode`, pesos e ativação. |
 | `.tre`, `.tree` | Conjunto de árvores em sintaxe compatível com TNT/Newick. |
 | `.nwk`, `.newick` | Árvores em formato Newick. |
@@ -1412,150 +393,24 @@ O arquivo de idades incluído usa `;` como separador e contém, entre outras, as
 | Formato | Conteúdo |
 |---|---|
 | `.tnt` | Matriz editada e configuração `ccode`. |
-| `.tre`, `.nwk`, `.nex` | Árvores ótimas e consensos. |
+| `.tre`, `.nwk`, `.nex` | Árvores salvas e consensos. |
 | `.csv` | Idades, métricas, resultados de agrupamento ou escores Mk/Mkv. |
 | `.svg`, `.png` | Floresta filogenética, árvores e outras visualizações. |
 
-### 10. Conjuntos incluídos
+### Uso local e manutenção
 
-| Pasta | Árvores | Táxons | Caracteres | Idades |
-|---|---:|---:|---:|---:|
-| `data/arackar/` | 97 linhas de árvore; 96 MPT após excluir o consenso estrito | 88 | 405 | 88 |
-| `examples/Arackar_licanantay/` | 97 | 88 | 405 | 88 |
-| `examples/Burkesuchus_mallingrandensis/` | 100 | 111 | 448 | 111 |
-| `examples/Chilesaurus_diegosuarezi/` | 100 | 62 | 412 | Não incluídas |
+O aplicativo roda no navegador. Em caso de restrições a arquivos locais, execute `python3 -m http.server 8000` na pasta do projeto e abra [localhost](http://localhost:8000/). Para GitHub Pages mantenha a estrutura das pastas e o `index.html` na raiz.
 
-Os conjuntos em `examples/` são carregados manualmente. `data/arackar/` é o exemplo integrado à interface. `examples/Arackar_licanantay/` é uma cópia exata de `data/arackar/` (seus quatro arquivos de dados têm o mesmo conteúdo) mais um `info.json`. Os arquivos `meta.json` e `info.json` apenas registram contagens e procedência; a aplicação não os lê.
-
-### 11. Execução local
-
-Não é necessário instalar pacotes. Recomenda-se servir a pasta por HTTP para evitar restrições de `file://`, CORS e Web Workers.
-
-Com Python 3:
+O catálogo está em `js/cases.js` e os arquivos de origem em `examples/`. O caso de *Arackar* fica separado em `data/arackar/`. Execute `node tools/build.cjs` para regenerar `data/cases.js` e `js/local-worker.js` após alterações nos dados ou no motor. Acrescente `--solo-verificar` ao fim do comando de cálculo para conferir os arquivos sem repetir a busca. Com Node.js 18 ou superior, os comandos abaixo repetem as buscas documentadas e comparam as pontuações e topologias com os arquivos salvos.
 
 ```bash
-python3 -m http.server 8000
+node tests/mesquite.cjs
+node tools/calcular.cjs gonkoken
+node tools/calcular.cjs stegouros
+node tools/calcular.cjs stegouros-f
 ```
 
-Depois abra:
-
-```text
-http://localhost:8000/
-```
-
-Também é possível usar qualquer servidor estático, como Apache, nginx, `http-server` ou a extensão Live Server do Visual Studio Code.
-
-### 12. Implantação manual no GitHub Pages
-
-1. Crie um repositório vazio no GitHub.
-2. Envie o conteúdo da pasta `PaleoForest`, não o arquivo ZIP.
-3. Verifique se `index.html` e `README.md` estão na raiz.
-4. Abra `Settings → Pages`.
-5. Em **Build and deployment**, selecione `Deploy from a branch`.
-6. Escolha a branch `main` e a pasta `/root`.
-7. Salve a configuração.
-
-O GitHub Pages usará `index.html` como página inicial da aplicação. O README aparecerá na página principal do repositório.
-
-O código é distribuído sob a licença MIT ([LICENSE](LICENSE)). Os conjuntos de exemplo mantêm os termos dos estudos de onde vêm.
-
-### 13. Manutenção e atualização
-
-#### 13.1 Alterar o exemplo padrão
-
-O exemplo integrado está em `data/arackar/`. Para substituí-lo, mantenha sincronizados:
-
-- `dataset.js`
-- `matrix.tnt`
-- `trees.tre`
-- `trees.nwk`
-- `ages.csv`
-- `meta.json`
-
-O script `tools/prep.py` gerou estes arquivos a partir dos dados de origem da tese e serve como base para regenerá-los. Ele usa caminhos relativos ao diretório de onde é executado: lê `codigo/tesis-disenio_final/data/`, apaga `project/data/` e `project/examples/` e volta a gravar ali `arackar/` e uma pasta por espécie, além de um `README.md` para os exemplos. Essas pastas não existem neste repositório, portanto o script não pode ser executado aqui sem os dados de origem, e sua saída é copiada à mão para `data/` e `examples/`. Seu catálogo `CASES` inclui cinco espécies, das quais três estão em `examples/`. O detalhe está em [tools/README.md](tools/README.md).
-
-#### 13.2 Adicionar conjuntos extras
-
-Crie uma pasta em `examples/` contendo:
-
-```text
-matrix.tnt
-trees.tre
-trees.nwk
-ages.csv      # opcional
-info.json
-```
-
-Os conjuntos dessa pasta não são adicionados automaticamente a um seletor; eles são carregados manualmente pelo módulo 2. O `info.json` documenta contagens e procedência para quem revisar a pasta, pois a aplicação não o lê.
-
-#### 13.3 Atualizar textos ou idiomas
-
-- Textos do módulo 2 e compartilhados: `js/i18n.js`.
-- Textos da página inicial e do módulo 1: `js/i18n-inf.js`.
-- Referências e botões de citação: `js/cite.js`.
-- Ajudas, tour guiado, glossário e atalhos do módulo 2: bloco `UX` no início de `js/app.js`.
-
-Cada chave deve ser mantida nos três idiomas para evitar que a interface mostre o nome interno da chave.
-
-#### 13.4 Atualizar estilos
-
-Toda a identidade visual está concentrada em `assets/styles.css`. O arquivo contém variáveis CSS, cartões, tabelas, SVG responsivos e regras específicas para dispositivos móveis.
-
-### 14. Validação e reprodutibilidade
-
-Para *Arackar licanantay*, a aplicação reproduz elementos centrais do pipeline de referência:
-
-| Resultado | Referência | Aplicação web |
-|---|---:|---:|
-| Árvores binárias mais parcimoniosas | 96 | 96 |
-| Escore de parcimônia | 1322 | 1322 |
-| Método selecionado | FANNY, `k = 3` | FANNY, `k = 3` |
-| Medoide global | Árvore 92 | Árvore 92 |
-| Medoides de cluster | 90, 15, 72 | 90, 63, 72 |
-
-O terceiro medoide difere porque a implementação JavaScript e o `fanny()` do R não convergem necessariamente ao mesmo ótimo local.
-
-O arquivo original contém 97 linhas: 96 árvores binárias igualmente parcimoniosas e um consenso estrito no final. PaleoForest verifica as bipartições e exclui esse consenso por padrão antes de construir a matriz RF.
-
-Uma execução reproduzível deve registrar:
-
-- Versão da matriz e do conjunto de árvores.
-- Tratamento do símbolo `-`.
-- Caracteres ordenados, inativos e ponderados.
-- Tipo de pesos e valor de `k`, quando aplicável.
-- Número de réplicas.
-- Operador de rearranjo.
-- Parâmetros do ratchet.
-- Limite de árvores.
-- Semente.
-- Intervalo de `k` e métodos de agrupamento habilitados.
-
-### 15. Rede, armazenamento e privacidade
-
-A aplicação funciona localmente e não envia matrizes nem árvores para um servidor próprio.
-
-As consultas externas ocorrem apenas quando o usuário solicita informações de idade:
-
-| Serviço | Uso |
-|---|---|
-| Paleobiology Database | Buscar ocorrências e intervalos temporais por táxon. |
-| Macrostrat | Buscar a idade de uma formação ou unidade estratigráfica. |
-
-A transferência entre módulos usa o armazenamento local do navegador com a chave `pf_handoff`: o módulo 1 a grava ao clicar em **Enviar ao módulo 2** e o módulo 2 a lê e a apaga sempre que é aberto, descartando envios com mais de 10 minutos. A página inicial e os dois módulos salvam o idioma escolhido com a chave `pf_lang` e o recuperam ao abrir; se não houver um salvo, usam o idioma do navegador quando é espanhol, inglês ou português, e espanhol nos demais casos. Se o navegador bloquear o armazenamento local, as páginas continuam funcionando, mas não lembram o idioma nem podem enviar árvores ao módulo 2. Os dados não são armazenados em um banco de dados remoto.
-
-### 16. Limitações conhecidas
-
-- O tempo de execução aumenta com o número de táxons, caracteres, árvores, réplicas e valores de `k`.
-- Buscas TBR e configurações com muitas réplicas podem levar vários minutos.
-- Um limite baixo de árvores pode truncar o platô de soluções ótimas.
-- PaleoDB e Macrostrat dependem de serviços externos e podem retornar correspondências ambíguas.
-- A escala temporal depende da qualidade dos intervalos fósseis.
-- Mk/Mkv pontua árvores existentes com um comprimento global de ramo e não substitui uma busca completa de máxima verossimilhança.
-- A reprodução exata de métodos estocásticos do R não é garantida, mesmo com semente equivalente.
-- Em `file://`, alguns navegadores restringem Web Workers ou acesso a arquivos; recomenda-se um servidor local.
-- A plataforma original não especificava uma licença; esta versão é distribuída sob a licença MIT ([LICENSE](LICENSE)).
-
-### 17. Citação sugerida
+### Citação sugerida
 
 #### Publicação do método
 
@@ -1563,7 +418,7 @@ A transferência entre módulos usa o armazenamento local do navegador com a cha
 
 #### Plataforma original
 
-> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Tese para obtenção do título de Engenheiro Civil em Informática. Orientador: Manuel Villalobos Cid. Departamento de Engenharia Informática, Universidad de Santiago de Chile.
+> Acosta Méndez, C. A. (2024). *Desarrollo de aplicación web para el análisis filogenético de datos paleontológicos*. Tese para obtenção do título de Engenheiro Civil em Informática. Sob orientação de Manuel Villalobos Cid. Departamento de Engenharia Informática, Universidad de Santiago de Chile.
 
 #### Pipeline de medoides
 
@@ -1573,11 +428,11 @@ A transferência entre módulos usa o armazenamento local do navegador com a cha
 
 > Rubilar-Rogers, D., Vargas, A. O., González Riga, B., Soto-Acuña, S., Alarcón-Muñoz, J., Iriarte-Díaz, J., Arévalo, C., & Gutstein, C. S. (2021). *Arackar licanantay gen. et sp. nov. a new lithostrotian (Dinosauria, Sauropoda) from the Upper Cretaceous of the Atacama Region, northern Chile*. Cretaceous Research, 124, 104802.
 
-### 18. Créditos
+### Créditos
 
-Desenvolvimento acadêmico associado ao **Departamento de Engenharia Informática da Universidad de Santiago de Chile (DIINF-USACH)**.
+Desenvolvimento acadêmico associado ao **Departamento de Engenharia Informática da Universidad de Santiago de Chile (DIINF–USACH)**.
 
-Fontes e serviços complementares:
+#### Fontes e serviços complementares
 
 - Paleobiology Database para ocorrências e idades fósseis.
 - Macrostrat para unidades estratigráficas.

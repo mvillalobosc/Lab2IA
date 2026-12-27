@@ -1,0 +1,86 @@
+/* Shared catalogue, in-memory sample loader & case selector. */
+(function(){
+'use strict';
+const pick=(lang,es,en,pt)=>lang==='pt'?pt:lang==='en'?en:es;
+const cases=[
+ ['arackar','Arackar licanantay','Arackar_licanantay','Atacama','Rubilar-Rogers et al. (2021)','10.1016/j.cretres.2021.104802',88,405,96,88],
+ ['stegouros','Stegouros elengassen','Stegouros_elengassen','Magallanes','Riguetti et al. (2022)','10.1038/s41598-022-15535-6',75,383,100,71],
+ ['gonkoken','Gonkoken nanoi','Gonkoken_nanoi','Magallanes','Alarcón-Muñoz et al. (2023)','10.1126/sciadv.adg2456',77,365,6,77],
+ ['chilesaurus','Chilesaurus diegosuarezi','Chilesaurus_diegosuarezi','Aysén','Novas et al. (2015)','10.1038/nature14307',62,412,100,0],
+ ['burkesuchus','Burkesuchus mallingrandensis','Burkesuchus_mallingrandensis','Aysén','Novas et al. (2021)','10.1038/s41598-021-93994-z',111,448,100,111],
+ ['stegouros-f','Stegouros elengassen','Stegouros_Frauenfelder','Magallanes','Frauenfelder et al. (2022)','10.3389/feart.2022.803505',66,190,100,58]
+].map(([key,name,path,region,ref,doi,nt,nc,tr,ages])=>({key,name,path,region,ref,doi,nt,nc,tr,ages}));
+const get=k=>cases.find(d=>d.key===k);
+const img=k=>`<span class="specimen ${k.split('-')[0]}" aria-hidden="true"></span>`;
+function data(k,lang){
+ const c=get(k);if(!c)return;
+ if(k==='arackar') return structuredCopy(window.PF_DATA);
+ const r=window.PFSamples[k];
+ const mat=PFImport.matrix(r.tnt,lang), taxa=mat.taxa;
+ const ages=r.csv?PFImport.ages(r.csv,taxa,lang):{};
+ const newicks=PFImport.trees(r.nwk,taxa,lang);
+ if(taxa.length!==c.nt || mat.nchar!==c.nc || newicks.length!==c.tr || Object.keys(ages).length!==c.ages) throw Error('Datos / Data · '+c.name);
+ const name=c.name+(k.startsWith('stegouros')?' · '+c.ref.split(' ')[0]:'');
+ return {...mat,polymorphs:r.polymorphs||{},name,key:k,ages,newicks,nTaxa:taxa.length,nTrees:newicks.length,group:c.ref,
+    ...(r.run?{cfg:{...r.run.cfg,threads:1},run:r.run,parsRef:r.run.best,parsRefSrc:'PaleoForest'}:{})};
+}
+function structuredCopy(v){return JSON.parse(JSON.stringify(v))}
+function list(l){
+ return `<div class="casegrid">${cases.slice(0,5).map(c=>`<button class="casebox" data-case="${c.key}">${img(c.key)}<span class="caseword"><i>${c.name.replace(' ','<br>')}</i><small>${c.region}</small></span><span class="case-up">↗</span></button>`).join('')}</div>`;
+}
+function note(c,l){
+ const t=(...a)=>pick(l,...a);
+ const run=window.PFSamples?.[c.key]?.run;
+ let msg='';
+ if(c.key==='arackar') msg=t('Se excluye el consenso final de los 97 árboles. La matriz integrada conserva el ajuste de 24 caracteres ordenados del proyecto original (1322 pasos). El ccode del TNT de origen difiere.','The last of 97 trees is a consensus and is excluded. The built-in matrix retains the original project’s 24 ordered characters (1322 steps). The source TNT ccode differs.','O último dos 97 é um consenso e fica excluído. A matriz integrada mantém os 24 caracteres ordenados do projeto original (1322 passos). O ccode do TNT de origem é diferente.');
+ if(c.key==='stegouros') msg=t('Matriz de Soto-Acuña ampliada con Jakapil. Se aplican los 21 caracteres ordenados del suplemento. La figura 5 indica 1267 pasos y la figura suplementaria 6 indica 1268.','Soto-Acuña matrix expanded with Jakapil. The 21 ordered characters follow the supplement. Figure 5 reports 1267 steps and supplementary figure 6 reports 1268.','Matriz de Soto-Acuña ampliada com Jakapil. Segue os 21 caracteres ordenados do suplemento. A figura 5 indica 1267 passos e a figura suplementar 6 indica 1268.');
+ if(c.key==='stegouros-f') msg=t('Matriz de Soto-Acuña ampliada con SAMA P40536. Pesos iguales y caracteres no ordenados. El texto informa 693 pasos y la figura 8 indica 696.','Soto-Acuña matrix expanded with SAMA P40536. Equal weights, unordered characters. The text reports 693 steps and figure 8 reports 696.','Matriz de Soto-Acuña ampliada com SAMA P40536. Pesos iguais e caracteres não ordenados. O texto informa 693 passos e a figura 8 indica 696.');
+ if(c.key==='gonkoken') msg=t('Matriz S1 y edades S8. Todos los caracteres tienen el mismo peso y son no ordenados. El artículo informa 1335 pasos, seis árboles sin colapsar y cuatro al colapsar ramas de longitud cero.','S1 matrix and S8 ages. Equal weights and unordered characters. The paper reports 1335 steps, six trees before collapsing zero-length branches and four afterwards.','Matriz S1 e idades S8. Pesos iguais e caracteres não ordenados. O artigo informa 1335 passos, seis árvores sem colapso e quatro após colapsar ramos de comprimento zero.');
+ if(c.key==='chilesaurus'||c.key==='burkesuchus') msg=t('Archivos de la carpeta de ejemplos original. Se aplica el ccode incluido en la matriz. La referencia corresponde a la descripción de la especie.','Files from the original examples folder. The ccode in the matrix is applied. The reference is the description of the species.','Arquivos dos exemplos originais. Aplica-se o ccode da matriz. A referência é a descrição da espécie.');
+ if(c.key.startsWith('stegouros'))msg+=' '+t('Rangos de PaleoDB para','PaleoDB ranges for','Intervalos do PaleoDB para')+' '+c.ages+'/'+c.nt+' '+t('taxones, sin imputación.','taxa, with no imputation.','táxons, sem imputação.');
+ const how=run?`<p class="run-note"><b>PaleoForest · ${run.best} ${t('pasos','steps','passos')}</b> · ${run.cfg.mode} · ${t('semilla','seed','semente')} ${run.cfg.seed} · ${run.cfg.replicates} ${t('réplicas','replicates','réplicas')}. ${t('Árboles recalculados localmente.','Trees computed locally.','Árvores recalculadas localmente.')} ${run.truncated?t('Muestra limitada a 100 topologías.','Sample capped at 100 topologies.','Amostra limitada a 100 topologias.'):''}</p>`:'';
+ return `<p>${msg}</p>${how}<a class="case-ref" href="https://doi.org/${c.doi}" target="_blank" rel="noopener">${c.ref} ↗</a>`
+}
+function show(k,l,target,cb){
+ const t=(...a)=>pick(l,...a);
+ const d=document.createElement('dialog');d.className='pf-dialog';d.setAttribute('aria-labelledby','case-title');
+ document.body.append(d);
+ d.onclose=()=>d.remove();
+ d.onclick=e=>{if(e.target===d)d.close()};
+ function draw(k){
+  const c=get(k);
+  const st=k.startsWith('stegouros');
+  const stats=[[c.nt,t('Taxones','Taxa','Táxons')],[c.nc,t('Caracteres','Characters','Caracteres')],[c.tr,t('Árboles','Trees','Árvores')],[c.ages||'—',t('Edades','Ages','Idades')]];
+  d.innerHTML=`<div class="pf-inner">
+    <button class="close-pf" aria-label="${t('Cerrar','Close','Fechar')}">×</button>
+    <div class="case-head">${img(k)}<div><span class="eyebrow">${c.region} · Chile</span><h2 id="case-title">${c.name}</h2></div></div>
+    ${st?`<label class="case-lab">${t('Matriz publicada','Published matrix','Matriz publicada')}<select id="variant">${cases.filter(a=>a.key.startsWith('stegouros')).map(a=>`<option value="${a.key}" ${a.key===k?'selected':''}>${a.ref} · ${a.nt} × ${a.nc}</option>`).join('')}</select></label>`:''}
+    <div class="case-stats">${stats.map(([n,w])=>`<div><strong>${n}</strong>${w}</div>`).join('')}</div>
+    <div class="case-info">${note(c,l)}
+    ${st?`<details><summary>${t('Estudio original de 2021','Original study from 2021','Estudo original de 2021')}</summary><p>${t('Las cinco matrices TNT originales están en Dryad. Puedes abrirlas por separado en Inferencia. Este selector incluye dos ampliaciones de 2022.','Dryad holds the five original TNT matrices. Open them separately in Inference. This selector includes two extensions from 2022.','As cinco matrizes TNT originais estão no Dryad. Abra cada uma em Inferência. Este seletor inclui duas ampliações de 2022.')}</p><a target="_blank" rel="noopener" href="https://doi.org/10.5061/dryad.pk0p2ngpj">Soto-Acuña et al. · Dryad ↗</a></details>`:''}</div>
+    <div class="case-actions">${target!=='forest'?`<button class="btn" id="fromMatrix">${t('Abrir matriz','Open matrix','Abrir matriz')} →</button>`:''}
+    ${target!=='matrix'?`<button class="btn ${target==='forest'?'':'ghost'}" id="fromTrees">${t('Analizar árboles','Analyze trees','Analisar árvores')} →</button>`:''}</div></div>`;
+  d.querySelector('.close-pf').onclick=()=>d.close();
+  const v=d.querySelector('#variant');
+  if(v)v.onchange=()=>{draw(v.value);d.querySelector('#variant').focus()};
+  const go=where=>{d.close(); if(cb)cb(k);else location.href=(where==='matrix'?'inferencia':'pipeline')+'.html?example='+encodeURIComponent(k)};
+  if(d.querySelector('#fromMatrix'))d.querySelector('#fromMatrix').onclick=()=>go('matrix');
+  if(d.querySelector('#fromTrees'))d.querySelector('#fromTrees').onclick=()=>go('forest');
+ }
+ draw(k);d.showModal();
+}
+function wire(el,l,target,cb){
+ el.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>show(b.dataset.case,l,target,cb))
+}
+function shelf(l){
+ return `<section class="pf-shelf"><div class="pf-shelf-head"><h2>${pick(l,'Fósiles de Chile','Fossils of Chile','Fósseis do Chile')}</h2><span>${pick(l,'Elige una especie para empezar','Choose a species to start','Escolha uma espécie para começar')}</span></div>${list(l)}</section>`
+}
+async function identify(raw,file){
+ if(!globalThis.crypto?.subtle || !file)return '';
+ const a=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+ const matched=DRY_FILES[a];if(!matched)return '';
+ return 'Stegouros elengassen · Soto-Acuña et al. (2021) · Dryad · '+matched+' · SHA-256 ✓';
+}
+const DRY_FILES={"34184a3288530d093b301274d88f0fab4cc0168d7e74f350822d75f0dc985d56":"Arbour_et_al_2016.tnt","26bfcb9e9c7966a05cc67eac1d4d091d09964080d01fd2c165197acfd4d85b01":"Han_et_al_2017.tnt","7c65771f5d2a0dbb784a06202d3d41a9ab651f098173dffaad2739bf596aaa73":"Loewen___Kirkland_2013.tnt","f84bdf7ade58ef48237c316dcd97205b2f88c1823787e139475d659d110769d2":"Norman_2020.tnt","f2eb1489881f997cc4c9d49eece3b80e849d3a8458c9fa1338829120336ca094":"Raven___Maidment_2018.tnt"};
+window.PFCases={get,cases,data,note,show,list,wire,shelf,pick,img,identify};
+})();

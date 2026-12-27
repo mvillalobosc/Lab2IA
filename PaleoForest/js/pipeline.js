@@ -8,28 +8,358 @@
 // selección por hipervolumen, medoides y soporte nodal.
 // ============================================================================
 
-// ---------- Parser Newick ----------
-function parseNewick(s) {
-  let i = 0;
-  s = s.trim();
-  function parseNode() {
-    const node = { children: [], name: null };
-    if (s[i] === '(') {
-      i++;
-      while (true) {
-        node.children.push(parseNode());
-        if (s[i] === ',') { i++; continue; }
-        if (s[i] === ')') { i++; break; }
+/* Lectores compartidos por los dos módulos. No dependen del DOM.
+   Primero se valida una importación completa, luego se modifica la sesión. */
+var PFImport = (function () {
+  'use strict';
+  function message(lang, es, en, pt) {
+    return lang === 'en' ? en : lang === 'pt' ? pt : es;
+  }
+  async function text(file) {
+    const bytes = await file.arrayBuffer();
+    // Muchas matrices TNT antiguas proceden de Windows.
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch (_) { return new TextDecoder('windows-1252').decode(bytes); }
+  }
+  function duplicate(tx, lang) {
+    return new Error(message(lang, 'Taxón repetido', 'Duplicate taxon', 'Táxon repetido') + ' · ' + tx);
+  }
+  function unknown(tx, lang) {
+    return new Error(message(lang, 'Taxón desconocido', 'Unknown taxon', 'Táxon desconhecido') + ' · ' + tx);
+  }
+  function checkName(tx, lang) {
+    // La interfaz usa diccionarios JSON ordinarios para filas y edades.
+    if (!tx || tx in Object.prototype || /[\x00-\x1f]/.test(tx)) {
+      throw new Error(message(lang, 'Nombre de taxón no válido', 'Invalid taxon name', 'Nome de táxon inválido') + ' · ' + tx);
+    }
+  }
+
+  function tokens(s, lang) {
+    const out = [];
+    const bad = () => new Error(message(lang, 'Estado no válido en el carácter', 'Invalid state at character', 'Estado inválido no caráter') + ' ' + (out.length + 1));
+    for (let i = 0; i < s.length;) {
+      const ch = s[i++];
+      if (/\s/.test(ch)) continue;
+      if (ch === '[') {
+        const end = s.indexOf(']', i);
+        if (end === -1) throw bad();
+        const poly = s.slice(i, end).replace(/\s+/g, '');
+        if (!/^[0-9a-v]+$/i.test(poly)) throw bad();
+        out.push(poly);
+        i = end + 1;
+      } else if (/^[0-9a-v?-]$/i.test(ch)) out.push(ch);
+      else throw bad();
+    }
+    return out;
+  }
+
+  // TNT permite varias órdenes sobre el mismo rango, p. ej. "+[/1 2".
+  function ccode(raw, n, base = 0, lang) {
+    const re = /\bccode\b([^;]*);/ig;
+    const ordered = new Set(), inactive = new Set(), weights = {};
+    let match, changed = false;
+    const invalid = tok => new Error(message(lang, 'Código de carácter no válido', 'Invalid character code', 'Código de caráter inválido') + ' · ' + tok);
+    while ((match = re.exec(raw))) {
+      let mode = {};
+      for (const token of match[1].split(/\s+/)) {
+        if (!token || token === '*') continue;
+        let rest = token;
+        if (/^[+\-\[\]\/]/.test(rest)) {
+          mode = {};
+          while (rest) {
+            const prefix = /^([+\-\[\]])|^\/(\d+(?:\.\d+)?)/.exec(rest);
+            if (!prefix) break;
+            rest = rest.slice(prefix[0].length);
+            if (prefix[2] != null) {
+              mode.w = Number(prefix[2]);
+              if (!Number.isFinite(mode.w)) throw invalid(token);
+            } else if (prefix[1] === '+' || prefix[1] === '-') mode.ord = prefix[1] === '+';
+            else mode.off = prefix[1] === ']';
+          }
+        }
+        if (!rest || rest === '*') continue;
+        const range = /^(\d+)(?:[.\-](\d+))?$/.exec(rest);
+        if (!range || !Object.keys(mode).length) throw invalid(token);
+        const first = Number(range[1]) - base, last = Number(range[2] || range[1]) - base;
+        if (first < 0 || last < first || last >= n) throw invalid(token);
+        for (let c = first; c <= last; c++) {
+          if (mode.ord != null) mode.ord ? ordered.add(c) : ordered.delete(c);
+          if (mode.off != null) mode.off ? inactive.add(c) : inactive.delete(c);
+          if (mode.w != null) { if (mode.w === 1) delete weights[c]; else weights[c] = mode.w; }
+        }
+        changed = true;
       }
     }
-    let name = '';
-    while (i < s.length && !',());'.includes(s[i]) && s[i] !== ':') name += s[i++];
-    if (s[i] === ':') { i++; while (i < s.length && !',()); '.includes(s[i])) i++; }
-    node.name = name || null;
-    return node;
+    const sorted = set => [...set].sort((a,b) => a-b);
+    return changed ? { ordered: sorted(ordered), inactive: sorted(inactive), weights } : null;
   }
-  const t = parseNode();
-  return t;
+
+  function matrix(raw, lang, base = 0) {
+    const s = raw.replace(/\r\n?/g, '\n');
+    const xread = /(?:^|[;\n])\s*xread\b/i.exec(s);
+    const bad = () => new Error(message(lang, 'TNT requiere xread, número de caracteres y número de taxones', 'TNT requires xread, character count and taxon count', 'O TNT exige xread, número de caracteres e número de táxons'));
+    if (!xread) throw bad();
+    const body = s.slice(xread.index + xread[0].length).trimStart();
+    const dims = /^(?:'(?:[^']|'')*'\s*)?(\d+)\s+(\d+)[ \t]*(?:\n|$)/.exec(body);
+    if (!dims) throw bad();
+    const nchar = Number(dims[1]), ntax = Number(dims[2]);
+    if (!Number.isSafeInteger(nchar) || nchar < 1 || !Number.isSafeInteger(ntax) || ntax < 1) throw bad();
+    const matrix = Object.create(null), taxa = [];
+    const rows = body.slice(dims[0].length).split('\n');
+    let i = 0;
+    for (; i < rows.length; i++) {
+      const line = rows[i].trim();
+      if (!line || /^&\[num\]$/i.test(line)) continue;
+      if (line.startsWith(';')) { rows[i] = line.slice(1); break; }
+      if (/^(?:ccode\b|proc\s*[\/-])/i.test(line)) break;
+      const row = /^(?:'((?:[^']|'')*)'|([^'\s]\S*))\s+(.+)$/.exec(line);
+      if (!row) throw new Error(message(lang, 'Fila TNT no válida', 'Invalid TNT row', 'Linha TNT inválida') + ' · ' + (taxa.length + 1));
+      const tx = row[1] != null ? row[1].replace(/''/g, "'").trim() : row[2];
+      checkName(tx, lang);
+      if (matrix[tx]) throw duplicate(tx, lang);
+      const end = row[3].indexOf(';');
+      const states = end < 0 ? row[3] : row[3].slice(0, end);
+      try { matrix[tx] = tokens(states, lang); }
+      catch (err) { throw new Error(tx + ' · ' + err.message); }
+      if (matrix[tx].length !== nchar) {
+        throw new Error(tx + ' · ' + matrix[tx].length + '/' + nchar + ' ' + message(lang, 'caracteres', 'characters', 'caracteres'));
+      }
+      taxa.push(tx);
+      if (end >= 0) { rows[i] = row[3].slice(end + 1); break; }
+    }
+    if (taxa.length !== ntax) throw new Error('TNT · ' + taxa.length + '/' + ntax + ' ' + message(lang, 'taxones', 'taxa', 'táxons'));
+    const rawCcode = (rows.slice(i).join('\n').match(/\bccode\b[^;]*;/ig) || []).join('\n');
+    const cfg = ccode(rawCcode, nchar, base, lang) || { ordered: [], inactive: [], weights: {} };
+    let nst = 8;
+    for (const tx of taxa) for (const token of matrix[tx]) {
+      if (token === '?' || token === '-') continue;
+      for (const ch of token) nst = Math.max(nst, parseInt(ch, 36) + 1);
+    }
+    return { taxa, matrix, nchar, rawCcode, nst, ...cfg };
+  }
+
+  // Un nodo siempre consume entrada o informa la posición del error. Las
+  // longitudes de rama se conservan al exportar, sin usarlas en la RF.
+  function newick(s, lang, tnt = false) {
+    let i = 0;
+    const seen = new Set();
+    const fail = () => { throw new Error(message(lang, 'Árbol no válido en la posición', 'Invalid tree at position', 'Árvore inválida na posição') + ' ' + (i + 1)); };
+    function skip() {
+      while (i < s.length) {
+        if (/\s/.test(s[i])) { i++; continue; }
+        if (s[i] !== '[') break;
+        let depth = 1; i++;
+        while (depth && i < s.length) {
+          if (s[i] === '[') depth++;
+          if (s[i] === ']') depth--;
+          i++;
+        }
+        if (depth) fail();
+      }
+    }
+    function label() {
+      const q = s[i];
+      if (q === "'" || q === '"') {
+        let str = ''; i++;
+        while (i < s.length) {
+          const c = s[i++];
+          if (c !== q) str += c;
+          else if (s[i] === q) { str += q; i++; }
+          else return str.trim();
+        }
+        fail();
+      }
+      const start = i;
+      while (i < s.length && !',():;[]*'.includes(s[i]) && !(tnt && /\s/.test(s[i]))) i++;
+      return s.slice(start, i).trim();
+    }
+    function node() {
+      skip();
+      const children = [];
+      if (s[i] === '(') {
+        i++;
+        for (;;) {
+          children.push(node());
+          skip();
+          if (s[i] === ')') { i++; break; }
+          if (s[i] === ',') i++;
+          else if (!tnt || i >= s.length) fail();
+        }
+        if (children.length < 2) fail();
+      }
+      skip();
+      const name = children.length && tnt ? null : label() || null;
+      if (!children.length) {
+        if (!name) fail();
+        checkName(name, lang);
+        if (seen.has(name)) throw duplicate(name, lang);
+        seen.add(name);
+      }
+      const result = { children, name };
+      skip();
+      if (s[i] === ':') {
+        i++; skip();
+        const start = i;
+        while (i < s.length && !/[\s,():;\[\]*]/.test(s[i])) i++;
+        const value = s.slice(start, i);
+        if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(+value)) fail();
+        result.branch = value;
+        skip();
+      }
+      return result;
+    }
+    const tree = node();
+    if (s[i] === ';') { i++; skip(); }
+    if (i !== s.length || !tree.children.length) fail();
+    return tree;
+  }
+
+  function serialize(tree) {
+    const inner = tree.children.length ? '(' + tree.children.map(serialize).join(',') + ')' : '';
+    const name = tree.name || '';
+    const quoted = /[\s(),:;'"*\[\]]/.test(name) ? "'" + name.replace(/'/g, "''") + "'" : name;
+    return inner + quoted + (tree.branch != null ? ':' + tree.branch : '');
+  }
+  function trees(raw, taxa, lang) {
+    const s = raw.trim().replace(/^tread\b\s*(?:'(?:[^']|'')*'\s*)?/i, '').replace(/\bproc\s*[\/-]?\s*;?\s*$/i, '');
+    const out = [];
+    let ref = taxa && taxa.length ? new Set(taxa) : null;
+    let begin = -1, depth = 0, quote = '', comment = 0, comma = false;
+    const prefix = () => message(lang, 'Árbol', 'Tree', 'Árvore') + ' ' + (out.length + 1) + ' · ';
+    const fail = () => { throw new Error(prefix() + message(lang, 'Revise paréntesis y separadores', 'Check parentheses and separators', 'Verifique parênteses e separadores')); };
+    function flush(end) {
+      if (begin < 0) return;
+      if (depth || comment || quote) fail();
+      const src = s.slice(begin, end).trim();
+      try {
+        const tree = newick(src, lang, !comma);
+        const tips = leaves(tree);
+        // Si no hay matriz, no inventamos etiquetas para los índices TNT.
+        const indexed = taxa && taxa.length && tips.every(t => /^\d+$/.test(t)) && (!comma || !tips.every(t => ref.has(t)));
+        if (indexed) {
+          (function map(node) {
+            if (node.children.length) return node.children.forEach(map);
+            const tx = taxa[Number(node.name)];
+            if (tx == null) throw unknown(node.name, lang);
+            node.name = tx;
+          })(tree);
+        }
+        const labels = indexed ? leaves(tree) : tips;
+        const names = new Set(labels);
+        if (!ref) ref = names;
+        for (const tx of labels) if (!ref.has(tx)) throw unknown(tx, lang);
+        if (labels.length !== names.size) throw duplicate(labels.find((x,j) => labels.indexOf(x) !== j), lang);
+        for (const tx of ref) if (!names.has(tx)) throw new Error(message(lang, 'Falta el taxón', 'Missing taxon', 'Falta o táxon') + ' · ' + tx);
+        out.push(comma && !indexed ? src + ';' : serialize(tree) + ';');
+      } catch (e) { throw new Error(prefix() + e.message); }
+      begin = -1; comma = false;
+    }
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (comment) { if (c === '[') comment++; if (c === ']') comment--; continue; }
+      if (quote) { if (c === quote) { if (s[i + 1] === c) i++; else quote = ''; } continue; }
+      if (c === '[') { comment++; continue; }
+      if (c === '(') {
+        if (!depth) { flush(i); begin = i; }
+        depth++;
+      } else if (c === ')') { if (--depth < 0) fail(); }
+      else if (!depth && (c === '*' || c === ';')) flush(i);
+      else if (begin < 0) { if (!/\s/.test(c)) fail(); }
+      else if (c === "'" || c === '"') quote = c;
+      else if (c === ',') comma = true;
+    }
+    if (quote || comment || depth) fail();
+    flush(s.length);
+    if (!out.length) fail();
+    return out;
+  }
+
+  function ages(raw, taxa, lang) {
+    const s = raw.trim().replace(/\r\n?/g, '\n');
+    const head = s.split('\n', 1)[0];
+    const sep = head.includes(';') ? ';' : head.includes('\t') ? '\t' : ',';
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    for (let i = 0; i <= s.length; i++) {
+      const c = i < s.length ? s[i] : '\n';
+      if (c === '"') {
+        if (quoted && s[i + 1] === '"') { i++; cell += '"'; }
+        else quoted = !quoted;
+      } else if (!quoted && (c === sep || c === '\n')) {
+        row.push(cell.trim()); cell = '';
+        if (c === '\n') { if (row.some(Boolean)) rows.push(row); row = []; }
+      } else cell += c;
+    }
+    if (quoted) throw new Error(message(lang, 'CSV con comillas sin cerrar', 'Unclosed CSV quote', 'Aspas não fechadas no CSV'));
+    const headers = (rows.shift() || []).map(v => v.toUpperCase());
+    const col = (...names) => headers.findIndex(h => names.includes(h));
+    const tip = col('TIPS','TIP','TAXON','TAXÓN','TÁXON'), first = col('FIRST','FAD'), last = col('LAST','LAD');
+    if ([tip, first, last].includes(-1)) throw new Error(message(lang, 'El CSV requiere TIPS, FIRST y LAST', 'CSV requires TIPS, FIRST and LAST', 'O CSV exige TIPS, FIRST e LAST'));
+    const ages = Object.create(null), known = taxa && taxa.length ? new Set(taxa) : null, seen = new Set();
+    const num = str => /^(?:\d+[.,]?\d*|[.,]\d+)(?:e[+-]?\d+)?$/i.test(str) ? Number(str.replace(',', '.')) : NaN;
+    for (const r of rows) {
+      const tx = r[tip];
+      checkName(tx, lang);
+      if (known && !known.has(tx)) throw unknown(tx, lang);
+      if (seen.has(tx)) throw duplicate(tx, lang);
+      seen.add(tx);
+      if (!r[first] && !r[last]) continue;
+      const fad = num(r[first]), lad = num(r[last]);
+      if (!Number.isFinite(fad) || !Number.isFinite(lad) || fad < lad) {
+        throw new Error(tx + ' · ' + message(lang, 'Revise las edades', 'Check ages', 'Confira as idades') + ' (FIRST ≥ LAST ≥ 0 Ma)');
+      }
+      const get = h => r[col(h)] || '';
+      ages[tx] = { fad, lad, eon:get('INI_EON'), era:get('INI_ERA'), period:get('INI_PERIOD'), epoch:get('INI_EPOCH'), stage:get('INI_AGE'), diet:get('DIET') };
+      if (get('SOURCE')) ages[tx].source = get('SOURCE');
+    }
+    return ages;
+  }
+  return { text, matrix, tokens, ccode, ages, trees, newick, serialize, taxa: s => leaves(newick(s)) };
+})();
+
+function parseNewick(s) { return PFImport.newick(s); }
+
+/* Orienta una topología por un taxón externo sin cambiar biparticiones.
+   Para árboles con longitudes, suprime la antigua raíz de grado 2 sumando
+   ambas ramas e inserta la nueva en el punto medio de la rama terminal.
+   Los rótulos internos se interpretan como soporte de las biparticiones.
+   Usar sobre topologías generadas, sin comentarios ni costos direccionales. */
+function PFRootNewick(nw, taxon, lang = 'es') {
+  const root = PFImport.newick(nw, lang);
+  const graph = new Map();
+  let tip;
+  function connect(a, b, branch, support) {
+    graph.get(a).push({to:b, branch, support});
+    graph.get(b).push({to:a, branch, support});
+  }
+  function visit(n) {
+    graph.set(n, []);
+    if (!n.children.length && n.name === taxon) tip = n;
+    for (const child of n.children) {
+      visit(child);
+      connect(n, child, child.branch, child.children.length ? child.name : null);
+    }
+  }
+  visit(root);
+  if (!tip) throw new Error((lang === 'en' ? 'Missing outgroup' : lang === 'pt' ? 'Falta o grupo externo' : 'Falta el grupo externo') + ' · ' + taxon);
+  if (root.children.length === 2) {
+    if (root.children.includes(tip)) {
+      if (root.children[0] !== tip) root.children.reverse();
+      return PFImport.serialize(root) + ';';
+    }
+    const [a,b] = graph.get(root);
+    for (const {to} of [a,b]) graph.set(to, graph.get(to).filter(e => e.to !== root));
+    const len = a.branch != null && b.branch != null ? String(+a.branch + +b.branch) : a.branch ?? b.branch;
+    connect(a.to, b.to, len, a.support || b.support);
+  }
+  function orient(node, parent, length, support) {
+    const children = graph.get(node).filter(e => e.to !== parent).map(e => orient(e.to, node, e.branch, e.support));
+    return { children, name: children.length ? support : node.name, branch:length };
+  }
+  const edge = graph.get(tip)[0];
+  const half = edge.branch == null ? undefined : String(+edge.branch / 2);
+  const children = [orient(tip, edge.to, half, null), orient(edge.to, tip, half, edge.support)];
+  return PFImport.serialize({children, name:root.name, branch:root.branch}) + ';';
 }
 
 // Hojas de un árbol (en orden)
@@ -43,11 +373,13 @@ function leaves(tree) {
 function bipartitions(tree, taxonIndex) {
   const n = Object.keys(taxonIndex).length;
   const words = (n >> 5) + 1;
-  const clades = [];
+  const clades = [], seen = new Set();
   function rec(node) {
     const bs = new Uint32Array(words);
     if (!node.children.length) {
       const idx = taxonIndex[node.name];
+      if (!Number.isInteger(idx) || idx < 0 || idx >= n || seen.has(idx)) throw new Error('Taxón no válido o repetido · ' + node.name);
+      seen.add(idx);
       bs[idx >> 5] |= (1 << (idx & 31));
       return bs;
     }
@@ -60,6 +392,7 @@ function bipartitions(tree, taxonIndex) {
     return bs;
   }
   rec(tree);
+  if (seen.size !== n) throw new Error('Taxones · ' + seen.size + '/' + n);
   return clades;
 }
 
@@ -74,6 +407,7 @@ function canonicalKey(bs, words, n) {
     // mask trailing bits
     const rem = n & 31;
     if (rem) comp[words - 1] &= (1 << rem) - 1;
+    else if (words > n / 32) comp[words - 1] = 0;
     return keyOf(comp);
   }
   return keyOf(bs);
@@ -81,7 +415,8 @@ function canonicalKey(bs, words, n) {
 
 // ---------- Robinson–Foulds (normalized, symmetric difference of clades) ----------
 function rfMatrix(trees, taxa) {
-  const taxonIndex = {}; taxa.forEach((t, i) => taxonIndex[t] = i);
+  const taxonIndex = Object.create(null); taxa.forEach((t, i) => taxonIndex[t] = i);
+  if (Object.keys(taxonIndex).length !== taxa.length) throw new Error('Taxones repetidos');
   const n = taxa.length, words = (n >> 5) + 1;
   // precompute clade key-sets per tree (only non-trivial bipartitions)
   const sets = trees.map(tr => {
@@ -124,7 +459,8 @@ function classicalMDS(D, dim = 2) {
   const vecs = [], vals = [];
   let Bc = B.map(r => Float64Array.from(r));
   for (let d = 0; d < dim; d++) {
-    let v = new Float64Array(n).map(() => Math.random());
+    const rnd = rng(7 + d);
+    let v = new Float64Array(n).map(() => rnd() - 0.5);
     let lambda = 0;
     for (let it = 0; it < 300; it++) {
       const w = new Float64Array(n);
@@ -150,19 +486,24 @@ function classicalMDS(D, dim = 2) {
 // ---------- k-medoids (PAM, build + swap) on precomputed distances ----------
 function pam(D, k, seedList) {
   const n = D.length;
+  if (!Number.isInteger(k) || k < 1 || k > n) throw new RangeError('1 ≤ k ≤ ' + n);
   let medoids = seedList ? seedList.slice() : [];
   if (!medoids.length) {
     // BUILD phase
     const totals = D.map(r => r.reduce((a, b) => a + b, 0));
     medoids.push(totals.indexOf(Math.min(...totals)));
+    // En BUILD cada iteración añade un solo medoide. La distancia al más
+    // próximo se actualiza una vez por punto y se reutiliza en cada candidato.
+    const near = new Float64Array(n).fill(Infinity);
     while (medoids.length < k) {
+      const last = medoids[medoids.length - 1];
+      for (let j = 0; j < n; j++) near[j] = Math.min(near[j], D[j][last]);
       let best = -1, bestGain = -Infinity;
       for (let c = 0; c < n; c++) {
         if (medoids.includes(c)) continue;
         let gain = 0;
         for (let j = 0; j < n; j++) {
-          const dNear = Math.min(...medoids.map(m => D[j][m]));
-          gain += Math.max(0, dNear - D[j][c]);
+          gain += Math.max(0, near[j] - D[j][c]);
         }
         if (gain > bestGain) { bestGain = gain; best = c; }
       }
@@ -233,7 +574,8 @@ function silhouette(D, labels) {
       const g = groups[l]; const avg = g.reduce((s, j) => s + D[i][j], 0) / g.length;
       if (avg < b) b = avg;
     }
-    sum += (b - a) / Math.max(a, b);
+    // Un solo grupo o dos distancias nulas no dan información de separación.
+    if (Number.isFinite(b) && Math.max(a, b) > 0) sum += (b - a) / Math.max(a, b);
   }
   return sum / n;
 }
@@ -251,10 +593,11 @@ function dunn(D, labels) {
     const A = groups[ids[x]], B = groups[ids[y]];
     for (const a of A) for (const b of B) if (D[a][b] < minInter) minInter = D[a][b];
   }
-  return maxIntra === 0 ? 0 : minInter / maxIntra;
+  return maxIntra === 0 || !Number.isFinite(minInter) ? 0 : minInter / maxIntra;
 }
 function connectivity(D, labels, L = 10) {
   const n = D.length;
+  L = Math.min(L, n - 1);
   const nn = [];
   for (let i = 0; i < n; i++) {
     const order = [...Array(n).keys()].filter(j => j !== i).sort((p, q) => D[i][p] - D[i][q]);
@@ -300,7 +643,7 @@ function clusterMedoids(D, labels) {
 
 // ---------- node support (recurrence of each clade across all trees) ----------
 function nodeSupport(medoidTree, trees, taxa) {
-  const taxonIndex = {}; taxa.forEach((t, i) => taxonIndex[t] = i);
+  const taxonIndex = Object.create(null); taxa.forEach((t, i) => taxonIndex[t] = i);
   const n = taxa.length, words = (n >> 5) + 1;
   const counts = new Map();
   for (const tr of trees) {
@@ -375,33 +718,34 @@ function fanny(E, k, membExp, iters) {
     r[p0.clustering[i] - 1] = 0.9;
     return Array.from(r);
   });
-  const pw = (x) => Math.pow(x, m);
+  // La potencia de cada pertenencia es constante dentro de la columna.
+  const powered = new Float64Array(n), a = new Float64Array(n), lg = new Float64Array(k);
+  const K = Array.from({ length: n }, () => new Float64Array(k));
 
   for (let it = 0; it < iters; it++) {
-    const K = Array.from({ length: n }, () => new Float64Array(k));
     for (let v = 0; v < k; v++) {
       // b_v = sum_j u_jv^m
       let b = 0;
-      for (let j = 0; j < n; j++) b += pw(U[j][v]);
+      for (let j = 0; j < n; j++) {
+        powered[j] = Math.pow(U[j][v], m);
+        b += powered[j];
+      }
       b = Math.max(b, 1e-12);
       // a_iv = sum_j u_jv^m d_ij      y      N_v = sum_i u_iv^m a_iv
-      const a = new Float64Array(n);
       let N = 0;
       for (let i = 0; i < n; i++) {
         let s = 0;
         const Ei = E[i];
-        for (let j = 0; j < n; j++) if (j !== i) s += pw(U[j][v]) * Ei[j];
-        a[i] = s; N += pw(U[i][v]) * s;
+        for (let j = 0; j < n; j++) if (j !== i) s += powered[j] * Ei[j];
+        a[i] = s; N += powered[i] * s;
       }
       const Cv = N / (2 * b);   // coste del clúster v
       // ∂C/∂u_iv = 0 con la restricción sum_v u_iv = 1  ->  u_iv ∝ (1/K_iv)^(1/(m-1))
       for (let i = 0; i < n; i++) K[i][v] = Math.max(1e-12, (a[i] - Cv) / b);
     }
     let delta = 0;
-    const Un = Array.from({ length: n }, () => new Float64Array(k));
     for (let i = 0; i < n; i++) {
       // en log para sobrevivir al exponente 1/(m-1) = 10 con m = 1.1
-      const lg = new Float64Array(k);
       let mx = -Infinity;
       for (let v = 0; v < k; v++) { lg[v] = -Math.log(K[i][v]) / (m - 1); if (lg[v] > mx) mx = lg[v]; }
       let s = 0;
@@ -409,10 +753,9 @@ function fanny(E, k, membExp, iters) {
       for (let v = 0; v < k; v++) {
         const nv = lg[v] / (s || 1e-12);
         delta = Math.max(delta, Math.abs(nv - U[i][v]));
-        Un[i][v] = nv;
+        U[i][v] = nv;
       }
     }
-    U = Array.from({ length: n }, (_, i) => Array.from(Un[i]));
     if (delta < 1e-7) break;
   }
   const labels = U.map(u => { let b = 0; for (let v = 1; v < u.length; v++) if (u[v] > u[b]) b = v; return b + 1; });
@@ -449,7 +792,7 @@ function clara(X, k, E) {
 function knnDist(E, k) {
   return E.map(row => {
     const d = Array.from(row).slice().sort((a, b) => a - b);
-    return d[k]; // d[0] es la distancia a sí mismo (0)
+    return d[Math.min(k, d.length - 1)]; // d[0] es la distancia a sí mismo (0)
   });
 }
 function dbscanEps(E, k) {
@@ -590,6 +933,7 @@ function relabel(labels) {
 function pcaRows(X, dim) {
   dim = dim || 2;
   const n = X.length, p = X[0].length;
+  if (n === 1) return { scores: [Array(dim).fill(0)], pct: Array(dim).fill(0) };
   const mean = new Float64Array(p);
   for (let j = 0; j < p; j++) { let s = 0; for (let i = 0; i < n; i++) s += X[i][j]; mean[j] = s / n; }
   const C = X.map(r => Float64Array.from(r, (v, j) => v - mean[j]));
@@ -643,18 +987,11 @@ function pcaRows(X, dim) {
  * =================================================================== */
 
 // tokeniza una fila de estados TNT: "01?[01]-2" -> ['0','1','?','01','-','2']
-function tntTokens(s) {
-  const out = [];
-  for (let i = 0; i < s.length;) {
-    if (s[i] === '[') { const j = s.indexOf(']', i); out.push(s.slice(i + 1, j)); i = j + 1; }
-    else { out.push(s[i]); i++; }
-  }
-  return out;
-}
+function tntTokens(s) { return PFImport.tokens(s); }
 
 // máscara de estados; '?' y '-' se tratan como faltantes (cualquier estado)
-const PARS_ALL = 0xFFFF;
-const GAP_STATE = 15;   // estado reservado si '-' se trata como estado propio
+const PARS_ALL = 0xFFFFFFFF | 0;
+const GAP_STATE = 31;   // reservado si '-' se trata como estado propio
 function stateMask(tok, gapAsState) {
   if (tok === '?') return PARS_ALL;
   if (tok === '-') return gapAsState ? (1 << GAP_STATE) : PARS_ALL;
@@ -676,19 +1013,63 @@ function stateRange(tok, nst, gapAsState) {
   return [Math.min.apply(null, v), Math.max.apply(null, v)];
 }
 
+/* Sankoff y los pesos implícitos usan el mismo motor y la misma orientación
+   de la raíz del módulo de inferencia. Empaqueta una sola vez cada análisis.
+   No introducir resoluciones binarias arbitrarias en una politomía. */
+function PFMakeTreeScorer(matrix, opts = {}) {
+  const custom = opts.implied > 0 || Object.keys(opts.costs || {}).length > 0;
+  if (!custom) return tree => parsimonyScoreEx(tree, matrix, opts);
+  const need = (es, en, pt) => {
+    const err = new Error(opts.lang === 'en' ? en : opts.lang === 'pt' ? pt : es);
+    err.code = 'PF_UNSUPPORTED';
+    throw err;
+  };
+  if (typeof PFSearch === 'undefined') need('Falta el motor de inferencia', 'Inference engine unavailable', 'Motor de inferência indisponível');
+  const taxa = Object.keys(matrix);
+  const index = new Map(taxa.map((tx, i) => [tx,i]));
+  let data;
+  try {
+    data = PFSearch.packData(matrix, taxa, opts);
+  } catch (err) {
+    if (/^Sankoff/.test(err.message)) err.code = 'PF_UNSUPPORTED';
+    throw err;
+  }
+  return function score(tree) {
+    const t = PFSearch.newTree(taxa.length), seen = new Set();
+    let next = t.n;
+    const badTaxa = () => need('Revise los taxones del árbol y la matriz', 'Check the tree and matrix taxa', 'Confira os táxons da árvore e da matriz');
+    function visit(node) {
+      if (!node.children.length) {
+        const id = index.get(node.name);
+        if (id == null || seen.has(id)) badTaxa();
+        seen.add(id);
+        return id;
+      }
+      if (node.children.length !== 2) need(
+        'Sankoff y los pesos implícitos requieren árboles binarios con raíz de dos ramas.',
+        'Sankoff and implied weights require binary trees with a two-branch root.',
+        'Sankoff e os pesos implícitos exigem árvores binárias com raiz de dois ramos.'
+      );
+      const id = next++;
+      if (id >= t.nNode) badTaxa();
+      const a = visit(node.children[0]), b = visit(node.children[1]);
+      t.left[id] = a; t.right[id] = b; t.up[a] = id; t.up[b] = id;
+      return id;
+    }
+    t.root = visit(tree);
+    if (seen.size !== t.n) badTaxa();
+    return PFSearch.scoreFull(t, data, Infinity);
+  };
+}
+
 /**
- * Puntaje de parsimonia de un árbol.
- * matrix : { taxon -> array de tokens }
- * ordered: array de índices (0-based) de caracteres aditivos; el resto va Fitch
- * nst    : número de estados (para tratar '?' y '-')
- */
-/**
- * opts = { ordered:[idx], inactive:Set|[idx], weights:{idx:w}, nst, gapAsState }
+ * opts = { ordered:[idx], inactive:Set|[idx], weights:{idx:w}, nst, gapAsState, costs, implied }
  * Replica lo que declara `ccode` en TNT: aditividad (+/-), activación ([/])
  * y peso (/N). Un carácter inactivo no aporta pasos; el peso multiplica.
  */
 function parsimonyScoreEx(tree, matrix, opts) {
   opts = opts || {};
+  if (opts.implied > 0 || Object.keys(opts.costs || {}).length) return PFMakeTreeScorer(matrix, opts)(tree);
   const names = Object.keys(matrix);
   if (!names.length) return null;
   const nchar = matrix[names[0]].length;
@@ -812,13 +1193,13 @@ function fitchScore(tree, matrix) { return parsimonyScore(tree, matrix, [], 8, f
 
 /* Lee una lista de caracteres escrita a mano: "14, 61, 276-279, 299".
    Admite rangos con guion o con punto (sintaxis TNT). `base` es 0 o 1. */
-function parseCharList(txt, base) {
+function parseCharList(txt, base = 0, nchar = 100000) {
   const out = [];
   String(txt || '').split(/[\s,;]+/).forEach(tok => {
     if (!tok) return;
     const r = /^(\d+)\s*(?:-|\.\.?)\s*(\d+)$/.exec(tok);
-    if (r) { for (let i = +r[1]; i <= +r[2]; i++) out.push(i - base); }
-    else if (/^\d+$/.test(tok)) out.push(+tok - base);
+    if (r && +r[2] < nchar + base) { for (let i = +r[1]; i <= +r[2]; i++) out.push(i - base); }
+    else if (/^\d+$/.test(tok) && +tok < nchar + base) out.push(+tok - base);
   });
   return out.filter(x => x >= 0).sort((a, b) => a - b);
 }
@@ -828,22 +1209,11 @@ function charListToText(arr, base) {
 
 /* Lee el bloque `ccode + ...` de un .tnt y devuelve los índices aditivos.
    TNT numera los caracteres desde 0 y admite rangos con punto: `276.279`. */
-function parseCcode(text) {
-  const m = /ccode\s+([^;]*);/i.exec(text);
-  if (!m) return null;
-  const body = m[1];
-  const out = [];
-  let additive = false;
-  body.split(/\s+/).forEach(tok => {
-    if (!tok || tok === '*') return;
-    if (tok === '+') { additive = true; return; }
-    if (tok === '-') { additive = false; return; }
-    if (!additive) return;
-    const r = /^(\d+)\.(\d+)$/.exec(tok);
-    if (r) { for (let i = +r[1]; i <= +r[2]; i++) out.push(i); }
-    else if (/^\d+$/.test(tok)) out.push(+tok);
-  });
-  return out;
+function parseCcode(text, nchar = 100000) {
+  try {
+    const cfg = PFImport.ccode(text, nchar);
+    return cfg && cfg.ordered;
+  } catch (_) { return null; }
 }
 
 // grado máximo de un nodo interno: >2 indica politomías (árbol de consenso)
@@ -895,7 +1265,7 @@ function cladeKeys(tree, taxonIndex) {
 function findConsensusTrees(trees, taxa) {
   const n = trees.length;
   if (n < 3) return [];
-  const taxonIndex = {};
+  const taxonIndex = Object.create(null);
   taxa.forEach((t, i) => taxonIndex[t] = i);
   const keys = trees.map(t => cladeKeys(t, taxonIndex));
   const polys = [];

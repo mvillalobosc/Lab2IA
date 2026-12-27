@@ -1,0 +1,144 @@
+{
+  "species": "Gonkoken nanoi",
+  "nTrees": 6,
+  "nTaxa": 77,
+  "nAges": 77,
+  "matrixCredit": "Alarcón-Muñoz et al. (2023)",
+  "doi": "10.1126/sciadv.adg2456",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Ouranosaurus_nigeriensis",
+  "cfg": {
+    "mode": "SPR",
+    "replicates": 16,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 77,
+  "nChar": 365,
+  "ordered": [],
+  "unique": 6,
+  "truncated": false,
+  "best": 1335,
+  "scores": [
+    1335
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 1395,
+      "final": 1337,
+      "best": 1337,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 1404,
+      "final": 1337,
+      "best": 1337,
+      "archive": 3
+    },
+    {
+      "rep": 2,
+      "wagner": 1403,
+      "final": 1337,
+      "best": 1337,
+      "archive": 4
+    },
+    {
+      "rep": 3,
+      "wagner": 1387,
+      "final": 1338,
+      "best": 1337,
+      "archive": 4
+    },
+    {
+      "rep": 4,
+      "wagner": 1380,
+      "final": 1335,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 5,
+      "wagner": 1383,
+      "final": 1337,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 6,
+      "wagner": 1386,
+      "final": 1343,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 1369,
+      "final": 1338,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 1398,
+      "final": 1336,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 1385,
+      "final": 1337,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 1371,
+      "final": 1336,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 1390,
+      "final": 1340,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 12,
+      "wagner": 1397,
+      "final": 1340,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 13,
+      "wagner": 1366,
+      "final": 1338,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 14,
+      "wagner": 1365,
+      "final": 1338,
+      "best": 1335,
+      "archive": 1
+    },
+    {
+      "rep": 15,
+      "wagner": 1420,
+      "final": 1337,
+      "best": 1335,
+      "archive": 1
+    }
+  ]
+}

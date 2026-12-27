@@ -1,0 +1,243 @@
+{
+  "species": "Stegouros elengassen",
+  "nTrees": 100,
+  "nTaxa": 66,
+  "nAges": 58,
+  "matrixCredit": "Frauenfelder et al. (2022)",
+  "doi": "10.3389/feart.2022.803505",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Lesothosaurus_diagnosticus",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 30,
+    "seed": 17,
+    "hold": 100,
+    "ratchetIter": 5,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 66,
+  "nChar": 190,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 698,
+  "scores": [
+    698
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 765,
+      "final": 705,
+      "best": 705,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 736,
+      "final": 699,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 2,
+      "wagner": 764,
+      "final": 709,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 3,
+      "wagner": 775,
+      "final": 707,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 4,
+      "wagner": 763,
+      "final": 713,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 5,
+      "wagner": 746,
+      "final": 711,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 6,
+      "wagner": 725,
+      "final": 703,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 770,
+      "final": 707,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 761,
+      "final": 711,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 755,
+      "final": 708,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 772,
+      "final": 707,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 762,
+      "final": 710,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 12,
+      "wagner": 761,
+      "final": 718,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 13,
+      "wagner": 762,
+      "final": 702,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 14,
+      "wagner": 750,
+      "final": 703,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 15,
+      "wagner": 739,
+      "final": 710,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 16,
+      "wagner": 765,
+      "final": 705,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 17,
+      "wagner": 761,
+      "final": 707,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 18,
+      "wagner": 761,
+      "final": 709,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 19,
+      "wagner": 761,
+      "final": 718,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 20,
+      "wagner": 776,
+      "final": 706,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 21,
+      "wagner": 744,
+      "final": 706,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 22,
+      "wagner": 765,
+      "final": 708,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 23,
+      "wagner": 766,
+      "final": 711,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 24,
+      "wagner": 763,
+      "final": 704,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 25,
+      "wagner": 731,
+      "final": 700,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 26,
+      "wagner": 754,
+      "final": 708,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 27,
+      "wagner": 738,
+      "final": 703,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 28,
+      "wagner": 750,
+      "final": 709,
+      "best": 699,
+      "archive": 1
+    },
+    {
+      "rep": 29,
+      "wagner": 766,
+      "final": 712,
+      "best": 699,
+      "archive": 1
+    }
+  ],
+  "agesSource": "Paleobiology Database · occs/taxa · 2026-12-26 · exact accepted species · firstapp_max_ma, lastapp_min_ma · CC BY 4.0"
+}

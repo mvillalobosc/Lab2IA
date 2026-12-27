@@ -6,9 +6,11 @@
 <title>Inferencia filogenética · PaleoForest — DIINF USACH</title>
 <meta name="description" content="Construcción de matrices de caracteres y búsqueda de árboles más parsimoniosos (Wagner, NNI/SPR/TBR, ratchet) con consensos. DIINF, Universidad de Santiago de Chile.">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<link rel="stylesheet" href="assets/editor.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="pf-inferencia">
 
 <div class="topbar">
   <div class="topbar-in">
@@ -28,11 +30,17 @@
 <script src="js/i18n.js"></script>
 <script src="js/i18n-inf.js"></script>
 <script src="js/cite.js"></script>
+<script src="data/cases.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/tour.js"></script>
 <!-- lectores compartidos: tntTokens, parseCcode, charStates, parseCharList -->
 <script src="js/pipeline.js"></script>
+<script src="js/nexus.js"></script>
+<script src="js/interchange.js"></script>
 <!-- motor de búsqueda (aquí sólo para consensos ad hoc; la corrida va en Worker) -->
 <script src="js/search.js"></script>
+<script src="js/local-worker.js"></script>
 <script src="js/search-pool.js"></script>
 <script src="js/mk.js"></script>
 <!-- conjunto de ejemplo -->

@@ -4,15 +4,17 @@
 
 ## Español
 
-Esta carpeta tiene una sola herramienta, `prep.py`, el script de Python 3 que preparó los datos de [PaleoForest](../README.md) a partir del proyecto R de la memoria. Usa solo la biblioteca estándar (`re`, `json`, `os` y `shutil`) y no tiene opciones de línea de comandos.
+Esta carpeta tiene tres herramientas de línea de comandos de [PaleoForest](../README.md). Las dos en Node.js (18 o posterior) se ejecutan desde la raíz del proyecto y no necesitan paquetes externos. La de Python preparó los datos originales de la memoria y no se puede ejecutar aquí.
 
-### Qué hace `prep.py`
+| Herramienta | Qué hace |
+|---|---|
+| `build.cjs` | Reconstruye los dos archivos generados: [`../data/cases.js`](../data/README.md) y [`../js/local-worker.js`](../js/README.md). Recorre el catálogo de `js/cases.js`, lee de cada carpeta de [`../examples/`](../examples/README.md) la matriz, los árboles Newick, las edades y el `info.json`, y comprueba antes de escribir que la matriz coincide con el NEXUS original cuando lo hay (`S1.nex`, `Soto.nex`), que `trees.tre` y `trees.nwk` dan los mismos árboles, y que los conteos y puntajes de los tres casos calculados por PaleoForest se reproducen con el motor actual. Luego concatena `js/search.js` y `js/search-worker.js` en `PFWorkerSource`. No recalcula árboles. Hay que correrlo tras editar un conjunto de datos, el catálogo o el motor de búsqueda: `node tools/build.cjs`. |
+| `calcular.cjs` | Repite en memoria la búsqueda documentada de uno de los tres casos calculados por PaleoForest (`gonkoken`, `stegouros` o `stegouros-f`) con la configuración y la semilla guardadas en su `info.json`, y comprueba que el mejor puntaje, el número de árboles y las topologías (por biparticiones, sin depender del orden ni de la rotación) coinciden con los archivos guardados. Con `--solo-verificar` revisa los archivos sin repetir la búsqueda. No escribe nada. Uso: `node tools/calcular.cjs gonkoken [--solo-verificar]`. |
+| `prep.py` | Script de Python 3 (solo biblioteca estándar, sin opciones) que preparó los datos de Arackar, Burkesuchus y Chilesaurus a partir del proyecto R de la memoria. Clasifica cada archivo de origen por su contenido (`xread` para matrices TNT, `tread` o `(` para árboles y la cabecera `TIPS;INI_EON` para edades), copia la matriz, los árboles y las edades, convierte los árboles a Newick con nombres, escribe un `info.json` y, para Arackar, arma `dataset.js` con los 24 caracteres aditivos y el largo de referencia 1322. Su catálogo `CASES` incluye además Orretherium tzen y Punatitan coughlini con Bravasaurus arrierosorum, que no vienen en el repositorio. |
 
-El script clasifica cada archivo de origen por su contenido (`xread` para matrices TNT, `tread` o `(` para árboles y la cabecera `TIPS;INI_EON` para edades), porque los nombres del proyecto R original no eran confiables. Su catálogo `CASES` define cinco conjuntos: Arackar licanantay, Burkesuchus mallingrandensis, Chilesaurus diegosuarezi, Orretherium tzen y Punatitan coughlini con Bravasaurus arrierosorum. Para cada conjunto copia la matriz, los árboles y, si existen, las edades; convierte los árboles a Newick con nombres y escribe un `info.json`. Para Arackar arma además `dataset.js` con la matriz, los árboles, las edades, los 24 caracteres aditivos (índices desde 0) y el largo de referencia 1322, que toma del nombre del archivo de árboles.
+### Rutas de `prep.py`
 
-### Rutas que usa
-
-Todas las rutas son relativas al directorio desde el que se ejecuta el script, no a esta carpeta:
+Todas son relativas al directorio desde el que se ejecuta el script, no a esta carpeta:
 
 | Ruta | Uso |
 |---|---|
@@ -21,17 +23,19 @@ Todas las rutas son relativas al directorio desde el que se ejecuta el script, n
 | `project/examples/<Especie>/` | Salida de cada conjunto: `matrix.tnt`, `trees.tre`, `trees.nwk`, `ages.csv` si existe e `info.json`. |
 | `project/examples/README.md` | Resumen de los conjuntos que el script genera. |
 
-Antes de escribir, el script borra `project/data/` y `project/examples/` completas con `shutil.rmtree`. Ninguna de estas carpetas existe en el repositorio, así que `prep.py` no se puede ejecutar aquí sin los datos de origen de la memoria. El contenido actual de [`../data/`](../data/README.md) y [`../examples/`](../examples/README.md) corresponde a esa salida, aunque de los cinco conjuntos del catálogo solo vienen tres (faltan Orretherium y Punatitan/Bravasaurus). Para regenerarlos hay que correr el script donde estén los datos de origen y copiar después su salida a esas dos carpetas. Al copiar, conviene dejar fuera el `README.md` que el script escribe en `project/examples/`, porque es otro resumen, solo en castellano, y reemplazaría al README de `../examples/`.
+Antes de escribir, el script borra `project/data/` y `project/examples/` completas con `shutil.rmtree`. Ninguna de estas carpetas existe en el repositorio, así que `prep.py` no se puede ejecutar aquí sin los datos de origen de la memoria. Para regenerar esos tres conjuntos hay que correr el script donde estén los datos de origen y copiar después su salida a `data/` y `examples/`, dejando fuera el `README.md` que escribe en `project/examples/` (es otro resumen, solo en castellano) y sin tocar las carpetas de Gonkoken y Stegouros, que no salen de este script. Después hay que correr `node tools/build.cjs`.
 
 ## English
 
-This folder holds a single tool, `prep.py`, the Python 3 script that prepared the [PaleoForest](../README.md) data from the R project of the thesis. It uses only the standard library (`re`, `json`, `os` and `shutil`) and has no command-line options.
+This folder holds three command-line tools of [PaleoForest](../README.md). The two Node.js ones (18 or newer) run from the project root and need no external packages. The Python one prepared the original thesis data and cannot run here.
 
-### What `prep.py` does
+| Tool | What it does |
+|---|---|
+| `build.cjs` | Rebuilds the two generated files: [`../data/cases.js`](../data/README.md) and [`../js/local-worker.js`](../js/README.md). It walks the catalogue in `js/cases.js`, reads from each folder of [`../examples/`](../examples/README.md) the matrix, the Newick trees, the ages and the `info.json`, and checks before writing that the matrix matches the original NEXUS when there is one (`S1.nex`, `Soto.nex`), that `trees.tre` and `trees.nwk` give the same trees, and that the counts and scores of the three cases computed by PaleoForest are reproduced by the current engine. It then concatenates `js/search.js` and `js/search-worker.js` into `PFWorkerSource`. It does not recompute trees. Run it after editing a dataset, the catalogue or the search engine: `node tools/build.cjs`. |
+| `calcular.cjs` | Repeats in memory the documented search of one of the three cases computed by PaleoForest (`gonkoken`, `stegouros` or `stegouros-f`) with the settings and seed stored in its `info.json`, and checks that the best score, the number of trees and the topologies (by bipartitions, independent of order and rotation) match the stored files. With `--solo-verificar` it checks the files without repeating the search. It writes nothing. Usage: `node tools/calcular.cjs gonkoken [--solo-verificar]`. |
+| `prep.py` | Python 3 script (standard library only, no options) that prepared the Arackar, Burkesuchus and Chilesaurus data from the R project of the thesis. It classifies each source file by its content (`xread` for TNT matrices, `tread` or `(` for trees and the `TIPS;INI_EON` header for ages), copies the matrix, the trees and the ages, converts the trees to Newick with names, writes an `info.json` and, for Arackar, builds `dataset.js` with the 24 additive characters and the reference length 1322. Its `CASES` catalogue also lists Orretherium tzen and Punatitan coughlini with Bravasaurus arrierosorum, which are not included in the repository. |
 
-The script classifies each source file by its content (`xread` for TNT matrices, `tread` or `(` for trees and the `TIPS;INI_EON` header for ages), because the names in the original R project were not reliable. Its `CASES` catalogue defines five datasets: Arackar licanantay, Burkesuchus mallingrandensis, Chilesaurus diegosuarezi, Orretherium tzen and Punatitan coughlini with Bravasaurus arrierosorum. For each dataset it copies the matrix, the trees and, when present, the ages; it converts the trees to Newick with names and writes an `info.json`. For Arackar it also builds `dataset.js` with the matrix, the trees, the ages, the 24 additive characters (zero-based indices) and the reference length 1322, which it takes from the name of the tree file.
-
-### Paths it uses
+### Paths used by `prep.py`
 
 Every path is relative to the directory the script runs from, not to this folder:
 
@@ -42,4 +46,4 @@ Every path is relative to the directory the script runs from, not to this folder
 | `project/examples/<Species>/` | Output of each dataset: `matrix.tnt`, `trees.tre`, `trees.nwk`, `ages.csv` when present and `info.json`. |
 | `project/examples/README.md` | Summary of the datasets that the script generates. |
 
-Before writing, the script deletes `project/data/` and `project/examples/` entirely with `shutil.rmtree`. None of these folders exists in the repository, so `prep.py` cannot run here without the thesis source data. The current contents of [`../data/`](../data/README.md) and [`../examples/`](../examples/README.md) match that output, although only three of the five catalogue datasets are included (Orretherium and Punatitan/Bravasaurus are missing). To regenerate them, run the script where the source data are and then copy its output into those two folders. When copying, leave out the `README.md` that the script writes in `project/examples/`, because it is a different summary, in Spanish only, and it would replace the README of `../examples/`.
+Before writing, the script deletes `project/data/` and `project/examples/` entirely with `shutil.rmtree`. None of these folders exists in the repository, so `prep.py` cannot run here without the thesis source data. To regenerate those three datasets, run the script where the source data are and then copy its output into `data/` and `examples/`, leaving out the `README.md` it writes in `project/examples/` (a different summary, in Spanish only) and without touching the Gonkoken and Stegouros folders, which do not come from this script. Then run `node tools/build.cjs`.

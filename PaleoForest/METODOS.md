@@ -1,0 +1,75 @@
+# PaleoForest 2.1 · Fósiles de Chile
+
+## Qué calcula la aplicación
+
+Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. Para estudiar una especie se carga la matriz completa de su grupo. Concatenar las filas de *Gonkoken* y *Stegouros* produciría una comparación sin homología de caracteres establecida. Tampoco se deben comparar directamente los largos de matrices diferentes.
+
+**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a las tres nuevas matrices fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
+
+| Especie y fuente | Taxones × caracteres | Ordenados | Árboles retenidos | Pasos por árbol | Rangos disponibles |
+|---|---:|---:|---:|---:|---:|
+| *Gonkoken nanoi* · Alarcón-Muñoz et al. (2023) | 77 × 365 | 0 | 6 | 1335 | 77 de 77 · S8 |
+| *Stegouros elengassen* · Riguetti et al. (2022) | 75 × 383 | 21 | 100 | 1268 | 71 de 75 · PBDB |
+| *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 × 190 | 0 | 100 | 698 | 58 de 66 · PBDB |
+
+Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
+
+## Procedencia y comparación con las publicaciones
+
+### Gonkoken nanoi
+
+Alarcón-Muñoz et al. (2023). [Relict duck-billed dinosaurs survived into the last age of the dinosaurs in subantarctic Chile](https://doi.org/10.1126/sciadv.adg2456). *Science Advances* 9, eadg2456. [Datos en Zenodo](https://doi.org/10.5281/zenodo.7804684) y [archivos auxiliares, versión 0.1.1](https://github.com/Jhonatan-Alarcon/Supplementary-files_Gonkoken-nanoi/tree/0.1.1).
+
+Se conservó la matriz NEXUS S1. Se extrajo el bloque de estados a TNT, con caracteres no ordenados y pesos iguales. La planilla S8 suministra los 77 intervalos y las referencias bibliográficas. Al generar `ages.csv` se usaron las columnas A, B, C y F, se verificó la correspondencia de todos los nombres y se normalizaron los espacios con guiones bajos. El FAD y el LAD se expresan en millones de años. El grupo externo usado para la visualización es *Ouranosaurus nigeriensis*.
+
+La sección de métodos biogeográficos del artículo informa seis árboles de 1335 pasos sin colapsar ramas de longitud cero. El análisis principal presenta cuatro árboles al aplicar el colapso. La corrida incluida coincide en número y longitud con el primer resultado. La coincidencia de estas dos cifras no certifica la identidad bipartición por bipartición con los archivos de los autores.
+
+### Stegouros elengassen
+
+Soto-Acuña et al. (2021). [Bizarre tail weaponry in a transitional ankylosaur from subantarctic Chile](https://doi.org/10.1038/s41586-021-04147-1). *Nature* 600. El [depósito en Dryad](https://doi.org/10.5061/dryad.pk0p2ngpj) contiene cinco archivos TNT y solicita iniciar sesión para descargarlos. Quedan enlazados. En navegadores con Web Crypto se comprueba la identidad de esos archivos por SHA-256 al cargarlos en Inferencia. Las dos matrices integradas son ampliaciones independientes publicadas en 2022.
+
+**Riguetti, Apesteguía y Pereda-Suberbiola (2022).** [A new Cretaceous thyreophoran from Patagonia supports a South American lineage of armoured dinosaurs](https://doi.org/10.1038/s41598-022-15535-6). *Scientific Reports* 12, 11621. [Suplemento DOCX](https://pmc-oa-opendata.s3.amazonaws.com/PMC9372066.1/41598_2022_15535_MOESM1_ESM.docx). Se extrajo el bloque de Soto-Acuña de la sección de matrices morfológicas, se unieron los renglones de cada taxón y se preservó el `ccode` de 21 caracteres ordenados con numeración desde cero. Incluye *Jakapil*. Se usó *Marasuchus lilloensis* como grupo externo. La figura 5 del artículo indica 1267 pasos. La figura suplementaria 6 indica 1268, igual que la corrida incluida.
+
+**Frauenfelder et al. (2022).** [New Ankylosaurian Cranial Remains From the Lower Cretaceous (Upper Albian) Toolebuc Formation of Queensland, Australia](https://doi.org/10.3389/feart.2022.803505). *Frontiers in Earth Science* 10, 803505. [Suplemento](https://doi.org/10.3389/feart.2022.803505.s001). Se conservó `Soto.nex` con SAMA P40536 y se convirtió a TNT con pesos iguales y caracteres no ordenados. Se empleó *Lesothosaurus diagnosticus* como grupo externo. El texto del artículo indica 693 pasos y el pie de la figura 8 indica 696. La búsqueda aquí incluida alcanzó 698. La diferencia queda abierta y esta corrida debe tratarse como exploratoria.
+
+Los estados múltiples de los NEXUS se convirtieron a conjuntos TNT entre corchetes. El motor los interpreta como estados posibles y pierde la distinción original entre polimorfismo e incertidumbre. Los signos `?` y `-` se tratan como datos faltantes en estas corridas. En los caracteres ordenados el motor usa intervalos. Para replicaciones formales deben cotejarse las convenciones de codificación y los comandos del programa de referencia.
+
+## Edades, cobertura y atribución
+
+Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
+
+La consulta usó `occs/taxa.json` de la API 1.2 con `base_name`, `show=app,classext`, `vocab=pbdb` y `limit=all`. Se exigió coincidencia exacta con el nombre consultado y el nombre aceptado, rango de especie y dos límites numéricos válidos en `firstapp_max_ma` y `lastapp_min_ma`. Para la comparación se reemplazaron los guiones bajos por espacios y se quitaron los espacios externos. Se conservaron sin cambios las etiquetas de la matriz. No se asignaron edades automáticamente por similitud de nombre.
+
+Con al menos dos rangos disponibles, la figura temporal muestra el subárbol de los taxones fechados y explicita la cobertura. Se suprimen solo en la figura las hojas sin edad y los nodos que quedarían con un único descendiente. La matriz, la parsimonia, las distancias, los medoides y la descarga **Newick completo** conservan todos los taxones. **Edades** permite completar los faltantes por CSV o manualmente. Las consultas externas requieren internet. La imputación por las medias de FAD y LAD es opcional, reduce la variación y queda marcada en los resultados.
+
+Se acredita a los autores citados y a los colaboradores de PBDB. Las matrices de Riguetti y Frauenfelder y los registros públicos de PBDB se reutilizan bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Véanse las condiciones y citas de los materiales auxiliares en los depósitos enlazados. La ilustración y los retratos de la portada son interpretaciones artísticas generadas para la interfaz. Ninguna imagen interviene en la codificación de caracteres.
+
+## Intercambio de matrices y árboles en la versión 2.1
+
+El [formato NEXUS](https://doi.org/10.1093/sysbio/46.4.590) permite almacenar matrices y árboles en bloques separados. [Mesquite](https://www.mesquiteproject.org/Files.html) admite además instrucciones que dependen de sus propios módulos. PaleoForest lee una matriz morfológica `STANDARD` en `DATA` o `CHARACTERS`, con filas etiquetadas, sin intercalado y con un símbolo por estado de 0 a 9 o de A a V. Se leen los conjuntos activos estándar `TYPESET`, `WTSET` y `EXSET` con rangos de caracteres. Los índices se convierten de base uno a base cero al escribir `ccode`.
+
+Al exportar a NEXUS se conservan en las celdas originales los paréntesis del polimorfismo y las llaves de la incertidumbre. El motor y el archivo TNT los tratan como conjuntos de estados. Las celdas con estados múltiples creadas en el editor se exportan como incertidumbre. Un archivo TNT por sí solo no permite reconstruir la distinción NEXUS original. Los modelos probabilísticos de Mesquite, comandos externos, notas, etiquetas de caracteres y otros bloques de un proyecto no se reproducen en el archivo de salida. Conserva el NEXUS original y el JSON de PaleoForest. El lector de matrices omite los bloques de árboles.
+
+PaleoForest realiza la búsqueda con su motor JavaScript. Los archivos de intercambio permiten llevar los resultados a otras aplicaciones. Esta versión se comprobó leyendo los archivos S1 y Soto de los autores, comparando cada celda con la matriz TNT y reabriendo las exportaciones NEXUS con CommonNexus y DendroPy. La prueba integrada `node tests/mesquite.cjs` recorre los seis conjuntos en ambos formatos y comprueba la lectura de los índices TNT de los árboles. Las aplicaciones de escritorio Mesquite y TNT no se ejecutaron en estas pruebas.
+
+## Repetir las corridas
+
+La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones de mantenimiento se ejecutan desde la carpeta del proyecto con Node.js 18 o posterior, sin paquetes adicionales.
+
+| Identificador | Rearreglo | Réplicas | Semilla | Iteraciones de ratchet |
+|---|---|---:|---:|---:|
+| `gonkoken` | SPR | 16 | 1 | 4 |
+| `stegouros` | SPR | 14 | 1 | 4 |
+| `stegouros-f` | TBR | 30 | 17 | 5 |
+
+Las tres corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+
+```bash
+node tests/imports.cjs
+node tools/calcular.cjs gonkoken
+node tools/calcular.cjs stegouros
+node tools/calcular.cjs stegouros-f
+```
+
+En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.
+

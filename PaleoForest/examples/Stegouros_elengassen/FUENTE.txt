@@ -1,0 +1,6 @@
+Soto-Acuña et al. (2021), matriz en la versión publicada por Riguetti, F. J., Apesteguía, S. y Pereda-Suberbiola, X. (2022). A new Cretaceous thyreophoran from Patagonia supports a South American lineage of armoured dinosaurs. Scientific Reports 12, 11621. https://doi.org/10.1038/s41598-022-15535-6
+Suplemento, sección "Morphological data matrices", bloque "Soto-Acuña et al. (2021)".
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9372066/
+https://pmc-oa-opendata.s3.amazonaws.com/PMC9372066.1/41598_2022_15535_MOESM1_ESM.docx
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Conversión de DOCX a TNT. Se unieron en una sola línea el nombre de cada taxón y sus estados. Se preservaron los 75 taxones (incluido Jakapil), 383 caracteres y 21 caracteres aditivos del bloque ccode original, con base 0. Esta matriz incluye Stegouros elengassen y no corresponde al archivo original de 2021.

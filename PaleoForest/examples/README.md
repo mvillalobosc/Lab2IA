@@ -4,15 +4,18 @@
 
 ## Español
 
-Esta carpeta trae tres conjuntos de datos morfológicos para cargar a mano en el paso Datos del módulo 2 de [PaleoForest](../README.md), con su `matrix.tnt`, su `trees.tre` y, si existe, su `ages.csv`. La aplicación no los ofrece en un selector y no lee nada de aquí por su cuenta.
+Esta carpeta trae los seis conjuntos de datos morfológicos de *Fósiles de Chile* de [PaleoForest](../README.md), una carpeta por matriz publicada. Son los archivos fuente del selector de casos: `tools/build.cjs` los empaqueta en [`../data/cases.js`](../data/README.md) y la aplicación los carga desde ahí, no desde esta carpeta. También se pueden cargar a mano en el módulo 1 (**Abrir matriz**) o en el paso Datos del módulo 2.
 
-| Carpeta | Árboles | Taxones | Caracteres | Edades | Descripción (según `info.json`) |
-|---|---:|---:|---:|---:|---|
-| `Arackar_licanantay/` | 97 | 88 | 405 | 88 | Titanosaurio del Cretácico Superior de Atacama, Chile (Rubilar-Rogers et al. 2021). |
-| `Burkesuchus_mallingrandensis/` | 100 | 111 | 448 | 111 | Crocodiliforme del Jurásico Superior de Aysén, Chile. |
-| `Chilesaurus_diegosuarezi/` | 100 | 62 | 412 | Sin archivo | Terópodo enigmático del Jurásico Superior de Aysén, Chile. |
+| Carpeta | Fuente de la matriz | Taxones | Caracteres | Ordenados | Árboles | Pasos | Edades |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `Arackar_licanantay/` | Rubilar-Rogers et al. (2021) | 88 | 405 | 24 | 97 | 1322 | 88 |
+| `Burkesuchus_mallingrandensis/` | Novas et al. (2021) | 111 | 448 | 0 | 100 | — | 111 |
+| `Chilesaurus_diegosuarezi/` | Novas et al. (2015) | 62 | 412 | 34 | 100 | — | 0 |
+| `Gonkoken_nanoi/` | Alarcón-Muñoz et al. (2023) | 77 | 365 | 0 | 6 | 1335 | 77 |
+| `Stegouros_elengassen/` | Riguetti et al. (2022) | 75 | 383 | 21 | 100 | 1268 | 71 |
+| `Stegouros_Frauenfelder/` | Frauenfelder et al. (2022) | 66 | 190 | 0 | 100 | 698 | 58 |
 
-`Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md): sus `matrix.tnt`, `trees.tre`, `trees.nwk` y `ages.csv` tienen el mismo contenido, así que no es un caso adicional. En ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
+Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken* y de las dos matrices de *Stegouros* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
 
 ### Archivos de cada carpeta
 
@@ -20,21 +23,26 @@ Esta carpeta trae tres conjuntos de datos morfológicos para cargar a mano en el
 |---|---|
 | `matrix.tnt` | Matriz de caracteres en formato TNT (`xread`); define los nombres de los taxones. |
 | `trees.tre` | Árboles más parsimoniosos en formato TNT (`tread`), con los taxones como índices numéricos; en Burkesuchus y Chilesaurus el archivo termina con la línea `proc/;`. |
-| `trees.nwk` | Los mismos árboles en Newick con los nombres de los taxones, uno por línea, por si se quieren usar en otra herramienta. |
-| `ages.csv` | Rangos fósiles con 26 columnas separadas por `;` (UTF-8 con BOM), las mismas de [`../data/arackar/ages.csv`](../data/README.md). Solo lo traen Arackar y Burkesuchus; para Chilesaurus, las edades se completan en el paso Edades con PaleoDB, Macrostrat o a mano. |
-| `info.json` | Especie, número de árboles, taxones y edades emparejadas, una nota y la lista de archivos. Lo escribió `tools/prep.py` y la aplicación no lo lee. |
+| `trees.nwk` | Los mismos árboles en Newick con los nombres de los taxones, uno por línea. Es el archivo que `build.cjs` empaqueta. |
+| `ages.csv` | Rangos fósiles separados por `;`. En Arackar y Burkesuchus tiene las 26 columnas de [`../data/arackar/ages.csv`](../data/README.md); en Gonkoken y en las dos de Stegouros trae `TIPS`, `FIRST`, `LAST` y `SOURCE`, con la planilla S8 del artículo o la referencia de la Paleobiology Database de cada registro. Chilesaurus no lo trae: sus edades se completan en el paso Edades con PaleoDB, Macrostrat o a mano. |
+| `info.json` | En Arackar, Burkesuchus y Chilesaurus: especie, número de árboles, taxones y edades emparejadas, una nota y la lista de archivos (lo escribió `tools/prep.py`). En Gonkoken y en las dos de Stegouros: especie, conteos, `doi` y `matrixCredit` de la matriz, `generate` (cómo se calcularon los árboles) y el registro de la corrida que `build.cjs` y `calcular.cjs` verifican: `outgroup`, `cfg` (configuración de búsqueda, con semilla), `nTax`, `nChar`, `ordered`, `unique`, `truncated`, `best`, `scores` y `log`. |
+| `S1.nex`, `Soto.nex` | NEXUS originales de Gonkoken (Alarcón-Muñoz et al. 2023) y de Stegouros según Frauenfelder et al. (2022). `build.cjs` comprueba que `matrix.tnt` coincide con ellos y toma de ahí los polimorfismos. |
+| `FUENTE.txt` | Solo en `Stegouros_elengassen/`: origen del suplemento DOCX de Riguetti et al. (2022), licencia y cómo se convirtió a TNT. |
 
 ## English
 
-This folder holds three morphological datasets to load by hand in the Data step of module 2 of [PaleoForest](../README.md), using their `matrix.tnt`, their `trees.tre` and, when present, their `ages.csv`. The application does not list them in a selector and reads nothing from here on its own.
+This folder holds the six *Fossils of Chile* morphological datasets of [PaleoForest](../README.md), one folder per published matrix. They are the source files of the case selector: `tools/build.cjs` packs them into [`../data/cases.js`](../data/README.md) and the application loads them from there, not from this folder. They can also be loaded by hand in module 1 (**Open matrix**) or in the Data step of module 2.
 
-| Folder | Trees | Taxa | Characters | Ages | Description (from `info.json`) |
-|---|---:|---:|---:|---:|---|
-| `Arackar_licanantay/` | 97 | 88 | 405 | 88 | Late Cretaceous titanosaur from Atacama, Chile (Rubilar-Rogers et al. 2021). |
-| `Burkesuchus_mallingrandensis/` | 100 | 111 | 448 | 111 | Late Jurassic crocodyliform from Aysén, Chile. |
-| `Chilesaurus_diegosuarezi/` | 100 | 62 | 412 | No file | Enigmatic Late Jurassic theropod from Aysén, Chile. |
+| Folder | Matrix source | Taxa | Characters | Ordered | Trees | Steps | Ages |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `Arackar_licanantay/` | Rubilar-Rogers et al. (2021) | 88 | 405 | 24 | 97 | 1322 | 88 |
+| `Burkesuchus_mallingrandensis/` | Novas et al. (2021) | 111 | 448 | 0 | 100 | — | 111 |
+| `Chilesaurus_diegosuarezi/` | Novas et al. (2015) | 62 | 412 | 34 | 100 | — | 0 |
+| `Gonkoken_nanoi/` | Alarcón-Muñoz et al. (2023) | 77 | 365 | 0 | 6 | 1335 | 77 |
+| `Stegouros_elengassen/` | Riguetti et al. (2022) | 75 | 383 | 21 | 100 | 1268 | 71 |
+| `Stegouros_Frauenfelder/` | Frauenfelder et al. (2022) | 66 | 190 | 0 | 100 | 698 | 58 |
 
-`Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md): its `matrix.tnt`, `trees.tre`, `trees.nwk` and `ages.csv` have the same content, so it is not an additional case. In that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
+The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken* and of the two *Stegouros* matrices were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
 
 ### Files in each folder
 
@@ -42,6 +50,8 @@ This folder holds three morphological datasets to load by hand in the Data step 
 |---|---|
 | `matrix.tnt` | Character matrix in TNT format (`xread`); it defines the taxon names. |
 | `trees.tre` | Most parsimonious trees in TNT format (`tread`), with taxa as numeric indices; in Burkesuchus and Chilesaurus the file ends with a `proc/;` line. |
-| `trees.nwk` | The same trees in Newick with taxon names, one per line, in case they are needed in another tool. |
-| `ages.csv` | Fossil ranges with 26 columns separated by `;` (UTF-8 with a BOM), the same as [`../data/arackar/ages.csv`](../data/README.md). Only Arackar and Burkesuchus have one; for Chilesaurus, ages are completed in the Ages step with PaleoDB, Macrostrat or by hand. |
-| `info.json` | Species, number of trees, taxa and matched ages, a note and the list of files. `tools/prep.py` wrote it, and the application does not read it. |
+| `trees.nwk` | The same trees in Newick with taxon names, one per line. This is the file that `build.cjs` packs. |
+| `ages.csv` | Fossil ranges separated by `;`. In Arackar and Burkesuchus it has the 26 columns of [`../data/arackar/ages.csv`](../data/README.md); in Gonkoken and the two Stegouros folders it carries `TIPS`, `FIRST`, `LAST` and `SOURCE`, with the article's S8 spreadsheet or the Paleobiology Database reference of each record. Chilesaurus has none: its ages are completed in the Ages step with PaleoDB, Macrostrat or by hand. |
+| `info.json` | In Arackar, Burkesuchus and Chilesaurus: species, number of trees, taxa and matched ages, a note and the list of files (written by `tools/prep.py`). In Gonkoken and the two Stegouros folders: species, counts, `doi` and `matrixCredit` of the matrix, `generate` (how the trees were computed) and the run record that `build.cjs` and `calcular.cjs` verify: `outgroup`, `cfg` (search settings, with seed), `nTax`, `nChar`, `ordered`, `unique`, `truncated`, `best`, `scores` and `log`. |
+| `S1.nex`, `Soto.nex` | Original NEXUS files of Gonkoken (Alarcón-Muñoz et al. 2023) and of Stegouros after Frauenfelder et al. (2022). `build.cjs` checks that `matrix.tnt` matches them and takes the polymorphisms from there. |
+| `FUENTE.txt` | Only in `Stegouros_elengassen/`: origin of the DOCX supplement of Riguetti et al. (2022), licence and how it was converted to TNT. |

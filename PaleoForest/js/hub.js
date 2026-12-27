@@ -1,113 +1,69 @@
-/* Portada: reparte hacia el módulo 1 (inferencia) y el módulo 2 (paisajes). */
-(function () {
-  'use strict';
-  const $ = (s, r) => (r || document).querySelector(s);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${p}</svg>`;
-  const copy = txt => { try { navigator.clipboard.writeText(txt); } catch (e) {} };
-  const I = {
-    arrowR: '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-    grid: '<rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>',
-    tree: '<path d="M4 12h4M8 5v14M8 5h6M8 12h6M8 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="5" r="2.2" fill="currentColor"/><circle cx="16" cy="12" r="2.2" fill="currentColor"/><circle cx="16" cy="19" r="2.2" fill="currentColor"/>',
-    scatter: '<circle cx="6" cy="17" r="2" fill="currentColor"/><circle cx="10" cy="9" r="2" fill="currentColor"/><circle cx="17" cy="13" r="2" fill="currentColor"/><circle cx="14" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/>',
-    clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    off: '<path d="M12 3v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6.8a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-    doc: '<path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-    copy: '<rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2"/>'
-  };
-
-  let tw;
-  function toast(msg) {
-    if (!tw) { tw = document.createElement('div'); tw.className = 'toast-wrap'; tw.setAttribute('role', 'status'); tw.setAttribute('aria-live', 'polite'); document.body.appendChild(tw); }
-    const e = document.createElement('div'); e.className = 'toast'; e.textContent = msg;
-    tw.appendChild(e);
-    const raf = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame : (f => setTimeout(f, 16));
-    raf(() => e.classList.add('on'));
-    setTimeout(() => { e.classList.remove('on'); setTimeout(() => e.remove(), 250); }, 2100);
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+let lang='es';try{lang=localStorage.getItem('pf_lang')||'es'}catch{}
+if(!['en','pt','es'].includes(lang))lang='es';
+const t=(...a)=>PFCases.pick(lang,...a);
+const icon=body=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const arrow=icon('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+const book=icon('<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>');
+const help=icon('<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .8-2 1-2 2.7m0 2.7h.01"/>');
+const globe=icon('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>');
+function diagram(i){
+ let g='';
+ if(i===1){
+  g='<path d="M4 79h13V34h19M17 79v45h40M36 14v41m0-41h30M36 55h21M57 99v50m0-50h9M57 149h9M36 34h-1M57 43v24m0-24h9M57 67h9M57 124h9" fill="none" stroke="#377567" stroke-width="1.9"/>';
+  const rows=['01002','01210','102?0','1101?','11?12','20112'];
+  [14,43,67,99,124,149].forEach((y,n)=>{
+   g+=`<circle cx="66" cy="${y}" r="3" fill="#34715f"/>`;
+   [...rows[n]].forEach((s,j)=>{
+    const h=+s===1?'#b6d2c0': +s===2?'#4c8770':s==='?'?'#f7f5e9':'#e2ede5';
+    g+=`<rect x="${76+j*22}" y="${y-10}" width="19" height="20" rx="3" fill="${h}"/><text x="${85.5+j*22}" y="${y+4.3}" font-size="13" font-family="monospace" fill="${s==='2'?'white':'#326657'}" text-anchor="middle">${s}</text>`
+   });
+  });
+ }else{
+  g='<path d="M8 77H182M98 5V157" stroke="#d3c1ab" stroke-dasharray="3 4"/>';
+  let n=83;const r=()=>((n=n*16807%2147483647)/2147483647);
+  for(const [x,y,a,b,col] of [[59,46,51,-24,'#478477'],[144,69,47,46,'#cf773e'],[69,122,50,13,'#ba9437']]){
+   g+=`<g transform="translate(${x},${y}) rotate(${b})" fill="${col}"><ellipse rx="${a}" ry="26" fill-opacity=".085" stroke="${col}" stroke-width="1.2" stroke-opacity=".8"/>`;
+   for(let j=0;j<24;j++){
+    const th=r()*2*Math.PI, rad=Math.sqrt(r())*.93;
+    const cx=Math.cos(th)*rad*a,cy=Math.sin(th)*rad*25;
+    if(Math.hypot(cx,cy)>7)g+=`<circle cx="${cx}" cy="${cy}" r="${2.1+r()*1.6}" opacity="${.56+.43*r()}"/>`;
+   }
+   g+=`<circle r="6" stroke="#fff" stroke-width="2"/></g>`;
   }
-
-  /* El idioma se comparte con los dos módulos por la clave pf_lang. Si el navegador bloquea
-     el almacenamiento, leerlo lanza una excepción y la portada usa el idioma del navegador. */
-  function savedLang() { try { return localStorage.getItem('pf_lang'); } catch (e) { return null; } }
-  let lang = (savedLang() || (navigator.language || 'es').slice(0, 2).toLowerCase());
-  if (['es', 'en', 'pt'].indexOf(lang) < 0) lang = 'es';
-
-  function forestSVG() {
-    let s = '<svg class="hub-forest" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
-    const rnd = (n => () => (n = (n * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff)(20260715);
-    for (let i = 0; i < 26; i++) {
-      const x = 20 + rnd() * 1160, y = 40 + rnd() * 260, sc = .5 + rnd() * .9, o = .07 + rnd() * .14;
-      s += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc.toFixed(2)})" opacity="${o.toFixed(2)}" stroke="#fff" fill="none" stroke-width="2.4" stroke-linecap="round">
-        <path d="M-26 0h13M-13 -18v36M-13 -18h13M-13 0h13M-13 18h13"/>
-        <circle cx="0" cy="-18" r="3.1" fill="#fff" stroke="none"/><circle cx="0" cy="0" r="3.1" fill="#fff" stroke="none"/><circle cx="0" cy="18" r="3.1" fill="#fff" stroke="none"/>
-      </g>`;
-    }
-    return s + '</svg>';
-  }
-
-  function render() {
-    const H = I18N_HUB[lang], L = I18N[lang];
-    $('#brand').innerHTML = `${logoSVG()}<div class="brand-txt"><div class="k">${esc(H.hubName)}</div><div class="s">${esc(H.hubSub)}</div></div>`;
-    $('#langs').innerHTML = ['es', 'en', 'pt'].map(l =>
-      `<button class="lang ${l === lang ? 'on' : ''}" data-lang="${l}" lang="${l}"
-         aria-label="${esc(I18N[l]._flag)}" aria-pressed="${l === lang}">${FLAGS[l]}</button>`).join('');
-    $('#langs').querySelectorAll('.lang').forEach(b => b.onclick = () => {
-      lang = b.dataset.lang; try { localStorage.setItem('pf_lang', lang); } catch (e) {}
-      document.documentElement.lang = lang; render();
-    });
-
-    $('#main').innerHTML = `
-      <div class="wrap">
-        <section class="hub-hero">
-          ${forestSVG()}
-          <div class="hub-hero-in">
-            <div class="eyebrow" style="color:#7fded4">${esc(H.hubEyebrow)}</div>
-            <h1>${esc(H.hubTitle)}</h1>
-            <p class="lead">${esc(H.hubLead)}</p>
-          </div>
-        </section>
-
-        <section class="hub-cards">
-          <a class="hub-card m1" href="inferencia.html">
-            <div class="hub-k">${esc(H.m1Kicker)}</div>
-            <h2>${esc(H.m1Name)}</h2>
-            <p>${esc(H.m1Desc)}</p>
-            <div class="hub-subs">
-              <div class="hub-sub"><span class="hub-si">${ic(I.grid)}</span><div><span class="t">${esc(H.m1a)}</span><span class="d">${H.m1aD}</span></div></div>
-              <div class="hub-sub"><span class="hub-si">${ic(I.tree)}</span><div><span class="t">${esc(H.m1b)}</span><span class="d">${H.m1bD}</span></div></div>
-            </div>
-            <span class="hub-go">${esc(H.enter)}${ic(I.arrowR)}</span>
-          </a>
-
-          <a class="hub-card m2" href="pipeline.html">
-            <div class="hub-k">${esc(H.m2Kicker)}</div>
-            <h2>${esc(H.m2Name)}</h2>
-            <p>${esc(H.m2Desc)}</p>
-            <div class="hub-subs">
-              <div class="hub-sub"><span class="hub-si">${ic(I.scatter)}</span><div><span class="t">${esc(H.m2a)}</span><span class="d">${H.m2aD}</span></div></div>
-              <div class="hub-sub"><span class="hub-si">${ic(I.clock)}</span><div><span class="t">${esc(H.m2b)}</span><span class="d">${H.m2bD}</span></div></div>
-            </div>
-            <span class="hub-go">${esc(H.enter)}${ic(I.arrowR)}</span>
-          </a>
-        </section>
-
-        <section class="card pad" style="margin-top:22px">
-          <div class="eyebrow">${esc(H.hubFlowT)}</div>
-          <div class="hub-flow">
-            ${H.hubFlow.map((f, i) => `
-              <div class="hub-fstep">
-                <span class="hub-fn">${i + 1}</span>
-                <div><b>${esc(f[0])}</b><p>${f[1]}</p></div>
-              </div>${i < H.hubFlow.length - 1 ? '<span class="hub-farrow">' + ic(I.arrowR) + '</span>' : ''}`).join('')}
-          </div>
-          <div class="notice" style="margin-top:16px">${ic(I.doc)}<div>${H.hubNote}</div></div>
-        </section>
-      </div>`;
-
-    $('#foot').innerHTML = PFCite.footerHTML(lang);
-    PFCite.wireFooter($('#foot'), txt => { try { navigator.clipboard.writeText(txt); } catch (e) {} toast(I18N_HUB[lang].copied); });
-  }
-
-  document.documentElement.lang = lang;
-  render();
+ }
+ return `<svg class="diagram" aria-hidden="true" viewBox="0 0 196 164">${g}</svg>`;
+}
+function render(){
+ const H=I18N_HUB[lang],L=I18N[lang];
+ document.documentElement.lang=lang;
+ $('#brand').innerHTML=logoSVG()+'<span class="pf-logo">PaleoForest</span><span class="uni">DIINF · USACH</span>';
+ $('#langs').innerHTML=`<button class="toplink" id="guide">${help}<span>${t('Guía rápida','Quick guide','Guia rápido')}</span></button>
+ <a href="#foot" class="toplink" id="refs">${book}<span>${t('Referencias','References','Referências')}</span></a>
+ <label class="langselect">${globe}<select aria-label="${t('Idioma','Language','Idioma')}">${['es','en','pt'].map(l=>`<option value="${l}" ${l===lang?'selected':''}>${l.toUpperCase()}</option>`).join('')}</select></label>`;
+ $('.langselect select').onchange=e=>{lang=e.target.value;try{localStorage.setItem('pf_lang',lang)}catch{}render()};
+ document.querySelectorAll('.toplink').forEach(b=>b.setAttribute('aria-label',b.textContent.trim()));
+ $('#guide').onclick=()=>{const d=document.createElement('dialog');d.className='pf-dialog';document.body.append(d);
+  d.innerHTML=`<div class="pf-inner"><button class="close-pf" aria-label="${L.close||'Cerrar'}">×</button><h2>${t('Cómo empezar','Getting started','Como começar')}</h2>
+   ${H.hubFlow.map(([a,b],i)=>`<div class="guide-line"><b>0${i+1} · ${a}</b><p>${b}</p></div>`).join('')}
+   <p>${t('Puedes comenzar con una matriz TNT o NEXUS o con tus propios árboles. Para probar ambos módulos, elige una especie y abre su matriz. En Resultados, envía los árboles al segundo módulo.','Start with a TNT or NEXUS matrix or your own trees. To try both modules, choose a species and open its matrix. In Results, send the trees to the second module.','Comece com uma matriz TNT ou NEXUS ou com suas árvores. Para testar os dois módulos, selecione uma espécie e abra sua matriz. Em Resultados, envie as árvores ao segundo módulo.')}</p>
+   <button class="btn" id="try" style="margin-top:20px">${t('Elegir una especie','Choose a species','Escolher uma espécie')} ${arrow}</button></div>`;
+  d.onclose=()=>d.remove();d.querySelector('.close-pf').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+  d.querySelector('#try').onclick=()=>{d.close();$('.casebox').focus()};d.showModal()};
+ const one=t('Edita una matriz de caracteres y busca los árboles más parsimoniosos.','Edit a character matrix and search for the most parsimonious trees.','Edite uma matriz de caracteres e busque as árvores mais parcimoniosas.');
+ const two=t('Compara árboles, identifica grupos y explora su distribución en el tiempo.','Compare trees, identify clusters and explore their distribution through time.','Compare árvores, identifique grupos e explore sua distribuição no tempo.');
+ const module=(i,h,desc,action,url)=>`<a href="${url}" class="portal p${i}"><div class="portal-text"><div class="modno">${t('Módulo','Module','Módulo')} 0${i}</div><h2>${h}</h2><p>${desc}</p><span class="go-mod">${action} ${arrow}</span></div>${diagram(i)}</a>`;
+ $('#main').innerHTML=`<section class="atlas"><div class="atlas-art" aria-hidden="true"></div><div class="intro">
+ <h1>${t('Filogenia <i>morfológica</i>','Morphological <i>phylogenetics</i>','Filogenia <i>morfológica</i>')}</h1>
+ <p>${t('Explora el parentesco entre especies fósiles, desde la matriz de caracteres hasta el paisaje de árboles.','Explore relationships among fossil species, from a character matrix to a landscape of trees.','Explore o parentesco entre espécies fósseis, da matriz de caracteres à paisagem de árvores.')}</p></div></section>
+ <div class="portals">${module(1,H.m1Name,one,t('Abrir inferencia','Open inference','Abrir inferência'),'inferencia.html')}
+ ${module(2,H.m2Name,two,t('Explorar paisajes','Explore landscapes','Explorar paisagens'),'pipeline.html')}</div>
+ ${PFCases.shelf(lang)}`;
+ PFCases.wire($('#main'),lang);
+ $('#foot').innerHTML=PFCite.footerHTML(lang);
+ PFCite.wireFooter($('#foot'),txt=>PFUI.copy(txt,H.copied||L.copied||'✓',m=>{const e=document.createElement('div');e.className='pf-flash';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2200)}));
+}
+render();
 })();
