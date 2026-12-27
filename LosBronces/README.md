@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.25.9. La simulación llega hasta el 25 de diciembre de 2026 a las 23:00. Las horas de ese día son una proyección con datos hasta el 24, y las lecturas oficiales del 25 se muestran aparte para comparar.
+Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.26.1. La simulación llega hasta el 26 de diciembre de 2026 a las 23:00. Usa los caudales de la DGA hasta las 10:44 de ese día y las muestras del río hasta el 24. Las lecturas oficiales posteriores se muestran aparte para comparar.
 
 Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. La simulación del río y la deriva en el mar vienen del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez, con los ajustes que describe [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) hizo el análisis oceanográfico previo.
 
@@ -20,7 +20,7 @@ Se abre con doble clic en `index.html`. Ese archivo trae integrados los mapas, l
 | Simulador | El cálculo de qué habría pasado en el río con una descarga distinta, y un simulador para otros ríos de Chile. |
 | Mediciones | Las muestras publicadas por la SMA, las lecturas de la DGA en Los Almendros y los resultados de otras instituciones. |
 | Canales | El directorio de los canales de riego, el estado de las bocatomas y la simulación del tiempo que tarda el agua en recorrer cada canal. |
-| Impacto | Los 107 casos publicados sobre animales, plantas, cultivos y sectores del río, con su nivel de evidencia y el enlace a cada fuente. Incluye además la vida acuática, el riego, las especies marinas y la salud de las personas. |
+| Impacto | Los 115 casos publicados sobre animales, plantas, cultivos y sectores del río, con su nivel de evidencia y el enlace a cada fuente. Incluye además la vida acuática, el riego, las especies marinas y la salud de las personas. |
 | Cronología | Los hechos, las descargas y las cifras principales, con sus fuentes. |
 | Recuperación | La última muestra comparada con los niveles previos al derrame y la proyección del manganeso. |
 | Metodología | Las ecuaciones, los supuestos, las limitaciones, la comparación del modelo con las muestras y los ajustes que se descartaron. |
@@ -71,7 +71,7 @@ El resultado queda en `codigo/panel/index.html`. Las pruebas se corren con `pyte
 El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos y materiales de terceros conservan sus propios términos:
 
 - Cartografía © colaboradores de OpenStreetMap (ODbL), OpenMapTiles y OpenFreeMap. El relieve es de Mapzen Terrain Tiles.
-- La serie de la DGA en Los Almendros la recopiló Minería Transparente (CC BY 4.0).
+- La serie de la DGA en Los Almendros la recopiló Minería Transparente (CC BY 4.0). Las lecturas del 23 al 26 de diciembre vienen directo de la DGA.
 - Los trazados de los canales son de la Comisión Nacional de Riego y de la Asociación de Canalistas de Mallarauco.
 - Los registros de especies vienen de los estudios citados en `codigo/panel/biodiversidad/referencias.csv`.
 - Los reportes ciudadanos son del Observatorio Ciudadano Río Mapocho y se citan con su folio.
@@ -80,7 +80,7 @@ El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos
 
 ## English
 
-This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.25.9. The simulation ends on 25 December 2026 at 23:00. The hours of that day are a projection with data up to the 24th, and the official readings of the 25th are shown separately for comparison.
+This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.26.1. The simulation ends on 26 December 2026 at 23:00. It uses the DGA flows up to 10:44 on that day and the river samples up to the 24th. Later official readings are shown separately for comparison.
 
 The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The river simulation and the ocean drift come from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez, with the adjustments described in [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) (in Spanish). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) made the earlier oceanographic analysis.
 
@@ -96,7 +96,7 @@ Double-click `index.html`. That file contains the maps, charts, tables and font,
 | Simulator | The calculation of what would have happened in the river with a different discharge, and a simulator for other rivers in Chile. |
 | Measurements | The samples published by the environmental regulator (SMA), the readings of the water authority (DGA) at Los Almendros and the results of other institutions. |
 | Canals | The directory of irrigation canals, the status of the intakes and the simulation of how long the water takes to travel along each canal. |
-| Impact | The 107 published cases about animals, plants, crops and stretches of the river, with their level of evidence and a link to each source. It also covers aquatic life, irrigation, marine species and human health. |
+| Impact | The 115 published cases about animals, plants, crops and stretches of the river, with their level of evidence and a link to each source. It also covers aquatic life, irrigation, marine species and human health. |
 | Timeline | The events, the discharges and the main figures, with their sources. |
 | Recovery | The latest sample compared with the levels before the spill and the projection of manganese. |
 | Methods | The equations, assumptions, limitations, the comparison of the model with the samples and the adjustments that were discarded. |
@@ -147,7 +147,7 @@ The result is `codigo/panel/index.html`. The tests run with `pytest` and need No
 The code uses the GPL 3.0 licence, included in [`LICENSE`](LICENSE). Third-party data and materials keep their own terms:
 
 - Cartography © OpenStreetMap contributors (ODbL), OpenMapTiles and OpenFreeMap. The relief comes from Mapzen Terrain Tiles.
-- The DGA series at Los Almendros was compiled by Minería Transparente (CC BY 4.0).
+- The DGA series at Los Almendros was compiled by Minería Transparente (CC BY 4.0). The readings from 23 to 26 December come directly from the DGA.
 - The canal layouts come from the National Irrigation Commission and the Asociación de Canalistas de Mallarauco.
 - The species records come from the studies cited in `codigo/panel/biodiversidad/referencias.csv`.
 - The citizen reports belong to the Observatorio Ciudadano Río Mapocho and are cited with their folio number.

@@ -1,4 +1,4 @@
-// Mediciones publicadas por otras instituciones entre el 26-11 y el 25-12 (data/mediciones_terceros.csv).
+// Mediciones publicadas por otras instituciones desde el 26-11 (data/mediciones_terceros.csv).
 // Se muestran tal como las informa cada fuente, con su enlace. No entran en la calibración del modelo.
 (()=>{
 const T=window.__DATOS.mediciones_terceros, host=document.getElementById('terceros');

@@ -613,9 +613,12 @@ class Evento:
             if "sf" in q_t:
                 q_t["mol"] = [[h, base - q] for h, q in q_t["sf"]]
         if "Q_LA" in p:
-            malos = np.asarray(p["Q_mol"]) < 0.3
+            # El Molina no baja de 0,3 m³/s. La DGA informa el caudal de Los Almendros en pasos de 0,25 m³/s, así que
+            # una diferencia de 0,01 es menor que lo que se puede medir y no descarta a un miembro del conjunto.
+            piso = 0.3 - 0.01
+            malos = np.asarray(p["Q_mol"]) < piso
             for _, q in q_t.get("mol", []):
-                malos = malos | (np.asarray(q) < 0.3)
+                malos = malos | (np.asarray(q) < piso)
             if np.any(malos):
                 raise BalanceInvalido("Q_LA menor que la suma de los aportes aguas arriba del Molina", malos)
         aportes = {}

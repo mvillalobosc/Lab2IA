@@ -52,7 +52,7 @@
   const NS = R.ESPECIES.length;
   const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: '', zn: 'mg/L', cd: 'mg/L', ni: 'mg/L'};
   const PRESETS = Object.assign(
-    {evento: {nombre: 'Evento 24-11 → 25-12 (simulado)'}}, D.presets);
+    {evento: {nombre: 'Evento 24-11 → ' + ((f) => f.slice(8, 10) + '-' + f.slice(5, 7))(window.__DATOS.cortes[0].fin_mapa) + ' (simulado)'}}, D.presets);
   const PUNTOS = ['SF-VTO', 'RM-LA', 'MAI', 'MAR']
     .map((id) => D.evento.puntos.find((p) => p.id === id)).filter(Boolean);
 

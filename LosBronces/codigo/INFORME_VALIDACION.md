@@ -1,3 +1,64 @@
+# Simulación hasta el 26 de diciembre · 2026.12.26.1
+
+El mapa y el simulador del evento cubren desde el 24 de noviembre a las 14:00 hasta el 26 de diciembre a las 23:00, hora de Santiago. Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a` (26-12, 13:43). Se conservan las 100 combinaciones de parámetros de la 2026.12.25.9. Se volvieron a calcular las bandas, la masa al mar y el mapa marino con `python scripts/calibrar.py --rehacer-bandas`, que es la etapa P6 de `docs/agents/calibration-pipeline.md`.
+
+| Control | Resultado |
+|---|---|
+| Serie del río | 778 instantes horarios, incluidos el inicio y el cierre |
+| Caudal en Los Almendros | 124 lecturas nuevas de la DGA, del 23 a las 21:14 al 26 a las 10:44. Las 42 horas que ya estaban guardadas coinciden valor a valor. El caudal medio fue de 8,32 m³/s el 23, 7,72 el 24, 7,65 el 25 y 7,91 el 26 hasta las 10:44. La versión anterior mantenía el del 23. |
+| Horas sin caudal medido | Del 26 a las 10:44 en adelante se mantiene el caudal medio de ese día. |
+| Manganeso al mar | 84,2 (50,3 a 150,6) t. En la 2026.12.25.9 era 84,1 (50,2 a 150,4) t. |
+| Cobre al mar | 171,1 (104,6 a 249,6) t. En la 2026.12.25.9 era 171,0 (104,5 a 249,5) t. |
+| Mar | Las corrientes disponibles permiten mostrar mapas de deriva hasta el 23 a las 08:00, igual que antes. |
+
+Con los caudales nuevos, un miembro del conjunto quedaba con 0,299 m³/s en el río Molina el 24, bajo el mínimo de 0,3 que exige el balance de agua. La DGA informa el caudal en pasos de 0,25 m³/s, así que se acepta una diferencia de 0,01 (`riosim/evento.py`). Ningún miembro se descarta.
+
+## San Enrique frente a las lecturas oficiales
+
+| Hora | Fuente | Medido (mg/L) | Modelo (intervalo de 90 %) | Uso |
+|---|---|---|---|---|
+| 21-12 10:56 | Laboratorio (SMA) | 3,290 | 3,02 (2,40 a 4,44) | ajuste |
+| 22-12 11:22 | Laboratorio (SMA) | 1,920 | 2,00 (1,71 a 2,35) | ajuste |
+| 23-12 07:00 | SISS | 0,950 | 1,48 (1,26 a 1,79) | prueba |
+| 23-12 11:16 | Laboratorio (SMA) | 1,320 | 1,41 (1,19 a 1,71) | ajuste |
+| 23-12 19:00 | SISS | 0,921 | 1,29 (1,07 a 1,60) | prueba |
+| 24-12 07:00 | SISS | 0,828 | 1,24 (1,01 a 1,55) | prueba |
+| 24-12 09:00 | SISS | 0,822 | 1,21 (0,98 a 1,52) | prueba |
+| 24-12 12:00 | SISS | 0,795 | 1,17 (0,95 a 1,47) | ajuste |
+| 25-12 07:00 | SISS | 0,693 | 0,98 (0,80 a 1,29) | prueba |
+| 25-12 19:00 | SISS | 0,601 | 0,89 (0,74 a 1,20) | prueba |
+
+- **Nivel.** El 23-12 11:16, el laboratorio midió 1,32 mg/L. Las lecturas de la SISS de ese día, llevadas a esa hora, dan 0,94. La SISS queda un 29 % bajo el laboratorio en el mismo lugar, y no se sabe a qué se debe. El modelo se ajustó sobre todo al laboratorio y estima 1,41. Por eso queda entre un 40 y un 55 % sobre las seis lecturas de la SISS que no se usaron.
+- **Rapidez.** El manganeso baja a la mitad cada 3,5 días en el modelo y cada 3,7 en las lecturas de la SISS.
+- **El dato del 26.** El Reporte Mapocho publica 0,601 mg/L como dato del 26 de diciembre, sin hora. Es el valor que ya mostraba el 25 a las 19:00, así que se cuenta como una sola lectura.
+- La comparación se rehace con `python scripts/ajuste_cierre.py --evaluar`, sin volver a ajustar.
+- La tabla sale de `data/ajuste_cierre.json`. El mapa usa las bandas de `data/calibracion.json`. En estas seis lecturas los dos cálculos difieren hasta un 0,9 %. Por ejemplo, el 25 a las 19:00 la tabla dice 0,89 y el mapa, 0,898.
+
+## Datos nuevos
+
+- **Gobierno.** Reporte Mapocho del 26, leído a las 20:43: 19 bocatomas abiertas, sin derrames al estero el 24 y el 25, piscinas y deshielo. Fin de la prohibición de vender lechugas, salvo en un predio de María Pinto. Renovación de la paralización hasta el 15 de enero de 2027.
+- **Mediciones de otras instituciones.** 314 resultados en `data/mediciones_terceros.csv`.
+- **Impacto.** 115 casos y 138 publicaciones. Entran los cuatro reportes del 26 del Observatorio Ciudadano, con foto publicada: un peuco que no volaba, un pez y una culebra muertos en El Monte, y un conejo muerto en Vitacura. Entra la fauna muerta informada en San Antonio, sin especie, cantidad ni causa. Entra también el muestreo de estudiantes de la Universidad de Chile en El Trapiche del 23, con menos diversidad de animales del fondo y de microalgas que en octubre. Son resultados preliminares. Cuatro reportes que ya estaban suman su foto en iNaturalist y no se cuentan de nuevo. Por nivel de evidencia de las publicaciones: A 5, B 15, C 23, D 39, E 43, F 13. Ningún organismo competente ha confirmado la muerte de un animal por el derrame.
+
+## Lo que no se pudo actualizar
+
+- La DGA pide una verificación para descargar los caudales de la tarde del 26, y no se completó.
+- El Laboratorio Ambiental de la DGA no ha publicado informes posteriores al 424/26, del 17 de diciembre. La ficha 536 de la SMA sigue con 56 documentos y el último es del 24. ACHIPIA no ha publicado minutas posteriores a la N°14, del 23.
+- Miguel prepara la calibración E6. Cuando se publique hay que repetir los ajustes, las bandas y esta comparación.
+
+## Pruebas de esta versión
+
+- **Automáticas.** Las 168 pruebas de `pytest` pasan, incluidas las que comparan Python con el código del navegador. Las nuevas revisan la ventana, el dato oficial del 26, las lecturas agregadas de la DGA y la comparación con la SISS (`tests/test_corte_26.py` y `tests/test_ajuste_cierre.py`).
+- **Balance.** Sin pérdidas, al mar llega el 97,8 % del manganeso vertido y el 97,7 % del cobre. Con celdas de la mitad del tamaño o con la mitad del paso de tiempo, la masa al mar no cambia y el máximo en Santiago cambia hasta un 0,02 %. La sensibilidad al caudal en Los Almendros se prueba ahora con un 5 % y no con un 10 %, porque con los caudales del 24 al 26 una baja mayor deja sin agua al río Molina.
+- **Interfaz.** 162 vistas en nueve secciones, seis anchos y tres idiomas, sin errores, sin conexiones externas y sin desbordes. Las 26 descargas funcionan.
+- **Pozos.** A las 23:00 del 26 cambian de color 8 de los 180 pozos, los mismos en el mapa y en el simulador.
+- **Accesibilidad.** axe no encuentra faltas en 18 vistas, en computador y en teléfono.
+- **Idiomas.** En inglés y portugués solo quedan en castellano nombres de lugares de la SMA.
+
+Los apartados siguientes conservan las pruebas y fechas de cierre de las versiones anteriores.
+
+---
+
 # Extensión de la simulación · 2026.12.25.9
 
 El mapa y el simulador del evento cubren desde el 24 de noviembre a las 14:00 hasta el 25 de diciembre a las 23:00, hora de Santiago. Se conservaron las 100 combinaciones de parámetros de la versión anterior y se volvieron a calcular las bandas con `python scripts/calibrar.py --rehacer-bandas`. Las horas adicionales son proyecciones.

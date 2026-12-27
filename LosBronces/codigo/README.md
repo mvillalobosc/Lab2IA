@@ -1,6 +1,6 @@
-**Versión 2026.12.25.9 · 25 de diciembre de 2026 a las 23:38 de Chile.**
+**Versión 2026.12.26.1 · 26 de diciembre de 2026 a las 21:15 de Chile.**
 
-Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 23-12 a las 20:44 y simulación hasta el 25-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
+Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 26-12 a las 10:44 y simulación hasta el 26-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
 ---
 
@@ -63,6 +63,7 @@ uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # d
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
 uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
+uv run python scripts/importar_dga_linea.py --agregar <descarga DGASAT>.csv [datos_dga_mapocho.xlsx]   # alarga Los Almendros sin tocar lo anterior
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
 uv run python scripts/build.py                                # -> web/datos.json
 uv run --group dev pytest                                     # tests
@@ -86,7 +87,7 @@ uv run --group dev pytest                                     # tests
 | `data/contraste_terceros_abajo.json`, `data/contraste_canales_dga.json`, `data/contraste_caudal_rinconada.json`, `data/verificacion_numerica.json` | Contraste con el Maipo bajo, con los canales de riego, que no se usaron, y con el caudal medido en Rinconada de Maipú, y pruebas numéricas del transporte: balance de masa, convergencia, casos extremos, sensibilidad y error por punto |
 | `data/mediciones_terceros.csv`, `data/achipia/` | Resultados de otras instituciones (ACHIPIA, SISS, PUCV y UPLA, municipios, DGA en línea), con enlace, fracción medida y respaldo de cada valor |
 | `data/evidencia_ambiental.csv`, `data/especies_estado.csv` | Registros publicados de animales, plantas y sectores, con fecha, lugar, enlace y nivel de evidencia, y estado de conservación de cada especie nombrada |
-| `data/estado_oficial.json`, `data/bocatomas_estado.csv` | Balance oficial del 25-12, que solo se muestra como prueba, y estado publicado de las bocatomas |
+| `data/estado_oficial.json`, `data/bocatomas_estado.csv` | Lecturas oficiales del 25 y el 26-12, que solo se muestran como prueba, y estado publicado de las bocatomas |
 | `data/acuifero/`, `data/caudales_rios_atlas2016.csv` | Parámetros hidrogeológicos de los escenarios de pozos y caudales medios del simulador nacional, con su referencia |
 | `data/pozos/pozos_medidos.json` | Pozo de Cuncumén, medido el 20-12, con sus valores, la norma y sus antecedentes. No entra al modelo |
 | `data/mar/` | Deriva en el mar con OpenDrift y masa horaria que entrega el río (`scripts/mar/`) |

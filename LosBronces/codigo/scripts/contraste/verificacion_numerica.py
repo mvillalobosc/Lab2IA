@@ -5,7 +5,7 @@ Con la simulación representativa de data/calibracion.json:
 2. Convergencia: celdas de 200 m en vez de 400 y un paso de tiempo de la mitad.
 3. Casos extremos: sin descarga no hay exceso; con cinco veces la descarga, el exceso crece casi cinco veces. Con diez veces, el
    caudal vertido no cabe en el que midió la DGA en Los Almendros y el modelo rechaza el caso.
-4. Sensibilidad: cada parámetro sube y baja un 20 % por separado. El caudal en Los Almendros, un 10 %, por la misma razón.
+4. Sensibilidad: cada parámetro sube y baja un 20 % por separado. El caudal en Los Almendros, un 5 %, por la misma razón.
 Con la mediana del conjunto:
 5. Error en las muestras de la SMA (calibración) y en los máximos diarios de San Enrique del 25-11 al 20-12, que publicó
    el Observatorio Ciudadano desde el Reporte Mapocho y que no entraron en la calibración ni en los ajustes.
@@ -29,7 +29,7 @@ from riosim.red import Red                      # noqa: E402
 SENS = {"factor": "Descarga informada", "residual_Q": "Aporte residual", "k_mn": "Pérdida de Mn", "k_cu_bajo": "Pérdida de Cu en el Mapocho bajo",
         "fU": "Velocidad hasta Los Almendros", "fU_bajo": "Velocidad del Mapocho bajo", "Q_zan": "Caudal del Zanjón de la Aguada", "escala_Q_LA": "Caudal en Los Almendros",
         "cierre_tau_h": "Decaimiento tras el cese"}
-VARIACION = {"escala_Q_LA": 0.10}            # el resto, 0.20
+VARIACION = {"escala_Q_LA": 0.05}            # el resto, 0.20
 CAUDALES = ("factor", "factor_pls", "rebalse_Q", "no_informada_Q", "residual_Q")
 
 

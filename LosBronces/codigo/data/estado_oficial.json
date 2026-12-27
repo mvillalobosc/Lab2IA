@@ -42,6 +42,14 @@
    "medio": "Meganoticias",
    "url": "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
    "nota": "La ministra informó que Salud instruyó a Obras Públicas abrir todas las bocatomas que estaban cerradas. La nota es de las 21:18 y no cita valores de metales. El Reporte Mapocho del Gobierno también informa que se abren todas (leído el 25-12 a las 21:30). El modelo no usó esta información para ajustar sus parámetros."
+  },
+  "abiertas": {
+   "fecha": "2026-12-26",
+   "n": 19,
+   "quien": "Daniel Mas, ministro de Minería",
+   "medio": "BioBioChile",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/emergencia-por-los-bronces-ministro-mas-confirma-que-se-levanta-prohibicion-de-venta-de-lechugas.shtml",
+   "nota": "El ministro confirmó la apertura de las 19 bocatomas. El Reporte Mapocho del 26-12 informa que se abren todas."
   }
  },
  "fuentes": [
@@ -69,7 +77,48 @@
    "nombre": "Meganoticias · 25/12",
    "url": "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
    "aporta": "Orden de abrir todas las bocatomas de riego"
+  },
+  {
+   "nombre": "Reporte Mapocho · 26/12",
+   "url": "https://www.gob.cl/reportemapocho/",
+   "aporta": "0,601 mg/L en San Enrique sin hora, sin derrames al estero el 24 y el 25, piscinas, deshielo y bombas"
+  },
+  {
+   "nombre": "El Mostrador · 26/12",
+   "url": "https://www.elmostrador.cl/noticias/pais/2026/12/26/ministro-mas-llega-a-tranque-perez-caldera-y-militares-instalaran-puesto-de-mando-en-los-bronces/",
+   "aporta": "Tranque Pérez Caldera al 87 % y primera prueba de extracción"
+  },
+  {
+   "nombre": "BioBioChile · 26/12",
+   "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/26/emergencia-por-los-bronces-ministro-mas-confirma-que-se-levanta-prohibicion-de-venta-de-lechugas.shtml",
+   "aporta": "19 bocatomas abiertas y fin de la prohibición de vender lechugas"
   }
  ],
- "punto_modelo": "C-ARR"
+ "punto_modelo": "C-ARR",
+ "vigente": {
+  "fecha": "2026-12-26",
+  "leida": "20:43",
+  "mn_mg_L": 0.601,
+  "linea_captacion_mg_L": 0.6,
+  "url": "https://www.gob.cl/reportemapocho/",
+  "sin_descarga": [
+   "2026-12-24",
+   "2026-12-25"
+  ],
+  "perez_caldera_pct": 87,
+  "piscinas_pct": {
+   "2": 39,
+   "3": 95.5,
+   "promedio": 67,
+   "Copihue": 19
+  },
+  "deshielo_m3_h": 4262,
+  "bombas_romana": {
+   "total": 8,
+   "disponibles": 5,
+   "operando": 2,
+   "caudal_L_s": 200
+  },
+  "nota": "Dato del 26 de diciembre en el Reporte Mapocho, sin hora. Repite el valor que la página publicó el 25-12 a las 19:00, así que se cuenta como una sola lectura. El modelo no usó esta información para ajustar sus parámetros."
+ }
 }

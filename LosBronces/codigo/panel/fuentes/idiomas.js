@@ -2480,7 +2480,7 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "Amostras do ajuste"
  ],
  "Mediana previa (mg/L)": [
-  "Pre-middle (mg/L)",
+  "Pre-spill median (mg/L)",
   "Mediana prévia (mg/L)"
  ],
  "Días para reducir el exceso a la mitad": [
@@ -2488,12 +2488,12 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "Dias para reduzir o excesso para metade"
  ],
  "Descenso rápido (días)": [
-  "Rapid descent (days)",
-  "Descenso rápido (dias)"
+  "Fast decline (days)",
+  "Queda rápida (dias)"
  ],
  "Descenso lento (días)": [
-  "Slow descent (days)",
-  "Descenso lento (dias)"
+  "Slow decline (days)",
+  "Queda lenta (dias)"
  ],
  "Valor p": [
   "P value",
@@ -2913,7 +2913,7 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "The model code is available under the GPL-3.0 license in",
   "O código do modelo está disponível sob a licença GPL-3.0 em"
  ],
- ". El mapa se actualizó con la versión 2cd3b0b del modelo de transporte. Los datos y el simulador están en": [". The map was updated with version 2cd3b0b of the transport model. Data and simulator are in", ". O mapa foi atualizado com a versão 2cd3b0b do modelo de transporte. Os dados e o simulador estão em"],
+ ". El mapa se actualizó con la versión 2cd3b0b del modelo de transporte. Los datos y el simulador están en": [". The map was updated with version 2cd3b0b of the transport model. Data and simulator are in", ". O mapa foi atualizado com a versão 2cd3b0b do modelo de transporte. Os dados e o simulador estão aqui:"],
  ". El mapa se actualizó con la versión 2cd3b0b8 del modelo de transporte. Los datos y el simulador están en": [
   ". The map was updated with version 2cd3b0b8 of the transport model. Data and simulator are in",
   ". O mapa foi atualizado com a versão 2cd3b0b8 do modelo de transporte. Os dados e o simulador estão em"
@@ -7526,6 +7526,30 @@ Object.assign(dic,{
   "Dec 22, simulated (mg/L)",
   "22 dez., simulado (mg/L)"
  ],
+ "Al cese (mg/L)": [
+  "At the stop (mg/L)",
+  "No término (mg/L)"
+ ],
+ "Al cese, 20 dic. (mg/L)": [
+  "At the stop, Dec 20 (mg/L)",
+  "No término, 20 dez. (mg/L)"
+ ],
+ "Última muestra (mg/L)": [
+  "Last sample (mg/L)",
+  "Última amostra (mg/L)"
+ ],
+ "Última muestra, 23 dic. (mg/L)": [
+  "Last sample, Dec 23 (mg/L)",
+  "Última amostra, 23 dez. (mg/L)"
+ ],
+ "Simulado (mg/L)": [
+  "Simulated (mg/L)",
+  "Simulado (mg/L)"
+ ],
+ "Simulado, 25 dic. (mg/L)": [
+  "Simulated, Dec 25 (mg/L)",
+  "Simulado, 25 dez. (mg/L)"
+ ],
  "Descargar las 1.296 simulaciones ↓": [
   "Download the 1.296 simulations ↓",
   "Baixar as 1.296 simulações ↓"
@@ -8063,9 +8087,9 @@ Object.assign(dic,{
 "For each distance, the travel time is used to look up the concentration the river had when it reached the sea. What the river would carry without the spill, between 0,170 and 0,191 mg/L, is subtracted. The mean modeled flow at Llolleo (59,2 m³/s) spreads that excess through a layer of constant depth.",
 "Para cada distância calcula-se quanto tempo a água leva para percorrê-la e consulta-se a concentração que o rio tinha ao sair para o mar. Subtrai-se o que o rio traria sem o derramamento, entre 0,170 e 0,191 mg/L. Usa-se a vazão média do modelo em Llolleo (59,2 m³/s) e distribui-se esse excesso numa camada de água de profundidade constante."
 ],
-"En Llolleo se multiplica el caudal del Maipo en m³/s por el exceso de manganeso en mg/L y la duración en segundos. C₀ es la concentración que tendría el río a esa misma hora sin el derrame. No es constante: sube cuando baja el caudal limpio del río Molina, que pasó de 13 a 3,6 m³/s. Si el río no retuviera nada, llegarían 538 toneladas. Hasta el 24 de diciembre a las 21:00, la estimación fluvial es de 30 toneladas adicionales, con una banda de 6,5 a 214,5 toneladas.": [
-"At Llolleo, the Maipo flow in m³/s is multiplied by the manganese excess in mg/L and the duration in seconds. C₀ is the concentration the river would have at that same hour without the spill. It is not constant: it rises when the clean flow of the Molina River drops, from 13 to 3,6 m³/s. If the river retained nothing, 538 tonnes would arrive. Up to 24 December at 21:00, the river estimate is 30 additional tonnes, with a band of 6,5 to 214,5 tonnes.",
-"Em Llolleo multiplica-se a vazão do Maipo em m³/s pelo excesso de manganês em mg/L e pela duração em segundos. C₀ é a concentração que o rio teria nessa mesma hora sem o derramamento. Não é constante: sobe quando diminui a vazão limpa do rio Molina, que passou de 13 a 3,6 m³/s. Se o rio não retivesse nada, chegariam 538 toneladas. Até 24 de dezembro às 21:00, a estimativa fluvial é de 30 toneladas adicionais, com uma faixa de 6,5 a 214,5 toneladas."
+"En Llolleo se multiplica el caudal del Maipo en m³/s por el exceso de manganeso en mg/L y la duración en segundos. C₀ es la concentración que tendría el río a esa misma hora sin el derrame. No es constante: sube cuando baja el caudal limpio del río Molina, que pasó de 11,9 m³/s (entre 10,5 y 13,4) a 2,1 m³/s (entre 1,2 y 3,7). Si el río no retuviera nada, llegarían 538 toneladas. Hasta el 24 de diciembre a las 21:00, la estimación fluvial es de 30 toneladas adicionales, con una banda de 6,5 a 214,5 toneladas.": [
+"At Llolleo, the Maipo flow in m³/s is multiplied by the manganese excess in mg/L and the duration in seconds. C₀ is the concentration the river would have at that same hour without the spill. It is not constant: it rises when the clean flow of the Molina River drops, from 11,9 m³/s (between 10,5 and 13,4) to 2,1 m³/s (between 1,2 and 3,7). If the river retained nothing, 538 tonnes would arrive. Up to 24 December at 21:00, the river estimate is 30 additional tonnes, with a band of 6,5 to 214,5 tonnes.",
+"Em Llolleo multiplica-se a vazão do Maipo em m³/s pelo excesso de manganês em mg/L e pela duração em segundos. C₀ é a concentração que o rio teria nessa mesma hora sem o derramamento. Não é constante: sobe quando diminui a vazão limpa do rio Molina, que passou de 11,9 m³/s (entre 10,5 e 13,4) a 2,1 m³/s (entre 1,2 e 3,7). Se o rio não retivesse nada, chegariam 538 toneladas. Até 24 de dezembro às 21:00, a estimativa fluvial é de 30 toneladas adicionais, com uma faixa de 6,5 a 214,5 toneladas."
 ],
 "La comparación a 1, 2, 5 y 10 km usa una corriente u de 0,15 m/s y profundidad h de 5 m. Las alternativas son 0,05 m/s con 2 m y 0,30 m/s con 10 m. El caudal de referencia es 59,2 m³/s, el promedio del evento en Llolleo. La dispersión lateral σᵧ crece con el viaje en segundos. La distancia x se mide en metros siguiendo la corriente, cuya dirección local se desconoce.": [
 "The comparison at 1, 2, 5 and 10 km uses a current u of 0,15 m/s and a depth h of 5 m. The alternatives are 0,05 m/s with 2 m and 0,30 m/s with 10 m. The reference flow Qm is 59,2 m³/s, the event mean at Llolleo. Lateral dispersion σᵧ grows with travel time in seconds. Distance x is measured in metres along the current, whose local direction is unknown.",
@@ -8088,6 +8112,8 @@ Object.assign(dic,{"El Gobierno informó la apertura de la bocatoma de Mallarauc
 // #85: rango probable de cobre y sulfato
 Object.assign(dic,{"Cada hora, el modelo estima la concentración de cobre total en 13 puntos del río. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.": ["Every hour, the model estimates the total copper concentration at 13 points along the river. For the stretches in between, it uses the travel time and the values at both ends.", "A cada hora, o modelo estima a concentração de cobre total em 13 pontos do rio. Nos trechos intermediários, usa o tempo de viagem e os valores das duas extremidades."], "Cada hora, el modelo estima la concentración de sulfato en 13 puntos del río. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.": ["Every hour, the model estimates the sulfate concentration at 13 points along the river. For the stretches in between, it uses the travel time and the values at both ends.", "A cada hora, o modelo estima a concentração de sulfato em 13 pontos do rio. Nos trechos intermediários, usa o tempo de viagem e os valores das duas extremidades."], "La cifra principal es la mediana de las 100 simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 141 de las 153 mediciones de cobre caen dentro.": ["The main figure is the median of the 100 simulations in the calibrated ensemble. The likely range adds the model error to the spread of those simulations: 141 of the 153 copper measurements fall inside.", "O número principal é a mediana das 100 simulações do conjunto calibrado. A faixa provável soma o erro do modelo à dispersão dessas simulações: 141 das 153 medições de cobre ficam dentro."], "La cifra principal es la mediana de las 100 simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 141 de las 153 mediciones de sulfato caen dentro.": ["The main figure is the median of the 100 simulations in the calibrated ensemble. The likely range adds the model error to the spread of those simulations: 141 of the 153 sulfate measurements fall inside.", "O número principal é a mediana das 100 simulações do conjunto calibrado. A faixa provável soma o erro do modelo à dispersão dessas simulações: 141 das 153 medições de sulfato ficam dentro."], "Aguas abajo de Junta Molina, el rango del cobre no incluye la incertidumbre de cuánto cobre pierde el río: los datos admiten de casi nada a 0,06 por hora, y el modelo usa una pérdida cercana a la menor.": ["Downstream of Junta Molina, the copper range does not include the uncertainty in how much copper the river loses: the data allow from almost none to 0,06 per hour, and the model uses a loss close to the lowest.", "A jusante de Junta Molina, a faixa do cobre não inclui a incerteza sobre quanto cobre o rio perde: os dados admitem de quase nada a 0,06 por hora, e o modelo usa uma perda próxima da menor."], "Rango probable, con el error del modelo: de 0,12 a 1,5 mg/L.": ["Likely range, including model error: 0,12 to 1,5 mg/L.", "Faixa provável, com o erro do modelo: de 0,12 a 1,5 mg/L."]});
 Object.assign(dic,{"Caudales y descarga": ["Flows and discharge", "Vazões e descarga"], "Evento 24-11 → 25-12 (simulado)": ["Event 24 Nov → 25 Dec (simulated)", "Evento 24/11 → 25/12 (simulado)"], "Agua «neutralizada» (27-11 a 07-12)": ["“Neutralized” water (27 Nov to 7 Dec)", "Água “neutralizada” (27/11 a 07/12)"], "Máximo de la descarga (después del 02-12)": ["Peak discharge (after 2 Dec)", "Pico da descarga (após 02/12)"], "PLS sin neutralizar (19-12)": ["Untreated PLS (19 Dec)", "PLS sem neutralização (19/12)"]});
+// 2026.12.26.1: simulación hasta el 26 y estado oficial
+Object.assign(dic,{"El Reporte Mapocho informó 0,601 mg/L de manganeso en la captación San Enrique, sin indicar la hora, y ningún derrame al estero el 24 ni el 25. El Gobierno confirmó que las 19 bocatomas de riego están abiertas. También levantó la prohibición de vender lechugas, salvo en un predio de María Pinto. El tranque Pérez Caldera estaba al 87 % de su capacidad y se probó la extracción de la solución ácida. El Segundo Tribunal Ambiental autorizó mantener la paralización de la faena hasta el 15 de enero de 2027. En El Monte, vecinos reportaron un pez y una culebra muertos en el Mapocho.": ["The Government report gave 0.601 mg/L of manganese at the San Enrique intake, without the hour, and no spill into the stream on the 24th or the 25th. The Government confirmed that the 19 irrigation intakes are open. It also lifted the ban on selling lettuce, except for one property in María Pinto. The Pérez Caldera tailings dam was at 87% of its capacity and the extraction of the acid solution was tested. The Second Environmental Court authorized keeping the mine shut down until January 15, 2027. In El Monte, residents reported a dead fish and a dead snake in the Mapocho.", "O relatório do Governo informou 0,601 mg/L de manganês na captação San Enrique, sem indicar a hora, e nenhum derramamento no riacho nos dias 24 e 25. O Governo confirmou que as 19 tomadas de água de irrigação estão abertas. Também suspendeu a proibição de vender alfaces, exceto em uma propriedade de María Pinto. A barragem Pérez Caldera estava com 87 % da sua capacidade e foi testada a extração da solução ácida. O Segundo Tribunal Ambiental autorizou manter a paralisação da mina até 15 de janeiro de 2027. Em El Monte, moradores relataram um peixe e uma cobra mortos no Mapocho."], "El Mostrador · 26 dic": ["El Mostrador · Dec 26", "El Mostrador · 26 dez"], "Evento 24-11 → 26-12 (simulado)": ["Event 24 Nov → 26 Dec (simulated)", "Evento 24/11 → 26/12 (simulado)"], "Máximos diarios de la captación San Enrique hasta el 24 de diciembre y lecturas puntuales de la SISS desde el 23. Se distinguen las dos series.": ["Daily peaks at the San Enrique intake up to December 24 and spot SISS readings from the 23rd. The two series are kept apart.", "Máximos diários da captação San Enrique até 24 de dezembro e leituras pontuais da SISS desde o dia 23. As duas séries são distinguidas."], "Lectura del 25 de diciembre a las 19:00 y dato del 26, sin hora y con el mismo valor. No entran al modelo: se comparan con su cálculo.": ["Reading of December 25 at 19:00 and figure for the 26th, without the hour and with the same value. They do not enter the model: they are compared with its result.", "Leitura de 25 de dezembro às 19:00 e dado do dia 26, sem hora e com o mesmo valor. Não entram no modelo: são comparados com seu cálculo."], "BirdLife International, según el Atlas de la Red de Observadores de Aves": ["BirdLife International, according to the Red de Observadores de Aves atlas", "BirdLife International, segundo o atlas da Red de Observadores de Aves"], "Ministerio del Medio Ambiente, estudio de especies exóticas invasoras": ["Ministry of the Environment, study of invasive alien species", "Ministério do Meio Ambiente, estudo de espécies exóticas invasoras"]});
 let start='es';try{start=localStorage.getItem('mapocho.lang')||start}catch{}
 set(new URLSearchParams(location.search).get('lang')||start);
 })();

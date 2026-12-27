@@ -1,19 +1,19 @@
 {
  "huella": "d0926b887a8e",
- "horas": 744,
+ "horas": 777,
  "representativo": {
-  "mn_t": 80.6,
-  "cu_t": 136.3
+  "mn_t": 80.8,
+  "cu_t": 136.4
  },
  "balance": {
   "mn": {
-   "vertido_t": 350.0,
-   "al_mar_sin_perdida_t": 342.0,
-   "pct": 97.7
+   "vertido_t": 350.4,
+   "al_mar_sin_perdida_t": 342.6,
+   "pct": 97.8
   },
   "cu": {
-   "vertido_t": 261.5,
-   "al_mar_sin_perdida_t": 255.3,
+   "vertido_t": 261.6,
+   "al_mar_sin_perdida_t": 255.6,
    "pct": 97.7
   }
  },
@@ -27,7 +27,7 @@
    "nombre": "Descarga informada",
    "variacion_pct": 20,
    "mn_menos": -12.5,
-   "mn_mas": 12.6,
+   "mn_mas": 12.5,
    "cu_menos": -8.2,
    "cu_mas": 8.2
   },
@@ -35,8 +35,8 @@
    "parametro": "residual_Q",
    "nombre": "Aporte residual",
    "variacion_pct": 20,
-   "mn_menos": -1.9,
-   "mn_mas": 1.9,
+   "mn_menos": -2.0,
+   "mn_mas": 2.0,
    "cu_menos": -0.8,
    "cu_mas": 0.8
   },
@@ -73,7 +73,7 @@
    "variacion_pct": 20,
    "mn_menos": -2.2,
    "mn_mas": 1.6,
-   "cu_menos": -2.2,
+   "cu_menos": -2.1,
    "cu_mas": 1.5
   },
   {
@@ -88,17 +88,17 @@
   {
    "parametro": "escala_Q_LA",
    "nombre": "Caudal en Los Almendros",
-   "variacion_pct": 10,
-   "mn_menos": -0.7,
-   "mn_mas": 0.7,
-   "cu_menos": -0.3,
-   "cu_mas": 0.2
+   "variacion_pct": 5,
+   "mn_menos": -0.3,
+   "mn_mas": 0.3,
+   "cu_menos": -0.1,
+   "cu_mas": 0.1
   },
   {
    "parametro": "cierre_tau_h",
    "nombre": "Decaimiento tras el cese",
    "variacion_pct": 20,
-   "mn_menos": -0.2,
+   "mn_menos": -0.3,
    "mn_mas": 0.2,
    "cu_menos": -0.1,
    "cu_mas": 0.1
@@ -211,7 +211,7 @@
    {
     "fecha": "2026-12-24",
     "medido": 0.938,
-    "modelo": 1.25
+    "modelo": 1.32
    },
    {
     "fecha": "2026-12-23",
@@ -352,6 +352,11 @@
     "fecha": "2026-11-25",
     "medido": 1.8,
     "modelo": 19.5
+   },
+   {
+    "fecha": "2026-12-22",
+    "medido": 1.6,
+    "modelo": 2.3
    }
   ],
   "hasta_el_cese": {

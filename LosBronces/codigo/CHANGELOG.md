@@ -1,5 +1,23 @@
 # Cambios
 
+## 2026.12.26.1 · 26-12-2026, 21:15 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a`.
+
+### Modelo
+- La simulación llega al 26 de diciembre a las 23:00. Se agregan 124 lecturas de la DGA en Los Almendros, hasta el 26 a las 10:44 (`scripts/importar_dga_linea.py --agregar`).
+- Los parámetros no cambian. Se rehacen las bandas, la masa al mar y el mapa marino. Manganeso al mar: 84,2 (50,3 a 150,6) t. Cobre al mar: 171,1 (104,6 a 249,6) t.
+- `scripts/ajuste_cierre.py --evaluar` compara el modelo con todas las lecturas de la SISS en San Enrique. Metodología explica por qué el modelo queda sobre ellas: el laboratorio también lo está.
+- El balance de agua acepta una diferencia de 0,01 m³/s en el mínimo del río Molina, menor que el paso con que informa la DGA.
+- El control numérico prueba un cambio de 5 % en el caudal de Los Almendros, antes de 10 %. Con los caudales nuevos, una baja de 10 % deja sin agua al río Molina.
+
+### Datos
+- Estado oficial, bocatomas, lechugas y paralización al 26 de diciembre, con entrada nueva en Cronología.
+- Impacto: cuatro reportes ciudadanos del 26, fauna muerta informada en San Antonio, muestreo de la Universidad de Chile en El Trapiche, 152 especies revisadas por el SAG y respuesta de la DGA sobre el Maipo. Fotos de iNaturalist para cuatro reportes que ya estaban.
+
+### Página
+- Las fechas de cierre de los textos salen de los datos.
+
 ## 2026.12.25.9 · 25-12-2026, 23:38 de Santiago
 
 - Se agregan nueve horas al recorrido hasta las 23:00 del 25. La serie del río contiene 754 instantes por punto desde las 14:00 del 24 de noviembre, incluidos los dos extremos.

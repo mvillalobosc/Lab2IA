@@ -1350,13 +1350,16 @@ function stageReadout(){
   // Mostrar solo las lecturas que ya existían a la hora seleccionada. No modifican la proyección.
   const O=D.estado_oficial,A=O.bocatomas.apertura_total;
   const r=[O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
-  msg=tr('Los colores muestran la proyección del modelo con datos hasta el día anterior.','The map colors show the model projection based on data through the previous day.','As cores mostram a projeção do modelo com dados até o dia anterior.');
+  const C=window.LBcifras.cifra,V=O.vigente;
+  msg=tr(`Los colores muestran el cálculo del modelo, con caudales de la DGA hasta el ${C('dga_ult_dia')} de diciembre a las ${C('dga_ult_hora')}.`,`The map colors show the model result, with DGA flows up to December ${C('dga_ult_dia')} at ${C('dga_ult_hora')}.`,`As cores mostram o cálculo do modelo, com vazões da DGA até ${C('dga_ult_dia')} de dezembro às ${C('dga_ult_hora')}.`);
   if(r){
    const v=fmtLocal(r.mn_mg_L);
-   lectura=tr(`San Enrique · Mn medido a las ${r.hora} · ${v} mg/L · Mapa proyectado`,`San Enrique · Mn measured at ${r.hora} · ${v} mg/L · Projected map`,`San Enrique · Mn medido às ${r.hora} · ${v} mg/L · Mapa projetado`);
+   const d=+r.fecha.slice(8,10);
+   lectura=tr(`San Enrique · Mn medido el ${d} a las ${r.hora} · ${v} mg/L · Mapa calculado`,`San Enrique · Mn measured on Dec ${d} at ${r.hora} · ${v} mg/L · Modeled map`,`San Enrique · Mn medido no dia ${d} às ${r.hora} · ${v} mg/L · Mapa calculado`);
    const m=fmtLocal(D.pluma.find(x=>x.t===r.fecha+'T'+r.hora)[O.punto_modelo]);
-   msg+=' '+tr(`A las ${r.hora} el modelo estimó ${m} mg/L en San Enrique. La lectura oficial se muestra solo para comparar.`,`At ${r.hora} the model estimated ${m} mg/L at San Enrique. The official reading is shown for comparison only.`,`Às ${r.hora} o modelo estimou ${m} mg/L em San Enrique. A leitura oficial aparece apenas para comparação.`);
+   msg+=' '+tr(`El ${d} a las ${r.hora} el modelo estimó ${m} mg/L en San Enrique. Queda sobre la lectura oficial porque sigue a las muestras de laboratorio, que en ese punto también la superan.`,`On Dec ${d} at ${r.hora} the model estimated ${m} mg/L at San Enrique. It is above the official reading because it follows the laboratory samples, which also exceed it at that site.`,`No dia ${d} às ${r.hora} o modelo estimou ${m} mg/L em San Enrique. Fica acima da leitura oficial porque segue as amostras de laboratório, que nesse ponto também a superam.`);
   }
+  if(date>=V.fecha+'T00:00')msg+=' '+tr(`El Reporte Mapocho mantuvo ${fmtLocal(V.mn_mg_L)} mg/L como dato del ${+V.fecha.slice(8,10)} de diciembre, sin indicar la hora.`,`The Government report kept ${fmtLocal(V.mn_mg_L)} mg/L as the figure for December ${+V.fecha.slice(8,10)}, without giving the hour.`,`O relatório do Governo manteve ${fmtLocal(V.mn_mg_L)} mg/L como dado de ${+V.fecha.slice(8,10)} de dezembro, sem indicar a hora.`);
   if(date>=A.fecha+'T'+A.leida)msg+=' '+tr('El Gobierno ordenó abrir todas las bocatomas de riego.','The Government ordered all irrigation intakes to be opened.','O Governo ordenou abrir todas as tomadas de irrigação.');
  }else if(date>='2026-12-23T11:00'){
   msg=tr('Trampa de Piedra · 23 dic, 11:00–18:18. La empresa informó 1 L/s. Los canales se muestran con toma abierta. Para los pozos se simula un cierre desde el 19 dic.','Trampa de Piedra · Dec 23, 11:00–18:18. The operator reported 1 L/s. Canals assume open intakes. Wells assume a closure from Dec 19.','Trampa de Piedra · 23 dez, 11h–18h18. A empresa informou 1 L/s. Os canais supõem captação aberta. Os poços simulam fechamento desde 19 dez.');
