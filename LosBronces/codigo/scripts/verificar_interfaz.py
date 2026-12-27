@@ -40,6 +40,10 @@ FILTRO = """() => { const q = s => document.querySelector('#registros ' + s);
 TOCA = "s => [...document.querySelectorAll('#registros ' + s.split(', ').join(', #registros '))][0].dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}))"
 
 
+OTROS = """pos => { OtrosDerrames.hora(pos); const n = {};
+  document.querySelectorAll('.od-pozo > *').forEach(e => { const c = getComputedStyle(e).fill; n[c] = (n[c] || 0) + 1; }); return n; }"""
+
+
 def masa(texto):
     """Toneladas que llegaron al mar según los indicadores del simulador."""
     m = re.search(r"([\d.,]+) (t|kg)\b", texto)
@@ -48,7 +52,7 @@ def masa(texto):
 
 with sync_playwright() as pw:
     nav = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"), args=["--no-sandbox"])
-    n = 0
+    n = otros = 0
     for ancho in (360, 390, 768, 1024, 1440, 1920):
         for lang in ("es", "en", "pt"):
             ctx = nav.new_context(viewport=dict(width=ancho, height=900), offline=True)
@@ -65,6 +69,32 @@ with sync_playwright() as pw:
                 assert p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"desborde en {s}, {ancho}px, {lang}"
                 assert "{{" not in p.evaluate("document.body.innerText"), f"cifra sin reemplazar en {s}"
                 n += 1
+            assert not fallas, (ancho, lang, fallas[:5])
+            # Otros derrames de 2026: los doce casos, el reloj, los controles y la vuelta a Los Bronces.
+            p.evaluate(IR, "mapa-rio")
+            p.click('#od-modos [data-m="1"]')
+            p.wait_for_timeout(200)
+            for i in range(p.locator(".od-casos button").count()):
+                p.evaluate("i => document.querySelectorAll('.od-casos button')[i].click()", i)
+                p.wait_for_timeout(60)
+                texto = p.inner_text("#od")
+                assert not re.search(r"NaN|undefined|Infinity|\\{\\{", texto), (ancho, lang, i, texto[:300])
+                assert p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"desborde en otros derrames {i}, {ancho}px, {lang}"
+                otros += 1
+            p.evaluate("OtrosDerrames.elegir('mauro')")
+            verdes = p.evaluate(OTROS, 0)
+            assert verdes == {"rgb(74, 198, 158)": 3}, ("los pozos parten en verde", verdes)
+            assert "rgb(255, 202, 40)" in p.evaluate(OTROS, 650), "a los diez días debe haber un pozo en amarillo"
+            antes = p.inner_text(".od-con")
+            p.select_option("#od-q", "bajo")
+            p.evaluate("() => { const v = document.querySelector('#od-v'); v.value = 200; v.dispatchEvent(new Event('input')); }")
+            p.wait_for_timeout(200)
+            assert p.inner_text(".od-con") != antes, "mover el volumen o el caudal no cambia el cálculo"
+            p.click("#od-play")
+            p.wait_for_timeout(300)
+            assert p.evaluate("OtrosDerrames.estado().pos") > 0
+            p.click('#od-modos [data-m="0"]')
+            assert p.is_visible("#cuenca") and not p.is_visible("#od"), "no vuelve a Los Bronces"
             assert not fallas, (ancho, lang, fallas[:5])
             if lang == "es" and ancho in (390, 1440):
                 # Los pozos parten todos en verde y cambian de color con el reloj del mapa.
@@ -126,4 +156,4 @@ with sync_playwright() as pw:
                 assert not fallas, (ancho, fallas[:5])
             ctx.close()
     nav.close()
-    print(f"{n} vistas revisadas (9 secciones, 6 anchos, 3 idiomas) sin errores, sin conexiones externas y sin desbordes.")
+    print(f"{n} vistas revisadas (9 secciones, 6 anchos, 3 idiomas) y {otros} de otros derrames (12 casos) sin errores, sin conexiones externas y sin desbordes.")

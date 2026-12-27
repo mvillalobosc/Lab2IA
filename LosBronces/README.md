@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.26.1. La simulación llega hasta el 26 de diciembre de 2026 a las 23:00. Usa los caudales de la DGA hasta las 10:44 de ese día y las muestras del río hasta el 24. Las lecturas oficiales posteriores se muestran aparte para comparar.
+Esta aplicación muestra el derrame de Los Bronces en el río Mapocho desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.26.2. La simulación de Los Bronces llega hasta el 26 de diciembre de 2026 a las 23:00. Usa los caudales de la DGA hasta las 10:44 de ese día y las muestras del río hasta el 24. Las lecturas oficiales posteriores se muestran aparte para comparar. La portada simula además otros doce derrames mineros de 2026 en Chile.
 
 Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. La simulación del río y la deriva en el mar vienen del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez, con los ajustes que describe [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) hizo el análisis oceanográfico previo.
 
@@ -16,7 +16,7 @@ Se abre con doble clic en `index.html`. Ese archivo trae integrados los mapas, l
 
 | Pestaña | Contenido |
 | --- | --- |
-| Resumen | El mapa de los 216,72 km entre Los Bronces y Llolleo, con los canales de riego, los pozos y el mar, una línea de tiempo y la lectura del punto elegido. |
+| Resumen | El mapa de los 216,72 km entre Los Bronces y Llolleo, con los canales de riego, los pozos y el mar, una línea de tiempo y la lectura del punto elegido. El botón «Otros derrames de 2026» abre doce casos más: en nueve, la aplicación simula el río, los canales de riego y los pozos, y en tres volcamientos de camiones calcula el ácido derramado. |
 | Simulador | El cálculo de qué habría pasado en el río con una descarga distinta, y un simulador para otros ríos de Chile. |
 | Mediciones | Las muestras publicadas por la SMA, las lecturas de la DGA en Los Almendros y los resultados de otras instituciones. |
 | Canales | El directorio de los canales de riego, el estado de las bocatomas y la simulación del tiempo que tarda el agua en recorrer cada canal. |
@@ -37,6 +37,8 @@ Se abre con doble clic en `index.html`. Ese archivo trae integrados los mapas, l
 - El límite de 0,20 mg/L es la referencia de manganeso para agua de riego de la NCh 1333. Los otros cortes de la escala son ayudas visuales y no son categorías oficiales de riesgo.
 - La muerte de un animal no se atribuye al derrame mientras un organismo competente no la confirme.
 - Las simulaciones del océano no se han validado con muestras tomadas en el mar.
+- En los otros derrames de 2026, el volumen está publicado en tres de los doce casos. En los otros nueve, la aplicación usa un supuesto, lo marca en la ficha y permite cambiarlo. El caudal sale de las series mensuales de la DGA, así que no es el del día del derrame. En Planta Delta no hay estación, y el caudal también es un supuesto.
+- El derrame de Punitaqui no está confirmado, y Codelco niega que el material de El Teniente haya llegado al río. La simulación de esos dos casos muestra qué habría pasado si hubiera llegado.
 
 El detalle de los cálculos y los supuestos está en [`codigo/panel/LEEME.txt`](codigo/panel/LEEME.txt) y en la pestaña Metodología.
 
@@ -75,12 +77,13 @@ El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos
 - Los trazados de los canales son de la Comisión Nacional de Riego y de la Asociación de Canalistas de Mallarauco.
 - Los registros de especies vienen de los estudios citados en `codigo/panel/biodiversidad/referencias.csv`.
 - Los reportes ciudadanos son del Observatorio Ciudadano Río Mapocho y se citan con su folio.
+- Los otros derrames de 2026 usan la geoquímica de relaves de SERNAGEOMIN, los informes de la SMA, los caudales de la DGA compilados por el CR2, los canales de la Comisión Nacional de Riego y los pozos de la DGA y la DOH. Cada caso enlaza a su noticia o informe.
 - La letra DM Sans usa la licencia SIL OFL, incluida en `codigo/panel/fuentes/assets/OFL.txt`. Los gráficos usan D3, © Mike Bostock.
 - El logo es del DIINF USACH.
 
 ## English
 
-This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.26.1. The simulation ends on 26 December 2026 at 23:00. It uses the DGA flows up to 10:44 on that day and the river samples up to the 24th. Later official readings are shown separately for comparison.
+This application shows the Los Bronces spill in the Mapocho River, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulphate and pH changed in each stretch of the river and at what time. This folder holds version 2026.12.26.2. The Los Bronces simulation ends on 26 December 2026 at 23:00. It uses the DGA flows up to 10:44 on that day and the river samples up to the 24th. Later official readings are shown separately for comparison. The front page also simulates twelve other mining spills reported in Chile in 2026.
 
 The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The river simulation and the ocean drift come from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez, with the adjustments described in [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) (in Spanish). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) made the earlier oceanographic analysis.
 
@@ -92,7 +95,7 @@ Double-click `index.html`. That file contains the maps, charts, tables and font,
 
 | Tab | Contents |
 | --- | --- |
-| Overview | The map of the 216.72 km between Los Bronces and Llolleo, with the irrigation canals, the wells and the sea, a timeline and the reading at the selected point. |
+| Overview | The map of the 216.72 km between Los Bronces and Llolleo, with the irrigation canals, the wells and the sea, a timeline and the reading at the selected point. The “Other 2026 spills” button opens twelve more cases: in nine, the application simulates the river, the irrigation canals and the wells, and in three truck accidents it calculates the acid spilled. |
 | Simulator | The calculation of what would have happened in the river with a different discharge, and a simulator for other rivers in Chile. |
 | Measurements | The samples published by the environmental regulator (SMA), the readings of the water authority (DGA) at Los Almendros and the results of other institutions. |
 | Canals | The directory of irrigation canals, the status of the intakes and the simulation of how long the water takes to travel along each canal. |
@@ -113,6 +116,8 @@ Double-click `index.html`. That file contains the maps, charts, tables and font,
 - The 0.20 mg/L limit is the manganese reference for irrigation water in the Chilean standard NCh 1333. The other breaks of the scale are visual aids and not official risk categories.
 - The death of an animal is not attributed to the spill until a competent authority confirms it.
 - The ocean simulations have not been validated with samples taken at sea.
+- For the other 2026 spills, the volume was published in three of the twelve cases. In the other nine, the application uses an assumption, marks it on the card and lets the user change it. The flow comes from the DGA monthly series, so it is not the flow on the day of the spill. Planta Delta has no gauging station, and its flow is also an assumption.
+- The Punitaqui spill is not confirmed, and Codelco denies that the material from El Teniente reached the river. The simulation of these two cases shows what would have happened if it had.
 
 The details of the calculations and assumptions are in [`codigo/panel/LEEME.txt`](codigo/panel/LEEME.txt) (in Spanish) and in the Methods tab.
 
@@ -151,5 +156,6 @@ The code uses the GPL 3.0 licence, included in [`LICENSE`](LICENSE). Third-party
 - The canal layouts come from the National Irrigation Commission and the Asociación de Canalistas de Mallarauco.
 - The species records come from the studies cited in `codigo/panel/biodiversidad/referencias.csv`.
 - The citizen reports belong to the Observatorio Ciudadano Río Mapocho and are cited with their folio number.
+- The other 2026 spills use the tailings geochemistry from SERNAGEOMIN, the SMA reports, the DGA flows compiled by CR2, the canals of the National Irrigation Commission and the wells of the DGA and the DOH. Each case links to its news report or official document.
 - The DM Sans font uses the SIL OFL licence, included in `codigo/panel/fuentes/assets/OFL.txt`. The charts use D3, © Mike Bostock.
 - The logo belongs to DIINF USACH.

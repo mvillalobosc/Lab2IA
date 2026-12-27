@@ -1,7 +1,7 @@
 <!doctype html><html lang="es-CL"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="version" content="2026.12.26.1"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.26.1</title>
+<meta name="version" content="2026.12.26.2"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.26.2</title>
 <meta name="author" content="Miguel Cárcamo Vásquez y Manuel Villalobos Cid">
 <meta name="description" content="Mapa, mediciones y simulación de la calidad del agua del río Mapocho tras el derrame de Los Bronces. Departamento de Ingeniería Informática, Universidad de Santiago de Chile.">
 <meta property="og:title" content="Derrame de Los Bronces en el río Mapocho">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="estilo-base.css">
 <link rel="stylesheet" href="interfaz.css">
 <link rel="stylesheet" href="ecologia.css">
-<link rel="stylesheet" href="observaciones.css"><link rel="stylesheet" href="pozos.css"><link rel="stylesheet" href="chile.css"><link rel="stylesheet" href="portada.css"><link rel="stylesheet" href="lectura.css"></head><body><div id="dash-root"><svg class="lb-icons" aria-hidden="true"><defs>
+<link rel="stylesheet" href="observaciones.css"><link rel="stylesheet" href="pozos.css"><link rel="stylesheet" href="chile.css"><link rel="stylesheet" href="portada.css"><link rel="stylesheet" href="otros.css"><link rel="stylesheet" href="lectura.css"></head><body><div id="dash-root"><svg class="lb-icons" aria-hidden="true"><defs>
 <symbol id="ic-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0C6.5 10 9 7.2 12 3z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
 <symbol id="ic-tanque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 12.5c2 0 2 1.6 4 1.6s2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 4-1.6"/></symbol>
 <symbol id="ic-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></symbol>
@@ -46,7 +46,7 @@
       <div class="menu-grupo" role="group" aria-label="Canales y riego"><em>Canales y riego</em><button data-csv="directorio_canales">Directorio de canales y ramales <span>CSV</span></button><button data-csv="red_riego">Bocatomas del recorrido <span>CSV</span></button><button data-csv="red_mn">Mn en el río por captación <span>CSV</span></button><button data-csv="escenario_canal">Simulación del canal <span>CSV</span></button><button data-csv="viajes_riego">Escenario de riego <span>CSV</span></button><button data-csv="canal_trazado">Canal de las Mercedes <span>CSV</span></button><button data-csv="agricultura">Superficie agrícola <span>CSV</span></button></div>
       <div class="menu-grupo" role="group" aria-label="Desembocadura y mar"><em>Desembocadura y mar</em><button data-csv="desembocadura">Desembocadura del Maipo <span>CSV</span></button><button data-csv="balance_litoral">Balance horario del océano <span>CSV</span></button><button data-csv="escenario_mar">Mezcla a velocidad constante <span>CSV</span></button><button data-csv="oceano">Escenarios de mezcla <span>CSV</span></button></div>
       <div class="menu-grupo" role="group" aria-label="Archivo completo"><em>Archivo completo</em><button data-csv="todo">Todos los datos <span>JSON</span></button></div>
-      <p class="menu-cita"><b>Cómo citar</b> <span translate="no">Cárcamo Vásquez, M. y Villalobos Cid, M. (2026). Derrame de Los Bronces en el río Mapocho, versión 2026.12.26.1. DIINF, Universidad de Santiago de Chile.</span> El código tiene licencia GPL 3.0. Cada dato conserva la licencia de su fuente.</p>
+      <p class="menu-cita"><b>Cómo citar</b> <span translate="no">Cárcamo Vásquez, M. y Villalobos Cid, M. (2026). Derrame de Los Bronces en el río Mapocho, versión 2026.12.26.2. DIINF, Universidad de Santiago de Chile.</span> El código tiene licencia GPL 3.0. Cada dato conserva la licencia de su fuente.</p>
     </div>
   </div>
   <button id="opennav" aria-controls="principal" aria-label="Abrir secciones" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#ic-menu"/></svg></button>
@@ -56,12 +56,13 @@
   <div id="cargando" role="status">Cargando los datos y el mapa…</div>
   <div id="explore" class="explore">
      <div class="vista-resumen">
-   <div class="headrow"><h1>Derrame de Los Bronces en el río Mapocho</h1><div class="firma"><span class="firma-autores"><span>Autores</span> <strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong></span></div></div><div class="periodo-vista">
+   <div class="headrow"><h1>Derrame de Los Bronces en el río Mapocho</h1><h1 id="od-titulo" translate="no" hidden></h1><div class="firma"><span class="firma-autores"><span>Autores</span> <strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong></span></div></div><div id="od-modos" translate="no" role="group" aria-label="Qué derrames mostrar"></div><div class="periodo-vista">
   <div><h2 id="titulo-parametro">Manganeso estimado</h2><span id="sentido">Elige una zona y una hora para explorar la simulación.</span></div>
   <div class="seleccion-tiempo"><label for="par-vista">Parámetro</label><select id="par-vista" aria-label="Parámetro que muestra el mapa"><option value="mn">Manganeso total</option><option value="cu">Cobre total</option><option value="ph">pH</option><option value="so4">Sulfato</option></select><label for="dia-vista">Fecha y hora</label><select id="dia-vista" aria-label="Día de la simulación"></select><select id="hora-vista" aria-label="Hora de la simulación"></select><button id="volver-final" title="Volver a la última hora simulada">Última hora</button><button id="ir-ph" type="button" hidden>Última medición de pH</button><time id="mp-time" hidden></time></div>
  </div>
  
  </div>
+<div id="od" translate="no" hidden></div>
 <div id="ux-tools" translate="no">
  <div class="gw-bar" id="gw-main"></div>
  <div class="ux-route"><select id="ux-area" aria-label="Zona del mapa"></select><button type="button" id="ux-more" aria-expanded="false" aria-controls="obs24 ux-points"><span></span><svg class="ico" aria-hidden="true"><use href="#ic-chevron"/></svg></button></div>
@@ -918,7 +919,7 @@
 </main>
 <footer class="lb-foot"><button class="backhome" data-go="mapa-rio">↑ Volver al resumen</button>
 <div class="creditos-principales"><div class="firma-pie"><svg class="ico" aria-hidden="true"><use href="#ic-libro"/></svg><div><span>Autores</span><strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong><p>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p><p class="correos-pie" translate="no"><a href="mailto:miguel.carcamo@usach.cl">miguel.carcamo@usach.cl</a> · <a href="mailto:manuel.villalobos@usach.cl">manuel.villalobos@usach.cl</a></p></div></div></div>
-<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.26.1</span></strong> <time translate="no" datetime="2026-12-26T21:15:00-03:00">26/12/2026 · 21:15 · Santiago (UTC−3)</time></div></footer>
+<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.26.2</span></strong> <time translate="no" datetime="2026-12-26T22:45:00-03:00">26/12/2026 · 22:45 · Santiago (UTC−3)</time></div></footer>
 </div>
 <script src="d3.min.js"></script>
 <script src="escala.js"></script>
@@ -952,7 +953,7 @@
 <script src="inventario.js"></script>
 <script src="actualizacion.js"></script>
 <script src="metodo.js"></script>
-<script src="registros.js"></script><script src="ecologia.js"></script><script src="validacion.js"></script><script src="terceros.js"></script><script src="vecinos.js"></script><script src="chile-datos.js"></script><script src="salidas.js"></script><script src="desembocadura.js"></script><script src="chile.js"></script><script src="portada.js"></script>
+<script src="registros.js"></script><script src="ecologia.js"></script><script src="validacion.js"></script><script src="terceros.js"></script><script src="vecinos.js"></script><script src="chile-datos.js"></script><script src="salidas.js"></script><script src="desembocadura.js"></script><script src="chile.js"></script><script src="otros.js"></script><script src="portada.js"></script>
 
 </div>
 </body>

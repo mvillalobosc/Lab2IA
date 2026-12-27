@@ -1,5 +1,20 @@
 # Cambios
 
+## 2026.12.26.2 · 26-12-2026, 22:45 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a`. El modelo y los datos de Los Bronces no cambian respecto de la 2026.12.26.1.
+
+### Portada
+- Botón «Otros derrames de 2026» junto al título, con doce casos de enero a diciembre fuera de Los Bronces. Punitaqui va como «sin confirmar» y El Teniente como «la empresa lo niega».
+- En nueve casos se simulan el río, los canales de la CNR, los pozos de la DGA y los sistemas de agua potable rural. Se pueden cambiar la sustancia, el volumen y el caudal, y descargar el resultado en CSV.
+- En los tres volcamientos de camiones se calcula el ácido, la caliza para neutralizarlo y el suelo que moja.
+- Cada dato de entrada dice si está publicado o es un supuesto, con el motivo y el rango.
+
+### Datos y código
+- `data/otros_2026/`: casos con su fuente, composición de los relaves, caudales mensuales, recorridos, canales, pozos y el derrame de Andina de 2019 que sirve de prueba.
+- `panel/analisis/otros_derrames.py` prepara las entradas y `panel/fuentes/otros.js` hace el cálculo, con las mismas ecuaciones de `chile.js` para el río y de `acuifero.js` y `recarga.js` para los pozos.
+- `tests/test_otros_derrames.py`: fuentes, supuestos, conservación de la masa en los 27 escenarios y comparación con lo medido en 2019.
+
 ## 2026.12.26.1 · 26-12-2026, 21:15 de Santiago
 
 Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a`.

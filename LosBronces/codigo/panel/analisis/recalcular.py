@@ -241,6 +241,18 @@ for nombre,url,n,periodo,descripcion,tipo in [
  ('HydroRIVERS v1 · HydroSHEDS','https://www.hydrosheds.org/products/hydrorivers',None,'Versión 1','Red de drenaje que sigue el simulador de Chile hasta el mar o una cuenca cerrada.','Simulador nacional'),
  ('Natural Earth · Países vecinos','https://www.naturalearthdata.com/',3,'Versión 4.1','Contorno de Argentina, Bolivia y Perú en el mapa nacional.','Simulador nacional')]:
  db['fuentes'].append(dict(fuente=nombre,url=url,aporta=descripcion,periodo=periodo,registros=n,consultado='2026-12-25',tipo=tipo))
+# Otros derrames mineros de 2026 en Chile (data/otros_2026/): la vista de la portada que los simula.
+from otros_derrames import cargar as otros_derrames
+db['otros_2026']=otros_derrames()
+_ot=lambda f:json.loads((Path(__file__).resolve().parents[2]/'data/otros_2026'/f).read_text(encoding='utf-8'))
+for nombre,url,n,periodo,descripcion in [
+ ('Prensa, SMA y Ministerio del Medio Ambiente · otros derrames','https://portal.sma.gob.cl/index.php/contingencia-en-minera-las-cenizas-sma-abrio-investigacion-y-coordina-fiscalizaciones-en-el-lugar/',len(_ot('casos.json')),'30/01–08/12 de 2026','Doce derrames mineros fuera de Los Bronces. Cada caso enlaza a su fuente en la portada.'),
+ ('SERNAGEOMIN · Geoquímica de depósitos de relaves','https://www.sernageomin.cl/catastro-relaves.html',_n('otros_2026/geoquimica_sernageomin.csv'),'Catastro 2026','Composición de los relaves de seis faenas. Con ella se estima lo que llevaba cada derrame.'),
+ ('CR2 y DGA · Caudales medios mensuales','https://www.cr2.cl/datos-de-caudales/',_n('otros_2026/caudales_dga_cr2.csv'),'1914–2017','Caudal del mes de cada derrame en siete estaciones de la DGA.'),
+ ('SMA · División Andina de Codelco','https://snifa.sma.gob.cl/General/Descargar/1104205618',1,'2018–2019','Composición del relave y de su agua, y mediciones del derrame del 23 de enero de 2019. Con ellas se prueba el cálculo.'),
+ ('CNR · Canales de otras cuencas','https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Recursos_hidricos_glaciares/MapServer/3',sum(map(len,_ot('canales_cnr.json').values())),'Capa publicada por la SMA','Canales que nacen en los ríos de los otros derrames.'),
+ ('DGA y DOH · Pozos y agua potable rural','https://mapas2.mop.gob.cl/',sum(map(len,_ot('pozos.json').values())),'Consultado el 26/12 de 2026','Pozos de la red de la DGA y sistemas de agua potable rural a menos de 3 km de esos ríos.')]:
+ db['fuentes'].append(dict(fuente=nombre,url=url,aporta=descripcion,periodo=periodo,registros=n,consultado='2026-12-26',tipo='Otros derrames de 2026'))
 from descarga_reconstruida import cargar as reconstruida   # sección 04: la descarga estimada desde el río (#45)
 reconstruida(db)
 # Cifras que cita el texto: se calculan aquí, después de todas las tablas (panel/analisis/cifras_texto.py).

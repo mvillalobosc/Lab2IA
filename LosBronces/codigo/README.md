@@ -1,4 +1,4 @@
-**Versión 2026.12.26.1 · 26 de diciembre de 2026 a las 21:15 de Chile.**
+**Versión 2026.12.26.2 · 26 de diciembre de 2026 a las 22:45 de Chile.**
 
 Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 26-12 a las 10:44 y simulación hasta el 26-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
@@ -89,6 +89,7 @@ uv run --group dev pytest                                     # tests
 | `data/evidencia_ambiental.csv`, `data/especies_estado.csv` | Registros publicados de animales, plantas y sectores, con fecha, lugar, enlace y nivel de evidencia, y estado de conservación de cada especie nombrada |
 | `data/estado_oficial.json`, `data/bocatomas_estado.csv` | Lecturas oficiales del 25 y el 26-12, que solo se muestran como prueba, y estado publicado de las bocatomas |
 | `data/acuifero/`, `data/caudales_rios_atlas2016.csv` | Parámetros hidrogeológicos de los escenarios de pozos y caudales medios del simulador nacional, con su referencia |
+| `data/otros_2026/` | Otros doce derrames mineros de 2026 en Chile: `casos.json` (fecha, lugar, volumen y fuente, con los supuestos marcados), química de los relaves (SERNAGEOMIN), caudales mensuales de la DGA (CR2), recorridos (HydroRIVERS y OpenStreetMap), canales de la CNR, pozos de la DGA y agua potable rural de la DOH, y el derrame de Andina de 2019 que se usa como prueba. `fuentes.json` dice de dónde salió cada archivo |
 | `data/pozos/pozos_medidos.json` | Pozo de Cuncumén, medido el 20-12, con sus valores, la norma y sus antecedentes. No entra al modelo |
 | `data/mar/` | Deriva en el mar con OpenDrift y masa horaria que entrega el río (`scripts/mar/`) |
 | `data/osm/` | Relaciones OSM del Mapocho y el Maipo (© colaboradores de OpenStreetMap, ODbL) y el trazado unido con su distancia |
@@ -120,6 +121,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | `panel/` | Panel de Manuel Villalobos Cid, incorporado con su acuerdo: `panel/fuentes/` (plantilla, estilos y JavaScript), `panel/analisis/` (los cálculos que preparan sus tablas) y `panel/generar.py`, que incrusta todo en un solo `index.html`. Lee nuestro `web/datos.json` y nuestro `data/` a través de enlaces simbólicos, de modo que sus insumos y los nuestros son los mismos archivos |
 | `panel/fuentes/simulador.js` | La pestaña «Simulador»: corre `web/riosim.js` en el navegador y dibuja sobre el relieve del panel. `scripts/panel_datos.py` le prepara la red y los episodios (277 KB de los 1.567 de `datos.json`) |
 | `scripts/contraste/` | Verificaciones del modelo contra datos que no entraron en la calibración: `terceros_abajo.py` (canal Las Mercedes, que ajusta el Mapocho bajo, y Maipo bajo, que no se usó), `canales_dga.py` (doce canales y el Mapocho después de Las Hualtatas que midió la DGA, y canal Lo Aguirre), `verificacion_numerica.py` (balance, convergencia, extremos y sensibilidad), `aguas_abajo.py` (las cinco mediciones bajo la junta con el Molina, que entran en la calibración desde E4), `duelo.py` (las 138 de geociencias-sig), el trazador de sulfato y el resto |
+| `panel/analisis/otros_derrames.py`, `panel/fuentes/otros.js` | Los otros derrames de 2026: preparan las entradas de cada caso y simulan el río, los canales y los pozos en el navegador |
 | `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
 
 ## Supuestos principales
@@ -214,6 +216,7 @@ Los datos de `data/` conservan las condiciones de su fuente y se citan como tale
 - `panel/analisis/data/observaciones24.json`: cada registro conserva las condiciones de su fuente
   (Observatorio Ciudadano, Alerta Sanitaria, municipios, SMA, DGA) y cita su enlace.
 - `data/osm/`: © colaboradores de OpenStreetMap, bajo la [ODbL](https://www.openstreetmap.org/copyright).
+- `data/otros_2026/`: datos públicos de SERNAGEOMIN, SMA, DGA, DOH y CNR, caudales compilados por el CR2 y trazados de esteros de OpenStreetMap (ODbL). Cada caso cita su fuente.
 
 ## Integración continua
 

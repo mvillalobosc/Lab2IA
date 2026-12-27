@@ -1,3 +1,45 @@
+# Otros derrames mineros de 2026 · 2026.12.26.2
+
+La portada suma doce derrames mineros de 2026 fuera de Los Bronces. El modelo y los datos de Los Bronces son los de la 2026.12.26.1, que se describe más abajo.
+
+## De dónde sale cada cosa
+
+| Entrada | Fuente | Qué falta |
+|---|---|---|
+| Fecha, lugar y material | Prensa, SMA, Ministerio del Medio Ambiente y empresas, con enlace en cada ficha | Punitaqui no está confirmado. Codelco niega el caso de El Teniente |
+| Volumen | Publicado en tres casos: camión de la Ruta B-12 (3,5 m³), Andina de noviembre (1 a 5 m³) y Andina de diciembre (40 m³) | En los otros nueve es un supuesto que se puede mover |
+| Duración | Publicada solo en Andina de diciembre (30 minutos) | Supuesto en los demás. En El Mauro sale del caudal de los drenes que anotó la SMA en 2013 |
+| Composición | Muestras de SERNAGEOMIN en cada depósito e informe de la SMA sobre Andina | No hay análisis público de lo que se derramó en ningún caso |
+| Caudal | Series mensuales de la DGA compiladas por el CR2, solo el mes del derrame | Es el caudal habitual, no el de ese día. La quebrada Talhuén no tiene estación |
+| Canales y pozos | CNR, DGA y DOH | Canales con toma a menos de 1,6 km del recorrido y pozos a menos de 3 km |
+
+## Prueba con un derrame medido
+
+El 23 de enero de 2019 se rompió un relaveducto de Andina y cayeron 1.705 m³ de relave al río Blanco en unas 2 horas. A 1,5 km, la conductividad pasó de unos 186 a 334 µS/cm, un alza de 148. La SMA estimó una dilución de 20 a 30 veces. Con esa dilución, la mezcla que usa la simulación da un alza de 111 a 167 µS/cm. La dilución que explica el alza medida es de 22,5 veces.
+
+## Límites
+
+- El río avanza a 0,8 m/s, los canales a 0,5 m/s y el agua subterránea a 4 m por día. Los dos primeros son supuestos. El tercero se midió en Santiago, no en estas cuencas.
+- Todo el material sigue en el agua. En la realidad parte del relave decanta, así que los valores del río son un tope.
+- Los pozos usan el caso de precaución del mapa principal, sin retención del metal en el suelo salvo para el cobre.
+- Los valores son aumentos sobre lo que el río ya traía.
+
+## Pruebas de esta versión
+
+| Prueba | Resultado |
+|---|---|
+| Pruebas automáticas del repositorio | 174 sin fallos |
+| Pantallas | 162 vistas de las nueve secciones y 216 de los otros derrames, en seis anchos y tres idiomas. Sin errores, sin conexiones externas y sin desbordes |
+| Descargas | 26 de 26 |
+| Colores de los pozos en el mapa principal | 6 de 6 |
+| Accesibilidad (axe, WCAG 2.2 AA) | Nueve secciones y seis casos, a 1440 y 360 px, sin faltas |
+| Cifra principal de los nueve casos con río | Se recalculó aparte en Python desde los mismos datos. La mayor diferencia es de 1,6 %, en Las Cenizas, porque ese cálculo usa el punto más cercano del trazado |
+| Enlaces de los doce casos | Se abrieron los 18 y se comparó cada ficha con su fuente |
+
+La búsqueda de derrames se hizo en prensa y en los sitios de la SMA y del Ministerio del Medio Ambiente. Pueden faltar casos que nadie publicó o que no aparecieron en esas búsquedas.
+
+---
+
 # Simulación hasta el 26 de diciembre · 2026.12.26.1
 
 El mapa y el simulador del evento cubren desde el 24 de noviembre a las 14:00 hasta el 26 de diciembre a las 23:00, hora de Santiago. Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a` (26-12, 13:43). Se conservan las 100 combinaciones de parámetros de la 2026.12.25.9. Se volvieron a calcular las bandas, la masa al mar y el mapa marino con `python scripts/calibrar.py --rehacer-bandas`, que es la etapa P6 de `docs/agents/calibration-pipeline.md`.
