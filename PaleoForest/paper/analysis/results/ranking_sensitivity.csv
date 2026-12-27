@@ -1,0 +1,37 @@
+dataset,policy,candidates,top_methods,top_k,hypervolume,all_winners_match_reference
+Arackar,original,72,FANNY,3,12.530533717175041,true
+Arackar,exclude_dbscan,71,FANNY,3,12.701774244718942,true
+Arackar,restrict_realized_k,61,MST-kNN,2,11.647065780000002,false
+Arackar,both,60,MST-kNN,2,11.9531482,false
+Arackar_native,original,72,FANNY,3,10.9115513611146,true
+Arackar_native,exclude_dbscan,71,FANNY,3,11.468247844904592,true
+Arackar_native,restrict_realized_k,60,FANNY,3,9.168068738504676,true
+Arackar_native,both,60,FANNY,3,9.168068738504676,true
+Burkesuchus,original,72,PAM K-Means FANNY CLARA,2,11.413942559999999,true
+Burkesuchus,exclude_dbscan,71,PAM K-Means FANNY CLARA,2,8.6856,true
+Burkesuchus,restrict_realized_k,61,PAM K-Means FANNY CLARA,2,11.407085279999999,true
+Burkesuchus,both,60,PAM K-Means FANNY CLARA,2,8.6856,true
+Chilesaurus_8,original,32,PAM K-Means FANNY CLARA SOM MST-kNN,2,12.68102164,true
+Chilesaurus_8,exclude_dbscan,31,PAM K-Means FANNY CLARA SOM MST-kNN,2,16,true
+Chilesaurus_8,restrict_realized_k,27,PAM K-Means FANNY CLARA SOM MST-kNN,2,16,true
+Chilesaurus_8,both,27,PAM K-Means FANNY CLARA SOM MST-kNN,2,16,true
+Chilesaurus_16,original,72,PAM K-Means FANNY CLARA SOM,2,12.8,true
+Chilesaurus_16,exclude_dbscan,71,PAM K-Means FANNY CLARA SOM,2,12.8,true
+Chilesaurus_16,restrict_realized_k,69,PAM K-Means FANNY CLARA SOM,2,12.8,true
+Chilesaurus_16,both,68,PAM K-Means FANNY CLARA SOM,2,10.6664,true
+Chilesaurus_100,original,72,PAM FANNY,3,15.44533632,true
+Chilesaurus_100,exclude_dbscan,71,PAM FANNY,3,15.44533632,true
+Chilesaurus_100,restrict_realized_k,61,PAM FANNY,3,14.55094384,true
+Chilesaurus_100,both,60,PAM FANNY,3,14.55094384,true
+Gonkoken,original,22,PAM FANNY CLARA,2,7.4686132800000005,true
+Gonkoken,exclude_dbscan,21,PAM FANNY CLARA,2,10.36880744,true
+Gonkoken,restrict_realized_k,19,PAM FANNY CLARA,2,7.7452,true
+Gonkoken,both,19,PAM FANNY CLARA,2,7.7452,true
+Stegouros_R,original,72,PAM K-Means FANNY CLARA,2,16,true
+Stegouros_R,exclude_dbscan,71,PAM K-Means FANNY CLARA,2,16,true
+Stegouros_R,restrict_realized_k,62,PAM K-Means FANNY CLARA,2,16,true
+Stegouros_R,both,61,PAM K-Means FANNY CLARA,2,16,true
+Stegouros_F,original,72,K-Means,2,8.692804769349998,true
+Stegouros_F,exclude_dbscan,71,PAM,13,9.0218259432,false
+Stegouros_F,restrict_realized_k,61,K-Means,2,8.579809790578,true
+Stegouros_F,both,60,K-Means,2,7.9952,true

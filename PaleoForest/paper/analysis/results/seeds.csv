@@ -1,0 +1,10 @@
+dataset,seed,steps,trees,capped,shared_with_original,strict,majority,mean_RF_unrounded,medoid_full_RF_in_seed_file
+Gonkoken,1,1335,6,False,6,72,74,0.022522522522522525,3
+Gonkoken,2,1335,6,False,6,72,74,0.022522522522522525,5
+Gonkoken,3,1335,6,False,6,72,74,0.022522522522522525,5
+Stegouros_R,1,1268,100,True,100,47,70,0.14762626262626263,30
+Stegouros_R,2,1268,100,True,0,47,71,0.1210578002244669,1
+Stegouros_R,3,1268,100,True,0,46,68,0.13074635241301907,86
+Stegouros_F,17,698,100,True,100,25,64,0.06919031585698251,1
+Stegouros_F,18,698,100,True,0,28,64,0.06967772967772967,1
+Stegouros_F,19,698,100,True,0,28,64,0.06915824915824915,1

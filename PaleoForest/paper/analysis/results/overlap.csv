@@ -1,0 +1,10 @@
+dataset,seed1,seed2,same_trees,shared_strict,shared_majority,strict_all_runs,half_RF_medoid,denominator,RF_medoid
+Gonkoken,1,2,6,72,74,72,0,74,0.0
+Gonkoken,1,3,6,72,74,72,0,74,0.0
+Gonkoken,2,3,6,72,74,72,0,74,0.0
+Stegouros_R,1,2,0,46,59,46,16,72,0.2222222222222222
+Stegouros_R,1,3,0,46,64,46,7,72,0.09722222222222222
+Stegouros_R,2,3,0,46,57,46,16,72,0.2222222222222222
+Stegouros_F,17,18,0,17,31,17,33,63,0.5238095238095238
+Stegouros_F,17,19,0,19,29,17,35,63,0.5555555555555556
+Stegouros_F,18,19,0,20,36,17,28,63,0.4444444444444444
