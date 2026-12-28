@@ -1,0 +1,134 @@
+# Arratia, Schultze, Gouiric-Cavalli y Quezada-Romegialli (2021). Apéndice 1. ISBN 978-3-89937-269-4.
+# https://www.researchgate.net/publication/355820022_The_intriguing_Atacamichthys_fish_from_the_Middle_Jurassic_of_Chile_-_an_amiiform_or_a_teleosteomorph
+# Resumen en español de los caracteres y estados. El número de la primera columna comienza en 1.
+# El apéndice 1 salta del 125 al 127. Para el 126, el texto sobre el nodo A asocia el estado 1 al simpléctico presente. El comentario del carácter 74 y la matriz confirman su ausencia en los tres grupos externos con estado 0.
+1	binary	Huesos del techo craneal: (0) separados; (1) forman una placa en ejemplares grandes
+2	multistate	Postparietales: (0) independientes; (1) unidos entre sí; (2) unidos entre sí y a otros huesos en ejemplares grandes; (3) fusionados con el dermopterótico
+3	multistate	Ancho postorbitario en relación con el orbitario: (0) sin ensanchamiento claro; (1) ligeramente mayor; (2) cuatro veces mayor o más
+4	binary	Cociente entre longitud preorbitaria del hocico y longitud postorbitaria de la cabeza: (0) menor que 1,2; (1) 1,5 o más
+5	binary	Contacto de las puntas anteriores de los parietales con el rostral: (0) ausente; (1) presente
+6	binary	Margen anterolateral del parietal: (0) liso; (1) con prolongación en forma de lengua
+7	multistate	Rostral independiente: (0) redondeado o rectangular, sin prolongaciones laterales claras; (1) romboidal con prolongaciones laterales desarrolladas; (2) ausente
+8	multistate	Dentición del rostral independiente: (0) sin dientes; (1) con dientes; (2) hueso ausente
+9	binary	Rostrodermetmoides compuesto de gran tamaño: (0) ausente; (1) presente
+10	binary	Dientes del rostrodermetmoides: (0) de tamaño uniforme; (1) gran colmillo y dientes menores
+11	binary	Laterodermetmoides: (0) ausentes o sin dientes; (1) dentados
+12	binary	Premaxilares: (0) unidos en la línea media; (1) desplazados por laterodermetmoides dentados que se unen en la línea media
+13	binary	Componente dérmico pequeño del autoesfenótico: (0) ausente; (1) presente
+14	binary	Basiesfenoides en el neurocráneo: (0) presente; (1) ausente
+15	binary	Orbitoesfenoides: (0) grande, separa ambas órbitas por completo; (1) ausente o reducido
+16	binary	Supraoccipital: (0) ausente; (1) presente
+17	binary	Proceso occipital por fusión del intercalar y el autopterótico: (0) ausente; (1) presente
+18	binary	Prominencia temporal: (0) ausente; (1) presente
+19	binary	Desarrollo de la prominencia temporal: (0) escaso o nulo; (1) sobresale por encima y por delante de la región postparietal
+20	binary	Extremo anterior del extraescapular: (0) borde fino y liso; (1) con un pliegue óseo grande
+21	multistate	Borde posterior del extraescapular: (0) liso; (1) aserrado; (2) crenulado
+22	multistate	Sutura interparietal: (0) lisa; (1) aserrada o dentada; (2) ondulada en su porción media
+23	multistate	Relación entre nasales: (0) separados por el rostral; (1) unidos medialmente; (2) separados por parietales; (3) separados por el rostrodermetmoides
+24	binary	Gran foramen del nasal que delimita la narina posterior: (0) ausente; (1) presente
+25	binary	Margen lateral del nasal: (0) suturado total o parcialmente al antorbital; (1) sin sutura con el antorbital
+26	binary	Participación del nasal en el borde orbitario: (0) sí; (1) no
+27	multistate	Forma del nasal: (0) ancho y rectangular, de tamaño moderado; (1) estrecho y alargado; (2) muy pequeño y casi cuadrado
+28	binary	Vómer del adulto: (0) par; (1) impar
+29	multistate	Dentición del paraesfenoides: (0) ausente; (1) dientes pequeños; (2) dientes grandes
+30	binary	Canal aórtico osificado: (0) presente; (1) ausente
+31	binary	Canales para arterias occipitales en la base del occipital: (0) presentes; (1) ausentes
+32	multistate	Canal espiracular: (0) desarrollado; (1) muy reducido; (2) ausente
+33	binary	Miodomo anterior: (0) presente; (1) ausente
+34	multistate	Ubicación del foramen del nervio glosofaríngeo: (0) basiexoccipital; (1) proótico o sutura proótico-exoccipital; (2) exoccipital; (3) otra posición
+35	binary	Túbulos del canal supraorbitario: (0) simples; (1) ramificados
+36	multistate	Unión de los canales supraorbitario e infraorbitario: (0) ausente; (1) en el parietal; (2) en el dermoesfenótico
+37	binary	Surco de la línea media de fosetas: (0) no cruza el dermopterótico o pterótico; (1) lo cruza
+38	binary	Antorbital: (0) presente; (1) ausente
+39	binary	Canal tubular de la rama anterior del antorbital: (0) ausente; (1) presente
+40	binary	Región posterior del infraorbital 3: (0) no pasa bajo el suborbital; (1) pasa bajo el suborbital hasta el borde anterior del preopérculo
+41	multistate	Infraorbital 4: (0) pequeño y estrecho; (1) expandido y ancho; (2) fusionado a otro infraorbital
+42	binary	Borde posterior del infraorbital 4: (0) liso; (1) aserrado
+43	binary	Borde posterior del infraorbital 5: (0) liso; (1) aserrado
+44	binary	Cantidad de infraorbitales posterodorsales: (0) menos de seis; (1) más de seis
+45	multistate	Suborbitales sin contar los accesorios: (0) numerosos; (1) de uno a tres; (2) ninguno
+46	binary	Suborbitales accesorios detrás del dermoesfenótico, ventrolaterales al techo postorbitario: (0) ninguno; (1) uno o dos
+47	multistate	Cantidad de supraorbitales: (0) ninguno; (1) dos o más; (2) uno
+48	multistate	Anillo esclerótico: (0) tres o más huesos; (1) sin huesos escleróticos; (2) dos huesos que cierran el anillo; (3) dos huesos sin cierre completo
+49	binary	Orientación de dientes premaxilares: (0) casi perpendiculares al premaxilar; (1) oblicuos hacia atrás
+50	binary	Proceso ascendente del premaxilar: (0) ausente; (1) presente
+51	binary	Tubo rostral del premaxilar dirigido a la región etmoidal: (0) ausente; (1) presente
+52	binary	Movilidad del premaxilar: (0) fijo por suturas craneales; (1) móvil
+53	multistate	Extensión posterior del maxilar: (0) sobrepasa la órbita; (1) termina bajo la órbita; (2) termina antes de la órbita
+54	binary	Bordes dorsal y ventral del maxilar: (0) curvatura variable; (1) casi rectos
+55	multistate	Borde posterior del maxilar: (0) redondeado o recto; (1) escotado o cóncavo; (2) agudo y muy oblicuo; (3) irregular
+56	binary	Proceso supramaxilar en el borde dorsal del maxilar: (0) ausente; (1) presente
+57	multistate	Cantidad de supramaxilares: (0) ninguno; (1) uno; (2) dos
+58	binary	Posición del supramaxilar único o del más posterior: (0) dorsal al maxilar; (1) posterior o dorsoposterior al maxilar
+59	multistate	Articulación cuadrado-mandibular: (0) detrás de la órbita; (1) bajo su mitad posterior; (2) bajo su mitad anterior; (3) delante de la órbita
+60	multistate	Fusión del articular: (0) independiente; (1) con angular y retroarticular; (2) solo con angular; (3) solo con retroarticular
+61	binary	Proceso postarticular mandibular: (0) ausente o sin desarrollo marcado; (1) muy desarrollado
+62	binary	Escotadura en el borde oral del dentaloesplenial o dentario: (0) ausente; (1) presente
+63	binary	Huesos coronoides mandibulares: (0) presentes; (1) ausentes
+64	binary	Surangular mandibular: (0) presente; (1) ausente
+65	binary	Prearticular mandibular: (0) presente; (1) ausente
+66	binary	Separación de zonas dental y esplenial del dentario: (0) sin división; (1) cresta ósea lateral prominente
+67	binary	Predentario con dientes: (0) ausente; (1) presente
+68	binary	Longitud del predentario respecto al tubo premaxilar: (0) menor que la mitad; (1) casi igual
+69	binary	Ganoína del maxilar: (0) escasa o ausente; (1) abundante, en crestas longitudinales
+70	binary	Ganoína del supramaxilar: (0) escasa o ausente; (1) abundante, en crestas longitudinales o concéntricas
+71	multistate	Longitud del suspensorio y dirección del hiomandibular: (0) corto, anterodorsal; (1) corto, vertical; (2) alargado, posteroventral; (3) alargado, anteroventral
+72	binary	Proceso largo posterodorsal o posteroventral del cuadrado: (0) ausente; (1) presente
+73	multistate	Margen posterior o posteroventral del cuadrado: (0) sin engrosamiento especial; (1) engrosado, con pequeño proceso distal; (2) proceso muy osificado y parcialmente separado por una escotadura profunda
+74	binary	Articulación del simpléctico con la mandíbula: (0) presente; (1) ausente
+75	binary	Posición del simpléctico respecto al borde posterior del cuadrado: (0) posterior; (1) medial
+76	binary	Relación entre cuadrado y metapterigoides: (0) próximos y articulados; (1) distantes
+77	binary	Hipohiales articulados con el ceratohial anterior: (0) uno; (1) dos, dorsal y ventral
+78	binary	Urohial impar de origen tendinoso en el esternohioideo: (0) ausente; (1) presente
+79	binary	Extensión anterior o ventral del preopérculo: (0) no llega bajo la región anterior de la órbita; (1) alcanza esa región
+80	binary	Posición posterior del canal sensorial en un preopérculo de forma peculiar: (0) ausente; (1) presente
+81	binary	Margen posterior o posteroventral del preopérculo: (0) liso; (1) escotado
+82	binary	Preopérculo en forma de media luna: (0) ausente; (1) presente
+83	binary	Interopérculo: (0) ausente; (1) presente
+84	binary	Placa gular media en la cara ventral del cráneo: (0) presente; (1) ausente
+85	binary	Centros vertebrales opistocélicos, convexos por delante y cóncavos por detrás: (0) ausentes; (1) presentes
+86	binary	Constricción de la notocorda en la región caudal media: (0) nula o moderada; (1) intensa, centro en reloj de arena
+87	binary	Centros caudales medios del adulto: (0) diplospóndilos; (1) monospóndilos
+88	binary	Procesos epineurales en arcos neurales abdominales: (0) ausentes; (1) presentes
+89	binary	Huesos intermusculares epipleurales: (0) sin desarrollar; (1) desarrollados en la parte media del cuerpo
+90	binary	Proceso dorsal del postemporal para articular con el cráneo: (0) ausente; (1) presente
+91	multistate	Apéndices aserrados del cleitro: (0) ausentes; (1) elementos anterior y posterior en la rama ventral; (2) uno largo sobre toda la cara medial; (3) uno largo y estrecho en el borde medial
+92	binary	Clavícula de la cintura pectoral: (0) presente; (1) ausente
+93	binary	Radiales pectorales proximales: (0) más de cuatro; (1) cuatro
+94	binary	Propterigio pectoral: (0) libre; (1) fusionado al primer radio pectoral
+95	binary	Primer radio pectoral: (0) simple, sin fusión con fulcros; (1) compuesto, fusionado con fulcros basales
+96	binary	Proceso axilar pectoral: (0) ausente; (1) presente
+97	binary	Fulcros marginales del borde anterior de la aleta pectoral: (0) ausentes; (1) presentes
+98	binary	Forma de la aleta pectoral: (0) redondeada, acuminada o lanceolada; (1) en forma de guadaña
+99	binary	Fulcros marginales del borde anterior de la aleta pélvica: (0) ausentes; (1) presentes
+100	binary	Proceso axilar pélvico: (0) ausente; (1) presente
+101	binary	Procesos anteroventrales del primer pterigióforo dorsal: (0) ausentes o de tamaño similar; (1) tres o más, con el primero ensanchado
+102	binary	Fulcros marginales del borde anterior de la aleta dorsal: (0) ausentes; (1) presentes
+103	binary	Fulcros basales de la aleta dorsal: (0) ausentes o pocos y cortos; (1) numerosos y largos
+104	binary	Fulcros marginales del borde anterior de la aleta anal: (0) ausentes; (1) presentes
+105	binary	Arcos hemales de las vértebras preurales 3 y 2 del adulto: (0) independientes; (1) fusionados lateralmente con sus centros
+106	binary	Longitud de la espina neural del preural 2 respecto a la del preural 3: (0) igual; (1) menor
+107	binary	Arco del parhipural del adulto: (0) independiente; (1) fusionado lateralmente con su centro
+108	multistate	Centros urales del adulto: (0) más de dos; (1) generalmente dos; (2) ninguno
+109	multistate	Número de epurales: (0) cinco o más; (1) tres o cuatro; (2) uno o dos; (3) ninguno
+110	binary	Modificación de algunas o todas las espinas neurales preurales: (0) sin cambios; (1) agrandadas y expandidas lateralmente, similares a uroneurales
+111	binary	Arcos neurales urales: (0) sin cambios; (1) transformados en uroneurales
+112	binary	Hipurales: (0) independientes; (1) fusionados en una placa
+113	multistate	Articulación de los hipurales con radios caudales: (0) pocos radios por hipural; (1) un radio por hipural; (2) placa hipural con muchos radios
+114	binary	Fulcros basales del borde epaxial de la aleta caudal: (0) ausentes; (1) presentes
+115	binary	Radio rudimentario en el lóbulo epaxial caudal: (0) ausente; (1) presente
+116	binary	Fulcros accesorios en el borde hipaxial caudal: (0) ausentes; (1) intercalados irregularmente entre los marginales
+117	binary	Radios principales en los bordes epaxial e hipaxial caudales: (0) dos o tres, respectivamente; (1) solo el primero y el último, respectivamente
+118	multistate	Urodermales asociados a los primeros radios principales de la cola: (0) ninguno; (1) dos; (2) uno
+119	binary	Contorno posterior convexo y redondeado de la aleta caudal: (0) ausente; (1) presente
+120	multistate	Tipo de escamas: (0) ganoideas de tipo lepisosteoide; (1) elasmoideas de tipo amioide; (2) elasmoideas cicloides
+121	binary	Distancia entre órgano olfatorio y ojo: (0) corta; (1) amplia
+122	binary	Sacos nasales accesorios del órgano olfatorio: (0) ausentes; (1) presentes
+123	binary	Músculo craneotemporal: (0) ausente; (1) presente
+124	binary	Dos válvulas arteriales en el cono arterioso del corazón: (0) ausentes; (1) presentes
+125	binary	Músculos de la aorta ventral: (0) presentes; (1) ausentes
+126	binary	Hueso simpléctico: (0) ausente; (1) presente
+127	binary	Cuadradoyugal: (0) presente; (1) ausente
+128	binary	Correspondencia numérica entre la mayoría de los radios dorsales y sus pterigióforos: (0) ausente; (1) presente
+129	binary	Correspondencia numérica entre la mayoría de los radios anales y sus pterigióforos: (0) ausente; (1) presente
+130	binary	Campo medio de las escamas: (0) sin líneas transversales; (1) líneas transversales que cruzan los círculos de crecimiento

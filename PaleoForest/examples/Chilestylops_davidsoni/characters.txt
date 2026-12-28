@@ -1,0 +1,8 @@
+# Bradham et al. (2015), American Museum Novitates 3841, apéndice, p. 24. https://doi.org/10.1206/3841.1
+# Síntesis en español. La publicación usa el estado 2 en el carácter 6 sin definirlo.
+1	binary	Contorno de premolares superiores: (0) transversal, alargado de labial a lingual; (1) cuadrangular
+2	binary	Contorno de molares superiores: (0) transversal, alargado de labial a lingual; (1) cuadrangular
+3	multistate	Esmalte basal lingual del protocono en premolares: (0) liso; (1) rugosidad leve en alguna pieza; (2) rugosidad marcada en alguna pieza
+4	multistate	Esmalte basal lingual del protocono en molares: (0) liso; (1) rugosidad leve en alguna pieza; (2) rugosidad marcada en alguna pieza
+5	binary	Papilas en la cara lingual del ectolofo: (0) ausentes; (1) agrupación conspicua en al menos una pieza
+6	binary	Cíngulos de premolares y molares superiores: (0) tenues o ausentes; (1) bien desarrollados; (2) código presente en la matriz, sin definición en el apéndice

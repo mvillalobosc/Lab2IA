@@ -1,0 +1,34 @@
+# Flynn et al. (2005), tabla 4. https://doi.org/10.1016/j.jsames.2004.06.007
+# Síntesis en español. El estado 3 del carácter 9 se observa en la matriz publicada pero la tabla 4 no lo define. Se preservan los datos originales.
+1	multistate	Forma del rostro: (0) alargado y bajo; (1) alargado y alto; (2) corto, de aspecto roedor
+2	ordered	Elongación premaxilar: (0) ausente; (1) leve; (2) marcada
+3	multistate	Escotadura anterior de los premaxilares: (0) concavidad tenue; (1) ángulo obtuso; (2) ángulo agudo; (3) U alta y ancha
+4	ordered	Diastemas superiores e inferiores: (0) ausentes o incipientes; (1) divergentes hacia atrás y afuera; (2) paralelos o algo convergentes; (3) convexos y muy convergentes
+5	ordered	Apófisis postorbitaria: (0) corta; (1) larga y transversal; (2) larga, dirigida hacia atrás
+6	ordered	Fosa suborbitaria y foramen infraorbitario: (0) sin fosa y abertura diminuta; (1) fosa tenue y abertura pequeña; (2) fosa desarrollada y abertura grande
+7	ordered	Raíz del arco cigomático: (0) oblicua hacia atrás desde M1 o M2; (1) perpendicular a M1; (2) perpendicular a M1 y con margen bicóncavo
+8	ordered	Placa cigomática: (0) ausente o vestigial; (1) poco desarrollada; (2) muy desarrollada
+9	multistate	Escotadura pospalatina: (0) estrecha y profunda, alejada de M3; (1) ancha, alejada de M3; (2) profunda hasta M3; (3) código presente en la matriz, sin definición en la tabla 4
+10	binary	Escotadura occipital: (0) ausente; (1) presente
+11	binary	Apófisis paraoccipital: (0) corta; (1) larga
+12	ordered	Altura de las coronas: (0) mesodoncia; (1) protohipsodoncia; (2) euhipsodoncia
+13	ordered	Imbricación de molares superiores (distancia parastilo de M2–hipocono de M1 / ancho distal de M1): (0) menor que 1,25; (1) 1,25 a 1,50; (2) mayor que 1,50
+14	binary	Esmalte de I1: (0) continuo; (1) solo en la cara labial
+15	ordered	Implantación de I1: (0) oblicua, sin inclinación hacia delante; (1) oblicua y procumbente; (2) más transversal y procumbente
+16	multistate	Sección de I1: (0) oval; (1) subtriangular, extremo distal agudo y surco mesial; (2) ancha y redondeada, con un surco lingual; (3) ancha y aplanada labiolingualmente, con dos surcos linguales
+17	ordered	I2, I3, C, P1 e i3, c, p1: (0) desarrollados; (1) reducidos, a veces ausentes en adultos; (2) siempre ausentes
+18	ordered	Desarrollo de P2: (0) normal; (1) reducido; (2) ausente
+19	ordered	Contorno y pliegue de P4: (0) corto, subtriangular, con foseta central; (1) corto, subtriangular, sin foseta central; (2) bilobulado, pliegue lingual corto y tenue; (3) bilobulado, pliegue lingual marcado y abierto
+20	ordered	M1 y M2: (0) subtriangulares con foseta; (1) lóbulos anterior y posterior convergentes rodean un lóbulo medio que se pierde con el desgaste; (2) lóbulo medio persistente
+21	ordered	Lobulación de M3: (0) subtriangular con foseta; (1) tres lóbulos, el medio poco diferenciado; (2) lóbulo medio corto rodeado por los otros; (3) lóbulo medio corto, parcialmente rodeado
+22	ordered	Proporción i1/i2: (0) menor que 1,50; (1) 1,50 a 2,00; (2) 2,00 a 3,00; (3) mayor que 3,00
+23	multistate	Sección de i1: (0) casi cilíndrica; (1) redondeada, surco lingual tenue o ausente; (2) subtriangular, surco leve; (3) trapezoidal, surco lingual nítido; (4) elíptica, surco leve
+24	binary	Premolar p3: (0) desarrollado; (1) ausente
+25	binary	Fosetas de los molares inferiores: (0) presentes; (1) ausentes
+26	binary	Contorno de P3: (0) casi cuadrado; (1) subtriangular
+27	binary	Surcos labiales de los ectolofos premolares: (0) dos; (1) uno
+28	binary	Relación largo/ancho de P4: (0) menor que 1,50; (1) 1,50 o mayor
+29	ordered	Bordes anterior y posterior del lóbulo medio de M1: (0) convergen hacia la lengua; (1) casi paralelos; (2) divergen hacia la lengua
+30	binary	Exposición lingual del lóbulo medio de M1: (0) escasa o nula; (1) amplia
+31	multistate	Relación largo/ancho de m2: (0) 1,60 a 2,30; (1) mayor que 2,30; (2) menor que 1,60
+32	binary	Dos surcos linguales marcados en el talónido de m3: (0) ausentes; (1) presentes

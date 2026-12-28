@@ -1,0 +1,36 @@
+# de Muizon, McDonald, Salas y Urbina (2003). Apéndice 1. https://doi.org/10.1671/2361-13
+# Resumen en español de los caracteres y estados. El número de la primera columna comienza en 1.
+# En el carácter 21, se asigna el índice 1 a la segunda alternativa por su posición en la lista binaria y los códigos de la matriz. El texto consultado omite ese índice.
+1	multistate	Caniniforme: (0) más cerca del extremo anterior del maxilar; (1) más cerca de M1; (2) ausente
+2	multistate	Contorno de los molariformes: (0) oval transversal; (1) rectangular o cuadrado; (2) casi circular
+3	binary	Surcos longitudinales labial y lingual del molariforme: (0) ausentes; (1) presentes
+4	binary	Longitud premaxilar respecto a la serie alveolar de molariformes superiores: (0) menor; (1) mayor
+5	binary	Contorno ventral de los premaxilares: (0) triangular; (1) trapezoidal a rectangular
+6	multistate	Proceso anteromedial del maxilar: (0) corto; (1) largo; (2) ausente
+7	binary	Borde lateral de la abertura nasal: (0) ángulo marcado entre tramos casi vertical y horizontal; (1) pendiente anterior suave, ángulo muy abierto o ausente
+8	binary	Proceso anteromedial del nasal: (0) presente; (1) ausente
+9	binary	Fosa del buccinador: (0) superficial; (1) profunda
+10	binary	Abombamiento dorsal del cráneo: (0) sobre los parietales; (1) sobre los frontales
+11	binary	Continuidad de la cresta sagital con el margen dorsal del proceso cigomático: (0) presente; (1) ausente
+12	binary	Inserción craneal de la base del yugal: (0) sobre M2 aproximadamente; (1) sobre M3
+13	binary	Extremo ventral de la rama descendente del yugal: (0) puntiagudo; (1) redondeado
+14	binary	Procesos en los bordes anterior y posterior del foramen lagrimal: (0) ausentes; (1) presentes
+15	multistate	Neumatización del pterigoides: (0) sin seno; (1) excavación medial; (2) seno presente
+16	binary	Engrosamiento y expansión transversal del borde posterior del pterigoides: (0) ausentes; (1) presentes
+17	binary	Ectotimpánico: (0) estrecho; (1) ancho y expandido hacia medial
+18	binary	Fosa estilohial: (0) circular; (1) oval
+19	binary	Canal de la arteria occipital en la mastoides: (0) ausente; (1) presente
+20	binary	Dirección del proceso cigomático del escamoso: (0) anterolateral; (1) anteroposterior
+21	binary	Fisura de Glaser respecto al proceso entoglenoideo: (0) lateral; (1) desemboca en un surco medial
+22	binary	Quilla del vómer: (0) pequeña, sin rebasar las coanas; (1) grande, prolongada hacia atrás
+23	binary	Extremo anterior de la sínfisis mandibular: (0) estrecho y afilado; (1) ensanchado y espatulado
+24	binary	Surco interno de la prolongación mandibular: (0) alcanza el borde anterior; (1) termina antes del borde anterior
+25	binary	Tróclea femoral: (0) continua con ambas superficies condilares; (1) separada de ellas
+26	binary	Fusión de las dos primeras falanges del dedo III del pie: (0) ausente; (1) presente
+27	binary	Fusión de las dos primeras falanges del dedo III de la mano: (0) ausente; (1) presente
+28	binary	Proceso odontoide del astrágalo: (0) ausente; (1) presente
+29	binary	Expansión transversal del metatarsiano V: (0) ausente; (1) presente
+30	binary	Aplanamiento de la falange ungueal del dedo II de la mano: (0) ausente; (1) presente
+31	binary	Expansión anterior de la cresta pronadora del radio: (0) ausente; (1) presente
+32	binary	Proyección del borde posterior de la diáfisis radial distal a la cresta pronadora: (0) interseca la mitad posterior de la epífisis proximal; (1) se aproxima al borde anterior de esa epífisis, lo alcanza o lo rebasa
+33	multistate	Tercer trocánter femoral: (0) aislado a mitad de la diáfisis; (1) continuo con el epicóndilo lateral; (2) unido al trocánter mayor

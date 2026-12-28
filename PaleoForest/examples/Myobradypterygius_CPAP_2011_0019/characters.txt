@@ -1,0 +1,132 @@
+# Síntesis en español del suplemento 1 de Campos et al. (2024), https://doi.org/10.1016/j.cretres.2023.105818. Se mantiene el orden de las 130 columnas del suplemento 2.
+# En 40, 80, 94 y 95 se interpretan las opciones que carecen de índice explícito por su posición en el par descrito. Los códigos 80(2) y 83(2) no están definidos en la lista.
+1	binary	Estrías del esmalte coronario: (0) crestas axiales hondas; (1) crestas leves o superficie lisa
+2	binary	Límite basal del esmalte: (0) difuso; (1) nítido
+3	binary	Raíz de dientes medios en adultos, sección: (0) circular; (1) cuadrangular
+4	binary	Plicidentina entre corona y osteocemento: (0) surcos verticales; (1) superficie lisa
+5	binary	Surcos apicobasales profundos en raíz: (0) presentes; (1) ausentes
+6	binary	Proceso postpalatino del pterigoides: (0) ausente; (1) presente
+7	binary	Extremo posterior bifurcado del pterigoides: (0) ausente; (1) presente
+8	binary	Láminas del pterigoides, mayor anchura transversal: (0) lateral; (1) medial
+9	binary	Prolongación premaxilar del maxilar por delante de la narina: (0) ≤1 longitud narial aprox.; (1) ≥1,5 longitudes aprox.
+10	binary	Proceso postnarial maxilar: (0) presente; (1) ausente
+11	binary	Proceso yugal maxilar en vista lateral: (0) corto y oculto; (1) largo hasta el nivel del lagrimal bajo la órbita
+12	binary	Nasal expuesto dorsalmente en el rostro prenarial: (0) ≥40 %; (1) <40 %
+13	binary	Proceso nasal descendente en margen posterodorsal de la narina: (0) ausente; (1) presente
+14	multistate	Proceso nasal en borde superior de la narina: (0) ausente; (1) espolón corto; (2) espolón largo, casi divisor; (3) pilar robusto con el maxilar
+15	multistate	División completa de la narina externa: (0) ausente; (1) nasal y maxilar por igual; (2) predomina el maxilar ascendente
+16	multistate	Contacto premaxilar–lagrimal bajo la narina: (0) excluye al maxilar; (1) el maxilar llega a la narina; (2) sin contacto
+17	binary	Proceso supranarial premaxilar: (0) presente; (1) ausente
+18	multistate	Proceso subnarial premaxilar: (0) termina antes del borde posterior narial; (1) alcanza ese borde; (2) ausente
+19	binary	Lagrimal en el borde narial: (0) participa; (1) excluido
+20	binary	Proceso narial del prefrontal: (0) ausente; (1) presente
+21	binary	Yugal anterior, forma: (0) estrecho entre lagrimal y maxilar; (1) abanico ancho sobre maxilar
+22	binary	Yugal anterior respecto del extremo anterior del lagrimal: (0) no lo alcanza; (1) lo alcanza o supera
+23	binary	Yugal posterior: (0) toca postorbital y cuadratoyugal; (1) postorbital lo separa del cuadratoyugal
+24	binary	Región postorbital del yugal: (0) grácil; (1) ancha anteroposteriormente
+25	binary	Contacto yugal–premaxilar: (0) ausente; (1) presente
+26	multistate	Postorbital en borde inferior orbitario: (0) no participa; (1) no alcanza la mitad anterior; (2) alcanza la mitad anterior
+27	binary	Ancho del proceso supratemporal del parietal respecto de su cuerpo: (0) ≤50 %; (1) >50 %
+28	binary	Eminencia sagital: (0) presente; (1) ausente
+29	binary	Contacto interparietal longitudinal: (0) más de media longitud del cuerpo; (1) hasta media longitud
+30	multistate	Foramen parietal: (0) entre parietales; (1) sutura frontoparietal; (2) entre frontales
+31	binary	Proceso temporal del frontal: (0) ausente; (1) presente
+32	binary	Contacto nasal–postfrontal: (0) presente; (1) ausente
+33	binary	Contacto supratemporal–postorbital: (0) ausente; (1) presente
+34	binary	Contacto supratemporal–estribo: (0) ausente; (1) presente
+35	multistate	Proceso anteromedial supratemporal: (0) ausente o más corto que el anterolateral; (1) más largo, sin alcanzar parietal; (2) alcanza parietal
+36	binary	Contacto amplio postfrontal–postorbital: (0) ausente; (1) presente
+37	multistate	Escamoso: (0) triangular; (1) cuadrado; (2) ausente
+38	binary	Longitud postorbitaria respecto del diámetro orbital: (0) mayor a un tercio; (1) menor a un tercio
+39	binary	Exposición del cuadratoyugal: (0) amplia; (1) mayormente cubierto
+40	binary	Cuello del cuadrado: (0) bien delimitado; (1) sin cuello, perfil recto o cóncavo
+41	binary	Lámina occipital del cuadrado: (0) desarrollada, perfil en U; (1) reducida y comprimida transversalmente
+42	binary	Proceso angular del cuadrado: (0) presente; (1) muy reducido
+43	binary	Cóndilo del cuadrado: (0) grueso y expandido; (1) débil, comprimido transversalmente
+44	binary	Faceta para el estribo detrás del cuadrado: (0) mitad ventral; (1) mitad dorsal
+45	binary	Surco supratemporal del cuadrado: (0) ausente; (1) presente
+46	binary	Procesos basipterigoideos en vista dorsal: (0) cortos, perfil cuadrado; (1) expansión alada, perfil pentagonal
+47	binary	Orientación de procesos basipterigoideos: (0) anterior; (1) lateral
+48	binary	Basiesfenoides dorsal, anchuras: (0) meseta igual o más ancha; (1) faceta basioccipital igual o más ancha
+49	multistate	Foramen carotídeo interno ventral: (0) cerca del centro; (1) tercio posterior; (2) oculto o posterior
+50	multistate	Área extracondilar basioccipital en vista posterior: (0) más alta que cóndilo; (1) menos alta; (2) reducida, parcialmente visible; (3) no visible
+51	binary	Área extracondilar en vista lateral: (0) amplia y más larga que cóndilo expuesto; (1) reducida
+52	binary	Cóndilo basioccipital: (0) ancho similar al alto; (1) mucho más ancho que alto
+53	binary	Espiga basioccipital: (0) presente; (1) ausente
+54	binary	Escotadura ventral extracondilar: (0) presente; (1) ausente
+55	binary	Faceta opistótica elevada en el basioccipital: (0) ausente; (1) presente
+56	binary	Facetas opistótica y estapedial en vista lateral: (0) visibles; (1) desplazadas hacia delante y poco visibles
+57	multistate	Piso anterior del foramen magno: (0) recto; (1) bilobulado y ensanchado; (2) estrecho
+58	binary	Fosa notocordal en el cóndilo basioccipital: (0) central; (1) dorsal
+59	binary	Proceso anterior basal del exoccipital: (0) expandido; (1) reducido
+60	binary	Laberinto óseo del proótico: (0) en T, canal anterior largo; (1) en V, canal corto
+61	binary	Proceso paraoccipital del opistótico: (0) corto y robusto; (1) largo y fino
+62	binary	Faceta estapedial del opistótico: (0) estrecha; (1) amplia
+63	binary	Ángulo entre canales posterior y horizontal del opistótico: (0) ≥90°, en T; (1) <90°, en V
+64	binary	Expansión transversal de la impresión ventral del laberinto: (0) ausente; (1) presente
+65	binary	Curvatura del estribo: (0) ausente; (1) presente
+66	binary	Cabeza proximal del estribo respecto del opistótico: (0) mucho menor y delgada; (1) igual o mayor, maciza
+67	binary	Diáfisis del estribo adulto: (0) gruesa; (1) delgada
+68	binary	Procesos exoccipitales del supraoccipital: (0) paralelos; (1) divergentes
+69	binary	Supraoccipital en bordes laterales del foramen magno: (0) aporte menor; (1) aporte similar al exoccipital
+70	binary	Arco dorsal supraoccipital en vista posterior: (0) grueso; (1) fino
+71	binary	Cápsula ótica impresa en el supraoccipital: (0) tres radios comparables; (1) dos radios claros en media luna
+72	binary	Perfil posterior del supraoccipital: (0) arco redondeado; (1) cuadrado
+73	binary	Articular en vista medial: (0) trapezoide o cuadrado; (1) paralelogramo
+74	binary	Prominencia muscular medial del articular: (0) ausente; (1) presente
+75	binary	Punta anterior del dentario: (0) aguda; (1) redondeada
+76	binary	Esplenial en sínfisis mandibular: (0) aporte mayor que el dentario; (1) limitado a la mitad posterior
+77	binary	Exposición cerca del extremo posterior de la sínfisis: (0) angular y esplenial parecidos; (1) angular mucho menor
+78	binary	Angular en vista lateral: (0) mucho menor que el surangular; (1) ampliamente expuesto
+79	binary	Curvatura del surangular: (0) leve; (1) intensa
+80	multistate	Proceso del aductor mandibular externo: (0) oblicuo casi vertical y poco visible; (1) grande y casi horizontal; (2) sin definición en la lista
+81	binary	Proceso retroarticular en vista lateral: (0) robusto; (1) delgado
+82	binary	Quilla ventral atlas–axis: (0) ausente; (1) presente
+83	multistate	Sutura atlas–axis: (0) marcada; (1) no visible; (2) sin definición en la lista
+84	binary	Centros dorsales posteriores y caudales anteriores, alto/largo: (0) ≤3,5; (1) ≥4
+85	binary	Centros de aleta caudal: (0) comprimidos lateralmente; (1) ancho igual a alto
+86	binary	Espinas neurales de atlas y axis: (0) superpuestas, posible fusión; (1) independientes
+87	binary	Arcos hemales osificados: (0) presentes; (1) ausentes
+88	multistate	Sección media de costilla: (0) oval o circular; (1) en ocho; (2) en T
+89	binary	Coracoides adulto, largo/ancho: (0) redondeado, <1,3; (1) alargado, ≥1,5
+90	multistate	Proceso anteromedial del coracoides: (0) corto y tenue; (1) sobresale hacia delante; (2) muy saliente con la faceta intercoracoidea
+91	binary	Escotadura anterior del coracoides: (0) prominente; (1) mínima o ausente
+92	binary	Faceta medial del coracoides: (0) delgada; (1) muy gruesa dorsoventralmente
+93	binary	Límite entre facetas escapular y glenoidea del coracoides adulto: (0) claro; (1) difuso
+94	binary	Faceta escapular del coracoides respecto a la glenoidea: (0) ≤50 %; (1) ≥70 %
+95	binary	Aporte glenoideo escapular frente a faceta coracoidea: (0) igual o mayor; (1) mucho menor
+96	multistate	Acromion escapular prominente: (0) ausente; (1) presente; (2) muy grande y desplazado ventralmente
+97	binary	Faceta coracoidea escapular y acromion: (0) continuos; (1) separados por escotadura osificada
+98	binary	Diáfisis escapular: (0) en cinta; (1) en varilla
+99	binary	Rama media posterior de interclavícula: (0) estrecha; (1) muy expandida
+100	binary	Longitudes de la interclavícula: (0) rama central igual o mayor a barra transversal; (1) barra transversal mayor
+101	binary	Botón ventral interclavicular: (0) ausente; (1) presente
+102	binary	Cresta dorsal laminar en el húmero: (0) ausente; (1) presente
+103	binary	Cresta deltopectoral humeral triangular prominente: (0) ausente; (1) presente
+104	binary	Diáfisis humeral al centro en vista dorsal o ventral: (0) fuertemente estrechada; (1) dimensión similar a las epífisis
+105	binary	Anchura de extremos humerales en vista dorsal: (0) distal más ancho; (1) similares o proximal algo más ancho
+106	multistate	Faceta humeral anterodistal para elemento accesorio anterior al radio: (0) ausente; (1) poco desarrollada; (2) grande, triangular o cuadrada
+107	binary	Húmero con faceta ulnar desviada posterodistalmente y radial distal: (0) ausente; (1) presente
+108	binary	Tercio posterior de diáfisis humeral: (0) sin compresión, borde muy cóncavo; (1) comprimido, borde algo cóncavo
+109	binary	Contacto húmero–intermedio: (0) ausente; (1) presente
+110	binary	Cara posterior de la ulna: (0) redondeada o recta y gruesa; (1) cóncava con borde agudo
+111	multistate	Elemento epipodial accesorio tras la ulna: (0) ausente; (1) presente; (2) con faceta humeral
+112	multistate	Pisiforme manual: (0) ausente; (1) presente; (2) alcanza el húmero
+113	binary	Escotadura en el borde anterior de la aleta pectoral adulta: (0) presente; (1) ausente
+114	binary	Borde distal del intermedio: (0) angular; (1) plano
+115	multistate	Elemento accesorio anterior: (0) ausente; (1) semilunar; (2) redondeado o cuadrado
+116	multistate	Dedos accesorios postaxiales completos de aleta anterior: (0) ninguno; (1) uno; (2) dos o más
+117	multistate	Dedos accesorios preaxiales de aleta anterior: (0) ninguno; (1) uno; (2) dos o más
+118	binary	Dedos sostenidos directamente por el intermedio: (0) uno; (1) dos
+119	binary	Elementos del zeugopodio al autopodio: (0) planos y laminares; (1) muy gruesos
+120	binary	Falanges rectangulares muy juntas: (0) ausentes, predominan redondas; (1) presentes
+121	binary	Bifurcación digital: (0) ausente; (1) frecuente en cuarto dedo
+122	multistate	Fusión isquiopubiana adulta: (0) ninguna o solo proximal; (1) con foramen obturador; (2) sin foramen obturador
+123	binary	Isquion o isquiopubis: (0) laminar y plano; (1) en varilla
+124	binary	Crestas dorsal y ventral prominentes desde la cabeza femoral hasta media diáfisis: (0) ausente; (1) presente
+125	binary	Proceso femoral ventral: (0) menor que el dorsal; (1) más prominente
+126	binary	Contacto astrágalo–fémur: (0) ausente; (1) presente
+127	binary	Faceta femoral anterodistal para elemento accesorio anterior a tibia: (0) ausente; (1) presente
+128	binary	Extremo distal del fémur frente al proximal en vista dorsal o ventral: (0) más expandido; (1) menos desarrollado
+129	binary	Borde anterior de aleta posterior adulta: (0) escotado; (1) recto
+130	binary	Dedos accesorios postaxiales en aleta posterior: (0) ausente; (1) presente

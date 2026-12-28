@@ -22,10 +22,29 @@ for (const sample of PFCases.cases) {
     // de su TNT se añade al final de ese archivo para que la ficha muestre
     // el nombre y los estados de cada carácter.
     const cn = PFImport.matrix(read('examples/' + sample.path + '/matrix.tnt'), 'es').cnames;
+    assert.equal(cn.length,sample.nc);
+    assert.ok(cn.every(label=>label.trim()));
     const dsPath = 'data/arackar/dataset.js';
     let ds = read(dsPath).replace(/\n\/\* cnames \*\/[^\n]*\n?$/, '\n');
     if (cn) ds = ds.replace(/\s*$/, '\n') + '/* cnames */ window.PF_DATA.cnames=' + JSON.stringify(cn) + ';\n';
     fs.writeFileSync(dsPath, ds);
+    // Export the same numbered list as for all other examples. Order flags
+    // here describe the embedded study, whose ccode differs from the TNT.
+    const scope={window:{}};
+    vm.runInNewContext(ds,scope);
+    const ord=new Set(scope.window.PF_DATA.ordered);
+    const list=cn.map((label,i)=>{
+      const type=ord.has(i)?'ordered':/\([2-9]\)/.test(label)?'multistate':'binary';
+      return [i+1,type,label].join('\t');
+    });
+    const header=[
+     '# Arackar licanantay. Rubilar-Rogers et al. (2021). https://doi.org/10.1016/j.cretres.2021.104802',
+     '# Definiciones del bloque cnames de matrix.tnt. Numeración desde 1, como en la interfaz.',
+     '# La columna de tipo sigue los 24 caracteres ordenados del ejemplo integrado. Véase METODOS.md.'
+    ];
+    const text=header.concat(list).join('\n')+'\n';
+    fs.writeFileSync(path.join(home,'examples',sample.path,'characters.txt'),text);
+    fs.writeFileSync(path.join(home,'data/arackar/characters.txt'),text);
     continue;
   }
   const dir = 'examples/' + sample.path + '/';
@@ -43,16 +62,16 @@ for (const sample of PFCases.cases) {
       const m = l.match(/^(\d+)\t([^\t]*)\t(.*)$/);
       assert.ok(m, dir + 'characters.txt · línea sin formato: ' + l.slice(0, 40));
       assert.equal(+m[1], cn.length + 1, dir + 'characters.txt · numeración');
-      cn.push(m[3].trim());
+      cn.push(m[3].trim()==='-'?'':m[3].trim());
     }
     item.cnames = cn;
     assert.equal(cn.length, PFImport.matrix(tnt,'es').nchar, dir + 'characters.txt · número de caracteres');
   }
-  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon'].includes(sample.key)) {
+  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon','hadrokirus','eudyptes','calderensis'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
   }
-  const original={atacamichthys:'matrix.nex',gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
+  const original={hadrokirus:'matrix.nex',eudyptes:'matrix.nex',calderensis:'matrix.nex',atacamichthys:'matrix.nex',gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
   if(original){
     const m=PFNexus.read(read(dir+original),'es'), t=PFImport.matrix(tnt,'es');
     for(const k of ['matrix','taxa','weights','ordered','inactive'])assert.deepEqual(JSON.parse(JSON.stringify(m[k])),JSON.parse(JSON.stringify(t[k])),dir+' · '+k);

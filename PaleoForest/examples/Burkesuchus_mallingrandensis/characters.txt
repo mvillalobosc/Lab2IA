@@ -1,0 +1,456 @@
+# Novas et al. (2021), Scientific Reports 11, 14960. Supplementary Data 1, section 3.
+# https://doi.org/10.1038/s41598-021-93994-z · https://pmc.ncbi.nlm.nih.gov/articles/PMC8298593/
+# © The Authors 2021, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+# Adapted character and state labels. References for individual characters in the source list.
+# One-based indices. Model type follows the supplied matrix without ccode. No scoring changes.
+# 405(0) blank in the supplement. Interpretation based on Dollman & Choiniere, char. 11, https://pmc.ncbi.nlm.nih.gov/articles/PMC9543995/.
+# Characters 38, 176 and 184 use an undocumented state 2. The third alternative in 271
+# and the second alternative in 439 are not numbered in the list and are indexed here in sequence.
+1	multistate	External surface of dorsal cranial bones: (0) smooth; (1) slightly grooved; (2) heavily ornamented with deep pits and grooves
+2	binary	Skull expansion at orbits: (0) gradual; (1) abrupt
+3	multistate	Rostrum proportions: (0) narrow oreinirostral; (1) broad oreinirostral; (2) nearly tubular; (3) platyrostral
+4	binary	Premaxilla participation in internarial bar: (0) forming at least the ventral half; (1) with little participation
+5	binary	Premaxilla anterior to nares: (0) narrow; (1) broad
+6	multistate	External nares: (0) facing anterolaterally or anteriorly; (1) dorsally not separated by premaxillary bar from anterior edge of rostrum; (2) dorsally separated by premaxillary bar
+7	binary	Palatal parts of premaxillae: (0) do not meet posterior to incisive foramen; (1) meet posteriorly along contact with maxillae
+8	binary	Premaxilla-maxilla contact: (0) premaxilla loosely overlies maxilla (i.e. posterodorsal process of the premaxilla overlaps anterodorsal surface of the maxilla); (1) sutured together along a butt joint
+9	multistate	Ventrally opened notch on ventral edge of rostrum at premaxilla-maxilla contact: (0) absent; (1) present as a notch; (2) present as a large notch; (3) present as a notch that is closed ventrally (or largely constrained at its ventral edge)
+10	multistate	Posterior palatal branches of maxillae anterior to palatines: (0) do not meet; (1) meet extensively but posterior-most parts fail to meet; (2) meet entirely
+11	binary	Nasal: (0) contacts lacrimal; (1) does not contact
+12	binary	Lacrimal: (0) contacts nasal along medial edge only; (1) medial and anterior edges
+13	binary	Nasal contribution to narial border: (0) yes; (1) no
+14	binary	Nasal-premaxilla contact: (0) present; (1) absent
+15	binary	Descending process of prefrontal: (0) does not contact palate; (1) contacts palate
+16	multistate	Postorbital-jugal contact: (0) postorbital anterior to jugal; (1) postorbital medial to jugal; (2) postorbital lateral to jugal
+17	binary	Anterior part of the jugal with respect to posterior part: (0) as broad; (1) twice as broad
+18	binary	Jugal bar beneath infratemporal fenestra: (0) flattened; (1) rod-shaped
+19	binary	Quadratojugal dorsal process: (0) narrow, contacting only a small part of postorbital; (1) broad, extensively contacting the postorbital
+20	binary	Frontal width between orbits: (0) narrow, as broad as nasals; (1) broad, twice as broad as nasals
+21	binary	Frontals: (0) paired; (1) unpaired
+22	binary	Dorsal surface of frontal and parietal: (0) flat; (1) with midline ridge
+23	multistate	Parieto-postorbital suture: (0) absent from dorsal surface of skull roof and supratemporal fossa; (1) absent from dorsal surface of skull roof but broadly present within supratemporal fossa; (2) present within supratemporal fossa and on dorsal surface of skull roof
+24	binary	Supratemporal roof dorsal surface: (0) complex; (1) dorsally flat “skull table” developed, with postorbital and squamosal with flat shelves extending laterally beyond quadrate contact
+25	binary	Postorbital bar: (0) sculpted (if skull sculpted); (1) unsculpted
+26	binary	Postorbital bar: (0) transversely flattened; (1) cylindrical
+27	binary	Vascular opening in dorsal surface of postorbital bar: (0) absent; (1) present
+28	binary	Postorbital anterolateral process: (0) absent or poorly developed; (1) well developed, long, and acute
+29	binary	Dorsal part of the postorbital: (0) with anterior and lateral edges only; (1) with anterolaterally facing edge
+30	binary	Dorsal end of the postorbital bar: (0) broadens dorsally, continuous with dorsal part of postorbital; (1) dorsal part of the postorbital bar constricted, distinct from the dorsal part of the postorbital
+31	binary	Bar between orbit and supratemporal fossa: (0) broad and solid, with broadly sculpted dorsal surface if sculpture present; (1) bar narrow, sculpting restricted to anterior surface
+32	binary	Parietal: (0) with broad occipital portion; (1) without broad occipital portion
+33	binary	Parietal: (0) with broad sculpted region separating fossae; (1) with sagittal crest between supratemporal fossae
+34	binary	Postparietal (dermosupraoccipital): (0) a distinct element; (1) not distinct (fused with parietal?)
+35	binary	Posterodorsal corner of the squamosal: (0) squared off, lacking extra “lobe”; (1) with unsculptured “lobe”
+36	multistate	Posterolateral process of squamosal: (0) poorly developed and projected horizontally at the same level of the skull; (1) elongated, thin, and posteriorly directed, not ventrally deflected; (2) elongated, posterolaterally directed, and ventrally deflected; (3) elongated and ventrally directed forming an angle of approximately 90 degrees with the skull roof; (4) posterodorsally deflected
+37	multistate	Palatines: (0) do not meet on palate below the narial passage; (1) form palatal shelves that do not meet; (2) meet ventrally to the narial passage, forming part of secondary palate
+38	multistate	Pterygoid: (0) restricted to palate and suspensorium, joints with quadrate and basisphenoid overlapping; (1) pterygoid extends dorsally to contact laterosphenoid and form ventrolateral edge of the trigeminal foramen, strongly sutured to quadrate and laterosphenoid; (2) [state present in matrix, undefined in Supplementary Data 1]
+39	binary	Choanal opening: (0) continuous with pterygoid ventral surface except for anterior and anterolateral borders; (1) opens into palate through a deep midline depression (choanal groove)
+40	binary	Palatal surface of pterygoids: (0) smooth; (1) sculpted
+41	binary	Pterygoids posterior to choanae: (0) separated; (1) fused
+42	binary	Choanal opening size: (0) moderately broad or narrow, equal or less than 30% the width between the lateral margins of the pterygoid flanges; (1) extremely broad approximately 50% the width between the lateral margins of the pterygoid flanges
+43	multistate	Primary pterygoidean palate: (0) forms posterior half of the choanal opening; (1) forms posterior, lateral and part of the anterior margin of the choana; (2) completely enclose choana
+44	multistate	Anterior edge of choanae: (0) situated between the suborbital fenestra (or anteriorly); (1) situated near the posterior edge of suborbital fenestra; (2) posterior to the suborbital fenestra (reaching in some cases the edge of pterygoid flange)
+45	multistate	Quadrate: (0) without fenestrae; (1) with single fenestrae; (2) with three or more fenestrae on dorsal and posteromedial surfaces
+46	binary	Posterior edge of quadrate: (0) broad medial to tympanum, gently concave; (1) posterior edge narrow dorsal to otoccipital contact, strongly concave
+47	binary	Dorsal, primary head of quadrate articulates with: (0) squamosal, otoccipital, and prootic; (1) with prootic and laterosphenoid
+48	binary	Ventrolateral contact of otoccipital with quadrate: (0) very narrow; (1) broad
+49	multistate	Quadrate, squamosal, and otoccipital: (0) do not meet to enclose cranioquadrate passage; (1) enclose passage near lateral edge of skull; (2) meet lateral to the passage with otoccipital contacting the quadrate lateral to the posterior opening of the passage
+50	binary	Pterygoid ramus of quadrate: (0) with flat ventral edge; (1) with deep groove along ventral edge
+51	binary	Ventromedial part of quadrate: (0) does not contact otoccipital; (1) contacts otoccipital to enclose carotid artery and form passage for cranial nerves IX--XI
+52	binary	Eustachian tubes: (0) not enclosed between basioccipital and basisphenoid; (1) entirely enclosed
+53	binary	Basisphenoid rostrum (cultriform process): (0) slender; (1) dorsoventrally expanded
+54	binary	Basipterygoid process: (0) prominent, forming movable joint with pterygoid; (1) basipterygoid process small or absent, with basisphenoid joint suturally closed
+55	binary	Basisphenoid ventral surface: (0) shorter than the basioccipital; (1) wide and similar to, or longer in length than basioccipital
+56	binary	Basisphenoid: (0) exposed on ventral surface of braincase; (1) hidden from ventral surface by pterygoid flanges that extend posteriorly up to the level of the basioccipital-basisphenoid suture
+57	binary	Basioccipital: (0) without well-developed bilateral tuberosities; (1) with large pendulous tubera
+58	binary	Otoccipital: (0) without laterally concave descending flange ventral to subcapsular process; (1) with flange
+59	binary	Cranial nerves IX--XI: (0) pass through common large foramen vagi in otoccipital; (1) cranial nerve IX passes medial to nerves X and XI in separate passage
+60	binary	Otoccipital: (0) without large ventrolateral part ventral to paroccipital process; (1) with large ventrolateral part
+61	binary	Crista interfenestralis between fenestrae pseudorotunda and ovalis: (0) nearly vertical; (1) horizontal
+62	binary	Supraoccipital: (0) forms dorsal edge of the foramen magnum; (1) otoccipitals broadly meet dorsal to the foramen magnum, separating supraoccipital from foramen
+63	binary	Mastoid antrum: (0) does not extend into supraoccipital; (1) extends through transverse canal in supraoccipital to connect middle ear regions
+64	binary	Posterior surface of supraoccipital: (0) nearly flat; (1) with bilateral posterior prominences
+65	multistate	Palpebrals: (0) absent; (1) one small palpebral present in orbit; (2) one large palpebral; (3) two large palpebrals
+66	binary	External nares: (0) divided by a septum; (1) confluent
+67	multistate	Antorbital fenestra: (0) as large as orbit; (1) less than half the diameter of the orbit; (2) absent
+68	binary	Supratemporal fenestrae extension: (0) relatively large, covering most of surface of skull roof; (1) relatively short, fenestrae surrounded by a flat and extended skull roof
+69	multistate	Choanal groove: (0) undivided; (1) partially septated, with parts of the septum located dorsal to the lateral choanal margins; (2) completely septated, with septum leveled with the lateral margins of the choana along its entire length
+70	binary	Dentary: (0) extends posteriorly beneath mandibular fenestra; (1) does not extend beneath fenestra
+71	multistate	Lateral flange of retroarticular process: (0) straight and directed ventrally forming an angle of approximately 90 degrees with the longitudinal axis of the mandibular ramus; (1) directed posteroventrally or posteriorly, with posterior end slightly upturned; (2) directed posteroventrally or posteriorly, with posterior end markedly recurved dorsally
+72	binary	Prearticular: (0) present; (1) absent
+73	multistate	Articular: (0) without medial process; (1) with short process not contacting braincase; (2) with process articulating with otoccipital and basisphenoid
+74	binary	Dorsal edge of surangular: (0) flat; (1) arched dorsally
+75	binary	Mandibular fenestra: (0) present; (1) absent
+76	binary	Insertion area for M. pterygoideous posterior: (0) does not extend onto lateral surface of angular; (1) extends onto lateral surface of angular
+77	multistate	Splenial involvement in symphysis in ventral view: (0) not involved; (1) involved slightly in symphysis forming up to 20% symphyseal length; (2) forming close to 30% of the symphyseal length; (3) extensively involved forming up to 50% of the symphyseal length and occupying more than the length of five alveoli
+78	binary	Posterior premaxillary teeth: (0) similar in size to anterior teeth; (1) hypertrophied
+79	multistate	Enlarged conical maxillary teeth: (0) absent, no tooth size variation; (1) one enlarged tooth (or enlarged wave of teeth); (2) enlarged maxillary teeth curved in two waves (festooned)
+80	binary	Anterior dentary teeth opposite premaxilla-maxilla contact: (0) no more than twice the length of other dentary teeth; (1) more than twice the length
+81	binary	Dentary teeth posterior to tooth opposite premaxilla-maxilla contact: (0) equal in size; (1) enlarged dentary teeth opposite to smaller teeth in maxillary toothrow
+82	multistate	Anterior and posterior scapular edges: (0) symmetrical in lateral view; (1) anterior edge more strongly concave than posterior edge; (2) dorsally narrow with straight edges
+83	binary	Coracoid length: (0) up to two-thirds of the scapular length; (1) subequal in length to scapula
+84	binary	Anterior process of ilium: (0) similar in length to posterior process; (1) one-quarter or less of the length of the posterior process
+85	binary	Pubis: (0) rodlike without expanded distal end; (1) with expanded distal end
+86	multistate	Pubis: (0) forms anterior half of ventral edge of acetabulum; (1) pubis contacting the ilium but partially excluded from the acetabulum by the anterior process of the ischium; (2) pubis completely excluded from the acetabulum by the anterior process of the ischium
+87	binary	Distal end of femur: (0) with large lateral facet for the fibula; (1) with very small facet
+88	binary	Fifth pedal digit: (0) with phalanges; (1) without phalanges
+89	binary	Atlas intercentrum: (0) broader than long; (1) as long as broad
+90	multistate	Cervical neural spines: (0) all anteroposteriorly large; (1) only posterior ones rodlike; (2) all spines rodlike
+91	multistate	Hypapophyses in cervicodorsal vertebrae: (0) absent; (1) present only in cervical vertebrae; (2) present in cervical and the first two dorsal vertebrae; (3) present at least up to the third dorsal vertebra; (4) up to the fourth dorsal vertebrae; (5) present beyond to the fourth dorsal vertebrae
+92	binary	Cervical vertebrae: (0) amphicoelous or amphyplatian; (1) procoelous
+93	binary	Trunk vertebrae: (0) amphicoelous or amphyplatian; (1) procoelous
+94	multistate	First caudal vertebrae: (0) amphicoelous or amphyplatian; (1) biconvex; (2) opisthocoelous; (3) procoelous
+95	multistate	Dorsal osteoderms: (0) rounded or ovate; (1) rectangular, broader than long; (2) square; (3) rectangular, longer than broad
+96	multistate	Dorsal osteoderms: (0) without articular anterior process; (1) with a discrete convexity on anterior margin; (2) with a well-developed process located anterolaterally in dorsal parasagittal osteoderms
+97	multistate	Rows of dorsal osteoderms: (0) two parallel rows; (1) more than two; (2) more than four with accessory ranges of osteoderms (sensu Frey, 1988)
+98	multistate	Osteoderms: (0) some or all imbricated; (1) sutured to one another; (2) not in contact
+99	binary	Tail osteoderms: (0) dorsal only; (1) completely surrounded by osteoderms
+100	binary	Trunk osteoderms: (0) absent from ventral part of the trunk; (1) present
+101	binary	Osteoderms: (0) with longitudinal keels on dorsal surfaces; (1) without longitudinal keels
+102	binary	Jugal: (0) participating in margin of antorbital fossa; (1) separated from it
+103	multistate	Mandibular symphysis in lateral view: (0) shallow and tapering anteriorly; (1) deep and tapering anteriorly; (2) deep and anteriorly convex; (3) shallow and anteriorly convex
+104	binary	Articular facet for quadrate condyle: (0) wider than broad; (1) elongated, equal to or more than twice the length of the quadrate condyles
+105	multistate	Jaw joint: (0) placed at level with basioccipital condyle; (1) below basioccipital condyle about above level of lower toothrow; (2) below level of toothrow
+106	multistate	Premaxillary teeth: (0) five or more; (1) four; (2) three; (3) two
+107	binary	Unsculptured region along alveolar margin on lateral surface of maxilla: (0) absent; (1) present
+108	multistate	Maxilla: (0) with eight or more teeth; (1) seven; (2) six; (3) five; (4) four teeth
+109	multistate	Coracoid: (0) without posteromedial or ventromedial process; (1) with elongate posteromedial process; (2) distally expanded ventromedial process
+110	binary	Radiale and ulnare: (0) short and massive; (1) elongate
+111	binary	Prefrontals anterior to orbits: (0) elongated, oriented parallel to anteroposterior axis of the skull; (1) short and broad, oriented posteromedially-anterolaterally
+112	binary	Basioccipital and ventral part of otoccipital: (0) facing posteriorly; (1) posteroventrally
+113	binary	Vertebral centra: (0) cylindrical; (1) spool shaped
+114	binary	Transverse process of posterior dorsal vertebrae: (0) dorsoventrally low and laminar; (1) dorsoventrally high
+115	binary	Number of sacral vertebrae: (0) two; (1) more than two
+116	multistate	Development and orientation of the rugose surface for the insertion of the M. iliotibialis that forms the supracetabular crest: (0) lateromedially narrow and facing dorsally or slightly laterodorsally; (1) lateromedially broad, forming a wide and markedly rugose attachment surface facing laterodorsally; (2) lateromedially broad and rugose that is highly deflected laterally forming a remarkably deep acetabulum
+117	binary	Proximal end of radiale: (0) expanded symmetrically, similarly to the distal end; (1) more expanded proximolaterally than proximomedially
+118	binary	Lateral surface of the anterior region of surangular and posterior region of dentary: (0) without a longitudinal depression; (1) with a deep, well-defined longitudinal groove
+119	binary	Ventral exposure of splenials along mandibular rami, posterior to the symphysis: (0) absent; (1) present
+120	multistate	Tooth margins in posterior region of the toothrow: (0) with denticulate carinae formed by homogeneous and symmetrical denticles with a sharp cutting edge; (1) without carinae or with smooth or crenulated carinae; (2) with tubercular, rounded denticles (anisomorph sensu Andrade and Bertini, 2008b)
+121	binary	Lateral surface of anterior process of jugal: (0) flat or convex; (1) bearing a longitudinal ridge or shelf running along its lateral surface and triangular depression underneath it
+122	binary	Jugal: (0) does not exceed the anterior margin of orbit; (1) exceeds margin
+123	binary	Notch in premaxilla on lateral edge of external nares: (0) absent; (1) present on the dorsal half of the external nares lateral margin
+124	binary	Dorsal border of external nares: (0) formed mostly by the nasals; (1) by both the nasals and premaxilla
+125	binary	Posterodorsal process of premaxilla: (0) absent; (1) present extending posteriorly wedging between maxilla and nasals
+126	multistate	premaxilla maxilla suture in palatal view, medial to alveolar region: (0) anteromedially directed; (1) sinusoidal, posteromedially directed on its lateral half and anteromedially directed along its medial region; (2) posteromedially directed
+127	binary	Nasal-premaxilla suture: (0) laterally concave; (1) straight
+128	multistate	Nasal lateral edges along the suture with the maxilla: (0) nearly parallel; (1) oblique to each other converging anteriorly; (2) oblique to each other diverging anteriorly
+129	binary	Palatine anteromedial margin: (0) exceeding the anterior margin of the palatal fenestrae extending anteriorly between the maxillae; (1) not exceeding the anterior margin of palatal fenestrae
+130	binary	Dorsoventral height of jugal antorbital region respect to infraorbital region: (0) equal or lower; (1) antorbital region more expanded than infraorbital region of jugal
+131	binary	Maxilla-lacrimal contact: (0) partially included in antorbital fossa; (1) completely included
+132	binary	Lateral eustachian tube openings: (0) located posteriorly to the medial opening; (1) aligned anteroposteriorly and dorsoventrally
+133	binary	Anterior process of ectopterygoid: (0) developed; (1) reduced-absent
+134	binary	Posterior process of ectopterygoid: (0) developed; (1) reduced-absent
+135	binary	Small neurovascular foramen located in the premaxillo-maxillary suture on the lateral surface of the rostrum (not for large mandibular teeth): (0) absent; (1) present
+136	binary	Jugal suture with quadratojugal directed: (0) obliquely posteroventrally; (1) vertically as a blunt suture
+137	binary	Orientation of distal carina on upper posterior teeth and mesial carina on lower posterior teeth: (0) oriented parallel to the longitudinal axis of skull; (1) obliquely oriented, at an angle of approximately 45 degrees with the longitudinal axis of the skull
+138	binary	Large and aligned neurovascular foramina on lateral maxillary surface: (0) absent; (1) present
+139	binary	External surface of maxilla: (0) with a single plane facing laterally; (1) with ventral region facing laterally and dorsal region facing dorsolaterally
+140	multistate	Mid to posterior elements of the toothrows: (0) crowns not compressed laterally, subcircular in cross section; (1) crowns slightly compressed laterally; (2) roots and crowns highly compressed laterally
+141	binary	Posteroventral corner of quadratojugal: (0) reaching the quadrate condyles; (1) not reaching the quadrate condyles
+142	multistate	Base of postorbital process of jugal: (0) directed posterodorsally; (1) dorsally; (2) anterodorsally
+143	multistate	Postorbital process of jugal: (0) anteriorly placed; (1) in the middle; (2) posteriorly positioned
+144	binary	Postorbitalectopterygoid contact: (0) present; (1) absent
+145	binary	Quadratojugal: (0) not ornamented; (1) ornamented in the base
+146	binary	Prefrontal-maxillary contact in the inner anteromedial region of orbit: (0) absent; (1) present
+147	binary	Basisphenoid: (0) without lateral exposure; (1) with lateral exposure on the braincase
+148	binary	Quadrate process of pterygoids: (0) well developed; (1) extremely short and poorly developed, failing to extend along the lateral margin of the basisphenoid and ending far away from the level of the lateral eustachian openings
+149	multistate	Quadrate major axis directed: (0) posteroventrally; (1) ventrally; (2) anteroventrally
+150	binary	Quadrate distal end: (0) with only one plane facing posteriorly; (1) with two distinct faces in posterior view divided by a ridge, a posterior one and a medial one bearing the foramen aerum
+151	binary	Anteroposterior development of neural spine in axis: (0) well developed covering all the neural arch length; (1) poorly developed, located over the posterior half of the neural arch
+152	binary	Prezygapophyses of axis: (0) not exceeding anterior edge of neural arch; (1) exceeding the anterior margin of neural arch
+153	binary	Postzygapophyses of axis: (0) well developed, curved laterally; (1) poorly developed
+154	multistate	Shape of dentary symphysis in ventral view: (0) tapering anteriorly forming an angle; (1) U-shaped, smoothly curving anteriorly; (2) lateral edges longitudinally oriented, convex anterolateral corner, and extensive transversely oriented anterior edge
+155	binary	Unsculpted region in the dentary below the tooth row: (0) absent; (1) present
+156	binary	Surangular: (0) forms only the lateral wall of glenoid fossa and quadratojugal lacks an articular condyle; (1) surangular forms approximately one-third of the glenoid fossa and quadratojugal bears an articular condyle
+157	binary	Anterior margin of femur at the area of insertion of M. puboischiofemoralis internus 1 (PIFI1) and M. caudofemoralis longus (CFL): (0) anterior margin of femur linear; (1) bearing a distinct flange (that projects anteriorly the insertion areas for these muscles) and a marked concavity above this region
+158	binary	Dentary: (0) smooth lateral to seventh alveolus; (1) with lateral concavity for the reception of the enlarged maxillary tooth
+159	multistate	Dorsal edge of dentary: (0) slightly concave or straight and subparallel to the longitudinal axis of skull; (1) straight with an abrupt dorsal expansion, being straight posteriorly; (2) with a single dorsal expansion and concave posterior to this; (3) sinusoidal, with two concave waves
+160	binary	Dentary compression and lateroventral surface anterior to mandibular fenestra: (0) compressed and vertical; (1) not compressed and convex
+161	binary	Splenial: (0) thin posterior to symphysis; (1) splenial robust dorsally posterior to symphysis, being much broader than the lateral alveolar margin of the dentary at the same region
+162	binary	Cheek teeth: (0) not constricted at base of crown; (1) constricted
+163	binary	Ventral edge of premaxilla located: (0) at the same height that ventral edge of maxilla; (1) located deeper, with the dorsal contour of anterior part of dentary strongly concave
+164	binary	Maxillary dental implantation: (0) teeth in isolated alveoli; (1) located on a dental groove
+165	binary	Caudal tip of nasals: (0) converge at sagittal plane forming a transversely straight or a shallow posteriorly concave arch along their posterior margins; (1) caudally separated by an anterior acute sagittal projection of frontals
+166	binary	Relative length between squamosal and postorbital: (0) squamosal is longer; (1) postorbital is longer
+167	multistate	Jugal portion of postorbital bar: (0) flushes with lateral surface of jugal; (1) anteriorly continuous but posteriorly inset; (2) medially displaced and a ridge separates postorbital bar from lateral surface of jugal
+168	binary	Outer surface of squamosal along the site of attachment of ear valve groove: (0) laterodorsally oriented and extensive; (1) reduced and vertically oriented
+169	binary	Quadratojugal spine at caudal margin of infratemporal fenestra: (0) absent; (1) present
+170	binary	Quadrate condyles: (0) with poorly developed intercondylar groove; (1) medial condyle expands ventrally, being separated from the lateral condyle by a deep intercondylar groove
+171	binary	Exposure of supraoccipital in skull roof: (0) absent; (1) present
+172	binary	Nasal participation in antorbital fenestra: (0) yes; (1) no
+173	binary	Anterior opening of temporo-orbital in dorsal view: (0) exposed; (1) hidden in dorsal view and overlapped by squamosal rim of supratemporal fossa
+174	binary	Foramen intermandibularis oralis: (0) small or absent; (1) big and slot like, with their anteroposterior length being approximately or more than 50% of the depth of the splenial
+175	binary	Coronoid size: (0) short and located below the dorsal edge of the mandibular ramus; (1) anteriorly extended with posterior region elevated at the dorsal margin of the mandibular ramus
+176	multistate	Width of root of teeth respect to crown: (0) much narrower; (1) subequal or wider; (2) [state present in matrix, undefined in Supplementary Data 1]
+177	binary	Gap in cervico-thoracic dorsal armor: (0) absent; (1) present
+178	binary	Lateral contour of snout in dorsal view: (0) straight; (1) sinusoidal
+179	multistate	Pterygoid flanges: (0) laminar and with anteroposteriorly broad lateral end; (1) lateromedially elongated with anteroposteriorly short lateral end; (2) lateromedially short and with narrow lateral end
+180	binary	Ectopterygoid medial process: (0) single, projected posteriorly on the ventral or lateral surface of the pterygoid flanges; (1) forked, with an accessory anteromedial branch reaching the palatine and forming part of the lateral margin of the choanal opening
+181	binary	Skull roof: (0) rectangular shaped in dorsal view; (1) trapezoidal shape
+182	multistate	Prefrontal pillars when integrated in palate: (0) pillars transversely expanded; (1) transversely expanded in their dorsal part and columnar (or slightly anteroposteriorly elongated) in the ventral end; (2) longitudinally expanded in their dorsal part and columnar ventrally
+183	binary	Ventral edge of maxilla in lateral view: (0) straight or convex; (1) sinusoidal
+184	multistate	Position of first enlarged maxillary teeth: (0) second or third alveoli; (1) fourth or fifth; (2) [state present in matrix, undefined in Supplementary Data 1]
+185	binary	Splenial-dentary suture at symphysis on ventral surface: (0) v-shaped; (1) transversal
+186	binary	Posterior peg at the posterior edge of the mandibular symphysis: (0) absent; (1) present
+187	binary	Posterior ridge on glenoid fossa of articular: (0) present; (1) absent
+188	binary	Cusps of posterior teeth: (0) unique apical cusp; (1) at least three cusps, a major central cusp with smaller cusps arranged along the mesial and distal margins of the crown
+189	binary	Dorsal surface of mandibular symphysis: (0) flat or slightly concave; (1) strongly concave and narrow, trough shaped
+190	binary	Medial surface of splenials posterior to symphysis: (0) flat or slightly convex; (1) markedly concave
+191	binary	Choanal septum shape: (0) narrow vertical bony sheet; (1) T-shaped bar expanded ventrally
+192	binary	Cross section of distal end of quadrate: (0) mediolaterally wide and anteroposteriorly thin, being approximately three times as wide as long; (1) subquadrangular or up to twice as broad as anteroposteriorly long
+193	multistate	Lateral surface of dentaries below alveolar margin, at mid to posterior region of tooth row: (0) vertically oriented, continuous with rest of lateral surface of the dentaries; (1) flat surface facing laterally or laterodorsally but divided by a ridge from rest of the lateral surface of the dentaries; (2) posterior region of alveolar facing dorsally, forming a broad alveolar shelf that is strongly inset medially from the lateral surface of the dentaries
+194	binary	Palatine-pterygoid contact on anterior region of palate: (0) palatines overlie pterygoids; (1) palatines firmly sutured to pterygoids
+195	binary	Ectopterygoid main axis oriented: (0) laterally or slightly anterolaterally; (1) anteriorly, subparallel to the skull longitudinal axis
+196	binary	Squamosal descending process: (0) absent; (1) present
+197	multistate	Development of distal quadrate body ventral to otoccipital-quadrate contact: (0) distinct; (1) incipiently distinct; (2) indistinct
+198	binary	Posterior margin of pterygoid flanges: (0) thin and laminar; (1) dorsoventrally thick, with pneumatic spaces
+199	binary	Postorbital participation in infratemporal fenestra: (0) almost or entirely excluded; (1) bordering infratemporal fenestra
+200	binary	Palatines: (0) form margin of suborbital fenestra; (1) excluded from margin of suborbital fenestra
+201	binary	Angular posterior to mandibular fenestra: (0) widely exposed on lateral surface of mandible; (1) shifted to the ventral surface of mandible
+202	binary	Posteroventral edge of mandibular ramus: (0) straight or convex; (1) markedly deflected
+203	binary	Quadrate process of pterygoid in ventral view: (0) narrow; (1) broad
+204	binary	Pterygoids: (0) not in contact anterior to basisphenoid on palate; (1) pterygoids in contact
+205	binary	Olecranon: (0) well developed; (1) reduced or absent
+206	binary	Cranial table width respect to ventral portion of skull: (0) as wide as ventral portion; (1) narrower than ventral portion of skull
+207	multistate	Depression on posterolateral surface of maxilla: (0) absent; (1) o present as a large circular fossa, being at least half the size of the orbit; (2) present as a small fossa, being smaller than one third of the size of the ortbit
+208	binary	Anterior palatal fenestra: (0) absent; (1) present
+209	binary	Paired ridges located medially on ventral surface of basisphenoid: (0) absent; (1) present
+210	binary	Ventral margin of infratemporal bar of jugal: (0) straight; (1) dorsally arched
+211	binary	Posterolateral end of quadratojugal: (0) acute or rounded, tightly overlapping the quadrate; (1) with sinusoidal ventral edge and wide and rounded posterior edge slightly overhanging the lateral surface of the quadrate
+212	binary	Orientation of quadrate body distal to otoccipital-quadrate contact in posterior view: (0) ventrally; (1) ventrolaterally
+213	binary	Wedge-like process of the maxilla in lateral surface of premaxilla-maxilla suture: (0) absent; (1) present
+214	binary	Palpebrals: (0) separated from the lateral edge of the frontals; (1) extensively sutured to each other and to the lateral margin of the frontals
+215	binary	External surface of ascending process of jugal: (0) exposed laterally; (1) exposed posterolaterally
+216	binary	Longitudinal ridge on lateral surface of jugal below infratemporal fenestra: (0) absent; (1) present
+217	binary	Oblique ridges on the dorsal surface of posterolateral region of squamosal: (0) without ridges; (1) with three curved ridges oriented longitudinally
+218	binary	Ridge along dorsal section of quadratequadratojugal contact: (0) absent; (1) present
+219	multistate	Sharp ridge on the surface of the angular: (0) absent; (1) present on the ventral-most margin; (2) present along the lateral surface
+220	binary	Longitudinal ridge along the dorsolateral surface of surangular: (0) absent; (1) present
+221	binary	Dorsal surface of osteoderms ornamented with anterolaterally and anteromedially directed ridges (fleur de lys pattern of Osmolska et al., 1997): (0) absent; (1) present
+222	binary	Cervical region surrounded by lateral and ventral osteoderms sutured to the dorsal elements: (0) absent; (1) present
+223	binary	Appendicular osteoderms: (0) absent; (1) present
+224	binary	Supratemporal fenestra: (0) present; (1) absent
+225	multistate	Flat ventral surface of internal nares septum: (0) parallel sided; (1) tapering anteriorly; (2) tapering posteriorly
+226	multistate	Perinarial fossa: (0) restricted extension; (1) extensive, with a distinctly concave surface facing anteriorly; (2) large concave surface facing anteriorly, projecting anteroventrally from the external nares opening toward the alveolar margin
+227	binary	Premaxillary palate circular paramedian depressions: (0) absent; (1) present located anteriorly on the premaxilla
+228	multistate	Posterolateral region of nasals: (0) flat surface facing dorsally and well separated from the anterodorsal corner of the orbit; (1) expanded posterolaterally reaching the anterior tip of the palpebral facet but limited to the dorsal surface of the skull; (2) well developed posterolateral process that deflects ventrally, forming part of the lateral surface of the snout
+229	binary	Ventral half of the lacrimal: (0) extending ventroposteriorly widely contacting the jugal; (1) tapering ventroposteriorly, does not contact or contacts the jugal only slightly
+230	binary	Large foramen on the lateral surface of jugal, near its anterior margin: (0) absent; (1) present
+231	binary	Procumbent premaxillary alveoli: (0) absent; (1) present
+232	binary	Posterolateral end of palatines: (0) completely sutured to the pterygoids; (1) project posterolaterally as rodlike palatine bars
+233	binary	Participation of ectopterygoid in the lateral margin of the choanal opening: (0) absent or reduced, less than one third of this margin; (1) extensive forming half or more of this margin
+234	binary	Choanal opening: (0) opened posteriorly and continuous with pterygoid surface; (1) closed posteriorly by an elevated wall formed by the pterygoids
+235	binary	Ectopterygoid width at its contact with the ventral surface of pterygoid flanges: (0) lateromedially thin process; (1) lateromedially expanded with respect to the shaft of the ectopterygoid, covering approximately the lateral half of the ventral surface of the pterygoid flanges
+236	multistate	Evaginated maxillary alveolar edges: (0) absent; (1) present as a continuous sheet; (2) present as discrete evaginations at each alveoli
+237	binary	Foramen in perinarial depression of premaxilla: (0) absent; (1) present
+238	binary	Frontal anterior ramus with respect to tip of prefrontal: (0) ending posteriorly; (1) ending anteriorly
+239	binary	Premaxillary anterior alveolar margin orientation: (0) vertical; (1) inturned
+240	binary	Premaxillary tooth row orientation: (0) arched posteriorly from midline; (1) angled posterolaterally, at 120 degree angle
+241	binary	Last premaxillary tooth position relative to tooth row: (0) anterior; (1) anterolateral
+242	binary	Sutural contact between premaxilla and maxilla on dorsal surface of rostrum posterior to external nares: (0) Premaxillae posterior tip V-shaped, wedging between maxillae; (1) posterior end of premaxillae W-shaped with the anterior tip of maxillae wedging between premaxillae
+243	multistate	Maxilla-palatine suture: (0) palatine anteriorly rounded; (1) palatine anteriorly pointed; (2) palatine anterior end slightly invaginated; (3) palatine anterior end divided by a narrow and pointed process of the palatal branches of maxilla
+244	binary	Lateral surface of postorbital bar: (0) formed by postorbital and jugal; (1) only by postorbital
+245	binary	Enlarged foramen at anterior end of surangular groove: (0) absent; (1) present
+246	binary	Shape of antorbital fossa: (0) subcircular or subtriangular; (1) elongated, low, and oriented obliquely
+247	binary	Prefrontal lateral development: (0) reduced; (1) enlarged, extending laterally over the orbit
+248	binary	Foramen for the internal carotid artery: (0) reduced, similar in size to the openings for cranial nerves IX-XI; (1) extremely enlarged
+249	binary	Squamosal posterolateral region, lateral to paroccipital process: (0) narrow; (1) bearing a subcircular flat surface
+250	binary	Posteromedial branch of squamosal oriented: (0) transversely; (1) posterolaterally
+251	binary	Dorsal margin of squamosal occipital flange: (0) straight; (1) dorsally concave
+252	binary	Sculpture in external surface of rostrum: (0) absent; (1) present
+253	binary	Longitudinal depressions on palatal surface of maxillae: (0) absent; (1) present
+254	binary	Angle between medial and anterior margins of supratemporal fossa: (0) approximately 90 degrees; (1) approximately 45 degrees
+255	binary	Transverse process of sacral vertebrae directed: (0) laterally; (1) markedly deflected ventrally
+256	binary	Prefrontal and lacrimal around orbits: (0) forming flat rims; (1) evaginated, forming elevated rims
+257	binary	Nasal bones: (0) paired; (1) partially or completely fused
+258	binary	Posterior half of axis neural spine: (0) wide; (1) narrow
+259	binary	Deep fork of axial hypapophysis: (0) absent; (1) present
+260	binary	Olecranon process of ulna: (0) narrow and subangular; (1) wide and rounded
+261	binary	M. teres major and M. dorsalis scapulae: (0) insert separately on humerus; scars can be distinguished dorsal to deltopectoral crest; (1) insert with common tendon; single insertion scar
+262	binary	Anterior dentary alveoli: (0) project anterodorsally or weakly procumbent; (1) strongly procumbent
+263	binary	Dorsal and ventral rims of squamosal groove for external ear valve musculature: (0) parallel; (1) squamosal groove flares anteriorly
+264	binary	Ectopterygoid: (0) abuts maxillary toothrow; (1) maxilla broadly separates ectopterygoid from maxillary toothrow
+265	binary	Shallow fossa at anteromedial corner of supratemporal fenestra: (0) present; (1) no such fossa; anteromedial corner of supratemporal fenestra smooth
+266	binary	Lateral margins of frontal: (0) flush with skull surface; (1) elevated, forming ridged orbital margins
+267	binary	Capitate process of laterosphenoid: (0) oriented laterally; (1) anteroposteriorly toward midline
+268	binary	Paroccipital process development lateral to cranioquadrate opening: (0) short; (1) long
+269	binary	Extension of ectopterygoid to posterior tip of lateral pterygoid flange at maturity: (0) reaches tip; (1) does not reach tip
+270	binary	Incisive foramen: (0) completely situated far from premaxillary toothrow, at the level of the second or third alveolus; (1) abuts premaxillary toothrow
+271	multistate	Ventral surface of choanal septum: (0) smooth to slightly depressed; (1) marked by an acute groove; (2) vomeral choanal septum divided into bilateral laminae
+272	binary	Proximal-most portion of fibular head: (0) straight sided to weakly developed posteriorly; (1) very sharply projecting posteriorly, forming distinct extension
+273	binary	Posterodorsal spine at junction of posterior cervical rib process and tubercular process: (0) absent; (1) present
+274	binary	Longitudinal keels on dorsal surface of osteoderms: (0) restricted to the posterior edge of osteoderm; (1) are not
+275	binary	Jugal below the anteroventral corner of the orbit: (0) lacks; (1) possesses an emarginated orbital margin and an associated depression located on the dorsal region of the jugal
+276	multistate	Transverse ridge crossing frontal anteromedial to orbits: (0) absent; (1) present as ridge; (2) prominent anteriorly curved shelf (transverse interorbital crest sensu Andrade and Hornung, 2011) present; (3) anteroposteriorly oriented crest on frontal
+277	binary	Shallow hemispherical depression on the lacrimal and/or prefrontal anterior to the orbital margin (not articulation facet for palpebral): (0) absent; (1) present
+278	binary	Anterior half of palatines between suborbital fenestrae: (0) lateral margins are parallel to subparallel; (1) flared anteriorly
+279	multistate	Posterior half of palatines between suborbital fenestrae: (0) lateral margins are parallel to subparallel; (1) slightly constricted and flared posteriorly; (2) markedly constricted lateromedially at its posterior portion and flaring posteriorly
+280	binary	Posteroventral margin of the angular: (0) straight or gently arched dorsally; (1) strongly arched dorsally
+281	binary	Lateral margin of dorsal surface of squamosal: (0) squared off with continuous ear valve groove; (1) bears a prominent depressed area just anterior to the posterior lobe of the squamosal, groove for ear valve discontinuous
+282	binary	Fibular shaft distal to iliofibularis trochanter: (0) straight; (1) bowed posteriorly
+283	binary	Premaxillary teeth 1 and 2, position: (0) separated like adjacent teeth; (1) nearly confluent
+284	binary	Large nutrient foramen on palatal surface of premaxilla-maxilla contact: (0) small or absent; (1) present
+285	multistate	Incisive foramen size: (0) present and large (length equal or more than half the greatest width of premaxillae); (1) present or small; (2) absent
+286	binary	Premaxilla-maxilla lateral fossa excavating alveolous of last premaxillary tooth: (0) no; (1) yes
+287	binary	Shape of antorbital fenestra: (0) rounded or dorsoventrally high; (1) low and elongated, slit-like
+288	binary	Nasal exposure on lateral surface of rostrum: (0) deflecting gradually from the dorsal surface; (1) deflecting abruptly, forming an almost 90 degree angle between the dorsal and lateral surfaces
+289	binary	Paired crests along the prefrontal-frontal sutures: (0) absent; (1) present
+290	binary	Dorsal surface of frontal: (0) flat or slightly concave; (1) with a broad basin-like depressed area bordered posteriorly by a transversal ridge
+291	binary	Rugose surface on palatal surface of maxilla posterior to last tooth: (0) absent; (1) present
+292	binary	Ectopterygoid-palatine contact posterior to the suborbital fenestra: (0) not contacting; (1) contacting
+293	binary	Pterygoid ventral surface at the origin of the pterygoid flanges: (0) flat or slightly concave; (1) bearing a pterygoid parachoanal fossa located laterally or posterolaterally to choanal opening; a distinctly depressed area that perforates the pterygoid flanges in some taxa
+294	binary	Jugal, anterior and posterior processes: (0) inline dorsoventrally; (1) dorsal margin of anterior and posterior processes at a sharp angle to one another, both processes slope ventrally to form a strongly arched jugal
+295	multistate	Length of anterior process of quadratojugal: (0) either short or absent; (1) from long (less than half length of lower temporal bar) to moderate (one third of lower temporal bar); (2) long (greater than half of lower temporal bar)
+296	binary	Prezygapophyseal process of anterior cervical vertebrae: (0) anterodorsally projected and straight or slightly recurved; (1) dorsally projected and strongly recurved
+297	binary	Prezygapophyseal process of anterior to mid cervical vertebrae in lateral view: (0) anterior margin straight or evenly convex; (1) anterior margin bearing a distinct bulge at the midpoint of the prezygapophyseal process
+298	binary	Shape of the articular surface of the parapophysis in posterior cervical and anterior dorsals: (0) subcircular or ovoid with the major axis oriented anteroposteriorly; (1) subtriangular or ovoid with major axis oriented dorsoventrally
+299	binary	Number of dorsal veretebrae with the parapophyses between the level of the base and the roof of the neural canal: (0) one or less; (1) two or more
+300	binary	Medial surface of prezygapophyseal process of anterior to mid cervical vertebrae: (0) with an ovoid or triangular depression close to the neural canal; (1) flat or slightly convex
+301	binary	Spinopostzygapophyseal lamina in dorsal vertebrae: (0) absent; (1) present as a high and sharp lamina
+302	binary	Distinct rounded depression on the dorsal surface of neural arches of the anterior to mid dorsal vertebrae, located between the base of the neural spine and the postzygapophyseal process: (0) absent; (1) present
+303	binary	Relative position of the transverse process and the postzygapophysis in mid dorsal vertebrae: (0) postzygapophysis located dorsally to the transverse process; (1) postzygapophysis leveled with the transverse process
+304	binary	Dorsolateral end of first sacral rib: (0) located at the level of the neural canal; (1) dorsoventrally expanded, projecting dorsally above the level of the neural canal
+305	binary	Scapular blade: (0) no more than twice the length of the scapulocoracoid articulation; (1) scapular blade very broad and greater than twice the length of the scapulocoracoid articulation
+306	binary	Insertion mark dorsal to the glenoid facet of the scapula for the attachment of the M. triceps: (0) present as a well-developed ridge or tubercle; (1) absent
+307	binary	Recess ventral to the glenoid facet of the coracoid: (0) shallow and smoothly concave surface; (1) deep recess strongly concave in lateral view, overhung by a large ventral projection of the glenoid facet
+308	binary	Ventral expansion of the coracoid: (0) larger or equal to the proximal expansion; (1) less expanded than the proximal region
+309	binary	Orientation of the area of instertion of M. subscapularis above the internal tuberosity of the humerus: (0) obliquely oriented in anterior view, with the area of insertion facing proximomedially; (1) vertically oriented in anterior view, with the area of insertion facing medially
+310	binary	Anterior projection and profile of deltopectoral crest in humerus: (0) Well-developed crest bearing a pointed tubercle for the insertion of the supracoracoideus complex (sensu Meers, 2003); (1) low and anteriorly convex in lateral view, lacking a well-developed tubercle
+311	binary	Proximal third of the deltopectoral crest: (0) originating at the proximolateral corner of the humerus and running distally along the proximal region of the lateral margin of the humerus; (1) proximal origin medially displaced from the proximolateral corner of the humerus and running distally, leaving an anteriorly facing concave surface between the crest and the lateral margin of the anterior surface of the humerus (which probably corresponds to the insertion area of the M. coracobrachialis brevis dorsalis)
+312	binary	Orientation and extension of the distal half of the deltopectoral crest: (0) running along the lateral edge of the humerus or slightly deflected medially reaching, at the most, the lateromedial midpoint of the humeral shaft; (1) strongly deflected medially, surpassing the lateromedial midpoint of the anterior surface of the humeral shaft
+313	binary	Anterior surface of the distal half of the deltopectoral crest: (0) lateromedially narrow, forming a sharp ridge, in some cases with a slightly bulged apex; (1) lateromedially broad forming an expanded anterior surface
+314	binary	Circular depression on the posterior surface of the proximal end of the humerus, related to the insertion of the M. scapulohumeralis caudalis: (0) absent; (1) present
+315	binary	Posterior surface of the humerus with a distinct, sharply-delimited, pit at the proximodistal level of the apex of the deltopectoral crest, usually related to the insertion of the M. teres major and M. latissimus dorsi (sensu Meers, 2003): (0) absent; (1) present
+316	binary	Anteroproximal end of the distal articular surface of the humerus: (0) continuous with the anterior surface of the humeral shaft or incipiently projected anteriorly; (1) separated from the humeral shaft by a distinct step, formed by a concave and proximally facing shelf surface that extends lateromedially across the entire width of the distal humerus and is bound by two well developed supracondylar ridges
+317	binary	Lateral and medial surface of distal end of humerus: (0) flat and anteroposteriorly broad, similar in anteroposterior length to the lateromedial width of the distal end of humerus; (1) convex and reduced in comparison with the lateromedial width of the distal humerus
+318	binary	Articular surface for the ulna on the radiale: (0) facing posterolaterally; (1) facing posteriorly, not visible in lateral view
+319	binary	Proximodistal development of articular surface for the ulna on the radiale: (0) short and wide, being up to than 30% of the total length of the radiale; (1) proximodistally elongated, being more than 40% of the total length of the radiale
+320	binary	Distal region of articular surface for the ulnare in the radiale: (0) merging gradually with the posterolateral surface of the ulnar shaft; (1) usually triangular shaped, and separated from the ulnar shaft by a distinct step
+321	binary	Proximal region of articular surface for the ulnare in the radiale: (0) divided from the articular surface for the ulna by a crest, creating a distinct articular surface for the ulnare; (1) continuous with the articular surface for the ulna
+322	binary	Anterior surface of radiale: (0) smoothly convex; (1) bearing a proximodistal crest that extends along the shaft dividing the anterior surface of the radiale
+323	binary	Distolateral expansion of the ulnare: (0) absent, as (or less) expanded as the distomedial corner of the ulnare; (1) distinctly expanded and projecting more distally than the distomedial corner of the ulnare, forming a distinct process (“ulnar anterior projection” sensu Nascimento and Zaher, 2010)
+324	binary	Lateromedial width of shaft of metacarpal I: (0) as broad as the shaft of other metacarpals; (1) broader than other metacarpals, being the digit I the most robust element of the metacarpus
+325	binary	Development of the postacetabular process of the ilium: (0) well developed as a distinct process that extends anteroposteriorly at least 60% of the acetabular length; (1) extremely reduced or absent, extending anteroposteriorly not more than 50% of the acetabular length
+326	binary	Posterior end of the postacetabular process: (0) tapering posteriorly and ending in an acute tip; (1) subrectangular shaped with the posterior end vertically oriented, with its dorsoventral height being at least 60% of the height at the origin of the postacetabular process
+327	binary	Orientation of the ventral margin of the postacetabular process: (0) posterodorsally directed; (1) horizontally or slightly posteroventrally deflected
+328	binary	Dorsoventral position of the ventral margin of the postacetabular process (along its posterior third): (0) located at the same height or dorsally than the acetabular roof; (1) located at or ventrally than the dorsoventral midpoint of the acetabular height
+329	binary	Relative position of supraacetabular crest and iliac blade at the anterior region of the acetabulum of the ilium: (0) well separated from each other by a shallow concave surface; (1) merged together forming a single rugose surface for the insertion of the M. iliotibialis 1 and 2 (sensu Romer, 1923)
+330	binary	Anterior peduncle of ilium: (0) shallow concavity separating the anterior and posterior articular surface of the anterior iliac peduncle; (1) deep notch incising two well developed articular surfaces, which project anteroventrally forming an acute angle between them
+331	binary	Development of greater trochanter on proximal femur: (0) prominent, ridge-like lateral border that separates lateral surface of proximal femur from a flat posterior surface of proximal femur reaching down to the level of the fourth trochanter; (1) proximodistally short trochanteric surface lacking a distinct ridge that separates the lateral and posterior surfaces of the proximal femur and ending well above the fourth trochanter
+332	binary	Medial edge of the greater trochanter: (0) low ridge or convex surface; (1) forms a prominent sharp long crest offset from the medial surface of the femur
+333	binary	Development of insertion scar for PIFI1 and CFL anterior to fourth trochanter: (0) deep and rugose surface; (1) shallow and smooth depression
+334	binary	Lateral supracondylar ridge on anterior surface of distal femur: (0) prominent and broad lateral suprancondylar ridge separating the anterior concave surface of femur from the lateral surface; (1) absence of well developed lateral suprancondylar ridge, anterior surface of femur flat or slightly concave and continuous with the lateral surface of the distal femur
+335	binary	Distal half of tibial shaft in lateral view: (0) straight; (1) posteriorly bowed
+336	binary	Tibial shaft in anterior or posterior view: (0) straight or only slightly bowed; (1) markedly bowed laterally
+337	binary	Distal projection of tibial articular surfaces: (0) medial region of distal articular surface of distal tibia extends further distally than the lateral region, forming a strongly oblique distal margin of the tibia; (1) medial and lateral regions subequally extended, with distal margin subhorizontally oriented
+338	binary	Anterior margin of the tibial facet on the astragalus: (0) forming a well-defined ridge that reaches medially the ball-shaped region for the articulation of metatarsal I-II and closes the proximomedial corner of the anterior hollow of the astragalus; (1) forming a low ridge that is medially separated by a notch from the ball-shaped region for the articulation of the metatarsals I-II, failing to close the proximomedial corner of the anterior hollow
+339	binary	Planar and proximal calcaneal surfaces on the astragalus: (0) connected to each other forming a continuous articular surface that articulates with the calcaneal condyle, the margin of which forms the distolateral ridge-like margin of the anterior hollow of the astragalus; (1) separated from each other forming two distinct articular surfaces for the planar and proximal articular surfaces of the calcaneum
+340	binary	Articular surface for the distal tarsal 3 on astragalus: (0) proximodistally leveled with the distal end of the planar calcaneal facet and distal surface of the ball-like articulation for metatarsals I-II, in anterior view these structures form an elevated ridge that close the distal corner of the anterior hollow of the astagalus; (1) proximally inset creating a clear separation between the planar facet and the distal surface of the ball like articulation for metatarsals I-II, and leaving a distal notch along the margins of the anterior astragalar hollow
+341	binary	Astragalar-tarsal ligament pit on astragalus (sensu Sertich and Groenke, 2010) at the distal end of the anterior hollow: (0) not differentiated from the rest of the anterior hollow of the astragalus; (1) distinct depressionseparated from the anterior hollow by an obliquely oriented ridge running along the proximolateral margin of the astragalar-tarsal ligament pit
+342	binary	Development of proximal astragalar depression, located posteriorly to the tibial facet of the astragalus: (0) shallow concave depression; (1) deep depression with sharply delimited medial and anterior margins, forming a true astragalar fossa
+343	multistate	Shape of the fibular facet on the astragalus: (0) + subtrapezoidal with the proximodistal height of anterior margin higher than the posterior margin; (1) subrectangular with subequal anterior and posterior margins; (2) trapezoidal with the proximodistal height of its anterior margin lower that the posterior margin
+344	binary	Ridge along dorsolateral edge of calcaneal tuber and associated fossa medially to the ridge: (0) present; (1) absent
+345	binary	Calcaneal tuber with lateral tubercle and crest extending anteriorly from it: (0) present; (1) absent
+346	binary	Posterolateral region of the facet for distal tarsal 4 in calcaneum: (0) subrectangular with a right-angled posterolateral corner; (1) subtriangular shaped with an oblique posterolateral margin
+347	binary	Calcaneum with posterior astragalar facet: (0) subtriangular with proximal and lateral margins forming a right angle and an oblique medioplantar edge; (1) proximal and plantar edges subparallel to each other connected through a broad and rounded medial margin
+348	binary	Anterior margin of the suborbital fenestra: (0) maxilla precludes the ectopterygoid-palatine contact at the anterior margin of the suborbital fenestra; (1) ectopterygoid prjects anteromedially contacting (or almost reaching) the anterolateral end of the palatine, mostly or completely excluding the maxilla from the anterior margin of the suborbital fenestra
+349	binary	Posterior end of the glenoid facet of articular: (0) located above the surangular-angular suture; (1) ventrally recessed, located at or below the dorsoventral midpoint of the posterior mandibular ramus (i.e., surangular forming a high lateral wall that covers the posterior end of the glenoid facet)
+350	binary	Ventral margin of the lateral edge of squamosal, above otic recess: (0) straight or slightly sinusoidal; (1) bearing a highly convex ventral outgrowth anteriorly to a small but highly concave concavity located at the level of the otic aperture
+351	binary	Jugal anteroventral process between maxilla and ectopterygoid: (0) absent; (1) present, jugal extending anteriorly a short triangular process that wedges between the ecotpterygoid and maxilla on the lateroventral surface of the skull at the level of the orbits (“sickle-like medial process present on the ventral surface of the anterior jugal ramus” sensu Andrade and Bertini, 2008a)
+352	binary	Posterior maxillary surface at the anteroventral region of the orbit: (0) dorsoventrally thin and horizontal, forming the posterior end of the palatal branch; (1) forming an orbital lamina, a vertical wall that restricts the opening of the nasal cavity into the orbit
+353	binary	Frontal shape along its suture with the prefrontal: (0) relatively broad and tapering gradually anteriorly; (1) broad tabular-shaped with lateral sutures with prefrontals parallel to each other
+354	binary	Temporo-orbital foramen: (0) enclosed between the parietal and squamosal; (1) completely enclosed within squamosal
+355	binary	Ornamentation on dorsal surface of the posterolateral process of squamosal: (0) present; (1) absent
+356	multistate	Anterior extension of the otic recess: (0) restricted to the squamosal; (1) extends on the posterior region of the lateral surface of the postorbital; (2) extends along the entire length of the postorbital, which has an anterior transverse lamina that separates the otic recess from the orbit
+357	multistate	Quadrate contact with basioccipital: (0) absent; (1) located on the ventral surface of the braincase; (2) well developed medial crest of quadrate meets the basioccipital on the occipital surface of the skull, excluding the exoccipital from the ventral margin of the occipital surface
+358	binary	Supraoccipital lateromedial width: (0) extensive, occupying half of the lateromedial width of the occipital table; (1) narrow, occupying less than one third of the lateromedial width of the occipital table
+359	binary	Entrance of internal carotid artery into occipital surface of the skull: (0) located close to the ventral end of the exoccipital, ventrally separated from the opening for the cranial nerves IX-XI; (1) located dorsally, close to and within the same depression as the foramina for the cranial nerves IX-XI
+360	binary	Sagittal ridge on the ventral half of the posterior surface of the basioccipital: (0) absent or poorly developed; (1) present
+361	binary	Palatine width at the level of the anterior end of suborbital fenestra: (0) broad, close to half the width of the maxillary palate; (1) narrow, approximately 25% the withd of the maxillary palate
+362	binary	Longitudinal sulcus (and associated foramina) on the ventral surface of palatines between suborbital fenestra: (0) absent; (1) present
+363	binary	Anterior region of dentary symphysis in ventral view: (0) lacking a distinct anterior process, lateral margin of the dentaries diverge gradually; (1) having a distinct anterior process with parallel lateral margins
+364	multistate	Relative length and width of anterior (parallel sided) process of dentary symphysis: (0) short and as broad as long; (1) elongated, being approximately twice as long as wide; (2) extremely long and narrow, being approximately three times as long as wide
+365	binary	Size of neurovascular foramina on mid to posterior region of alveolar edge of the dentary: (0) small; (1) extremely large, being approximately as anteroposteirorly long as an alveolus
+366	multistate	Sutural contact between dentary and surangular above the external mandibular fenestra: (0) dentary overlaps surangular; (1) surangular overlaps dentary; (2) interdigitated and vertically oriented suture
+367	binary	Posterodorsal branch of dentaries (above external mandibular fenestra): (0) single branch sutured to the ventral margin of the anterior process of the surangular; (1) divided into a ventral and a dorsal process exposed on the lateral surface of the lower jaw, the dorsal process fits into the large notch between the medial and lateral rami of the bifurcated anterior end of the surangular
+368	multistate	Location of the anterior opening for the mandibular nerve (V3): (0) located at or close to the rostral margin of the splenial; (1) enclosed in the splenial and located on the anterior region of splenial (i.e., anterior foramen intermandibularis oralis sensu Brochu, 1999); (2) enclosed in the splenial but located at the anteroposterior midpoint of the splenial
+369	binary	Foramen intermandibularis caudalis: (0) present and enclosed between the angular and splenial below the mandibular adductor fossa; (1) absent with imperforated splenial-angular suture
+370	binary	Location of the posterior peg in mandibular symphysis: (0) located on the ventral surface of symphysis; (1) located above the ventral surface, on the posterior surface of the symphysis
+371	binary	Smooth elongated fossa extending along ventral margin of external mandibular fenestra on the angular: (0) absent, lateral surface of the angular reaching the ventral edge of the fenestra; (1) present, separated from the lateral surface of the angular by a sharp ridge
+372	binary	Coronoid tuberosities on the medial surface of anterior region of surangular: (0) absent or poorly developed; (1) well developed, forming prominent elongated crests divided by a deep longitudinal sulcus
+373	binary	Dorsal surfaces of the lateral glenoid facet and the lateral flange of the retroarticular process: (0) glenoid facet separated from the retroarticular surface by a ridge or a step; (1) continuous
+374	binary	Length of the lateral flange of the retroarticular process relative to the lateromedial width of the glenoid facets of the articular: (0) shorter; (1) approximately the same length or longer
+375	binary	Rounded bulge at the posterior end of the lateral flange of the retroarticular process: (0) absent; (1) present
+376	binary	Orientation of the ridge on the dorsal surface of retroarticular process that divides the of the lateral and medial flanges of the retroarticular process: (0) directed posteriorly, parallel to the longitudinal axis of the mandibular ramus; (1) directed posterolaterally, approximately at 45 degrees with the longitudinal axis of the mandibular ramus
+377	binary	Small bulge located proximally on the medial flange of the retroarticular process, posteriorly to the medial glenoid facet of the articular and associated with the foramen aerum in some taxa: (0) absent; (1) present
+378	multistate	Anteromedial end of medial flange of the retroarticular process: (0) connected to the posteromedial corner of the medial glenoid facet of the articular through a dorsally directed crest; (1) extending anteriorly as a distinct anterior process up to the level of the anteroposterior midpoint of the medial glenoid of the articular; (2) projecting anteroventrally as deep pendant process
+379	binary	Orientation of medial flange of the retroarticular process: (0) facing dorsally or slightly dorsomedially, having a similar orientation to the lateral flange to the medial flange of the retroarticular process; (1) facing medially, strongly deflected and forming an angle of approximately 90 degrees with the dorsal surface of the lateral flange
+380	binary	Medial edge of the medial flange of the retroarticular process: (0) straight or slightly convex; (1) strongly convex forming a paddle-shaped medial flange; its margin forms an extensive arch of approximately half circumference when viewed in dorsal view
+381	binary	Transitional tooth located at the contact between the premaxilla and maxilla, both of which contribute to the alveolar walls: (0) absent; (1) present
+382	binary	Number of strongly procumbent teeth on the anterior region the mandibular symphysis: (0) one tooth on each dentary; (1) two procumbent teeth on each dentary
+383	binary	Implantation of lower incisiviforms: (0) in separate alveoli; (1) in a continuous alveolar groove
+384	binary	Left and right toothrow along mandibular symphysis: (0) well separated from each other by a broad dorsal surface of the symphysis; (1) closely located to each other (forming a symphyseal tooth battery in most taxa)
+385	binary	Apico-basal ridges on the enamel surface of incisiviforms and caniniform: (0) absent; (1) well-developed
+386	binary	Apico-basal ridges on the enamel surface of posterior teeth: (0) absent; (1) present
+387	binary	Separation of apico-basal ridges on the enamel surface of teeth: (0) fine enamel ridges that are closely spaced to each other (flutting); (1) ridges, usually with a broad base, well spaced from each other
+388	multistate	Size variation of denticles along denticulated carinae: (0) absent or minor variation; (1) variable, with denticles at the central region of the carinae being approximately twice the size (height and width) of both apical and basal denticles; (2) decreasing gradually along the carina from the apex to the base of the crown, apical denticles are more than three times the height of the basal denticles
+389	binary	Thin enamel ridge (loph) connecting adjacent denticles instead of presenting distinct interdenticular slits: (0) absent; (1) present
+390	binary	Horizontal cingula along the buccal and/or lingual margin of the base of the crown of postincisiform teeth: (0) absent; (1) present, with accessory cusps and styli
+391	binary	Posterior teeth with accessory apicobasally oriented keels bearing cusps or tuberous denticles located lingually and buccally from the major central keel: (0) absent; (1) present
+392	binary	Outer enamel surface (between carinae, apicobasal ridges, or flutting, if present): (0) smooth; (1) rugose
+393	binary	Rugose texture on outer enamel surface: (0) formed by anastomizing grooves and ridges; (1) formed by small globular protuberances (“pebbled enamel” sensu Price, 1950) closely spaced to each other
+394	binary	Tooth-tooth occlusion wear facets in posterior teeth: (0) absent; (1) present
+395	binary	Location and orientation of tooth-tooth occlusion wear facets in posterior teeth: (0) oriented horizontally on the occlusal surface of the crown, parallel to the longitudinal plane of the skull; (1) located mesiolingually from the apex of the crown in upper teeth and buccodistally from the apex in lower teeth (Pol, 2003: fig. 3; Lecuona and Pol, 2008: fig. 1), oriented along a plane that is oblique to the longitudinal and sagittal planes of the skull
+396	binary	Prominent depression on palate near alveolar margin at level of sixth or seventh alveolus: (0) absent; (1) present
+397	binary	Gap on line of large neurovascular foramina on lateral surface of maxilla, along alveolar margin: (0) absent, foramina form single continuous row; (1) present with a gap between anterior series and posterior series of foramina
+398	binary	Lateral surface of jugal-ectopterygoid contact: (0) inset from lateral jugal margin; (1) confluent with lateral jugal margin
+399	binary	Ventral margin of jugal at posterior end of ectopterygoid contact: (0) continuous with the infratemporal bar of jugal; (1) suborbital region of jugal separated by a notch from infratemporal bar of jugal
+400	binary	Single or paired large neurovascular foramina on lateral surface of premaxilla, at its posterolateral corner: (0) absent; (1) present
+401	multistate	Prefrontal-prefrontal medial contact: (0) absent (with a broad contact between nasal and frontal); (1) anterior region of prefrontals project a medial pointed process that almost touch the other prefrontal (with a tiny contact between nasal and frontal) or touch each other as a punctual contact; (2) contact present along mostly of the dorsal medial edge
+402	binary	Maxillary palatal sagittal contact: (0) smooth; (1) bearing a longitudinal series of foramina
+403	binary	Quadrate lateral depression: (0) absent; (1) present and elongated, reaching close to or extending into the quadratojugal-quadrate suture
+404	binary	Periotic quadrate fenestrae on lateral surface of quadrate: (0) visible in lateral view; (1) internalized in otic notch
+405	binary	Medial palatal contact between suborbital fenestra: (0) smooth, unreinforced suture [comparison with Dollman & Choiniere, character 11]; (1) distinctly raised forming a ridged suture along its whole extension
+406	binary	Posteroventral symphyseal depressions: (0) absent; (1) present
+407	binary	Extension of frontal sagittal ridge: (0) extending along the entire frontal dorsal surface; (1) failing to reach the anterior end of the frontal, extending up to 75% of its anteroposteriorlength
+408	binary	Supraoccipital dorsal exposure on skull roof: (0) subtriangular or crescentic shaped with the maximum anteroposterior length located along the sagittal plane and lateral regions anteroposteriorly shorter; (1) forming a anteroposteriorly short but lateromedially broad surface sutured to the posteriormost portion of parietal and squamosal, with the lateral ends as anteroposteriorly long as the central region
+409	binary	Sagittal torus on maxillary palatal shelves: (0) absent; (1) present
+410	binary	Groove located on premaxillary lateral surface, running anteroventrally from the dorsoventral midpoint of its posterior margin: (0) absent; (1) present
+411	binary	Suture between the postorbital and the squamosal in lateral view: (0) straight or almost straight, vertical or oblique; (1) convex anteriorly
+412	binary	Anterolateral corner of supratemporal fossa: (0) with a continuous rim formed by the postorbital dorsal surface; (1) with a transversely oriented groove on dorsal surface of postorbital interrupting the anterolateral rim of the supratemporal fossa
+413	binary	Acromial region of the scapula: (0) not distinctively expanded, forming an angle of more than 120º with the major axis of the scapula; (1) expanded, with a cuadrangular proximal end in lateral view and forming an angle of 105º or less with the major axis of the scapula
+414	binary	Glenoid facet on the scapula: (0) Proximolaterally exposed; (1) exposed proximally, being concave on lateral view, forming a dorsal roof to the glenoid facet of the coracoid
+415	binary	Bulge on the anterior margin of the glenoid facet on the scapula: (0) absent; (1) present
+416	binary	Posterior edge of the scapular blade: (0) smooth; (1) with a posterior flange that can be inferred as the insertion of the scapulosternal ligament
+417	binary	Anteroposterior development of the glenoid facet on the coracoid: (0) short, well posterior to the level of the coracoid foramen; (1) long, reaching or almost reaching the level of the coracoid foramen
+418	binary	Crest on the posterior surface of the proximal end of the humerus: (0) passing just anteriorly to the scar of the common insertion of the M. teres major and M. latissimus dorsi; (1) finishing dorsally to this scar
+419	binary	Anterolateral process of the ulna: (0) displaced anteriorly, leaving the proximal surface of articulation with the radius exposed anteriorly; (1) on the lateral surface of the proximal end, leaving the proximal surface of articulation with the radius exposed anterolaterally
+420	binary	Region between the anterolateral process of the ulna and the olecranon (or posterior process) in proximal view: (0) convex; (1) concave, bearing a well-developed furrow that extends onto the lateral surface of the ulna, that can be inferred as associated with the insertion of the M. flexor ulnaris
+421	binary	Proximal (proximodorsal) process of the radiale: (0) absent; (1) present
+422	binary	Ungual manual phalanges: (0) lateromedially broad, with a convex and gently rounded ventral surface; (1) lateromedially compressed, with a longitudinal crest along the whole ventral surface
+423	binary	Anteroproximal process of the ischium: (0) anteroposteriorly long and dorsoventrally low, with the distal end being 3 times smaller than the whole length of the process; (1) anteroposteriorly short and dorsoventrally tall, with the distal end equal or almost equal to the whole length of the process
+424	binary	Fibular facet on the fibular condyle of the femur: (0) starting anteriorly to the level of the posterior end of the medial condyle; (1) starting posteriorly to the level of the posterior end of the medial condyle
+425	binary	Distal end of the fibula in distal view: (0) rounded; (1) triangular
+426	binary	Strong dorsal crest separating the dorsal region of the anterior hollow of the astragalus from the astragalar-tarsale ligament pit: (0) absent; (1) present
+427	binary	Vascular foramen on the anterior hollow: (0) absent; (1) present
+428	binary	Strong median crest oriented proximodistally on the posterior surface of the astragalus connecting the distal roller with the posteromedial edge of the proximolateral process of the astragalus, closing posteriorly the proximal depression of the astragalus: (0) absent or not continuous; (1) present
+429	binary	Dorsal surface of the calcaneal tuber: (0) lacks; (1) has a small nutrient foramen around its mid length
+430	binary	Lateral bulge on the atlantal neural arch: (0) absent; (1) present
+431	binary	Hypapophysis on the axis: (0) absent or poorly developed; (1) present as a strong anteroventral process
+432	binary	Prespinal fossa on the cervical vertebrae: (0) absent or shallow; (1) deep, forming a strong depression on the dorsal surface of the neural arch
+433	binary	Neural spines of the anterior cervical vertebrae: (0) vertical or posteriorly slanted; (1) anteriorly slanted
+434	binary	Ventral keel on the ventral surface of the cervical vertebrae: (0) absent or weak, not reaching the posterior margin of the centra; (1) strongly developed, reaching the posterior margin of the centra
+435	binary	Ventral keel on the ventral surface of the anterior dorsal vertebrae: (0) absent or weak, not reaching the posterior margin of the centra; (1) strongly developed, reaching the posterior margin of the centra
+436	binary	Parapodiapophyseal laminae on the anterior dorsal vertebrae: (0) absent or weakly developed; (1) present as sharp laminae uniting the para and diapophyses, not leaving a concavity between both processes
+437	multistate	Last dorsal vertebrae in which the parapophyses are in contact with the neurocentral suture: (0) D2 or anteriorly; (1) D3; (2) D4 or posteriorly
+438	binary	Sacral rib scars: (0) contacting each other; (1) separated each other by a non-articular surface
+439	binary	Ratio of femoral length versus tibial length: (0) greater than one (femur longer than the tibia); (1) femur and tibia of equal length or tibia longer than femur
+440	binary	Shape of the splenials at the symphysis in dorsal view: (0) contacting each other obliquely, forming “V-shaped” anterior tapering process; (1) contacting each other transversally, forming a broad anterior process
+441	binary	Maxillary contribution to the antorbital fossa: (0) posteriorly tapering; (1) as dorsoventrally high as the maxillary lateral surface between antorbital fossa and alveolar margin and extending posteriorly up to the posterior end of the antorbital fossa
+442	binary	Distal condyles of femur, distal extension: (0) symmetrically extended; (1) asymmetrically extended, the lateral one larger and more distally extended
+443	binary	Hook or expansion in the posterior vertex of the scapular blade, formed by its posterior and dorsal margins: (0) absent; (1) present
+444	binary	Ratio between the length of the deltopectoral crest (Dc) and the total length (TL) of the humerus (= Dc hu / TL hu): (0) < 25%; (1) > 25%
+445	binary	Ratio between the diameter of the shaft (Dsh) of the humerus at its mid-length and the total length (TL) of the humerus (= Dsh hu/ TL hu): (0) ≤ 7%; (1) > 7%
+446	multistate	Ratio between the total length of the humerus and the width of the proximal end of the bone: (0) between 2.15 and 2.3; (1) between 2.8 and 3.2; (2) between 3.7 and 4.74; (3) ≥ 5.0
+447	binary	Ratio between the total length of the ulna and the total length of the humerus (= TL ul / TLhu): (0) ulna < humerus; (1) ulna > humerus
+448	binary	Width of the femoral shaft in relation to the total length of the bone (= BS fe / TL fe): (0) < 9%; (1) > 9%

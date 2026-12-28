@@ -2,6 +2,22 @@
 (function(){
 'use strict';
 function quote(tx){return "'"+tx.replaceAll("'","''")+"'"}
+// Interpret only unambiguous numbered state definitions. In particular, keep
+// repeated state numbers in the original text instead of silently renumbering.
+function description(text){
+ const raw={name:text,states:[]};
+ const parts=text.split(/(?:^|: |; )\((\d{1,2})\) /);
+ if(parts.length===1 || parts.length!==1+2*(text.match(/\(\d{1,2}\)/g)||[]).length)return raw;
+ const name=parts[0], states=[];
+ for(let i=1;i<parts.length;i+=2){
+   const index=Number(parts[i]);
+   if(index<states.length||index>31||String(index)!==parts[i]||!parts[i+1])return raw;
+   while(states.length<index)states.push('');
+   states.push(parts[i+1]);
+ }
+ const suffix=states.map((label,i)=>label?'('+i+') '+label:'').filter(Boolean).join('; ');
+ return (name?name+': ':'')+suffix===text?{name,states}:raw;
+}
 function ranges(xs){
   let parts=[];
   for(let i=0;i<xs.length;){
@@ -20,19 +36,34 @@ function exportNexus(m,newicks=[]){
  const rows=m.taxa.map(tx=>{
     const cells=m.matrix[tx].map((v,i)=>{
       if(v==='-'||v==='?')return v;
-      for(const c of v)max=Math.max(max,parseInt(c,36));
-      const token=v.toUpperCase();
-      if(v.length===1)return token;
+      const compact=v.replace(/\s+/g,"");
+      for(const c of compact)max=Math.max(max,parseInt(c,36));
+      const token=compact.toUpperCase();
+      if(compact.length===1)return token;
       return m.polymorphs?.[tx]?.[i]===v?'('+token+')':'{'+token+'}';
     });
     return '    '+quote(tx)+'  '+cells.join('');
  });
+ const labels=[], used=new Set();
+ for(const c of cols){
+   const text=m.cnames?.[c];
+   if(!text)continue;
+   let {name,states}=description(text);
+   // A short heading can recur for different characters. Use the full
+   // description for these homonyms, retaining the separate state labels.
+   if(name && used.has(name.toLowerCase()))name=text;
+   if(name)used.add(name.toLowerCase());
+   max=Math.max(max,states.length-1);
+   labels.push('    '+(c+1)+(name?' '+quote(name):'')+
+     (states.length?' / '+states.map(s=>s?quote(s):'_').join(' '):''));
+ }
  const symbols=Array.from({length:max+1},(_,i)=>i.toString(36).toUpperCase()).join(' ');
- const lines=['#NEXUS','[PaleoForest 2.1]'];
+ const lines=['#NEXUS','[PaleoForest]'];
  if(Object.keys(m.costs||{}).length)lines.push('[Sankoff cost tables are external to this file. See the PaleoForest JSON project.]');
  if(m.gapAsState)lines.push('[Gaps treated as a separate state by PaleoForest. Restore the setting from the JSON project.]');
  lines.push('BEGIN TAXA;','  DIMENSIONS NTAX='+m.taxa.length+';','  TAXLABELS',...m.taxa.map(tx=>'    '+quote(tx)),'  ;','END;','',
    'BEGIN CHARACTERS;', '  DIMENSIONS NCHAR='+cols.length+';', '  FORMAT DATATYPE=STANDARD GAP=- MISSING=? SYMBOLS="'+symbols+'";',
+   ...(labels.length?['  CHARSTATELABELS',labels.join(',\n')+';']:[]),
    '  MATRIX',...rows,'  ;','END;','','BEGIN ASSUMPTIONS;');
  const type=['unord','ord'].map((label,i)=>{
    const cs=cols.filter(c=>ord.has(c)===!!i);
@@ -56,11 +87,31 @@ function exportNexus(m,newicks=[]){
  }
  return lines.join('\n')+'\n';
 }
+// Annotations depend on the actual rows and columns, not the file name,
+// tree search settings, character weights or existence of a precomputed run.
+function attachLabels(mx,lang){
+ if(!window.PFCases || !mx?.taxa?.length)return mx;
+ const n=mx.matrix[mx.taxa[0]].length;
+ const compact=v=>String(v).replace(/\s+/g,'');
+ for(const c of PFCases.cases){
+   if(c.nt!==mx.taxa.length||c.nc!==n)continue;
+   const sample=window.PFSamples?.[c.key];
+   const src=c.key==='arackar'?window.PF_DATA:sample&&PFImport.matrix(sample.tnt,lang);
+   if(!src||!src.taxa.every((tx,i)=>mx.taxa[i]===tx&&mx.matrix[tx]?.length===n&&
+      mx.matrix[tx].every((v,j)=>compact(v)===compact(src.matrix[tx][j]))))continue;
+   const prior=PFCases.get(mx.exampleKey);
+   if(!prior||prior.source!==c.key)mx.exampleKey=c.key;
+   const labels=sample?.cnames||src.cnames;
+   if(labels)mx.cnames=labels.map((s,i)=>mx.cnames?.[i]?.trim()?mx.cnames[i]:s);
+   break;
+ }
+ return mx;
+}
 function matrix(raw,lang,base=0){
- if(!/^\s*#NEXUS\b/i.test(raw))return PFImport.matrix(raw,lang,base);
+ if(!/^\s*#NEXUS\b/i.test(raw))return attachLabels(PFImport.matrix(raw,lang,base),lang);
  const data=PFNexus.read(raw,lang);
  data.format='NEXUS';
- return data;
+ return attachLabels(data,lang);
 }
 function tntTrees(m,trees){
  const ids=new Map(m.taxa.map((tx,i)=>[tx,i]));
@@ -87,5 +138,5 @@ function match(mx,l){
  }
  return null;
 }
-window.PFExchange={matrix,exportNexus,tntTrees,match};
+window.PFExchange={attachLabels,matrix,exportNexus,tntTrees,match};
 })();

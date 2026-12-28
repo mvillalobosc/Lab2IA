@@ -6,6 +6,7 @@
   "note": "Titanosaurio del Cretacico Superior de Atacama, Chile (Rubilar-Rogers et al. 2021).",
   "files": [
     "ages.csv",
+    "characters.txt",
     "matrix.tnt",
     "trees.nwk",
     "trees.tre"

@@ -397,7 +397,7 @@
     ageSrc: {},                             // taxón -> 'csv' | 'pbdb' | 'manual'
     pbdb: null,                             // último resultado de consulta PBDB
     pars: null, parsBest: null, notMP: [], deg: null,  // parsimonia
-    parsCfg: null, applied: null, consensus: [], keepConsensus: false
+    parsCfg: null, applied: null, consensus: [], keepConsensus: false, charTx: null
   };
   const METHOD_KEYS = ['PAM', 'K-Means', 'FANNY', 'CLARA', 'SOM', 'DBSCAN', 'MST-kNN'];
   const NO_K = ['DBSCAN', 'MST-kNN'];   // determinan k por sí mismos
@@ -425,9 +425,9 @@
     const d=S.data;
     const summary={
       format:'PaleoForest.landscape',version:1,
-      name:d.name,taxa:d.taxa,source:activeCase()?.doi||null,inputRun:d.run||d._handoff||null,
+      name:d.name,taxa:d.taxa,source:activeCase()?.doi||activeCase()?.url||null,inputRun:d.run||d._handoff||null,
       trees:d.newicks,ages:d.ages,ageSources:S.ageSrc,
-      characterSettings:S.applied||S.parsCfg,matrix:d.matrix,excludedConsensus:S.consensus,
+      characterSettings:S.applied||S.parsCfg,matrix:d.matrix,cnames:d.cnames||[],excludedConsensus:S.consensus,
       analysis:{methods:Object.keys(S.methods).filter(k=>S.trees.length>=3&&S.methods[k]&&(k!=="DBSCAN"||S.trees.length>=5)),k:[S.kmin,S.kmax],projection:S.proj,rfDecimals:2},
       results:{scores:S.pars,medoid:S.gm+1,clusterMedoids:Object.fromEntries(Object.entries(S.cm).map(([k,v])=>[k,v+1])),groups:S.labels,metrics:S.rows.map(({_labels,...r})=>r)}
     };
@@ -436,6 +436,8 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pretty = n => String(n).replace(/_/g, ' ');
+  const taxonLabel = n => n==='MUHNCAL_20173'?'Gondwananectes osvaldoi · MUHNCAL 20173':pretty(n);
+  const matchLabel=(n,q)=>n.toLowerCase().includes(q)||taxonLabel(n).toLowerCase().replace(/ /g,'_').includes(q);
   const gl = id => I18N[S.lang].gloss[id]; // [term, def]
   // ayuda contextual inline
 
@@ -579,17 +581,21 @@
    * 6. Pipeline (usa funciones globales de pipeline.js)
    * ==================================================================== */
   function ageSource(a,tag) {
+    if(/^(?:PF-REF estimate \||Wikipedia ·)/.test(a.source||''))return 'ref_est';
+    if(/^PF-CL estimate \|/.test(a.source||''))return 'cl_est';
     if(/^Paleobiology Database ·/.test(a.source||''))return 'pbdb';
     if(['env','pbdb','manual','strat'].includes(a.source))return a.source;
     return tag||'csv';
   }
-  function loadDataset(d, srcTag) {
+  function loadDataset(d, srcTag, useDefaults=true) {
     /* El conjunto de origen, tal cual llegó. Sin esto, cualquier recarga interna
        tenía que ir a buscar window.PF_DATA —el ejemplo— y borraba lo que el
        usuario hubiera cargado o recibido del módulo 1. */
     S.source = d; S.sourceTag = srcTag;
     S.data = JSON.parse(JSON.stringify(d));   // copia: las edades se editan en vivo
+    S.charTx = null;
     S.data.ages = S.data.ages || {};
+    if(useDefaults) PFChile.apply(S.data.taxa,S.data.ages,activeCase()?.key);
     S.isExample=!!PFCases.get(d.key); S.clades=null; S.hlCluster=null; S.reorder=false;
     S.trees = S.data.newicks.map(parseNewick);
 
@@ -897,6 +903,12 @@
 
   function panel(html) { const p = document.createElement('div'); p.className = 'panel on'; p.innerHTML = html; return p; }
 
+  function charactersButton() {
+    return S.data.matrix && S.data.matrix[S.data.taxa[0]]
+      ? `<button type="button" id="show-characters" class="toolbtn">${tr('Ver caracteres y estados','View characters and states','Ver caracteres e estados')} →</button>`
+      : '';
+  }
+
   function render() {
     MAIN.innerHTML = '';
     const fn = [pHome, pData, pConfig, pDistances, pMethod, pForest, pMedoid, pAges, pTemporality][S.step];
@@ -909,18 +921,27 @@
         line.innerHTML=`<b>${esc(S.data.name)}</b> · ${S.trees.length} ${esc(t('st_trees').toLowerCase())} · ${S.data.taxa.length} ${esc(t('st_taxa').toLowerCase())}
           ${S.data.run?.truncated||S.data._handoff?.truncated?`<span>· ${tr('Muestra limitada','Capped sample','Amostra limitada')}</span>`:''}
           ${S.parsCfg.implied?'· '+tr('Pesos implícitos','Implied weights','Pesos implícitos')+' k='+S.parsCfg.implied:''}
+          ${S.step===2?charactersButton():''}
           ${S.computed?`<button class="toolbtn" id="pf-record">↓ ${tr('Informe JSON','JSON report','Relatório JSON')}</button>`:''}`;
         el.prepend(line); if(S.computed)$('#pf-record').onclick=exportRun;
         if(S.step===6||S.step===8){
           const input=$('#md-search,#tm-search',el), box=$('#md-viz,#tm-viz',el);
           if(c&&input&&box){
             const btn=document.createElement('button');btn.className='toolbtn';btn.textContent=tr('Ubicar ','Locate ','Localizar ')+c.name.split(' ')[0];
-            btn.onclick=()=>{input.value=c.name.split(' ')[0];input.dispatchEvent(new Event('input'));};
+            btn.onclick=()=>{const focus=PFCases.focal(S.data);
+              input.value=pretty(focus);input.dispatchEvent(new Event('input'));};
             input.parentElement.before(btn);
           }
         }
       }
       navBar(el);
+      const showCharacters = $('#show-characters',el);
+      if (showCharacters) showCharacters.onclick = () => {
+        if (S.computing) return;
+        if (S.step !== 1) go(1);
+        $('#ce-card')?.scrollIntoView({block:'start',behavior:'instant'});
+        $('#ce-taxon')?.focus({preventScroll:true});
+      };
     }
     renderFooter();
   }
@@ -1011,6 +1032,7 @@
       <div class="statrow">${[[d.nTaxa,L.st_taxa],[d.matrix?.[d.taxa[0]]?.length??'—',tr('Caracteres','Characters','Caracteres')],[d.nTrees,L.st_trees],[Object.keys(d.ages).length,L.st_ages]].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
       ${c?`<div class="case-info" style="margin-top:14px">${S.data.key==='handoff'?`<a href="${PFCases.link(c)}" target="_blank" rel="noopener">${c.ref} ↗</a>`:PFCases.note(c,S.lang)}</div>`:''}
       <button class="btn" id="h-cfg">${L.steps[2]} →</button>
+      ${charactersButton()}
       ${S.computed?`<button class="btn ghost" id="h-forest">${L.steps[5]} →</button>`:''}
     </section>`;
   }
@@ -1087,7 +1109,7 @@
     if (keep) keep.onclick = () => {
       S.keepConsensus = true;
       const src=S.ageSrc,n=S.imputed,pc=S.parsCfg;
-      loadDataset({...S.data,newicks:S.source.newicks,nTrees:S.source.newicks.length},S.sourceTag);
+      loadDataset({...S.data,newicks:S.source.newicks,nTrees:S.source.newicks.length},S.sourceTag,false);
       S.ageSrc=src;S.imputed=n;S.parsCfg=pc;   // el conjunto actual, no el ejemplo
       toast(I18N[S.lang].cons_kept);
       go(2);   // Configuración
@@ -1100,7 +1122,7 @@
       d.nTrees = d.newicks.length;
       S.keepConsensus = true;   // ya están filtrados; no volver a tocar
       const src=S.ageSrc,n=S.imputed,pc=S.parsCfg;
-      loadDataset(d,S.sourceTag);S.ageSrc=src;S.imputed=n;S.parsCfg=pc;
+      loadDataset(d,S.sourceTag,false);S.ageSrc=src;S.imputed=n;S.parsCfg=pc;
       toast(I18N[S.lang].pars_dropped.replace('{n}', d.nTrees));
       go(2);   // Configuración
     };
@@ -1162,7 +1184,16 @@
         const m=PFExchange.matrix(await PFImport.text(f),S.lang);
         if(!p.isConnected)return;
         PFImport.trees(S.data.newicks.join('\n'),m.taxa,S.lang);
-        Object.assign(S.data,{rawCcode:"",polymorphs:{},warnings:[],format:"TNT"},m,{costs:{},implied:null,gapAsState:!!m.gapAsState,parsRef:null});
+        // Replacing the matrix also replaces its labels. An unrelated upload
+        // must never inherit character definitions from the previous file.
+        const previous=activeCase();
+        const sameStudy=previous && (previous.source||previous.key)===m.exampleKey;
+        Object.assign(S.data,{rawCcode:"",polymorphs:{},warnings:[],format:"TNT"},m,{
+          key:S.data.key==='handoff'?'handoff':null,
+          exampleKey:sameStudy?previous.key:m.exampleKey,cnames:m.cnames||[],
+          costs:{},implied:null,gapAsState:!!m.gapAsState,parsRef:null
+        });
+        S.charTx=null;
         S.parsCfg=defaultParsCfg();S.parsCfg.matrixName=f.name;
         setDirty();render();toast([L.pc_matrix_ok.replace('{n}',m.taxa.length),...(m.warnings||[])].join(' · '));
       }catch(err){file.value='';toast(err.message,false)}
@@ -1222,7 +1253,8 @@
       ordered: (S.data && S.data.ordered ? S.data.ordered.slice() : []),
       inactive:[...(S.data.inactive||[])], weights:{...S.data.weights}, costs:S.data.costs||{},implied:S.data.implied||null,
       base:0,gapAsState:!!S.data.gapAsState,nst:S.data.nst||8,
-      matrixName: null, filter: 'all', page: 0
+      matrixName: null, page: 0,
+      filter: activeCase() && S.data.matrix?.[PFCases.focal(S.data)]?.some(PFCases.observed) ? 'observed' : 'all'
     };
   }
 
@@ -1241,8 +1273,12 @@
     if (!S.data.matrix || !Object.keys(S.data.matrix).length) return '';
     const nchar = S.data.matrix[Object.keys(S.data.matrix)[0]].length;
     const ord = new Set(cfg.ordered), off = new Set(cfg.inactive);
+    const tx = S.charTx || PFCases.focal(S.data);
+    const names = S.data.cnames || [];
     let idx = Array.from({ length: nchar }, (_, i) => i);
+    const observed = idx.filter(i=>PFCases.observed(S.data.matrix[tx][i]));
     if (cfg.filter === 'ord') idx = idx.filter(i => ord.has(i));
+    else if (cfg.filter === 'observed') idx = observed;
     else if (cfg.filter === 'off') idx = idx.filter(i => off.has(i));
     else if (cfg.filter === 'w') idx = idx.filter(i => cfg.weights[i] != null && cfg.weights[i] !== 1);
     const pages = Math.max(1, Math.ceil(idx.length / PC_PAGE));
@@ -1253,6 +1289,9 @@
       const w = cfg.weights[i] == null ? 1 : cfg.weights[i];
       return `<tr class="${off.has(i) ? 'off' : ''}" data-c="${i}">
         <td class="mono">${i}<span class="c1">/${i + 1}</span></td>
+        <td class="ce-desc">${esc(names[i]||tr('Sin descripción','No description','Sem descrição'))}
+          <div class="ce-reading">${esc(PFCases.readState(S.data,i,tx,S.lang))}</div>
+        </td>
         <td><button class="pcb ${ord.has(i) ? 'on' : ''}" data-tog="ord" data-c="${i}">${ord.has(i) ? '+' : '−'}</button></td>
         <td><button class="pcb ${off.has(i) ? 'no' : 'on'}" data-tog="act" data-c="${i}">${off.has(i) ? ']' : '['}</button></td>
         <td><input class="pcw" type="number" min="0" step="any" value="${w}" data-c="${i}"></td>
@@ -1260,7 +1299,7 @@
         <td class="mono dim">${st.missing}?${st.gaps ? ' · ' + st.gaps + '-' : ''}${st.poly ? ' · ' + st.poly + '[]' : ''}</td>
       </tr>`;
     }).join('');
-    return `<div class="card pad" style="margin-top:18px">
+    return `<div class="card pad" id="ce-card" style="margin-top:18px">
       <div class="toolbar" style="margin-bottom:6px">
         <div class="eyebrow" style="flex:1">${esc(L.ce_h)} ${hchip('ccode')}</div>
         <span class="field" style="margin:0">${esc(L.pc_base)} ${hchip('base')}</span>
@@ -1269,19 +1308,25 @@
           <button class="lvl${cfg.base === 1 ? ' on' : ''}" data-base="1">1</button>
         </div>
       </div>
+      <div class="ce-choice">
+        <label for="ce-taxon">${tr('Estado en','State in','Estado em')}</label>
+        <select id="ce-taxon">${S.data.taxa.map((name,j)=>`<option value="${j}"${tx===name?' selected':''}>${esc(taxonLabel(name))}</option>`).join('')}</select>
+        <span>${names.filter(Boolean).length} / ${nchar} ${tr('con descripción','described','com descrição')}</span>
+      </div>
       <div class="toolbar" style="margin-bottom:10px">
         <div class="lvls" id="ce-filter">
-          ${[['all', L.ce_all + ' (' + nchar + ')'], ['ord', '+ ' + cfg.ordered.length],
+          ${[['all', L.ce_all + ' (' + nchar + ')'], ['observed',tr('Con dato','Scored','Com dado')+' ('+observed.length+')'], ['ord', '+ ' + cfg.ordered.length],
       ['off', '] ' + cfg.inactive.length], ['w', '/ ' + Object.keys(cfg.weights).filter(k => cfg.weights[k] !== 1).length]]
         .map(([k, lb]) => `<button class="lvl${cfg.filter === k ? ' on' : ''}" data-f="${k}">${esc(lb)}</button>`).join('')}
         </div>
       </div>
       <p class="hint" style="margin-bottom:10px">${ic(SVGI.info)}${esc(L.ce_p)}</p>
-      <div class="tbl-wrap" style="max-height:340px;overflow:auto">
+      <div class="tbl-wrap ce-wrap">
         <table class="cetbl"><thead><tr>
-          <th>${esc(L.ce_char)} ${hchip('base')}</th><th>${esc(L.ce_add)} ${hchip('ordered')}</th><th>${esc(L.ce_act)} ${hchip('active')}</th>
+          <th>${esc(L.ce_char)} ${hchip('base')}</th><th>${tr('Descripción','Description','Descrição')}</th>
+          <th>${esc(L.ce_add)} ${hchip('ordered')}</th><th>${esc(L.ce_act)} ${hchip('active')}</th>
           <th>${esc(L.ce_w)} ${hchip('weight')}</th><th>${esc(L.ce_states)}</th><th>${esc(L.ce_cov)} ${hchip('gap')}</th>
-        </tr></thead><tbody>${rows || `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px">${esc(L.ce_none)}</td></tr>`}</tbody></table>
+        </tr></thead><tbody>${rows || `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px">${esc(L.ce_none)}</td></tr>`}</tbody></table>
       </div>
       <div class="toolbar" style="margin-top:10px">
         <button class="toolbtn" id="ce-prev" ${page === 0 ? 'disabled' : ''}>←</button>
@@ -1297,6 +1342,17 @@
 
   function charEditorWire(p) {
     const cfg = S.parsCfg, L = I18N[S.lang];
+    const selector = $('#ce-taxon',p);
+    if (selector) selector.onchange = () => {
+      S.charTx = S.data.taxa[+selector.value];
+      const box = $('.ce-wrap',p);
+      const y = box.scrollTop, x = box.scrollLeft;
+      if (cfg.filter === 'observed') cfg.page=0;
+      render();
+      if (cfg.filter !== 'observed') $('.ce-wrap').scrollTop=y;
+      $('.ce-wrap').scrollLeft=x;
+      $('#ce-taxon').focus({preventScroll:true});
+    };
     p.querySelectorAll('#ce-filter .lvl').forEach(b => b.onclick = () => { cfg.filter = b.dataset.f; cfg.page = 0; render(); });
     const prev = $('#ce-prev', p), next = $('#ce-next', p);
     if (prev) prev.onclick = () => { cfg.page = Math.max(0, cfg.page - 1); render(); };
@@ -1397,6 +1453,23 @@
   }
   function missingTaxa() { return S.data.taxa.filter(tx => !S.data.ages[tx]); }
 
+  const isEstimated=src=>src==='cl_est'||src==='ref_est';
+  const estimateSummary=()=>['cl_est','ref_est'].map(src=>{
+    const n=Object.values(S.ageSrc).filter(s=>s===src).length;
+    return n?'≈ '+t('src_'+src)+' ('+n+')':'';
+  }).filter(Boolean).join(' · ');
+  function unresolved(){ return S.data.taxa.filter(tx=>!ageOf(tx)||isEstimated(S.ageSrc[tx])); }
+  function fillChile(){
+    const added=PFChile.apply(S.data.taxa,S.data.ages,activeCase()?.key);
+    added.forEach(tx=>{S.ageSrc[tx]=ageSource(ageOf(tx))});
+    return added.length;
+  }
+  function contextNote(){
+    const n=estimateSummary();
+    if(!n)return '';
+    return `<div class="pf-partial cl-note"><b>${esc(n)}</b> · ${tr('Las estimaciones usan el contexto del hallazgo o un intervalo de referencia. Puedes reemplazarlos en Edades.','Estimates use the fossil context or a reference interval. You can replace them under Ages.','As estimativas usam o contexto do achado ou um intervalo de referência. Você pode substituí-los em Idades.')}</div>`;
+  }
+
   /* Imputación de edades faltantes.
 
      La envolvente (FAD más antiguo, LAD más joven) es honesta como declaración
@@ -1409,7 +1482,7 @@
     let fs = [], ls = [];
     S.data.taxa.forEach(tx => {
       const a = S.data.ages[tx];
-      if (!a || S.ageSrc[tx] === 'env') return;
+      if (!a || ['env','cl_est','ref_est'].includes(S.ageSrc[tx])) return;
       fs.push(a.fad); ls.push(a.lad);
     });
     if (!fs.length) return null;
@@ -1430,7 +1503,9 @@
     const withAge = S.data.taxa.filter(tx => S.data.ages[tx]).length;
     S.imputed=Object.values(S.ageSrc).filter(x=>x==='env').length;
     const missing = missingTaxa().length;
+    const canRestore=()=>missingTaxa().some(tx=>PFChile.estimate(tx,S.data.taxa,activeCase()?.key));
     const p = panel(`
+      <div id="cl-age-note">${contextNote()}</div>
       ${S.imputed ? `<div class="warnbox" style="margin-bottom:16px">${ic(SVGI.info)}<div><b>${esc(L.ag_imp_t.replace('{n}', S.imputed))}</b><p>${L.ag_imp_p}</p></div></div>` : ''}
       <div class="section-top"><div class="eyebrow">${esc(L.steps[7])}</div><h2>${esc(L.ag_h)} ${hchip('fad')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.ag_p)}</p></div>
@@ -1442,9 +1517,10 @@
           <div class="stat"><div class="v" style="color:${missing ? 'var(--usach-orange)' : 'var(--muted)'}">${missing}</div><div class="l">${esc(L.ag_missing)}</div></div>
         </div>
         <div class="toolbar" style="margin-top:16px">
-          <button class="btn" id="ag-pbdb"${missing ? '' : ' disabled'}>${ic(SVGI.globe)}${esc(L.ag_query)}</button>
+          <button class="btn" id="ag-pbdb"${unresolved().length ? '' : ' disabled'}>${ic(SVGI.globe)}${esc(L.ag_query)}</button>
           <button class="toolbtn" id="ag-import">${tr('Cargar CSV','Load CSV','Carregar CSV')}</button><input type="file" id="ag-file" accept=".csv" hidden>
-          <button class="toolbtn" id="ag-impute" ${missing&&withAge?'':'disabled'}>${tr('Imputar faltantes con la media','Impute missing ages with means','Imputar lacunas com as médias')}</button>
+          <button class="toolbtn" id="ag-cl" ${canRestore()?'':'hidden'}>${tr('Restaurar estimaciones','Restore estimates','Restaurar estimativas')}</button>
+          <button class="toolbtn" id="ag-impute" ${missing&&ageStats()?'':'disabled'}>${tr('Imputar faltantes con la media','Impute missing ages with means','Imputar lacunas com as médias')}</button>
           <button class="toolbtn" id="ag-pbdb-all" >${esc(L.ag_query_all)}</button>
           <span style="flex:1"></span>
           <button class="toolbtn" id="ag-strat">${ic(SVGI.globe)}${esc(L.ms_btn)}</button>
@@ -1465,6 +1541,8 @@
           </div>
           <select id="ag-filter" class="tysel" aria-label="${esc(L.ag_filter)}">
             <option value="">${esc(L.ag_f_all)}</option>
+            <option value="ref_est">${esc(L.src_ref_est)}</option>
+            <option value="cl_est">${esc(L.src_cl_est)}</option>
             <option value="env">${esc(L.src_env)}</option>
             <option value="manual">${esc(L.src_manual)}</option>
             <option value="pbdb">${esc(L.src_pbdb)}</option>
@@ -1490,16 +1568,16 @@
       if (only.src === 'none') list = missingTaxa();
       else if (only.src) list = list.filter(tx => (S.ageSrc[tx] || '') === only.src);
       const q = only.q.trim().toLowerCase();
-      if (q) list = list.filter(tx => pretty(tx).toLowerCase().indexOf(q) >= 0);
+      if (q) list = list.filter(tx => taxonLabel(tx).toLowerCase().indexOf(q) >= 0);
       if (!list.length) return `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">${esc(q ? L.ag_no_hits : L.ag_all_done)}</td></tr>`;
       return list.map(tx => {
         const a = ageOf(tx), src = S.ageSrc[tx] || '';
         const badge = src ? `<span title="${esc(a?.source||'')}" class="srcb ${src}">${esc(L['src_' + src] || src)}</span>` : `<span class="srcb none">${esc(L.src_none)}</span>`;
         return `<tr data-tx="${esc(tx)}">
-          <td style="text-align:left;font-style:italic">${esc(pretty(tx))}</td>
-          <td><input class="ain" type="number" step="0.1" min="0" data-f="fad" value="${a ? a.fad : ''}" placeholder="—"></td>
-          <td><input class="ain" type="number" step="0.1" min="0" data-f="lad" value="${a ? a.lad : ''}" placeholder="—"></td>
-          <td style="text-align:left;font-size:12px;color:var(--muted)">${a ? esc(geoLabel(a)) : '—'}</td>
+          <td style="text-align:left;font-style:italic">${esc(taxonLabel(tx))}</td>
+          <td><input class="ain" type="number" step="any" min="0" data-f="fad" value="${a ? a.fad : ''}" placeholder="—"></td>
+          <td><input class="ain" type="number" step="any" min="0" data-f="lad" value="${a ? a.lad : ''}" placeholder="—"></td>
+          <td style="text-align:left;font-size:12px;color:var(--muted)">${a ? esc(isEstimated(src) ? a.context||a.source?.split(' | ')[1]||geoLabel(a) : geoLabel(a)) : '—'}</td>
           <td>${badge}</td></tr>`;
       }).join('');
     }
@@ -1517,7 +1595,7 @@
         };
       });
     }
-    function refreshHead() { renderSteps(); const w = S.data.taxa.filter(tx => S.data.ages[tx]).length; const m = S.data.nTaxa - w; const st = p.querySelectorAll('.stat .v'); if (st[1]) st[1].textContent = w; if (st[2]) st[2].textContent = m; $('#ag-pbdb', p).disabled = !m; $('#ag-csv', p).disabled = !w; $('#ag-clear', p).disabled = !w; $('#ag-impute',p).disabled=!m||!w; }
+    function refreshHead() { renderSteps(); const w = S.data.taxa.filter(tx => S.data.ages[tx]).length; const m = S.data.nTaxa - w; const st = p.querySelectorAll('.stat .v'); if (st[1]) st[1].textContent = w; if (st[2]) st[2].textContent = m; $('#ag-pbdb', p).disabled = !unresolved().length; $('#ag-cl',p).hidden=!canRestore(); $('#cl-age-note',p).innerHTML=contextNote(); $('#ag-csv', p).disabled = !w; $('#ag-clear', p).disabled = !w; $('#ag-impute',p).disabled=!m||!ageStats(); }
     paint();
 
     $('#ag-filter', p).onchange = e => { only.src = e.target.value; paint(); };
@@ -1530,18 +1608,16 @@
         const text=await PFImport.text(f);if(!p.isConnected)return;
         const added=PFImport.ages(text,S.data.taxa,S.lang),names=Object.keys(added);
         if(!names.length)throw Error(tr('Faltan registros con edades','No age records','Não há registros de idades'));
-        const overlap=names.filter(n=>ageOf(n)).length;
+        const overlap=names.filter(n=>ageOf(n)&&!isEstimated(S.ageSrc[n])).length;
         if(overlap&&!confirm(tr('¿Reemplazar los rangos coincidentes?','Replace overlapping ranges?','Substituir os intervalos coincidentes?')+' ('+overlap+')'))return;
         for(const n of names){S.data.ages[n]=added[n];S.ageSrc[n]=ageSource(added[n])}
         render();toast(L.ag_saved+' · '+names.length);
       }catch(err){toast(err.message,false)}finally{e.target.value=''}
     };
     if($('#ag-impute',p))$('#ag-impute',p).onclick=()=>{S.imputed=imputeMissing();render()};
-    $('#ag-pbdb', p).onclick = () => queryPBDB(missingTaxa(), $('#ag-status', p), () => {
-
-      render();
-    });
-    $('#ag-pbdb-all', p).onclick = () => queryPBDB(S.data.taxa.slice(), $('#ag-status', p), () => { paint(); refreshHead(); });
+    $('#ag-cl',p).onclick=()=>{fillChile();render()};
+    $('#ag-pbdb', p).onclick = () => queryPBDB(unresolved(), $('#ag-status', p), () => { paint();refreshHead(); });
+    $('#ag-pbdb-all', p).onclick = () => queryPBDB(S.data.taxa.slice(), $('#ag-status', p), () => { paint();refreshHead(); });
     $('#ag-strat', p).onclick = () => openStrat();
     $('#ag-clear', p).onclick = () => {if(!confirm(tr('¿Borrar todas las edades?','Clear all ages?','Apagar todas as idades?')))return; S.data.ages = {}; S.ageSrc = {}; toast(L.ag_cleared);render(); };
     $('#ag-csv', p).onclick = () => download((S.data.name || 'dataset').replace(/\s+/g, '_') + '_ages.csv', agesToCSV(), 'text/csv');
@@ -1554,7 +1630,7 @@
   function openStrat() {
     const L = I18N[S.lang];
     const miss = missingTaxa();
-    const list = miss.length ? miss : S.data.taxa.filter(tx => S.ageSrc[tx] === 'env');
+    const list = [...miss,...S.data.taxa.filter(tx => ['cl_est','ref_est','env'].includes(S.ageSrc[tx]))];
     openModal(L.ms_t, `
       <p class="lead" style="font-size:13.5px">${esc(L.ms_p)}</p>
       <div class="warnbox" style="margin:12px 0">${ic(SVGI.info)}<div><p>${esc(L.ms_warn)}</p></div></div>
@@ -1639,12 +1715,23 @@
     const L = I18N[S.lang];
     if (!tips.length) { toast(L.ag_nothing); return; }
     statusEl.innerHTML = `<div class="notice" style="margin-top:14px">${ic(SVGI.globe)}<div><b>${esc(L.ag_querying)}</b><div class="prog" style="margin-top:8px"><i id="ag-bar" style="width:4%"></i></div><div id="ag-cnt" class="hint" style="margin-top:6px">0 / ${tips.length}</div></div></div>`;
+    const dataset=S.data;
+    const originals=new Map(tips.map(tx=>[tx,ageOf(tx)]));
     PBDB.lookup(tips, {
       onProgress: (d, tot) => {
         const b = document.getElementById('ag-bar'); if (b) b.style.width = Math.max(4, d / tot * 100) + '%';
         const c = document.getElementById('ag-cnt'); if (c) c.textContent = d + ' / ' + tot;
       }
     }).then(res => {
+      if(S.data!==dataset)return;
+      res=res.filter(r=>ageOf(r.tip)===originals.get(r.tip));
+      // Similar spellings and genus-only matches require an explicit choice.
+      for(const r of res){
+        if(r.status==='found' && (PFChile.lookup(r.tip,dataset.taxa)||isEstimated(S.ageSrc[r.tip])) &&
+            PFChile.norm(r.tip)!==PFChile.norm(r.match)){
+          r.status='ambiguous';r.candidates=[{name:r.match,fad:r.fad,lad:r.lad}];
+        }
+      }
       S.pbdb = res;
       let ok = 0, amb = 0, nf = 0;
       res.forEach(r => {
@@ -1652,6 +1739,8 @@
         else if (r.status === 'ambiguous') amb++;
         else nf++;
       });
+      fillChile();
+      if(!statusEl.isConnected){render();return}
       const ambList = res.filter(r => r.status === 'ambiguous');
       statusEl.innerHTML = `<div class="notice" style="margin-top:14px">${ic(SVGI.check)}<div>
         <b>${esc(L.ag_done)}</b><br>
@@ -1659,9 +1748,11 @@
         ${amb ? `<div style="margin-top:10px"><button class="toolbtn" id="ag-amb">${esc(L.ag_resolve)} (${amb})</button></div>` : ''}
         ${nf ? `<div class="hint" style="margin-top:8px">${esc(L.ag_manual_rest)}</div>` : ''}
       </div></div>`;
-      if (amb) document.getElementById('ag-amb').onclick = () => openAmbiguous(ambList, done);
+      if (amb) statusEl.querySelector('#ag-amb').onclick = () => openAmbiguous(ambList, done);
       toast(L.ag_done); done();
     }).catch(err => {
+      if(S.data!==dataset)return;
+      fillChile();done();
       statusEl.innerHTML = `<div class="notice" style="margin-top:14px;background:rgba(214,69,69,.08);border-color:rgba(214,69,69,.3)">${ic(SVGI.info)}<div>
         <b>${esc(L.ag_offline_h)}</b><div class="hint" style="margin-top:6px">${esc(L.ag_offline_p)}</div>
         <div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px">${esc(String(err.message || err))}</div></div></div>`;
@@ -2388,7 +2479,7 @@
   function drawCladogram(mount, root) {
     const L = I18N[S.lang];
     const info = layoutTree(root);
-    const rowH = 17, top = 16, bottom = 16, left = 22, labelW = 220, right = labelW + 24;
+    const rowH = 17, top = 16, bottom = 16, left = 22, labelW = Math.max(220,...S.data.taxa.map(n=>taxonLabel(n).length*6.4+30)), right = labelW + 24;
     const H = top + bottom + info.leaves * rowH;
     const W = 760;
     const plotW = W - left - right;
@@ -2412,7 +2503,7 @@
         if (n.support != null) s += `<circle cx="${x}" cy="${y}" r="4.2" fill="${rampSupport(n.support)}" stroke="#fff" stroke-width="1" class="mnode" data-s="${n.support.toFixed(2)}" data-taxa="${countLeaves(n)}"/>`;
       } else {
         s += `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--usach-slate)"/>`;
-        s += `<text x="${x + 7}" y="${y + 3.4}" font-size="11" font-style="italic" fill="var(--ink)" class="tlabel" data-name="${esc(n.name)}">${esc(pretty(n.name))}</text>`;
+        s += `<text x="${x + 7}" y="${y + 3.4}" font-size="11" font-style="italic" fill="var(--ink)" class="tlabel" data-name="${esc(n.name)}">${esc(taxonLabel(n.name))}</text>`;
       }
       n.children.forEach(nodes);
     })(root);
@@ -2425,31 +2516,32 @@
   }
   function countLeaves(n) { if (!n.children.length) return 1; return n.children.reduce((s, c) => s + countLeaves(c), 0); }
   function rampSupport(v) { const c0 = [214, 69, 69], c1 = [224, 165, 58], c2 = [58, 166, 87]; let a, b, tt; if (v < .5) { a = c0; b = c1; tt = v / .5; } else { a = c1; b = c2; tt = (v - .5) / .5; } return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * tt)).join(',')})`; }
-  function highlightTaxon(mount, q) {
+  function highlightTaxon(mount, q, silent=false) {
     q = q.trim().toLowerCase().replace(/\s+/g,'_');
     let hit = 0;
     mount.querySelectorAll('.tlabel').forEach(el => {
-      const m = q && el.dataset.name.toLowerCase().indexOf(q) >= 0;
+      const m = q && matchLabel(el.dataset.name,q);
       el.setAttribute('fill', m ? 'var(--usach-orange)' : 'var(--ink)');
       el.setAttribute('font-weight', m ? '800' : '400'); if (m) hit++;
     });
     // el icono del clado también cambia de color: es lo que pidió el usuario
     mount.querySelectorAll('.clg path').forEach(el => {
-      const m = q && el.parentNode.dataset.name.toLowerCase().indexOf(q) >= 0;
+      const m = q && matchLabel(el.parentNode.dataset.name,q);
       const known = !!el.parentNode.dataset.clade;
       el.setAttribute('fill', m ? 'var(--usach-orange)' : 'var(--usach-slate)');
       el.setAttribute('fill-opacity', m ? '1' : (known ? '.62' : '.3'));
     });
     // en el árbol temporal, resalta también la barra de rango fósil
     mount.querySelectorAll('.trange').forEach(el => {
-      const m = q && el.dataset.name.toLowerCase().indexOf(q) >= 0;
-      el.setAttribute('stroke', m ? 'var(--usach-orange)' : 'var(--usach-slate)');
-      el.setAttribute('stroke-width', m ? '2.2' : '.5');
-      el.setAttribute('stroke-opacity', m ? '1' : '.35');
+      const m = q && matchLabel(el.dataset.name,q);
+      const est=isEstimated(el.dataset.src);
+      el.setAttribute('stroke', m ? 'var(--usach-orange)' : est?'#914814':'var(--usach-slate)');
+      el.setAttribute('stroke-width', m ? '2.2' : est?'1.7':'.5');
+      el.setAttribute('stroke-opacity', m||est ? '1' : '.35');
     });
-    if (q && !hit) toast(t('no_match'), false);
+    if (q && !hit && !silent) toast(t('no_match'), false);
     else if(q) {
-      const first=Array.from(mount.querySelectorAll('.tlabel')).find(el=>el.dataset.name.toLowerCase().includes(q));
+      const first=Array.from(mount.querySelectorAll('.tlabel')).find(el=>matchLabel(el.dataset.name,q));
       if(first){
         const r=first.getBoundingClientRect(),m=mount.getBoundingClientRect();
         mount.scrollTop+=r.top-m.top-m.height/2;
@@ -2555,7 +2647,7 @@
   function pTemporality() {
     const L = I18N[S.lang];
     const missing=missingTaxa(), n=S.data.taxa.length-missing.length, imp=Object.values(S.ageSrc).filter(x=>x==='env').length;
-    if(n<2){
+    if(n===0){
       const e = panel(`
         <div class="section-top"><div class="eyebrow">${esc(L.steps[8])}</div><h2>${esc(L.tm_h)} ${hchip('parsimony')}</h2></div>
         <div class="card"><div class="empty"><div class="ei">${ic(SVGI.clock)}</div>
@@ -2572,6 +2664,8 @@
     const p = panel(`
       <div class="section-top"><div class="eyebrow">${esc(L.steps[8])}</div><h2>${esc(L.tm_h)} ${hchip('clade')}</h2>
         <p class="lead" style="margin-top:8px">${esc(L.tm_p)}</p></div>
+      ${contextNote()}
+      ${n===1?`<p class="pf-partial">${tr('Solo un taxón tiene edad. Se muestra su intervalo y, debajo, el árbol completo sin escala temporal.','Only one taxon has an age. Its interval is shown above the full unscaled tree.','Apenas um táxon tem idade. Seu intervalo aparece acima da árvore completa sem escala temporal.')}</p>`:''}
       ${partial}
       ${imp?`<div class="pf-partial">${esc(L.ag_imp_t.replace('{n}',imp))}</div>`:''}
       <div class="card pad">
@@ -2608,6 +2702,7 @@
           `<span class="lg-item">${cladeIcon('')}${esc(L.cl_unknown)}</span>`}</div>` : ''}
         <div id="tm-legend" class="legend" style="margin:10px 0 4px"></div>
         <div class="viz" id="tm-viz" style="max-height:760px"></div>
+        ${n===1?`<h3 class="cl-unscaled">${tr('Árbol completo sin escala temporal','Full unscaled tree','Árvore completa sem escala temporal')}</h3><div class="viz" id="tm-full" style="max-height:520px"></div>`:''}
         ${swipeHint()}
         <div class="hint" style="margin-top:8px">${ic(SVGI.info)}${esc(L.tm_ma)} · ${esc(L.tm_ics)}</div>
         <div class="hint" style="margin-top:6px">${ic(SVGI.info)}${esc(L.pick_sync)}</div>
@@ -2620,14 +2715,37 @@
         return node.children.length>1?node:node.children[0]||null;
       };
       drawTimeTree($('#tm-viz', p), keepDated(parseNewick(S.data.newicks[curIdx()])), $('#tm-legend', p));
+      if(n===1){
+        const full=$('#tm-full',p);
+        drawCladogram(full,parseNewick(S.data.newicks[curIdx()]));
+        full.querySelectorAll('.tlabel').forEach(label=>{
+          if(ageOf(label.dataset.name)){
+            label.setAttribute('font-weight','800');
+            label.setAttribute('fill','#934819');
+            label.textContent=(isEstimated(S.ageSrc[label.dataset.name])?'≈ ':'• ')+label.textContent;
+            full.scrollTop=Math.max(0, label.getBoundingClientRect().top-full.getBoundingClientRect().top+full.scrollTop-190);
+          }
+        });
+      }
       $('#tm-role', p).textContent = treeRole(curIdx()) + parsTag(curIdx());
       const q = $('#tm-search', p).value;
       if (q) highlightTaxon($('#tm-viz', p), q);
     };
     redraw();
+    if(n===1){
+      $('#ts-type',p).disabled=true;$('#ts-var',p).disabled=true;
+      $('.tsnote',p).textContent=tr('Se necesita una segunda edad para escalar las ramas.','A second age is needed to scale branches.','É necessária uma segunda idade para escalonar os ramos.');
+      requestAnimationFrame(()=>{
+        const full=$('#tm-full',p),focus=full.querySelector('.tlabel[font-weight="800"]');
+        if(focus)full.scrollTop=Math.max(0,focus.getBoundingClientRect().top-full.getBoundingClientRect().top+full.scrollTop-190);
+      });
+    }
     if($('#tm-go',p))$('#tm-go',p).onclick=()=>go(7);
     $('#tm-pick', p).onchange = e => { S.curTreeIdx = +e.target.value; redraw(); };
-    $('#tm-search', p).oninput = e => highlightTaxon($('#tm-viz', p), e.target.value);
+    $('#tm-search', p).oninput = e => {
+      highlightTaxon($('#tm-viz', p), e.target.value, n===1);
+      if(n===1)highlightTaxon($('#tm-full',p),e.target.value);
+    };
     $('#tm-clades', p).onclick = e => fetchClades(e.currentTarget);
     $('#ts-type', p).onchange = e => { S.tsType = e.target.value; render(); };
     $('#ts-var', p).onchange = e => { S.tsVar = Math.max(0, +e.target.value || 0); render(); };
@@ -2655,7 +2773,7 @@
       if (!n.children.length) { const a = ages[n.name]; n._fad = a ? a.fad : null; n._lad = a ? a.lad : null; n._age = a ? a.fad : 0; return n._age; }
       const cs = n.children.map(age); n._age = Math.max.apply(null, cs); return n._age;
     })(root);
-    timeScale(root, S.tsType || 'basic', S.tsVar);
+    if(root.children.length) timeScale(root, S.tsType || 'basic', S.tsVar);
     let minMa = Infinity, maxMa = -Infinity;
     (function scan(n) { if (!n.children.length) { if (n._lad != null) minMa = Math.min(minMa, n._lad); if (n._fad != null) maxMa = Math.max(maxMa, n._fad); } else { maxMa = Math.max(maxMa, n._age); } n.children.forEach(scan); })(root);
     if (!isFinite(minMa)) minMa = 0; maxMa = Math.max(maxMa, root._age);
@@ -2680,9 +2798,9 @@
       : [];
     const legUnk = S.clades && Object.keys(S.clades).some(t => !S.clades[t]);
     const legH = (legKeys.length || legUnk) ? 26 : 0;
-    const rowH = 18, top = 16 + scaleH + 10, bottom = 34 + legH, labelW = 220,
+    const rowH = 18, top = 16 + scaleH + 10, bottom = 34 + legH, labelW = Math.max(220,...leaves.map(n=>taxonLabel(n.name).length*6.5+50)),
           left = Math.max(18, Math.round(lvlW)), axisR = labelW + 18;
-    const H = top + bottom + leaves.length * rowH, W = 860, plotW = W - left - axisR;
+    const H = top + bottom + leaves.length * rowH, W = 640 + labelW, plotW = W - left - axisR;
     const sx = ma => left + (maxMa - ma) / (maxMa - minMa) * plotW; // más antiguo a la izquierda
     const sy = y => top + y * rowH + rowH / 2;
     const plotTop = top - 4, plotBot = H - bottom + 4;
@@ -2691,7 +2809,7 @@
     s += `<rect width="${W}" height="${H}" fill="var(--surface)"/>`;
 
     const nImp=Object.values(S.ageSrc).filter(x=>x==='env').length;
-    const stamp=`${leaves.length}/${S.data.taxa.length} ${L.st_taxa} · ${S.tsType} · ${tr('Imputados','Imputed','Imputados')} ${nImp}`;
+    const stamp=`${leaves.length}/${S.data.taxa.length} ${L.st_taxa} · ${leaves.length>1?S.tsType:'Ma'} · ${tr('Imputados','Imputed','Imputados')} ${nImp}${estimateSummary()?' · '+estimateSummary():''}`;
     s+=`<text x="${left}" y="11" font-size="10" fill="#435e53">${esc(stamp)}</text>`;
     // tinte de fondo con el nivel más fino activo (columnas estratigráficas)
     const finest = bandsByLevel.length ? bandsByLevel[bandsByLevel.length - 1] : null;
@@ -2733,7 +2851,7 @@
     const tickStep = niceStep(maxMa - minMa);
     for (let ma = Math.ceil(minMa / tickStep) * tickStep; ma <= maxMa; ma += tickStep) {
       const x = sx(ma);
-      s += `<line x1="${x}" y1="${plotTop}" x2="${x}" y2="${plotBot}" stroke="var(--line)" stroke-dasharray="2 4" opacity=".55"/><text x="${x}" y="${H - bottom + 18}" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)">${ma.toFixed(0)}</text>`;
+      s += `<line x1="${x}" y1="${plotTop}" x2="${x}" y2="${plotBot}" stroke="var(--line)" stroke-dasharray="2 4" opacity=".55"/><text x="${x}" y="${H - bottom + 18}" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)">${ma.toFixed(Math.max(0,Math.min(8,-Math.floor(Math.log10(tickStep)))))}</text>`;
     }
     s += `<text x="${W - axisR}" y="${H - bottom + 30}" font-size="9.5" text-anchor="end" fill="var(--muted)" font-family="var(--mono)">${esc(L.tm_ma)}</text>`;
     // ramas (horizontal en x=edad)
@@ -2746,7 +2864,7 @@
       const y = sy(n._y), a = ages[n.name];
       if (a) {
         const x1 = sx(a.fad), x2 = sx(a.lad);
-        s += `<rect x="${Math.min(x1, x2)}" y="${y - 4}" width="${Math.abs(x2 - x1) + 2}" height="8" rx="3" fill="${taxonColor(a)}" stroke="var(--usach-slate)" stroke-width=".5" stroke-opacity=".35" class="trange" data-name="${esc(n.name)}" data-fad="${a.fad}" data-lad="${a.lad}" data-geo="${esc(geoLabel(a))}" data-src="${esc(S.ageSrc[n.name] || '')}" data-diet="${esc(a.diet || '')}"/>`;
+        s += `<rect x="${Math.min(x1, x2)}" y="${y - 4}" width="${Math.abs(x2 - x1) + 2}" height="8" rx="3" fill="${taxonColor(a)}" ${isEstimated(S.ageSrc[n.name])?'stroke="#914814" stroke-width="1.7" stroke-dasharray="4 2"':'stroke="var(--usach-slate)" stroke-width=".5" stroke-opacity=".35"'} class="trange" data-name="${esc(n.name)}" data-fad="${a.fad}" data-lad="${a.lad}" data-geo="${esc(a.context || (isEstimated(S.ageSrc[n.name]) && a.source?.split(' | ')[1]) || geoLabel(a))}" data-src="${esc(S.ageSrc[n.name] || '')}" data-diet="${esc(a.diet || '')}"/>`;
       } else { s += `<circle cx="${sx(n._age)}" cy="${y}" r="3" fill="var(--muted)"/>`; }
       /* Icono del clado, entre el rango y el nombre. Sale del linaje de PaleoDB;
          sin consulta o sin linaje conocido, no se dibuja nada: un icono
@@ -2760,7 +2878,7 @@
         s += `<g class="clg ${ck || 'unk'}" data-name="${esc(n.name)}" data-clade="${esc(ck)}" transform="translate(${xlab},${y - 7})">${cladeGlyph(ck)}</g>`;
         xlab += 19;
       }
-      s += `<text x="${xlab}" y="${y + 3.4}" font-size="11" font-style="italic" fill="var(--ink)" class="tlabel" data-name="${esc(n.name)}">${esc(pretty(n.name))}</text>`;
+      s += `<text x="${xlab}" y="${y + 3.4}" font-size="11" font-style="italic" fill="var(--ink)" class="tlabel" data-name="${esc(n.name)}">${isEstimated(S.ageSrc[n.name])?'≈ ':''}${esc(taxonLabel(n.name))}</text>`;
     });
     if (legH) {
       const ly = H - 12;
@@ -2795,7 +2913,7 @@
     // leyenda: unidades visibles del nivel más fino activo
     if (finest) {
       legendEl.innerHTML = `<span class="lg-item" style="color:var(--muted);font-family:var(--mono);font-size:10.5px">${esc((I18N[S.lang]['lvl_' + finest.level] || '').toUpperCase())}</span>`
-        + finest.items.map(b => `<span class="lg-item"><span class="lg-dot" style="background:${b.col}"></span>${esc(b.name)} <span class="mono" style="color:var(--muted);font-size:10.5px">${b.from.toFixed(0)}–${b.to.toFixed(0)}</span></span>`).join('');
+        + finest.items.map(b => `<span class="lg-item"><span class="lg-dot" style="background:${b.col}"></span>${esc(b.name)} <span class="mono" style="color:var(--muted);font-size:10.5px">${Number(b.from.toFixed(4))}–${Number(b.to.toFixed(4))}</span></span>`).join('');
     } else legendEl.innerHTML = '';
   }
   function niceStep(range) { const raw = range / 6; const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
@@ -2924,6 +3042,7 @@
     // un envío de hace horas no es lo que el usuario está mirando ahora
     if (h.at && Date.now() - h.at > 10 * 60 * 1000) { localStorage.removeItem('pf_handoff'); return null; }
     localStorage.removeItem('pf_handoff');   // se consume una vez
+    if (h.matrix?.[h.taxa?.[0]] && !h.cnames?.length) PFExchange.attachLabels(h,S.lang);
     const c=PFCases.get(h.exampleKey);
     const ages={};
     if(c&&c.ages){
@@ -2941,7 +3060,7 @@
       taxa: h.taxa,
       newicks: h.newicks,
       ages, inactive:h.inactive,weights:h.weights,costs:h.costs,gapAsState:h.gapAsState,nst:h.nst,implied:h.implied,
-      matrix: h.matrix,
+      matrix: h.matrix, cnames:Array.isArray(h.cnames)?h.cnames:[],
       ordered: h.ordered || [],
       parsRef: h.best,
       parsRefSrc: tr('módulo 1','module 1','módulo 1'),

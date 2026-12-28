@@ -4,7 +4,9 @@
 
 ## Español
 
-Esta carpeta trae los siete conjuntos de datos morfológicos de *Fósiles de Chile* de [PaleoForest](../README.md), una carpeta por matriz publicada. Son los archivos fuente del selector de casos: `tools/build.cjs` los empaqueta en [`../data/cases.js`](../data/README.md) y la aplicación los carga desde ahí, no desde esta carpeta. También se pueden cargar a mano en el módulo 1 (**Abrir matriz**) o en el paso Datos del módulo 2.
+Cada una de las 27 matrices incluye un archivo `characters.txt` con una fila por carácter. Las 405 definiciones de [Arackar](Arackar_licanantay/characters.txt) se extraen del bloque `cnames` del TNT al ejecutar `node tools/build.cjs` desde la raíz.
+
+Esta carpeta trae los conjuntos de datos morfológicos de *Fósiles de Chile* de [PaleoForest](../README.md), una carpeta por matriz publicada. Son los archivos fuente del selector de casos: `tools/build.cjs` los empaqueta en [`../data/cases.js`](../data/README.md) y la aplicación los carga desde ahí, no desde esta carpeta. También se pueden cargar a mano en el módulo 1 (**Abrir matriz**) o en el paso Datos del módulo 2.
 
 | Carpeta | Fuente de la matriz | Taxones | Caracteres | Ordenados | Árboles | Pasos | Edades |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -27,6 +29,14 @@ Esta carpeta trae los siete conjuntos de datos morfológicos de *Fósiles de Chi
 | `Archaeotypotherium_tinguiriricaense/` | Croft et al. (2003) | 8 | 22 | 3 | 4 | 36 | 0 |
 | `Johnbell_hatcheri/` | Hitz et al. (2006) | 21 | 43 | 0 | 100 | 70 | 0 |
 | `Altitypotherium_chucalensis/` | Croft et al. (2004) | 18 | 33 | 0 | 9 | 85 | 0 |
+| `Thalassocnus_natans/` | de Muizon et al. (2003) | 9 | 33 | 0 | 2 | 45 | 0 |
+| `Atacamichthys_greeni/` | Arratia et al. (2021) | 35 | 130 | 0 | 6 | 354 | 0 |
+| `Caraguatypotherium_munozi/` | Flynn et al. (2005) | 15 | 32 | 16 | 81 | 80 | 0 |
+| `Mylodon_darwinii/` | Boscaini et al. (2019) | 40 | 383 | 99 | 100 | 1147 | 0 |
+| `Smilodon_populator/` | Christiansen (2013) | 22 | 50 | 0 | 100 | 117 | 0 |
+| `Eudyptes_calauina/` | Chávez Hoffmeister et al. (2014) | 70 | 254 | 36 | 100 | 739 | 0 |
+| `Hadrokirus_martini/` | Dewaele et al. (2017) | 31 | 85 | 3 | 100 | 254 | 0 |
+| `Pygoscelis_calderensis/` | Cole et al. (2022) | 72 | 281 | 0 | 100 | 581 | 0 |
 
 Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken*, de las dos matrices de *Stegouros*, de *Atacamatitan*, de *Orretherium*, de *Aristonectes*, de *Notiomastodon*, de *Gondwananectes*, de *Wunyelfia*, de *Myobradypterygius*, de *Kaikaifilu*, de *Chilestylops*, de *Archaeotypotherium* y de *Altitypotherium* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
 
@@ -44,7 +54,9 @@ Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R d
 
 ## English
 
-This folder holds the seven *Fossils of Chile* morphological datasets of [PaleoForest](../README.md), one folder per published matrix. They are the source files of the case selector: `tools/build.cjs` packs them into [`../data/cases.js`](../data/README.md) and the application loads them from there, not from this folder. They can also be loaded by hand in module 1 (**Open matrix**) or in the Data step of module 2.
+Each of the 27 matrices includes a numbered `characters.txt` file. Running `node tools/build.cjs` from the project root extracts the 405 [Arackar](Arackar_licanantay/characters.txt) definitions from its TNT `cnames` block.
+
+This folder holds the 27 example morphological datasets of [PaleoForest](../README.md), one folder per published matrix. They are the source files of the case selector: `tools/build.cjs` packs them into [`../data/cases.js`](../data/README.md) and the application loads them from there, not from this folder. They can also be loaded by hand in module 1 (**Open matrix**) or in the Data step of module 2.
 
 | Folder | Matrix source | Taxa | Characters | Ordered | Trees | Steps | Ages |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -67,6 +79,14 @@ This folder holds the seven *Fossils of Chile* morphological datasets of [PaleoF
 | `Archaeotypotherium_tinguiriricaense/` | Croft et al. (2003) | 8 | 22 | 3 | 4 | 36 | 0 |
 | `Johnbell_hatcheri/` | Hitz et al. (2006) | 21 | 43 | 0 | 100 | 70 | 0 |
 | `Altitypotherium_chucalensis/` | Croft et al. (2004) | 18 | 33 | 0 | 9 | 85 | 0 |
+| `Thalassocnus_natans/` | de Muizon et al. (2003) | 9 | 33 | 0 | 2 | 45 | 0 |
+| `Atacamichthys_greeni/` | Arratia et al. (2021) | 35 | 130 | 0 | 6 | 354 | 0 |
+| `Caraguatypotherium_munozi/` | Flynn et al. (2005) | 15 | 32 | 16 | 81 | 80 | 0 |
+| `Mylodon_darwinii/` | Boscaini et al. (2019) | 40 | 383 | 99 | 100 | 1147 | 0 |
+| `Smilodon_populator/` | Christiansen (2013) | 22 | 50 | 0 | 100 | 117 | 0 |
+| `Eudyptes_calauina/` | Chávez Hoffmeister et al. (2014) | 70 | 254 | 36 | 100 | 739 | 0 |
+| `Hadrokirus_martini/` | Dewaele et al. (2017) | 31 | 85 | 3 | 100 | 254 | 0 |
+| `Pygoscelis_calderensis/` | Cole et al. (2022) | 72 | 281 | 0 | 100 | 581 | 0 |
 
 The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken*, of the two *Stegouros* matrices, of *Atacamatitan*, of *Orretherium*, of *Aristonectes*, of *Notiomastodon*, of *Gondwananectes*, of *Wunyelfia*, of *Myobradypterygius*, of *Kaikaifilu*, of *Chilestylops*, of *Archaeotypotherium* and of *Altitypotherium* were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
 

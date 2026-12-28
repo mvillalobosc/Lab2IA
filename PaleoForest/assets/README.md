@@ -4,6 +4,8 @@
 
 ## Español
 
+La versión 2.3.0 incorpora `aves.png` para los seis pingüinos, `hadrokirus.png` para la foca y `fauna.png` para los dos perezosos, el crocodiliforme marino y los tres peces. Son reconstrucciones artísticas generadas con IA. Los recortes se definen en `js/cases.js` y se aplican en el navegador.
+
 Esta carpeta guarda las hojas de estilo, el ícono y las ilustraciones de [PaleoForest](../README.md). Cada página carga `styles.css` y `atlas.css`, y además su hoja propia: `editor.css` en `inferencia.html` y `forest.css` en `pipeline.html`.
 
 | Archivo | Qué es y quién lo usa |
@@ -20,6 +22,8 @@ Esta carpeta guarda las hojas de estilo, el ícono y las ilustraciones de [Paleo
 Las rutas de los `webp` dentro de `atlas.css` son relativas a esta carpeta, así que los cuatro archivos deben moverse juntos.
 
 ## English
+
+The 2.3.0 release adds `aves.png` for the six penguins, `hadrokirus.png` for the seal and `fauna.png` for two sloths, a marine crocodyliform and three fishes. These are AI-generated artistic reconstructions. The browser displays the regions defined in `js/cases.js`.
 
 This folder stores the stylesheets, the icon and the illustrations of [PaleoForest](../README.md). Every page loads `styles.css` and `atlas.css`, plus its own sheet: `editor.css` in `inferencia.html` and `forest.css` in `pipeline.html`.
 

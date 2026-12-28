@@ -1,0 +1,422 @@
+# Chilesaurus diegosuarezi. Novas et al. (2015). https://doi.org/10.1038/nature14307
+# English labels summarizing morphological data from Smith et al. (2008), supplement S6. https://doi.org/10.1098/rspb.2008.0504
+# Additional data and numbering checked against N. R. Chimento (2017), Universidad Nacional de La Plata,
+# doctoral thesis, Appendix 2, pp. 452–475. https://doi.org/10.35537/10915/67191
+# The 62 × 412 matrix on pp. 476–486 matches all 25,544 cells with 270 gaps represented as unknowns in this TNT.
+# No scores changed. Character indices start at 1. Ordered characters follow the TNT.
+# In the thesis both states of 42 and 326 are printed as 0. Second states of 236 and 264 lack an index.
+# These pairs use 0/1 in list order. For 257 the printed 1/2 correspond to 0/1 in Smith (349) and the TNT.
+# State 2 in 219 and 264 occurs in the matrix but lacks an explicit definition in the lists.
+# AP = anteroposterior, DV = dorsoventral, ML = mediolateral.
+1	binary	Orbit in lateral or dorsolateral view: (0) round; (1) elongate along DV axis
+2	binary	Skull / femur length: (0) >0.5; (1) ≤0.5
+3	ordered	Tooth row: (0) extends posteriorly to ≈ half length of orbit; (1) ends at anterior rim of orbit; (2) completely antorbital, tooth row ends anterior to vertical strut of lacrimal
+4	binary	Maximum external naris length as a fraction of orbital length in adults, both measured anteroposteriorly: (0) <35%; (1) ≥35%
+5	binary	Infratemporal fenestra: (0) smaller than or subequal in size to orbit; (1) strongly enlarged, > 1.5 times size of orbit
+6	binary	Interdental plates: (0) present; (1) absent
+7	ordered	Subnarial premaxillary height / length: (0) <0.5; (1) 0.5–1.25; (2) >1.25
+8	binary	Premaxilla in front of vs. below naris · angle of leading and alveolar edges: (0) shorter and >75°; (1) longer and <70°
+9	binary	Ventral process at posterior end of premaxillary body: (0) absent; (1) present
+10	ordered	Tooth count per premaxilla: (0) edentulous; (1) 3; (2) 4; (3) 5; (4) >5
+11	binary	End of premaxillary tooth row relative to naris: (0) ventral; (1) anterior
+12	ordered	Premaxillary process below nostril: (0) broad nasal articulation excludes maxilla from nostril; (1) narrow, nasal contact retained; (2) narrow without nasal contact, maxilla borders nostril posteroventrally
+13	binary	Maxillary/palatal process of premaxilla: (0) large flange; (1) blunt triangle
+14	binary	Foramen on medial side of premaxillary body, below narial margin: (0) absent; (1) present
+15	binary	Slot-shaped foramen on lateral face of premaxilla, located at base of nasal process: (0) absent; (1) present
+16	binary	Length of nasal process of premaxilla: (0) posterior tip level with posterior tip of posterolateral premaxillary process; (1) posterior tip extends posterior to posterior tip of posterolateral premaxillary process
+17	binary	Premaxillary posterodorsal process contributes to a blade-like nasal crest: (0) no; (1) yes
+18	binary	Premaxilla-nasal suture on internarial bar: (0) V-shaped; (1) W-shaped
+19	binary	Serrations on premaxillary teeth: (0) present; (1) absent
+20	multistate	Premaxillary tooth section: (0) elliptical; (1) nearly circular; (2) D-shaped
+21	binary	Labiolingual symmetry of premaxillary teeth: (0) symmetrical; (1) asymmetrical
+22	binary	Rostroventral narial fossa: (0) absent or shallow; (1) expanded, well-developed fossa on premaxilla in rostroventral corner of naris
+23	binary	Constriction between articulated premaxillae and maxillae: (0) absent; (1) present
+24	binary	Alveolar boundary between premaxilla and maxilla: (0) contact; (1) no contact
+25	binary	Orientation of maxillae towards each other in dorsal view: (0) acutely angled; (1) subparallel
+26	multistate	Maxillary ascending ramus and anterior projection: (0) continuous anterior edge, slight posterior slope; (1) offset, projection shorter than tall; (2) offset, projection at least as long as tall
+27	binary	Maxillary antorbital fossa: (0) deep, and with sharp margins; (1) shallow, margins formed by low ridges, a sharp rim may be present only in front of promaxillary foramen
+28	binary	Maxillary antorbital fossa in front of internal antorbital fenestra: (0) 25 percent or less of length of external antorbital fenestra; (1) > 40 percent of length of external antorbital fenestra
+29	binary	Depth of ventral antorbital fossa: (0) < or ≈ depth of maxilla below ventral margin of antorbital fossa; (1) much > depth of maxilla below ventral margin of antorbital fossa
+30	binary	Horizontal ridge on maxilla: (0) absent; (1) present
+31	binary	Maxillary fenestra: (0) absent; (1) present
+32	binary	Maxillary fenestra: (0) situated at rostral border of antorbital fossa; (1) situated posterior to rostral border of fossa
+33	binary	Pneumatic excavation/antrum in maxillary anterior ramus: (0) absent; (1) present
+34	binary	Promaxillary fenestra: (0) absent; (1) present
+35	multistate	Palatal process of maxilla: (0) ridged flange; (1) reduced, simple process; (2) long, and plate-shaped
+36	binary	Secondary palate: (0) formed by premaxilla only; (1) by premaxilla, maxilla, and vomer
+37	ordered	Number of maxillary teeth: (0) <12; (1) 12–18; (2) ≥20
+38	binary	Maxillary and dentary teeth: (0) serrated; (1) some or all without serrations
+39	multistate	Position of tallest maxillary and dentary crowns: (0) anterior part of tooth row; (1) central part of tooth row; (2) little variation in crown height
+40	binary	Maxillary and dentary denticles relative to crown axis: (0) perpendicular; (1) inclined about 45°
+41	binary	Longitudinal grooves and ridges on outer face of tooth crown: (0) absent; (1) present
+42	binary	Mesiodistal narrowing at crown–root junction: (0) absent; (1) present in at least some teeth
+43	binary	Medial surface of paradental plates: (0) smooth; (1) striated
+44	binary	Internarial bar proportions: (0) width equal to or greater than length; (1) narrower than long
+45	binary	Pneumatic foramen in nasals: (0) absent; (1) present
+46	binary	Dorsal extent of antorbital fossa: (0) dorsal rim of antorbital fossa below nasal suture, or formed by this suture; (1) antorbital fossa extending onto lateroventral side of nasals
+47	binary	Nasal bones in adults: (0) separate; (1) partly or completely united
+48	multistate	Lateral surface of anterior end of nasal along posterior margin of external naris: (0) flat; (1) concave fossa; (2) laterall convex hood covering posterior part of external naris
+49	binary	Nasals: (0) flat or gently convex, lacking crest; (1) expanded into sagittal or parasagittal crests
+50	binary	Nasal crest (when present): (0) midline sagittal crest; (1) parasagittal crests
+51	binary	Construction of nasal crest: (0) formed from nasals only; (1) lacrimal contributes to posterior margin of crest
+52	binary	Caudolateral process on nasal that envelops part of rostral ramus of lacrimal: (0) no; (1) yes
+53	multistate	Sublacrimal part of jugal: (0) tapering; (1) triradiate anterior end; (2) strongly expanded anteriorly, overlapping most of ventral portion of lacrimal
+54	binary	Pneumatization of jugal: (0) absent; (1) jugal pneumatized by a foramen in posterior rim of jugal antorbital fossa
+55	binary	Medial jugal foramen present on medial surface ventral to postorbital bar: (0) absent; (1) present
+56	binary	Longitudinal ridge on lateral face of anterior and posterior jugal processes: (0) absent; (1) present
+57	binary	Anterior end of jugal participates in internal antorbital fenestra: (0) yes; (1) no
+58	binary	Lacrimal fenestra: (0) absent; (1) present
+59	binary	Lacrimal ‘horn’: (0) absent; (1) dorsal crest above orbit
+60	binary	Posterior dorsal process of lacrimal: (0) absent; (1) present, lacrimal ‘T’-shaped in lateral view
+61	binary	Configuration of lacrimal and frontal: (0) lacrimal separated from frontal by prefrontal; (1) lacrimal contacts frontal
+62	binary	Contact between lacrimal and postorbital: (0) absent; (1) present
+63	binary	Lateral outline of lacrimal: (0) blocky or roughly triangular; (1) distinct inverted L
+64	binary	Length of descending lacrimal process relative to maximum preorbital skull height excluding crests: (0) <45%; (1) ≥45%
+65	ordered	Lacrimal · anterior / ventral ramus length: (0) >65%; (1) ≤65%; (2) anterior ramus nearly absent
+66	binary	Suborbital process of lacrimal: (0) absent; (1) present
+67	ordered	Anterior blade of lacrimal over antorbital opening: (0) absent; (1) overlaps part of fossa; (2) overlaps posterodorsal margin of fenestra
+68	binary	Ventral ramus of lacrimal: (0) broadly triangular, articular end nearly twice as wide along AP axis as lacrimal body at juncture between anterior and ventral ramus; (1) bar or strut-like, roughly same width along AP axis throughout ventral ramus
+69	multistate	Orientation of long axis of lacrimal ventral process: (0) strongly sloping anterodorsally; (1) erect or nearly vertical; (2) strongly sloping posterodorsally
+70	ordered	Prefrontal contribution to anterior orbital margin: (0) exposed, with thin descending ramus by lacrimal; (1) excluded, no descending ramus, dorsal exposure comparable to lacrimal; (2) excluded, reduced, lacks descending ramus; (3) absent
+71	binary	Descending prefrontal process: (0) long and thin along posteromedial lacrimal margin; (1) short and roughly triangular or absent
+72	binary	Rear process of prefrontal: (0) contacts side of frontal; (1) fits into frontal notch
+73	multistate	Paired frontals · anterior edge: (0) rectangular; (1) triangular wedge; (2) triangular median notch
+74	binary	Relative length of associated frontals: (0) longer than wide; (1) as wide as long, or wider
+75	binary	Frontal contribution to midline nasal crest: (0) no; (1) yes
+76	binary	Frontal and parietal elements in adults: (0) separate; (1) fused
+77	binary	Median fossa in saddle—shaped depression overlapping frontal-parietal contact: (0) absent; (1) present
+78	binary	Supratemporal fossa: (0) extends onto posterodorsal surface of frontal; (1) restricted by overhanging frontoparietal shelf
+79	binary	Supratemporal fenestrae: (0) face dorsally; (1) face anterodorsally
+80	binary	Direction of anterior postorbital process: (0) anterodorsal; (1) near horizontal
+81	binary	Laterosphenoid contact on postorbital: (0) absent or lacking a separate process; (1) on a distinct medial projection
+82	binary	Distinct anterior spur indicating lower delimitation of eyeball present on jugal process of postorbital: (0) no; (1) yes
+83	binary	Postorbital · frontal process in profile: (0) straight or bends forward and down; (1) arches forward and up, with a concave dorsal border of the temporal bar
+84	binary	Rear edge of descending postorbital process: (0) convex; (1) straight or slightly concave
+85	binary	Cross-section of ventral process of postorbital: (0) triangular; (1) U-shaped
+86	multistate	Ventral extent of postorbital substantially above ventral margin of orbit: (0) yes; (1) no; (2) no and postorbital process of jugal reduced or absent
+87	binary	Long axis of postorbital: (0) dorsal-ventral; (1) anteroventral-posterodorsal
+88	binary	Stepped-down ventrolateral fossa on postorbital: (0) absent; (1) present
+89	multistate	Supratemporal fenestrae: (0) separated by a horizontal plate formed by parietals; (1) contact each other posteriorly, but separated anteriorly by an anteriorly widening triangular plate formed by parietals; (2) confluent over parietals; parietals form a sagittal crest
+90	binary	Nuchal wedge and parietal alae: (0) small; (1) hypertrophied and elevated
+91	binary	Tounge-like process of parietals overlapping supraoccipital knob: (0) absent; (1) present
+92	binary	Lateral face of squamosal relative to descending process: (0) continuous; (1) separated by a near-horizontal shelf
+93	binary	Squamosal contribution to broad, arching nuchal crest: (0) absent; (1) present
+94	binary	Direction of ventral squamosal process relative to postorbital skull axis: (0) mostly vertical; (1) mainly anteroventral
+95	binary	Supratemporal fenestra: (0) bounded laterally and posteriorly by squamosal; (1) supratemporal fenestra extended as a fossa on to dorsal surface of squamosal
+96	binary	Posterolateral shelf on squamosal overhanging quadrate head: (0) absent; (1) present
+97	binary	Quadratojugal process of squamosal: (0) tapering; (1) broad, and somewhat expanded
+98	ordered	Squamosal contact with quadratojugal: (0) absent; (1) at tips only; (2) extensive
+99	binary	Anteroposterior breadth of quadratojugal dorsal process: (0) narrow; (1) broad
+100	binary	Quadratojugal: (0) hook-shaped, without posterior process; (1) with broad, short posterior process that wraps around lateroventral edge of quadrate
+101	binary	Angle between dorsal and anterior quadratojugal processes: (0) 90° or less; (1) over 90°
+102	binary	Quadratojugal fused to quadrate in adults: (0) no; (1) yes
+103	binary	Quadratojugal-Quadrate suture, exposed laterally and with a sharp lateral flange running anterodorsally on quadratojugal: (0) no; (1) yes
+104	binary	Pneumatization of quadrate: (0) absent; (1) present
+105	binary	Lateral border of quadrate shaft: (0) straight; (1) with lateral tab that touches squamosal and quadratojugal above an enlarged quadrate foramen
+106	multistate	Quadrate foramen: (0) developed as a distinct opening between quadrate and quadratojugal; (1) almost entirely enclosed in quadrate; (2) absent
+107	binary	Paroccipital processes: (0) directed laterally, or slightly ventrolaterally; (1) directed strongly ventrolaterally, with distal end entirely below level of foramen magnum
+108	binary	Ventral rim of basis of paroccipital processes: (0) above or level with dorsal border of occipital condyle; (1) situated at mid-height of occipital condyle or lower
+109	binary	Paroccipital process: (0) elongate and slender, with dorsal and ventral edges nearly parallel; (1) process short, deep with convex distal end
+110	binary	Paroccipital process: (0) with straight dorsal edge; (1) with dorsal edge twisted rostrolaterally at distal end
+111	ordered	Caudal (posterior) tympanic recess: (0) absent; (1) present as opening on anterior surface of paroccipital process; (2) extends into opisthotic posterodorsal to fenestra ovalis, confluent with this fenestra
+112	binary	Median supraoccipital ridge depth / occipital condyle depth: (0) <1; (1) ≥1
+113	binary	Participation of supraoccipital in dorsal margin of foramen magnum: (0) large; (1) reduced or absent
+114	binary	Dorsal supraoccipital expansion / foramen magnum width: (0) <2; (1) >2
+115	binary	Neck of occipital condyle invaded by ventrolateral pair of pneumatic cavities that join medially: (0) no; (1) yes
+116	binary	Angle between occipital condyle and basal tubera: (0) perpendicular or almost perpendicular; (1) acute
+117	binary	Basal tubera: (0) equally formed by basioccipital and basisphenoid and not subdivided; (1) subdivided by a lateral longitudinal groove into a medial part entirely formed by basioccipital, and a lateral part, entirely formed by basisphenoid
+118	binary	Basioccipital participates in basal tubera: (0) yes; (1) no
+119	binary	Basal tubera width / occipital condyle width: (0) ≥1; (1) <1
+120	binary	Median basioccipital notch separating basal tubera up to lower edge of occipital condyle: (0) absent; (1) present
+121	binary	Basisphenoid between basal tubera and basipterygoid processes: (0) ≈ as wide as long, or wider; (1) significantly elongated, at least 1.5 times longer than wide
+122	multistate	Basisphenoid recess: (0) absent or poorly developed; (1) present between basispenoid and basioccipital; (2) present entirely within basisphenoid
+123	binary	Posterior opening of basisphenoid recess: (0) single; (1) divided into two small, circular foramina by a thin bar of bone
+124	binary	Pneumatic openings associated with internal carotid artery: (0) no; (1) yes
+125	binary	Anterior tympanic recess in braincase: (0) absent; (1) present
+126	binary	Cranial nerve V exit foramen: (0) single; (1) fully split
+127	binary	Exit of trigeminal nerve (CN V): (0) in front or below level of nuchal crest; (1) behind level of nuchal crest
+128	binary	Foramen on prootic for exit of facial nerve (CN VII): (0) round or slightly along AP axis elongate; (1) along DV axis elongate
+129	binary	Interorbital region: (0) unossified; (1) ossified
+130	binary	Middle ear region exposed in occipital view: (0) no; (1) yes
+131	binary	Median ridge separating exit of sixth cranial nerves: (0) present; (1) absent
+132	multistate	Shape of palatine in ventral view: (0) plate-like trapezoidal or subrectangular; (1) tetraradiate; (2) jugal process strongly reduced or absent
+133	binary	Jugal process of palatine: (0) tapered; (1) expanded
+134	binary	Palatine and ectopterygoid: (0) separated by pterygoid; (1) contact
+135	binary	Dorsal recess on ectopterygoid: (0) absent; (1) present
+136	ordered	Ectopteygoid: (0) slender, without ventral fossa; (1) expanded, with a deep ventral depression medially; (2) as above, but with a deep groove excavated into body of ectopterygoid from medial side; (3) excavated by a foramen leading from medial side laterally into body of ectopterygoid
+137	binary	Lateral ectopterygoid process: (0) hook-shaped; (1) L-shaped
+138	binary	Contact between pterygoid and palatine: (0) continuous; (1) discontinuous in mid-region, resulting in a subsidiary palatal fenestra
+139	binary	Palatal teeth: (0) present; (1) absent
+140	binary	Surangular articulation for dentary: (0) small notch; (1) large socket
+141	binary	Posterior end of dentary: (0) strongly forked; (1) straight or only slightly concave
+142	binary	Posteroventral dentary process relative to posterodorsal process: (0) farther back; (1) ventral
+143	binary	Anterior end of external mandibular fenestra relative to last dentary tooth: (0) posterior; (1) ventral
+144	multistate	Dentary rostral end: (0) unexpanded; (1) dorsally raised over distance of first three to four alveoli; (2) square-shaped
+145	binary	Beak at tip of dentary: (0) absent; (1) present
+146	binary	Forward-leaning anterior dentary teeth: (0) absent; (1) present
+147	binary	Occlusion of jaws: (0) entire length; (1) front diverges where dentary bends downward
+148	ordered	Dentary teeth: (0) large, < 25; (1) moderate number of small teeth (25-30); (2) teeth relatively small and numerous (>30)
+149	binary	Enlarged, fang-like teeth in anterior part of dentary: (0) absent; (1) present
+150	binary	Splenial: (0) exposed as a broad triangle between dentary and angular on lateral surface of mandible; (1) not widely exposed on lateral surface of mandible
+151	binary	Foramen in ventral part of splenial: (0) absent; (1) present
+152	binary	Posterior end of splenial: (0) straight or slightly curved; (1) distinctly forked
+153	binary	Surangular anterior height / mandibular height at external fenestra: (0) <0.5; (1) ≥0.5
+154	binary	Horizontal shelf on lateral surface of surangular rostroventral to mandibular condyle: (0) absent or only a faint ridge; (1) prominent and extending laterally
+155	binary	Surangular flange for lateral process of outer quadrate condyle: (0) absent; (1) present
+156	binary	Lateral groove along posterior end of surangular, just dorsal to articulation with caudal splint of angular: (0) no; (1) yes
+157	binary	Well-developed anterior wall to lateral glenoid on surangular, resulting in a lateral glenoid fossa that is at least weakly U-shaped in lateral aspect: (0) no; (1) yes
+158	binary	Posterior reach of angular in profile: (0) reaches or nearly reaches articular; (1) suture ends ventrally ahead of glenoid
+159	binary	Pendant medial process on articular: (0) no; (1) yes
+160	binary	Retroarticular process of mandible: (0) narrow and rod-like, AP length much > ML breadth; (1) broadened, as wide along ML axis as long along AP axis or wider, often with groove posteriorly for attachment of m. depressor mandibulae
+161	binary	Attachment for m. depressor mandibulae on retroarticular process of mandible: (0) facing dorsally; (1) facing posterodorsally
+162	binary	Erect, tab-like dorsal processes on articular, one immediately posterior to opening of chorda tympanic foramen and other on anterolateral margin of posterodorsal fossa of retroarticular process: (0) no; (1) yes
+163	binary	Pleurocoel in axis: (0) absent; (1) present
+164	binary	Axial parapophyses: (0) moderate/prominent; (1) reduced/absent
+165	binary	Axial diapophyses: (0) moderate; (1) reduced/absent
+166	ordered	Epipophyses of axis: (0) absent; (1) small; (2) large
+167	binary	Axial neural spine: (0) sheet-like; (1) along AP axis reduced and rod-like
+168	binary	Large groove excavated into posterior base of axis: (0) present; (1) absent
+169	binary	Pleurocoels in cervical vertebrae: (0) absent; (1) present
+170	binary	Number of pleurocoels in cervicals: (0) two; (1) one
+171	binary	Cervical pleurocoels developed as: (0) deep depressions; (1) foramina
+172	binary	Cervical pleurocoels arranged in an anteroventral-posterodorsal position: (0) no; (1) yes
+173	binary	Longitudinal lamina dividing cervical pleurocoels: (0) absent; (1) present
+174	binary	Cervical vertebral centra: (0) amphi-to platycoelous; (1) strongly opisthocoelous
+175	multistate	Interior pneumatic spaces in cervicals: (0) absent; (1) present, structure camerate; (2) present, structure camellate
+176	binary	Cervical centrum length / height: (0) <3; (1) >3
+177	binary	Anterior articular facet of anterior cervical vertebrae: (0) ≈ as high as wide or higher; (1) significantly wider than high
+178	binary	Anterior cervical centra: (0) level with or shorter than posterior extent of neural arch; (1) centra extending beyond posterior limit of neural arch
+179	binary	Prezygapophyses in anterior cervicals: (0) transverse distance between prezygapophyses < width of neural canal; (1) prezygapophyses situated lateral to neural canal
+180	binary	Prezygapophyses in anterior postaxial cervicals: (0) straight; (1) along AP axis convex, flexed ventrally anteriorly
+181	binary	Cervical prezygapophyseal-epipophyseal lamina: (0) absent/weak; (1) marked
+182	ordered	Epipophyses in anterior cervical vertebrae: (0) absent or poorly developed; (1) well-developed, rod-like structures extending posteriorly beyond postzygapophyses; (2) pronounced, strongly overhanging postzygapophyses and expanded dorsally
+183	binary	Anterior prongs on cervical epipophyses: (0) absent; (1) present
+184	binary	Cervical prespinal fossa: (0) narrow; (1) broad
+185	binary	Postzygadiapophyseal laminae: (0) present in all cervicals; (1) present in anteriormost cervicals but absent in cervicals 4-8
+186	multistate	Postzygodiapophyseal lamina on rear cervical vertebrae: (0) absent; (1) thin sheet; (2) weak rounded ridge
+187	binary	Cervical neural spine relative to centrum midpoint: (0) centered or posterior; (1) anterior
+188	ordered	Cervical neural spines: (0) along AP axis long; (1) along AP axis short and centered on neural arch, giving arch an “X” shape in dorsal view; (2) extremely short along AP axis, < 1/3 length of neural arch
+189	binary	Pneumatic excavations in cervical rib heads: (0) absent; (1) present
+190	binary	Posterior process of anterior cervical ribs: (0) narrow; (1) wide and flat
+191	binary	Shaft of cervical ribs: (0) slender and longer than vertebra to which they articulate; (1) broad and shorter than vertebrae
+192	ordered	Pleurocoels in dorsal vertebrae: (0) absent; (1) present in anterior dorsals (‘pectorals’); (2) present in all dorsals
+193	ordered	Posterior dorsal centrum length to height: (0) <1; (1) 1.0–2.5; (2) >2.5
+194	binary	Ventral keel in anterior dorsals: (0) absent or very poorly developed; (1) pronounced
+195	binary	Number of hypapophyses in anterior dorsals: (0) < 2; (1) two
+196	binary	Large, anterior fossa at base of prezygapophyses (not peduncler fossa), located medial and anterior to infraprezygapophyseal fossa in anterior dorsals: (0) absent; (1) present
+197	binary	Accessory vertebral laminae in infradiapophyseal fossae of dorsal vertebrae: (0) absent; (1) present
+198	multistate	Hyposphene–hypantrum in dorsal vertebrae: (0) absent; (1) hyposphene forms a single lamina; (2) broad hyposphene, bowed postzygapophyses joined by a thin transverse sheet, ligament groove
+199	binary	Distinct step-like ridge lateral to hyposphene, running posterodorsally from dorsal border of neural canal to posterior edge of postzygapophyses in dorsal vertebrae: (0) absent; (1) present
+200	binary	Height of neural spine of posterior dorsals: (0) broadly rectangular and ≈ as high as long; (1) high rectangular, significantly higher than long
+201	binary	Neural spine in posterior dorsals: (0) of subequal length throughout its height or tapering dorsally; (1) significantly expanded along AP axis at their dorsal ends and fan-shaped
+202	binary	Transverse width of distal ends of neural spines of dorsal vertebrae: (0) distal ends not expanded transversely; (1) distal ends expanded transversely to form ‘spine table’
+203	binary	Scars for interspinous ligaments: (0) terminate at apex of neural spine in dorsal vertebrae; (1) terminate below apex of neural spine
+204	binary	Parapophyses in posteriormost dorsals: (0) on same level as transverse process; (1) distinctly below transverse process
+205	binary	Parapophyses of posterior trunk vertebrae: (0) flush with neural arch; (1) distinctly projected on pedicles
+206	binary	Paradiapophyseal laminae in dorsal vertebrae: (0) absent, or weakly developed; (1) pronounced, developed as ‘web’
+207	ordered	Number of sacral vertebrae: (0) two; (1) three; (2) > three; (3) > five
+208	binary	Mid-sacral centra dimensions: (0) normal; (1) strongly constricted
+209	binary	Low, robust ridge running across base of transverse process, from posterolateral corner of prezygapophysis to anterolateral corner of postzygapophysis on sacral vertebra 1: (0) absent; (1) present
+210	binary	Caudosacral 1 (= 5th sacral vertebra), transverse process extends posteriorly past level of posterior articular facet in lateral aspect: (0) yes; (1) no
+211	binary	Sacral neural spines in adults: (0) separate; (1) united as one lamina
+212	multistate	Sacral ribs: (0) slender and well separated; (1) forming a more or less continuous sheet in ventral or dorsal view; (2) very massive and strongly expanded
+213	binary	Pleurocoels in caudal vertebrae: (0) no; (1) yes
+214	binary	Number of caudal vertebrae: (0) 41 or more; (1) fewer than 36 caudals
+215	binary	Shape of anterior caudal centra: (0) oval; (1) subrectangular and box-like
+216	binary	Number of caudals bearing transverse processes: (0) ≥18; (1) <18
+217	binary	Caudal transverse processes · expansion of distal tips along AP axis: (0) absent; (1) present
+218	binary	Number of caudal vertebrae with well-developed neural spines: (0) 11 or more; (1) fewer than 11
+219	multistate	Extreme elongation of distal caudal prezygapophyses: (0) absent; (1) present; (2) code present in matrix, undefined in cited lists
+220	binary	Anterior margin of neural spines of anterior mid-caudal vertebrae: (0) straight; (1) with distinct kink, dorsal part of anterior margin more strongly inclined posteriorly than ventral part
+221	binary	Anterior caudal neural spines · AP dimension: (0) long; (1) narrow
+222	multistate	Neural spines of mid-caudals: (0) rod-like and posteriorly inclined; (1) subrectangular and sheet-like; (2) rod-like and vertical
+223	binary	Anterior spur in front of neural spine in mid-caudals: (0) absent; (1) present
+224	binary	Anterior process of chevron base: (0) absent/weak; (1) large
+225	binary	Proximal end of chevrons of anterior caudals: (0) short along AP axis, shaft cylindrical; (1) proximal end elongate along AP axis, flattened and plate-like
+226	binary	Mid-caudal chevrons: (0) rod-like or only slightly expanded ventrally; (1) L-shaped
+227	binary	Distal chevrons: (0) rod-like or L-shaped; (1) skid-like
+228	binary	Ossified uncinate processes: (0) absent; (1) present
+229	binary	Ossified ventral rib segments: (0) absent; (1) present
+230	binary	Lateral gastral segment: (0) shorter than medial one in each arch; (1) distal segment longer than proximal segment
+231	binary	Gastralia: (0) present; (1) absent
+232	multistate	Clavicles: (0) separate; (1) absent; (2) fused as a furcula
+233	binary	Ossified sternal plates: (0) separate in adults; (1) fused
+234	binary	Sternum: (0) without distinct lateral xiphoid process posterior to costal margin; (1) with lateral xiphoid process
+235	binary	Articular facet of coracoid on sternum (conditions may be determined by articular facet on coracoid in taxa without ossified sternum): (0) anterolateral or more lateral than anterior; (1) almost anterior
+236	binary	Scapula length relative to humerus: (0) longer; (1) shorter
+237	binary	Scapula: (0) short and broad (ratio length/minimal height of shaft <9); (1) slender and elongate (ratio >10)
+238	binary	Distal end of scapula relative to proximal part: (0) marked widening; (1) no widening
+239	binary	Acromion process of scapula: (0) significantly and abruptly expanded dorsally; (1) small dorsal rim of proximal scapula slopes gently downwards
+240	binary	Rounded tuberosity immediately ahead of shoulder glenoid: (0) absent; (1) present
+241	binary	Glenoid facet on scapula: (0) facing ventrally; (1) facing ventrolaterally
+242	binary	Scapula and coracoid: (0) form a continuous arc in posterior and anterior views; (1) coracoid inflected medially, scapulocoracoid ‘L’ shaped in lateral view
+243	binary	Ventral part of coracoid anterior to glenoid facet: (0) ≈ level with rim of facet; (1) with tapering posteroventral process
+244	binary	Coracoid AP length vs. height: (0) shorter; (1) longer
+245	multistate	Shape of coracoid: (0) semicircular; (1) subrectangular; (2) shallow ventral blade with elongate posteroventral process
+246	binary	Humerus in lateral view: (0) sigmoidal; (1) straight
+247	binary	Outline of proximal articular facet of humerus: (0) broadly oval (> twice as broad transversely than along AP axis); (1) distinctly rounded (< twice as broad transversely than along AP axis)
+248	multistate	Shape of internal tuberosity on humerus: (0) triangular, often rounded; (1) proximodistally expanded and rectangular in outline; (2) extremely hypertrophied, extending posteromedially as a large triangular flange
+249	binary	Deltopectoral crest: (0) extending over at least ⅓ of length of humerus and well-developed; (1) strongly reduced, only developed as a small, triangular emimence
+250	binary	Anterior surface of deltopectoral crest: (0) smooth; (1) with distinct groove or ridge near lateral edge along distal end of crest
+251	binary	Distal humeral condyles: (0) rounded; (1) flattened
+252	binary	Distal humerus breadth / total length: (0) ≤0.3; (1) >0.3
+253	binary	Olecranon process of ulna: (0) well-developed; (1) strongly reduced or absent
+254	binary	Proximal surface of ulna: (0) a single continuous articular facet; (1) divided into two distinct fossae separated by a median ridge
+255	binary	Orientation of olecranon process of ulna: (0) in same plane as coronoid (= “anterior” or “sigmoid”) process; (1) significantly everted medially, angle between olecranon and coronoid processes close to 120° in proximal aspect
+256	binary	Mediolateral compression of olecranon process of ulna: (0) absent or weakly compressed; (1) pronounced, olecranon compressed into ‘blade-like’ morphology
+257	binary	Lateral ulnar tuberosity: (0) absent or low projection; (1) enlarged and robust
+258	binary	Blade-like longitudinal ridge extending distally from lateral tuberosity of ulna: (0) absent; (1) present
+259	binary	Longitudinal radial ridge on ulna: (0) absent; (1) present
+260	binary	Radius: (0) > half length of humerus; (1) < half length of humerus
+261	binary	Radial external tuberosity and ulnar internal tuberosity: (0) low and rounded; (1) hypertrophied
+262	binary	Proximal view of lateral proximal carpal: (0) quadrangular; (1) triangular
+263	binary	Distal carpals over metacarpals I–II: (0) two separate elements; (1) a single covering element
+264	multistate	Semilunate distal carpal over metacarpals I and II: (0) covers both proximal ends completely; (1) covers about half their bases; (2) code present in matrix, undefined in cited lists
+265	binary	Maximum hand length divided by combined humerus and radius length: (0) ≤0.55; (1) >0.55
+266	binary	Length of metacarpal I relative to II: (0) ≥50%; (1) <50%
+267	binary	MC I: (0) significantly longer than broad; (1) very stout, ≈ as broad as long
+268	binary	Contact between MC I and MC II: (0) metacarpals contact each other at their bases only; (1) MC I closely appressed to proximal half of MC II
+269	binary	Distal end of metacarpal I: (0) condyles symmetrical, or only slightly asymmetrical; (1) condyles strongly asymmetrical, with lateral condyle extending further distally than medial condyle
+270	binary	Medial side of MC II: (0) expanded proximally; (1) not expanded
+271	binary	Shaft of MC III: (0) subequal in width to MC II; (1) considerably more slender than MC II (< 70 percent of width of MC II)
+272	binary	Proximal articular end of MC III: (0) expanded and similar in width to MC I and II; (1) not expanded, very slender when compared to MC I and II
+273	binary	Distal joint surface of metacarpal III: (0) convex; (1) flat
+274	binary	Metacarpal IV: (0) present; (1) absent
+275	binary	Third finger of manus: (0) longer than second finger; (1) shorter than second finger
+276	binary	Extensor pits on dorsal surface of distal end of metacarpals: (0) deep, well-developed; (1) absent or poorly developed
+277	binary	Proximal outline of MC III: (0) subrectangular; (1) triangular, apex dorsal
+278	binary	Shaft of MC III: (0) straight; (1) bowed laterally
+279	binary	Manual phalanx I-1 vs. radius · shaft diameter: (0) smaller; (1) larger
+280	ordered	Length of manual phalanx I-1: (0) shorter than metacarpal I; (1) longer than metacarpal I but not longest non-ungual phalanx; (2) longer than metacarpal I and all other non-ungual phalanges in hand
+281	binary	Ventrolateral twist of distal transverse axis of manual phalanx I-1 relative to base: (0) none; (1) at least 35°
+282	binary	Dorsal lip on proximal joint surface of manual phalanx I-1: (0) absent or rudimentary; (1) prominent
+283	binary	Ventral surface of manual phalanx I-1: (0) relatively flat or weakly concave; (1) strongly concave with deep ventral furrow
+284	binary	Penultimate phalanx of third finger longer than both proximal phalanges taken together: (0) no; (1) yes
+285	binary	Manual unguals: (0) strongly curved, with large flexor tubercles; (1) weakly curved with weak flexor tubercles displaced distally from articular end
+286	binary	Manual ungual I: (0) < half length of radius; (1) > two-thirds of length of radius
+287	binary	Dorsal lip at proximal articular end of manual unguals: (0) absent; (1) present
+288	binary	Flexor tubercle on manual unguals: (0) < half height of articular facet; (1) > half height of articular facet
+289	binary	Pubis: (0) propubic; (1) vertical to opisthopubic
+290	binary	Pronounced ventral ‘hook’ (= “ventral preacetabular hook” of Carrano & Hutchinson, 2002) on anterior expansion of ilium: (0) absent; (1) present
+291	ordered	Preacetabular part of ilium: (0) significantly shorter than postacetabular part; (1) subequal in length to postacetabular part; (2) significantly longer than postacetabular process, 2/3 or more of ilium length
+292	binary	Anterodorsal corner of ilium: (0) convex or straight; (1) distinctly concave dorsally
+293	multistate	Anterior end of ilium: (0) gently rounded or straight; (1) anterior end strongly curved; (2) pointed at anterodorsal corner
+294	multistate	Iliac blade orientation relative to sacral spines in dorsal view: (0) parallel; (1) arched toward midline, nearly touching spines or opposite blade; (2) parallel anteriorly and strongly divergent posteriorly
+295	binary	Spacing between dorsal edge of iliac blades and sacral neural spines: (0) wide; (1) narrow
+296	binary	Tuber along dorsal edge of ilium, dorsal or slightly posterior to acetabulum: (0) absent; (1) present
+297	multistate	Postacetabular end of ilium: (0) round; (1) rectangular; (2) ventrally inclined
+298	binary	Postacetabular iliac length vs. socket length: (0) shorter; (1) longer
+299	binary	Posterior margin of ilium notched or indented in lateral aspect: (0) no; (1) yes
+300	binary	M. iliofemoralis fossa on lateral surface of ilium: (0) reaches posterior rim of bone; (1) stops short of posterior margin, resulting in distinct rim on lateral surface of postacetabular process
+301	multistate	Cuppedicus fossa (‘preacetabular fossa’ of Hutchinson, 2001a): (0) absent; (1) formed as antiliac shelf anterior to acetabulum, extends posteriorly to above anterior end of acetabulum; (2) posterior end of fossa on anterior end of pubic peduncle, anterior to acetabulum
+302	binary	Iliac tuberosity linking preacetabular process and supraacetabular crest: (0) absent; (1) present
+303	ordered	Perforation of acetabular wall: (0) none; (1) incipient with ventral margin open; (2) moderate to complete with dorsal margin open
+304	binary	Pubic peduncle of ilium: (0) transversely broad and roughly triangular in outline; (1) along AP axis elongated and narrow
+305	binary	Pubic peduncle: (0) subequal in length to ischial peduncle; (1) significantly longer than ischial peduncle, ischial peduncle tapering ventrally and without clearly defined articular facet
+306	multistate	Articulation facet of pubic peduncle of ilium: (0) flat distally, with uninterrupted surface; (1) with pronounced kink and separate anterior and ventral facets; (2) peg(ilium)-in-socket(pubis) articulation
+307	multistate	Iliac supraacetabular crest: (0) shelf-like and short, extending primarily laterally; (1) hood-like and extensive, extending laterally and also curving ventrally, to cover dorsal portion of acetabulum in lateral view; (2) absent
+308	binary	Antitrochanter posterior to acetabulum: (0) prominent; (1) absent or poorly developed
+309	ordered	Brevis fossa: (0) absent; (1) narrow and with subparallel margins; (2) very strongly expanded posteriorly
+310	binary	Brevis fossa · lateral wall depth vs. medial wall: (0) deeper; (1) shallower
+311	binary	Brevis fossa: (0) deeply concave with lateral overhang; (1) shelf-like
+312	binary	Lateral shelf of brevis fossa continuous with posteior portion of supraacetabular shelf: (0) no; (1) yes
+313	binary	Iliac-ischial articulation formed by peg (iliac peduncle) and socket (ischium) joint: (0) no; (1) yes
+314	binary	Anteroposterior width of pubis relative to ischium at midshaft: (0) similar or broader; (1) narrower
+315	binary	Pubic tubercle: (0) rugosity on anterolateral portion of cranial end of pubic shaft; (1) extended cranially as a crest or spine (=preacetabular tubercle of Aves)
+316	ordered	Obturator foramen in pubis: (0) completely enclosed; (1) open ventrally; (2) absent
+317	binary	Pubic fenestra below obturator foramen: (0) absent; (1) present
+318	multistate	Pubic apron and symphysis relative to shaft length: (0) both extend along most of shaft; (1) long apron with symphysis limited to distal half or less; (2) both shorter than one third of shaft
+319	binary	Pubic apron: (0) completely closed; (1) with medial opening distally above pubic boot
+320	binary	Strongly expanded pubic boot: (0) absent; (1) present
+321	binary	Pubic boot expanded posteriorly and posterior expansion > half length of pubic shafts: (0) no; (1) yes
+322	binary	Distal expansion of pubis: (0) continuous with or expanded laterally beyond margin of shaft; (1) medially inset from lateral edge of pubic shaft
+323	binary	Ischium: (0) straight; (1) twisted at midshaft and with flexure of obturator process toward midline so that distal end is horizontal
+324	binary	Ischium length: (0) ischium at least three-quarters length of pubis; (1) ischium two-thirds or less length of pubis
+325	ordered	Separation of pubic and iliac facets of ischium: (0) continuous; (1) non-articular gap without distinct notch; (2) deep notch
+326	binary	Ischial shaft: (0) blade-like; (1) rod-like
+327	binary	Tubercle on anterior edge of ischium: (0) absent; (1) present
+328	ordered	Posterior process on proximal part of ischium: (0) absent or weakly developed; (1) semicircular scar on posterior part of proximal end of ischium; (2) well-developed as a triangular posterior process
+329	binary	Obturator process on ischium: (0) confluent with pubic peduncle; (1) offset from pubic peduncle by a distinct notch
+330	binary	Obturator process: (0) proximally placed; (1) located distally, near middle or end of ischiadic shaft
+331	binary	Ventral notch between obturator-process or –flange on ischium: (0) absent; (1) present
+332	binary	Medioventral lamina of ischium: (0) extends over half the length; (1) confined to proximal third
+333	multistate	Distal end of ischium: (0) slightly expanded; (1) strongly expanded, AP length > twice AP length of ischial shafts, forming ischial ‘boot’; (2) tapering
+334	ordered	Distal ends of ischia: (0) form symphysis; (1) approach one another but do not form symphysis; (2) widely separated
+335	ordered	Maximum distal femoral width divided by femur length: (0) 0.10–0.19; (1) 0.20–0.25; (2) 0.27–0.35
+336	ordered	Posterior tuberosity of femoral head: (0) prominent; (1) weak; (2) rudimentary or absent
+337	binary	Lateral outline of proximal femur: (0) tapered or wedge-shaped; (1) quadrangular, as wide anteroposteriorly as medial half or wider
+338	binary	Femoral head: (0) confluent with greater trochanter; (1) separated from greater trochanter by a distinct cleft
+339	binary	Femoral head orientation relative to distal femoral condyles: (0) directed anteromedially; (1) directed strictly medially
+340	ordered	Femoral head directed: (0) ventrally; (1) horizontally; (2) dorsally
+341	binary	Fovea capitalis of femoral head: (0) absent; (1) centered on medial surface
+342	binary	Oblique ligament groove on posterior surface of femoral head: (0) absent or very shallow; (1) deep, bound medially by a well-developed posterior lip
+343	multistate	Lesser trochanter: (0) absent or poorly developed as small knob-like structure; (1) spike-like or developed as trochanteric shelf; (2) broadened (‘wing-like’); (3) separated from greater trochanter by small groove; (4) completely fused (or absent) to form crista trochanteris
+344	binary	Placement of lesser trochanter: (0) at distal end of femoral head or below greater trochanter; (1) as high or higher than greater trochanter
+345	multistate	Posterior M. iliofemoralis insertion on proximal femur: (0) shelf; (1) mound; (2) lateral ridge
+346	binary	Dorsolateral trochanter on proximal femur: (0) well-developed as a proximodistally elongate quandrangular raised ridge; (1) reduced or absent
+347	binary	Fourth trochanter on femur: (0) forming a stout, well-developed, high ridge; (1) reduced to a feeble, low ridge or absent
+348	multistate	Fourth trochanter in medial or lateral view: (0) symmetrical; (1) asymmetrical with right-angled ventral edge; (2) asymmetrical and pendant
+349	binary	Mediodistal crest on lower end of femur: (0) absent; (1) present
+350	binary	Broad groove on cranial surface of distal femur: (0) absent or poorly developed; (1) well developed and bound medially by an expanded medial lamella
+351	binary	Well-developed extensor groove present on anterior side of distal femur: (0) no; (1) yes
+352	binary	Infrapopliteal ridge present between medial femoral distal condyle and crista tibiofibularis: (0) no; (1) yes
+353	binary	Fibular condyle on proximal end of tibia: (0) confluent with cnemial crest anteriorly in proximal view, or only slightly offset; (1) strongly offset from cnemial crest
+354	binary	End of cnemial process: (0) rounded; (1) proximodistally expanded
+355	binary	Posterior cleft between medial part of proximal end of tibia and fibular condyle: (0) absent; (1) present
+356	binary	Rear extent of proximal lateral tibial condyle: (0) level with medial condyle; (1) set forward of medial condyle but within posterior half in proximal view
+357	binary	Notch separating posterior condyles of proximal tibia: (0) absent or shallow; (1) broad and deep
+358	multistate	Ridge on lateral side of tibia for connection with fibula: (0) absent; (1) present, extending from proximal articular surface distally; (2) present, clearly separated from proximal articular surface
+359	binary	Fibular crest on tibia: (0) sheet-like; (1) mound-like
+360	binary	Tibial lateral malleolus: (0) lobular; (1) tabular
+361	binary	Oblique step for ascending process of astragalus on front of distal tibia: (0) present; (1) absent
+362	binary	Lower edge of lateral malleolus of tibia relative to medial malleolus: (0) level; (1) distinctly lower, separated by a bend
+363	binary	Broad deep cleft between lateral tibial malleolus and facet for ascending astragalar process in distal view: (0) absent; (1) present
+364	ordered	Distal articular surface of tibia: (0) subrectangular in outline and only slightly wider transversely than along AP axis; (1) subrectangular with small lateral process; (2) narrow triangular to elongate rectangular in outline and strongly along ML axis expanded
+365	binary	Anteroposterior breadth of medial margin of distal tibia: (0) ≈ lateral margin; (1) broader than lateral margin
+366	binary	Posterolateral surface of distal tibia: (0) convex or flat; (1) concave
+367	binary	Deep caudomedial notch in distal tibia for articulation with caudal ascending process of astragalus: (0) no; (1) yes
+368	binary	Ridge on medial side of proximal end of fibula, than runs anterodistally from posterproximal end: (0) absent; (1) present
+369	binary	Deep groove on medial side of proximal end of fibula: (0) absent, medial proximal fibula flat or only slightly concave; (1) present, medial side of fibula bearing distinct fossa
+370	binary	Insertion of m. iliofibularis on fibular shaft: (0) not especially marked; (1) present as a well-developed anterolateral tubercle
+371	binary	Fibular shaft: (0) gradually narrowing from proximal end to mid-shaft; (1) abruptly narrowing below insertion of m. iliofibularis
+372	binary	Fibula fused to astragalar ascending process in adults: (0) absent; (1) present
+373	ordered	Fibular facet on astragalus: (0) large and facing partially proximally; (1) reduced and confined to anterior half of lateral side of astragalus; (2) strongly reduced, facing laterally or absent
+374	binary	Basal width of ascending process of astragalus: (0) arising out of lateral part of astragalar body; (1) arising our of complete breadth of astragalar body
+375	ordered	Height of ascending process of astragalus: (0) lower than astragalar body; (1) higher than astragalar body, typically covering only lateral half of anterior surface of distal tibia; (2) > twice height of astragalar body
+376	binary	Anterior base of ascending process of astragalus: (0) confluent or only slightly offset from astragalar body; (1) offset from astragalar body by pronounced groove
+377	binary	Anteroposterior breadth of astragalar ascending process: (0) wedge-shaped/blocky; (1) plate-like/laminar
+378	binary	Astragalar condyles: (0) almost entirely below tibia and face distally; (1) significantly expanded proximally on anterior side of tibia and face anterodistally
+379	binary	Horizontal groove across astragalar condyles anteriorly: (0) absent; (1) present
+380	binary	Posterior process of astragalus: (0) extends straight posteriorly, or curves only slightly proximally, but not strongly covering posterior side of tibia; (1) extends posterodorsally and caps posterior side of distal tibia
+381	binary	Posterior basin of astragalus proximal to ascending process: (0) absent; (1) present
+382	binary	Proximal border of medial astragalar surface in medial view: (0) straight or slightly concave; (1) deeply concave
+383	binary	Astragalus and calcaneum in adults: (0) separate; (1) fused
+384	binary	Transverse development of calcaneum: (0) broad; (1) disc-shaped
+385	binary	Ventromedial calcaneal tuberosity fitting notch on ventrolateral astragalar edge: (0) present; (1) rudimentary or absent
+386	binary	Lateral pit or groove on calcaneum: (0) absent or shallow; (1) deep
+387	ordered	Calcaneum: (0) without facet for tibia; (1) with small tibial facet on posteromedial corner; (2) with well-developed tibial facet covering most of posterior surface
+388	binary	Distal tarsals: (0) separate, not fused to metatarsals; (1) form metatarsal cap with intercondylar prominence that fuses to metatarsal early in postnatal ontogeny
+389	binary	Medial process of distal tarsal IV: (0) absent or rudimentary; (1) present near midlength
+390	binary	Metatarsals: (0) not co-ossified; (1) metatarsals co-ossified proximally
+391	binary	Overlapping metatarsal bases in proximal and anterior views: (0) absent; (1) present
+392	ordered	Distal transverse width of metatarsal I divided by that of II: (0) 0.30–0.46; (1) 0.53–0.61; (2) 0.66–0.78; (3) 0.96–1.00
+393	binary	Metatarsal I contacts ankle joint: (0) yes; (1) no
+394	binary	Shaft of metatarsal I touching metatarsal II: (0) along full length; (1) at proximal end only
+395	binary	Metatarsal I / II length: (0) ≥50%; (1) <50%
+396	multistate	Metatarsal widths at midshaft: (0) II = IV < III; (1) II narrower than both III and IV; (2) II = III < IV
+397	binary	Distal end of metatarsal II: (0) smooth, not ginglymoid; (1) with developed ginglymus
+398	binary	Outline of proximal articular surface of metatarsal III: (0) rectangular; (1) hourglass-shaped
+399	binary	Proximal end of metatarsal III backing ventral sides of metatarsals II and IV, resulting in a “T”-shaped proximal profile (“antarctometatarsus” of Carrano et al., 2002): (0) no; (1) yes
+400	binary	Proximal end of metatarsal III: (0) not ventrally enlarged; (1) with ventral boss protruding beyond plane of metatarsal shafts
+401	binary	Distal end of metatarsal III: (0) smooth, not ginglymoid; (1) with developed ginglymus
+402	binary	Well-developed posteromedial flange on proximal end of metatarsal IV for articulation with metatarsal III: (0) absent; (1) present
+403	binary	Shaft of MT IV: (0) round or thicker along DV axis than wide in cross section; (1) shaft of MT IV along ML axis widened and flat in cross section
+404	binary	Distal articular surface of metatarsal IV: (0) as broad or broader along ML axis than tall dorsoplantarly; (1) taller dorsoplantarlly than broad along ML axis
+405	binary	Length of metatarsal V relative to II–IV: (0) >50%; (1) <50%
+406	multistate	Metatarsal V: (0) with rounded distal articular facet; (1) strongly reduced and lacking distal articular facet; (2) short, without articular surface, transversely flattened and bowed anteriorly distally
+407	binary	Vascular grooves on pedal unguals: (0) single; (1) double
+408	binary	Lengths of pedal I-1 and I-2 combined vs. III-1: (0) longer; (1) equal or shorter
+409	binary	Pedal digit II ungual: (0) symmetrical; (1) asymmetrical
+410	binary	Pedal digit II: (0) not specialized if compared to other digits; (1) highly specialized: shortened, hyperextensible, phalanx II-2 with pronounced ventral heel proximally, ungual enlarged, transversely flattened and strongly curved
+411	binary	Contour feathers: (0) absent; (1) present
+412	binary	Vaned feathers on forelimb: (0) symmetric; (1) asymmetric

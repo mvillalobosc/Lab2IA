@@ -128,35 +128,60 @@ var PFImport = (function () {
       if (end >= 0) { rows[i] = row[3].slice(end + 1); break; }
     }
     if (taxa.length !== ntax) throw new Error('TNT · ' + taxa.length + '/' + ntax + ' ' + message(lang, 'taxones', 'taxa', 'táxons'));
-    const rawCcode = (rows.slice(i).join('\n').match(/\bccode\b[^;]*;/ig) || []).join('\n');
+    // Un nombre o un estado también puede contener la palabra «ccode».
+    const tail = rows.slice(i).join('\n');
+    const rawCcode = tail.split(';').filter(cmd => /^\s*ccode\b/i.test(cmd))
+      .map(cmd => cmd.trimStart() + ';').join('\n');
     const cfg = ccode(rawCcode, nchar, base, lang) || { ordered: [], inactive: [], weights: {} };
     let nst = 8;
     for (const tx of taxa) for (const token of matrix[tx]) {
       if (token === '?' || token === '-') continue;
       for (const ch of token) nst = Math.max(nst, parseInt(ch, 36) + 1);
     }
-    const cnames = cnamesBlock(rows.slice(i).join('\n'), nchar);
+    const cnames = cnamesBlock(tail, nchar);
     return { taxa, matrix, nchar, rawCcode, nst, ...cfg, ...(cnames ? { cnames } : {}) };
   }
-  /* Bloque cnames de TNT: cada entrada «{<índice base 0> <nombre> <estado0> <estado1> ...;»
-     con guiones bajos por espacios. Devuelve una descripción por carácter,
-     «Nombre: (0) estado; (1) estado», o null si el archivo no trae el bloque. */
-  function cnamesBlock(tail, nchar) {
-    const m = /\bcnames\b([\s\S]*?)(?:\n\s*;\s*(?:\n|$)|$)/i.exec(tail);
-    if (!m) return null;
-    const out = new Array(nchar).fill('');
-    const re = /\{\s*(\d+)\s+([^;]*);/g;
-    let e, any = false;
-    while ((e = re.exec(m[1]))) {
-      const idx = Number(e[1]);
-      if (!(idx >= 0 && idx < nchar)) continue;
-      const parts = e[2].trim().split(/\s+/).map(p => p.replace(/_/g, ' ').trim()).filter(Boolean);
-      if (!parts.length) continue;
-      const name = parts.shift();
-      out[idx] = name + (parts.length ? ': ' + parts.map((p, k) => '(' + k + ') ' + p).join('; ') : '');
-      any = true;
+  // Los estados en TNT son posicionales. Si la fuente repite un número o
+  // salta uno, conservar la descripción completa sin inventar otra numeración.
+  function cnameEntry(description) {
+    const fields = description.split(/[:.,]\s*\(0\)\s*/, 2);
+    let labels = [description];
+    if (fields.length === 2) {
+      const states = description.slice(fields[0].length).replace(/^[:.,]\s*\(0\)\s*/, '')
+        .split(/;\s*\((\d+)\)\s*/);
+      if (states.every((x,i) => i%2 === 0 || Number(x) === (i+1)/2))
+        labels = [fields[0], ...states.filter((_,i) => i%2 === 0)];
     }
-    return any ? out : null;
+    const words = labels.map(x => x.replace(/[\s;{}'"]+/g, '_').replace(/^_+|_+$/g, '') || '_').join(' ');
+    return {words, lossless: describeEntry(words) === description};
+  }
+  function describeEntry(words) {
+    const [name,...states] = words.split(/\s+/).map(p => p.replace(/_/g, ' ').trim());
+    return name + (states.length ? ': ' + states.map((p,k) => '(' + k + ') ' + p).join('; ') : '');
+  }
+  function cnamesBlock(tail, nchar) {
+    const entries = new Map();
+    for (const m of tail.matchAll(/(?:^|;)\s*cnames\b\s*((?:\{[^;]*;\s*)+)/gi)) {
+      for (const e of m[1].matchAll(/\{\s*(\d+)\s+([^;]*);/g)) {
+        const idx = Number(e[1]), words = e[2].trim().replace(/\s+/g,' ');
+        if (idx < nchar && words) entries.set(idx,words);
+      }
+    }
+    if (!entries.size) return null;
+    const out = new Array(nchar).fill('');
+    for (const [idx,words] of entries) out[idx] = describeEntry(words);
+    // Los comentarios opcionales tras proc/ recuperan la puntuación original
+    // solo si la línea TNT correspondiente sigue intacta.
+    for (const m of tail.matchAll(/^\/\* PF-CNAME-1 (\d+) (\S+) \*\/$/gm)) {
+      const idx = Number(m[1]);
+      if (!entries.has(idx)) continue;
+      try {
+        const original = JSON.parse(decodeURIComponent(m[2]));
+        if (typeof original === 'string' && cnameEntry(original).words === entries.get(idx))
+          out[idx] = original;
+      } catch { /* Una anotación dañada no invalida el bloque TNT. */ }
+    }
+    return out;
   }
 
   // Un nodo siempre consume entrada o informa la posición del error. Las
@@ -335,7 +360,7 @@ var PFImport = (function () {
     }
     return ages;
   }
-  return { text, matrix, tokens, ccode, ages, trees, newick, serialize, taxa: s => leaves(newick(s)) };
+  return { text, matrix, tokens, ccode, cnameEntry, ages, trees, newick, serialize, taxa: s => leaves(newick(s)) };
 })();
 
 function parseNewick(s) { return PFImport.newick(s); }

@@ -284,3 +284,58 @@ details.pf-fold[open]>summary{margin-bottom:14px}
 .pf-shelf-head h2{font-size:22px}
 .case-lab{min-width:0;grid-template-columns:minmax(0,1fr)}
 }
+
+.case-info .case-ref-age{padding:9px 12px;color:#794816;background:#fff4dd;border-radius:9px;font-size:13px;font-weight:600}
+
+.case-characters{display:block;margin:8px 0 14px;padding:6px 0;color:#146350;font:600 14px var(--sans,system-ui);background:none;border:none;cursor:pointer}
+.case-characters:hover{text-decoration:underline}
+
+.pf-inner .species-summary{margin:13px 0;color:var(--ink)}
+.case-observations{margin:10px 0 15px;padding:11px 14px;background:#edf6f1;border-radius:10px}
+.case-observations #fromChars{margin:0;padding:0;color:#125748;font-weight:700;text-align:left}
+.case-observations span{display:block;margin-top:5px;font-size:12.5px;line-height:1.4;color:#3d5e51}
+
+.casebox[data-group="5"] .plate{background:#eef2f5}
+.specimen-bird>span{width:66.666667%;margin-inline:auto}
+
+/* The history remains available when the language controls are re-rendered. */
+#release-tab{display:inline-flex;align-items:center;gap:7px;flex:none;color:#255444;background:transparent;border:1px solid #ceded2;border-radius:9px;cursor:pointer;padding:8px 10px;font:600 13px/1.3 var(--sans)}
+#release-tab small,.release-meta em{color:#185440;background:#e0efe5;font:600 11px/1.4 var(--sans);padding:2px 6px;border-radius:6px}
+#release-tab:hover{background:#edf4ed;border-color:#a3bfad}
+#release-tab:focus-visible,.releases summary:focus-visible{outline:3px solid var(--usach-teal);outline-offset:2px}
+.pf-dialog.releases{max-width:min(600px,94vw);background:#fffefa;overscroll-behavior:contain}
+.releases header{background:#fffefa;margin-bottom:20px}
+.releases #release-title{font:600 clamp(23px,4vw,30px)/1.16 var(--serif);margin:6px 32px 0 0;color:#173f34}
+.releases details{border-top:1px solid #dbe5dc}
+.releases details:last-child{border-bottom:1px solid #dbe5dc}
+.releases summary{position:relative;display:grid;gap:5px;cursor:pointer;padding:14px 30px 14px 2px;list-style:none}
+.releases summary::-webkit-details-marker{display:none}
+.releases summary::after{content:'';position:absolute;right:9px;top:44%;width:8px;height:8px;transform:rotate(45deg);border:solid #2d6052;border-width:0 2px 2px 0}
+.releases details[open] summary::after{transform:rotate(225deg)}
+.releases summary strong{font:600 16px/1.3 var(--sans);color:#1e4237}
+.releases summary:hover strong{color:#007667}
+.release-meta{display:flex;align-items:center;gap:9px;font:500 12px/1.4 var(--sans);color:#51675f}
+.release-meta b{color:#176653;font-size:13px}
+.releases ul{margin:0 0 18px;padding-left:20px;color:#374e47;font-size:14px;line-height:1.5}
+.releases li+li{margin-top:7px}
+.releases li::marker{color:#308270}
+@media(max-width:1000px){#release-tab small{display:none}.topbar-in .uni{display:none}}
+@media(max-width:840px){#release-tab{padding:8px;border-color:transparent}#release-tab span{display:none}}
+@media(max-width:380px){#release-tab{padding:6px}.topbar-in .langs{gap:1px}.topbar-in{padding-inline:10px}}
+.releases header{position:sticky;top:0;z-index:1;padding:12px 0 10px;margin:-12px 0 8px}
+.releases header .close-pf{top:10px;right:0}
+.release-more{display:flex;align-items:center;gap:9px;margin:0 0 17px 2px;border:0;background:none;color:#1b6252;padding:0;font-size:14px;font-weight:650;cursor:pointer}
+.release-more:after{content:'+';font-size:18px}
+.release-more[aria-expanded=true]:after{content:'−'}
+.release-more:hover{text-decoration:underline}
+.release-tiles:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:7px;margin:0 0 18px}
+.release-tiles button{display:flex;align-items:center;gap:9px;width:100%;padding:7px;background:#f2f5ef;border:1px solid #e1e9e2;border-radius:9px;cursor:pointer;text-align:left;color:#153f34;font:16px/1.15 var(--serif)}
+.release-tiles button:hover{border-color:#74aa8d}
+.release-tiles .specimen{width:59px}
+@media(min-width:465px) and (max-width:810px){#release-tab span{display:inline}}
+@media(min-width:320px) and (max-width:464px){
+ #release-tab span{display:inline}
+ #release-tab svg{display:none}
+ #release-tab{font-size:12px;padding:8px 4px}
+}
+@media(max-width:351px){.pf-index #release-tab span{display:none}.pf-index #release-tab svg{display:block}}

@@ -194,9 +194,46 @@
         }
       }
     }
-    if (commands.some(c=>/^(?:CHARLABELS|CHARSTATELABELS|STATELABELS)$/.test(c.name))) {
-      warnings.push(t('Se importaron los códigos sin las descripciones de caracteres o estados.','Codes were imported without character or state descriptions.','Os códigos foram importados sem as descrições de caracteres ou estados.'));
+    // Los delimitadores de CHARSTATELABELS solo separan palabras fuera de
+    // comillas. Un guion bajo sin comillas reserva una posición sin etiqueta.
+    const names=[], states=[];
+    const labelWord=w=>/^['"]/.test(w)?unquote(w):w==='_'?'':w.replace(/_/g,' ');
+    const tokenize=arg=>arg.match(/'(?:[^']|'')*'|"(?:[^"]|"")*"|[,/]|[^\s,/]+/g)||[];
+    const simple=tokenize(one('CHARLABELS'));
+    if(simple.length>nchar || simple.some(w=>w===','||w==='/')) invalid('CHARLABELS');
+    simple.forEach((word,i)=>names[i]=labelWord(word));
+    for(const command of ['STATELABELS','CHARSTATELABELS']){
+      const tokens=tokenize(one(command)), seen=new Set();
+      let i=0;
+      while(i<tokens.length){
+        const num=tokens[i++], c=Number(num)-1;
+        if(!/^\d+$/.test(num)||c<0||c>=nchar||seen.has(c))invalid(command+' · '+num);
+        seen.add(c);
+        if(command==='CHARSTATELABELS'){
+          if(i>=tokens.length||tokens[i]===',')invalid(command);
+          if(tokens[i]!=='/')names[c]=labelWord(tokens[i++]);
+          if(i===tokens.length || tokens[i]===','){i++;continue;}
+          if(tokens[i++]!=='/')invalid(command);
+        }
+        const values=[];
+        let k=0;
+        while(i<tokens.length && tokens[i]!==','){
+          if(tokens[i]==='/' || k>=32 || (alphabet && k>=alphabet.length))invalid(command+' · '+num);
+          const index=alphabet?parseInt(alphabet[k],36):k;
+          values[index]=labelWord(tokens[i++]);
+          k++;
+        }
+        states[c]=values;
+        i++;
+      }
     }
+    const cnames=names.length||states.length?Array.from({length:nchar},(_,i)=>{
+      const name=names[i]||'';
+      const labels=(states[i]||[]).map((v,j)=>v?'('+j+') '+v:'').filter(Boolean).join('; ');
+      if(!name)return labels;
+      if(!labels||name.endsWith(': '+labels))return name;
+      return name+': '+labels;
+    }):null;
     if (byType('MESQUITECHARMODELS').length) warnings.push(t('Los modelos probabilísticos de Mesquite no se importan.','Mesquite probability models are not imported.','Os modelos probabilísticos do Mesquite não são importados.'));
     if (byType('PAUP','MRBAYES').length) warnings.push(t('Se omitieron las instrucciones de análisis externas.','External analysis commands were skipped.','Os comandos externos de análise foram ignorados.'));
     if (byType('TREES').length) warnings.push(t('Solo se importa la matriz. Los árboles quedan fuera.','Only the matrix is imported. Trees are skipped.','Apenas a matriz é importada. As árvores são ignoradas.'));
@@ -206,7 +243,7 @@
     if (inactive.size) code.push('] '+[...inactive].join(' '));
     Object.entries(weights).forEach(([i,w])=>code.push('/'+w+' '+i));
     const result=PFImport.matrix('xread\n'+nchar+' '+n+'\n'+rows.join('\n')+'\n;\nccode '+code.join(' ')+' ;\n',lang);
-    return {...result,polymorphs,warnings};
+    return {...result,polymorphs,warnings,...(cnames?{cnames}:{})};
   }
   root.PFNexus={read};
 })(typeof window !== 'undefined'?window:globalThis);

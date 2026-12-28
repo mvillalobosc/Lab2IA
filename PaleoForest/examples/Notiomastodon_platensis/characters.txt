@@ -1,0 +1,26 @@
+# Mothé, Ferretti y Avilla (2016). Apéndice S1. https://doi.org/10.1371/journal.pone.0147009.s001
+# Resumen en español de los caracteres y estados. El número de la primera columna comienza en 1.
+1	multistate	Esmalte de I2: (0) ausente; (1) recubrimiento parcial o completo; (2) banda
+2	multistate	Dirección de I2 en vista lateral: (0) hacia abajo; (1) recta; (2) hacia arriba
+3	binary	Torsión de I2: (0) ausente; (1) presente
+4	binary	Incisivo deciduo di1: (0) presente; (1) ausente
+5	binary	Incisivo permanente i1: (0) presente; (1) ausente
+6	binary	Lofo posterior de dp3: (0) oblicuo; (1) sin oblicuidad
+7	multistate	Número de lofos en M3: (0) tres; (1) cuatro; (2) cinco; (3) seis o más
+8	multistate	Tréboles molares: (0) ausentes; (1) solo en pretritos; (2) en pretritos y postritos
+9	binary	Cíngulo medial de m3 y M3: (0) ausente; (1) presente
+10	binary	Tamaño de la cúspide principal y el «mesoconelet» del molar: (0) desigual; (1) igual
+11	binary	Fosa incisiva del premaxilar: (0) presente; (1) ausente
+12	binary	Sínfisis mandibular: (0) larga; (1) corta
+13	binary	Torsión ventral de la sínfisis mandibular: (0) menor que 35°; (1) mayor que 35°
+14	binary	Proceso angular de la mandíbula: (0) prominente; (1) reducido
+15	binary	Altura del cóndilo respecto al proceso coronoides: (0) levemente superior; (1) muy superior
+16	binary	Sección transversal de di1: (0) piriforme o aplanada; (1) oval o circular
+17	binary	Anchura de la frente: (0) estrecha; (1) amplia
+18	binary	Borde distal premaxilar frente al ancho interorbitario: (0) mucho más estrecho; (1) igual o más ancho
+19	multistate	Alvéolos de las defensas superiores en vista frontal: (0) casi paralelos; (1) leve divergencia distal; (2) divergencia distal marcada
+20	binary	Dirección de la rama ascendente mandibular: (0) dorsoposterior; (1) dorsal
+21	binary	Foramen supraorbitario: (0) presente; (1) ausente
+22	binary	Fosa subnasal: (0) ausente; (1) presente
+23	binary	Esmalte de di1: (0) recubrimiento parcial o completo; (1) banda
+24	binary	Disposición de los di1 en vista superior: (0) de paralelos a convergentes; (1) de paralelos a divergentes

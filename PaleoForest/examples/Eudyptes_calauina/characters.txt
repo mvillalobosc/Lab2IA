@@ -1,0 +1,259 @@
+# Chávez Hoffmeister M., Carrillo Briceño J. D. y Nielsen S. N. (2014). PLOS ONE 9(3), e90043. CC BY. https://doi.org/10.1371/journal.pone.0090043
+# Resumen y traducción al español de Document S1, pp. 13–40. https://doi.org/10.1371/journal.pone.0090043.s001
+# Orden y estados según Dataset S1, columnas 1–254. https://doi.org/10.1371/journal.pone.0090043.s002
+# En 125(6), 133(2) y 178(3) el guion indica que el estado está codificado pero no definido en la lista.
+# En 146 y 196 el segundo estado aparece sin número. Véase FUENTE.md. Los rangos de 182 y 184 se solapan en el original.
+1	multistate	Punta de la ranfoteca mandibular en vista lateral: (0) aguda; (1) ligeramente truncada; (2) truncada y cuadrada; (3) truncada y redondeada
+2	binary	Surcos longitudinales en la base del culmen: (0) ausente; (1) presente
+3	binary	Surcos longitudinales basales en latericornio y ramicornio: (0) ausente; (1) presente
+4	ordered	Cobertura de plumas del maxilar: (0) nula; (1) menos de la mitad; (2) la mitad; (3) más de la mitad
+5	ordered	Surco interno en la punta del ramicornio: (0) ausente; (1) simple; (2) doble
+6	binary	Placa anaranjada o rosada en el ramicornio: (0) ausente; (1) presente
+7	binary	Placas abultadas de la ranfoteca: (0) ausente; (1) presente
+8	ordered	Comisura del pico: (0) sin borde carnoso; (1) borde carnoso estrecho; (2) borde muy carnoso
+9	multistate	Color del ramicornio: (0) negro; (1) rojo; (2) rosado; (3) amarillo; (4) anaranjado; (5) verde; (6) azul
+10	binary	Marca clara distal en latericornio y ramicornio: (0) ausente; (1) presente
+11	multistate	Color del latericornio: (0) negro; (1) rojo; (2) anaranjado; (3) amarillo; (4) verde; (5) azul
+12	multistate	Color del culminicornio: (0) negro; (1) rojo; (2) anaranjado
+13	multistate	Color de las uñas maxilar y mandibular: (0) negro; (1) rojo; (2) amarillo; (3) verde; (4) gris azulado
+14	binary	Mancha del ramicornio con máximo de reflectancia ultravioleta: (0) ausente; (1) presente
+15	multistate	Pico del polluelo con plumón: (0) oscuro; (1) rojizo; (2) pálido, de córneo a amarillo; (3) azul
+16	multistate	Pico del inmaduro: (0) oscuro; (1) rojo y negro; (2) rojo; (3) amarillo; (4) gris
+17	binary	Narinas externas: (0) presentes; (1) ausentes
+18	binary	Tubos nasales en el adulto: (0) ausente; (1) presente
+19	binary	Tubos nasales al nacer: (0) ausente; (1) presente
+20	binary	Separación de las narinas externas: (0) bien separadas; (1) unidas en la línea media
+21	multistate	Color del iris: (0) oscuro; (1) pardo rojizo; (2) rojo vinoso; (3) amarillo; (4) blanco; (5) gris plateado
+22	binary	Plumas escuamiformes: (0) ausente; (1) presente
+23	binary	Raquis de las plumas de contorno: (0) cilíndrico; (1) plano y ancho
+24	binary	Rectrices: (0) forman un abanico funcional; (1) sin abanico
+25	binary	Rémiges: (0) distinguibles de las plumas de contorno; (1) indistinguibles
+26	binary	Apterios: (0) presentes; (1) ausentes
+27	binary	Muda de plumas de contorno: (0) gradual; (1) simultánea
+28	binary	Pigmentación amarilla en la coronilla: (0) ausente; (1) presente
+29	binary	Penacho cefálico: (0) ausente; (1) presente
+30	binary	Densidad del penacho: (0) compacto; (1) ralo
+31	multistate	Orientación del penacho: (0) dorsal; (1) posterior sin caída; (2) posterior con caída
+32	ordered	Origen del penacho: (0) base del pico junto a la comisura; (1) receso entre latericornio y culminicornio; (2) frente
+33	binary	Color del penacho: (0) amarillo; (1) anaranjado
+34	ordered	Cresta en la nuca: (0) ausente; (1) leve; (2) marcada
+35	multistate	Color periocular: (0) negro; (1) blanco; (2) amarillo; (3) gris azulado
+36	binary	Anillo ocular carnoso: (0) ausente; (1) presente
+37	binary	Anillo ocular blanco: (0) ausente; (1) presente
+38	ordered	Ceja blanca: (0) ausente; (1) estrecha, desde detrás del ojo; (2) estrecha, desde delante del ojo; (3) ancha, desde delante del ojo
+39	ordered	Región loreal: (0) emplumada; (1) piel desnuda entre latericornio y culminicornio; (2) piel desnuda en contacto con el ojo; (3) piel desnuda hasta la base del pico
+40	binary	Mancha auricular: (0) ausente; (1) presente
+41	multistate	Patrón de la garganta: (0) negro; (1) blanco; (2) amarillo; (3) estrías irregulares; (4) banda bajo el mentón
+42	ordered	Collar: (0) ausente; (1) a lo sumo una escotadura leve; (2) difuso; (3) negro y bien delimitado
+43	binary	Coloración dorada del pecho: (0) ausente; (1) presente
+44	multistate	Color del dorso: (0) negro; (1) gris azulado oscuro; (2) gris azulado claro
+45	binary	Borde negro contrastante del dorso entre el collar lateral y la mancha axilar: (0) ausente; (1) presente
+46	binary	Punteado negro irregular sobre vientre blanco: (0) ausente; (1) presente
+47	binary	Banda oscura lateral hasta el pecho: (0) ausente; (1) presente
+48	binary	Mancha axilar oscura triangular bien definida: (0) ausente; (1) presente
+49	binary	Extensión del manto oscuro sobre la pata: (0) no alcanza el tarso; (1) alcanza el tarso
+50	binary	Rabadilla: (0) del color del dorso; (1) mancha blanca diferenciada
+51	binary	Longitud de la cola: (0) plumas apenas sobresalientes; (1) plumas bien desarrolladas
+52	binary	Rectrices externas: (0) del color de las internas; (1) más claras
+53	binary	Línea blanca desde el borde anterior de la aleta hasta el vientre blanco: (0) ausente; (1) presente
+54	binary	Escotadura clara basal en el dorso de la aleta: (0) ausente; (1) presente
+55	binary	Borde anterior de la aleta en vista dorsal: (0) negro; (1) blanco
+56	multistate	Borde anterior de la aleta en vista ventral: (0) blanco; (1) parcialmente oscuro; (2) oscuro y ancho en su totalidad
+57	binary	Mancha oscura bajo el codo en la aleta: (0) ausente; (1) presente
+58	multistate	Punta de la aleta en vista ventral: (0) sin manchas; (1) manchas de extensión variable; (2) punto circular pequeño
+59	binary	Ceja blanca en el plumaje inmaduro: (0) ausente; (1) presente
+60	multistate	Garganta del inmaduro: (0) negra; (1) moteada; (2) blanca; (3) parda
+61	binary	Banda lateral oscura en los flancos del inmaduro: (0) ausente; (1) presente
+62	binary	Polluelo casi desnudo al nacer: (0) no; (1) sí
+63	multistate	Color del primer plumón: (0) gris claro; (1) pardo; (2) oscuro por encima y blanquecino por debajo; (3) gris negruzco uniforme
+64	multistate	Color del segundo plumón: (0) gris claro; (1) pardo; (2) oscuro por encima y blanquecino por debajo; (3) gris negruzco uniforme
+65	binary	Collar en el segundo plumón: (0) ausente; (1) presente
+66	multistate	Color del dorso de los pies: (0) oscuro; (1) rosado; (2) anaranjado; (3) blanco carnoso; (4) azul
+67	binary	Planta del pie claramente más oscura que el dorso: (0) ausente; (1) presente
+68	binary	Uñas de los pies: (0) planas; (1) comprimidas
+69	binary	Tamaño de la puesta: (0) dos huevos; (1) un huevo
+70	binary	Bolsa de incubación: (0) ausente; (1) presente
+71	multistate	Tipo de nido: (0) incubación sobre los pies; (1) madriguera o cavidad natural; (2) depresión abierta en suelo o vegetación
+72	multistate	Tamaño relativo de los dos huevos: (0) similar; (1) primero menor; (2) segundo menor
+73	multistate	Guardería de crías: (0) ausente; (1) 3 a 6 aves; (2) decenas o cientos de inmaduros
+74	multistate	Forma del huevo: (0) ovalada; (1) cónica; (2) esférica
+75	binary	Despliegue extático: (0) ausente; (1) presente
+76	ordered	Punta del premaxilar: (0) aguda; (1) débilmente ganchuda; (2) muy ganchuda
+77	binary	Sutura nasopremaxilar en el proceso frontal: (0) visible; (1) obliterada
+78	binary	Margen caudal de la narina ósea respecto al margen rostral del hiato orbitonasal: (0) se superponen; (1) no se superponen
+79	binary	Barra internasal en vista dorsal: (0) delgada con leve constricción lateral; (1) ancha en toda su longitud
+80	binary	Sección de la barra internasal: (0) subovalada; (1) en U invertida
+81	binary	Perfil lateral de la barra internasal: (0) curvatura dorsal suave hacia la punta; (1) escalón dorsal marcado
+82	binary	Plano del borde tomial respecto a la placa basitemporal: (0) al mismo nivel aproximadamente; (1) más dorsal
+83	binary	Lagrimal: (0) sin perforación; (1) perforado
+84	ordered	Exposición dorsal del lagrimal: (0) reducido y oculto; (1) poco expuesto; (2) muy expuesto
+85	binary	Contacto del lagrimal con el frontal: (0) sutura; (1) fusión
+86	binary	Proceso dorsal del lagrimal: (0) adosado al nasal; (1) brazo rostral separado del nasal por una hendidura rostrocaudal
+87	binary	Repisa lateral del frontal en la fosa de la glándula nasal: (0) ausente; (1) presente
+88	binary	Extensión de las fosas temporales: (0) separadas al menos por el ancho de la prominencia cerebelosa; (1) en contacto o casi en la línea media
+89	ordered	Profundidad caudal de la fosa temporal: (0) plana; (1) somera; (2) muy profunda
+90	binary	Abertura para la arteria oftálmica externa en la parte caudoventral de la fosa temporal: (0) pequeña o vestigial; (1) bien desarrollada
+91	binary	Surcos pares del supraoccipital para las venas occipitales externas: (0) poco desarrollados; (1) profundos
+92	binary	Fontículos orbitocraneales: (0) pequeños o vestigiales; (1) amplios y notorios
+93	multistate	Ectetmoides: (0) ausente; (1) débil y muy separado del lagrimal; (2) desarrollado y en contacto o fusionado con el lagrimal
+94	binary	Fosa subcondilar del basioccipital: (0) ausente o somera; (1) profunda
+95	ordered	Placa basitemporal respecto al cóndilo occipital: (0) ventral; (1) al mismo nivel; (2) dorsal, deprimida
+96	ordered	Proceso basipterigoideo: (0) ausente; (1) vestigial o débil; (2) desarrollado
+97	binary	Trompas de Eustaquio: (0) abiertas o con mínima cubierta ósea caudal; (1) casi rodeadas por hueso
+98	ordered	Pterigoides: (0) alargado; (1) leve expansión lateral rostral; (2) subtriangular con extremo rostral ancho
+99	ordered	Lámina coanal del palatino: (0) curva, lisa y poco diferenciada; (1) con quilla baja diferenciada; (2) prolongada en cresta ventral vertical
+100	binary	Láminas del vómer: (0) verticales, comprimidas lateralmente y libres de los palatinos; (1) aplanadas horizontalmente y unidas a los palatinos
+101	binary	Foramen facial: (0) ausente; (1) presente
+102	ordered	Barra yugal en vista lateral: (0) recta; (1) levemente curva; (2) arqueada ventralmente; (3) sigmoidea marcada
+103	binary	Proceso dorsal del arco yugal: (0) ausente; (1) presente
+104	binary	Proceso más largo del cuadrado: (0) ótico; (1) orbitario
+105	multistate	Inserción del aductor mandibular externo profundo en el borde rostral del proceso ótico del cuadrado: (0) ausente; (1) cresta; (2) tubérculo
+106	binary	Inserción del aductor respecto al capítulo escamoso del cuadrado: (0) contigua; (1) separada
+107	binary	Borde caudal del proceso ótico del cuadrado en vista lateral: (0) recto; (1) cóncavo caudalmente
+108	binary	Unión ósea de la sínfisis mandibular: (0) extensa; (1) terminal corta
+109	binary	Espolón medio posterior del dentario bajo la sínfisis: (0) ausente; (1) presente
+110	ordered	Proceso coronoides respecto a la fenestra mandibular caudal: (0) muy rostral; (1) sobre su extremo rostral; (2) caudal a la fenestra
+111	binary	Fenestra mandibular rostral: (0) cerrada o pequeña; (1) grande
+112	binary	Fenestra mandibular caudal: (0) abierta por ambos lados; (1) oculta total o casi totalmente por el esplenial en vista medial
+113	binary	Altura de la rama mandibular: (0) casi uniforme; (1) marcada profundización central
+114	binary	Curvatura de la rama mandibular: (0) recta o poco inclinada; (1) flexión ventral central marcada
+115	binary	Borde dorsal del dentario respecto a la rama mandibular: (0) mucho más de la mitad; (1) aproximadamente la mitad
+116	binary	Proceso medial del articular: (0) recto o sin gancho; (1) ganchudo
+117	binary	Angular mandibular en vista dorsal: (0) truncado caudalmente; (1) proyectado como proceso retroarticular
+118	ordered	Proceso retroarticular respecto al área articular del cuadrado: (0) ancho, de tamaño similar; (1) moderadamente largo y más estrecho; (2) muy largo y más estrecho
+119	ordered	Escotadura entre procesos medial y retroarticular: (0) ausente; (1) concavidad leve; (2) concavidad marcada
+120	binary	Proceso ventral del atlas: (0) ausente o débil; (1) cresta dorsal alta en el arco del atlas
+121	ordered	Primera cervical en la transición a costillas cervicotorácicas libres: (0) 13.ª; (1) 14.ª; (2) 15.ª
+122	binary	Procesos transversos de las cinco últimas cervicales: (0) sin alargamiento lateral; (1) muy alargados lateralmente
+123	multistate	Últimas vértebras torácicas: (0) heterocélicas; (1) levemente opistocélicas; (2) marcadamente opistocélicas
+124	binary	Excavación profunda en la cara lateral de las torácicas posteriores: (0) ausente; (1) presente
+125	multistate	Vértebras integradas en el sinsacro: (0) 9; (1) 11; (2) 12; (3) 13; (4) 14; (5) 15 o más; (6) -
+126	binary	Cresta sinsacra entre los acetábulos: (0) plana o poco saliente; (1) muy saliente
+127	binary	Fóvea costal de la primera vértebra sinsacra respecto al proceso transverso: (0) caudal; (1) craneal
+128	binary	Cara ventral de las primeras vértebras sinsacras: (0) redondeada o plana; (1) borde agudo laminar
+129	ordered	Número de vértebras caudales: (0) 7; (1) 8; (2) 9
+130	binary	Pigóstilo: (0) afilado dorsal y ventralmente; (1) sección triangular con borde ventral ancho y plano
+131	multistate	Procesos uncinados de las costillas torácicas: (0) largos y estrechos; (1) espatulados de base ancha; (2) de base sumamente ancha
+132	binary	Unión de procesos uncinados a las costillas: (0) fusionados; (1) libres
+133	multistate	Espina externa del esternón: (0) ausente; (1) presente; (2) -
+134	binary	Faceta esternal de la fúrcula proyectada como proceso diferenciado: (0) ausente; (1) presente
+135	binary	Facetas esternales de los coracoides: (0) se tocan o solapan en la línea media; (1) ampliamente separadas
+136	binary	Surcos esternales de los coracoides en vista ventral: (0) alineados horizontalmente; (1) caudolaterales, en U invertida
+137	binary	Labio interno esternal: (0) cresta aguda hasta la base de la espina externa; (1) se desvanece antes de la base
+138	multistate	Escotaduras caudales esternales: (0) ninguna; (1) dos; (2) cuatro
+139	binary	Trabécula lateral prolongada detrás del cuerpo del esternón: (0) no; (1) sí
+140	binary	Hipocleidio de la fúrcula: (0) ausente o bajo y nodular; (1) largo y laminar
+141	binary	Extremo omal de la rama de la fúrcula: (0) sección subovoide; (1) aplanado mediolateralmente y expandido craneocaudalmente
+142	multistate	Acromion escapular: (0) craneodorsal, casi paralelo a la diáfisis; (1) triángulo romo a unos 45°; (2) aguzado hacia el hombro; (3) aguzado perpendicular a la diáfisis
+143	multistate	Faceta humeral de la escápula: (0) redondeada y saliente; (1) comprimida, ovoide y saliente; (2) aplanada y casi integrada en la diáfisis
+144	ordered	Mitad caudal de la lámina escapular: (0) laminar; (1) algo expandida; (2) muy expandida, en pala
+145	binary	Coracoides respecto al húmero: (0) más corto; (1) muy alargado y más largo
+146	binary	Región del tubérculo braquial del acrocoracoides: (0) comprimida craneocaudalmente; (1) -
+147	binary	Cotila escapular del coracoides: (0) cavidad profunda; (1) depresión somera
+148	multistate	Fenestra del margen medial del coracoides: (0) completa; (1) incompleta; (2) ausente
+149	binary	Foramen del nervio supracoracoideo: (0) ausente; (1) presente
+150	binary	Expansión del margen esternal del coracoides: (0) grande; (1) moderada
+151	multistate	Margen esternal del coracoides en vista ventral: (0) convexo; (1) cóncavo; (2) plano
+152	binary	Proceso lateral del coracoides: (0) ausente o muy reducido; (1) desarrollado
+153	binary	Superficie dorsal de la articulación esternal del coracoides: (0) una faceta; (1) dos facetas
+154	binary	Sección de los elementos del miembro anterior: (0) subcircular; (1) aplanada
+155	binary	Cabeza humeral reniforme muy desarrollada y continua con el tubérculo dorsal: (0) ausente; (1) presente
+156	multistate	Borde proximal de la cabeza humeral en vista posterior: (0) semicircular de ápice central; (1) arco rampante de ápice ventral poco saliente; (2) arco rampante de ápice ventral muy saliente
+157	binary	Escotadura entre el tubérculo dorsal y la cabeza humeral: (0) presente; (1) ausente
+158	multistate	Incisura de la cabeza humeral respecto al surco transverso: (0) confluyente; (1) unida por surco estrecho; (2) totalmente separada
+159	binary	Incisura de la cabeza humeral respecto a la fosa tricipital secundaria: (0) llega a ella; (1) separada
+160	binary	Fóvea ligamentosa proximal junto a la cabeza humeral: (0) ausente o muy superficial; (1) profunda
+161	multistate	Orientación de la intumescencia humeral y del tubérculo ventral: (0) ventral y posterior, respectivamente; (1) ambos ventrales; (2) ambos anteroventrales
+162	binary	Proyección del margen proximal de la fosa tricipital humeral: (0) débil; (1) bien expuesta en vista proximal
+163	binary	Borde proximal de la fosa tricipital humeral en vista ventral: (0) cóncavo; (1) recto o algo cóncavo
+164	multistate	Fosa tricipital humeral: (0) pequeña con forámenes neumáticos; (1) moderada sin foramen neumático; (2) profunda sin foramen neumático
+165	binary	Fosa tricipital humeral: (0) única; (1) bipartita
+166	ordered	Impresión pectoral de la cresta deltoidea humeral: (0) surco superficial poco definido; (1) fosa oblonga definida y somera; (2) fosa oblonga definida y profunda
+167	binary	Inserción humeral del supracoracoideo: (0) pequeña y semicircular; (1) muy alargada y casi paralela a la diáfisis
+168	ordered	Separación entre inserciones humerales del supracoracoideo y dorsal ancho: (0) amplia; (1) moderada; (2) escasa o nula
+169	binary	Inserción del coracobraquial caudal respecto a la cabeza humeral: (0) separada; (1) en contacto con el margen distal
+170	multistate	Huella humeral del coracobraquial caudal: (0) profunda subcircular; (1) plana ovoide dorsoventral; (2) plana alargada oblicua a unos 45°
+171	binary	Surco humeral del nervio coracobraquial: (0) ausente o poco definido; (1) estrecho y agudo
+172	binary	Ancho dorsoventral distal de la diáfisis humeral: (0) se mantiene o disminuye; (1) aumenta
+173	binary	Foramen nutricio del húmero: (0) cara ventral; (1) cara anterior
+174	binary	Depresión alargada anterior junto al margen ventral de la diáfisis humeral: (0) ausente; (1) presente
+175	binary	Curvatura sigmoidea de la diáfisis humeral: (0) ausente o débil; (1) marcada
+176	multistate	Robustez humeral, longitud dividida por ancho dorsoventral medio: (0) ≥7; (1) 6 a menos de 7; (2) 5 a menos de 6; (3) 4 a menos de 5; (4) menos de 4
+177	binary	Ángulo preaxial humeral: (0) ausente o poco visible; (1) bien definido
+178	multistate	Tubérculo supracondilar dorsal humeral: (0) ausente; (1) compacto; (2) proceso alargado; (3) -
+179	ordered	Surco escapulotricipital humeral: (0) sin delimitar; (1) bien marcado; (2) cresta troclear para el sesamoideo del escapulotríceps
+180	multistate	Cresta troclear posterior respecto al margen ventral del húmero: (0) lo sobrepasa; (1) lo alcanza; (2) no lo alcanza
+181	multistate	Origen humeral del braquial: (0) fosa ovoide craneodistal; (1) huella dorsal alargada de borde proximal diagonal; (2) huella dorsal alargada de borde proximal en V
+182	multistate	Ángulo entre la diáfisis humeral y la tangente a los cóndilos: (0) menos de 35°; (1) 35° a 45°; (2) 45° o más; (3) cerca de 90°
+183	ordered	Cóndilo ulnar del húmero: (0) redondeado y desplazado sobre el borde anterior; (1) casi paralelo al radial y algo saliente; (2) casi paralelo al radial, sin sobrepasar el borde
+184	ordered	Repisa del cóndilo ventral humeral: (0) grande, razón ancho del cóndilo a repisa >1,3; (1) moderada, razón 1,3 a 2,0; (2) muy reducida, menos de la mitad del ancho condilar
+185	binary	Diáfisis radial: (0) estrecha; (1) ancha y aplanada
+186	binary	Espina proximal del margen craneal del radio: (0) ausente; (1) presente
+187	multistate	Posición del olécranon respecto a las cotilas humerales: (0) a su nivel o más proximal; (1) ligeramente distal; (2) a un cuarto de la longitud desde el extremo proximal
+188	multistate	Forma del olécranon: (0) corto y robusto; (1) lengüeta de borde posterior redondeado; (2) lengüeta de borde posterior cuadrado; (3) lengüeta de borde posterior anguloso
+189	binary	Proyección de la ulna hacia el surco humerotricipital del húmero: (0) ausente; (1) presente
+190	binary	Incisura radial de la ulna: (0) cóncava, contacta las caras caudal y ventral del radio; (1) obsoleta, contacto casi plano
+191	binary	Carpal ulnar: (0) en U; (1) cuña triangular en abanico
+192	binary	Ángulo distal del carpal ulnar: (0) redondeado; (1) agudo
+193	binary	Proceso pisiforme del carpometacarpo: (0) tubérculo redondo proyectado; (1) cresta baja
+194	binary	Faceta distal del metacarpiano I: (0) ausente; (1) presente
+195	binary	Curvatura anterior marcada del metacarpiano II: (0) ausente; (1) presente
+196	binary	Extensión de metacarpianos II y III: (0) similar o III ligeramente más corto; (1) -
+197	binary	Superficie articular distal del metacarpiano III: (0) en cuña o expandida anteriormente; (1) ovoide algo deprimida
+198	binary	Proceso extensor del carpometacarpo: (0) presente; (1) ausente
+199	binary	Expansión distal del metacarpiano II: (0) ausente; (1) presente
+200	binary	Proceso proximal de la falange del tercer dedo de la mano: (0) ausente; (1) presente
+201	binary	Longitud de la falange III-1 frente a II-1 de la mano: (0) III-1 más corta; (1) casi iguales
+202	binary	Falanges de la mano respecto al carpometacarpo: (0) largas; (1) cortas
+203	ordered	Unión de los iliones al sinsacro: (0) sin fusión; (1) fusión parcial; (2) fusión completa
+204	binary	Iliones preacetabulares en la línea media: (0) se aproximan sin tocarse; (1) se tocan y forman el canal iliosinsacro
+205	binary	Grandes forámenes intertransversos dorsales en la pelvis: (0) ausente; (1) presente
+206	binary	Espina postilíaca proyectada: (0) ausente; (1) presente
+207	binary	Foramen ilioisquiático respecto al acetabular: (0) menor o similar; (1) mayor
+208	binary	Fenestra isquiopúbica: (0) muy ancha y cerrada caudalmente; (1) estrecha y abierta caudalmente
+209	ordered	Extremo caudal del isquion respecto al ilion postacetabular: (0) más corto; (1) sobrepasa levemente el ilion; (2) lo sobrepasa ampliamente
+210	binary	Rótula: (0) ausente o sin osificar; (1) presente
+211	multistate	Surco del músculo ambiens en la rótula: (0) somero; (1) profundo; (2) perforado
+212	multistate	Cresta patelar del tibiotarso: (0) leve; (1) moderada; (2) grande
+213	binary	Espesor anteroposterior respecto al ancho mediolateral en el centro de la diáfisis del tibiotarso: (0) mayor que 75 %; (1) menor o igual a 75 %
+214	binary	Escotadura distal del cóndilo medial del tibiotarso: (0) presente; (1) ausente
+215	binary	Perfil lateral del cóndilo lateral del tibiotarso: (0) ovoide; (1) subcircular
+216	multistate	Posición del surco extensor en el tibiotarso: (0) lateral; (1) cerca de la línea media; (2) medial
+217	binary	Margen medial del tibiotarso en vista distal: (0) casi recto; (1) muy convexo
+218	ordered	Elongación del tarsometatarso, longitud dividida por ancho proximal: (0) ≥3; (1) 2,5 a menos de 3; (2) 2 a menos de 2,5; (3) menos de 2
+219	multistate	Huella del ligamento colateral lateral en el tarsometatarso: (0) ausente o poco visible; (1) depresión lateral; (2) escotadura del vértice proximolateral
+220	binary	Convexidad marcada del margen medial del tarsometatarso: (0) ausente; (1) presente
+221	binary	Canales hipotarsales cerrados en el tarsometatarso: (0) presentes; (1) ausentes
+222	binary	Proyección plantar de las crestas hipotarsales: (0) mayor en la medial; (1) similar en ambas
+223	multistate	Crestas hipotarsales intermedias: (0) distintas, separadas por un surco en vista plantar; (1) unidas a la lateral, con surco somero en vista proximal; (2) indistinguibles o ausentes
+224	multistate	Cresta hipotarsal lateral: (0) agrandada y conectada con la medial; (1) definida y paralela al eje proximodistal; (2) reducida y proximal al foramen lateral; (3) reborde diagonal sobre el foramen lateral
+225	binary	Cresta hipotarsal medial: (0) presente; (1) ausente
+226	ordered	Surco dorsal entre los metatarsianos II y III: (0) ausente o apenas perceptible; (1) somero; (2) moderado; (3) profundo
+227	multistate	Forámenes vasculares proximales en la cara plantar del tarsometatarso: (0) medial presente, lateral ausente o vestigial; (1) ambos presentes; (2) lateral presente, medial ausente o vestigial
+228	binary	Cresta hipotarsal medial perforada por el foramen vascular proximal medial: (0) ausente; (1) presente
+229	multistate	Foramen vascular proximal lateral en la cara dorsal del tarsometatarso: (0) ausente o vestigial; (1) pequeño; (2) agrandado
+230	binary	Abertura del foramen vascular proximal medial distal a la cresta hipotarsal medial: (0) ausente; (1) presente
+231	ordered	Foramen vascular distal del tarsometatarso: (0) separado de la escotadura intertroclear lateral por puente óseo; (1) abierto distalmente; (2) ausente
+232	multistate	Extremo distal del metatarsiano IV: (0) proyectado lateralmente; (1) recto; (2) desviado medialmente
+233	multistate	Escotaduras intertrocleares del tarsometatarso: (0) medial ausente; (1) medial más profunda; (2) de profundidad similar; (3) lateral más profunda
+234	multistate	Longitud de las trócleas metatarsales en vista dorsal: (0) II más corta que IV; (1) IV algo más corta que II; (2) iguales
+235	binary	Alineación de trócleas metatarsales en vista distal: (0) III y IV en el mismo plano; (1) IV desplazada dorsalmente
+236	binary	Tróclea metatarsal II muy desviada hacia la planta en vista distal: (0) no; (1) sí
+237	ordered	Primer dedo del pie: (0) pequeño con metatarsiano I y una falange; (1) metatarsiano I reducido y garra diminuta o perdida; (2) sin metatarsiano I
+238	binary	Fascículo accesorio de la parte craneal del dorsal ancho: (0) ausente; (1) presente
+239	binary	Porciones craneal y caudal del dorsal ancho: (0) separadas; (1) fusionadas
+240	ordered	Porción metapatagial del dorsal ancho: (0) ancha; (1) intermedia; (2) estrecha
+241	binary	Fascículo craneal del serrato profundo: (0) ausente; (1) presente
+242	binary	Capas superficial y profunda de la porción propatagial del deltoides: (0) indivisas; (1) separadas
+243	binary	Porción mayor del deltoides: (0) triangular o en abanico; (1) en cinta
+244	ordered	Cabeza caudal de la porción mayor del deltoides: (0) corta; (1) intermedia; (2) larga
+245	binary	Origen de la porción menor del deltoides en la articulación clavicular del coracoides: (0) ausente; (1) presente
+246	binary	Músculo ulnometacarpiano ventral: (0) ausente; (1) presente
+247	binary	Músculo iliotrocantérico caudal: (0) estrecho; (1) ancho
+248	ordered	Origen del iliofemoral: (0) tendinoso; (1) en parte tendinoso y en parte carnoso; (2) enteramente carnoso
+249	binary	Ramas II y III del flexor perforado del cuarto dedo: (0) libres; (1) fusionadas
+250	binary	Ramas I y IV del flexor perforado del cuarto dedo: (0) libres; (1) fusionadas
+251	binary	Inserción de las ramas medias del flexor perforado del cuarto dedo: (0) tercera falange; (1) cuarta falange
+252	binary	Origen adicional de la porción caudal del dorsal ancho en el proceso dorsal vertebral: (0) ausente; (1) presente
+253	multistate	Papilas bucales en la cara medial de la mandíbula a nivel de la comisura: (0) escasas y rudimentarias, sin orden; (1) dos hileras de papilas cónicas cortas; (2) grandes y alargadas, sin orden
+254	binary	Anillos traqueales: (0) simples; (1) bifurcados

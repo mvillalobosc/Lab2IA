@@ -1,10 +1,10 @@
-# PaleoForest 2.1 · Fósiles de Chile
+# PaleoForest 2.2.2 · Fósiles de Chile
 
 ## Qué calcula la aplicación
 
 Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. Para estudiar una especie se carga la matriz completa de su grupo. Concatenar las filas de *Gonkoken* y *Stegouros* produciría una comparación sin homología de caracteres establecida. Tampoco se deben comparar directamente los largos de matrices diferentes.
 
-**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a las cuatro nuevas matrices fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
+**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a los cinco casos destacados en [Novedades](NOVEDADES.md) fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
 
 | Especie y fuente | Taxones × caracteres | Ordenados | Árboles retenidos | Pasos por árbol | Rangos disponibles |
 |---|---:|---:|---:|---:|---:|
@@ -24,8 +24,13 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 × 22 | 3 | 4 | 36 | 0 de 8 |
 | *Johnbell hatcheri* · Hitz et al. (2006) | 21 × 43 | 0 | 100 | 70 | 0 de 21 |
 | *Altitypotherium chucalensis* · Croft et al. (2004) | 18 × 33 | 0 | 9 | 85 | 0 de 18 |
+| *Thalassocnus natans* · de Muizon et al. (2003) | 9 × 33 | 0 | 2 | 45 | 0 de 9 |
+| *Atacamichthys greeni* · Arratia et al. (2021) | 35 × 130 | 0 | 6 | 354 | 0 de 35 |
+| *Caraguatypotherium munozi* · Flynn et al. (2005) | 15 × 32 | 16 | 81 | 80 | 0 de 15 |
+| *Mylodon darwinii* · Boscaini et al. (2019) | 40 × 383 | 99 | 100 | 1147 | 0 de 40 |
+| *Smilodon populator* · Christiansen (2013) | 22 × 50 | 0 | 100 | 117 | 0 de 22 |
 
-Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia* y la de *Myobradypterygius* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
+Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia*, la de *Myobradypterygius*, la de *Johnbell*, la de *Mylodon* y la de *Smilodon* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
 ## Procedencia y comparación con las publicaciones
 
@@ -113,9 +118,15 @@ Hitz, Flynn y Wyss (2006). [New basal Interatheriidae (Typotheria, Notoungulata,
 
 Croft, Flynn y Wyss (2004). [Notoungulata and Litopterna of the early Miocene Chucal Fauna, northern Chile](https://doi.org/10.3158/0096-2651(2004)50[1:NALOTE]2.0.CO;2). *Fieldiana Geology*, nueva serie, 50, 1-52. La matriz es la Tabla 8 del artículo, leída de la página escaneada en Internet Archive porque el texto OCR pierde los dígitos de los polimorfismos: 18 taxones y 33 caracteres craneodentales, con 11 celdas polimórficas (anotadas en la tabla como un segundo dígito bajo la celda) y Archaeohyracidae como grupo externo. Los autores corren dos análisis en PAUP 3.1.1 y prefieren el primero, con todos los caracteres no ordenados, que da 9 árboles igualmente parsimoniosos. La corrida incluida (TBR, 16 réplicas, semilla 1) recupera esos mismos 9 árboles, igual que la semilla 2, con 85 pasos. La longitud publicada difiere por la contabilidad de los polimorfismos, no por la matriz: el texto informa 93 pasos tratando las celdas polimórficas como cambios dentro del taxón (82 + 11 celdas) y el pie de la Figura 18 informa 82; PaleoForest trata cada polimorfismo como incertidumbre y obtiene 85. La matriz incluye además los otros dos mesotéridos de Chucal, *Altitypotherium paucidens* y *Eotypotherium chico*.
 
+## Caracteres y estados
+
+La columna 1 de la interfaz corresponde al índice 0 de TNT. Las etiquetas proceden de la matriz o de las [listas de caracteres](NOVEDADES.md) de su estudio y de matrices de referencia. Cada lista documenta las fuentes utilizadas y las salvedades de transcripción. Los textos incluyen descripciones en inglés y resúmenes en español. Las variantes de un estudio pueden haber cambiado el orden o la definición de algunos estados. Para reutilizar una definición en un trabajo científico conviene cotejarla con el estudio indicado.
+
+La aplicación conserva los datos codificados al editar una descripción. Guarda las descripciones en el JSON del proyecto. En NEXUS escribe `CHARSTATELABELS` y lee también `CHARLABELS` y `STATELABELS`. El TNT usa `cnames` y comentarios de PaleoForest para recuperar el texto original con espacios y signos de puntuación. Un editor externo puede descartar esos comentarios.
+
 ## Edades, cobertura y atribución
 
-Los casos sin CSV de edades traen una edad por defecto para sus taxones chilenos, tomada de Wikipedia el 2026-12-28 (`defaultAges` en `js/cases.js`): *Chilesaurus* 152,1-145 (Tithoniense), *Atacamatitan* 100,5-68, *Orretherium* 83,6-66, *Aristonectes quiriquinensis* 70-66, *Wunyelfia* y *Kaikaifilu* 72,1-66 (Maastrichtiense), *Gondwananectes* (MUHNCAL 20173) 170,9-168,2 (Bajociense), *Myobradypterygius* 145-125, *Notiomastodon* 0,56-0,01, *Chilestylops* 36-29 (Tinguiririquense), *Archaeotypotherium* 29-28,4, *Johnbell* y *Santiagorothia* 33-31, *Ignigena* 54-51, *Altitypotherium* 18-17, *Eotypotherium* 22,5-17, *Caraguatypotherium* 11,63-5,33 (Mioceno tardío), *Thalassocnus* 7-3 y *Atacamichthys* 161-155,7. Se aplican solo si el CSV del caso no trae ese taxón y la consulta a PaleoDB o un CSV propio las reemplaza.
+Cuando falta la edad de un taxón reconocido, la aplicación añade una estimación con su fuente. Los datos del estudio y las edades ingresadas por el usuario tienen prioridad. Consulta [intervalos y referencias](EDADES_CHILE.md). Cuando solo se dispone de un intervalo se muestran la barra del ejemplar y el cladograma completo por separado.
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
 
@@ -125,7 +136,7 @@ Con al menos dos rangos disponibles, la figura temporal muestra el subárbol de 
 
 Se acredita a los autores citados y a los colaboradores de PBDB. Las matrices de Riguetti y Frauenfelder y los registros públicos de PBDB se reutilizan bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Véanse las condiciones y citas de los materiales auxiliares en los depósitos enlazados. La ilustración y los retratos de la portada son interpretaciones artísticas generadas para la interfaz. Ninguna imagen interviene en la codificación de caracteres.
 
-## Intercambio de matrices y árboles en la versión 2.1
+## Intercambio de matrices y árboles
 
 El [formato NEXUS](https://doi.org/10.1093/sysbio/46.4.590) permite almacenar matrices y árboles en bloques separados. [Mesquite](https://www.mesquiteproject.org/Files.html) admite además instrucciones que dependen de sus propios módulos. PaleoForest lee una matriz morfológica `STANDARD` en `DATA` o `CHARACTERS`, con filas etiquetadas, sin intercalado y con un símbolo por estado de 0 a 9 o de A a V. Se leen los conjuntos activos estándar `TYPESET`, `WTSET` y `EXSET` con rangos de caracteres. Los índices se convierten de base uno a base cero al escribir `ccode`.
 

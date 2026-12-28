@@ -1,0 +1,302 @@
+# Resumen en español. Se mantiene la numeración del apéndice 2 de Benson y Druckenmiller (2014), https://doi.org/10.1111/brv.12038
+# Matriz de Otero et al. (2026), apéndice S3. https://doi.org/10.1002/spp2.70068 y https://www.morphobank.org/permalink/?P6082
+# Referencias complementarias para 63(2) y 153(3): Madzia y Cau (2020), https://doi.org/10.7717/peerj.8941 y Sachs et al. (2024), https://doi.org/10.3389/feart.2024.1341470.s001
+# Las primeras 270 columnas usan como referencia la lista de la matriz ancestral. No se atribuyen a los autores de esta variante definiciones específicas que no consten en sus datos.
+# Un guion en la descripción indica que falta una definición comprobable. La matriz conserva sus códigos tal como fueron publicados.
+# Se conservan los límites originales de los intervalos numéricos, incluso si dejan huecos o se superponen.
+# Definiciones revisadas y caracteres 271–283 de O’Gorman (2019), suplemento 1, https://doi.org/10.6084/m9.figshare.11980359.v1
+# Revisiones y caracteres 284–286 de O’Gorman (2022), suplementos 1 y 2, https://doi.org/10.1016/j.cretres.2022.105339
+# Caracteres 287–290 de O’Gorman et al. (2023), suplemento 1. Se cotejaron las 20 últimas columnas con su suplemento 2, https://doi.org/10.1016/j.cretres.2023.105674
+# Recodificaciones posteriores en O’Gorman et al. (2024), suplemento 1, https://doi.org/10.1080/14772019.2024.2312302
+# Para 28, 138 y 179 se conserva la clasificación de Benson y Druckenmiller acorde con el número de estados de esta matriz. El 279 pasó de dos a tres estados y no se extrapola la equivalencia de sus estados 1 y 2.
+# Códigos sin definición propia comprobada: 188(3), 279(1), 279(2), 288(3).
+1	binary	Estrechamiento del rostro en la sutura premaxilar-maxilar: (0) ausente; (1) presente
+2	binary	Expansión lateral del maxilar para las bases de los caniniformes: (0) ausente; (1) presente
+3	binary	Longitud dorsal de la órbita / longitud de la fenestra temporal: (0) 0,3–0,7; (1) >0,8
+4	multistate	Longitud preorbitaria / longitud craneal en vista dorsal: (0) <0,44; (1) 0,45–0,55; (2) >0,56
+5	binary	Margen orbital inferior en vista lateral: (0) cóncavo, órbita oval; (1) convexo, órbita reniforme con lóbulo anterior
+6	binary	Borde orbital superior en vista dorsolateral: (0) cóncavo; (1) convexo, techo proyectado sobre la órbita
+7	multistate	Longitud del cráneo / longitud de la serie dorsal: (0) 0,20–0,30; (1) 0,31–0,39; (2) >0,40
+8	binary	Inclinación del suspensorio: (0) casi vertical, unos 80–90°; (1) marcada, <70°
+9	multistate	Narina interna respecto a la externa: (0) posterior; (1) solapada; (2) anterior
+10	multistate	Fosa glenoidea mandibular respecto al cóndilo occipital: (0) al mismo nivel; (1) algo posterior; (2) retrasada al menos una longitud basicraneal
+11	multistate	Estrías sobre la órbita: (0) ausentes; (1) oblicuas al borde; (2) perpendiculares al borde
+12	binary	Margen suborbitario de la barra temporal: (0) curvo; (1) con esquina posteroventral abrupta
+13	binary	Margen alveolar superior de perfil: (0) recto o poco convexo; (1) ondulado
+14	multistate	Superficie externa premaxilar: (0) lisa salvo forámenes neurovasculares; (1) crestas ásperas y agudas; (2) ondulaciones redondeadas
+15	multistate	Contacto medio dorsal del premaxilar: (0) solo con extensión anterior del frontal; (1) solapa parte del frontal; (2) cubre el frontal y alcanza el parietal
+16	binary	Extremo posterior premaxilar: (0) estrecho, con poca o ninguna interdigitación; (1) ancho, sutura muy interdigitada
+17	binary	Relieve medio dorsal premaxilar: (0) ausente o tenue; (1) prominente
+18	multistate	Forma del relieve medio dorsal premaxilar: (0) cresta estrecha; (1) ancho, ocupa casi todo el espacio internasal; (2) montículo posterior
+19	multistate	Localización del relieve medio dorsal premaxilar: (0) anterior; (1) posterior; (2) desde la región interorbitaria hasta el ápice del rostro
+20	binary	Foramen medio dorsal premaxilar: (0) ausente; (1) presente
+21	multistate	Premaxilar en el margen medial de la narina externa: (0) participación amplia; (1) sin contacto; (2) contacto anterodorsal breve
+22	multistate	Estrechamiento del proceso posteromedial premaxilar a nivel de la narina: (0) ausente; (1) persiste detrás de la narina; (2) recupera su anchura detrás de la narina
+23	binary	Trayecto de las suturas premaxilar-maxilar: (0) convergencia posteromedial gradual; (1) giro abrupto hacia atrás, luego paralelas
+24	binary	Contacto anterior premaxilar-maxilar: (0) recto o curvo, escasa interdigitación; (1) interdigitación en zigzag
+25	multistate	Extremo posterior de la serie dental del maxilar: (0) mitad de la órbita o más adelante; (1) bajo la barra postorbitaria; (2) bajo el centro de la fenestra temporal
+26	binary	Contacto maxilar-escamoso: (0) ausente; (1) presente
+27	binary	Participación maxilar en la narina interna: (0) sí; (1) no
+28	multistate	Depresión maxilar anterior a la narina externa: (0) ausente; (1) corta, limitada por una cresta; (2) surco en casi toda la región prenarial
+29	multistate	Alcance posteromedial del maxilar respecto a la narina externa: (0) margen anteromedial; (1) mitad del margen medial; (2) más allá del margen posteromedial
+30	binary	Porción posteromedial del maxilar: (0) lámina única; (1) dividida por fisuras longitudinales
+31	binary	Frontal en el borde de la narina externa: (0) ausente; (1) presente
+32	binary	Proceso posterolateral del frontal: (0) presente; (1) ausente
+33	binary	Frontal en el margen orbital: (0) presente; (1) excluido por el contacto prefrontal-postfrontal
+34	binary	Lagrimal: (0) ausente, maxilar en la órbita; (1) presente, maxilar excluido
+35	binary	Prefrontal en el borde de la narina externa: (0) ausente; (1) presente
+36	binary	Postfrontal en el margen orbital: (0) presente; (1) excluido por el contacto postorbital-frontal
+37	binary	Yugal en el margen orbital: (0) presente; (1) excluido por el contacto maxilar-postorbital
+38	multistate	Tamaño y eje del yugal: (0) largo y horizontal, al menos un tercio de la órbita; (1) corto, hasta el borde orbital posterior; (2) muy reducido y vertical
+39	binary	Borde anterior del yugal: (0) afilado, escotado o en contacto con el lagrimal; (1) cuadrado
+40	binary	Contacto yugal-escamoso: (0) ausente; (1) presente
+41	binary	Sutura yugal-escamoso: (0) subvertical interdigitada; (1) casi horizontal, sin interdigitación
+42	binary	Contacto postorbital-escamoso: (0) presente, excluye al yugal de la fenestra; (1) ausente, yugal en la fenestra
+43	multistate	Proceso posterolateral del postorbital respecto a la fenestra temporal: (0) al menos dos tercios; (1) aproximadamente un tercio; (2) corto o ausente
+44	binary	Foramen pineal: (0) presente; (1) ausente
+45	binary	Entorno del foramen pineal: (0) solo parietales; (1) toca frontal o premaxilar
+46	binary	Foramen pineal respecto a la barra postorbitaria: (0) alineado; (1) algo posterior
+47	binary	Forma del foramen pineal: (0) oval; (1) ranura longitudinal
+48	multistate	Sutura dorsal entre escamosos en vista lateral: (0) baja y redondeada; (1) elevada un tercio de la altura orbital; (2) elevación alta y abrupta
+49	multistate	Bóveda parietal en vista dorsal: (0) estrecha, lados cóncavos o sinuosos; (1) un tercio del ancho craneal, lados convexos; (2) al menos la mitad del ancho posterior, lados cóncavos
+50	multistate	Cresta sagital parietal: (0) ausente; (1) baja, convexa; (2) alta y laminar; (3) muy alta, abovedada
+51	multistate	Superficie parietal junto al foramen pineal: (0) lisa; (1) crestas longitudinales; (2) cresta media; (3) depresión triangular
+52	multistate	Extensión anterior del parietal: (0) hasta la barra temporal; (1) hasta la mitad orbital o más; (2) hasta el borde anterior orbital o más
+53	multistate	Procesos dorsales del arco escamoso en vista dorsal: (0) anterolaterales; (1) laterales; (2) posterolaterales, arco en V; (3) escotadura profunda en V que se extiende por delante del foramen magno
+54	binary	Sección del proceso dorsal escamoso: (0) ancho dorsoventral o transversal no superior al longitudinal; (1) compresión anteroposterior
+55	binary	Escotadura temporal: (0) barra arqueada sobre el plano dental; (1) arco tenue o ausente
+56	binary	Grosor vertical de la barra temporal: (0) muy inferior a la altura orbital; (1) dos tercios o más de la altura orbital
+57	binary	Extremo anterior del escamoso: (0) bajo la barra postorbitaria; (1) muy posterior a la barra
+58	multistate	Sutura posterodorsal entre escamosos: (0) plana; (1) proyección bulbosa; (2) convexidad baja y ancha
+59	binary	Foramen escamoso-cuadrado: (0) ausente; (1) presente
+60	binary	Proceso ventromedial del escamoso sobre el cuadrado: (0) alcanza media diáfisis o menos; (1) supera la mitad
+61	binary	Borde posterior del escamoso de perfil: (0) casi recto; (1) giro anterodorsal brusco
+62	binary	Serie dental respecto a la fosa glenoidea: (0) alineada; (1) mucho más alta
+63	multistate	Fosita notocordal del cóndilo occipital: (0) ausente; (1) única; (2) varias fositas y surcos profundos
+64	binary	Ubicación de la fosita notocordal: (0) central o en los dos tercios ventrales; (1) cuarto dorsal del cóndilo
+65	multistate	Surco de constricción del cóndilo occipital: (0) completo; (1) interrumpido por facetas exoccipitales; (2) ausente
+66	binary	Proceso ventral del basioccipital: (0) ausente, bajo o aplanado; (1) lámina ventral prominente
+67	binary	Porción del foramen magno rodeada por el supraoccipital: (0) menos de un tercio; (1) cerca de la mitad
+68	multistate	Altura / longitud anteroposterior del cuerpo exoccipital-opistótico: (0) <1,1; (1) 1,2–1,3; (2) >1,35
+69	multistate	Forámenes laterales del exoccipital: (0) uno; (1) dos; (2) tres o cuatro
+70	binary	Longitud del proceso paraoccipital / altura del exoccipital: (0) casi iguales; (1) al menos 1,3
+71	multistate	Inclinación del proceso paraoccipital respecto a la base exoccipital en vista posterior: (0) dorsal; (1) paralela; (2) ventral
+72	binary	Contacto opistótico-suspensorio: (0) ancho, extremo expandido; (1) estrecho y terminal
+73	binary	Sección del proceso paraoccipital: (0) casi circular; (1) aplanada dorsoventralmente
+74	binary	Eje del opistótico en vista posteromedial: (0) casi recto; (1) curvo hacia dorsodistal
+75	binary	Proceso anteroventral del proótico: (0) largo; (1) corto
+76	binary	Supraoccipital de perfil: (0) más ancho que alto; (1) más alto que ancho
+77	binary	Cresta posteromedial del supraoccipital: (0) presente; (1) ausente
+78	binary	Proceso posteromedial del supraoccipital: (0) presente; (1) ausente
+79	binary	Anchura mínima de cada rama exoccipital del supraoccipital: (0) mucho menor que el foramen magno; (1) similar a este
+80	binary	Contribución del basiesfenoides a las tuberosidades basioccipitales: (0) presente; (1) ausente
+81	binary	Escotadura posterior profunda del basiesfenoides: (0) ausente; (1) presente
+82	binary	Fontanela entre basiesfenoides y basioccipital: (0) ausente; (1) presente
+83	multistate	Cara ventral del paraesfenoides entre pterigoides: (0) cóncava; (1) plana o ligeramente convexa; (2) con quilla media
+84	multistate	Extremo posterior medio del paraesfenoides: (0) no supera el tercio anterior de la abertura interpterigoidea; (1) casi alcanza la unión basiesfenoides-basioccipital; (2) cubre esa unión; (3) cubre además los pterigoides
+85	binary	Proceso cultriforme del paraesfenoides: (0) casi ausente; (1) proyección anterior marcada
+86	binary	Cara ventral anterior del paraesfenoides: (0) cubierta por pterigoides; (1) visible en una escotadura en V
+87	binary	Fenestra suborbitaria entre ectopterigoides y maxilar: (0) ausente; (1) presente
+88	binary	Fenestra palatina lateral entre palatino y pterigoides: (0) ausente; (1) presente
+89	binary	Límite anterior de la fenestra subtemporal: (0) ectopterigoides y pterigoides; (1) solo ectopterigoides
+90	binary	Forámenes entre maxilar y vómer delante de la narina interna: (0) ausentes; (1) presentes
+91	binary	Vómeres respecto a las narinas internas: (0) las alcanzan; (1) las sobrepasan por detrás
+92	binary	Separación posterior de los vómeres por el pterigoides: (0) ausente; (1) presente
+93	binary	Palatino en el borde ventral de la narina interna: (0) presente; (1) ausente
+94	binary	Contacto medio de los palatinos: (0) ausente; (1) presente
+95	binary	Punta anterior del pterigoides: (0) estrecha; (1) ancha e interdigitada con el vómer
+96	binary	Abertura interpterigoidea anterior: (0) ausente; (1) presente
+97	binary	Ancho de la abertura anterior respecto a ambos pterigoides: (0) cerca de un quinto; (1) al menos un tercio
+98	multistate	Unión posterior de los pterigoides al basicráneo: (0) solapamiento laxo; (1) sutura firme a nivel del basioccipital; (2) contacto estrecho a tope con el parabasiesfenoides
+99	multistate	Contacto medio de pterigoides detrás de la abertura posterior: (0) ausente; (1) mínimo; (2) supera dos tercios del tramo
+100	multistate	Pterigoides junto al borde lateral de las aberturas posteriores: (0) plano; (1) reborde ventrolateral; (2) ancho y deprimido
+101	binary	Contacto medio posterior de rebordes pterigoideos: (0) ausente; (1) delimita fosa semicircular
+102	binary	Lóbulo cuadrado bajo la rama cuadrática del pterigoides: (0) ausente; (1) presente
+103	multistate	Longitud máxima / ancho conjunto de aberturas interpterigoideas posteriores: (0) <1,2; (1) 1,3–1,6; (2) 1,8–2,5; (3) >2,6
+104	binary	Centro de aberturas interpterigoideas posteriores respecto al inicio de la fosa subtemporal: (0) posterior; (1) alineado o anterior
+105	binary	Basioccipital expuesto ventralmente entre pterigoides antes del cóndilo: (0) ausente; (1) presente
+106	binary	Límite posterior de la abertura interpterigoidea anterior: (0) pterigoides; (1) paraesfenoides
+107	binary	Límite anterior de la abertura interpterigoidea anterior: (0) pterigoides; (1) vómer
+108	binary	Borde posterior de la abertura interpterigoidea anterior: (0) cóncavo o redondeado; (1) con proyección del paraesfenoides
+109	multistate	Relieve del ectopterigoides y pterigoides: (0) ausente; (1) reborde posterior dirigido ventralmente; (2) prominencia ventral rugosa
+110	binary	Ancho / longitud de la prominencia ectopterigoidea y pterigoidea: (0) cercano a 1; (1) >1,5
+111	binary	Curvatura medial mandibular delante de la glenoides: (0) presente; (1) poco marcada o ausente
+112	multistate	Alvéolos junto a la sínfisis mandibular / total de alvéolos maxilares: (0) 40–50 %; (1) 20–30 %; (2) <20 %
+113	binary	Forma ventral de la sínfisis mandibular: (0) estrecha hacia delante; (1) ensanchada lateralmente
+114	multistate	Superficie ventral del dentario junto a la sínfisis: (0) sin relieve; (1) con plataforma o quilla; (2) surco longitudinal estrecho; (3) surco ancho
+115	binary	Contribución principal a la cara lateral de la eminencia coronoidea: (0) surangular; (1) dentario
+116	binary	Proceso retroarticular respecto a longitud glenoidea: (0) igual o más corto; (1) más largo
+117	binary	Orientación de la glenoides: (0) dorsal o casi dorsal; (1) muy dorsomedial
+118	binary	Abertura posterior del canal de Meckel: (0) baja y en V; (1) curva, de al menos media altura mandibular
+119	binary	Fenestra lingual mandibular oval sobre el angular: (0) presente; (1) ausente
+120	multistate	Reborde medial anterior a la fosa glenoidea: (0) redondeado; (1) ausente; (2) ausente con contorno glenoideo anterior cuadrado
+121	multistate	Surco lateral de la mandíbula delante de la glenoides: (0) ausente; (1) termina antes de la sínfisis y tiene refuerzo ventrolateral; (2) llega a la sínfisis y gira hacia la cara ventral
+122	binary	Eje vertical del proceso retroarticular: (0) posterodorsal; (1) posteroventral o casi horizontal
+123	binary	Desviación medial del proceso retroarticular: (0) sin desviación; (1) ligeramente posteromedial
+124	multistate	Techo de la fenestra lingual mandibular: (0) prearticular; (1) esplenial; (2) unión entre ambos
+125	binary	Esplenial en la sínfisis mandibular: (0) ausente; (1) presente
+126	multistate	Alcance del angular: (0) menos de media mandíbula; (1) más de media, sin llegar a la sínfisis; (2) alcanza la sínfisis
+127	multistate	Fosa y cresta del surangular antes de la glenoides: (0) fosa dorsomedial profunda y cresta ventral; (1) fosa dorsal somera y cresta medial; (2) ambas débiles o ausentes; (3) fosa dorsolateral y cresta lateral
+128	binary	Coronoides: (0) largo, cercano a la sínfisis o integrado en ella; (1) pequeño y superficial, deja faceta en el surangular
+129	binary	Surco o rugosidad dorsomedial del prearticular: (0) ausente o débil; (1) marcado
+130	multistate	Hendidura longitudinal del articular detrás de la glenoides: (0) ausente; (1) presente; (2) ausente con concavidad dorsal transversal
+131	multistate	Dientes premaxilares: (0) cuatro; (1) cinco; (2) seis; (3) siete o más
+132	binary	Dentición premaxilar posterior: (0) homodonta; (1) heterodonta, último alvéolo reducido
+133	binary	Dentición maxilar: (0) homodonta; (1) heterodonta
+134	binary	Diastema en la sutura premaxilar-maxilar: (0) ausente; (1) presente
+135	multistate	Separación de alvéolos mesiales: (0) estrecha, inferior a un alvéolo; (1) amplia en premaxilar y pocos alvéolos del dentario; (2) amplia en un tercio del dentario y más de media serie superior
+136	binary	Estrías del esmalte: (0) presentes; (1) ausentes
+137	multistate	Crestas apicobasales del esmalte: (0) gruesas; (1) finas; (2) ausentes
+138	multistate	Dientes maxilares: (0) 12–17; (1) 20–25; (2) >28
+139	multistate	Sección de los dientes de la mitad anterior: (0) redonda o casi redonda; (1) subtriangular; (2) suboval
+140	binary	Diámetro del primer alvéolo premaxilar frente al tercero: (0) sin reducción apreciable; (1) menor que la mitad
+141	multistate	Longitud del cuello / longitud del tronco: (0) <0,8; (1) similares; (2) >1,2
+142	binary	Articulación de la costilla del axis: (0) solo con el axis; (1) también con el atlas
+143	binary	Faceta costal del axis: (0) doble; (1) simple
+144	binary	Odontoides en el borde anterior de la copa del atlas: (0) ausente; (1) presente
+145	binary	Cresta hipofisaria del atlas-axis: (0) ausente o baja; (1) prominente
+146	multistate	Forma de la cresta hipofisaria: (0) longitudinal uniforme; (1) extremo anterior prominente; (2) relieve posterior
+147	binary	Extensión de la cresta hipofisaria: (0) atlas y axis; (1) no llega al axis
+148	multistate	Costilla del atlas: (0) ausente; (1) presente con faceta; (2) proyección posteroventral sin faceta
+149	binary	Intercentro del axis: (0) pequeño y ventral; (1) cuña grande de extensión dorsal
+150	binary	Espina neural del axis: (0) estrecha; (1) ancha
+151	multistate	Longitud / altura de los centros del atlas-axis: (0) <1,1; (1) 1,15–1,45; (2) >1,5
+152	multistate	Vértebras cervicales: (0) <15; (1) 18–23; (2) 24–29; (3) 30–36; (4) 37–49; (5) 50–59; (6) >60
+153	multistate	Longitud / altura de centros cervicales anteriores y medios: (0) <0,7; (1) 0,7–1,1; (2) 1,1–1,5; (3) extremadamente alargados
+154	binary	Cresta lateral longitudinal en centros cervicales anteriores: (0) ausente; (1) presente
+155	multistate	Escotadura ventral de centros cervicales: (0) ausente, centros cilíndricos; (1) presente en cervicales anteriores y medias, contorno bilobulado; (2) presente en cervicales posteriores
+156	multistate	Forámenes cervicales subcentrales y dorsales del canal neural: (0) ambos ausentes; (1) ambos presentes; (2) dorsales presentes y subcentrales mínimos o ausentes
+157	multistate	Espinas neurales cervicales anteriores: (0) curvas hacia atrás y arriba; (1) rectas hacia atrás y arriba; (2) inclinadas hacia delante y arriba
+158	multistate	Espinas neurales cervicales posteriores: (0) curvas hacia atrás y arriba; (1) rectas hacia atrás y arriba; (2) inclinadas hacia delante y arriba; (3) sin inflexión anterior ni posterior
+159	multistate	Altura de espinas neurales cervicales posteriores / altura del centro: (0) muy inferior a 1; (1) aproximadamente 1; (2) ≥1,2
+160	multistate	Facetas costales cervicales anteriores y medias: (0) muy separadas; (1) dos unidas; (2) costillas de una y dos cabezas; (3) una faceta
+161	multistate	Facetas costales cervicales posteriores: (0) muy separadas; (1) dos unidas; (2) una faceta
+162	binary	Posición de las facetas costales cervicales: (0) ventrolateral, lejos de los pedúnculos del arco neural; (1) dorsal, toca los pedúnculos
+163	multistate	Procesos distales de las costillas cervicales: (0) prominentes, eje anteroposterior; (1) reducidos, eje posteroventral; (2) prominentes sobre costillas laminares amplias
+164	multistate	Ancho conjunto de cigapófisis cervicales respecto al centro: (0) mayor; (1) similar; (2) menor
+165	multistate	Cara ventral media de los centros cervicales: (0) plana o convexa; (1) cresta media redondeada; (2) quilla aguda
+166	binary	Crestas laterales pares en la cara ventral cervical: (0) ausentes; (1) presentes
+167	binary	Orientación de las cigapófisis cervicales: (0) horizontal; (1) dorsomedial
+168	binary	Contacto medio de las carillas cigapofisarias cervicales: (0) escaso o ausente; (1) en casi toda su longitud
+169	binary	Facetas cigapofisarias cervicales: (0) planas; (1) curvas transversalmente
+170	binary	Surco posterior vertical en las espinas neurales dorsales y cervicales posteriores: (0) ausente; (1) presente
+171	multistate	Proporciones de las espinas neurales cervicales anteriores: (0) más altas que largas; (1) más largas que altas; (2) cortas, en varilla; (3) tan largas como altas
+172	multistate	Sutura neurocentral cervical anterior y media: (0) convexa ventralmente; (1) en V; (2) desciende hasta la faceta costal; (3) desciende sin tocarla y es convexa
+173	multistate	Ancho / altura del centro cervical: (0) cercano a 1 o menor; (1) ≥1,2; (2) ancho / longitud >1,30 en la mitad anterior del cuello o excepcionalmente alto en las cervicales posteriores
+174	binary	Ápice de espinas neurales de últimas cervicales y primeras dorsales: (0) convexo, poco expandido; (1) mesa transversal prominente
+175	multistate	Labio ventral de la superficie articular anterior cervical: (0) ausente; (1) pequeño y estrecho; (2) al menos la mitad del ancho del centro
+176	binary	Dirección de las facetas costales cervicales posteriores: (0) lateral; (1) posterolateral
+177	binary	Faceta distal de procesos transversos dorsales medios y posteriores: (0) oval y alta, con posible división; (1) única y subcircular
+178	multistate	Altura de espinas neurales dorsales respecto al centro: (0) igual o menor; (1) claramente mayor; (2) más del doble
+179	multistate	Número de vértebras dorsales: (0) 17–19; (1) 20–23; (2) >24
+180	binary	Número de vértebras pectorales: (0) 2–4; (1) 5–7
+181	binary	Arco neural dorsal: (0) alto, proceso transverso sobre la mitad del canal neural; (1) bajo, proceso junto al canal
+182	binary	Procesos transversos dorsales medios: (0) casi horizontales; (1) inclinados dorsolateralmente
+183	binary	Estrechamiento longitudinal marcado en la base de espinas neurales dorsales: (0) ausente; (1) presente
+184	multistate	Ápices de espinas neurales dorsales medias y posteriores: (0) estrechos; (1) tan anchos como largos; (2) expansión lateral alternante
+185	binary	Últimas facetas costales dorsales: (0) en el arco neural; (1) entre arco y centro, con costilla dorsal
+186	binary	Costillas sacras: (0) cilíndricas, expansión distal leve; (1) laminares y anchas
+187	multistate	Número de vértebras caudales: (0) 25–30; (1) 33–35; (2) 36–40; (3) >40
+188	multistate	Facetas costales caudales proximales y medias: (0) dorsales, tocan o casi tocan el arco neural; (1) dorsales, sin participación del arco; (2) a media altura del centro o más abajo; (3) -
+189	multistate	Vista anterior de centros caudales medios: (0) suboval; (1) subrectangular, base plana y facetas hemales separadas; (2) octogonal por grandes parapófisis laterales
+190	multistate	Longitud / altura de centros caudales proximales: (0) >0,85; (1) 0,6–0,8; (2) <0,55
+191	multistate	Forámenes ventrales subcentrales caudales: (0) dos laterales; (1) uno central; (2) más de dos en varias vértebras caudales
+192	binary	Facetas de los arcos hemales caudales: (0) en ambos bordes por igual; (1) predominan en el posterior
+193	binary	Facetas hemales caudales medias y distales: (0) al nivel ventral del centro; (1) sobresalen ventralmente
+194	binary	Ancho / altura de centros caudales proximales: (0) 0,9–1,1; (1) >1,1
+195	binary	Formación de pigóstilo en las últimas caudales: (0) ausente; (1) presente
+196	multistate	Longitud del coracoides / longitud de la escápula: (0) ≥1,9; (1) 1,6–1,9; (2) ≤1,6
+197	binary	Contacto anteromedial del coracoides con la escápula: (0) ausente; (1) presente
+198	binary	Contacto anteromedial del coracoides con clavícula o interclavícula: (0) ausente; (1) presente
+199	binary	Morfología escapular: (0) lámina dorsal sin placa ventral expandida; (1) trirradiada con placa ventral amplia
+200	binary	Contacto medio de las placas ventrales escapulares: (0) ausente; (1) presente
+201	multistate	Perfil anterior de la lámina escapular: (0) casi recto; (1) inflexión posterodorsal; (2) concavidad anterodorsal
+202	binary	Unión anterolateral de las ramas escapulares: (0) plana o levemente convexa; (1) con cresta o repisa
+203	multistate	Ancho distal de la lámina escapular respecto al medio: (0) similar; (1) menor; (2) mayor
+204	multistate	Longitud de la lámina escapular / longitud del proceso posterior: (0) 1,2–1,5; (1) igual o menor; (2) >1,5
+205	multistate	Ángulo entre lámina y borde ventral de la escápula: (0) 70–90°; (1) 45–60°; (2) 30–45°
+206	binary	Cara medial de la lámina escapular: (0) plana o convexa; (1) con refuerzo longitudinal
+207	multistate	Extensión lateral del cuerno posterolateral del coracoides: (0) no alcanza la glenoides; (1) a su nivel; (2) la supera
+208	multistate	Abertura o escotadura media del coracoides: (0) ausente; (1) escotadura media; (2) escotadura estrecha o en V; (3) fenestra cerrada
+209	multistate	Proceso anterior del coracoides: (0) largo y ancho, rectangular; (1) largo y estrecho; (2) corto y triangular
+210	multistate	Borde posterior del coracoides en vista dorsal: (0) transversal; (1) anterolateral; (2) con proceso posterior junto a la línea media; (3) posterolateral
+211	binary	Grandes perforaciones de la placa coracoidea: (0) ausentes; (1) presentes
+212	binary	Altura del proceso anterior del coracoides: (0) bajo y laminar; (1) más alto que ancho
+213	binary	Dirección del proceso anterior del coracoides: (0) anterior; (1) anterolateral
+214	multistate	Refuerzo visceral del coracoides entre glenoides y sínfisis: (0) posteromedial; (1) transversal detrás de una depresión; (2) transversal anterior, sin depresión
+215	binary	Proyección ventral de la sínfisis intercoracoidea: (0) ausente; (1) presente
+216	multistate	Refuerzo ventral transversal del coracoides: (0) bajo, une glenoides y sínfisis; (1) ausente; (2) repisa o cresta detrás de la fenestra pectoral
+217	binary	Fenestra media del complejo clavícula-interclavícula: (0) ausente; (1) presente
+218	binary	Contacto medio de las clavículas: (0) presente; (1) ausente
+219	multistate	Borde anterior del complejo clavícula-interclavícula: (0) cóncavo, ancho al menos 1,25 veces la profundidad; (1) convexo o puntiagudo; (2) ancho y casi recto; (3) concavidad pequeña y estrecha
+220	binary	Barra pélvica media: (0) presente; (1) ausente
+221	multistate	Perfil del cuerpo del ilion: (0) recto y expansión articular simétrica; (1) curvatura anterodorsal y expansión anterior; (2) sigmoideo
+222	binary	Rotación de la lámina dorsal ilíaca respecto al extremo articular proximal: (0) 90°; (1) unos 45°
+223	multistate	Expansión dorsal del ilion: (0) simétrica en la mitad dorsal; (1) simétrica o reducida en el tercio dorsal; (2) asimétrica, predomina hacia atrás
+224	multistate	Ancho anteroposterior de la expansión dorsal ilíaca respecto al mínimo de la diáfisis: (0) menor; (1) algo mayor; (2) 1,5–2 veces; (3) más de 2,5 veces
+225	multistate	Relieve posterior a media longitud del ilion: (0) ausente; (1) tubérculo; (2) cresta rugosa proximodistal
+226	binary	Sección media del ilion: (0) casi circular; (1) oval comprimida transversalmente
+227	multistate	Longitud / ancho anteroposterior mínimo del ilion: (0) <3,0; (1) 4,0–5,2; (2) >5,3
+228	binary	Fosa medial ancha del extremo dorsal del ilion: (0) presente; (1) ausente o tenue
+229	binary	Longitud / ancho mínimo del pubis: (0) ≤1,2; (1) >1,3
+230	binary	Cuerno anterolateral del pubis: (0) ausente o corto, sin rebasar el acetábulo; (1) rebasa lateralmente el acetábulo
+231	multistate	Longitud / ancho del isquion: (0) ≤0,9; (1) 1,0–1,3; (2) 1,4–1,8; (3) >1,85
+232	multistate	Osículos postaxiales en contacto con el húmero: (0) ausentes o redondos y tardíos sin facetas claras; (1) pequeños; (2) grandes, con facetas definidas
+233	multistate	Segundo osículo postaxial sin articulación con el húmero: (0) ausente; (1) en escotadura entre ulna y ulnar; (2) solo con la ulna
+234	multistate	Osículos accesorios preaxiales: (0) ausentes; (1) pequeños; (2) grandes, con facetas definidas
+235	multistate	Longitud de aleta anterior sin húmero / ancho máximo de húmero o epipodios proximales: (0) <3,0; (1) 3,1–3,5; (2) >3,6
+236	binary	Longitud del miembro anterior / longitud del tronco: (0) <0,8; (1) >0,9
+237	binary	Eje distal de la aleta anterior respecto al propodio: (0) alineado; (1) desviado posterodistalmente
+238	binary	Caras dorsal y ventral de la mitad distal de los propodios: (0) planas o convexas con márgenes gruesos; (1) centro convexo separado de márgenes finos por concavidades
+239	binary	Curvatura del eje humeral en vista anterior: (0) recto o casi recto; (1) curva dorsodistal marcada
+240	multistate	Curvatura del eje femoral en vista anterior: (0) recto o casi recto; (1) curva dorsodistal marcada; (2) curva ventrodistal marcada
+241	multistate	Longitud del húmero / longitud del fémur: (0) <0,85; (1) 0,9–1,1; (2) >1,1
+242	multistate	Longitud del radio / longitud de la tibia: (0) <0,89; (1) 0,9–1,1; (2) 1,1–1,3; (3) >1,4
+243	multistate	Encaje entre propodios y epipodios: (0) sin encaje, superficies lisas; (1) encaje profundo; (2) sin encaje, cresta longitudinal sobre las facetas
+244	multistate	Longitud / ancho del húmero: (0) >2,9; (1) 2,3–2,7; (2) 1,7–2,2; (3) entre 1,4 y menos de 1,6; (4) <1,4
+245	multistate	Margen preaxial del húmero distal: (0) recto o convexo; (1) cóncavo, escasa expansión anterior; (2) cóncavo, expansión anterior casi igual a la posterior
+246	binary	Cresta longitudinal aguda del borde anterior humeral: (0) ausente; (1) presente
+247	binary	Extremo distal de los propodios: (0) uniformemente convexo; (1) anguloso para articular con los epipodios
+248	binary	Ángulo dorsal entre facetas epipodiales del húmero: (0) oblicuo; (1) casi 180°
+249	multistate	Inclinación proximal del húmero en vista dorsal: (0) posterior; (1) sin inclinación; (2) anterior, perfil sigmoideo
+250	multistate	Surco flexor ventral del húmero: (0) prominente; (1) corto y somero; (2) ausente
+251	multistate	Longitud / ancho del fémur: (0) >2,8; (1) 2,1–2,7; (2) 1,55–2,0; (3) <1,5
+252	binary	Tuberosidad humeral: (0) estrecha y dorsal; (1) ancha y posterodorsal
+253	binary	Trocánter femoral: (0) ligera proyección dorsal; (1) más proyectado dorsalmente y en diagonal
+254	multistate	Longitud / ancho máximo del radio: (0) >2,7; (1) 1,1–1,5; (2) 0,8–1,0; (3) ≤0,75
+255	multistate	Longitud / ancho máximo de la tibia: (0) >2,5; (1) 1,1–1,8; (2) 0,8–1,0; (3) ≤0,75
+256	binary	Borde preaxial del radio: (0) cóncavo; (1) recto o convexo
+257	binary	Reborde anterior prominente del radio proximal: (0) ausente; (1) presente
+258	binary	Borde postaxial de la ulna: (0) cóncavo; (1) convexo
+259	binary	Borde preaxial de la tibia: (0) cóncavo; (1) convexo o recto
+260	binary	Expansión distal de la ulna respecto a la diáfisis: (0) ausente o mínima; (1) presente
+261	multistate	Longitud del foramen epipodial respecto al epipodio: (0) algo menor; (1) menos de la mitad; (2) foramen ausente
+262	multistate	Longitud máxima del radio / longitud máxima de la ulna: (0) 1,0–1,3; (1) 1,4–1,7; (2) ≥2,0
+263	multistate	Faceta posterodistal del radio para el intermedio: (0) ausente; (1) desarrollada, al menos media longitud de la faceta ulnar; (2) reducida
+264	multistate	Faceta posterodistal de la tibia para el intermedio: (0) ausente; (1) bien desarrollada; (2) reducida
+265	multistate	Anchura de los epipodios posteriores: (0) tibia más ancha; (1) diferencia inferior o igual al 10 %; (2) fíbula más ancha
+266	binary	Carpianos y tarsianos distales I y II respecto a la fila proximal: (0) desplazados, con contactos múltiples; (1) alineados
+267	binary	Encaje de falanges distales: (0) ausente, dedos separados; (1) presente, dedos paralelos
+268	multistate	Posición del quinto metapodio: (0) fila metapodial; (1) mitad proximal en la fila mesopodial distal; (2) en la mano, entero en la fila mesopodial
+269	binary	Caras proximales de los metapodios: (0) todos con contacto recto; (1) al menos una cara bifacetada
+270	binary	Proporciones de las falanges: (0) delgadas, dos a tres veces más largas que anchas; (1) cortas y robustas
+271	binary	Contacto pterigoides-cuadrado: (0) proceso alargado; (1) placa ancha
+272	binary	Dientes procumbentes en maxilar, premaxilar y mandíbula: (0) ausentes; (1) presentes
+273	binary	Extremo anterior del vómer: (0) convexo; (1) una concavidad media o dos laterales
+274	binary	Porcentaje de ancho mandibular respecto a longitud: (0) <60 %; (1) >60 %
+275	binary	Fosa subdiapofisaria: (0) ausente; (1) presente
+276	binary	Quilla ventral media del complejo clavícula-interclavícula: (0) ausente; (1) presente
+277	binary	Escotadura media posterior marcada del complejo clavícula-interclavícula: (0) presente; (1) ausente
+278	binary	Proceso posterior del complejo clavícula-interclavícula: (0) ausente; (1) presente
+279	multistate	Forma del complejo clavícula-interclavícula: (0) triangular; (1) -; (2) -
+280	binary	Sector dorsal del ilion respecto al ventral, longitud: (0) mayor; (1) igual
+281	binary	Sector dorsal del ilion respecto al ventral, robustez: (0) más grácil; (1) igual
+282	binary	Depresión profunda anterior a la cicatriz muscular en la cara ventral del húmero: (0) ausente; (1) presente
+283	binary	Expansión ulnar del húmero: (0) nula o pequeña; (1) desarrollada
+284	binary	Contorno lateral de placas pterigoideas: (0) recto; (1) redondeado
+285	multistate	Proyección frontal en el rostro: (0) no supera la narina externa; (1) la rebasa apenas; (2) la sobrepasa en más de un ancho de la narina
+286	binary	Proyección anterior del ectopterigoides: (0) ausente; (1) presente, suturada lateralmente al palatino
+287	binary	Contorno de la cavidad articular del atlas: (0) circular o elíptico; (1) acorazonado, más ancho dorsalmente
+288	multistate	Número de vértebras sacras: (0) dos o tres; (1) cuatro o más; (3) -
+289	binary	Caras articulares de centros dorsales: (0) circulares o elípticas; (1) bilobuladas en al menos una vértebra
+290	binary	Borde anterior del coracoides entre la rama glenoidea y el proceso anterior: (0) cóncavo, semicircular o elíptico; (1) asimétrico

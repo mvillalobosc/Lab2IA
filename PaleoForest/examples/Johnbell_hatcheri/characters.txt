@@ -1,0 +1,45 @@
+# Hitz, Flynn y Wyss (2006), American Museum Novitates 3520, apéndice 1, pp. 31–32. https://archive.org/details/american-museum-novitates-3520-001-032/page/31/
+# Síntesis en español. La notación en mayúsculas corresponde a piezas superiores y en minúsculas a piezas inferiores.
+1	binary	Primer incisivo superior I1: (0) mayor que las demás piezas anteriores; (1) desproporcionadamente grande
+2	binary	Forma de I2 a C: (0) I2 comprimido lateralmente, I3 y C ovoides o cónicos; (1) todas las piezas comprimidas lateralmente
+3	binary	Tamaño del canino superior C: (0) grande; (1) reducido
+4	binary	Tamaño relativo de I2 e I3: (0) similares; (1) reducidos, I3 menor que I2
+5	binary	Superficie externa de I2 a C: (0) convexa o con leve abultamiento anterior; (1) cresta vertical anteroexterna nítida
+6	binary	Cresta vertical anteroexterna de P1: (0) ausente; (1) presente
+7	binary	Inflexión entre parastilo y paracono en P2–P4: (0) somera; (1) profunda
+8	binary	Fosetas y surco interno de P3–P4: (0) persistencia moderada o alta de las tres fosetas; (1) foseta lingual abierta en surco, las otras se borran pronto
+9	binary	Columna del metacono en el ectolofo de P2–P4: (0) moderada a robusta; (1) muy baja o casi plana
+10	binary	Proporciones de P3–P4: (0) más anchos que largos o con expansión anteroexterna leve; (1) rectangulares, más largos que anchos
+11	binary	Cíngulos en P2–P4: (0) anterior bajo y posterior a media altura de la corona; (1) anterior ausente, posterior alto y de fusión temprana
+12	binary	Inflexión entre paracono y parastilo en M1–M3: (0) visible pero somera; (1) reducida o ausente
+13	multistate	Surco lingual y fosetas de M1–M2: (0) tres fosetas, anteroexterna, posteroexterna y lingual; (1) surco lingual de persistencia media, fosetas variables; (2) surco persistente, fosetas ausentes o efímeras
+14	binary	Hipocono de M3: (0) ausente o diminuto; (1) desarrollado
+15	binary	Metacono en el ectolofo de M1–M3: (0) diferenciado; (1) muy bajo o plano
+16	binary	Cíngulo anterior en M1–M3: (0) presente en posición baja; (1) ausente
+17	binary	Proporciones de M1–M3: (0) ancho igual o mayor que el largo; (1) rectangulares, más largos que anchos
+18	multistate	Corona de premolares posteriores y molares: (0) braquidonta; (1) hipsodonta; (2) hipselodonta
+19	binary	Tamaño de i3: (0) mayor que i2; (1) reducido
+20	binary	Forma de incisivos inferiores: (0) dos surcos linguales tenues; (1) i1 e i2 bífidos en ambas caras, labial y lingual
+21	multistate	Canino inferior c respecto de los incisivos: (0) mayor que i1–i3; (1) similar a i1–i3; (2) menor que i1 e i2 o ausente
+22	binary	Diastema entre c y p1: (0) ausente; (1) presente
+23	multistate	Talónido de p2–p4 respecto del trigónido: (0) ausente en p2, diminuto en p3 y menor en p4; (1) pequeño pero definido en p2 y p3, menor o similar en p4; (2) reducido en los tres premolares; (3) similar o mayor en p2 y mayor en p3 y p4
+24	binary	Corona de p3 y p4: (0) surco labial estrecho y lingual orientado hacia atrás; (1) dos lóbulos, surcos labial y lingual opuestos y nítidos
+25	binary	Talónido de m1–m3 respecto del trigónido: (0) en m1 similar o menor, en m2 similar o mayor, en m3 mayor; (1) mayor en los tres molares
+26	binary	Corona de m1–m3: (0) sin dos lóbulos, con surco lingual ancho dirigido hacia atrás; (1) bilobulada, con surcos opuestos y persistentes
+27	binary	Molarización de p3 y p4: (0) p4 casi molariforme, p3 mucho menor que los molares; (1) p4 molariforme, p3 agrandado pero menor que los molares
+28	binary	Borde anterior del trigónido en m1–m3: (0) ancho; (1) corto, lóbulo triangular
+29	binary	Tercer lóbulo de m3: (0) pequeño; (1) grande, con surco labial nítido
+30	binary	Participación del yugal en la órbita: (0) entra en el margen orbitario; (1) el maxilar lo excluye
+31	binary	Sutura nasofrontal respecto del borde anterior de la órbita: (0) alineada o posterior; (1) muy anterior
+32	multistate	Contorno de la sutura nasofrontal: (0) redondeado, nasal proyectado en el frontal; (1) transversal casi recto; (2) nasal dirigido hacia atrás desde la línea media; (3) como el anterior, con pequeñas proyecciones posteriores dentadas
+33	multistate	Apófisis descendente del cigoma: (0) ausente; (1) pequeña; (2) grande
+34	binary	Apófisis dorsoposterior del maxilar: (0) participa en el borde de la órbita; (1) una prolongación anterior del frontal la excluye
+35	binary	Longitud del rostro respecto del cráneo: (0) menor al 35 %; (1) 35 % o más
+36	multistate	Ángulo entre cigoma y cara en su unión: (0) hasta 45°; (1) mayor que 45° y menor que 90°; (2) 90°
+37	binary	Hocico y arcada dentaria: (0) ancho ventral y posteriormente, arcada triangular; (1) estrecho, filas yugales convexas hacia los labios
+38	binary	Apófisis dorsoposterior en la cara externa del premaxilar: (0) presente; (1) ausente
+39	binary	Extensión de la escotadura palatina: (0) hasta la zona media o anterior de M3; (1) hasta la zona posterior de M3
+40	binary	Porción posterior de la bula: (0) adyacente a la apófisis paraoccipital; (1) se superpone a la apófisis paraoccipital
+41	binary	Fosa glenoidea: (0) somera y ancha transversalmente; (1) profunda y estrecha
+42	multistate	Apófisis y foramen posglenoideos: (0) apófisis ancha, foramen sin comprimir y fosa extendida hacia la bula o el meato; (1) apófisis aguda y angosta que separa fosa y meato; (2) ambos muy comprimidos
+43	binary	Tamaño según diámetros anteroposterior y transversal de M1: (0) ambos de 4 mm o más; (1) ambos menores que 4 mm

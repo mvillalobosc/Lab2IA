@@ -1,0 +1,176 @@
+{
+  "species": "Hadrokirus martini",
+  "nTrees": 100,
+  "nTaxa": 31,
+  "nAges": 0,
+  "matrixCredit": "Dewaele, Amson, Lambert & Louwye (2017), PeerJ 5:e3316, Supplemental Information 1",
+  "doi": "10.7717/peerj.3316",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Enaliarctos_mealsi",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 20,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 31,
+  "nChar": 85,
+  "ordered": [
+    31,
+    32,
+    80
+  ],
+  "unique": 100,
+  "truncated": true,
+  "best": 254,
+  "scores": [
+    254
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 257,
+      "final": 257,
+      "best": 257,
+      "archive": 1
+    },
+    {
+      "rep": 1,
+      "wagner": 268,
+      "final": 254,
+      "best": 254,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 263,
+      "final": 254,
+      "best": 254,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 265,
+      "final": 255,
+      "best": 254,
+      "archive": 3
+    },
+    {
+      "rep": 4,
+      "wagner": 276,
+      "final": 268,
+      "best": 254,
+      "archive": 3
+    },
+    {
+      "rep": 5,
+      "wagner": 271,
+      "final": 254,
+      "best": 254,
+      "archive": 4
+    },
+    {
+      "rep": 6,
+      "wagner": 267,
+      "final": 254,
+      "best": 254,
+      "archive": 5
+    },
+    {
+      "rep": 7,
+      "wagner": 261,
+      "final": 255,
+      "best": 254,
+      "archive": 5
+    },
+    {
+      "rep": 8,
+      "wagner": 268,
+      "final": 254,
+      "best": 254,
+      "archive": 6
+    },
+    {
+      "rep": 9,
+      "wagner": 265,
+      "final": 256,
+      "best": 254,
+      "archive": 6
+    },
+    {
+      "rep": 10,
+      "wagner": 259,
+      "final": 254,
+      "best": 254,
+      "archive": 7
+    },
+    {
+      "rep": 11,
+      "wagner": 257,
+      "final": 254,
+      "best": 254,
+      "archive": 8
+    },
+    {
+      "rep": 12,
+      "wagner": 260,
+      "final": 254,
+      "best": 254,
+      "archive": 9
+    },
+    {
+      "rep": 13,
+      "wagner": 262,
+      "final": 255,
+      "best": 254,
+      "archive": 9
+    },
+    {
+      "rep": 14,
+      "wagner": 266,
+      "final": 255,
+      "best": 254,
+      "archive": 9
+    },
+    {
+      "rep": 15,
+      "wagner": 268,
+      "final": 254,
+      "best": 254,
+      "archive": 10
+    },
+    {
+      "rep": 16,
+      "wagner": 265,
+      "final": 255,
+      "best": 254,
+      "archive": 10
+    },
+    {
+      "rep": 17,
+      "wagner": 268,
+      "final": 254,
+      "best": 254,
+      "archive": 11
+    },
+    {
+      "rep": 18,
+      "wagner": 259,
+      "final": 254,
+      "best": 254,
+      "archive": 12
+    },
+    {
+      "rep": 19,
+      "wagner": 266,
+      "final": 254,
+      "best": 254,
+      "archive": 13
+    }
+  ]
+}

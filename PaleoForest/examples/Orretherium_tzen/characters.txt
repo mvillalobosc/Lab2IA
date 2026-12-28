@@ -1,0 +1,327 @@
+# Martinelli et al. (2021), Scientific Reports 11, 7594. Supplementary Data 1, section 5.
+# https://doi.org/10.1038/s41598-021-87245-4 · https://pmc.ncbi.nlm.nih.gov/articles/PMC8027844/
+# © The Authors 2021, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+# Adapted from Rougier et al. (2012) for 1–317 and Harper et al. (2019) for 318–321.
+# One-based indices. Labels and punctuation normalized. Character 239 split at the original state 1 marker.
+# Ordered status from the included TNT ccode (47 characters, excluding 100 despite its inclusion in the prose list).
+1	binary	Symphysis Height: (0) robust, verticalized; (1) slender, oblique, or approaching horizontal
+2	ordered	Position of Posteriormost Mental Foramen: (0) below the canine and anterior premolariform region; (1) below the penultimate premolar; (2) below the ultimate premolar; (3) between the ultimate premolar and the first molar
+3	binary	Postdentary Trough. Behind tooth row: (0) present; (1) absent
+4	binary	Mandibular Alveolar Border: (0) subequal in height to the lingual edge; (1) labial border much lower than lingual
+5	ordered	Degree of Development of Meckelian Groove in Adults: (0) well developed; (1) weakly developed; (2) vestigial or absent
+6	binary	Curvature of Meckelian Groove in Adults. Under the tooth row: (0) parallel to the ventral border of mandible; (1) convergent to the ventral border of mandible
+7	binary	Groove for Replacement Dental Lamina: (0) present; (1) absent
+8	binary	Angular Process Presence: (0) absent; (1) present
+9	multistate	Angular Process Direction: (0) small knobby process, not projected; (1) straight process, posteriorly directed; (2) transversely flaring; (3) inflected; (4) downturned
+10	binary	Antero-Posterior Position of Angular Process Relative to Dentary Condyle: (0) anterior position, the angular process is below the main body of the coronoid process; (1) posterior position, the angular process is placed at the level of the posterior end of the coronoid process
+11	binary	Vertical Position of Angular Process: (0) low, at or near the level of the ventral border of the mandibular horizontal ramus; (1) high, at or near the level of the molar alveolar line
+12	binary	Coronoid, or Its Attachment Scar, in Adults: (0) present; (1) absent
+13	binary	Medial Fossa on Dentary Angular Process: (0) present; (1) absent
+14	binary	Pterygoid Fossa: (0) absent; (1) present
+15	binary	Medial Pterygoid Ridge or Shelf Direction: (0) directed to angular process; (1) reaching the dentary condyle via a low crest
+16	binary	Pterygoid Shelf: (0) absent; (1) present
+17	multistate	Ventral Border of Masseteric Fossa: (0) absent; (1) present as a low and broad crest; (2) present as a well-defined and thin crest
+18	binary	Position of Mandibular Foramen: (0) below or near to the base of the anterior border of the coronoid process; (1) posterior to the anterior edge of the coronoid process
+19	binary	Masseteric Foramen: (0) absent; (1) present
+20	binary	Crest of Masseteric Fossa Along Anterior Border of Coronoid Process: (0) absent or weakly developed; (1) present as a distinct anterior border
+21	binary	Mylohyoid Process at Level of Anterior Border of Coronoid Process: (0) absent; (1) present
+22	multistate	Orientation of Dentary Peduncle and Condyle: (0) dentary peduncle is posteriorly directed, forms an angle of 40° or less to the alveolar margin; (1) vertically directed dentary peduncle, above 40°; (2) dentary condyle is continuous with the semicircular posterior margin of the dentary
+23	binary	Lower Mandibular Margin/Condylar Peduncle: (0) not continuous, interrupted by an angular process or a sharp angle; (1) continuous as a single line in lateral view
+24	multistate	Shape and Relative Size of Dentary Articulation: (0) small and dorsoventrally compressed; (1) condyle is massive and bulbous, transversely broad in its dorsal aspect; (2) condyle mediolaterally narrow and vertically deep, forming a broad arc in lateral outline, either ovoid or triangular in posterior view
+25	multistate	Ventral Border of Dentary Peduncle: (0) posteriorly tapering without a condyle; (1) columnar or ridge-like; (2) ventrally flaring; (3) robust and short
+26	binary	Position of Dentary Condyle Relative to Vertical Level of Postcanine Alveoli: (0) below or about the same level as the postcanine alveoli; (1) above the level of the postcanine alveoli
+27	ordered	Tilting of Coronoid Process of Dentary. Measured as the angle between the imaginary line of the anterior border of the coronoid process and the horizontal alveolar line of all molars: (0) coronoid process is strongly reclined forming an obtuse angle; (1) coronoid process less reclined, 135–145°; (2) coronoid process less than vertical, 115–125°; (3) coronoid process is near vertical and the angle is small, 95–105°
+28	binary	Retromolar Space. At least half the length of the last molar: (0) absent; (1) present
+29	binary	Alignment of Ultimate Molar to Anterior Margin of Dentary Coronoid Process: (0) ultimate functional molar is medial to the coronoid process; (1) ultimate functional molar is in alignment with the anterior margin of coronoid process
+30	multistate	Shape of Ventral Edge of Jaw in Area of Angular Process: (0) straight; (1) convex; (2) concave
+31	binary	Incisor Replacement: (0) alternating and multiple replacement; (1) diphyodont replacement or none
+32	binary	Number of Lower Incisors: (0) three or more; (1) two or fewer
+33	binary	Maxillary Incisor: (0) present; (1) absent
+34	binary	Staggered Incisor: (0) absent; (1) present
+35	binary	Canine Replacement: (0) multiple replacements; (1) diphyodont
+36	multistate	Canines: (0) present and large; (1) present and small; (2) absent
+37	binary	Upper Canine Height: (0) long, at least twice the height of tallest postcanine; (1) short, less than twice the height of the tallest postcanine
+38	binary	Long Upper Canine Height: (0) relatively short, less than three times the height of the tallest postcanine crown; (1) tall, more than three times the height of tallest postcanine crown
+39	binary	Replacement of Premolariforms: (0) multiple replacement; (1) one replacement or none
+40	ordered	Total Number of Premolars. Lower premolar preferred; uppers used if no lowers are available: (0) two or fewer; (1) three premolars; (2) four premolars; (3) five or more
+41	binary	Diastema Separating P1 From P2. Distance equal or larger than half of the P1: (0) absent; (1) present
+42	ordered	Penultimate Lower Premolar Size: (0) small and subequal to other premolars; (1) larger than any other premolar, longer and/or taller; (2) hypertrophied, dominant tooth in the series
+43	binary	Penultimate Lower Premolar—Paraconid (Cusp b): (0) much smaller than metaconid (cusp c) of the same tooth, or absent; (1) well developed as an important cusp of trigonid
+44	binary	Last Lower Premolar—Symmetry of Main Cusp a (Protoconid): (0) asymmetrical, anterior edge of cusp a is more convex in outline than the posterior edge; (1) symmetrical, anterior and posterior cutting edges are equal or subequal in length
+45	binary	Last Lower Premolar—Anterior Cusp b (Paraconid): (0) present, at least subequal to cusp c, or posterior cingular cusp of the same tooth; (1) small, much smaller than cusp c or posterior cingular cusp of the same tooth, or vestigial to absent
+46	binary	Last Lower Premolar—Arrangement of Principal Cusp a, Cusp b (if Present), and Cusp c: (0) aligned straight or at a slight angle; (1) distinctive triangulation
+47	multistate	Last Lower Premolar—Distinct Distal Cingulid Cusp d: (0) absent; (1) posterior cingular cusp present; (2) present as part of a continuous distal cingulid
+48	binary	Last Lower Premolar Outline: (0) laterally compressed, crown outline longer than wide; (1) transversely wide, crown outline subequal or wider than long
+49	ordered	Last Lower Premolar Size: (0) small and subequal to other premolars; (1) large tooth, taller than or subequal to first molar; (2) hypertrophied, much larger than any molar
+50	binary	Labial Cingulid of Last Lower Premolar: (0) absent or vestigial; (1) present along more than half of the crown length
+51	binary	Lower Premolars Lingual Cingulid: (0) absent or vestigial; (1) present
+52	multistate	Relative Height of Primary Cusp a to c of Last Lower Premolar. Measured as the height ratio of a and c from the bottom of the valley between the two adjacent cusps: (0) posterior cusp c is absent or very small; (1) posterior cusp c is distinctive but less than 30% of primary cusp a; (2) posterior cusp c and primary cusp a are equal or subequal in height (c is 40–100% of a)
+53	binary	Last Upper Premolar—Functional Protocone: (0) absent; (1) present
+54	binary	Last Upper Premolar—Parastylar Hook: (0) present; (1) absent or very small
+55	ordered	Number of Molars or Molariform Postcanines. Lowers preferred, uppers used if no lowers are known: (0) two molars; (1) three molars; (2) four to five molars; (3) six or more
+56	ordered	Alignment of Main Cusps of Posterior Lower Molars. m3 or more posterior teeth considered if present: (0) simple longitudinal row; (1) obtuse angle (>95); (2) acute angle (<90)
+57	ordered	Alignment of Main Cusps of Anterior Lower Molar (m1): (0) single longitudinal row; (1) acute angle; (2) obtuse angle
+58	binary	Development of Postprotocrista on Upper Molars for Double Rank Postvallum Shear. For molars with reversed triangulation of molarcusps: (0) postprotocrista is short and does not extend labially beyond metacone; (1) postprotocrista is long and extends labially beyond metacone
+59	binary	Precise Opposition of Upper and Lower Molars. Either one-to-one, or occluding at the opposing embrasure or talonid: (0) absence of precise opposition of upper and lower molars; (1) present (either one-to-one or occluding at the opposing embrasure or talonid)
+60	multistate	Relationships Between Cusps of Opposing Upper and Lower Molars: (0) absent; (1) present, lower primary cusp a occludes in the groove between upper cusp a and b; (2) present, lower main cusp a occludes in front of upper cusp b and into the embrasure between the opposing and preceding upper teeth; (3) present, part of the talonid occluding with the lingual face (or any part) of the upper molar; (4) lower multicuspate rows alternately occlude between the upper multicuspate rows
+61	binary	Relative Height of Primary Cusp a (Protoconid) to Cusp c (Metaconid) of Anterior Lower Molars. Measured as the height ratio of a and c from the bottom of the valley between the two adjacent cusp, on m1: (0) posterior cusp c is less than 40% of the primary cusp a (protoconid); (1) posterior cusp c is more than 40% of cusp a
+62	multistate	Relative Size/Height of Cusp b (Paraconid) to Cusp c (Metaconid). Based on m2 when possible: (0) c taller than b; (1) b and c subequal in height; (2) b taller than c
+63	multistate	Relative Elevation of Bases of Paraconid (Cusp b) and Metaconid (Cusp c): (0) almost or at the same level; (1) base of the paraconid higher than base of the metaconid; (2) base of metaconid higher than base of the paraconid
+64	binary	Cristid Obliqua: (0) absent; (1) present
+65	ordered	Cristid Obliqua Orientation: (0) oriented to or lingual to the metaconid-protoconid notch; (1) hypertrophied and directed to posterior part of the metaconid; (2) short and pointed anteriorly between the metaconid-protoconid notch and the protoconid
+66	multistate	Lower Molar—Pre-Entocristid on Talonid Heel: (0) talonid lacks medial and longitudinal crest; (1) pre-entoconid cristid of talonid in alignment with the metaconid or with the postmetacristid if the latter is present; (2) pre-entocristid crest is offset from the metaconid and it is lingual to the base of the metaconid
+67	binary	Labial Curvature of Primary Cusp a of Lower Molars (at Base Level) Relative to Curvature of Cusps b and c: (0) cusps a, b, and c have the same degree of bulging; (1) cusp a is far more bulging than cusps b and c
+68	binary	Labial Curvature of Main Cusps a, b, and c at Level of Cusp Valley of Penultimate and Ultimate Upper Molars: (0) cusp a, b, and c have about the same degree of curvature; (1) cusp a is slightly concave (or far less convex than either cusp b or c)
+69	binary	Labiolingual Compression of Primary Functional Cusps of Lower Molars. At the level of the cusp base but above the cingulid: (0) absent; (1) present
+70	multistate	Posterior Lingual Cingulid of Lower Molars: (0) absent or weak; (1) distinctive; (2) strongly developed, crenulated with distinctive cuspules
+71	binary	Cingular Cuspule e on Lower Molars: (0) present; (1) absent
+72	binary	Cingular Cuspule f on Lower Molars: (0) absent; (1) present
+73	multistate	Mesial Transverse Cingulid: (0) absent; (1) present as a continuous shelf below the trigonid without occlusal function; (2) present, a continuous shelf below, having occlusal contact with the upper molar
+74	multistate	Cingulid Shelf Wrapping Around Anterointernal Corner of Lower Molar to Extend to Lingual Side of Trigonid Below Paraconid: (0) absent; (1) present, weakly developed restricted to the mesial aspect of the paraconid base; (2) present, strongly developed, running along most of the lingual base of the paraconid
+75	multistate	Postcingulid: (0) absent; (1) present, oblique, and connected to hypoconulid; (2) present, continue and horizontal above the gum level; (3) present as a distolabial cingulum, above the gum level
+76	multistate	Interlocking Mechanism Between Two Adjacent Lower Molars: (0) absent; (1) present, posterior cingular cuspule d of the preceding molar fits in between cingular cuspules e and f of the succeeding molar or flat surfaces of mesial cingula or cusp b; (2) present, posterior cingular cuspule d fits between cingular cuspule e and cusp b of the succeeding molar; (3) present, posterior cingular cuspule d of the preceding molar fits into and embayment or vertical groove of the anterior aspect of cusp b the succeeding molar
+77	multistate	Size Ratio of Posterior Molars. Lower molar preferred when available: (0) last three postcanines forming a series of posteriorly decreasing size; (1) penultimate molar is the largest of molars; (2) ultimate molar is the largest of molars
+78	ordered	Orientation of Paracristid Relative to Longitudinal Axis of Molars: (0) longitudinal orientation; (1) oblique; (2) nearly transverse
+79	binary	Paraconid Presence on Lower Molars: (0) present; (1) absent
+80	binary	Mesiolingual Surface of Paraconid on Lower Molars: (0) rounded; (1) forming a keel
+81	binary	Procumbent Paraconid on Lower Molars: (0) absent; (1) present, projected as a conical cusp beyond crown base
+82	ordered	Proximity Between Paraconid and Metaconid: (0) bases widely separated; (1) bases approaching each other becoming confluent; (2) single cusp (amphyconid)
+83	ordered	Molar Trigonid/Talonid Width Ratio: (0) narrow or absent (talonid <40% of trigonid); (1) wide (talonid is 40–70% of the trigonid); (2) talonid is equal or wider than trigonid (above 70% of the width of the trigonid)
+84	multistate	Lower Molar Hypoflexid: (0) absent or shallow; (1) deep (but less than 50% of the talonid width); (2) very deep (>60% of the talonid width)
+85	binary	Talonid Basin: (0) absent; (1) present
+86	multistate	Morphology of Rear Portion of Molariform: (0) single cusp (d), cingulum or absent; (1) present as an incipient heel; (2) present as a heel (with at least one functional cusp); (3) present as a transverse V-shaped basin with two major cusps; (4) rimmed with three major cusps
+87	binary	Hypoconulid (=Cusp d): (0) hypoconulid at the cingulid level; (1) hypoconulid elevated above the cingulid level
+88	binary	Hypoconid: (0) absent; (1) present
+89	binary	Hypoconulid Orientation: (0) cusp tip erect or procumbent; (1) cusp tip recumbent (reclined posteriorly)
+90	multistate	Entoconid: (0) absent; (1) present but far from hypoconulid, at least equal to one cusp length; (2) present and twinned with hypoconulid
+91	binary	Height of Entoconid Compared With Other Talonid Cusps: (0) lower than the hypoconulid (or even vestigial); (1) subequal height to the hypoconulid
+92	binary	Alignment of Paraconid, Metaconid, and Entoconid: (0) cusps not aligned; (1) cusps aligned
+93	ordered	Aspect Radio in Occlusal View (Length vs. Width) of Functional Talonid Basin at Cingulid Level: (0) longer than wide; (1) length equals width; (2) wider than long
+94	multistate	Elevation of Talonid: (0) hypoconulid/protoconid height ratio less than 20% (hypoconulid = cusp d); (1) hypoconulid/protoconid height ratio between 25% and 35%; (2) hypoconulid/protoconid height ratio between 40% and 50%; (3) hypoconulid/protoconid height ratio: 50% or higher
+95	multistate	Width of Upper Molar Stylar Shelf: (0) present and broad; (1) present and narrow; (2) absent
+96	multistate	Labial Cingulum of Upper Molars: (0) absent or weak; (1) distinctive cingulum, straight; (2) distinctive cingulum with strong ectoflexus (but without hypertrophied stylar cusps); (3) wide cingulum with distinctive ectoflexus, plus individualized and hypertrophied stylar cusps; (4) cingulum with distinctive and even-sized multiple cuspules
+97	binary	Upper Molars With Functional Lingual Protocone That Grinds Against Basin on Lowers: (0) absent; (1) present
+98	binary	Trigon Basin. Protocone must be present: (0) absent; (1) present, the labial slope of the protocone determines a basin against the lingual slope of the paracone/metacone
+99	binary	Transverse Width of Protocone on Upper Molars. Protocone must be present: (0) narrow (distance from the protocone apex to paracone apex; <0.60 of total tooth width); (1) strongly transverse (distance from the protocone apex >0.60 of total width)
+100	multistate	Anteroposterior Development of Lingual Region on Upper Molars. Protocone must be present: (0) narrow (anteroposterior distance medial to the paracone; and metacone <0.30 of total tooth length); (1) moderate development (distance between position of conules = 0.31–0.50 of total tooth length); (2) long (distance between conules >0.51 of total tooth length)
+101	ordered	Conules on Upper Molars: (0) absent; (1) present but weak and without cristae; (2) conules distinctive, with cristae
+102	binary	Relative Height and Size of Paracone (Cusp b) and Metacone of Upper Molars: (0) paracone higher and larger than metacone; (1) metacone is higher and larger than paracone
+103	binary	Centrocrista Between Paracone and Metacone of Upper Molars. Consider only for tribosphenic forms: (0) straight; (1) V-shaped, with labially directed postparacista and premetacrista
+104	binary	Upper Molars Cuspule e: (0) present; (1) absent
+105	binary	Upper Molar Interlock: (0) absent; (1) tongue-in-groove interlock
+106	binary	Central Crest (Medianergrat) in Triangular Upper Molariforms: (0) absent; (1) present
+107	multistate	Outline of m1: (0) oval-shaped; (1) laterally compressed; (2) oblong with slight labial bulge; (3) oblong with strong labial bulge; (4) triangular or tear-drop shaped; (5) rectangular or slightly rhomboidal
+108	multistate	Crown Length/Width Ratio Among Lower Molariforms: (0) crown longer than wide; (1) crown length/width subequal; (2) crown wider than long
+109	binary	Shape of Lingual Margin in Lower Molars: (0) notched; (1) flat
+110	multistate	Aspect Ratio of M1: (0) laterally compressed; (1) oval-shaped or spindle-shaped; (2) triangular outline; (3) dumbbell-shaped; (4) rectangular or nearly so
+111	binary	Crown Height Difference Between Buccal and Lingual Sides in Lower Molariforms: (0) buccal and lingual sides of similar height; (1) buccal side much taller than lingual side
+112	multistate	Functional Development of Occlusal Facets on Individual Molar Cusps: (0) absent for lifetime; (1) absent at eruption but development later by extensive wearing of the crown; (2) wear facet develops on a morphology approximately present upon eruption
+113	binary	Topographic Relationships of Wear Facets to Main Cusps: (0) lower cusps a and c support two different wear facet (1 and 4) that contact the upper main cusp a; (1) lower cusps a and c support a single wear facet (4) that contacts the upper primary cusp b
+114	ordered	Development and Orientation of Prevallum/Postvallid Shearing: (0) absent; (1) present and obtuse; (2) present, hypertrophied, and transverse
+115	ordered	Upper Molar—Development of Facet 1 and Preprotocrista (or Paracrista) on Upper Molars: (0) facet 1 (prevallum crest) is short, and does not extend to the stylocone area; (1) wear facet 1 extends beyond into the hook-like area near the stylocone; (2) long preprotocrista (below the paracone-stylocone crest) is added to the prevallum shear and extends labially beyond paracone
+116	multistate	Differentiation of Wear Facet 3 and Wear Facet 4: (0) absent; (1) present; (2) facet hypertrophied on the flanks of the strongly V-shaped talonid
+117	binary	Orientation of Wear Facet 4: (0) present and oblique to long axis of the tooth; (1) present and forming a more transverse angle to long axis of the toot
+118	binary	Wear Pattern on Talonid: (0) absent; (1) present
+119	multistate	Direction of Jaw Movement During Occlusion: (0) dorsomedial movement; (1) dorsomedial movement with a significant medial component; (2) dorsoposterior movement
+120	ordered	Metacristid (Protocristid) Orientation on Posterior Molariforms: (0) parallel to lower jaw axis; (1) oblique; (2) transverse
+121	binary	Bifid Metaconid: (0) absent; (1) present
+122	binary	Bifid Metastyle: (0) absent; (1) present
+123	binary	Distal Metacristid: (0) present; (1) absent
+124	binary	Superficial Features on Occluding Surface of Wear Facets 5 and 6 in Talonid for Basined Talonid: (0) smooth surface on the talonid (or on cusp d); (1) multiple ridges within talonid basin
+125	binary	Position of Stylocone in Posterior Molariforms: (0) along buccal edge; (1) separated
+126	ordered	Stylocone Relationship in Triangular Teeth: (0) stylocone connected to paracrista or mesial to its end; (1) stylocone distal to labial ending of paracrista; (2) stylocone detached of preparacrista occupying central position on crown
+127	multistate	Stylocone Size in Triangular Teeth: (0) absent; (1) small stylar cusp; (2) prominent cusp subequal or larger than paracone
+128	binary	Parastylar Hook in Upper Molars: (0) absent or poorly developed; (1) present
+129	multistate	Paracone Orientation: (0) erect; (1) recumbent; (2) procumbent
+130	binary	Metacone: (0) present; (1) absent
+131	binary	Paracone-Metacone Labiolingually Aligned. Consider only in subtriangular upper teeth: (0) absent, the metacone is labial to paracone; (1) present, the metacone is aproximately aligned mesiodistally with the paracone
+132	binary	Accessory Cusps on Bucal Side of Upper Molars: (0) absent; (1) present
+133	multistate	Deep Ectoflexus on Upper Molars: (0) present only on penultimate/ultimate molar; (1) on penultimate and preceding molar; (2) strongly reduced to absent
+134	ordered	Lower Molariform Roots: (0) incipient or incomplete separation; (1) root divided
+135	multistate	Number of Lower Molariform Roots: (0) one; (1) two; (2) three or more
+136	multistate	Size of Lower Molar Roots: (0) subequal; (1) posterior molar root much smaller; (2) single root (posterior root absent); (3) anterior root smaller
+137	binary	Lower Molar Root Cross Section. m2 considered when available: (0) circular/subcircular; (1) anteroposteriorly compressed
+138	binary	Replacement of at Least Some Functional Molariforms: (0) present; (1) absent
+139	binary	Procumbent and Enlargement of Anteriormost Lower Incisor: (0) absent; (1) present, both procumbent and enlarged more than 50% the second
+140	multistate	Trigon Major Axis Orientation. As indicated by the distal wall of the trigonid: (0) labially; (1) mesially; (2) sharply distal
+141	binary	Lingual Cingulum/Trigon on Paracone. Trigon and/or protocone are considered elaborations of the cingulum: (0) absent; (1) present
+142	binary	Precingulum upper molar: (0) narrow and closely attached to crown, to absent; (1) developed forming a lingual cusp
+143	binary	Postcingulum: (0) narrow and closely oppresed to crown, to absent; (1) developed forming a lingual cusp
+144	ordered	Cingula Pre- and Postcingula/Cingulid Height: (0) absent or little differentiated; (1) close to crown base; (2) elevated reaching occlusal surface
+145	binary	Prehypoconulid Crest. A crest connecting the metaconid with the hypoconulid along the lingual edge of the tooth: (0) absent; (1) present
+146	ordered	Number of Upper Molariform Roots: (0) one; (1) two; (2) three; (3) more than three
+147	binary	Position of Lingual Upper Root: (0) under paracone; (1) under protocone or trigon
+148	binary	Supernumerary Roots on Penultimate Upper Premolar: (0) absent; (1) present
+149	binary	Supernumerary Roots on Penultimate Lower Premolar: (0) absent; (1) present
+150	binary	Supernumerary Roots on Ultimate Lower Premolar: (0) absent; (1) present
+151	binary	Supernumerary Roots on Ultimate Upper Premolar: (0) absent; (1) present
+152	binary	Penultimate Lower Premolar Distal Root: (0) subequal to mesial root; (1) large elongated root, more than 50% of crown length
+153	binary	Lower Molar Contact: (0) lower molars contact each other somewhere along the mesial and distal edges of the crown; (1) lower molars do not contact each other being separated by interdental spaces
+154	binary	Upper Molar Contact: (0) upper molars extensively contact each other; (1) upper molars do not contact each other, or barely do so
+155	ordered	Enamel Prism Shape: (0) prisms absent; (1) arc; (2) enclosed
+156	binary	Enamel Prism Seams: (0) present; (1) absent
+157	multistate	Enamel Prism Packing: (0) hexagonal; (1) erratic; (2) in rows
+158	binary	Fusion of Atlas Neural Arch and Intercentrum in Adults: (0) unfused; (1) fused
+159	binary	Atlas Ribs in Adults: (0) present; (1) absent
+160	binary	Fusion of Dens to Axis: (0) unfused; (1) fused
+161	binary	Rib of Axis in Adults: (0) free ribs present; (1) ribs fuse to become transverse process
+162	binary	Postaxial Cervical Ribs in Adult: (0) free ribs present; (1) free ribs absent
+163	binary	Thoracic Vertebrae: (0) 13 thoracic vertebrae; (1) 15 or more thoracic vertebrae
+164	binary	Lumbar Ribs: (0) unfused to vertebrae; (1) synostosed to vertebrae to form transverse processes
+165	binary	Interclavicle in Adults: (0) present; (1) absent
+166	multistate	Contact Relationships in Adults Between Interclavicle and Sternal Manubrium: (0) posterior end of interclavicle abuts anterior border of manubrium; (1) interclavicle broadly overlaps the ventral side of the manubrium; (2) complete fusion of the embryonic membranous and endochondral elements
+167	binary	Cranial Margin of Interclavicle: (0) anterior border is emarginated or flat; (1) with a median process (assuming interclavicle is fused to the sternal manubrium in living therians)
+168	binary	Claviculo-Sternal Apparatus Joint: (0) immobile; (1) mobile
+169	binary	Acromioclavicular Joint: (0) extensive articulation; (1) limited articulation
+170	binary	Curvature of Clavicle: (0) boomerang-shaped; (1) slightly curved
+171	ordered	Scapula—Supraspinous Fossa: (0) absent; (1) weakly developed, present only along a part of the scapula; (2) fully developed and present along the entire dorsal border of scapula
+172	binary	Scapula—Acromion Process: (0) short, (even with or behind the glenoid); (1) hook-like and extending below the glenoid
+173	binary	Scapula—Fossa or Process for Teres Major Muscle: (0) absent; (1) present
+174	binary	Procoracoid: (0) present as a free element; (1) fused to the sternal apparatus in adult
+175	binary	Procoracoid Foramen: (0) present; (1) absent
+176	binary	Coracoid: (0) large, with posterior process; (1) small, without posterior process
+177	binary	Manubrium Size Relative to Succeeding Sternebrae: (0) large; (1) small
+178	ordered	Orientation of Glenoid Relative to Plane or Axis of Scapula: (0) nearly parallel to the long axis and facing posterolaterally; (1) oblique and facing more posteriorly; (2) perpendicular to the main plane of the scapular plate
+179	binary	Shape and Curvature of Glenoid: (0) saddle-shaped, oval, and elongated; (1) uniformly concave and more rounded in outline
+180	binary	Medial Surface of Scapula: (0) concave; (1) flat
+181	binary	Humeral Head: (0) subspherical, weakly inflected; (1) spherical and strongly inflected
+182	binary	Intertubercular Groove Separating Deltopectoral Crest From Lesser Tubercle: (0) shallow and broad; (1) narrow and deep
+183	binary	Size of Lesser Tubercle of Humerus: (0) wider than the greater tubercle; (1) subequal to narrower than the greater tubercle
+184	ordered	Torsion Between Proximal and Distal Ends of Humerus: (0) strong (>30); (1) moderate (30–15); (2) weak (<15)
+185	binary	Ventral Extension of Deltopectoral Crest or Position of Deltoid Tuberosity: (0) not extending beyond the midpoint of the humeral shaft; (1) extending ventrally (distally) past the midpoint of the shaft
+186	ordered	Ulnar Articulation on Distal Humerus: (0) bulbous ulnar condyle; (1) incomplete trochlea with vestigial ulnar condyle in anterior view; (2) trochlea has extending to the anteroventral side
+187	ordered	Radial Articulation on Distal Humerus: (0) distinct and rounded condyle separated from the ulnar articulation in the anteroventral view of the humerus; (1) radial articulation forms a rounded condyle anteriorly but its posterior surface is nearly cylindrical; (2) capitulum, radial articulating structure forms a continuous synovial surface with the ulnar trochlea
+188	binary	Entepicondyle and Ectepicondyle of Humerus: (0) robust; (1) weak
+189	binary	Rectangular Shelf for Supinator Ridge Extended from Ectepicondyle: (0) absent; (1) present
+190	binary	Styloid Process of Radius: (0) weak; (1) strong
+191	binary	Enlargement of Scaphoid with a Distomedial Projection: (0) absent; (1) present
+192	binary	Size and Shape of Hamate (Unciform) in Wrist: (0) anteroposteriorly compressed (wider than longer in dorsal view); (1) mediolaterally compressed (longer than wide)
+193	binary	Acetabular Dorsal Emargination: (0) emarginated; (1) with a complete rim
+194	binary	Sutures of Ilium, Ischium, and Pubis Within Acetabulum in Adults: (0) unfused; (1) fused
+195	binary	Ischiatic Tuberosity: (0) dorsal margin with a small or absent ischiatic tuberosity; (1) dorsal margin concave and ischiatic tubercle hypertrophied
+196	binary	Head of Femur Is Inflected and Set off From Shaft by a Neck: (0) neck absent, head oriented dorsally; (1) neck present and head inflected medially
+197	binary	Fovea for Acetabular Ligament on Femoral Head: (0) absent; (1) present
+198	binary	Greater Trochanter: (0) directed dorsolaterally; (1) directed dorsally
+199	binary	Orientation of Lesser Trochanter: (0) on the medial side of the shaft; (1) on the ventromedial or ventral side of the shaft
+200	binary	Size of Lesser Trochanter: (0) large; (1) small
+201	ordered	Patellar Groove of Femur: (0) absent; (1) shallow and weakly developed; (2) well developed
+202	binary	Proximolateral Tubercle or Tuberosity of Tibia: (0) large and hook-like; (1) indistinct
+203	binary	Distal Tibial Malleolus: (0) weak; (1) distinct
+204	binary	Fibula Contacting Distal End of Femur: (0) present; (1) absent
+205	binary	Distal Fibular Styloid Process: (0) weak or absent; (1) distinct
+206	multistate	Fibula Contacting the Calcaneus: (0) extensive contact; (1) reduced; (2) mortise and tenon contact of fibula to the ankle
+207	ordered	Superposition of Astragalus Over Calcaneus: (0) little or absent; (1) weakly developed; (2) present
+208	binary	Orientation of Sustentacular Facet of Calcaneus with Regard to Horizontal Plane of Astragalus: (0) nearly vertical; (1) oblique (<70) to nearly horizontal
+209	ordered	Astragalar Neck: (0) absent; (1) weakly developed; (2) present
+210	binary	Astragalar Trochlea: (0) absent; (1) present
+211	binary	Calcaneal Tubercle: (0) short, without terminal swelling; (1) elongated with distal swelling
+212	multistate	Peroneal Process and Groove of Calcaneus: (0) forming laterally directed shelf, and without a distinct process; (1) weakly developed with shallow groove on the lateral side of process; (2) with a distinct peroneal process
+213	binary	Contact of the Cuboid on Calcaneus: (0) on the anterior end of the calcaneus, the cuboid is aligned with the long axis of the calcaneous; (1) on the anteromedial aspect of the calcaneous, the cuboid is skewed to the medial side of the long axis of the calcaneous
+214	multistate	Relationships of Proximal End of Metatarsal V to Cuboid: (0) metatarsal V is offset from the cuboid; (1) metatarsal V is far offset from the cuboid, so that it contacts the calcaneous; (2) metatarsal V is aligned with the cuboid
+215	binary	Angle of Metatarsal III to Calcaneus: (0) metatarsal III is aligned with (or parallel to) an imaginary line through the long axis of the calcaneous; (1) metatarsal III is oriented oblique to an imaginary line through the long axis of the calcaneous
+216	multistate	Sesamoid Bones in Flexor Tendons: (0) absent; (1) present and unpaired; (2) present and paired
+217	binary	Tarsal Spur: (0) absent; (1) present
+218	binary	Sharp Constriction of Rostrum in Front of Molariform-Premolar Boundary: (0) present; (1) absent
+219	binary	External Size of Cranial Moiety of Squamosal: (0) narrow; (1) broad
+220	binary	Participation of Cranial Moiety of Squamosal in Braincase: (0) does not participate in the endocranial wall of the braincase; (1) participates in the endocranial wall of the braincase
+221	binary	Neck Between Glenoid and Cranial Moiety of Squamosal: (0) absent; (1) present
+222	multistate	External Auditory Meatus: (0) present as the postcraniomandibular joint sulcus; (1) absent; (2) present as a groove on the squamosal, or a notch
+223	binary	Position of Craniomandibular Joint: (0) posterior or lateral to the level to the fenestra vestibuli; (1) anterior to the level of the fenestra vestibuli
+224	binary	Orientation of Glenoid Fossa: (0) on the inner side of the zygoma and facing ventromedially; (1) on the platform of the zygoma and facing ventrally
+225	binary	Postglenoid Process: (0) absent; (1) present as a distinctive process
+226	binary	Postglenoid Foramen Within Squamosal Bone: (0) absent; (1) present
+227	binary	Basisphenoid Wing on Ventral Aspect of Skull: (0) present, overlapping part of or the whole cochlear housing; (1) absent
+228	ordered	Relationship of Pars Cochlearis to Lateral Lappet of Basioccipital: (0) pars cochlearis is entirely covered by basioccipital; (1) pars cochlearis partially covered by basioccipital; (2) pars cochlearis fully exposed as promontorium
+229	binary	Medial Flat Facet of Promontorium of Pars Cochlearis: (0) flat; (1) inflated and convex
+230	ordered	Ventral Outline and Morphology of Promontorium: (0) triangular, with steep and slightly concave lateral wall; (1) elongated and cylindrical petrosal cochlear housing; (2) bulbous and oval-shaped promontorium
+231	ordered	Cochlea: (0) short and uncoiled; (1) elongated and partly coiled; (2) elongate and coiled to about 360° or more
+232	multistate	Morphology of Internal Acoustic Meatus: (0) the floor is ossified and the meatus is a deep tube; (1) present as a shallow depression; (2) present and the floor is developed as the cribriform foramina for auditory nerve
+233	binary	Primary Bony Lamina Within Cochlear Canal: (0) absent; (1) present
+234	binary	Secondary Bony Lamina for Basilar Membrane Within Cochlear Canal: (0) absent; (1) present
+235	binary	Crista Interfenestralis: (0) horizontal and extending to base of the paroccipital process; (1) vertical, delimiting the back of the promontorium
+236	binary	Postpromontorial Tympanic Recess: (0) absent; (1) present
+237	ordered	Caudal Tympanic Process of Petrosal: (0) absent; (1) present as a continuous crest; (2) caudal tympanic process notched
+238	binary	Prootic Canal: (0) present; (1) absent
+239	binary	Prootic Canal Confluence With Pterygoparoccipital Foramen: (0) prootic canal present, and its tympanic aperture is a distinct, separate foramen; (1) prootic canal present, and its tympanic aperture is confluent with the pterygoparoccipital foramen
+240	ordered	Lateral Trough Floor Anterior to Tympanic Aperture of Prootic Canal and/or Primary Facial Foramen: (0) open lateral trough but no bony floor; (1) present as a bony shelf; (2) lateral trough absent
+241	binary	Enclosure of Geniculate Ganglion by Bony Floor of Petrosal: (0) absent; (1) present
+242	ordered	Anteroventral Opening of Cavum Epiptericum: (0) fully open ventrally; (1) partially enclosed by petrosal or lateral flange; (2) enclosed by both the alisphenoid and the petrosal
+243	multistate	Anterior Lamina of Petrosal and Ascending Process of Alisphenoid and Their Relationships to Exit of Mandibular Branch (V3) of Trigeminal Nerve: (0) V3 foramen placed at the suture of the alisphenoid ascending process and the anterior lamina of petrosal; (1) V3 placed within the enlarged anterior lamina of the petrosal; (2) double trigeminal foramina within the anterior lamina in addition to the trigeminal foramen at the anterior lamina border with alisphenoid; (3) V3 within the ascending process of the alisphenoid
+244	ordered	Quadrate Ramus of Alisphenoid: (0) forming a rod overlapping with the anterior part of the lateral flange; (1) present but not extending back too far, mostly laminar process in the vicinity of the oval foramen; (2) absent
+245	multistate	Orientation of Anterior Part of Lateral Flange: (0) horizontal shelf; (1) ventrally directed; (2) vestigial or absent
+246	binary	Vascular Foramen in Posterior Part of Lateral Flange Anterior to Pterygoparoccipital Foramen: (0) present; (1) absent
+247	multistate	Relationship of Petrosal Lateral Flange to Crista Parotica: (0) widely separated; (1) narrowly separated; (2) continuous bone formed by petrosal
+248	binary	Morphology of Pterygoparoccipital Foramen. That is, ramus superior foramen: (0) laterally open notch; (1) foramen enclosed by the petrosal or squamosal or both
+249	binary	Position of Pterygoparoccipital Foramen Relative to Fenestra Vestibuli: (0) foramen posterior or lateral to the level of the fenestra vestibuli; (1) foramen anterior to the level of the fenestra vestibuli
+250	binary	Bifurcation of Paroccipital Process of Petrosal: (0) absent; (1) present
+251	binary	Posterior Paroccipital Process of Petrosal: (0) no ventral projection below the level of its surrounding structures; (1) projecting below the surrounding structures
+252	multistate	Morphological Differentiation of Anterior Paroccipital Region: (0) anterior paroccipital region is indistinct from surrounding structures; (1) anterior paroccipital region is bulbous and distinctive from the surrounding structures; (2) anterior paroccipital region has a distinct crista parotica
+253	binary	Epitympanic Recess Lateral to Crista Parotica: (0) absent; (1) present
+254	multistate	Relationship of Squamosal on Paraoccipital Process of Petrosal: (0) squamosal covers the entire paroccipital region; (1) no squamosal cover on anterior paroccipital region; (2) squamosal covering a part of the paroccipital region, but not on the crista parotica (the squamosal wall and the cristaparotica are separated by the epitympanic recess)
+255	binary	Medial Process of Squamosal Reaching Toward Foramen Ovale: (0) absent; (1) present
+256	binary	Stapedial Artery Sulcus on Pars Cochlearis of Petrosal: (0) absent; (1) present
+257	binary	Transpomontorial Sulcus for Internal Carotid Artery on Pars Cochlearis: (0) absent; (1) present
+258	binary	Bullar Process of Alisphenoid: (0) absent; (1) present
+259	binary	Hypotympanic Recess in Junction of Alisphenoid, Squamosal, and Petrosal: (0) absent; (1) present
+260	binary	Separation of Fenestra Cochleae from Jugular Foramen: (0) fenestra cochleae and jugular foramen within the same depression; (1) separate
+261	binary	Channel of Perilymphatic Duct: (0) open channel and sulcus; (1) channel partially or fully enclosed
+262	binary	Tensor Tympani Fossa: (0) indistinct or very shallow; (1) deep recess on lateral trough anterior to hiatus Fallopii
+263	multistate	Stapedial Muscle Fossa: (0) absent; (1) present and in alignment with the crista interfenestralis; (2) present and lateral to the crista interfenestralis
+264	binary	Hypoglossal Foramen: (0) indistinct, either confluent with the jugular foramen or sharing a depression with the jugular foramen; (1) separated from the jugular foramen
+265	multistate	Shape of Incudo-Mallear Contact: (0) trochlear surface on the incus; (1) trough or saddle-shaped contact on the incus; (2) flat surface
+266	binary	Incus (Quadrate) Neck: (0) absent; (1) present
+267	binary	Stapedial Process of Incus (Quadrate): (0) absent; (1) present
+268	multistate	Dorsal Plate (=Crus Breve) of Incus (Quadrate): (0) broad plate; (1) pointed triangle; (2) reduced
+269	multistate	Incus—Angle of the Crus Breve to Crus Longum: (0) alignment or obtuse angle between stapedial process (crus longum) and the dorsal plate (crus breve); (1) perpendicular; (2) acute angle between the crus breve and crus longum
+270	multistate	Primary Suspension of Incus (Quadrate) on Basicranium: (0) by squamosal and quadratojugal; (1) by squamosal only; (2) by petrosal (either by the preserved direct contact of incus, or by the inference from the presence of a well-defined crista parotica)
+271	binary	Quadratojugal Notch in Squamosal: (0) present as an independent element in adult; (1) absent
+272	multistate	Morphology of Stapes: (0) columelliform-macroperforate; (1) columelliform-imperforate (or microperforate); (2) bicrurate-perforate
+273	ordered	Bony Secondary Palate: (0) ending anterior to the posterior end of the tooth row; (1) level with the posterior end of the tooth row; (2) extending posterior to the tooth row
+274	binary	Relationship of Maxilla to Subtemporal Margin of Orbit: (0) participating in the rounded subtemporal margin of the orbit; (1) forming a well-defined edge along the subtemporal margin
+275	binary	Pterygopalatine Ridge: (0) present; (1) absent
+276	ordered	Transverse Process of pterygoid: (0) present and massive; (1) present as the hamulus; (2) greatly reduced or absent
+277	ordered	Palatal Width Anterior to Basisphenoid: (0) very narrow anterior to the basisphenoid; (1) intermediate width anterior to the basisphenoid; (2) palatal width is as broad at the basisphenoid as the internal choanae
+278	binary	Vault of Nasopharyngeal Passage Near Pterygoid-Basisphenoid Junction: (0) roof of the pharynx is V-shaped in transverse section, narrowing toward the basisphenoid; (1) roof of the pharynx is U-shaped in transverse section
+279	binary	Complete Ossification of Orbital Floor: (0) absent; (1) present
+280	binary	Pattern of Orbital Mosaic as Exposed Externally: (0) alisphenoid contacts the frontal and parietal; (1) petrosal anterior lamina contacts the orbitosphenoid thereby separating the alisphenoid from the front and the parietal
+281	ordered	Outline of Facial Part of Lacrimal: (0) large, triangular, and pointed anteriorly; (1) small and rectangular or crescentic; (2) excluded from the facial (and preorbital) part of the skull
+282	binary	Pila Antotica: (0) present; (1) absent (in adult)
+283	binary	Fronto-Parietal Suture on Alisphenoid: (0) dorsal plate of alisphenoid contacting the frontal by the anterior corner; (1) dorsal plate of alisphenoid has more extensive contact to the frontal (∼50% of its dorsal border)
+284	binary	Jugal on Zygoma: (0) anterior part of the jugal extends on the facial part of the maxilla and forming a part of the anterior orbit; (1) anterior part of jugal does not reach the facial part of the maxilla and is excluded from the anterior part of the orbit
+285	binary	Maximum Vertical Depth of Zygomatic Arch Relative to Length of Skull: (0) between 10% and 20%; (1) between 5% and 7%
+286	binary	Posterior Opening of Post-temporal Canal: (0) at the junction of the petrosal, squamosal, and tabular; (1) between the petrosal and the squamosal
+287	ordered	Anterior Ascending Vascular Channel for Arteria Diploëtica Magnain Temporal Region: (0) open groove; (1) partially enclosed in a canal; (2) completely enclosed in a canal or endocranial
+288	binary	Nuchal (Lambdoidal) Crest: (0) crest overhanging the concave or straight dorsal part of the occipital plate; (1) weak crest with convex dorsal part of the occipital plate
+289	ordered	Sagittal Crest: (0) prominently developed; (1) weakly developed; (2) absent
+290	binary	Tabular Bone: (0) present; (1) absent
+291	ordered	Shape of Occipital Condyle: (0) bulbous; (1) ovoid; (2) subcylindrical
+292	binary	Occiput Slope: (0) occiput slopes posterodorsally, or vertically from the occipital condyles; (1) occiput slopes anterodorsally from the occipital condyles
+293	binary	Foramina on Dorsal Surface of Nasal: (0) absent; (1) present
+294	ordered	Septomaxilla: (0) present and with a ventromedial shelf; (1) present and without the septomaxillary shelf; (2) absent
+295	binary	Premaxillary Internarial Process: (0) present; (1) absent
+296	binary	Facial Part of Premaxilla Borders on Nasal: (0) absent; (1) present
+297	binary	Ossified Ethmoidal Cribriform Plate of Nasal Cavity: (0) absent; (1) present
+298	multistate	Posterior Excavation of Nasal Cavity Into Bony Sphenoid Complex: (0) absent; (1) present, confluent with the nasal cavity; (2) present and partitioned from the nasal cavity
+299	ordered	External Bulging of Braincase in Parietal Region: (0) absent; (1) expanded, the parietal part of the cranial vault is wider than the frontal part, but expansion does not extend to the lambdoidal region; (2) greatly expanded, expansion of cranial vault extends to lambdoidal region
+300	binary	Interparietal: (0) present as a separate element in adult; (1) absent
+301	binary	Bony Tentorium Septum: (0) present; (1) absent
+302	binary	Overall Size of Vermis: (0) small; (1) enlarged
+303	binary	Lateral Cerebellar Hemisphere (Excluding Paraflocculus): (0) absent; (1) present
+304	binary	Lateral Extension of Paraflocculus: (0) less than 30% of total cerebellar width; (1) more than 30% of the cerebellar width
+305	binary	External Division on Endocast Between Olfactory Lobe and Cerebral Hemisphere (Circular Sulcus): (0) absent; (1) present
+306	binary	Anterior Expansion of Cerebral Hemisphere: (0) absent; (1) developed
+307	binary	Expansion of Posterior Cerebral Hemisphere: (0) absent; (1) present
+308	multistate	Interprismatic Matrix: (0) on all sides, widely separated prisms; (1) distinct inter-row sheets; (2) prisms “shoulder to shoulder,” little interprismatic matrix
+309	binary	Outer Aprismatic Zone: (0) present; (1) absent
+310	multistate	Lacrimal Foramen Number: (0) one; (1) two; (2) none
+311	binary	Lacrimal Foramen Position: (0) within orbit; (1) on face
+312	binary	Preglenoid Process: (0) absent; (1) present
+313	binary	Anterior Lamina of Petrosal: (0) absent; (1) present
+314	binary	Anterior Lamina of Petrosal Contribution to Braincase Wall: (0) large (present); (1) small (absent)
+315	binary	Curved Ridge Connecting Caudal Tympanic Process and Crista Interfenestralis: (0) absent; (1) present
+316	binary	“Tympanic Process” of Kielan-Jaworowska: (0) absent; (1) present
+317	binary	Fenestra Vestibuli: (0) round (stapedial ratio <1.6); (1) oval (stapedial ratio >1.6)
+318	binary	Presence of labial cuspulids on lower molars: (0) absent; (1) present (#39 of Harper et al., 2019)
+319	binary	Primary trigon and talonid crests: (0) sharp and continuous; (1) low and intermittent (#40 of Harper et al., 2019)
+320	binary	Capacity for embrasure shearing during mastication in molar dentition: (0) present; (1) none or vestigial (#41 of Harper et al., 2019)
+321	binary	Metastyle located on discrete projecting lobe in molars: (0) present; (1) metastyle not on discrete lobe (#44 of Harper et al., 2019)

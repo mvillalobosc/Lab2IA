@@ -26,7 +26,10 @@ const cases=[
  ['atacamichthys','Atacamichthys greeni','Atacamichthys_greeni','Antofagasta','Arratia et al. (2021)',null,35,130,6,0],
  ['caragua','Caraguatypotherium munozi','Caraguatypotherium_munozi','Arica y Parinacota','Flynn et al. (2005)','10.1016/j.jsames.2004.06.007',15,32,81,0],
  ['mylodon','Mylodon darwinii','Mylodon_darwinii','Magallanes','Boscaini et al. (2019)','10.1111/zsc.12376',40,383,100,0],
- ['smilodon','Smilodon populator','Smilodon_populator','Centro y sur','Christiansen (2013)','10.1111/cla.12008',22,50,100,0]
+ ['smilodon','Smilodon populator','Smilodon_populator','Centro y sur','Christiansen (2013)','10.1111/cla.12008',22,50,100,0],
+ ['eudyptes','Eudyptes calauina','Eudyptes_calauina','Valparaíso','Chávez Hoffmeister et al. (2014)','10.1371/journal.pone.0090043',70,254,100,0],
+ ['hadrokirus','Hadrokirus martini','Hadrokirus_martini','Atacama','Dewaele et al. (2017)','10.7717/peerj.3316',31,85,100,0],
+ ['calderensis','Pygoscelis calderensis','Pygoscelis_calderensis','Atacama','Cole et al. (2022)','10.1038/s41467-022-31508-9',72,281,100,0]
 ].map(([key,name,path,region,ref,doi,nt,nc,tr,ages])=>({key,name,path,region,ref,doi,nt,nc,tr,ages}));
 // Species have their own illustrations. A second study can share a species,
 // and several species may be represented by different rows of the same study.
@@ -34,16 +37,35 @@ const aliases=[
  ['ignigena','Ignigena minisculus','johnbell'],
  ['santiagorothia','Santiagorothia chiliensis','johnbell'],
  ['paucidens','Altitypotherium paucidens','altitypotherium'],
- ['eotypotherium','Eotypotherium chico','altitypotherium']
-].map(([key,name,source])=>({...cases.find(c=>c.key===source),key,name,source}));
-const items=[...cases.filter(c=>!c.key.includes('-')),...aliases].sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ ['eotypotherium','Eotypotherium chico','altitypotherium'],
+ ['glossotherium','Glossotherium robustum','mylodon','La Araucanía'],
+ ['metriorhynchus','Metriorhynchus casamiquelai','burkesuchus','Antofagasta','M._casamequelai'],
+ ['varasichthys','Varasichthys ariasi','atacamichthys','Antofagasta','Varasichthys'],
+ ['domeykos','Domeykos profetaensis','atacamichthys','Antofagasta','Domeykos'],
+ ['protoclupea','Protoclupea','atacamichthys','Antofagasta','Protoclupea'],
+ ['carolomartini','Thalassocnus carolomartini','thalassocnus','Coquimbo'],
+ ['grandis','Pygoscelis grandis','eudyptes','Atacama'],
+ ['urbinai','Spheniscus urbinai','eudyptes','Atacama'],
+ ['megaramphus','Spheniscus megaramphus','eudyptes','Atacama'],
+ ['schilensis','Spheniscus chilensis','calderensis','Antofagasta'],
+ ['grandis-cole','Pygoscelis grandis','calderensis','Atacama'],
+ ['urbinai-cole','Spheniscus urbinai','calderensis','Atacama'],
+ ['megaramphus-cole','Spheniscus megaramphus','calderensis','Atacama']
+].map(([key,name,source,region,row])=>{
+ const base=cases.find(c=>c.key===source);
+ return {...base,key,name,source,region:region||base.region,row};
+});
+const entries=[...cases,...aliases];
+const items=entries.filter(c=>!c.key.includes('-')).sort((a,b)=>a.name.localeCompare(b.name,'es'));
 const get=k=>cases.find(d=>d.key===k)||aliases.find(d=>d.key===k);
 get('atacamichthys').url='https://www.researchgate.net/publication/355820022_The_intriguing_Atacamichthys_fish_from_the_Middle_Jurassic_of_Chile_-_an_amiiform_or_a_teleosteomorph';
-const link=c=>c.url||'https://doi.org/'+c.doi;
+const link=c=>c.url||get(c.source)?.url||'https://doi.org/'+c.doi;
 const plates={
  tierra:['arackar','stegouros','gonkoken','chilesaurus','burkesuchus','atacamatitan'],
  mar:['aristonectes','myobradypterygius','kaikaifilu','gondwananectes','wunyelfia','atacamichthys'],
  mamiferos:['notiomastodon','orretherium','chilestylops','archaeotypotherium','johnbell','altitypotherium'],
+ fauna:['glossotherium','metriorhynchus','varasichthys','domeykos','protoclupea','carolomartini'],
+ aves:['eudyptes','grandis','urbinai','megaramphus','calderensis','schilensis'],
  nuevos:['thalassocnus','caragua','ignigena','santiagorothia','paucidens','eotypotherium']
 };
 const art=new Map();
@@ -52,59 +74,34 @@ for(const [sheet,ids] of Object.entries(plates)) ids.forEach((key,i)=>{
  const y=[0,418,836][Math.floor(i/2)];
  art.set(key,{sheet,x,y});
 });
+art.set('hadrokirus',{sheet:'hadrokirus'});
+art.set('mylodon',{sheet:'patagonia',row:0});
+art.set('smilodon',{sheet:'patagonia',row:1});
 function img(k){
  const key=k.split('-')[0], a=art.get(key);
  if(!a)return '';
+ if(a.sheet==='hadrokirus')return `<span class="specimen" aria-hidden="true"><span style="background-image:url('assets/hadrokirus.png');background-position:center;background-size:contain;aspect-ratio:3/2"></span></span>`;
+ if(a.sheet==='aves')return `<span class="specimen specimen-bird" aria-hidden="true"><span style="background-image:url('assets/aves.png');background-position:${a.x?100:0}% ${100*a.y/836}%;background-size:200% 300%;aspect-ratio:1"></span></span>`;
+ if(a.sheet==='patagonia')return `<span class="specimen" aria-hidden="true"><span style="background-image:url('assets/patagonia.png');background-position:50% ${100*a.row}%;background-size:100% 200%;aspect-ratio:3/2"></span></span>`;
  const w=key==='atacamatitan'?638:key==='burkesuchus'?616:627;
  return `<span class="specimen" aria-hidden="true"><span style="background-image:url('assets/${a.sheet}.png');background-position:${100*a.x/(1254-w)}% ${100*a.y/836}%;background-size:${125400/w}% 300%;aspect-ratio:${w}/418"></span></span>`;
 }
 const groups=[
  ['Dinosaurios','Dinosaurs','Dinossauros'],['Crocodiliformes','Crocodyliforms','Crocodiliformes'],
- ['Reptiles marinos','Marine reptiles','Répteis marinhos'],['Mamíferos','Mammals','Mamíferos'],['Peces','Fish','Peixes']
+ ['Reptiles marinos','Marine reptiles','Répteis marinhos'],['Mamíferos','Mammals','Mamíferos'],['Peces','Fish','Peixes'],['Aves','Birds','Aves']
 ];
-function group(k){return k==='burkesuchus'?1:k==='atacamichthys'?4:plates.tierra.includes(k)?0:plates.mar.includes(k)?2:3}
+function group(k){
+ k=k.split('-')[0];
+ if(plates.aves.includes(k))return 5;
+ if(['burkesuchus','metriorhynchus'].includes(k))return 1;
+ if(['atacamichthys','varasichthys','domeykos','protoclupea'].includes(k))return 4;
+ return plates.tierra.includes(k)?0:plates.mar.includes(k)?2:3;
+}
 function region(c,l){
  if(c.key==='kaikaifilu')return pick(l,'Isla Seymour · Antártica','Seymour Island · Antarctica','Ilha Seymour · Antártica');
  if(c.key==='notiomastodon')return pick(l,'Centro y sur de Chile','Central and southern Chile','Centro e sul do Chile');
  return c.region;
 }
-/* Edades por defecto de los taxones chilenos (Ma), tomadas de Wikipedia el
-   2026-12-28, para que cada ficha tenga al menos la edad de su especie aunque
-   PaleoDB no la tenga. Se aplican solo si el CSV del caso no trae ese taxón y
-   el usuario puede reemplazarlas con PaleoDB o con su propio CSV. Cuando
-   Wikipedia da un piso ("Maastrichtiense", "Bajociense"), se usa el rango
-   completo del piso según la ICS 2023. */
-const W='https://en.wikipedia.org/wiki/';
-const defaultAges={
- chilesaurus:[['Chilesaurus',152.1,145,'Tithonian',W+'Chilesaurus']],
- atacamatitan:[['Atacamatitan_chilensis',100.5,68,'Late Cretaceous',W+'Atacamatitan']],
- orretherium:[['Orretherium',83.6,66,'Campanian-Maastrichtian',W+'Orretherium']],
- aristonectes:[['Aristonectes_quiriquinensis',70,66,'Maastrichtian',W+'Aristonectes']],
- 'aristonectes-o':[['Aristonectes_quiriquinensis',70,66,'Maastrichtian',W+'Aristonectes']],
- notiomastodon:[['Notiomastodon_platensis',0.56,0.01,'Middle Pleistocene-Early Holocene',W+'Notiomastodon']],
- gondwananectes:[['MUHNCAL_20173',170.9,168.2,'Bajocian',W+'Gondwananectes'],['Aristonectes_quiriquinensis',70,66,'Maastrichtian',W+'Aristonectes'],['Wunyelfia_maulensis',72.1,66,'Maastrichtian',W+'Wunyelfia']],
- wunyelfia:[['Wunyelfia_maulensis',72.1,66,'Maastrichtian',W+'Wunyelfia'],['Aristonectes_quiriquinensis',70,66,'Maastrichtian',W+'Aristonectes']],
- myobradypterygius:[['Myobradypterygius_CPAP_2011_0019',145,125,'Early Cretaceous',W+'Myobradypterygius'],['Myobradypterygius_hauthali',145,125,'Early Cretaceous',W+'Myobradypterygius']],
- kaikaifilu:[['Kaikaifilu_hervei',72.1,66,'Maastrichtian',W+'Kaikaifilu']],
- chilestylops:[['Chilestylops_davidsoni',36,29,'Tinguirirican',W+'Tinguirirican']],
- archaeotypotherium:[['Archaeotypotherium_tinguiriricaense',29,28.4,'Oligocene',W+'Archaeotypotherium']],
- johnbell:[['Johnbell_hatcheri',33,31,'Early Oligocene',W+'Johnbell'],['Santiagorothia_chiliensis',33,31,'Early Oligocene',W+'Santiagorothia'],['Ignigena_minisculus',54,51,'Middle Eocene',W+'Ignigena']],
- altitypotherium:[['Altitypotherium_chucalensis',18,17,'Early Miocene',W+'Altitypotherium'],['Altitypotherium_paucidens',18,17,'Early Miocene',W+'Altitypotherium'],['Eotypotherium_chico',22.5,17,'Early Miocene',W+'Eotypotherium'],['Caragua_New_Taxon',11.63,5.33,'Late Miocene','https://es.wikipedia.org/wiki/Caraguatypotherium']],
- thalassocnus:[['Thalassocnus_natans',7,3,'Late Miocene-Late Pliocene',W+'Thalassocnus']],
- mylodon:[['Mylodon_darwinii',1.95,0.01,'Early Pleistocene-Early Holocene',W+'Mylodon']],
- smilodon:[['Smilodon_populator',2.5,0.0082,'Early Pleistocene-Early Holocene',W+'Smilodon'],['Smilodon_fatalis',2.5,0.0082,'Early Pleistocene-Early Holocene',W+'Smilodon']],
- atacamichthys:[['Atacamichthys',161,155.7,'Oxfordian',W+'Atacamichthys']],
- caragua:[['Caraguatypotherium_munozi',11.63,5.33,'Late Miocene','https://es.wikipedia.org/wiki/Caraguatypotherium']]
-};
-function applyDefaultAges(k,taxa,ages){
- const c=get(k); const list=defaultAges[c.source||k]||[]; let n=0;
- for(const [tx,fad,lad,stage,url] of list){
-  if(!taxa.includes(tx)||ages[tx])continue;
-  ages[tx]={fad,lad,eon:'',era:'',period:'',epoch:'',stage,diet:'',source:'Wikipedia · 2026-12-28 · '+stage+' · '+url}; n++;
- }
- return n;
-}
-function defaultAgeCount(k){const c=get(k);return (defaultAges[c.source||k]||[]).length}
 function data(k,lang){
  const c=get(k);if(!c)return;
  if(k==='arackar') return structuredCopy(window.PF_DATA);
@@ -113,11 +110,45 @@ function data(k,lang){
  const ages=r.csv?PFImport.ages(r.csv,taxa,lang):{};
  const newicks=PFImport.trees(r.nwk,taxa,lang);
  if(taxa.length!==c.nt || mat.nchar!==c.nc || newicks.length!==c.tr || Object.keys(ages).length!==c.ages) throw Error('Datos / Data · '+c.name);
- applyDefaultAges(k,taxa,ages);
- const name=c.name+(cases.filter(a=>a.name===c.name).length>1?' · '+c.ref.split(' ')[0]:'');
+ window.PFChile?.apply(taxa,ages,c.source||k);
+ const name=c.name+(entries.filter(a=>a.name===c.name).length>1?' · '+c.ref.split(' ')[0]:'');
  return {...mat,polymorphs:r.polymorphs||{},cnames:r.cnames||mat.cnames||[],name,key:k,ages,newicks,nTaxa:taxa.length,nTrees:newicks.length,group:c.ref,
     ...(r.run?{cfg:{...r.run.cfg,threads:1},run:r.run,parsRef:r.run.best,parsRefSrc:'PaleoForest'}:{})};
 }
+function focal(mx){
+  const c=get(mx.exampleKey||mx.key);
+  if(!c)return mx.taxa[0];
+  const norm=s=>String(s).trim().toLowerCase().replace(/[ _.-]+/g,'');
+  const codes={gondwananectes:'MUHNCAL_20173', myobradypterygius:'Myobradypterygius_CPAP_2011_0019'};
+  const candidates=[c.row,codes[c.key],c.name,c.name.split(' ')[0]].filter(Boolean);
+  for(const a of candidates){
+    const tx=mx.taxa.find(t=>norm(t)===norm(a));
+    if(tx)return tx;
+  }
+  return mx.taxa[0];
+}
+function readState(mx,c,tx,lang='es'){
+  const trChar=(...args)=>pick(lang,...args);
+  const code=String(mx.matrix[tx][c]).replace(/\s+/g,'');
+  if(code==='?')return '? · '+trChar('Sin dato','Unknown','Sem dado');
+  if(code==='-')return '– · '+trChar('No aplicable','Inapplicable','Não aplicável');
+  const labels=new Map();
+  // Some source lists put the index after each label or omit punctuation.
+  // Normalize only for the readout. Preserve the transcription when saving.
+  const readable=(mx.cnames?.[c]||'')
+    .replace(/: (present|absent) \(0\); (present|absent) \(1\)(?= \[|$)/i,': (0) $1; (1) $2')
+    .replace(/[.,]\s+\(0\) /,': (0) ')
+    .replace(/\(0\) absent \(1\) /,'(0) absent; (1) ');
+  for(const m of readable.matchAll(/(?:^|[:;])\s*\(([0-9]+)\)\s*([\s\S]*?)(?=;\s*\([0-9]+\)|$)/g)){
+    const i=+m[1];
+    labels.set(i,labels.has(i)?'':m[2].trim());
+  }
+  return [...code].map(v=>{
+    const el=labels.get(parseInt(v,36));
+    return v+' · '+(el && el!=='-'?el:trChar('Sin definición verificada','Definition unverified','Sem definição verificada'));
+  }).join(' / ');
+}
+function observed(v){return !!v&&v!=='?'&&v!=='-'}
 function structuredCopy(v){return JSON.parse(JSON.stringify(v))}
 function list(l){
  const t=(...a)=>pick(l,...a);
@@ -149,12 +180,23 @@ function note(c,l){
  if(c.key==='altitypotherium') msg=t('Mesotérido de la fauna de Chucal (Mioceno temprano, altiplano de Arica). Matriz de la Tabla 8 de Croft et al. (2004), leída de la página escaneada: 18 taxones y 33 caracteres craneodentales, pesos iguales y no ordenados (el análisis que los autores prefieren), Archaeohyracidae como grupo externo; incluye también Altitypotherium paucidens y Eotypotherium chico, de Chucal. El artículo informa 9 árboles igualmente parsimoniosos con PAUP 3.1.1, los mismos 9 que recupera PaleoForest; la longitud publicada (93 pasos en el texto, 82 en la figura) cuenta los 11 polimorfismos como pasos dentro del taxón, mientras que PaleoForest los trata como incertidumbre y obtiene 85.','Mesotheriid from the Chucal Fauna (early Miocene, Arica altiplano). Table 8 matrix of Croft et al. (2004), read from the scanned page: 18 taxa and 33 craniodental characters, equal weights, unordered (the analysis the authors favour), Archaeohyracidae as outgroup; it also includes Altitypotherium paucidens and Eotypotherium chico from Chucal. The paper reports 9 equally parsimonious trees with PAUP 3.1.1, the same 9 that PaleoForest recovers; the published length (93 steps in the text, 82 in the figure) counts the 11 polymorphisms as within-taxon steps, whereas PaleoForest treats them as uncertainty and obtains 85.','Mesoterídeo da fauna de Chucal (Mioceno inicial, altiplano de Arica). Matriz da Tabela 8 de Croft et al. (2004), lida da página digitalizada: 18 táxons e 33 caracteres craniodentais, pesos iguais e não ordenados (a análise preferida pelos autores), Archaeohyracidae como grupo externo; inclui também Altitypotherium paucidens e Eotypotherium chico, de Chucal. O artigo informa 9 árvores igualmente parcimoniosas com o PAUP 3.1.1, as mesmas 9 que o PaleoForest recupera; o comprimento publicado (93 passos no texto, 82 na figura) conta os 11 polimorfismos como passos dentro do táxon, enquanto o PaleoForest os trata como incerteza e obtém 85.');
  if(c.key==='chilesaurus'||c.key==='burkesuchus') msg=t('Archivos de la carpeta de ejemplos original. Se aplica el ccode incluido en la matriz. La referencia corresponde a la descripción de la especie.','Files from the original examples folder. The ccode in the matrix is applied. The reference is the description of the species.','Arquivos dos exemplos originais. Aplica-se o ccode da matriz. A referência é a descrição da espécie.');
  if(c.key.startsWith('stegouros'))msg+=' '+t('Rangos de PaleoDB para','PaleoDB ranges for','Intervalos do PaleoDB para')+' '+c.ages+'/'+c.nt+' '+t('taxones, sin imputación.','taxa, with no imputation.','táxons, sem imputação.');
- if(c.source) msg=t('La fila','Row','A linha')+' <strong>'+c.name.replace(' ','_')+'</strong> '+t('pertenece a la misma matriz que','belongs to the same matrix as','pertence à mesma matriz de')+' <i>'+get(c.source).name+'</i>. '+t('Se conservan todos los taxones y árboles del estudio.','All study taxa and trees are retained.','Todos os táxons e árvores do estudo são mantidos.');
+ if(c.source) msg=t('La fila','Row','A linha')+' <strong>'+(c.row||c.name.replaceAll(' ','_'))+'</strong> '+t('pertenece a la misma matriz que','belongs to the same matrix as','pertence à mesma matriz de')+' <i>'+get(c.source).name+'</i>. '+t('Se conservan todos los taxones y árboles del estudio.','All study taxa and trees are retained.','Todos os táxons e árvores do estudo são mantidos.');
  if(c.key==='thalassocnus')msg=t('Perezoso acuático registrado en la Formación Bahía Inglesa. La matriz del apéndice 2 usa material peruano. Una búsqueda exhaustiva confirma dos árboles de 45 pasos. La figura 5 informa 46 y la diferencia sigue abierta.','Aquatic sloth recorded in the Bahía Inglesa Formation. Appendix 2 uses Peruvian material. An exhaustive search confirms two trees of 45 steps. Figure 5 reports 46. The difference remains unresolved.','Preguiça aquática registrada na Formação Bahía Inglesa. O apêndice 2 usa material peruano. A busca exaustiva confirma duas árvores de 45 passos. A figura 5 indica 46. A diferença continua em aberto.')+' <a target="_blank" rel="noopener" href="https://doi.org/10.7717/peerj.19897">Valenzuela-Toro et al. (2025) ↗</a>';
  if(c.key==='atacamichthys')msg=t('Pez jurásico de Quebrada del Profeta. Se incluyen las 35 filas del apéndice 2, con Birgeria como grupo externo. Los seis árboles de 354 pasos difieren del árbol de 349 pasos publicado con Birgeria y Polypterus.','Jurassic fish from Quebrada del Profeta. All 35 rows of Appendix 2 are included with Birgeria as outgroup. The six 354-step trees differ from the published 349-step tree with Birgeria and Polypterus.','Peixe jurássico de Quebrada del Profeta. Incluem-se as 35 linhas do apêndice 2, com Birgeria como grupo externo. As seis árvores de 354 passos diferem da árvore publicada de 349 passos com Birgeria e Polypterus.');
  if(c.key==='smilodon')msg=t('Felino dientes de sable del Pleistoceno, con registros en el centro y sur de Chile. Matriz de Christiansen (2013) descargada de MorphoBank (proyecto 681, matriz 1583): 22 taxones y 50 caracteres craneomandibulares y dentales, pesos iguales y no ordenados, Canis lupus como grupo externo. Incluye Smilodon fatalis y S. populator. PaleoForest obtiene 117 pasos y llena el tope de 100 árboles; la comparación con el largo publicado queda pendiente hasta revisar el texto del artículo. El archivo characters.txt trae el nombre de cada carácter y sus estados, tal como los registra MorphoBank.','Pleistocene sabre-toothed cat, recorded in central and southern Chile. Matrix of Christiansen (2013) downloaded from MorphoBank (project 681, matrix 1583): 22 taxa and 50 craniomandibular and dental characters, equal weights, unordered, Canis lupus as outgroup. It includes Smilodon fatalis and S. populator. PaleoForest obtains 117 steps and fills the 100-tree cap; the comparison with the published length is pending until the article text is checked. The characters.txt file gives the name of every character and its states as recorded in MorphoBank.','Felino dentes-de-sabre do Pleistoceno, com registros no centro e sul do Chile. Matriz de Christiansen (2013) baixada do MorphoBank (projeto 681, matriz 1583): 22 táxons e 50 caracteres craniomandibulares e dentários, pesos iguais e não ordenados, Canis lupus como grupo externo. Inclui Smilodon fatalis e S. populator. O PaleoForest obtém 117 passos e preenche o limite de 100 árvores; a comparação com o comprimento publicado fica pendente até revisar o texto do artigo. O arquivo characters.txt traz o nome de cada caráter e seus estados tal como o MorphoBank os registra.');
  if(c.key==='mylodon')msg=t('Perezoso terrestre del Pleistoceno, conocido en Chile por la Cueva del Milodón (Última Esperanza). Matriz del Apéndice S3 de Boscaini et al. (2019), transcrita del PDF: 40 taxones y 383 caracteres (286 craneodentales de Gaudin 2004 y 97 postcraneales nuevos), con los 99 caracteres marcados como ordenados en el Apéndice S7 y Pholidota como grupo externo. El artículo informa 87 árboles con TNT y 1157 pasos para el consenso estricto, indicando 110 caracteres ordenados; con los 99 marcados en el apéndice PaleoForest obtiene 1147 pasos y llena el tope de 100 árboles. El archivo characters.txt de la carpeta trae la definición y los estados de cada carácter.','Pleistocene ground sloth, known in Chile from Cueva del Milodón (Última Esperanza). Appendix S3 matrix of Boscaini et al. (2019), transcribed from the PDF: 40 taxa and 383 characters (286 craniodental from Gaudin 2004 and 97 new postcranial), with the 99 characters marked as ordered in Appendix S7 and Pholidota as outgroup. The paper reports 87 trees with TNT and 1157 steps for the strict consensus, stating 110 ordered characters; with the 99 marked in the appendix PaleoForest obtains 1147 steps and fills the 100-tree cap. The characters.txt file in the folder gives the definition and states of every character.','Preguiça terrestre do Pleistoceno, conhecida no Chile pela Cueva del Milodón (Última Esperanza). Matriz do Apêndice S3 de Boscaini et al. (2019), transcrita do PDF: 40 táxons e 383 caracteres (286 craniodentais de Gaudin 2004 e 97 pós-cranianos novos), com os 99 caracteres marcados como ordenados no Apêndice S7 e Pholidota como grupo externo. O artigo informa 87 árvores com TNT e 1157 passos para o consenso estrito, indicando 110 caracteres ordenados; com os 99 marcados no apêndice o PaleoForest obtém 1147 passos e preenche o limite de 100 árvores. O arquivo characters.txt da pasta traz a definição e os estados de cada caráter.');
  if(c.key==='caragua')msg=t('Mesotérido de Caragua. Tabla 5 con 16 caracteres ordenados. Se conserva el estado 3 del carácter 9 en M. pachygnathum pese a que la tabla 4 solo enumera 0 a 2. Con un grupo externo se obtienen 81 árboles de 80 pasos. El artículo informa 63 de 88 pasos.','Mesotheriid from Caragua. Table 5 with 16 ordered characters. State 3 for character 9 in M. pachygnathum is retained although Table 4 lists only 0 to 2. Using one outgroup yields 81 trees of 80 steps. The paper reports 63 of 88 steps.','Mesoterídeo de Caragua. Tabela 5 com 16 caracteres ordenados. Mantém-se o estado 3 do caráter 9 em M. pachygnathum embora a tabela 4 liste apenas 0 a 2. Um grupo externo gera 81 árvores de 80 passos. O artigo indica 63 de 88 passos.');
+ const source=c.source||c.key;
+ const extra={
+  eudyptes:t('Se analizaron las 254 columnas morfológicas. El estudio informa 802 pasos. Aquí los 63 polimorfismos se tratan como conjuntos de estados permitidos y el resultado es de 739 pasos.','The analysis uses the 254 morphological columns. The study reports 802 steps. Treating 63 polymorphisms as sets of allowed states yields 739 steps here.','Foram analisadas as 254 colunas morfológicas. O estudo relata 802 passos. Aqui os 63 polimorfismos são conjuntos de estados possíveis e o resultado é de 739 passos.'),
+  calderensis:t('Se usaron los 281 caracteres morfológicos de Cole et al. Los árboles se calcularon por parsimonia y las edades se consultan por separado.','The trees use parsimony on 281 morphological characters from Cole et al. Ages are handled separately.','As árvores usam parcimônia com os 281 caracteres morfológicos de Cole et al. As idades são tratadas à parte.'),
+  hadrokirus:t('La matriz comparativa de fócidos incluye 85 caracteres y tres de ellos son ordenados. Los 254 pasos coinciden con el resultado publicado.','The comparative seal matrix contains 85 characters, three of them ordered. The 254 steps match the published score.','A matriz comparativa de focídeos contém 85 caracteres, três deles ordenados. Os 254 passos coincidem com o resultado publicado.')
+ };
+ if(c.key==='calderensis')msg=t('Solo 8 de los 281 caracteres tienen datos para esta especie. Su posición en el árbol es incierta.','Only 8 of 281 characters are scored for this species. Its placement in the tree is uncertain.','Apenas 8 dos 281 caracteres têm dados para a espécie. Sua posição na árvore é incerta.');
+ if(c.key==='carolomartini')msg+=' '+t('La atribución de los restos de Coquimbo es tentativa. La matriz se basa en material peruano.','The identification in Coquimbo is tentative. The matrix uses Peruvian material.','A identificação em Coquimbo é provisória. A matriz usa material peruano.');
+ if(c.source==='atacamichthys')msg+=' '+t('La matriz identifica esta fila a nivel de género.','The matrix identifies this row at genus level.','A matriz identifica esta linha no nível de gênero.');
+ if(c.key==='metriorhynchus')msg+=' '+t('Se conserva la grafía de la fila original.','The original row spelling is retained.','A grafia da linha original foi mantida.');
+ if(extra[source])msg+=(msg?' ':'')+extra[source];
  const how=run?`<p class="run-note"><b>PaleoForest · ${run.best} ${t('pasos','steps','passos')}</b> · ${run.cfg.mode} · ${t('semilla','seed','semente')} ${run.cfg.seed} · ${run.cfg.replicates} ${t('réplicas','replicates','réplicas')}. ${t('Árboles recalculados localmente.','Trees computed locally.','Árvores recalculadas localmente.')} ${run.truncated?t('Muestra limitada a 100 topologías.','Sample capped at 100 topologies.','Amostra limitada a 100 topologias.'):''}</p>`:'';
  return `<p>${msg}</p>${how}<a class="case-ref" href="${link(c)}" target="_blank" rel="noopener">${c.ref} ↗</a>`
 }
@@ -166,22 +208,46 @@ function show(k,l,target,cb){
  d.onclick=e=>{if(e.target===d)d.close()};
  function draw(k){
   const c=get(k);
-  const variants=cases.filter(a=>a.name===c.name);
+  const variants=entries.filter(a=>a.name===c.name);
   const st=k.startsWith('stegouros'), multi=variants.length>1;
-  const stats=[[c.nt,t('Taxones','Taxa','Táxons')],[c.nc,t('Caracteres','Characters','Caracteres')],[c.tr,t('Árboles','Trees','Árvores')],[(c.ages+defaultAgeCount(k))||'—',t('Edades','Ages','Idades')]];
+  const refAge=PFChile.lookup(c.name)||PFChile.estimate(c.name.replaceAll(' ','_'),[],k);
+  const rangeHint=!c.ages&&refAge?`<p class="case-ref-age">≈ ${refAge.fad}–${refAge.lad} Ma · ${t('Edad estimada para el árbol temporal','Estimated range for the time tree','Intervalo estimado para a árvore temporal')}<br>${refAge.context}</p>`:'';
+  const r=window.PFSamples?.[c.source||k];
+  const m=k==='arackar'?window.PF_DATA:PFImport.matrix(r.tnt,l);
+  const tx=m.taxa, ages=r?.csv?PFImport.ages(r.csv,tx,l):{};
+  const estimateCount=k==='arackar'?0:PFChile.apply(tx,ages,c.source||k).length;
+  const names=r?.cnames||m.cnames||[];
+  const described=names.filter(x=>x?.trim()).length;
+  const focalTx=focal({taxa:tx,key:k}),scored=m.matrix[focalTx].filter(observed).length;
+  const text=window.PFSpecies?.[variants[0]?.key]||window.PFSpecies?.[k];
+  const stats=[[c.nt,t('Taxones','Taxa','Táxons')],[c.nc,t('Caracteres','Characters','Caracteres')],[c.tr,t('Árboles','Trees','Árvores')],[c.ages+estimateCount||'—',t('Edades','Ages','Idades')]];
   d.innerHTML=`<div class="pf-inner">
     <button class="close-pf" aria-label="${t('Cerrar','Close','Fechar')}">×</button>
     <div class="case-head">${img(k)}<div><span class="eyebrow">${region(c,l)}</span><h2 id="case-title">${c.name}</h2></div></div>
+    ${text?`<p class="species-summary">${t(...text)}</p>`:''}
     ${multi?`<label class="case-lab">${t('Matriz publicada','Published matrix','Matriz publicada')}<select id="variant">${variants.map(a=>`<option value="${a.key}" ${a.key===k?'selected':''}>${a.ref} · ${a.nt} × ${a.nc}</option>`).join('')}</select></label>`:''}
     <div class="case-stats">${stats.map(([n,w])=>`<div><strong>${n}</strong>${w}</div>`).join('')}</div>
-    <div class="case-info">${note(c,l)}
+    <div class="case-observations">
+      <button type="button" class="case-characters" id="fromChars">${t('Ver caracteres y estados','View characters and states','Ver caracteres e estados')} →</button>
+      <span>${scored} ${t('con dato para este taxón','scored for this taxon','com dado para este táxon')} · ${described}/${c.nc} ${t('con descripción','described','com descrição')}</span>
+    </div>
+    <div class="case-info">${rangeHint}${note(c,l)}
     ${st?`<details><summary>${t('Estudio original de 2021','Original study from 2021','Estudo original de 2021')}</summary><p>${t('Las cinco matrices TNT originales están en Dryad. Puedes abrirlas por separado en Inferencia. Este selector incluye dos ampliaciones de 2022.','Dryad holds the five original TNT matrices. Open them separately in Inference. This selector includes two extensions from 2022.','As cinco matrizes TNT originais estão no Dryad. Abra cada uma em Inferência. Este seletor inclui duas ampliações de 2022.')}</p><a target="_blank" rel="noopener" href="https://doi.org/10.5061/dryad.pk0p2ngpj">Soto-Acuña et al. · Dryad ↗</a></details>`:''}</div>
     <div class="case-actions">${target!=='forest'?`<button class="btn ${target==='matrix'?'':'ghost'}" id="fromMatrix">${t('Abrir matriz','Open matrix','Abrir matriz')} →</button>`:''}
     ${target!=='matrix'?`<button class="btn" id="fromTrees">${t('Analizar árboles','Analyze trees','Analisar árvores')} →</button>`:''}</div></div>`;
   d.querySelector('.close-pf').onclick=()=>d.close();
   const v=d.querySelector('#variant');
   if(v)v.onchange=()=>{draw(v.value);d.querySelector('#variant').focus()};
-  const go=where=>{d.close(); if(cb)cb(k);else location.href=(where==='matrix'?'inferencia':'pipeline')+'.html?example='+encodeURIComponent(k)};
+  const go=where=>{
+   const href=(where==='matrix'?'inferencia':'pipeline')+'.html?example='+encodeURIComponent(k);
+   if(target==='preview'){window.open(href,'_blank','noopener');return;}
+   d.close(); if(cb)cb(k);else location.href=href;
+  };
+  if(d.querySelector('#fromChars'))d.querySelector('#fromChars').onclick=()=>{
+   const href='inferencia.html?example='+encodeURIComponent(k)+'&view=chars';
+   if(target==='forest'||target==='preview'){window.open(href,'_blank','noopener');return;}
+   d.close(); if(cb)cb(k,'chars');else location.href=href;
+  };
   if(d.querySelector('#fromMatrix'))d.querySelector('#fromMatrix').onclick=()=>go('matrix');
   if(d.querySelector('#fromTrees'))d.querySelector('#fromTrees').onclick=()=>go('forest');
  }
@@ -195,7 +261,7 @@ function wire(el,l,target,cb){
    let n=0;
    for(const b of root.querySelectorAll('[data-case]')){
     const c=get(b.dataset.case),g=group(c.key);
-    b.hidden=!clean(c.name+' '+region(c,l)+' '+pick(l,...groups[g])).includes(clean(search.value))||
+    b.hidden=!clean([c.name,region(c,l),pick(l,...groups[g]),g===5?'pingüinos penguins pinguins':c.key==='hadrokirus'?'foca seal':c.key==='metriorhynchus'?'reptiles marinos marine reptiles répteis marinhos':''].join(' ')).includes(clean(search.value))||
      !(filter.value==='all'||filter.value===String(g));
     if(!b.hidden)n++;
    }
@@ -220,5 +286,5 @@ async function identify(raw,file){
  return 'Stegouros elengassen · Soto-Acuña et al. (2021) · Dryad · '+matched+' · SHA-256 ✓';
 }
 const DRY_FILES={"34184a3288530d093b301274d88f0fab4cc0168d7e74f350822d75f0dc985d56":"Arbour_et_al_2016.tnt","26bfcb9e9c7966a05cc67eac1d4d091d09964080d01fd2c165197acfd4d85b01":"Han_et_al_2017.tnt","7c65771f5d2a0dbb784a06202d3d41a9ab651f098173dffaad2739bf596aaa73":"Loewen___Kirkland_2013.tnt","f84bdf7ade58ef48237c316dcd97205b2f88c1823787e139475d659d110769d2":"Norman_2020.tnt","f2eb1489881f997cc4c9d49eece3b80e849d3a8458c9fa1338829120336ca094":"Raven___Maidment_2018.tnt"};
-window.PFCases={get,items,link,art,cases,data,note,show,list,wire,shelf,pick,img,identify};
+window.PFCases={focal,readState,observed,get,items,link,art,cases,entries,data,note,show,list,wire,shelf,pick,img,identify};
 })();

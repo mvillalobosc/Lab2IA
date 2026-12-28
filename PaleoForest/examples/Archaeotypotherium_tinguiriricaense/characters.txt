@@ -1,0 +1,24 @@
+# Croft et al. (2003), Fieldiana Geology 49, p. 31 y tabla 8. https://archive.org/details/largearchaeohyra49crof/page/31/
+# Síntesis en español. La lista del carácter 20 imprime 0 dos veces. La interpretación de 1 se basa en SGOPV 2900, descrito con foramen anterior y codificado como 1 en A. tinguiriricaense.
+1	ordered	Altura de la corona de premolares y molares (índice HI): (0) braquidoncia, HI menor que 1; (1) hipsodoncia moderada, HI entre 1 y 1,75; (2) hipsodoncia alta, HI mayor que 1,75; (3) sin raíces, HI no definido
+2	binary	Cemento dental: (0) ausente; (1) presente
+3	binary	Longitud mesiodistal de I1 respecto del premaxilar: (0) menor al 50 %; (1) 50 % o más
+4	binary	Esmalte de I1: (0) en caras anterior y posterior; (1) solo en la anterior
+5	binary	Segundo incisivo superior I2: (0) desarrollado; (1) ausente o claviforme y de tamaño menor a la mitad de M1
+6	binary	Dentición superior: (0) continua; (1) diastemas entre dientes anteriores
+7	binary	Surco lingual de molares superiores: (0) presente; (1) ausente
+8	binary	Fosetas accesorias de molares superiores tras aislarse la fosa central: (0) presentes; (1) ausentes
+9	multistate	Escotadura lingual entre protocono e hipocono de los molares superiores: (0) base ancha en U; (1) base aguda en V; (2) ausente
+10	binary	Lóbulo posterior de M3: (0) ausente; (1) formado por el metastilo
+11	binary	Inclinación de incisivos inferiores: (0) casi verticales; (1) muy proyectados hacia delante
+12	binary	Tamaño de p3 y p4 respecto de los molares anteriores: (0) menor; (1) similar
+13	binary	Fosétida central del trigónido en molares inferiores: (0) ausente; (1) presente
+14	binary	Fosétida lingual entre trigónido y talónido en molares inferiores: (0) ausente; (1) presente
+15	ordered	Cara lingual de molares inferiores: (0) surcada; (1) plana con desgaste avanzado; (2) pared recta y prominente
+16	binary	Molares inferiores durante el desgaste: (0) forma estable; (1) talónido prolongado hacia la lengua en desgaste avanzado
+17	multistate	Escotadura lingual entre entocónido e hipoconúlido de m3: (0) angosta y profunda; (1) ancha y somera; (2) ausente
+18	binary	Fosétida entre entocónido e hipoconúlido de m3: (0) ausente; (1) presente
+19	ordered	Cara labial del talónido de m3: (0) casi lisa; (1) surco entre hipocónido e hipoconúlido; (2) escotadura marcada
+20	binary	Foramen carotídeo respecto de la bula auditiva: (0) posterior; (1) desplazado hacia delante y medial, según la tabla 8 y el texto descriptivo
+21	binary	Septo vertical de la bula auditiva: (0) ausente; (1) presente
+22	binary	Apófisis hamular del pterigoides: (0) presente; (1) ausente

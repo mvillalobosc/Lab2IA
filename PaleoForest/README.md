@@ -1,5 +1,6 @@
-# PaleoForest 2.2
-[Portada actualizada · 24 especies y 22 matrices · Novedades y fuentes](NOVEDADES.md)
+# PaleoForest 2.3.0
+
+[Edades estimadas para los fósiles de Chile](EDADES_CHILE.md) · [39 fichas y 27 matrices · Novedades y fuentes](NOVEDADES.md)
 
 **Filogenia morfológica y paisajes topológicos · DIINF, Universidad de Santiago de Chile**
 
@@ -9,12 +10,16 @@
 
 ### Inicio rápido
 
+En **Historial** puedes consultar los cambios de cada versión y abrir las 13 fichas nuevas. El botón está en la barra superior de las tres páginas.
+
 1. **Descomprime el ZIP y abre [index.html](index.html)** en un navegador moderno. Mantén juntas las carpetas de la aplicación. Los ejemplos funcionan sin conexión.
-2. En **Fósiles de Chile**, elige una especie. Para *Stegouros*, selecciona también la matriz publicada que quieres estudiar.
+2. En **Fósiles de Chile**, elige una especie. Para *Stegouros*, *Aristonectes*, *Pygoscelis grandis*, *Spheniscus urbinai* y *S. megaramphus* puedes elegir entre dos matrices. Pulsa **Ver caracteres y estados** para consultar la fila de la especie, buscar una descripción o cambiar de taxón.
 3. Para ver resultados con los árboles incluidos, pulsa **Analizar árboles** y luego **Ejecutar análisis** en Configuración. Prueba *Arackar* para explorar el bosque y el árbol en el tiempo geológico.
 4. Para repetir la búsqueda o modificar los datos, pulsa **Abrir matriz**. Revisa los caracteres, pasa a **Búsqueda** y pulsa **Ejecutar**. Una búsqueda grande puede tardar varios minutos.
 
 También puedes entrar directamente en [Inferencia](inferencia.html) o [Paisajes](pipeline.html) con archivos propios. La portada incluye una guía rápida y referencias.
+
+En **Caracteres**, usa **Con dato** para revisar lo registrado en el taxón elegido y **Todos** para consultar cada columna de la matriz. **Lista completa · TXT** descarga las descripciones con el código de la especie. En **Paisajes**, pulsa **Ver caracteres y estados** desde Configuración o Datos.
 
 ### Intercambio con Mesquite y TNT
 
@@ -27,7 +32,7 @@ La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivo
 
 ### Casos disponibles en ambos módulos
 
-| Especie y matriz | Taxones | Caracteres | Árboles incluidos en el análisis | Taxones con edades |
+| Especie y matriz | Taxones | Caracteres | Árboles incluidos en el análisis | Taxones con edades de origen |
 |---|---:|---:|---:|---:|
 | *Arackar licanantay* | 88 | 405 | 96 | 88 |
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
@@ -48,8 +53,16 @@ La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivo
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
 | *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 | *Altitypotherium chucalensis* · Croft et al. (2004) | 18 | 33 | 9 | 0 |
+| *Thalassocnus natans* · de Muizon et al. (2003) | 9 | 33 | 2 | 0 |
+| *Atacamichthys greeni* · Arratia et al. (2021) | 35 | 130 | 6 | 0 |
+| *Caraguatypotherium munozi* · Flynn et al. (2005) | 15 | 32 | 81 | 0 |
+| *Mylodon darwinii* · Boscaini et al. (2019) | 40 | 383 | 100¹ | 0 |
+| *Smilodon populator* · Christiansen (2013) | 22 | 50 | 100¹ | 0 |
+| *Eudyptes calauina* · Chávez Hoffmeister et al. (2014) | 70 | 254 | 100¹ | 0 |
+| *Hadrokirus martini* · Dewaele et al. (2017) | 31 | 85 | 100¹ | 0 |
+| *Pygoscelis calderensis* · Cole et al. (2022) | 72 | 281 | 100¹ | 0 |
 
-¹ Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia*, la de *Myobradypterygius* y la de *Johnbell* alcanzaron el límite de almacenamiento de 100 topologías. Las matrices de *Stegouros* son ampliaciones distintas publicadas en 2022; la de *Atacamatitan* es la matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita del apéndice escaneado de su tesis doctoral. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
+¹ Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia*, la de *Myobradypterygius*, la de *Johnbell*, la de *Mylodon*, la de *Smilodon* y las tres de esta versión (pingüinos y focas) alcanzaron el límite de almacenamiento de 100 topologías. Las matrices de *Stegouros* son ampliaciones distintas publicadas en 2022; la de *Atacamatitan* es la matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita del apéndice escaneado de su tesis doctoral. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
 
 En *Arackar* se excluye por defecto el consenso estricto al final del archivo de 97 árboles. El ejemplo integrado conserva los 24 caracteres ordenados del proyecto original y su referencia de 1322 pasos. El bloque `ccode` del TNT de origen difiere. Para repetir el ejemplo elígelo desde la portada.
 
@@ -68,7 +81,7 @@ En **Bosque**, cada punto representa un árbol. Selecciona un grupo o usa **Comp
 
 La vista temporal muestra solo los taxones con rango disponible e identifica los que quedan fuera de la figura. El agrupamiento y los puntajes se mantienen sobre el conjunto completo.
 
-**Edades** permite cargar un CSV, editar rangos o consultar PaleoDB y Macrostrat. Estas consultas opcionales requieren conexión. La aplicación conserva los valores ausentes. Cuando hay rangos disponibles, **Imputar faltantes con la media** asigna las medias de primera y última aparición solo si lo solicitas. Los valores imputados son estimaciones. Revisa su procedencia antes de interpretar la temporalidad.
+**Edades** permite cargar un CSV, editar rangos o consultar PaleoDB y Macrostrat. Estas consultas opcionales requieren conexión. Los registros chilenos reconocidos sin edad reciben un intervalo estimado con la marca ≈. Los demás se mantienen vacíos. Cuando hay rangos disponibles, **Imputar faltantes con la media** asigna las medias de primera y última aparición solo si lo solicitas. Los valores imputados son estimaciones. Revisa su procedencia antes de interpretar la temporalidad.
 
 ### Métodos implementados
 
@@ -172,7 +185,7 @@ Desarrollo académico vinculado al **Departamento de Ingeniería en Informática
 ### Quick start
 
 1. Extract the ZIP and open [index.html](index.html) in a modern browser. Keep the folders together. The examples work offline.
-2. Under **Fossils of Chile**, select a species. For *Stegouros*, choose which published matrix to explore.
+2. Under **Fossils of Chile**, select a species. For *Stegouros*, *Aristonectes*, *Pygoscelis grandis*, *Spheniscus urbinai* and *S. megaramphus*, choose one of the two matrices. Select **View characters and states** to inspect the species, search descriptions or switch taxa.
 3. Choose **Analyze trees**, then **Run analysis** in Settings to explore the bundled trees. Try *Arackar* for both a forest and a time-scaled tree.
 4. Choose **Open matrix** to edit the data or repeat the search. Check character settings and select **Run** in Search. Large searches may take several minutes.
 
@@ -184,7 +197,7 @@ Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**.
 
 ### Cases available in both modules
 
-| Species and matrix | Taxa | Characters | Trees analysed | Taxa with ages |
+| Species and matrix | Taxa | Characters | Trees analysed | Taxa with source ages |
 |---|---:|---:|---:|---:|
 | *Arackar licanantay* | 88 | 405 | 96 | 88 |
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
@@ -205,8 +218,16 @@ Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**.
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
 | *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 | *Altitypotherium chucalensis* · Croft et al. (2004) | 18 | 33 | 9 | 0 |
+| *Thalassocnus natans* · de Muizon et al. (2003) | 9 | 33 | 2 | 0 |
+| *Atacamichthys greeni* · Arratia et al. (2021) | 35 | 130 | 6 | 0 |
+| *Caraguatypotherium munozi* · Flynn et al. (2005) | 15 | 32 | 81 | 0 |
+| *Mylodon darwinii* · Boscaini et al. (2019) | 40 | 383 | 100¹ | 0 |
+| *Smilodon populator* · Christiansen (2013) | 22 | 50 | 100¹ | 0 |
+| *Eudyptes calauina* · Chávez Hoffmeister et al. (2014) | 70 | 254 | 100¹ | 0 |
+| *Hadrokirus martini* · Dewaele et al. (2017) | 31 | 85 | 100¹ | 0 |
+| *Pygoscelis calderensis* · Cole et al. (2022) | 72 | 281 | 100¹ | 0 |
 
-¹ The two *Stegouros* searches, the *Atacamatitan*, *Aristonectes*, *Gondwananectes*, *Wunyelfia*, *Myobradypterygius* and *Johnbell* searches reached the storage limit of 100 topologies. The *Stegouros* matrices are two distinct extensions published in 2022; the *Atacamatitan* matrix is the Curry Rogers (2005) matrix modified by Rubilar-Rogers (2008), transcribed from the scanned appendix of his doctoral thesis. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
+¹ The two *Stegouros* searches, the *Atacamatitan*, *Aristonectes*, *Gondwananectes*, *Wunyelfia*, *Myobradypterygius*, *Johnbell*, *Mylodon*, *Smilodon*, *Eudyptes*, *Pygoscelis* and *Hadrokirus* searches reached the storage limit of 100 topologies. The *Stegouros* matrices are two distinct extensions published in 2022; the *Atacamatitan* matrix is the Curry Rogers (2005) matrix modified by Rubilar-Rogers (2008), transcribed from the scanned appendix of his doctoral thesis. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
 
 For *Arackar*, the final strict consensus in the 97-tree file is excluded by default. The built-in case preserves the original project’s 24 ordered characters and 1322-step reference. The source TNT has different `ccode` settings. Select the built-in case to reproduce that reference.
 
@@ -225,7 +246,7 @@ In **Forest** each point represents a tree. Select a cluster or use **Compare tr
 
 The time tree shows taxa with ranges and identifies missing taxa. Clusters and scores use the full trees.
 
-In **Ages**, load a CSV, enter ranges or optionally query PaleoDB and Macrostrat online. Missing ages remain empty unless you explicitly select **Impute missing ages with means**. This uses mean first and last appearances from available ranges. Review imputed estimates before interpreting time-scaled trees.
+In **Ages**, load a CSV, enter ranges or optionally query PaleoDB and Macrostrat online. Recognized Chilean records without ages receive an approximate range marked ≈. Other gaps remain empty unless you explicitly select **Impute missing ages with means**. This uses mean first and last appearances from available ranges. Review imputed estimates before interpreting time-scaled trees.
 
 ### Implemented methods
 
@@ -329,7 +350,7 @@ Academic development associated with the **Department of Computer Science, Unive
 ### Início rápido
 
 1. Extraia o ZIP e abra [index.html](index.html) em um navegador moderno. Mantenha as pastas juntas. Os exemplos funcionam sem conexão.
-2. Em **Fósseis do Chile**, escolha uma espécie. Para *Stegouros*, selecione também a matriz publicada.
+2. Em **Fósseis do Chile**, escolha uma espécie. Para *Stegouros*, *Aristonectes*, *Pygoscelis grandis*, *Spheniscus urbinai* e *S. megaramphus*, escolha uma das duas matrizes. Selecione **Ver caracteres e estados** para consultar a espécie, pesquisar descrições ou mudar de táxon.
 3. Clique em **Analisar árvores** e em **Executar análise** na Configuração para explorar as árvores incluídas. Experimente *Arackar* para ver a floresta e a árvore no tempo geológico.
 4. Para editar os dados ou repetir a busca, clique em **Abrir matriz**. Confira os caracteres e selecione **Executar** em Busca. Buscas grandes podem levar vários minutos.
 
@@ -341,7 +362,7 @@ Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **
 
 ### Casos disponíveis nos dois módulos
 
-| Espécie e matriz | Táxons | Caracteres | Árvores analisadas | Táxons com idades |
+| Espécie e matriz | Táxons | Caracteres | Árvores analisadas | Táxons com idades originais |
 |---|---:|---:|---:|---:|
 | *Arackar licanantay* | 88 | 405 | 96 | 88 |
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 | 383 | 100¹ | 71 (PBDB) |
@@ -362,8 +383,16 @@ Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
 | *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 | *Altitypotherium chucalensis* · Croft et al. (2004) | 18 | 33 | 9 | 0 |
+| *Thalassocnus natans* · de Muizon et al. (2003) | 9 | 33 | 2 | 0 |
+| *Atacamichthys greeni* · Arratia et al. (2021) | 35 | 130 | 6 | 0 |
+| *Caraguatypotherium munozi* · Flynn et al. (2005) | 15 | 32 | 81 | 0 |
+| *Mylodon darwinii* · Boscaini et al. (2019) | 40 | 383 | 100¹ | 0 |
+| *Smilodon populator* · Christiansen (2013) | 22 | 50 | 100¹ | 0 |
+| *Eudyptes calauina* · Chávez Hoffmeister et al. (2014) | 70 | 254 | 100¹ | 0 |
+| *Hadrokirus martini* · Dewaele et al. (2017) | 31 | 85 | 100¹ | 0 |
+| *Pygoscelis calderensis* · Cole et al. (2022) | 72 | 281 | 100¹ | 0 |
 
-¹ As duas buscas de *Stegouros*, a de *Atacamatitan*, a de *Aristonectes*, a de *Gondwananectes*, a de *Wunyelfia*, a de *Myobradypterygius* e a de *Johnbell* atingiram o limite de armazenamento de 100 topologias. As matrizes de *Stegouros* são ampliações distintas publicadas em 2022; a de *Atacamatitan* é a matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita do apêndice digitalizado da sua tese de doutorado. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
+¹ As duas buscas de *Stegouros*, a de *Atacamatitan*, a de *Aristonectes*, a de *Gondwananectes*, a de *Wunyelfia*, a de *Myobradypterygius*, a de *Johnbell*, a de *Mylodon*, a de *Smilodon* e as três desta versão (pinguins e focas) atingiram o limite de armazenamento de 100 topologias. As matrizes de *Stegouros* são ampliações distintas publicadas em 2022; a de *Atacamatitan* é a matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita do apêndice digitalizado da sua tese de doutorado. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
 
 Em *Arackar*, o consenso estrito no fim do arquivo de 97 árvores é excluído por padrão. O exemplo integrado conserva os 24 caracteres ordenados do projeto original e a referência de 1322 passos. O `ccode` do TNT de origem difere. Escolha o exemplo integrado para reproduzir a referência.
 
@@ -382,7 +411,7 @@ Em **Floresta**, cada ponto representa uma árvore. Selecione um grupo ou use **
 
 A árvore temporal mostra os táxons com intervalos e identifica os ausentes. Grupos e pontuações usam as árvores completas.
 
-Em **Idades**, carregue um CSV, edite os intervalos ou consulte PaleoDB e Macrostrat pela internet. Os dados ausentes permanecem vazios até que você escolha **Imputar lacunas com as médias**. A opção usa as médias da primeira e da última ocorrência dos intervalos disponíveis. Confira as estimativas imputadas antes de interpretar a escala temporal.
+Em **Idades**, carregue um CSV, edite os intervalos ou consulte PaleoDB e Macrostrat pela internet. Registros chilenos reconhecidos sem idade recebem um intervalo estimado marcado com ≈. As outras lacunas permanecem vazias até que você escolha **Imputar lacunas com as médias**. A opção usa as médias da primeira e da última ocorrência dos intervalos disponíveis. Confira as estimativas imputadas antes de interpretar a escala temporal.
 
 ### Métodos implementados
 

@@ -1,0 +1,122 @@
+/* A release is listed once, from newest to oldest. Dates refer to packaged versions. */
+(() => {
+  'use strict';
+  const releases = [
+    ['2.3.0', '2026-12-28',
+      ['13 fichas nuevas y tres matrices', '13 new profiles and three matrices', '13 novas fichas e três matrizes'],
+      ['El catálogo reúne 39 fichas ilustradas y 27 matrices con 5.445 columnas descritas. El filtro Aves muestra seis pingüinos fósiles.',
+       'The catalogue includes 39 illustrated profiles and 27 matrices with 5,445 described columns. Filter by Birds to see six fossil penguins.',
+       'O catálogo reúne 39 fichas ilustradas e 27 matrizes com 5.445 colunas descritas. O filtro Aves mostra seis pinguins fósseis.'],
+      ['En las fichas de Pygoscelis grandis, Spheniscus urbinai y S. megaramphus puedes comparar dos estudios desde el selector de matriz.',
+       'Use the matrix selector in the profiles of Pygoscelis grandis, Spheniscus urbinai and S. megaramphus to compare two studies.',
+       'Use o seletor de matriz nas fichas de Pygoscelis grandis, Spheniscus urbinai e S. megaramphus para comparar dois estudos.'],
+      ['El historial está disponible en la portada, Inferencia y Paisajes, incluso sin conexión.',
+       'Version history is available offline on the home page and in Inference and Landscapes.',
+       'O histórico está disponível mesmo sem conexão na página inicial, em Inferência e em Paisagens.']
+    ],
+    ['2.2.3', '2026-12-28',
+      ['Caracteres por taxón','Characters by taxon','Caracteres por táxon'],
+      ['Cada ficha distingue las columnas descritas de los estados observados. El filtro Con dato y la descarga en TXT facilitan revisar cada taxón.',
+       'Profiles distinguish described columns from scored states. Filter by scored characters or download the complete list as TXT.',
+       'As fichas distinguem as colunas descritas dos estados observados. Filtre os caracteres com dados ou baixe a lista completa em TXT.'],
+      ['Al importar una matriz que coincide con un ejemplo se recuperan las descripciones faltantes.',
+       'Importing a matrix that matches an example restores missing descriptions.',
+       'Ao importar uma matriz que corresponde a um exemplo, as descrições ausentes são recuperadas.']
+    ],
+    ['2.2.2', '2026-12-28',
+      ['Mylodon, Smilodon y descripciones','Mylodon, Smilodon and descriptions','Mylodon, Smilodon e descrições'],
+      ['El catálogo llegó a 26 fichas y 24 matrices. Se incorporaron las descripciones de 4.825 columnas y la lectura de nombres de caracteres de TNT.',
+       'The catalogue reached 26 profiles and 24 matrices. Descriptions for 4,825 columns and support for TNT character names were added.',
+       'O catálogo chegou a 26 fichas e 24 matrizes. Foram incluídas as descrições de 4.825 colunas e a leitura de nomes de caracteres do TNT.']
+    ],
+    ['2.2.1', '2026-12-28',
+      ['Edades estimadas para Chile','Estimated ages for Chile','Idades estimadas para o Chile'],
+      ['Los fósiles chilenos sin edad pueden aparecer en el árbol temporal mediante intervalos de referencia identificados como estimados y editables.',
+       'Chilean fossils with missing ages can appear in the time tree using editable reference ranges marked as estimates.',
+       'Fósseis chilenos sem idade podem aparecer na árvore temporal com intervalos de referência editáveis identificados como estimativas.']
+    ],
+    ['2.2', '2026-12-28',
+      ['Catálogo ilustrado','Illustrated catalogue','Catálogo ilustrado'],
+      ['Se incorporaron matrices de Thalassocnus, Atacamichthys y Caraguatypotherium. La portada permite abrir el análisis de árboles desde cada ficha.',
+       'Matrices for Thalassocnus, Atacamichthys and Caraguatypotherium were added. Open a tree analysis directly from a profile on the home page.',
+       'Foram incluídas matrizes de Thalassocnus, Atacamichthys e Caraguatypotherium. A página inicial permite abrir a análise de árvores a partir de cada ficha.']
+    ],
+    ['2.1', null,
+      ['Intercambio con Mesquite y TNT','Mesquite and TNT interchange','Intercâmbio com Mesquite e TNT'],
+      ['Inferencia permite importar y exportar matrices en formatos NEXUS y TNT para trabajar con Mesquite y TNT.',
+       'Inference supports importing and exporting NEXUS and TNT matrices for use with Mesquite and TNT.',
+       'Inferência permite importar e exportar matrizes NEXUS e TNT para trabalhar com Mesquite e TNT.']
+    ],
+    ['2.0', null,
+      ['Stegouros y Gonkoken','Stegouros and Gonkoken','Stegouros e Gonkoken'],
+      ['Se incorporaron ejemplos de Stegouros elengassen y Gonkoken nanoi con matrices y árboles para explorar en ambos módulos.',
+       'Examples for Stegouros elengassen and Gonkoken nanoi include matrices and trees to explore in both modules.',
+       'Os exemplos de Stegouros elengassen e Gonkoken nanoi incluem matrizes e árvores para explorar nos dois módulos.']
+    ]
+  ];
+  const additions = {
+    '2.3.0':['domeykos','eudyptes','glossotherium','hadrokirus','metriorhynchus','protoclupea','calderensis','grandis','schilensis','megaramphus','urbinai','carolomartini','varasichthys']
+  };
+  const tab = document.getElementById('release-tab');
+  const tr = (...strings) => PFCases.pick(document.documentElement.lang,...strings);
+  const title = () => tr('Historial de versiones y cambios','Version history and changes','Histórico de versões e alterações');
+  function profiles(version){
+    const keys = additions[version];
+    if(!keys)return '';
+    const id='release-list-'+version.replaceAll('.','-');
+    const n=keys.length;
+    return `<button type="button" class="release-more" aria-expanded="false" aria-controls="${id}">
+       ${tr('Ver las '+n+' fichas nuevas','View all '+n+' new profiles','Ver as '+n+' novas fichas')}
+      </button>
+      <div class="release-tiles" id="${id}" hidden>
+        ${keys.map(k=>`<button type="button" data-profile="${k}" aria-haspopup="dialog">
+          ${PFCases.img(k)}<i>${PFCases.get(k).name}</i>
+        </button>`).join('')}
+      </div>`;
+  }
+  function label(){
+    tab.querySelector('span').textContent = tr('Historial','History','Histórico');
+    tab.querySelector('small').textContent = 'v'+releases[0][0];
+    tab.title = title();
+    tab.setAttribute('aria-label', title()+' · v'+releases[0][0]);
+  }
+  label();
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  tab.addEventListener('click', () => {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'pf-dialog releases';
+    dialog.setAttribute('aria-labelledby','release-title');
+    const date = new Intl.DateTimeFormat(tr('es-CL','en-GB','pt-BR'),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    dialog.innerHTML = `<div class="pf-inner">
+      <header><span class="eyebrow">PaleoForest</span><h2 id="release-title">${title()}</h2>
+        <button class="close-pf" type="button" aria-label="${tr('Cerrar','Close','Fechar')}" autofocus>×</button>
+      </header>
+      ${releases.map(([v,day,heading,...lines],i)=>`<details${i?'':' open'}>
+        <summary><span class="release-meta"><b>v${v}</b>
+          ${i?'':`<em>${tr('Actual','Current','Atual')}</em>`}
+          ${day?`<time datetime="${day}">${date.format(new Date(day))}</time>`:''}
+        </span><strong>${tr(...heading)}</strong></summary>
+        <ul>${lines.map(line=>`<li>${tr(...line)}</li>`).join('')}</ul>
+        ${profiles(v)}
+      </details>`).join('')}
+    </div>`;
+    document.body.append(dialog);
+    dialog.querySelector('.close-pf').onclick = () => dialog.close();
+    dialog.querySelectorAll('.release-more').forEach(control=>{
+      const list = document.getElementById(control.getAttribute('aria-controls'));
+      control.onclick = () => {
+        list.hidden = !list.hidden;
+        control.setAttribute('aria-expanded', String(!list.hidden));
+      };
+    });
+    dialog.querySelectorAll('[data-profile]').forEach(button=>{
+      button.onclick = () => {
+        const mode = document.body.classList.contains('pf-index') ? 'home' : 'preview';
+        PFCases.show(button.dataset.profile,document.documentElement.lang,mode);
+      };
+    });
+    dialog.onclick = e => { if(e.target === dialog) dialog.close() };
+    dialog.onclose = () => { dialog.remove(); tab.focus({preventScroll:true}) };
+    dialog.showModal();
+  });
+})();

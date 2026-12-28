@@ -1,0 +1,88 @@
+# Resúmenes en español del bloque CHARSTATELABELS del suplemento 1 de Dewaele, Amson, Lambert y Louwye (2017).
+# https://doi.org/10.7717/peerj.3316/supp-1 · CC BY 4.0 · Texto original en matrix.nex.
+# Índices desde 1. Los números de estado y los intervalos que se solapan en la fuente se conservan.
+1	multistate	Sutura entre premaxilar y nasal: (0) extensa; (1) poco reducida; (2) muy reducida
+2	multistate	Sutura entre premaxilar y maxilar: (0) completamente lateral a la cavidad nasal; (1) parte anterior incluida parcialmente en la cavidad; (2) completamente dentro de la cavidad
+3	multistate	Borde posterior de los nasales: (0) en punta; (1) redondeado o cuadrado; (2) con los frontales interpuestos entre los nasales
+4	binary	Ángulo facial: (0) hocico más dirigido hacia delante que hacia arriba, ángulo ≥ 45°; (1) abertura del hocico más orientada hacia arriba que hacia delante, ángulo ≤ 45°
+5	binary	Borde lateral de la abertura nasal en vista lateral: (0) recto o ligeramente cóncavo; (1) muy cóncavo
+6	multistate	Extremo posterior de los nasales: (0) anterior a la sutura maxilofrontal; (1) posterior a esa sutura, pero muy por delante de la sutura yugal-escamoso; (2) casi al nivel de la sutura yugal-escamoso
+7	binary	Abultamiento del maxilar: (0) ausente; (1) presente
+8	binary	Orientación del proceso alveolar del maxilar: (0) ventral; (1) anteroventral detrás del P1
+9	binary	Proceso maxilar del yugal junto al borde anteroventral de la órbita, en vista lateral: (0) delgado y bajo, aumenta gradualmente hacia atrás; (1) grueso y alto, aumenta bruscamente hacia atrás
+10	binary	Abertura anterior del foramen infraorbitario en vista ventral: (0) por delante del M1; (1) al nivel del M1 o detrás de él
+11	binary	Extremo anterior del yugal en vista dorsal: (0) lateral al foramen infraorbitario; (1) encima del margen lateral del foramen o medial a él
+12	multistate	Curvatura de la parte anterior del yugal: (0) hacia abajo; (1) plana, sin arco claro; (2) hacia arriba
+13	binary	Articulación entre escamoso y yugal: (0) en forma de astilla alargada; (1) con encaje de mortaja
+14	binary	Borde ventral del arco cigomático en vista anterior: (0) por encima del plano alveolar; (1) al nivel del plano alveolar o muy cerca de él
+15	binary	Proceso supraorbitario del frontal: (0) ausente o poco desarrollado; (1) muy desarrollado
+16	binary	Aberturas orbitarias accesorias: (0) ausentes; (1) presentes
+17	binary	Ubicación de la anchura interorbitaria mínima: (0) extremo posterior del tabique interorbitario; (1) mitad anterior del tabique
+18	multistate	Anchura interorbitaria mínima respecto al ancho de la caja craneana: (0) mucho mayor que el 20 %; (1) cercana al 20 %; (2) mucho menor que el 20 %; (3) 5 % o menos
+19	binary	Ejes mayores de las fosas glenoideas: (0) casi paralelos; (1) ligeramente convergentes hacia atrás
+20	binary	Márgenes mediales de las bullas timpánicas: (0) divergentes hacia atrás; (1) parasagitales
+21	binary	Extremo lateral de la bulla timpánica respecto a la mitad de la anchura de la fosa glenoidea: (0) medial; (1) lateral
+22	multistate	Grado de expansión de la bulla timpánica: (0) escaso; (1) moderado; (2) marcado
+23	binary	Abertura posterior del conducto carotídeo: (0) visible desde abajo, al menos en parte; (1) no visible desde abajo
+24	binary	Abertura posterior del conducto carotídeo y foramen rasgado posterior: (0) claramente separados; (1) confluyentes
+25	binary	Mastoides en vista dorsal: (0) no visible; (1) visible
+26	binary	Paquiosteosclerosis marcada de la mastoides: (0) ausente; (1) presente
+27	multistate	Proceso paraoccipital y mastoides: (0) unidos por una cresta baja y discontinua; (1) unidos por una cresta alta y continua; (2) bien separados
+28	binary	Proceso pterigoideo: (0) redondeado, de borde lateral convexo; (1) plano, de borde lateral cóncavo
+29	binary	Conducto aliesfenoideo: (0) presente; (1) ausente
+30	binary	Orientación de los cóndilos occipitales en vista posterior: (0) ventral; (1) divergentes hacia el dorso
+31	binary	Hileras dentarias: (0) paralelas; (1) divergentes hacia atrás
+32	ordered	Número de incisivos superiores: (0) tres; (1) dos; (2) uno
+33	ordered	Número de incisivos inferiores: (0) tres; (1) dos; (2) uno
+34	multistate	Aspecto relativo del incisivo lateral: (0) incisiforme; (1) intermedio; (2) caniniforme
+35	binary	Compresión transversal de las raíces de los incisivos superiores: (0) fuerte; (1) moderada
+36	multistate	Raíces de P2–P4 y p2–p4: (0) al menos un diente con tres raíces; (1) dos raíces; (2) una raíz
+37	binary	Corona de los dientes poscaninos: (0) varias cúspides marcadas; (1) una cúspide o varias poco marcadas
+38	binary	Cíngulo lingual de los dientes poscaninos: (0) bien desarrollado; (1) ausente o poco desarrollado
+39	binary	Raíces de M1 y m1: (0) dos o tres; (1) una
+40	binary	Segundo molar superior, M2: (0) presente; (1) ausente
+41	binary	Tamaño de p4 respecto a m1: (0) aproximadamente iguales; (1) p4 mayor que m1
+42	binary	Foramen transverso del atlas: (0) visible desde atrás; (1) visible al menos en parte desde arriba
+43	binary	Proceso transverso del atlas en vista lateral: (0) oblicuo; (1) casi vertical
+44	binary	Dos crestas de la cara lateral de la escápula: (0) separadas cerca de la cavidad glenoidea; (1) unidas cerca de la cavidad glenoidea
+45	binary	Altura del tubérculo menor del húmero: (0) igual o inferior a la cabeza humeral; (1) superior a la cabeza
+46	multistate	Altura del tubérculo mayor del húmero: (0) inferior a la cabeza; (1) al nivel de la cabeza o ligeramente por encima; (2) superior a la cabeza
+47	binary	Desarrollo de la zona del supinador en el húmero: (0) marcado; (1) escaso
+48	binary	Extremo distal de la cresta deltopectoral del húmero: (0) de terminación suave; (1) de terminación aguda
+49	binary	Bifurcación proximal de la cresta deltoidea del húmero: (0) presente, desde leve hasta marcada; (1) ausente, borde liso
+50	binary	Longitud de la cresta deltoidea del húmero: (0) menor o similar a la mitad del hueso y limitada a la mitad proximal; (1) superior a la mitad del hueso
+51	multistate	Surco intertubercular del húmero: (0) estrecho y profundo; (1) intermedio; (2) ancho y poco profundo
+52	binary	Barra transversal en el surco bicipital del húmero: (0) ausente; (1) presente
+53	binary	Foramen entepicondíleo del húmero: (0) ausente; (1) presente
+54	binary	Diámetro de la tróclea humeral respecto al de la cabeza distal: (0) igual; (1) considerablemente mayor
+55	binary	Ubicación de la tuberosidad radial: (0) cara medial; (1) cara posteromedial
+56	binary	Proceso del pronador redondo en el radio: (0) proximal; (1) distal
+57	binary	Extremo distal del proceso estiloides de la ulna: (0) puntiagudo; (1) aplanado
+58	binary	Longitud del metacarpiano I respecto al II: (0) ligeramente mayor; (1) mucho mayor
+59	binary	Cabeza de los metápodos: (0) con quilla y articulaciones trocleares para las falanges; (1) lisa, con falanges planas y articulaciones en bisagra
+60	binary	Vértebras fusionadas en el sacro: (0) tres; (1) cuatro
+61	binary	Posición de la espina ilíaca anterodorsal respecto de la anteroventral: (0) dorsal; (1) posterodorsal
+62	binary	Espina ilíaca posteroventral o tuberosidad ilíaca: (0) pequeña o ausente; (1) grande y muy saliente
+63	multistate	Eminencia iliopectínea del coxal: (0) muy desarrollada; (1) moderadamente desarrollada; (2) pequeña o ausente
+64	binary	Fosa glútea del ilion: (0) poco profunda; (1) profunda
+65	multistate	Eversión del ala del ilion: (0) leve; (1) moderada; (2) marcada
+66	binary	Longitud del ilion en relación con la región postacetabular: (0) largo; (1) corto
+67	binary	Espina isquiática: (0) sin agrandamiento; (1) agrandada
+68	binary	Trocánter menor del fémur: (0) presente; (1) ausente
+69	binary	Cuello del fémur: (0) grueso; (1) estrecho
+70	binary	Ángulo cervicodiafisario del fémur: (0) alto, cabeza dirigida más hacia medial que hacia proximal; (1) bajo, cabeza dirigida más hacia proximal que hacia medial
+71	binary	Tamaño relativo de los cóndilos distales del fémur: (0) iguales o con poca diferencia; (1) muy diferentes
+72	multistate	Anchura de las epífisis femorales: (0) distal más ancha; (1) de anchura similar; (2) proximal más ancha
+73	binary	Anchura mínima de la diáfisis del fémur respecto a la epífisis proximal: (0) menor o similar a dos tercios; (1) mayor que dos tercios
+74	multistate	Altura de la cabeza del fémur y del trocánter mayor: (0) cabeza más alta; (1) igual altura; (2) trocánter mayor más alto
+75	binary	Fosa trocantérica del fémur: (0) poco reducida; (1) muy reducida o ausente
+76	binary	Cresta intertrocantérica del fémur: (0) muy reducida; (1) relativamente prominente
+77	binary	Fosa suprarrotuliana del fémur: (0) ausente; (1) presente
+78	binary	Orientación de la fosa del músculo fibular largo en el fémur: (0) lateral; (1) anterolateral
+79	binary	Epífisis proximales de tibia y fíbula: (0) separadas; (1) fusionadas
+80	binary	Desarrollo de la fosa postibial de la tibia: (0) escaso; (1) marcado
+81	ordered	Proceso calcáneo del astrágalo: (0) ausente; (1) poco desarrollado; (2) bien desarrollado
+82	multistate	Faceta sustentacular del astrágalo: (0) oval y estrechada en contacto con la faceta cuboidea; (1) al menos dos veces más larga que ancha, delgada y muy curvada hacia medial; (2) corta, en forma de lengua y sin estrechamiento al contactar la faceta cuboidea
+83	binary	Superficie articular del calcáneo para la fíbula: (0) ausente o muy reducida; (1) bien desarrollada
+84	multistate	Superficie articular del metatarsiano I para el II: (0) orientada lateralmente; (1) orientada dorsolateralmente; (2) poco perceptible
+85	binary	Longitud del metatarsiano III respecto al I: (0) acortamiento inferior al 50 %; (1) acortamiento del 50 % o más, aproximadamente

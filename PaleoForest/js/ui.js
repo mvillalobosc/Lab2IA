@@ -29,7 +29,13 @@ let first=true;
 document.addEventListener('pf:inference-ready',e=>{
  const l=e.detail.lang, root=document.querySelector('#main .wrap');
  if(!root)return;
- const choose=k=>PFEditor.loadExample(PFCases.data(k,l));
+ const choose=(k,view)=>{
+   PFEditor.loadExample(PFCases.data(k,l));
+   if(view==='chars'){
+     document.querySelector('#mx-view [data-v=chars]')?.click();
+     document.querySelector('.viewbar')?.scrollIntoView({block:'start'});
+   }
+ };
  const h=root.querySelector('.vh');
  if(h){h.className='matrix-title';h.innerHTML=`<small class="eyebrow">${I18N_HUB[l].m1Name}</small>${I18N_INF[l].mx_h}`}
  root.insertAdjacentHTML('beforeend',PFCases.shelf(l));
@@ -37,7 +43,7 @@ document.addEventListener('pf:inference-ready',e=>{
  document.querySelector('#ex').onclick=()=>{root.querySelector('.spec-controls input').focus();root.querySelector('.pf-shelf').scrollIntoView({block:'start'})};
  if(first){
   first=false;const k=new URLSearchParams(location.search).get('example');
-  if(PFCases.get(k))queueMicrotask(()=>choose(k));
+  if(PFCases.get(k))queueMicrotask(()=>choose(k,new URLSearchParams(location.search).get('view')));
  }
 });
 })();

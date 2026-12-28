@@ -1,0 +1,93 @@
+# O'Keefe & Street (2009), 90 characters. MorphoBank P5272 / M29853, https://doi.org/10.7934/X29853. Labels normalized.
+# Otero et al. (2014), Table 3, https://doi.org/10.1080/02724634.2013.780953. Added states 57(2), 59(2), 60(2), 61(2).
+# The numerical matrix is unchanged. Value 9 and 70(2) are reported as undefined in these lists.
+1	multistate	Relative skull length: (0) primitive/nothosaurian; (1) long; (2) short
+2	multistate	Relative neck length: (0) primitive; (1) long; (2) short
+3	multistate	Relative ischium to pubis length: (0) subequal; (1) ischium longer; (2) pubis longer
+4	multistate	Relative humerus to femur length: (0) subequal; (1) humerus longer; (2) femur longer
+5	multistate	Preorbital and postorbital skull length: (0) subequal; (1) longer preorbital; (2) shorter
+6	binary	Fin aspect ratio: (0) high; (1) low
+7	multistate	Elongate rostrum: (0) absent; (1) premaxilla only; (2) very long with maxilla included; (3) elongate and hoop-like/ unconstricted
+8	binary	Dorso-medial process of premaxilla: (0) contacts frontal; (1) contacts anterior extension of the parietal
+9	binary	No premaxilla/ external naris contact: (0) present; (1) absent
+10	multistate	Frontals paired or fused in adult: (0) paired; (1) fused; (9) code without a listed anatomical definition
+11	binary	Frontal enters margin of temporal fenestra: (0) does not; (1) does narrowly
+12	binary	Frontal contacts external naris: (0) does contact; (1) does not contact
+13	multistate	Pineal foramen anterior border: (0) not bordered by frontal; (1) bordered by frontal; (9) code without a listed anatomical definition
+14	multistate	Parietal skull table: (0) relatively broad; (1) constricted; (2) sagittal crest
+15	binary	Squamosal lateral process: (0) no medial process; (1) medial process and socket-like squamosal
+16	binary	Anterior extent of the jugal: (0) middle of orbit; (1) restricted to posterior margin
+17	binary	Jugal cheek bar: (0) does not; (1) does
+18	multistate	Maxilla/squamosal contact: (0) no contact; (1) contact; (2) expanded posterior flange
+19	binary	Exoccipital/occipital condyle: (0) does not participate; (1) does participate
+20	binary	Occipital condyle morphology: (0) hemispherical with groove; (1) short with no groove
+21	binary	Paraoccipital process articulation: (0) squamosal exclusively; (1) quadrate exclusively
+22	binary	Paraoccipital process ventral extent: (0) does not extend ventral to occipital condyle; (1) extends past condyle
+23	binary	Supraoccipital depth: (0) shallow; (1) deep antero-posteriorly/ sigmoid suture with exoccipital and prootic
+24	multistate	Squared pterygoid lappet: (0) no squared lappet; (1) squared lappet; (9) code without a listed anatomical definition
+25	multistate	Morphology of anterior interpterygoid vacuity: (0) slit-like; (1) absent; (2) broad with round ends
+26	binary	Pterygoids meet posteriorly to the posterior interpterygoid vacuity: (0) pterygoids do not meet; (1) pterygoids meet
+27	multistate	Pterygoids meet between the interpterygoid vacuities: (0) do not meet between vacuities; (1) do meet between vacuities; (9) code without a listed anatomical definition
+28	binary	Ectopterygoid/postorbital bar contact: (0) no contact; (1) contact
+29	binary	Dished pterygoids: (0) absent; (1) present
+30	binary	Posterior pterygoid/parasphenoid contact: (0) absent; (1) present
+31	binary	Parasphenoid morphology: (0) long, tapering anteriorly; (1) short and blunt
+32	multistate	Parasphenoid exposure anterior to the posterior interpterygoid vacuities: (0) exposed via extension of interpterygoid vacuities; (1) exposed with lateral pterygoid sutures; (9) code without a listed anatomical definition
+33	binary	Parasphenoid/basioccipital contact: (0) absent; (1) present
+34	binary	Basioccipital tubers reduced: (0) not reduced; (1) reduced / tuber facets confluent with basioccipital articulation
+35	binary	Palatine/internal naris: (0) palatine enters internal naris border; (1) excluded by vomer/maxilla contact
+36	binary	Premaxilla/anterior border of interior naris: (0) premaxilla enters anterior border; (1) excluded by vomer/maxilla contact
+37	binary	Sub-orbital fenestration: (0) absent; (1) present
+38	binary	Vomers extend far posterior to the internal nares on the midline: (0) do not; (1) extend posterior and meet pterygoids in wide, interdigitating suture
+39	multistate	Mandibular symphysis: (0) short; (1) scoop-like; (2) long
+40	multistate	Splenial in symphysis: (0) does not participate; (1) does participate; (2) participates significantly
+41	binary	Coronoid: (0) present; (1) absent
+42	multistate	Coronoid exposure on lateral mandible: (0) no exposure; (1) exposure; (9) code without a listed anatomical definition
+43	binary	Prearticular shelf/groove: (0) absent; (1) present
+44	binary	Jaw articulation relative to tooth row: (0) above or collinear with tooth row; (1) lower than tooth row
+45	binary	One or two caniniform maxillary teeth: (0) absent; (1) present
+46	multistate	Tooth form: (0) gracile, small root, narrow, no wear; (1) robust, large root, wear; (2) small/needle-like
+47	multistate	Number of premaxillary teeth: (0) 5 or fewer; (1) 6; (2) 7; (3) more than 7
+48	binary	Maxillary teeth: (0) fewer than 25; (1) more than 25
+49	binary	Axis rib articulation: (0) broad articulation with atlas centrum and/or other elements; (1) head confined to axis centrum
+50	multistate	Atlas/axis morphology: (0) no lateral exposure of atlas centrum on cup face; (1) lateral exposure; (2) no lateral exposure, but atlas and axis intercentra exclude atlas centrum ventrally
+51	multistate	Number of cervical vertebrae: (0) primitive; (1) increased; (2) reduced; (3) greater than 50
+52	multistate	Cervical centrum proportions: (0) length equal to height; (1) length greater than height; (2) length less than height
+53	binary	Zygopophyseal angle change: (0) no change in angle; (1) change
+54	binary	Cervical ventral keel: (0) absent; (1) present
+55	binary	Binocular-shaped cervical centra: (0) absent; (1) present
+56	binary	Cervical zygopophyses width: (0) subequal with centrum; (1) narrower than centrum
+57	multistate	Posterior articulation for succeeding neural spine, cervical vertebrae: (0) absent; (1) present; (2) articular contact shifted to the right
+58	multistate	Cervical rib articulation greatly elongate/ cervical ribs expanded and blade-like: (0) circular or sub circular; (1) elongate and blade like; (2) elongate and rectangular
+59	multistate	Anterior process of the cervical ribs: (0) present; (1) absent; (2) anterior process absent, rib strongly curved forwards
+60	multistate	Anterior neural flange on vertical neural spine: (0) absent; (1) present; (2) flange displaced to the left
+61	multistate	Neural spines, cervical vertebrae: (0) angled backward; (1) not angled; (2) tilted anteriorly
+62	binary	Lateral compression of neural spines, dorsal and cervical vertebrae: (0) not compressed; (1) compressed and blade-like
+63	multistate	Interclavicle posterior process: (0) absent; (1) present; (9) code without a listed anatomical definition
+64	multistate	Interclavicular form: (0) large with no scapula contact; (1) plate-like and dorsal to scapula; (2) reduced; (3) trapezoidal and perforate; (9) code without a listed anatomical definition
+65	multistate	Clavicle form: (0) long and bar-like; (1) reduced to a thin sheet on interclavicle; (2) triangular with posterior embayment and midline contact; (9) code without a listed anatomical definition
+66	binary	Scapulae meet in anterior median symphysis: (0) separated by clavicals/interclavical; (1) meet on midline
+67	binary	Anterior scapula process: (0) absent; (1) present
+68	multistate	Longitudinal pectoral bar: (0) absent; (1) formed by clavicle and coracoid; (2) formed by scapula and coracoid
+69	binary	Median coracoid perforations: (0) absent; (1) present
+70	multistate	Posterior coracoid extension with deep median embayment: (0) absent; (1) present; (2) not defined in the reference list
+71	binary	Pubis ventral (medial) margin: (0) convex; (1) concave
+72	binary	Median pelvic bar: (0) present; (1) absent
+73	binary	Angled humerus: (0) present; (1) absent
+74	binary	Distal end of humerus has two: (0) absent; (1) present
+75	binary	Distinct facet on distal end for supernumerary ossification: (0) absent; (1) present
+76	binary	Distinctly lunate ulna: (0) present; (1) absent
+77	binary	Epipodial morphology: (0) longer than broad; (1) equal or broader than broad
+78	multistate	Supernumerary ossifications, forelimb: (0) none; (1) epipodial row/pisiform; (2) propodial; (3) both
+79	binary	Humerus posterior flange: (0) absent; (1) present
+80	binary	Marked grove around margin of cervical vertebral articular faces: (0) absent; (1) present
+81	binary	Process of postorbital extends posteriorly along lateral margin of temporal fenestra: (0) present; (1) absent
+82	binary	Deep notch in posterior margin of clivus: (0) present; (1) absent
+83	binary	Length of retroarticular process: (0) short; (1) long
+84	multistate	Width of central pterygoid plate: (0) central plate absent; (1) narrow; (2) broad; (9) code without a listed anatomical definition
+85	binary	Height of sagittal crest: (0) low; (1) high
+86	binary	Sigmoid humeral shaft: (0) absent; (1) present
+87	binary	Pectoral foramen shape: (0) small and diagonal; (1) large and round
+88	binary	Anterior process coracoid: (0) none or very short; (1) half of pectoral fenestra or longer
+89	binary	Medial scapula process: (0) does not contact coracoid; (1) does contact coracoid
+90	multistate	radius shape: (0) hourglass shaped; (1) convex anterior margin; (2) concave anterior margin

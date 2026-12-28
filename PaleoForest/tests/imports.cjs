@@ -14,6 +14,9 @@ for (const file of ['js/pipeline.js', 'js/search.js', 'data/arackar/dataset.js']
 
 function bundled() {
   const expected = {
+    Eudyptes_calauina:[70,254,36,100,0],
+    Hadrokirus_martini:[31,85,3,100,0],
+    Pygoscelis_calderensis:[72,281,0,100,0],
     Stegouros_elengassen:[75,383,21,100,71],
     Stegouros_Frauenfelder:[66,190,0,100,58],
     Gonkoken_nanoi:[77,365,0,6,77],

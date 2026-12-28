@@ -1,0 +1,154 @@
+{
+  "species": "Eudyptes calauina",
+  "nTrees": 100,
+  "nTaxa": 70,
+  "nAges": 0,
+  "matrixCredit": "Chávez Hoffmeister, Carrillo Briceño & Nielsen (2014), Dataset S1, cols. 1–254",
+  "doi": "10.1371/journal.pone.0090043",
+  "url": "https://doi.org/10.1371/journal.pone.0090043.s002",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Gavia_immer",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 12,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 70,
+  "nChar": 254,
+  "ordered": [
+    3,
+    4,
+    7,
+    31,
+    33,
+    37,
+    38,
+    41,
+    75,
+    83,
+    88,
+    94,
+    95,
+    97,
+    98,
+    101,
+    109,
+    117,
+    118,
+    120,
+    128,
+    143,
+    165,
+    167,
+    178,
+    182,
+    183,
+    202,
+    208,
+    217,
+    225,
+    230,
+    236,
+    239,
+    243,
+    247
+  ],
+  "unique": 100,
+  "truncated": true,
+  "best": 739,
+  "scores": [
+    739
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 769,
+      "final": 739,
+      "best": 739,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 766,
+      "final": 743,
+      "best": 739,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 761,
+      "final": 739,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 768,
+      "final": 742,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 4,
+      "wagner": 750,
+      "final": 741,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 5,
+      "wagner": 750,
+      "final": 740,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 6,
+      "wagner": 760,
+      "final": 742,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 7,
+      "wagner": 770,
+      "final": 743,
+      "best": 739,
+      "archive": 3
+    },
+    {
+      "rep": 8,
+      "wagner": 762,
+      "final": 739,
+      "best": 739,
+      "archive": 4
+    },
+    {
+      "rep": 9,
+      "wagner": 758,
+      "final": 739,
+      "best": 739,
+      "archive": 5
+    },
+    {
+      "rep": 10,
+      "wagner": 752,
+      "final": 739,
+      "best": 739,
+      "archive": 6
+    },
+    {
+      "rep": 11,
+      "wagner": 760,
+      "final": 743,
+      "best": 739,
+      "archive": 6
+    }
+  ]
+}

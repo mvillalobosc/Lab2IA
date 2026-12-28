@@ -1,0 +1,287 @@
+# Cole et al. (2022), Nature Communications 13, 3912, doi 10.1038/s41467-022-31508-9, Supplementary Data 5.1.
+# Adaptación del bloque CHARSTATELABELS. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+# Se normalizaron separadores, ortografía, símbolos y algunas frases. Se conservaron los códigos.
+# G162, G176 y G204 siguen los índices 162, 174 y 202 del suplemento de Ksepka et al., doi 10.5061/dryad.ttdz08m1r.
+# Dos descripciones ambiguas en la tabla original (249, estado 4 y 250, estado 2) quedan señaladas en vez de inventar umbrales.
+# Las filas corresponden a taxones publicados. Los caracteres se numeran desde 1, los estados desde 0.
+1	multistate	Tip of mandibular rhamphotheca, profile in lateral view (GB1): (0) pointed; (1) slightly truncated; (2) strongly truncated, squared off; (3) truncated but with a rounded margin (procellariiform-like)
+2	binary	Longitudinal grooves on base of culmen (GB2): (0) absent; (1) present
+3	binary	Longitudinal grooves on base of latericorn and ramicorn (GB3): (0) absent; (1) present
+4	multistate	Feathering of maxilla (GB4): (0) totally unfeathered; (1) slightly feathered, less than half the length of maxilla; (2) feathering that reaches half the length of maxilla
+5	multistate	Ramicorn, inner groove at tip (GB5): (0) absent; (1) present and single; (2) present and double
+6	binary	Plates of rhamphotheca, inflated aspect (GB7): (0) absent; (1) present
+7	multistate	Gape (GB8): (0) not fleshy; (1) margin narrowly fleshy; (2) margin markedly fleshy
+8	multistate	Ramicorn color pattern (GB9): (0) black; (1) dark red; (2) pink; (3) yellowish; (4) orange; (5) green; (6) blue; (7) black rostrally and pinkish/orange caudally
+9	binary	Latericorn and ramicorn, light distal mark (GB10): (0) absent; (1) present
+10	multistate	Latericorn color (GB11): (0) black; (1) dark red and black; (2) orange; (3) yellow; (4) green; (5) blue
+11	multistate	Culminicorn (GB12): (0) black; (1) reddish orange; (2) pale orange
+12	multistate	Maxillary and mandibulary unguis, color (GB13): (0) black; (1) reddish orange; (2) yellow; (3) green; (4) blue-gray
+13	binary	Ramicorn, ultraviolet reflectance peak (corresponds to the orange spot) (KC14): (0) absent; (1) present
+14	multistate	Bill of downy chick, color (GB14): (0) dark; (1) with bright orange markings; (2) pale, variably horn to yellow; (3) subtle reddish markings at base; (4) bluish
+15	multistate	Bill of immature, color (GB15): (0) dark; (1) bicolored red and black; (2) red; (3) yellow; (4) gray
+16	binary	External nares (GB17): (0) present; (1) absent
+17	binary	Nostril tubes in adult (GB16): (0) absent; (1) present
+18	binary	Nostril tubes in hatchling (GB16): (0) absent; (1) present
+19	binary	External nares (KC19): (0) well-separated; (1) fused at midline
+20	multistate	Iris color (GB18): (0) brown; (1) silvery gray; (2) claret red; (3) yellow; (4) white
+21	binary	Scale-like feathers (GB19): (0) absent; (1) present
+22	binary	Rachis of contour feathers (GB20): (0) cylindrical; (1) flat and broad
+23	binary	Rectrices (GB21): (0) form a functional fan; (1) do not form a fan
+24	binary	Remiges (GB22): (0) differentiated from contour feathers; (1) indistinct from contour feathers
+25	binary	Apteria (GB23): (0) present; (1) absent
+26	binary	Molt of contour feathers (GB24): (0) gradual; (1) simultaneous
+27	binary	Yellow pigmentation in crown feathers (pileum) (GB25): (0) absent; (1) present
+28	binary	Head plumes (crista pennae) (GB26): (0) absent; (1) present
+29	binary	Head plumes (GB27): (0) compact; (1) sparse
+30	multistate	Head plumes (GB28): (0) directed dorsally; (1) directed posteriorly, not drooping; (2) directed posteriorly, drooping
+31	multistate	Head plumes, origin (GB29): (0) at base of bill close to gape; (1) on the recess between latericorn and culminicorn; (2) on forehead
+32	binary	Head plumes, color (GB30): (0) yellow; (1) orange
+33	multistate	Nape (occiput), crest development (GB31): (0) absent; (1) slight; (2) distinct
+34	multistate	Periocular region (GB32): (0) black; (1) white; (2) yellow; (3) bluish grey
+35	binary	Fleshy eyering (GB33): (0) absent; (1) present
+36	binary	White eyering (GB34): (0) absent; (1) present
+37	multistate	White eyebrow (supercilium) (GB35): (0) absent; (1) narrow, from postocular area; (2) narrow, from preocular area; (3) wide, from preocular area
+38	multistate	Loreal area (lorum), aspect (GB36): (0) feathered; (1) patch of bear skin extending from eye to base of culminicorn; (2) patch of bare skin extends from eye to gape, with narrow patch of bear skin at margin of lower beak; (3) patch of bare skin extends from eye to gape, with extensive patch of bear skin at margin of lower beak.
+39	binary	Auricular patch (regio auricularis) (GB37): (0) absent; (1) present
+40	multistate	Throat pattern (GB38): (0) black; (1) white; (2) yellw; (3) irregularly streaked; (4) with chinstrap
+41	multistate	Collar (GB39): (0) absent; (1) slight notch; (2) diffusely marked; (3) strongly demarked
+42	binary	Breast, golden color (GB40): (0) absent; (1) present
+43	multistate	Dorsum (GB41): (0) black; (1) dark bluish grey; (2) light bluish grey
+44	binary	Black marginal edge of dorsum between lateral collar and axillary patch, contrasting with dorsum (GB42): (0) absent; (1) present
+45	binary	Black dots irregularly distributed over white belly (GB43): (0) absent; (1) present
+46	binary	Flanks, dark lateral band reaching the breast (GB44): (0) absent; (1) present
+47	binary	Distinct dark axillary patch of triangular shape (GB45): (0) absent; (1) present
+48	binary	Flanks, extent of dorsal dark cover into the leg (GB46): (0) incomplete, not reaching tarsus; (1) complete, reaching tarsus
+49	binary	Rump, color (GB47): (0) indistinct in color from dorsum; (1) distinct white patch
+50	binary	Tail length (GB48): (0) short, the quills barely emerge from the rump; (1) quills distinctly developed
+51	binary	Outer rectrices, color (GB49): (0) same color as inner; (1) lighter than inner retrices
+52	binary	White line connecting leading edge of flipper with white belly (GB50): (0) absent; (1) present
+53	binary	Flipper, upperside, light notch at base (GB51): (0) absent; (1) present
+54	binary	Leading edge of flipper, pattern of upperside (GB52): (0) dark; (1) white
+55	multistate	Leading edge of flipper, pattern of underside (GB53): (0) white; (1) incompletely dark; (2) completely dark and wide
+56	binary	Flipper, underside, dark elbow patch (GB54): (0) absent; (1) present
+57	multistate	Flipper, underside, tip pattern (GB55): (0) immaculate; (1) patchy, in variable extent; (2) small circular dot present
+58	binary	Immature plumage, white eyebrow (supercilium) (GB56): (0) absent; (1) present
+59	multistate	Immature plumage, throat pattern (jugulum) (GB57): (0) black; (1) mottled; (2) white; (3) brown
+60	binary	Immature plumage, flanks, dark lateral band (GB58): (0) absent; (1) present
+61	binary	Chicks, hatching plumage (GB59): (0) feathered; (1) almost naked
+62	multistate	Dominant color pattern of first down (GB60): (0) pale gray; (1) distinctly brown; (2) bicolored, dark above and whitish bellow; (3) uniformly blackish gray
+63	multistate	Dominant color pattern of second down (GB61): (0) pale grey; (1) distinctly brown; (2) bicolored, dark above and whitish bellow; (3) uniformly blackish gray
+64	binary	Chick, second down, collar (GB62): (0) absent; (1) present
+65	multistate	Feet, dorsal color (GB63): (0) dark; (1) pink; (2) orange; (3) white-flesh; (4) blue
+66	binary	Feet, soles distinctly darker than dorsal surface (GB64): (0) absent; (1) present
+67	binary	Feet, unguis digiti (BG65): (0) flat; (1) compressed
+68	binary	Clutch size (GB65): (0) two eggs; (1) one egg
+69	binary	Incubatory sac (GB66): (0) absent; (1) present
+70	multistate	Nest (GB67): (0) no nest, incubation over the feet; (1) nest placed underground, either burrowed in sand or inside natural hollow or crack; (2) open nest, a shallow depression on bare ground or in midst of vegetation
+71	multistate	Size of first egg relative to the second egg (GB68): (0) similar; (1) first egg smaller; (2) first egg larger
+72	multistate	Creche (GB69): (0) absent; (1) small, 3-6 birds; (2) formed by dozens to hundreds of immatures
+73	multistate	Egg shape (BG71): (0) oval; (1) conical; (2) spherical
+74	binary	Ecstatic display (BG72): (0) absent; (1) present
+75	binary	Beak length (new): (0) approximately half of overall skull length; (1) elongate, approximately two thirds of overall skull length
+76	multistate	Premaxilla, tip (rostrum maxillare) (GB0): (0) pointed; (1) weakly hooked; (2) strongly hooked
+77	binary	Internarial bar (pila supranasalis) shape in cross section (C75): (0) suboval; (1) inverted U-shape
+78	binary	Premaxilla, frontal process, naso-premaxillary suture (BG95): (0) visible; (1) obliterated
+79	binary	Internarial bar (pila supranasalis), profile in lateral view (KC78): (0) dorsal edge curves smoothly to tip of beak; (1) pronounced step in dorsal edge
+80	binary	Nasal cavity, external naris (cavum nasi, apertura nasi ossea), caudal margin (OH5): (0) extended caudal to the rostral margin of the hiatus orbitonasalis; (1) not extended caudal to the rostral margin of the hiatus orbitonasalis
+81	binary	Nasal cavity,Internarial bar (pila supranasalis) (OH6): (0) wide throughout its length; (1) slender, slightly constricted laterally
+82	binary	Basioccipital, subcondylar fossa (fossa subcondylaris) (GB73): (0) absent or shallow; (1) deep
+83	binary	Supraoccipital, paired grooves for the exit of v. occipitalis externae (sulcus vena occipitalis externae) (BG74): (0) poorly developed; (1) deeply excavated
+84	binary	Frontal, shelf of bone bounding salt-gland fossa (fossa glandulae nasalis) laterally (OH10): (0) absent; (1) present
+85	binary	Processus postorbitalis, ventral tip (new): (0) tapering to a narrow point; (1) ending in a blunt squared tip
+86	binary	Squamosal, temporal fossa (fossa temporalis), size (BG76): (0) fossae separated by considerable wide surface (at least the width of the cerebellar prominence); (1) more extensive, fossae meeting or nearly meeting at midline of the skull
+87	multistate	Squamosal, temporal fossa (fossa temporalis), depth of caudal region (BG77): (0) flat; (1) shallow; (2) greatly deepened
+88	binary	Squamosal, development of the opening that transmits the a. ophthalmica externa in the caudoventral area of the temporal fossa (near nuchal crest) (BG78): (0) small or vestigial; (1) well-developed
+89	binary	Condylus occipitalis, development (new): (0) moderate size, width equals 1/3 or less the distance between the lateral margins of the left and right tuberculum basilare; (1) expanded, width reaching 1/2 of the distance between the lateral margins of the left and right tuberculum basilare
+90	binary	Orbit, fonticuli orbitocraniales (BG79): (0) small or vestigial; (1) broad and conspicuous openings
+91	binary	Facial foramen (foramen n. facialis) (BG92): (0) absent; (1) present
+92	multistate	Ectethmoid (BG80): (0) absent; (1) weakly developed, widely separate from the lacrimal; (2) well developed, contacting or fused to the lacrimal
+93	binary	Lacrimal (OH11): (0) unperforated; (1) perforated
+94	binary	Lacrimal, pneumatic foramen in shaft (new): (0) absent; (1) present
+95	multistate	Lacrimal (BG82): (0) reduced, concealed in dorsal view; (1) small portion exposed in dorsal view; (2) well-exposed in dorsal view
+96	binary	Lacrimal, contact with frontal (KT89): (0) suture; (1) fusion
+97	multistate	Lacrimal, dorsal process (BG83): (0) closely applied to the nasal; (1) rostral arm of dorsal process separated from the nasal by a slit-like rostro-caudally elongate opening; (2) extending caudolaterally as a sharp spine
+98	multistate	Jugal arch, bar shape in lateral view (BG93): (0) straight; (1) slightly curved; (2) ventrally bowed; (3) strongly curved, sigmoid shape
+99	binary	Jugal arch, dorsal process (this pointed process is located on the caudal end of the jugal, adjacent to the condyle for articulation with the quadrate) (BG94): (0) absent; (1) present
+100	multistate	Basitemporal plate (lamina parasphenoidalis), dorsoventral position with respect to the occipital condyle (BG86): (0) ventral to the level of the condyle; (1) at the level of the condyle; (2) dorsal to the level of the condyle, surface depressed
+101	multistate	Basipterygoid process (processus basipterygoideus) (BG87): (0) absent; (1) vestigial or poorly developed; (2) well-developed
+102	binary	Eustachian tubes (tuba auditiva) (BG88): (0) open or very little bony covering near the caudal end of the tube; (1) mostly enclosed by bone
+103	binary	Vomer (BG91): (0) laterally compressed, vertical laminae and free from palatines; (1) horizontally flattened laminae and ankylosed with palatines
+104	multistate	Palatine, lamella choanalis (BG90): (0) curved and smooth plate, slightly differentiated from main palatine blade; (1) ridged, distinct from main blade by a low keel; (2) extended vertically ventrally forming the crista ventralis
+105	multistate	Pterygoid, shape (BG89): (0) elongated; (1) slight lateral expansion of rostral end; (2) rostral end broad, pterygoid sub-triangular
+106	binary	Quadrate, relative lengths of otic and orbital processes (processus oticus and processus orbitalis) (KC102): (0) orbital process longer; (1) otic process longer
+107	multistate	Quadrate, otic process (processus oticus), rostral border, tubercle for m. adductor mandibulae externus, pars profunda (BG96): (0) absent; (1) present, as a ridge; (2) present, as a tubercle
+108	binary	Quadrate, otic process (processus oticus), rostral border, tubercle for m. adductor mandibulae externus, pars profunda (KC104): (0) contiguous with squamosal capitulum; (1) separated from squamosal capitulum
+109	binary	Quadrate, processus oticus, caudal margin in lateral view (A9): (0) straight; (1) flexed so as to be concave caudally
+110	binary	Tomial edge (crista tomialis) (BG97): (0) plane of tomial edge approximately at the level of the basitemporal plate (lamina parasphenoidalis); (1) dorsal to the level of the basitemporal plate
+111	binary	Mandible, symphysis (C101): (0) extensive bony connection; (1) short terminal bony connection
+112	binary	Mandible, posteriorly projected midline spur from dentary underlying symphysis (KC107): (0) absent; (1) present
+113	binary	Mandible, rostral fenestra (fenestra mandibulae rostralis) (OH8): (0) imperforate or small opening; (1) large opening
+114	binary	Mandible, ramus (BG101): (0) depth subequal over entire ramus; (1) pronounced deepening at midpoint
+115	binary	Mandible, ramus (KC112): (0) essentially straight or gently sloping; (1) pronounced ventral deflection near midpoint
+116	binary	Mandible, dentary, length of dorsal edge relative to mandibular ramus length in lateral view (BG103): (0) markedly more than half the length of ramus; (1) approximately half the length of ramus
+117	binary	Mandible, articular, medial process (processus medialis) (BG104): (0) not hoooked; (1) hooked
+118	binary	Mandible, angular, aspect in dorsal view (BG106): (0) sharply truncated caudally; (1) caudally projected, forming retroarticular process (processus retroarticularis)
+119	multistate	Mandible, processus retroarticularis (new): (0) absent; (1) present as a caudally directed process; (2) present as a dorsally curved process
+120	multistate	Mandible, angular, retroarticular process (processus retroarticularis), aspect in dorsal view in relation to the articular area for the quadrate between the lateral and medial condyles (condylus lateralis and condylus medialis) (BG105): (0) broad, approximately equal to the articular area; (1) moderately long, narrower than the articular area; (2) very long, longer and narrower than the articular area
+121	multistate	Mandible, medial emargination between medial and retroarticular processes (processus retroarticularis and processus medialis) (KC108): (0) absent; (1) weak concavity; (2) strong concavity
+122	binary	Atlas, processus ventralis (BG108): (0) absent or slightly developed; (1) well developed, high and prominent ridge on the dorsal surface of the arcus atlantis
+123	multistate	Transition to free cervicothoracic ribs (BG109): (0) starting at 13th cervical vertebra; (1) starting at 14th cervical vertebra; (2) starting at 15th cervical vertebra
+124	binary	Cervical vertebrae, transverse process (processus transversus) in last five cervical vertebrae (BG111): (0) not elongated laterally; (1) greatly elongated laterally
+125	multistate	Thoracic vertebrae, posteriormost vertebrae (KC114): (0) heterocoelous; (1) weakly opisthocoelous; (2) strongly opisthocoelous
+126	binary	Thoracic vertebrae, deep excavation on lateral face of posterior thoracic vertebrae (KC124): (0) absent; (1) present
+127	multistate	Synsacrum, number of incorporated vertebrae (C117): (0) eleven or less; (1) twelve; (2) thirteen; (3) fourteen; (4) fifteen or more
+128	binary	Synsacrum, height of crista synsacri between acetabula (KC126): (0) flat or weakly projected; (1) strongly projected
+129	binary	Synsacrum, ventral surface of first few incorporated vertebrae (A63): (0) rounded or flattened; (1) sharp, blade-like ventral margin
+130	binary	Synsacrum, first incorporated vertebra, position of fovea costalis (KS230): (0) cranial to level of processus trnasversus; (1) caudal to level of processus trnasversus
+131	multistate	Caudal vertebrae (BG113): (0) seven; (1) eight; (2) nine or more
+132	binary	Pygostyle, shape (KS232): (0) tapers to a narrow edge both dorsally and ventrally as in most volant birds; (1) triangular in cross-section with a wide, flat ventral margin
+133	multistate	Thoracic ribs, uncinate processes (costae, processes uncinati) (BG114): (0) elongate, narrow; (1) wide at base, spatulate; (2) extremely wide at base
+134	binary	Thoracic ribs, uncinate processes (costae, processes uncinati) (KC129): (0) fused to ribs; (1) unfused
+135	binary	Sternum, external spine (spina externa rostri) (OH13): (0) absent; (1) present
+136	multistate	Sternum, facies articularis furculae projects as a distinctive process (BG116): (0) absent; (1) present as small expansion; (2) present and expanded as a bifid or cup-shaped surface
+137	binary	Sternum, orientation of sulcus articularis coracoideus in ventral view (A15): (0) sulci oriented in essentially straight horizontal line; (1) sulci directed caudolaterally so as to together form an inverted U shape
+138	binary	Sternum, articular facets for coracoids (sulcus articularis coracoideus) (C122): (0) meet or overlap one another at midline; (1) separated by wide non-articulatory surface
+139	binary	Sternum, labrum externum (C123): (0) continues as sharp ridge onto the base of the spina externa; (1) fades away without continuing onto the base
+140	multistate	Sternum, caudal incisurae (KC133): (0) none; (1) two; (2) four
+141	binary	Sternum, trabecula lateralis projects caudal to main body of sternum (KS234): (0) no; (1) yes
+142	binary	Furcula, boss for articulation with acrocoracoid process on cranial margin: (0) absent; (1) presemt
+143	binary	Furcula, ramus (CL218): (0) sub-ovoid in cross-sectional omal end; (1) mediolaterally flattened and craniocaudally expanded at omal end
+144	multistate	Furcula, hypocleidium (apophysis furculae) (BG117): (0) absent or low knob-like process; (1) long, blade-like process; (2) two distinct ventral projections
+145	binary	Scapula, length relative to ulna (new): (0) shorter than ulna; (1) longer than ulna
+146	multistate	Scapula, acromion (CL223): (0) craniodorsally directed, nearly parallel to long axis of scapular shaft at apex; (1) forms a blunt triangular projection with apex directed approximately at 45 degree angle from long axis of scapular shaft; (2) narrow and tapering, apex omally directed; (3) narrow and tapering, apex directed at a right angle to scapular shaft; (4) broad triangular tab
+147	multistate	Scapula, facies articularis humeralis (KS235): (0) rounded, projecting from shaft of scapula; (1) compressed and ovoid, projecting from shaft of scapula; (2) flattened and nearly merged with shaft of scapula
+148	multistate	Scapula blade (BG118): (0) narrow and blade-like; (1) moderately widened with no distal expansion; (2) moderately widened with slight distal expansion; (3) broad, with paddle-like distal expansion
+149	binary	Coracoid, length (KC137): (0) shorter than humerus; (1) greatly elongated, longer than humerus
+150	multistate	Coracoid, scapular cotyle (scapula cotylaris) (CL217): (0) deep and socket-like; (1) moderately concave; (2) nearly flat
+151	binary	Coracoid, processus acrocoracoideus, region of tuberculum brachiale (AH22): (0) craniocaudally compressed; (1) craniocaudally expanded, with a large flat surface cranial to tuberculum brachiale
+152	binary	New: Coracoid, pocoracoid process in medial view: (0) projects nearly straight medialy; (1) deflected dorsally (viscerally)
+153	multistate	Coracoid, medial margin, coracoidal fenestra (OH14): (0) absent; (1) incomplete; (2) complete
+154	binary	Coracoid, foramen nervi supracoracoidei (K122): (0) absent; (1) present
+155	binary	Coracoid, sternal margin (extremitas sternalis coracoidei (BG120): (0) greatly expanded; (1) moderate expansion
+156	multistate	Coracoid, profile of the sternal margin (extremitas sternalis coracoidei) in ventral view (K124): (0) convex; (1) concave; (2) flat
+157	binary	Coracoid, facies articularis sternalis, dorsal surface (KS236): (0) single facet; (1) two facets
+158	binary	Coracoid, lateral process (processus lateralis): (0) absent or highly reduced; (1) well-developed
+159	binary	Humerus/femur proporitons (new): (0) humerus longer; (1) femur longer
+160	multistate	Humerus, flatness index (midshaft width / midshaft breadth) (new): (0) Circular or weakly flattened, flatness index <1.5; (1) Flattened, flatness index 1.5-2.0; (2) Highly flattened, flatness index >2.0
+161	binary	Humerus, head very developed and reniform, continuous with tuberculum dorsale (BG122): (0) absent; (1) present
+162	binary	Humerus, head width: (0) moderately expanded; (1) expanded to more than twice midshaft width
+163	binary	Humerus, head in posterior view(C132): (0) apex of humeral head located near midline; (1) humeral head slopes so that apex of humeral head located ventrally
+164	binary	Humerus, incisura capitis (K127): (0) essentially confluent with sulcus transversus; (1) clearly separated from sulcus transversus
+165	binary	Humerus, capital incisure (CL222): (0) extends to secondary tricipital fossa; (1) separated from secondary tricipital fossa
+166	binary	Humerus, pit for ligament insertion on proximal surface adjacent to head (K128): (0) absent or very shallow; (1) deep
+167	multistate	Humerus, orientation of intumescentia humeri and tuberculum ventrale (K129): (0) intumescentia projects ventrally from shaft, tuberculum oriented posteriorly; (1) intumescentia projects ventrally from shaft, tuberculum oriented ventrally; (2) intumescentia projected more cranioventrally (so as to be partially obscured in posterior view), tuberculum oriented cranioventrally
+168	binary	Humerus, proximal margin of tricipital fossa (fossa tricipitalis) (K135): (0) weak projection; (1) projects so as to be well-exposed in proximal view
+169	binary	Humerus, proximal border of tricipital fossa in ventral view (KT153): (0) concave proximal margin; (1) straight border
+170	multistate	Humerus, tricipital fossa (fossa tricipitalis) (BG123): (0) small with penetrating pneumatic foramina; (1) moderate fossa without pneumatic foramen; (2) deep fossa without pneumatic foramen
+171	binary	Humerus, tricipital fossa (fossa tricipitalis) (BG124): (0) single; (1) bipartite
+172	multistate	Humerus, deltoid crest, impressio m. pectoralis (BG125): (0) superficial poorly-defined groove; (1) shallow, well-defined oblong fossa; (2) deep, well-defined oblong fossa
+173	binary	NEW: Humerus, pectoralis fossa: (0) narrow; (1) wide
+174	binary	Humerus, impressio insertii m. supracoracoideus (K133): (0) small, semicircular scar; (1) greatly elongated with long axis sub-parallel to main axis of humeral shaft
+175	binary	Humerus, supracoracoideus insertion surface: (0) flat; (1) raised
+176	multistate	Humerus, distal extent of supracoracoideus insertion relative to the rim of the tricipital fossa: (0) proximal to rim; (1) level with rim; (2) well beyond rim distally
+177	multistate	Humerus, impressio insertii m. supracoracoideus and m. latissimus dorsi (K134): (0) separated by a wide gap; (1) separated by a moderate gap; (2) separated by small gap or confluent
+178	binary	Humerus, scar of latissimus dorsi: (0) linear; (1) circular
+179	binary	Humerus, coracobrachialis caudalis scar (CL219): (0) clearly separated from head; (1) scar contacts distal margin of head
+180	multistate	Humerus, coracobrachialis caudal scar (CL220): (0) deeply depressed, subcircular; (1) flat, ovoid, oriented dorsoventrally; (2) flat, elongate and oriented obliquely at approximately 45 degree angle to long axis of shaft; (3) flat, elongated and oriented more proximal-distally
+181	binary	Humerus, groove for coracobrachialis nerve (CL221): (0) absent or poorly defined; (1) sharp, narrow sulcus
+182	binary	Humerus, shaft, dorsoventral width (K136): (0) shaft thins or maintains width distally; (1) shaft widens distally
+183	binary	Humerus, nutrient foramen (foramen nutricum) (C143): (0) situated on ventral face of shaft; (1) situated on anterior face of shaft
+184	binary	Humerus, humeral arterial sulcus (new): (0) absent; (1) present
+185	binary	Humerus, anterior face of shaft elongate depression near ventral margin (C144): (0) absent; (1) present
+186	binary	Humerus, shaft, sigmoid curvature (K137): (0) absent or weak; (1) strong
+187	multistate	Humerus, scar for origin of m. brachialis (A34): (0) ovoid fossa on cranial face of humerus at distal end; (1) proximodistally elongate scar on dorsal margin of humeral shaft, with diagonally oriented proximal border; (2) proximodistally elongate scar on dorsal margin of humeral shaft, with chevron-shaped proximal border
+188	multistate	Humerus, development of dorsal supracondylar tubercle (processus supracondylar dorsalis) (BG126): (0) absent; (1) compact tubercle; (2) elongate process; (3) hyperelongate
+189	multistate	Humerus, demarcation of sulcus scapulotricipitalis (BG127): (0) not demarcated; (1) passage a well-marked groove; (2) development of short trochlear ridge positioned on the caudal face of the humerus and resulting in a deep sulcus; (3) development of a large trochlear ridge, extnding to the ventral border of the hemural shaft and forming a deep sulcus
+190	binary	Humerus, middle trochlear ridge (CH39): (0) extends completey to contact shelf adjacent to condylus ventralis; (1) does not extend to shelf (may coalesce with anterior trochlear ridge)
+191	binary	Humerus, posterior trochlear ridge (BG128): (0) extends beyond ventral margin of the humeral shaft; (1) does not extend beyond the humeral shaft
+192	multistate	Humerus, angle between main axis of shaft and tangent of ulnar and radial condyles (condylus dorsalis and condylus ventralis) (K141): (0) less than 45 degrees; (1) more than 45 degrees; (2) about 90 degrees
+193	binary	Humerus, ulnar condyle (condylus ventralis) (K142): (0) condyle projected and rounded; (1) condyle flattened
+194	multistate	Humerus, shelf adjacent to condylus ventralis: large, ratio of condyle width (K143): (0) shelf width >1.3; (1) moderate, ratio of condyle width: shelf width 1.3-2.0; (2) greatly reduced, less than half condyle width
+195	multistate	Radius, shaft (KC166): (0) sub-cylindrical; (1) flattened and moderately wide; (2) flattened and extremely borad
+196	binary	Radius, shaft, orientation (new): (0) straight; (1) deflected
+197	binary	Radius, marked crest on dorsal face, along cranial edge (new): (0) absent; (1) present
+198	binary	Radius, distinct notch in cranial margin at insertion of m. brachialis (new): (0) absent; (1) present
+199	binary	Radius, proximally projecting spike-like process at cranial margin (KS239): (0) absent; (1) present
+200	binary	Ulna incisura radialis (KS240): (0) concave in proximal view, so that the ulna contacts the proximal radius at both its caudal and ventral surfaces; (1) obsolete, so radius and ulna abut one another at a nearly flat contact
+201	binary	Ulna, distinct process extending toward sulcus humerotricipitalis of humerus (K145): (0) absent; (1) present
+202	binary	Ulna, processus condylaris dorsalis (new): (0) present; (1) absent
+203	multistate	Ulna, olecranon, position (modified from K144): (0) projects proximal to cotylae; (1) at same level as cotylae or slightly distal; (2) displaced well distal to cotylae
+204	binary	Ulna "jut-like edge": (0) absent; (1) present
+205	multistate	Ulna, olecranon, morphology (modified from K144): (0) rounded and knob-like; (1) rounded and tab-like; (2) squared and tab-like; (3) broad and rounded; (4) subtriangular
+206	binary	Ulna, tuberculum carpale (new): (0) present; (1) absent
+207	binary	Ulnare (KC169): (0) U-shaped; (1) triangular, fan-shaped wedge
+208	binary	Ulnare, distal angle (KS241): (0) rounded; (1) pointed
+209	binary	Carpometacarpus, length (new): (0) short, less than half of humerus length; (1) elgonated, more than half of humerus length
+210	binary	Carpometacarpus, pisiform process (processus pisiformis) (C155): (0) well-projected round tubercle; (1) reduced to a low ridge
+211	binary	Carpometacarpus, extensor process (processus extensorius) (KC175): (0) present; (1) absent
+212	binary	Carpometacarpus, separation between metacarpal I and trochlea carpalis (new): (0) proximal margin of metacarpal I placed far distal to that of trochlea carpalis; (1) nearly at same level
+213	binary	Carpometacarpus, distal extension of metacarpal I relative to spatum intermetacarpale (new): (0) does not extend to, or just reachs, proximal margin of spatum intermetacarpale; (1) extends well distal to level of spatum intermetacarpale
+214	binary	Carpometacarpus, distal facet on metacarpal I (C156): (0) absent; (1) present
+215	binary	Carpometacarpus, metacarpal II, distinct anterior bowing (C157): (0) absent; (1) present
+216	binary	Carpometacarpus, metacarpal II, distal expansion (KC176): (0) absent; (1) present
+217	binary	Carpometacarpus, extension of metacarpals II and III (C158): (0) subequal or III slightly shorter; (1) metacarpal III projects markedly distal of metacarpal II
+218	binary	Carpometacarpus, metacarpal III, tab-like caudal expnasion near distal third of element (new): (0) absent; (1) present
+219	binary	Carpometacarpus, metacarpal III, distal articular surface (facies articularis digitalis major) (C159): (0) wedge shaped or broadens anteriorly in distal view; (1) slightly depressed ovoid surface
+220	binary	Phalanx III-1, proximal process (BG130): (0) absent; (1) present
+221	binary	New: Phalanx II-1: (0) bearing pila cranialis and fossa dorsalis; (1) essentially flat
+222	binary	Manual phalanges: (C161): (0) much shorter than phalanx II-1; (1) phalanx II-1 and phalanx III-1 subequal in length
+223	binary	Phalanges of manus, length relative to carpometacarpus (BG131): (0) long; (1) short
+224	multistate	Fusion of ilia to synsacrum (K149): (0) unfused; (1) partially fused; (2) well fused
+225	binary	Pelvis, preacetabular ilia (KC181): (0) approach one another, but do not contact at midline; (1) contact at midline forming canalis iliosynsacralis
+226	binary	Pelvis, foramina intervertebralia large, forming wide openings on dorsal surface of pelvis (KC182): (0) absent; (1) present
+227	binary	Ilium, projected postiliac spine: (0) absent; (1) present
+228	binary	Pelvis, size of foramen ilioischiadicum and foramen acetabuli (OH16): (0) foramen ilioischiadicum smaller or similar in size; (1) foramen ilioischiadicum larger
+229	binary	Pelvis, fenestra ischiopubica (BG133): (0) very wide and closed at its caudal end; (1) slit-like and open at its caudal end
+230	binary	Pelvis, rounded flange of bone projecting dorsally from the lateral margin of the postacetabular ilium: (0) absent; (1) present
+231	multistate	Ischium, caudal extent in relation to postacetabular ilium (BG134): (0) ischium shorter than ilium; (1) ischium projects slightly beyond the ilium; (2) ischium produced far caudal to ilium
+232	binary	Femur, robusticity of shaft (new): (0) not markedly widened; (1) strongly expanded, midshaft width >15% of femur length
+233	binary	Femur, curvature of shaft in cranial view (new): (0) lateral margin nearly straight; (1) ); lateral margin cruved, especially at proximal 1/4th of bone
+234	multistate	Femur, scars on lateral face of trochanter (=impressiones iliotrochanteris) (new): (0) shallow depression near proximal margin; (1) deep depression near proximal margin; (2) flat at proximal margin, with deep dpression located more distally
+235	binary	Femur, medial and lateral linea intemuscularis (new): (0) distal third of shaft; (1) near midshaft
+236	binary	Patella (KC 187): (0) absent, unossified, or a small ossicle; (1) present as a large, block-like element
+237	binary	Patella shape (new): (0) short?, dorsal-ventral dimension less than 1.5 times cranial-caudal dimension; (1) ?long?, dorsal- ventral dimension more than 1.5 times cranial-caudal dimension
+238	multistate	Patella, sulcus m. ambiens (BG135): (0) shallow groove; (1) deep groove; (2) perforation
+239	binary	Patella, dorsal face (new): (0) falt or slightly convex; (1) concaave with prominent lip
+240	multistate	Tibiotarsus, crista patellaris (BG136): (0) slightly developed; (1) well-projected; (2) greatly enlarged
+241	binary	Tibiotarsus, shaft, craniocaudal flattening (C169): (0) weak, midshaft craniocaudal depth greater than 75% mediolateral width; (1) strong, midshaft craniocaudal depth equal to or less than 75% mediolateral width
+242	multistate	Tibiotarsus, sulcus extensorius (K139): (0) laterally positioned; (1) close to midline; (2) medially positioned
+243	binary	Tibiotarsus, relative cranial projection of distal condyles (new): (0) subequal projection; (1) medial projects much more strongly
+244	binary	Tibiotarsus, medial margin in distal view (KS242): (0) margin is nearly straight; (1) margin strongly convex
+245	binary	Tibiotarsus, condylus medialis and epicondylus medialis connected by ridge (new): (0) absent; (1) present
+246	binary	Tibiotarsus, condylus medialis with tab-like caudal projection from rim (new): (0) absent; (1) present
+247	binary	Tibiotarsus, notch in distal edge of medial condyle (condylus medialis) (AH38): (0) present; (1) absent
+248	binary	Tibiotarsus, lateral condyle (condylus lateralis) in lateral profile (AH37): (0) ovoid; (1) subcircular
+249	multistate	Tarsometatarsus, elongation index (proximodistal length / mediolateral width at proximal end) (BH139): (0) slender, EI >3.0; (1) shortened, 2.5<EI < 3.0; (2) strongly shortened 2.0<EI<2.5; (3) very strongly shortened EI < 2.0; (4) extremely flattened [threshold inconsistent in the original label]
+250	multistate	Tarsometatarsus, dimensions at midshaft (new): (0) mediolateral width and dorsoventral breadth subequal; (1) widened, width twice or more breadth; (2) narrow [comparison unclear in original label]
+251	binary	Tarsometatarsus, enclosed hypotarsal canals (canales hypotarsi) (BG141): (0) present; (1) absent
+252	binary	Tarsometatarsus, crista medialis hypotarsi (KS243): (0) present; (1) absent
+253	binary	Tarsometatarsus, relative plantar projection of medial and lateral hypotarsal crests (KT203): (0) medial crest projects farther than lateral; (1) projection of medial and lateral hypotarsal crests subequal
+254	binary	Tarsometatarsus, intermediate hypotarsal crests (crista intermediae hypotarsi) (K158): (0) distinct, separated by groove; (1) non-distinct
+255	binary	Tarsometatarsus, medial margin, pronounced convexity (K157): (0) absent; (1) present
+256	multistate	Tarsometatarsus, dorsal sulcus between metatarsals II and III (sulcus longitudinalis dorsalis medialis) (K159): (0) absent or barely perceptible; (1) shallow groove; (2) moderate groove; (3) deep groove
+257	multistate	Tarsometatarsus, proximal vascular foramina on plantar surface (K162): (0) foramen vasculare proximale mediale present, foramen vasculare proximale laterale absent or vestigial; (1) both foramina present; (2) foramen vasculare proximale laterale present, foramen vasculare proximale mediale absent or vestigial
+258	multistate	Tarsometatarsus, medial vascular foramen ((modified from BG139+140): (0) opens distal to crest; (1) opens lateral to crest; (2) perforates crest
+259	multistate	Tarsometatarsus, insertion of m. tibialis cranials: (0) two large, subequal tubercles, placed near medial and lateral margins of metatarsal III; (1) single large ovoid tubercle near center of metatarsal III, with much smaller insertion on lateral face of metatarsal II; (2) two partially merged scars on metatarsal III, with medial scar more proximally placed.
+260	binary	Tarsometatarsus, insertion of m. tibialis cranialis (new): (0) placed on the proximal third of the shaft; (1) displaced distally, to near midpoint of shaft
+261	multistate	Tarsometatarsus, distal vascular foramen (foramen vasculare distale) (K163): (0) present, separated from incisura intertrochlearis lateralis by osseous bridge; (1) present, open distally; (2) absent
+262	multistate	Tarsometatarsus, metatarsal IV (K160): (0) distal end projects laterally; (1) nearly straight; (2) distal end deflected medially
+263	multistate	Tarsometatarsus, trochleae in distal view (modified from KT211): (0) aligned in an arc, with MTII more plantarly displaced than IV; (1) MTIII and MTIV aligned, MTII displaced plantarly; (2) all in a row, or lightly arced; (3) trochlea metatarsi IV displaced dorsally
+264	binary	M. latissimus dorsi, pars cranialis, accessory slip (BG143): (0) absent; (1) present
+265	binary	M. latissimus dorsi, pars cranialis and pars caudalis (BG144): (0) separated; (1) fused
+266	multistate	M. latissimus dorsi, pars metapatagialis, development (BG145): (0) wide; (1) intermediate; (2) narrow
+267	binary	M. serratus profundus, cranial fascicle (BG146): (0) absent; (1) present
+268	binary	M. deltoideus, pars propatagialis, subdivision in superficial and deep layers (BG147): (0) undivided; (1) divided
+269	binary	M. deltoideus, pars major (BG148): (0) triangular or fan-shaped; (1) strap-shaped
+270	multistate	M. deltoideus, pars major, caput caudale (BG149): (0) short; (1) intermediate; (2) long
+271	binary	M. deltoideus, pars minor, origin on the clavicular articulation of the coracoid (BG150): (0) absent; (1) present
+272	binary	M. ulnometacarpalis ventralis (BG151): (0) absent; (1) present
+273	binary	M. iliotrochantericus caudalis (BG152): (0) narrow; (1) wide
+274	multistate	M. iliofemoralis, origin (BG153): (0) tendinous; (1) partially tendinous and partially fleshy; (2) totally fleshy
+275	binary	M. flexor perforatus digitis IV, rami II-III (BG154): (0) free; (1) fused
+276	binary	M. flexor perforatus digitis IV, rami I-IV (BG155): (0) free; (1) fused
+277	binary	M. flexor perforatus digitis IV, insertion of middle rami (BG156): (0) on phalanx 3; (1) on phalanx 4
+278	binary	M. latissimus dorsi, pars caudalis, additional origin from dorsal process of vertebrae (BG157): (0) absent; (1) present
+279	multistate	Oral mucosa (bucca, tunica mucosa oris), buccal papillae group on the medial surface of the lower jaw (ramus mandibularis) at the level of the rictus (BG 158): (0) small number of rudimentary papillae with no clear arrangement; (1) large, elongated papillae with no clear arrangement; (2) two clear rows of short conical papillae
+280	binary	Tracheal rings (KC219): (0) single; (1) bifurcated
+281	multistate	Pedal digit I (KF245): (0) small, with metatarsal I and single phalanx both present; (1) metatarsal I reduced to an ossicle, claw represented by a minute ossicle or lost; (2) metatarsal I absent

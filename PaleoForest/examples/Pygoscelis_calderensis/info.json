@@ -1,0 +1,102 @@
+{
+  "species": "Pygoscelis calderensis",
+  "nTrees": 100,
+  "nTaxa": 72,
+  "nAges": 0,
+  "matrixCredit": "Cole et al. (2022), Supplementary Data 5.1, Genomic insights into the secondary aquatic transition of penguins",
+  "doi": "10.1038/s41467-022-31508-9",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Gavia_immer",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 10,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 72,
+  "nChar": 281,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 581,
+  "scores": [
+    581
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 606,
+      "final": 582,
+      "best": 582,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 605,
+      "final": 582,
+      "best": 582,
+      "archive": 3
+    },
+    {
+      "rep": 2,
+      "wagner": 610,
+      "final": 582,
+      "best": 582,
+      "archive": 4
+    },
+    {
+      "rep": 3,
+      "wagner": 620,
+      "final": 581,
+      "best": 581,
+      "archive": 1
+    },
+    {
+      "rep": 4,
+      "wagner": 613,
+      "final": 583,
+      "best": 581,
+      "archive": 1
+    },
+    {
+      "rep": 5,
+      "wagner": 639,
+      "final": 581,
+      "best": 581,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 610,
+      "final": 583,
+      "best": 581,
+      "archive": 2
+    },
+    {
+      "rep": 7,
+      "wagner": 599,
+      "final": 584,
+      "best": 581,
+      "archive": 2
+    },
+    {
+      "rep": 8,
+      "wagner": 627,
+      "final": 582,
+      "best": 581,
+      "archive": 2
+    },
+    {
+      "rep": 9,
+      "wagner": 618,
+      "final": 581,
+      "best": 581,
+      "archive": 3
+    }
+  ]
+}

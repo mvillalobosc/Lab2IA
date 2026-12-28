@@ -111,21 +111,21 @@ function emptyMx(name) {
 /* Bloque cnames de TNT a partir de las descripciones: «Nombre: (0) a; (1) b»
    vuelve a «{c Nombre a b;». Los espacios pasan a guiones bajos y los
    caracteres sin descripción se omiten. */
-function cnamesString(mx) {
+function cnamesString(mx, notes) {
   if (!mx.cnames || !mx.cnames.some(Boolean)) return '';
-  const w = s => s.replace(/[\s;{}]+/g, '_').replace(/^_+|_+$/g, '') || '_';
   const lines = [];
   mx.cnames.forEach((d, c) => {
     if (!d) return;
-    const m = /^(.*?):\s*\(0\)\s*(.*)$/.exec(d);
-    if (!m) { lines.push(`{${c} ${w(d)};`); return; }
-    const states = m[2].split(/;\s*\(\d+\)\s*/).map(x => x.trim()).filter(Boolean);
-    lines.push(`{${c} ${w(m[1])} ${states.map(w).join(' ')};`);
+    const {words,lossless} = PFImport.cnameEntry(d);
+    lines.push(`{${c} ${words};`);
+    // TNT lee cnames de forma normal. Conservar solo el texto que no puede
+    // expresarse literalmente con sus separadores de palabras y de campos.
+    if (!lossless) notes.push(`/* PF-CNAME-1 ${c} ${encodeURIComponent(JSON.stringify(d))} */\n`);
   });
   return 'cnames\n' + lines.join('\n') + '\n;\n';
 }
 function cname(mx, c) { return (mx.cnames && typeof mx.cnames[c] === 'string') ? mx.cnames[c] : ''; }
-function cleanCname(v) { return String(v == null ? '' : v).replace(/[\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2000); }
+function cleanCname(v) { return String(v == null ? '' : v).replace(/[\x00-\x1f]+/g, ' ').trim(); }
 function nChar(mx) { return mx.taxa.length ? mx.matrix[mx.taxa[0]].length : 0; }
 function mxStats(mx) {
   const n = nChar(mx); let miss = 0, gaps = 0, poly = 0, cells = mx.taxa.length * n, maxSt = 0;
@@ -203,11 +203,11 @@ function ccodeString(mx, base) {
   return 'ccode ' + parts.join(' ') + ' ;';
 }
 function tntString(mx) {
-  const n = nChar(mx);
+  const n = nChar(mx), notes = [];
   const quote = tx => /^[A-Za-z_][A-Za-z_0-9.-]*$/.test(tx)&&!/^(ccode|proc)$/i.test(tx) ? tx : "'" + tx.replace(/'/g, "''") + "'";
   const w = mx.taxa.reduce((max,tx) => Math.max(max, quote(tx).length), 8) + 2;
   const rows = mx.taxa.map(tx => quote(tx).padEnd(w) + mx.matrix[tx].map(v => v.length > 1 ? '[' + v + ']' : v).join(''));
-  return `xread\n'${mx.name.replace(/['\r\n]/g, ' ')} — PaleoForest'\n${n} ${mx.taxa.length}\n${rows.join('\n')}\n;\n${ccodeString(mx, 0)}\n${cnamesString(mx)}proc/;\n`;
+  return `xread\n'${mx.name.replace(/['\r\n]/g, ' ')} — PaleoForest'\n${n} ${mx.taxa.length}\n${rows.join('\n')}\n;\n${ccodeString(mx, 0)}\n${cnamesString(mx, notes)}proc/;\n${notes.join('')}`;
 }
 function loadTNT(raw, name) {
   const m = PFExchange.matrix(raw, S.lang, 0);
@@ -298,13 +298,13 @@ function setMatrix(mx, cfg = initialConfig, base = 0, notice = '') {
   if (S.run) return;
   loadSeq++;
   past.length = future.length = 0;
-  Object.assign(S, {mx, notice, wide:false, cfg:{...cfg}, tab:0, page:0, mxq:'', mxView:'cells', ccBase:base, res:null, mk:null});
+  Object.assign(S, {mx, notice, charTx:null, charQuery:"", charScored:!!mx?.exampleKey, wide:false, cfg:{...cfg}, tab:0, page:0, mxq:'', mxView:'cells', ccBase:base, res:null, mk:null});
   renderSteps(); render();
   if (mx) toast(t('mx_loaded'));
 }
 function snap() {
   const wrap = $('.mxwrap, #char-wrap');
-  return {data:JSON.stringify(matrixData(S.mx)), page:S.page, q:S.mxq, view:S.mxView,
+  return {data:JSON.stringify(matrixData(S.mx)), page:S.page, q:S.mxq, view:S.mxView, charScored:S.charScored, charQuery:S.charQuery, charTx:S.charTx,
     x:wrap?.scrollLeft || 0, y:wrap?.scrollTop || 0};
 }
 function pushSnap(stack, snapshot) {
@@ -350,7 +350,7 @@ function restore(redo) {
   if (!stack.length) return;
   pushSnap(redo ? past : future, snap());
   const pos = stack.pop();
-  Object.assign(S, {mx:makeMatrix(JSON.parse(pos.data)), page:pos.page, mxq:pos.q, mxView:pos.view});
+  Object.assign(S, {mx:makeMatrix(JSON.parse(pos.data)), page:pos.page, mxq:pos.q, mxView:pos.view, charScored:pos.charScored, charQuery:pos.charQuery, charTx:pos.charTx});
   changed(); drawAt(pos);
 }
 addEventListener('keydown', e => {
@@ -369,6 +369,7 @@ function importError(msg) {
   target.hidden = false;
 }
 function loadInputMatrix(mx,notice){
+ PFExchange.attachLabels(mx,S.lang);
  const linked=PFExchange.match(mx,S.lang);
  if(!linked)return setMatrix(mx,initialConfig,0,notice);
  mx.exampleKey=linked.key;
@@ -389,6 +390,7 @@ async function readTNT(f) {
       loadInputMatrix(mx,info);
     } else if (/\.json$/i.test(f.name) || raw.trimStart().startsWith('{')) {
       const p = projectFromText(raw);
+      if(!p.mx.cnames.length)PFExchange.attachLabels(p.mx,S.lang);
       setMatrix(p.mx, p.cfg, p.base);
     } else {
       let notice = '';
@@ -446,6 +448,11 @@ function go(i) {
 }
 
 /* =============================== 1. matriz =============================== */
+function focalTaxon(mx){
+  return mx.taxa.includes(S.charTx)?S.charTx:PFCases.focal(mx);
+}
+const trChar=(es,en,pt)=>PFCases.pick(S.lang,es,en,pt);
+function stateReading(mx,c,tx){return PFCases.readState(mx,c,tx,S.lang)}
 function viewMatrix() {
   const M = S.mx;
   if (!M) return `
@@ -468,10 +475,18 @@ function viewMatrix() {
     </div>`;
 
   const st = mxStats(M), n = st.n;
-  const pages = Math.max(1, Math.ceil(n / S.perPage));
+  const chars=S.mxView==='chars', selected=chars?focalTaxon(M):null;
+  const normalize=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const query=chars?normalize(S.charQuery.trim()):'';
+  const observed=chars?M.matrix[selected].filter(PFCases.observed).length:0;
+  const scored=chars&&S.charScored&&observed>0;
+  const indices=Array.from({length:n},(_,i)=>i).filter(i=>
+    (!scored||PFCases.observed(M.matrix[selected][i]))&&(!query||normalize(cname(M,i)).includes(query)));
+
+  const pages = Math.max(1, Math.ceil(indices.length / S.perPage));
   S.page = Math.min(S.page, pages - 1);
   const c0 = S.page * S.perPage, c1 = Math.min(n, c0 + S.perPage);
-  const cols = []; for (let c = c0; c < c1; c++) cols.push(c);
+  const cols = indices.slice(c0,c1);
 
   const head = cols.map(c => {
     const cls = (M.inactive.has(c) ? 'off ' : '') + (M.ordered.has(c) ? 'ord' : '');
@@ -498,7 +513,8 @@ function viewMatrix() {
     const cov = Math.round(100 * (M.taxa.length - cs.missing - (M.gapAsState ? 0 : cs.gaps)) / M.taxa.length);
     return `<tr class="${M.inactive.has(c) ? 'off' : ''}" data-c="${c}">
       <td class="c1">${c + 1}</td>
-      <td class="cn"><input class="cname" type="text" maxlength="2000" data-c="${c}" value="${esc(cname(M,c))}" placeholder="${esc(t('mx_desc_ph'))}" aria-label="${esc(t('mx_desc'))} ${c + 1}" title="${esc(cname(M,c))}"></td>
+      <td class="cn"><textarea class="cname" rows="2" data-c="${c}" placeholder="${esc(M.exampleKey?trChar('Sin descripción verificada','No verified description','Sem descrição verificada'):t('mx_desc_ph'))}" aria-label="${esc(t('mx_desc'))} ${c + 1}">${esc(cname(M,c))}</textarea>
+        <div class="tx-reading" data-c="${c}">${esc(stateReading(M,c,selected))}</div></td>
       <td class="st">${cs.states.length ? esc(cs.states.join(' ')) : '<span class="c1">—</span>'}</td>
       <td>${cov}%</td>
       <td>${cs.poly || '<span class="c1">·</span>'}</td>
@@ -564,7 +580,7 @@ function viewMatrix() {
       </div>` : ''}
       <form id="mx-goto">
         <label for="mx-number">${esc(t('jump'))}</label>
-        <input id="mx-number" type="number" required min="1" max="${n}" value="${c0+1}">
+        <input id="mx-number" type="number" required min="1" max="${n}" value="${(cols[0]??0)+1}">
         <button class="toolbtn" type="submit">${esc(t('jump_go'))}</button>
       </form>
     </div>
@@ -588,19 +604,36 @@ function viewMatrix() {
         <button class="toolbtn" id="add-char" >${ic(SVGI.plus)}${esc(t('mx_addchar'))}</button>
         <button class="toolbtn" id="mx-expand" aria-pressed="${!!S.wide}" title="${esc(t(S.wide ? 'shrink_grid' : 'expand_grid'))}">${ic(S.wide ? SVGI.collapse : SVGI.expand)}${esc(t(S.wide ? 'shrink_grid' : 'expand_grid'))}</button>
       </div>
+      ${M.cnames.some(Boolean)?'<div id="cell-description" class="cell-description" aria-live="polite"></div>':''}
       <div class="mxwrap"><table class="mxtbl"><caption class="vh">${esc(t('mx_h'))}</caption><thead><tr><th class="tx" scope="col">${esc(t('mx_taxa'))}</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
     </div>` : `
     <div class="card pad">
+      <div class="char-options">
+        <label>${trChar('Estado en','State in','Estado em')}
+          <select id="char-taxon">${M.taxa.map((tx,i)=>`<option value="${i}"${tx===selected?' selected':''}>${esc(tx.replaceAll('_',' '))}</option>`).join('')}</select>
+        </label>
+        <label>${trChar('Buscar en las descripciones','Search descriptions','Pesquisar nas descrições')}
+          <input type="search" id="char-search" value="${esc(S.charQuery)}" placeholder="${trChar('Nombre o estado','Name or state','Nome ou estado')}">
+        </label>
+      </div>
+      <div class="char-display">
+        <div class="seg" id="char-scope">
+          <button data-scored="1" class="${scored?'on':''}" aria-pressed="${scored}" ${observed?'':'disabled'}>${trChar('Con dato','Scored','Com dado')} (${observed})</button>
+          <button data-scored="0" class="${scored?'':'on'}" aria-pressed="${!scored}">${trChar('Todos','All','Todos')} (${n})</button>
+        </div>
+        <span class="char-coverage" aria-live="polite"></span>
+        <button id="char-list" class="toolbtn" type="button">${ic(SVGI.dl)}${trChar('Lista completa','Full list','Lista completa')} · TXT</button>
+      </div>
       <div class="mxpage">
         <button class="toolbtn" id="pg-prev" ${S.page === 0 ? 'disabled' : ''}>${ic(SVGI.arrowL)}${esc(t('mx_prev'))}</button>
-        <span class="mono">${esc(t('mx_page'))} ${S.page + 1} ${esc(t('mx_of'))} ${pages} · ${esc(t('mx_char'))} ${c0 + 1}–${c1}</span>
+        <span class="mono">${esc(t('mx_page'))} ${S.page+1} ${esc(t('mx_of'))} ${pages} · ${indices.length} ${esc(t('mx_charpanel'))}</span>
         <button class="toolbtn" id="pg-next" ${S.page >= pages - 1 ? 'disabled' : ''}>${esc(t('mx_next'))}${ic(SVGI.arrowR)}</button>
       </div>
       <div class="tbl-wrap" id="char-wrap" style="max-height:460px;overflow:auto">
         <table class="cetbl"><thead><tr>
           <th scope="col">#${qm('mx_num')}</th><th scope="col">${esc(t('mx_desc'))}${qm('mx_desc')}</th><th scope="col">${esc(t('mx_st'))}${qm('mx_st')}</th><th scope="col">${esc(t('mx_cov'))}${qm('mx_cov')}</th><th scope="col">${esc(t('mx_poly'))}${qm('mx_poly')}</th>
           <th scope="col">${esc(t('mx_type'))}${qm('mx_type')}</th><th scope="col">${esc(t('mx_act'))}${qm('mx_act')}</th><th scope="col">${esc(t('mx_w'))}${qm('mx_w')}</th><th scope="col"><span class="vh">${esc(t('delete'))}</span></th>
-        </tr></thead><tbody>${chRows}</tbody></table>
+        </tr></thead><tbody>${chRows||`<tr><td colspan="9">${esc(t('no_match'))} ${scored?trChar('Prueba con «Todos».','Try “All”.','Tente «Todos».'):''}</td></tr>`}</tbody></table>
       </div>
       ${Object.keys(M.costs).length ? `<p class="viewnote" style="margin-top:12px">${esc(t('mx_sank_slow').replace('{n}', Object.keys(M.costs).length))}</p>` : ''}
       <div class="eyebrow" style="margin-top:20px">${esc(t('mx_ccode'))}${qm('mx_ccode')}</div>
@@ -646,7 +679,10 @@ function wireMatrix() {
   $('#mx-save').onclick = () => exportProject();
   $('#undo').onclick = () => restore(false);
   $('#redo').onclick = () => restore(true);
-  $$('#mx-view button').forEach(b => b.onclick = () => { S.mxView = b.dataset.v; render(); });
+  $$('#mx-view button').forEach(b => b.onclick = () => {
+    if(S.charQuery||S.charScored)S.page=0;
+    S.charQuery=''; S.mxView = b.dataset.v; render();
+  });
   $('#pg-prev').onclick = () => { S.page--; render(); };
   $('#pg-next').onclick = () => { S.page++; render(); };
   $('#mx-dl').onclick = () => download(fileStem()+'.tnt', tntString(M));
@@ -660,7 +696,7 @@ function wireMatrix() {
       if (!first) { toast(t('no_match'), true); return; }
       focusCell(+first.cells[0].dataset.tx, c);
     } else {
-      S.page = Math.floor(c / S.perPage);
+      S.charQuery = ''; S.charScored=false; S.page = Math.floor(c / S.perPage);
       render();
       const row = $('#char-wrap tr[data-c="'+c+'"]');
       row.scrollIntoView({block:'center',inline:'nearest'});
@@ -709,11 +745,39 @@ function wireMatrix() {
     if (row) focusCell(+row.cells[0].dataset.tx, nChar(M)-1);
   };
   wireCells();
+  function describeCount(){
+    const label=$('.char-coverage');
+    if(label)label.textContent=M.cnames.filter(Boolean).length+' / '+nChar(M)+' '+trChar('con descripción','described','com descrição');
+  }
+  if($('#char-taxon')){
+    describeCount();
+    $('#char-taxon').onchange=e=>{
+      S.charTx=M.taxa[+e.target.value];
+      S.page=0;render();$('#char-taxon').focus({preventScroll:true});
+    };
+    $$('#char-scope button').forEach(b=>b.onclick=()=>{
+      S.charScored=b.dataset.scored==='1';S.page=0;render();
+      $('#char-scope button.on').focus({preventScroll:true});
+    });
+    $('#char-list').onclick=()=>{
+      const tx=focalTaxon(M);
+      const lines=M.matrix[tx].map((val,i)=>[i+1,cname(M,i),stateReading(M,i,tx)].join('\t'));
+      download(tx.replace(/[^\w.-]+/g,'_')+'_characters.txt',
+        '\uFEFF# '+tx+'\r\n'+['#',t('mx_desc'),trChar('Estado en','State in','Estado em')+' '+tx].join('\t')+'\r\n'+lines.join('\r\n')+'\r\n');
+    };
+    $('#char-search').oninput=e=>{
+      const q=e.target, cursor=q.selectionStart;
+      S.charQuery=q.value;S.page=0;render();
+      const next=$('#char-search');next.focus({preventScroll:true});next.setSelectionRange(cursor,cursor);
+    };
+  }
   $$('.cname').forEach(i => i.onchange = () => {
     const c = +i.dataset.c, v = cleanCname(i.value);
     if (v === cname(M, c)) { i.value = v; return; }
     edit(() => { while (M.cnames.length < nChar(M)) M.cnames.push(''); M.cnames[c] = v; }, false);
-    i.value = v; i.title = v;
+    i.value = v;
+    describeCount();
+    i.nextElementSibling.textContent=stateReading(M,c,focalTaxon(M));
   });
   $$('.tysel').forEach(sel => sel.onchange = () => edit(() => setCharType(M, +sel.dataset.c, sel.value)));
   $$('.cmx').forEach(b => b.onclick = () => openCosts(+b.dataset.c));
@@ -838,6 +902,7 @@ function commitCell(td) {
   if (!v) { toast(t('invalid_state'),true); return; }
   if (v === old) return;
   edit(() => updateState(ti,c,v), false);
+  showCellDescription(M.taxa[ti],c);
   td.classList.toggle('q', v === '?'); td.classList.toggle('g', v === '-'); td.classList.toggle('p', v.length>1);
   const st = mxStats(M), values = $$('#mx-stats .v');
   values[2].textContent = st.richness;
@@ -870,9 +935,20 @@ function selectState(td) {
   selection.removeAllRanges();
   selection.addRange(range);
 }
+function showCellDescription(tx,c){
+  const box=$('#cell-description');
+  if(!box)return;
+  const title=document.createElement('strong'), desc=document.createElement('span'), state=document.createElement('span');
+  title.textContent=t('mx_char')+' '+(c+1);
+  desc.textContent=cname(S.mx,c)||trChar('Sin descripción','No description','Sem descrição');
+  state.textContent=tx.replaceAll('_',' ')+' · '+stateReading(S.mx,c,tx);
+  box.replaceChildren(title,desc,state);
+}
 function wireCells() {
   const table = $('.mxtbl');
   if (!table) return;
+  const first=table.querySelector('th[data-c]');
+  if(first)showCellDescription(focalTaxon(S.mx),+first.dataset.c);
   for (const th of $$('th[data-tx], th[data-c]',table)) {
     th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } };
     th.onclick = () => th.dataset.tx != null ? editTaxon(+th.dataset.tx) : toggleChar(+th.dataset.c);
@@ -885,6 +961,7 @@ function wireCells() {
     td.tabIndex = 0;
     selectState(td);
     $('#mx-number').value = +td.dataset.c + 1;
+    showCellDescription(S.mx.taxa[+td.dataset.tx],+td.dataset.c);
   });
   table.addEventListener('focusout',e => {
     if (e.target.matches('td[contenteditable]') && table.isConnected) commitCell(e.target);
@@ -1455,7 +1532,7 @@ function wireResults() {
          tiempo evita que un envío viejo reviva días después. */
       localStorage.setItem('pf_handoff', JSON.stringify({
         from: 'inferencia', at: Date.now(), name: S.mx.name, taxa: S.mx.taxa,
-        exampleKey:S.mx.exampleKey, matrix:S.mx.matrix, ordered:[...S.mx.ordered], inactive:[...S.mx.inactive], weights:S.mx.weights,
+        exampleKey:S.mx.exampleKey, matrix:S.mx.matrix, cnames:S.mx.cnames, ordered:[...S.mx.ordered], inactive:[...S.mx.inactive], weights:S.mx.weights,
         gapAsState:S.mx.gapAsState, nst:Math.max(8,mxStats(S.mx).maxSt + 1), costs:S.mx.costs,
         implied:R.cfg.weighting === 'iw' ? R.cfg.k : null,
         newicks: R.newicks,
