@@ -11,9 +11,9 @@ for (const f of ['js/pipeline.js','js/cases.js']) vm.runInThisContext(read(f), {
 require('../js/search.js');
 
 async function main(key, option) {
-  if (!['gonkoken','stegouros','stegouros-f','atacamatitan','orretherium','aristonectes','notiomastodon'].includes(key) ||
+  if (!['gonkoken','stegouros','stegouros-f','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes'].includes(key) ||
       (option && option !== '--solo-verificar') || process.argv.length > 4) {
-    throw new Error('Uso · node tools/calcular.cjs gonkoken | stegouros | stegouros-f | atacamatitan | orretherium | aristonectes | notiomastodon [--solo-verificar]');
+    throw new Error('Uso · node tools/calcular.cjs gonkoken | stegouros | stegouros-f | atacamatitan | orretherium | aristonectes | notiomastodon | gondwananectes [--solo-verificar]');
   }
   const sample = PFCases.get(key);
   const dir = 'examples/' + sample.path + '/';
