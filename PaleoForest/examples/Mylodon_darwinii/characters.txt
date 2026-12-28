@@ -1,0 +1,384 @@
+# Boscaini, Pujos & Gaudin (2019) Zoologica Scripta 48: 691-710, Appendix S7. Columns: number, type, definition with states.
+1	binary	Teeth: (0) absent; (1) present [Gaudin 2004: ch. 1].
+2	ordered	Dental formula: (0) typical mammalian dentition, with true incisors, canines, and postcanines; (1) identifiable incisors, canines, etc. absent, at least 7 upper teeth, 8 lower teeth; (2) 5 upper teeth, 4 lower teeth; (3) 4 uppers, 4 lowers; (4) 4 uppers, 3 lowers [Gaudin 2004: ch. 2].
+3	multistate	Toothrow: (0) horizontal in lateral view; (1) upper toothrow concave, lower toothrow convex; (2) Cf1 and cf1 slightly depressed ventrally relative to the remaining molariforms; (3) Cf1 and cf1 strongly depressed [Wetzel 1985; Gaudin 2004: ch. 3].
+4	binary	Left and right toothrows: (0) parallel in occlusal view; (1) anteriorly divergent [Gaudin 2004: ch. 4].
+5	binary	Inclination of teeth: (0) teeth implanted vertically; (0) upper teeth slant labially posteriorly, lower lingually posteriorly [Naples 1982; Gaudin 2004: ch. 5].
+6	multistate	Diastema between Cf1 and Mf1: (0) absent; (1) moderate (<1/2 of the anteroposterior length of the Cf1); (2) elongated (>1/2 of the anteroposterior length of the Cf1).
+7	binary	Teeth: (0) brachydont; (1) hypsodont [Gaudin 2004: ch. 7].
+8	binary	Enamel: (0) absent; (1) present [Gaudin 2004: ch. 8].
+9	ordered	Modified orthodentine core of teeth: (0) absent; (1) present, small, typically avascular; (2) present, large, typically well-vascularized [Ferigolo 1985; Gaudin 2004: ch. 4].
+10	binary	Thickness of orthodentine: (0) thick layer, thickness greater than or equal to the thickness of outer layer of enamel or cementum; (1) thin layer, thickness less than outer layer of cementum [Gaudin 2004: ch. 10].
+11	ordered	Outer layer of cementum: (0) absent; (1) forms thin layer around outside of tooth; (2) forms thick layer around outside of tooth; (3) greatly hypertrophied, nearly as thick as core of modified orthodentine [Ferigolo 1985; Gaudin 2004: ch. 11].
+12	binary	Premaxillary teeth: (0) absent; (1) present [Gaudin 2004: ch. 12].
+13	multistate	Size of Cf1: (0) smallest tooth; (1) greatly enlarged; (2) neither the smallest nor enlarged [Gaudin 2004: ch. 13].
+14	multistate	Size of cf1: (0) smallest tooth; (1) greatly enlarged; (2) neither the smallest nor enlarged [Gaudin 2004: ch. 14].
+15	multistate	Size of mf3: (0) smallest molariform; (1) largest molariform, or equivalent in size to the largest; (2) neither the smallest nor largest molariform [Gaudin 2004: ch. 15].
+16	multistate	Long axis of molariform teeth: (0) parallel or orthogonal to long axis of the toothrow; (1) oblique to long axis in posterior portion of toothrow; (2) oblique along entire length of toothrow; (3) oblique to long axis in anterior portion of toothrow [Gaudin 2004: ch. 16].
+17	multistate	Occlusal surface of molariforms: (0) beveled, at times worn flat; (1) with large anterior and posterior step-like facets [Hoffstetter 1956]; (2) with strong transverse crests; (3) flat [Gaudin 2004: ch. 17].
+18	binary	Anterior extent of upper and lower toothrow: (0) lower toothrow extends anterior to upper; (1) upper toothrow extends anterior to lower [Gaudin 2004: ch. 18].
+19	multistate	Morphology of Cf1/cf1: (0) molariform; (1) caniniform; (2) incisiform [Gaudin 2004: ch. 19].
+20	multistate	Wear surface on Cf1/cf1: (0) oblique, nearly vertical wear facet; (1) oblique facet; (2) lower tooth beveled, upper tooth oblique; (3) upper tooth beveled, lower tooth oblique; (4) both teeth worn flat; (5) teeth with strong transverse crests [Gaudin 2004: ch. 20].
+21	ordered	Position of Cf1 relative to the anterior edge of the maxilla: (0) right at the edge [separation <3% BNL]; (1) near the edge [separation >3%, <10% BNL]; (2) well-separated from the anterior edge [separation >10% BNL] [Gaudin 2004: ch. 21].
+22	binary	Fossa anterior to Cf1: (0) absent; (1) present [Gaudin 2004: ch. 22].
+23	binary	Fossa on palatal surface of maxilla posterior to Cf1: (0) absent; (1) present [Gaudin 2004: ch. 23].
+24	binary	Alignment of Cf1/cf1: (0) in line with other molariforms; (1) displaced laterally relative to molariform toothrow [Kraglievich 1928; Gaudin 2004: ch. 24].
+25	binary	Diastema between Mf1 and Mf2: (0) absent; (1) moderate (<1/2 of the anteroposterior length of the Mf1).
+26	binary	Curvature of Cf1: (0) straight; (1) recurved posteriorly [Gaudin 2004: ch. 26].
+27	binary	Mf4 curvature, in lateral view: (0) straight; (1) curved anteriorly [Scott 1903–4; Gaudin 2004: ch. 27].
+28	binary	Mf1 curvature, in lateral view: (0) straight; (1) recurved posteriorly [Gaudin 2004: ch. 28].
+29	multistate	Cf1 cross-section: (0) ovate; (1) trigonal; (2) rectangular; (3) ovate, with posterior bulge; (4) square; (5) reniform [Gaudin 2004: ch. 29].
+30	multistate	cf1 cross-section: (0) ovate; (1) trigonal, apex anterior; (2) meniscoid; (3) ovate, with posterior bulge; (4) v- shaped, apex directed laterally; (5) rectangular; (6) trigonal, apex posterior; (7) reniform [Gaudin 2004: ch. 30].
+31	multistate	Mf1 cross-section: (0) circular; (1) ovate, elongate anteroposteriorly; (2) rectangular; (3) lobate, transverse width > anteroposterior length; (4) bilobate; (5) reniform; (6) trilobate [Modified from Gaudin (2004): ch. 31].
+32	multistate	mf1 cross-section: (0) ovate anteroposteriorly; (1) rectangular; (2) square; (3) irregularly lobate; (4) irregularly lobate and elongate anterolabially to posterolingually, compressed perpendicular to long axis; (5) bilobate; (6) reniform; (7) trilobate [Modified from Gaudin (2004): ch. 32].
+33	multistate	Mf2 and Mf3 cross-section: (0) ovate anteroposteriorly; (1) rectangular; (2) trapezoidal; (3) square; (4) lobate, anteroposterior length ≥ transverse width; (5) lobate, transverse width > anteroposterior length; (6) bilobate; (7) trilobate [Gaudin 2004: ch. 33].
+34	multistate	mf2 cross-section: (0) ovate anteroposteriorly; (1) rectangular; (2) trapezoidal; (3) square; (4) irregularly lobate; (5) irregularly lobate and elongate anterolabially to posterolingually, compressed perpendicular to long axis; (6) bilobate; (7) reniform; (8) trilobate [Modified from Gaudin (2004): ch. 34].
+35	multistate	Mf4 cross-section: (0) ovate, long axis orientated anteroposteriorly; (1) circular; (2) rectangular; (3) trigonal; (4) reniform; (5) irregular; (6) bilobate; (7) T-shaped; (8) trilobate [Gaudin 2004: ch. 35].
+36	multistate	mf3 cross-section: (0) ovate, long axis orientated anteroposteriorly; (1) circular; (2) trapezoidal; (3) bilobate; (4) elongate and irregularly lobate; (5) S-shaped; (6) trilobate [Gaudin 2004: ch. 36].
+37	ordered	Depth of mandible: (0) shallow & elongate, maximum depth of horizontal ramus ≤ 17.5% of MML; (1) >17.5%, ≤ 20% of MML; (2) >20%, ≤ 22.5% of MML; (3) >22.5%, ≤ 25% of MML; (4) >25%, ≤ 27.5% of MML; (5) short and deep, maximum depth of horizontal ramus >27.5% of MML [Gaudin 2004: ch. 37].
+38	ordered	Inferior edge of mandible: (0) concave in lateral view; (1) straight, horizontal; (2) weakly, uniformly convex; (3) with strong convex ventral bulge [Gaudin 2004: ch. 38].
+39	binary	Horizontal ramus of mandible bulges mediolaterally at toothrow: (0) absent; (1) present [Scott 1903–4; Gaudin 2004: ch. 39].
+40	multistate	Ascending ramus of mandible covers posterior teeth in lateral view: (0) no; (1) partially; (2) yes [Gaudin 2004: ch. 40].
+41	ordered	Relative position of processes of ascending ramus: (0) condyle posterior to coronoid and angle; (1) condyle and angle subequal, both posterior to coronoid; (2) angle posterior to condyle posterior to coronoid [Gaudin 2004: ch. 41].
+42	ordered	Distance between processes of ascending ramus: (0) condyle closer to angle than coronoid; (1) three processes equidistant; (2) condyle closer to coronoid [Gaudin 2004: ch. 42].
+43	binary	Junction between ascending and horizontal ramus of mandible: (0) horizontal ramus blends into ascending ramus; (1) distinct constriction at junction, ascending ramus indented below anterior to base of angular process, joins horizontal ramus well dorsal to ventral margin of horizontal ramus [Gaudin 2004: ch. 43].
+44	binary	Ascending ramus with internal ridge running obliquely vertically from ventral edge, near the base of the angle, toward the last tooth: (0) absent; (1) present [Gaudin 2004: ch. 44].
+45	binary	Coronoid process hooked posteriorly: (0) absent; (1) present [Gaudin 2004: ch. 45].
+46	binary	Coronoid process with medial ridge running along anterior edge: (0) absent or rudimentary; (1) present [Gaudin 2004: ch. 46].
+47	ordered	Shape of coronoid process: (0) elongate & narrow, ratio of maximum height to anteroposterior length measured at mid-height >1.25; (1) intermediate development, ratio of height to length ≤ 1.25, >1.0; (2) short and broad, ratio of height to length ≤ 1.0 [Scott 1903–4]; (3) rudimentary or absent [Gaudin 2004: ch. 47].
+48	ordered	Shape of angular process: (0) short and deep, ratio of maximum length to depth measured at midlength < 1.0; (1) intermediate development, ratio of length to depth >1.0, <1.25; (2) elongate and narrow, ratio of length to depth ≥ 1.5 [Gaudin 2004: ch. 48].
+49	binary	Medial fossa of angular process: (0) absent or rudimentary; (1) present [Gaudin 2004: ch. 49].
+50	binary	Tip of angular process inflected medially: (0) absent; (1) present [Scott 1903–4; Gaudin 2004: ch. 50].
+51	ordered	Length of condyloid process: (0) short, <10% of MML; (1) moderate length, ≥ 10%, <15% of MML; (2) elongate, ≥ 15% of MML [Gaudin 2004: ch. 51].
+52	binary	Condyloid process orientation: (0) inclined posterodorsally in lateral view; (1) posterior edge nearly vertical [Gaudin 2004: ch. 52].
+53	binary	Position of condyle relative to dentition: (0) dorsal to toothrow; (1) at or just above level of toothrow [Gaudin 2004: ch. 53].
+54	ordered	Shape of condyle in dorsal view: (0) expanded mediolaterally; (1) ovate, slightly wider than long; (2) elongate anteroposteriorly, narrow mediolaterally [Naples 1982; Webb 1985; Gaudin 2004: ch. 54].
+55	multistate	Shape of condyle in posterior view: (0) concave; (1) flat; (2) evenly convex; (3) convex medially, concave laterally [Sicher 1944; Naples 1982; Webb 1985; Gaudin 2004: ch. 55].
+56	ordered	Inclination of condyle in lateral view: (0) inclined posterodorsally; (1) nearly horizontal; (2) inclined posteroventrally [Gaudin 2004: ch. 56].
+57	ordered	Condyle: (0) hooks laterally in dorsal view; (1) extends medially and laterally; (2) hooks medially; (3) medial and lateral hook rudimentary or absent [Gaudin 2004: ch. 57].
+58	ordered	Condylar articular surface: (0) forms single smoothly confluent surface; (1) with distinct but confluent medial and lateral surfaces; (2) with medial and lateral surfaces separated by groove [Naples 1982, 1987; Gaudin 2004: ch. 58].
+59	ordered	Condyle orientation in dorsal view: (0) directed posteromedially; (1) orientated orthogonal to long axis of mandible; (1) directed posterolaterally [Sicher 1944; Gaudin 2004: ch. 59].
+60	binary	Plane of condylar articular surface changes mediolaterally, rolling in corkscrew fashion so that the lateral end of the facet faces more anterior or dorsal than the medial end: (0) absent; (1) present [Gaudin 2004: ch. 60].
+61	binary	Mandibular symphysis: (0) unfused; (1) fused [Gaudin 2004: ch. 61].
+62	ordered	Length of symphysis: (0) very short, <10% of MML; (1) short, ≥ 10%, <20% of MML; (2) moderate length, ≥ 20%, <27% of MML; (3) elongate, >28% of MML [Gaudin 2004: ch. 62].
+63	binary	Position of posterior end of symphysis vs. dentition: (0) symphysis ends anterior to first lower tooth; (1) symphysis extends posterior to first lower tooth [Gaudin 2004: ch. 63].
+64	binary	Symphysis inclination: (0) anterodorsal; (1) anteroventral [Gaudin 2004: ch. 64].
+65	ordered	Profile of anterior edge of symphysis in lateral view: (0) convex; (1) straight; (2) concave.
+66	multistate	Symphyseal keel: (0) absent; (1) present along whole length of symphysis; (2) present on symphyseal spout only [Gaudin 2004: ch. 65].
+67	ordered	Width of symphysis at midpoint: (0) narrow, ≤ 15% of MML; (1) moderately wide, >16%, <19% of MML; (2) very wide, >20% of MML [Gaudin 2004: ch. 66].
+68	ordered	Length of symphyseal spout: (0) rudimentary or very short, <10% of MML; (1) moderately developed, >10%, <30% of MML; (2) elongate, >30% of MML [Gaudin 2004: ch. 67].
+69	binary	Junction of symphysis and lower edge of horizontal ramus: (0) forms sharp or rounded angle; (1) no clear demarcation between symphysis and horizontal ramus [Gaudin 2004: ch. 68].
+70	binary	Profile of anterior edge of symphysis in dorsal view: (0) flat; (1) rounded or pointed [Gaudin 2004: ch. 69].
+71	binary	Lateral edge of symphyseal spout everted: (0) absent; (1) present [Scott 1903–4; Gaudin 2004: ch. 71].
+72	binary	Lateral edges of spout: (0) parallel; (1) converge anteriorly [Scott 1903–4; Gaudin 2004: ch. 26].
+73	binary	Orientation of spout in lateral view: (0) horizontal; (1) inclined anterodorsally [Gaudin 2004: ch. 73].
+74	binary	Posterior external opening of mandibular canal: (0) absent; (1) present [Gaudin 2004: ch. 74].
+75	ordered	Position of posterior external opening of mandibular canal: (0) canal opens laterally on horizontal ramus; (1) canal opens anterolaterally, on ascending ramus; (2) canal opens anteromedially, on internal side of ascending ramus [Gaudin 2004: ch. 75].
+76	ordered	Mandible with fossa posterior to cf1: (0) absent; (1) weakly developed; (2) strongly developed [Scott 1903–4; Gaudin 2004: ch. 76].
+77	binary	Length of stylohyal: (0) short, roughly equivalent in length to epihyal or less than 20% of BNL; (1) elongate, longer than epihyal or greater than 20% of BNL [Flower 1885; Naples 1986; Gaudin 2004: ch. 77].
+78	multistate	Shape of stylohyal shaft in lateral view: (0) curved, concave dorsally; (1) curved, concavoconvex; (2) curved, concave ventrally; (3) straight [Flower 1885; Naples 1986; Gaudin 2004: ch. 78].
+79	binary	Stylohyal with posterior process: (0) absent; (1) present [Flower 1885; Naples 1986; Gaudin 2004: ch. 79].
+80	binary	Ossified larynx: (0) absent; (1) present [Naples 1986; Gaudin 2004: ch. 80].
+81	ordered	Ratio of length of skull to length of humerus: (0) ≥ 1.2; (1) approximately 1.0; (2) <1.0 [Reed 1954; Gaudin 2004: ch. 81].
+82	ordered	Skull shape: (0) skull elongate and narrow, maximum width of braincase < 25% of BNL; (1) braincase width ≥ 25%, <30% of BNL; (2) braincase width ≥ 30%, <35% of BNL; (3) braincase width ≥ 35%, <40% of BNL; (4) skull short and wide, braincase width ≥ 40% of BNL [Gaudin 2004: ch. 82].
+83	binary	Shape of braincase: (0) high and narrow, globose or tubular; (1) low and broad [Gaudin 2004: ch. 83].
+84	binary	Position of orbit in lateral view: (0) in typical mammalian position; (1) displaced ventrally, lies at or below level of toothrow [Gaudin 2004: ch. 84].
+85	ordered	Length of snout (preorbital length measured to tip of Nasal): (0) snout elongate, preorbital length >45% of BNL; (1) preorbital length < 40%, ≥ 27%; (2) preorbital length < 27%, ≥ 25%; (3) preorbital length <25%, ≥ 15%; (4) snout short, preorbital length <15% of BNL [Gaudin 2004: ch. 85].
+86	ordered	Width of snout measured at midpoint: (0) snout narrow, width < 20% of BNL; (1) width >20%, ≤ 25% of BNL; (2) width >25%, ≤ 30% of BNL; (3) snout broad, width >30% of BNL [Gaudin 2004: ch. 86].
+87	binary	Height of snout: (0) snout depressed anteriorly; (1) deep, elevated anteriorly [Gaudin 2004: ch. 87].
+88	binary	Shape of snout in dorsal view: (0) uniform, or slightly tapered anteriorly; (1) widened anteriorly [Gaudin 2004: ch. 88].
+89	binary	Depth of nasopharynx: (0) shallow, depth ≤ 10% of BNL; (1) deep, depth >10% of BNL [Gaudin 2004: ch. 89).
+90	multistate	Basicranial/basifacial angle: (0) parallel, but whole cranial base concave in lateral view; (1) parallel, cranial base roughly horizontal; (2) reflexed [Webb 1985; Gaudin 2004: ch. 90].
+91	multistate	Profile of dorsal surface of the skull in lateral view: (0) horizontal or irregular; (1) profile of nasal region and braincase relatively horizontal, but nasal region depressed relative to braincase; (2) evenly convex [Patterson et al . 1992; Gaudin 2004: ch. 91].
+92	binary	Temporal fossa: (0) curved anteroposteriorly and dorsoventrally; (1) flat [Gaudin 2004: ch. 92].
+93	ordered	Sagittal crest: (0) absent or rudimentary; (1) temporal lines converge but do not contact; (2) crest present [Gaudin 2004: ch. 93].
+94	ordered	Supraoccipital exposure on cranial roof: (0) absent; (1) small; (2) large [Gaudin 2004: ch. 94].
+95	binary	Zygomatic arch: (0) incomplete; (1) complete [Gaudin 2004: ch. 95].
+96	binary	Fossa behind root of zygoma, lying anterodorsal to mastoid process: (0) absent; (1) present [Gaudin 2004: ch. 96].
+97	multistate	Temporal lines: (0) are confluent with sagittal crest or with nuchal crest posteriorly; (1) do not meet, curve ventrally and run anterior but parallel to nuchal crest; (2) temporal fossa reduced, temporal lines lie far forward of nuchal crest [Gaudin 2004: ch. 97].
+98	binary	External nares: (0) moderate; (1) greatly enlarged [Gaudin 2004: ch. 98].
+99	ordered	Inclination of lateral wall of external nares: (0) anteroventral; (1) vertical; (2) anterodorsal [Flower 1885; Gaudin 2004: ch. 99].
+100	ordered	Length and width of nasal: (0) short and wide, ratio of maximum length to width measured at midpoint < 3.0; (1) ratio of length to width >3.0, <4.0; (2) elongate and narrow, ratio of length to width >4.0 [Gaudin 2004: ch. 100].
+101	binary	Nasal width: (0) uniform along entire length; (2) expands anteriorly and/or posteriorly [Webb 1989; Gaudin 2004: ch. 101].
+102	multistate	Anterior edge of nasal: (0) with lateral process and medial process separated by distinct notch; (1) evenly convex; (2) straight or concave [Scott 1903–4; Gaudin 2004: ch. 102].
+103	binary	Anterior edge of maxilla with fossa lateral to external nares: (0) absent; (1) present [Gaudin 2004: ch. 103].
+104	binary	Anterior edge of palatal process of maxilla extends under external nares: (0) absent; (1) present [Kraglievich 1928; Gaudin 2004: ch. 104].
+105	multistate	Maxilla elevated for dental alveoli: (0) not elevated; (1) elevated in the middle, along the length of the molariform row; (2) elevated posteriorly only; (3) elevated anteriorly only; (4) elevated anteriorly and posteriorly [Gaudin 2004: ch. 105].
+106	ordered	Antorbital or buccinator fossa of maxilla: (0) absent; (1) weak; (2) well-developed [Gaudin 2004: ch. 106].
+107	binary	Maxilla contacts frontal dorsally: (0) excluded by nasal/lacrimal contact; (1) present [Wetzel 1985; Gaudin 2004: ch. 107].
+108	binary	Maxilla with orbital exposure: (0) absent or rudimentary; (1) present [Novacek 1986; Gaudin 2004: ch. 108].
+109	binary	Maxilla contacts lacrimal within orbit: (0) present; (1) excluded by orbital exposure of jugal [Gaudin 2004: ch. 109].
+110	binary	Jugal participation in rim of maxillary foramen: (0) absent; (1) present [Gaudin 2004: ch. 110].
+111	ordered	Anterior extent of lateral and medial palatal processes of maxilla: (0) medial process anterior; (1) two processes of equivalent length; (2) lateral process anterior [Scott 1903–4; Gaudin 2004: ch. 111].
+112	binary	Maxilla with fossa behind last upper tooth: (0) absent; (1) present [Gaudin 2004: ch. 112].
+113	binary	Attachment of premaxilla to skull: (0) tightly sutured; (1) loosely attached [Gaudin 2004: ch. 113].
+114	ordered	Dorsal process of premaxilla: (0) very large; (1) narrow anteroposteriorly, but contacts nasal dorsally; (2) reduced in height, does not contact nasal; (3) absent [Gaudin 2004: ch. 114].
+115	multistate	Shape of palatal process of premaxilla: (0) Vshaped, narrow mediolaterally; (1) V-shaped, wide; (2) rectangular plate, left and right halves separate, converge anteriorly; (3) oval plate, left and right halves sutured in midline; (4) Y-shaped, with elongate anterior process and medial and lateral rami posteriorly; (5) with elongate anterior process and posterior medial and lateral rami, but squared, thickened mediolaterally and dorsoventrally; (6) wide elongate flat surface [Gaudin 2004: ch. 115].
+116	binary	Relative size of medial and lateral rami of premaxilla: (0) lateral ramus much larger; (1) lateral and medial ramus of nearly equivalent size [Gaudin 2004: ch. 116].
+117	binary	Shape of incisive foramen: (0) ovate or triangular; (1) slit-like, hidden in ventral view by medial palatal process of maxilla [Gaudin 2004: ch. 117].
+118	binary	Septomaxilla: (0) absent; (1) present [McKenna 1975; Gaudin 2004: ch. 118].
+119	ordered	Length of nasoturbinal vs. maxilloturbinal: (0) nasoturbinal shorter; (1) equal length; (2) nasoturbinal longer [Gaudin 2004: ch. 119].
+120	binary	Mediolateral contour of palate: (0) concave between toothrows; (1) flat to convex between toothrows [Paula Couto 1971; Gaudin 2004: ch. 120].
+121	multistate	Anteroposterior contour of palate: (0) evenly concave; (1) flat; (2) flat posteriorly, concave anteriorly; (3) convex posterior to dentition, concave anteriorly; (4) convex along length of toothrow, concave anteriorly; (5) evenly convex [Gaudin 2004: ch. 121].
+122	multistate	Length and width of palate: (0) elongate and narrow, widened at zygomatic processes of maxilla; (1) elongate and narrow; (2) elongate, slightly widened anteriorly; (3) elongate, strongly widened anteriorly; (4) short, uniformly wide [Gaudin 2004: ch. 122].
+123	binary	Palate rugose, with many pits and grooves: (0) absent; (1) present [Gaudin 2004: ch. 123].
+124	ordered	Palate extends posteriorly and dorsally as a shelf that runs alongside the inner edge of descending laminae of the pterygoids: (0) absent; (1) present, shelf ends at midpoint of descending lamina; (2) present, shelf extends posteriorly all the way back to the level of the tympanic cavity [Gaudin 2004: ch. 124].
+125	binary	Palate with paired anterior foramina that open into distinct grooves that run anteriorly toward the incisive foramina: (0) absent; (1) present [Gaudin 2004: ch. 125].
+126	binary	Postpalatine foramina: (0) small to absent; (1) enlarged [Stock 1913; Gaudin 2004: ch. 126].
+127	ordered	Palate posterior extent: (0) palate ends at level of sphenopalatine foramen; (1) palate slightly elongate posteriorly, ends at level of orbital foramina; (2) elongate posteriorly, extends to level of glenoid fossa; (3) greatly elongated, extends posteriorly to level of tympanic cavity.
+128	binary	Pterygoid exposure in palate: (0) absent; (1) present [Gaudin 2004: ch. 128].
+129	binary	Pterygoids contact in ventral midline: (0) absent; (1) present [Gaudin 2004: ch. 129].
+130	ordered	Width of interpterygoid region: (0) narrow, maximum width ≤ 10% of BNL; (1) widened, width >10%, ≤ 15% of BNL; (2) very broad, width >15% of BNL [Gaudin 2004: ch. 130].
+131	binary	Pterygoid exposure in roof of nasopharynx: (0) small to absent; (1) large;
+132	binary	Pterygoid/vomer contact: (0) absent; (1) present [Gaudin 2004: ch. 132].
+133	binary	Lateral surface of pterygoid: (0) relatively smooth; (1) rugose laterally [Gaudin 2004: ch. 133].
+134	ordered	Pterygoid hamulus: (0) present, extends posterior to anterior edge of tympanic; (1) present, short; (2) absent [Gaudin 2004: ch. 134].
+135	ordered	Pterygoid descending lamina: (0) absent; (1) small; (2) broad, deep [Gaudin 2004: ch. 135].
+136	multistate	Inclination of posterior edge of pterygoid in lateral view: (0) concave posterior border; (1) straight, nearly vertical posterior edge; (2) straight, anteriorly inclined posterior edge [Kraglievich 1928; Gaudin 2004: ch. 136].
+137	ordered	Pterygoid inflation: (0) uninflated; (1) inflated only at base; (2) large sinus present [Gaudin 2004: ch. 137].
+138	multistate	Pterygoid fenestra: (0) absent; (1) present anteriorly; (2) present posteriorly [Gaudin 2004: ch. 138].
+139	binary	Size of lacrimal: (0) small to absent; (1) large [Gaudin 2004: ch. 139].
+140	binary	Relative size of facial and orbital portions of lacrimal: (0) orbital larger than facial; (1) facial greater than or equal to orbital exposure [Gaudin 2004: ch. 140].
+141	binary	Number of lacrimal foramina: (0) one; (1) two [Gaudin 2004: ch. 141].
+142	ordered	Size of lacrimal foramen: (0) small, maximum dorsoventral diameter <2% of BNL; (1) moderate, diameter ≥ 2%, <2.5% of BNL; (2) large, diameter ≥ 2.5%, <3% of BNL; (3) greatly enlarged, diameter ≥ 3% of BNL [Gaudin 2004: ch. 142].
+143	binary	Lacrimal eminence: (0) absent; (1) present [Gaudin 2004: ch. 143].
+144	multistate	Lacrimal foramen with prominent lateral walls: (0) absent; (1) present; (2) foramen opens into ventrally directed canal [Owen 1856; Scott 1903–4; Gaudin 2004: ch. 144].
+145	ordered	Shape of jugal: (0) simple, no processes; (1) with large descending process; (2) with large ascending and descending processes; (3) with ascending, descending, and middle processes [Gaudin 2004: ch. 145].
+146	ordered	Postorbital process of zygomatic arch (jugal or squamosal): (0) absent; (1) weak; (2) present [Gaudin 2004: ch. 146].
+147	binary	Jugal and lacrimal overlap facial portion of maxilla anteriorly in lateral view: (0) absent; (1) present [Gaudin 2004: ch. 147].
+148	binary	Middle process of jugal: (0) elongate, triangular; (1) short, deep dorsoventrally [Gaudin 2004: ch. 148].
+149	ordered	Width of ascending process of jugal: (0) wide; (1) narrow, slender; (2) rod-like; (3) rod-like proximally, with large, flat distal expansion [Scott 1903–4; Gaudin 2004: ch. 149].
+150	binary	Orientation of ascending process of jugal in lateral view: (0) oblique to nearly horizontal; (1) nearly vertical [Webb 1985; Gaudin 2004: ch. 150].
+151	binary	Relative lengths of ascending and descending processes of jugal: (0) ascending process less than or equal to descending process; (1) ascending process longer [Gaudin 2004: ch. 151].
+152	ordered	Width of descending process of jugal: (0) wide; (1) wide at base, tapers strongly toward tip; (2) narrow [Gaudin 2004: ch. 152].
+153	binary	Descending process of jugal hooked posteriorly: (0) absent; (1) present [Scott 1903–4].
+154	binary	Number of posteriorly projecting points on distal portion of descending process of jugal: (0) one; (1) two [Gaudin 2004: ch. 154].
+155	binary	Attachment of jugal to skull: (0) firmly sutured; (1) loosely attached [Webb 1985; Gaudin 2004: ch. 155].
+156	ordered	Position of infraorbital canal: (0) canal short, ventrally situated; (1) canal elongate and ventral; (2) canal elongate and displaced dorsally [Gaudin 2004: ch. 156].
+157	binary	Infraorbital foramen exposure in ventral view: (0) unexposed; (1) exposed [Gaudin 2004: ch. 157].
+158	multistate	Relationship of foramen ovale to orbital bones: (0) foramen surrounded by the alisphenoid; (1) foramen between the alisphenoid and squamosal; (2) foramen between alisphenoid, pterygoid and squamosal, or between squamosal and pterygoid externally, with alisphenoid surrounding the opening internally; (3) foramen between alisphenoid and pterygoid [Gaudin 2004: ch. 158].
+159	binary	Foramen rotundum: (0) confluent with the sphenorbital fissure; (1) separate [Gaudin 2004: ch. 159].
+160	binary	Optic foramen vs. sphenorbital fissure: (0) two foramina clearly separate, with distinct external openings; (1) optic foramen empties into sphenorbital canal, two foramina share common external aperture [Gaudin 2004: ch. 160].
+161	multistate	Position of sphenopalatine foramen relative to sphenorbital fissure/optic foramen: (0) situated well anterior and ventral to these openings; (1) just anteroventral to orbital foramina, situated in common fossa; (2) displaced posteriorly, lies between optic foramen and foramen ovale [Gaudin 2004: ch. 161].
+162	ordered	Bony ridge lateral to orbital foramina: (0) absent; (1) anterior ridge extending from wall of sphenorbital fissure/optic foramen anteriorly, foramina open into anterior groove; (2) ridge continues posteriorly from sphenorbital fissure/optic foramen toward glenoid, often with large muscular process [Gaudin 2004: ch. 162].
+163	binary	Orbital exposure of orbitosphenoid: (0) small to absent; (1) well-developed [Gaudin 2004: ch. 163].
+164	multistate	Orbital exposure of palatine: (0) low, elongate anteroposteriorly; (1) higher, more rectangular or square; (2) L- shaped, with tall anterior portion, low long posterior portion; (3) very tall, narrow anteroposteriorly [Gaudin 2004: ch. 164].
+165	binary	Alisphenoid contacts parietal dorsally: (0) absent; (1) present [Novacek & Wyss 1986; Novacek et al . 1988; Gaudin 2004: ch. 165].
+166	binary	Alisphenoid and pterygoid: (0) unfused or fused only in adults; (1) fuse very early in ontogeny.
+167	binary	Squamosal with lateral bulge at root of zygoma for epitympanic sinus: (0) absent or rudimentary; (1) present [Gaudin 2004: ch. 167].
+168	ordered	Length of zygomatic process of squamosal: (0) reduced, length ≤ 5% of BNL; (1) moderate, length >5%, ≤ 10% of BNL; (2) elongate, length >10%, ≤ 15% of BNL; (3) greatly elongate, length >15% of BNL [Gaudin 2004: ch. 168].
+169	binary	Inclination of zygomatic process in lateral view: (0) ventral; (1) horizontal or slightly dorsal [Gaudin 2004: ch. 169].
+170	ordered	Depth of zygomatic process: (0) narrow dorsoventrally, depth measured at midpoint < 5% of BNL; (1) moderately deep, depth ≥ 5%, <10% of BNL; (2) deep, depth ≥ 10% of BNL [Gaudin 2004: ch. 170].
+171	multistate	Shape of free end of zygomatic process: (0) rounded; (1) broad and somewhat flattened; (2) pointed [Gaudin 2004: ch. 171].
+172	ordered	Position of frontal/parietal suture: (0) anterior to glenoid fossa; (1) at anterior edge of glenoid; (2) well posterior to front of glenoid [Naples 1982; Gaudin 2004: ch. 172].
+173	multistate	Frontal and parietal dorsal shape: (0) convex anteroposteriorly and mediolaterally; (1) flattened anteroposteriorly and mediolaterally; (2) flattened mediolaterally, though strongly convex anteroposteriorly [Gaudin 2004: ch. 173].
+174	multistate	Frontal sinus: (0) confluent with maxillary sinus and nasal cavity; (1) absent; (2) small, restricted to frontal; (3) large, extends into parietal and nasal [Gaudin 2004: ch. 174].
+175	ordered	Postorbital process of frontal: (0) absent (1) weakly developed; (2) strongly developed.
+176	binary	Supraorbital foramen: (0) absent; (1) present [Gaudin 2004: ch. 175].
+177	binary	Postorbital constriction: (0) absent or rudimentary; (1) strongly developed [Gaudin 2004: ch. 177].
+178	ordered	Position of postorbital process: (0) well posterior to maxillary foramen; (1) displaced anteriorly to level of maxillary foramen; (2) strongly displaced anteriorly, lies anterior to maxillary foramen [Gaudin 2004: ch. 178].
+179	binary	Parietal with distinct anteroventral process extending towards orbital foramina: (0) absent; (1) present [Gaudin 2004: ch. 179].
+180	binary	Parietal eminence: (0) absent or rudimentary; (1) present [Scott 1903–4; Gaudin 2004: ch. 180].
+181	binary	Inclination of occiput in lateral view: (0) inclined anteriorly; (1) vertical, or slightly inclined posteriorly [Gaudin 2004: ch. 181].
+182	ordered	Nuchal crest: (0) absent; (1) weakly developed; (2) strong [Gaudin 2004: ch. 182].
+183	binary	Nuchal crest: (0) uniform width; (1) splits dorsally into anterior and posterior occipital crests, which together outline a raised triangular area in the dorsal surface of the skull roof [Gaudin 2004: ch. 183].
+184	binary	Nuchal crest position vs. occiput: (0) in line with the posterior surface of the occiput; (1) overhangs occiput posteriorly [Gaudin 2004: ch. 184].
+185	binary	Median ridge of occiput: (0) extends from foramen magnum dorsally to the nuchal crest; (1) extends dorsally onto the roof of the skull (Scott 1903–4; Gaudin 2004: ch. 185].
+186	ordered	Distance between occipital condyles: (0) widely separate, minimum distance between condyles (in ventral view) >10% of BNL; (1) moderately well separated, distance between condyles ≤ 10%, >5% of BNL; (2) close to one another, distance between condyles ≤ 5% of BNL [Scott 1903–4; Gaudin 2004: ch. 186].
+187	ordered	Condyloid foramen size: (0) small, maximum diameter <2% of BNL; (1) moderate, diameter ≥ 2%, <3% of BNL; (2) enlarged, diameter ≥ 3% of BNL [Gaudin 2004: ch. 187].
+188	binary	Position of occipital condyles relative to dentition: (0) at nearly the same level as the dentition; (1) situated well dorsal to the dentition [Gaudin 2004: ch. 188].
+189	binary	Posterior edge of occipital condyles: (0) protrudes posterior to posterior edge of foramen magnum; (1) ends at or anterior to posterior foramen magnum [Gaudin 2004: ch. 189].
+190	binary	Exoccipital crest vs. occipital condyles: (0) crest separated from lateral edge of condyles; (1) crest abuts lateral edge of condyles [Gaudin 2004: ch. 190].
+191	ordered	Occipital condyle proportions in posterior view: (0) mediolaterally elongate, ratio of maximum width to maximum height ≥ 1.0; (1) ratio of width to height <1.0, ≥ 0.75; (2) mediolaterally compressed, dorsoventrally elongate, ratio of width to height <0.75 [Gaudin 2004: ch. 191].
+192	multistate	Occipital condyle shape in posterior view: (0) rhomboid, quadrangular; (1) roughly triangular, with straight or slightly concave medial edge, strongly convex lateral margin; (2) roughly triangular but extended far medioventrally; (3) roughly triangular but extended laterally; (4) irregularly shaped [Gaudin 2004: ch. 192].
+193	binary	Occipital condyles: (0) sessile; (1) with distinct neck [Scott 1903–4; Gaudin 2004: ch. 193].
+194	ordered	Position of occipital condyles vs. condyloid foramina: (0) condyles lie just posterior to foramina, minimum distance between condyles and foramina <1.0% of BNL; (1) distance between condyles and foramina >1.0, <2.5% of BNL; (2) condyles well-separated from foramina, distance >2.5% of BNL [Gaudin 2004: ch. 194].
+195	binary	Occipital condyle shape in ventral view: (0) condyles not conspicuously elongated anteroposteriorly; (1) condyles elongated anteroposteriorly [Gaudin 2004: ch. 195].
+196	binary	Rectus capitis fossae: (0) absent; (1) present [Scott 1903–4, Gaudin 2004: ch. 196].
+197	binary	Shape of basioccipital: (0) wide and flat; (1) narrow and convex mediolaterally [Gaudin 2004: ch. 197].
+198	binary	Shape of basisphenoid: (0) uniformly narrow; (1) triangular, narrows anteriorly; (2) butterfly shaped, with two posterior processes and three anterior processes, two extending laterally and one in the middle [Gaudin 2004: ch. 198].
+199	multistate	Ethmoid exposure in nasopharynx: (0) vomerine wings separate exposing intervening ethmoid; (1) vomerine wings fused, leaving overlying ethmoid unexposed; (2) ethmoid unexposed, covered by posterior extension of hard palate [Gaudin 2004: ch. 199].
+200	binary	Vomer: (0) with short, straight ventral keel, or with keel lacking altogether; (1) with elongate asymmetrical ventral keel extending posteriorly into nasopharynx [Lull 1929; Patterson et al . 1992; Gaudin 2004: ch. 200].
+201	binary	Exposure of vomer in nasopharynx: (0) small, presphenoid and basisphenoid broadly exposed; (1) very large, covers presphenoid and much of basisphenoid [Gaudin 2004: ch. 201].
+202	binary	Tympanic external surface: (0), smooth; (1) rugose [Gaudin 1995: ch. 1].
+203	binary	Tympanic directed: (0) anteromedially; (1) anteroposteriorly; (2) anterolaterally [Gaudin 1995: ch. 2].
+204	binary	Tympanic attachment: (0) loose dorsal attachment; (1) fused dorsally [Gaudin 1995: ch. 3].
+205	binary	Attachment of posterior crus of tympanic: (0), squamosal, tympanohyal and mastoid; (1) squamosal/mastoid bridge [Gaudin 1995: ch. 4].
+206	binary	Medial expansion of tympanic: (0) absent; (1) present [Gaudin 1995: ch. 5].
+207	ordered	Shape of tympanic: (0) elongate dorsoventrally; (1) circular; (2) elongate anteroposteriorly [Gaudin 1995: ch. 6].
+208	binary	Styliform process: (0) absent; (1) present [Gaudin 1995: ch. 7].
+209	binary	Recessus meatus: (0) absent; (1) present [Gaudin 1995: ch. 8].
+210	binary	Sulcus and crista tympanica: (0) prominent; (1) reduced [Gaudin 1995: ch. 9].
+211	binary	Tympanic/pterygoid contact: (0) absent; (1) present [Gaudin 1995: ch. 10].
+212	binary	Tympanic forms posterior wall of glenoid fossa: (0) no; (1) yes [Gaudin 1995: ch. 11].
+213	multistate	Auditory bulla: (0) bulla completely ossified or nearly so, membranous bulla absent or rudimentary, entotympanic and tympanic attached along entire length, petrosal hidden in ventral view; (1) membranous bulla small, entotympanic and tympanic unattached or attached only posterior, petrosal narrowly exposed ventrally; (2) bulla poorly ossified, membranous bulla large, entotympanic and tympanic unattached, petrosal widely exposed ventrally [Guth 1961; Webb 1985; Gaudin 1995: ch. 12].
+214	binary	Ossified external auditory meatus (i.e., a tubular extension of the tympanic lateral to crista tympanica): (0) absent; (1) present [Gaudin 1995: ch. 13].
+215	binary	Fissura Glaseri: (0) opens in typical xenarthran position; (1) opens into distinct groove in squamosal lying medial to entoglenoid process [Gaudin 1995: ch. 14].
+216	multistate	Median lacerate foramen: (0) fully exposed in ventral view; (1) partially covered ventrally by entotympanic and tympanic; (2) fully covered ventrally [Gaudin 1995: ch. 15].
+217	multistate	Entotympanic length vs. tympanic length: (0) tympanic longer; (1) two nearly equal in length; (2) entotympanic longer [Gaudin 1995: ch. 16].
+218	multistate	Ventral extent of entotympanic vs. tympanic: (0) entotympanic dorsal; (1) ventral extent of two bones roughly equivalent; (2) entotympanic ventral [Gaudin 1995: ch. 17].
+219	binary	Size of entotympanic: (0) reduced to a small plate or blocky structure, does not extend to anterior end of promontorium; (1) prominent, extends to or beyond female end of promontorium [Gaudin 1995: ch. 18].
+220	binary	Entotympanic form and position: (0) vertical plate situated on medial portion of ventral surface of petrosal; (1) laterally situated vertical plate with horizontal medial expansion dorsally [Gaudin 1995: ch. 19].
+221	binary	Entotympanic lateral plate: (0) thickened mediolaterally; (1) very thin [Gaudin 1995: ch. 20].
+222	binary	Ventral edge of entotympanic: (0) flat in lateral view; (1) extended into anteroventral process [Gaudin 1995: ch. 21].
+223	binary	Entotympanic width: (0) fairly uniform throughout its length; (1) widened posteriorly [Gaudin 1995: ch. 22].
+224	multistate	Entotympanic lateral surface: (0) concave; (1) flat vertical surface ventrally with deep dorsal hollow; (2) flat vertical surface. [Gaudin 1995: ch. 23].
+225	multistate	Entotympanic directed: (0) anteromedially; (1) anteroposteriorly; (2) anterolaterally [Gaudin 1995: ch. 24].
+226	multistate	Dorsal edge of entotympanic. (0) strong concave curvature in lateral view, with dorsal projection at anterior end; (1) weakly curved, without dorsal projection; (2) flat, or nearly so [Gaudin 1995: ch. 25].
+227	multistate	Entotympanic participation in sulcus for internal carotid artery: (0) forms lateral wall of sulcus; (1) forms lateral wall and at least part of the roof; (2) forms lateral wall, roof, and has medial ridge forming at least part of the medial wall [Gaudin 1995: ch. 26].
+228	binary	Lateral process of entotympanic extending above anterior portion of tympanic: (0) absent; (1) present [Gaudin 1995: ch. 27].
+229	binary	Entotympanic lateral extension contacting tympanohyal: (0) absent; (1) present [Gaudin 1995: ch. 28].
+230	multistate	Entotympanic participation in tympanic cavity floor: (0) rudimentary or absent; (1) weak participation in medial portion of floor; (2) strong, forming almost entire medial half of floor [Gaudin 1995: ch. 29].
+231	binary	Position of medial expansion of entotympanic: (0) dorsal to floor of basicranium; (1) at level of basicranium [Gaudin 1995: ch. 30].
+232	binary	Entotympanic/mastoid contact: (0) absent; (1) present [Gaudin 1995: ch. 31].
+233	binary	Mastoid depression: (0) absent; (1) present [Gaudin 1995: ch. 32].
+234	binary	Mastoid lateral exposure: (0) weak; (1) strong [Matthew 1918; Novacek & Wyss 1986; Gaudin 1995: ch. 33].
+235	binary	Depth of mastoid depression: (0) narrow, fairly deep; (1) broadened, shallow [Gaudin 1995: ch. 34].
+236	multistate	Mastoid process: (0) rudimentary or absent; (1) well developed; (1) greatly enlarged [Gaudin 1995: ch. 35].
+237	binary	Mastoid process foramen: (0) absent; (1) present [Gaudin 1995: ch. 36].
+238	ordered	Nuchal and exoccipital crests (in posterior view): (0) parallel; (1) diverge distally; (2) diverge proximally, converge distally [Gaudin 1995: ch. 37].
+239	multistate	Paroccipital process. (0) weakly developed or rudimentary; (1) well-developed; (2) greatly enlarged, free standing process [Gaudin 1995: ch. 38].
+240	binary	Pterygoid lateral groove: (0) absent; (1) present [Gaudin 1995: ch. 39].
+241	multistate	Pterygoid participation in bony wall of tympanic cavity: (0) absent; (1) present; (2) enlarged to form entire medial wall [Winge 1941; Gaudin 1995: ch. 40].
+242	ordered	Shape of promontorium: (0) globose; (1) dorsoventrally elongate, flat anteriorly and globose posteriorly; (2) anteroposteriorly elongate, flat anteriorly and globose posteriorly [Gaudin 1995: ch. 41].
+243	ordered	Processus crista facialis: (0) small, reduced plate; (1) large, concave plate; (2) large, rugose bony mass; (3) enormous, exposed external to tympanic cavity [Gaudin 1995: ch. 42].
+244	binary	Epitympanic sinus: (0) absent; (1) present [Emry 1970; Novacek 1986; Gaudin 1995: ch. 43].
+245	binary	Stapedius fossa: (0) circular, situated directly posterior to fenestra ovalis; (1) anteroposteriorly elongate, bounded by strong ventral ridge, situated lateral to fenestra ovalis in ventral view [Gaudin 1995: ch. 44].
+246	binary	Fossa incudis: (0) situated in posteromedial corner of wide epitympanic recess; (1) occupies entire posteroventral wall of epitympanic recess [Gaudin 1995: ch. 45].
+247	binary	Lateral exposure of fenestra cochleae: (0) small; (1) well-developed [Gaudin 1995: ch. 46].
+248	binary	Medial groove of fenestra cochleae: (0) rudimentary or absent; (1) well-developed [Gaudin 1995: ch. 47].
+249	binary	Internal auditory meatus: (0) shallow fossa perforated by large foramina; (1) deep, undivided canal [Gaudin 1995: ch. 48].
+250	binary	Direction of internal auditory meatus: (0) medial; (1) posteromedial [Gaudin 1995: ch. 49].
+251	binary	Position of subarcuate fossa relative to internal auditory meatus: (0) posterodorsal; (1) dorsal [Gaudin 1995: ch. 50].
+252	ordered	Direction of tympanohyal: (0) initially posterolateral, then tums distally and runs posteromedial; (1) posterolateral distally; (2) strongly ventral distally [Gaudin 1995: ch. 51].
+253	binary	Width of tympanohyal: (0) roughly uniform along entire length; (1) greatly widened distally [Gaudin 1995: ch. 52].
+254	binary	Stylohyal fossa: (0) absent; (1) present [Gaudin 1995: ch. 53].
+255	binary	Shape of stylohyal fossa: (0) circular; (1) oval [Gaudin 1995: ch. 54].
+256	binary	Stylohyal articulation elements: (0) mostly tympanohyal; (1) tympanohyal, mastoid, entotympanic, and paroccipital process of exoccipital [Gaudin 1995: ch. 55].
+257	ordered	Direction of stylohyal articulation: (0) ventral; (1) ventrolateral; (2) posterior [Gaudin 1995: ch. 56].
+258	multistate	Position of stylomastoid foramen relative to tympanohyal/stylohyal fossa: (0) posterolateral; (1) lateral or anterolateral; (2) directly anterior [Gaudin 1995: ch. 57].
+259	multistate	Direction of stylomastoid canal: (0) dorsal; (1) posteroventral; (2) posteroventrolateral; (3) ventrolateral [Gaudin 1995: ch. 58].
+260	multistate	Connection of stylomastoid foramen and foramina for occipital a/a. diploetica magna: (0) no connection; (1) stylomastoid foramen connected to widely separate dorsal foramen for a. diploetica magna via open groove for occipital a.; (2) stylomastoid foramen connected to nearby ventral opening of canal for occipital a. by weak groove; (3) stylomastoid foramen connected to nearby ventral opening of canal for occipital a. by strong groove; (4) stylomastoid foramen and ventral opening of canal for occipital a. open into same fossa [Gaudin 1995: ch. 59].
+261	binary	Position of eustachian tube: (0) anteromedial comer of tympanic cavity; (1) posteromedial comer [Gaudin 1995: ch. 60].
+262	ordered	Elements in eustachian tube opening: (0) entotympanic and tympanic; (1) entotympanic, tympanic, and pterygoid; (2) tympanic, pterygoid, and basioccipital/basisphenoid [Gaudin 1995: ch. 61].
+263	ordered	Direction of eustachian tube: (0) posteroventral; (1) ventral; (2) anterior [Gaudin 1995: ch. 62].
+264	binary	Size of the posterior lacerate foramen: (0) small; (1) greatly enlarged [Matthew 1918; Novacek 1986, Gaudin 1995: ch. 63].
+265	binary	Shape of posterior lacerate foramen: (0) circular; (1) oval [Gaudin 1995: ch. 64].
+266	binary	Posterior lacerate foramen inset below and behind entotympanic and petrosal: (0) no; (1) yes [Engelmann 1978, 1985; Gaudin 1995: ch. 65].
+267	binary	Position of posterior lacerate foramen relative to condylar foramen: (0) close; (1) well-separated [Gaudin 1995: ch. 66].
+268	binary	Internal carotid artery foramen (within entotympanic or between entotympanic and basicranium): (0) absent; (1) present [Gaudin 1995: ch. 67].
+269	binary	Slope of internal carotid artery sulcus: (0) anterodorsal; (1) saddle-shaped, first anteroventral then anterodorsal [Gaudin 1995: ch. 68].
+270	ordered	Grooves, canals, and foramina of occipital a. and a. diploetica magna: (0) a. diploetica magna travels along sidewall of braincase, where it enters cranial cavity; (1) occipital a. travels in open groove near petrosquamous suture, a. diploetica magna branches off dorsally to enter foramen leading into braincase; (2) occipital a. travels within partially closed canal; (3) occipital artery completely enclosed within canal; (4) canal for occipital a. short, perforates mastoid process dorsoventrally [Gaudin 1995: ch. 69].
+271	binary	Foramen magnum venous sinus: (0) absent; (1) present [Gaudin 1995: ch. 70].
+272	binary	Shape of mallear head in dorsal view: (0) rounded; (1) parallel-sided [Segall 1976; Gaudin 1995: ch. 71].
+273	binary	Size of dorsal and ventral incudal facets of malleus in lateral view: (0) dorsal > ventral; (1) facets subequal [Gaudin 1995: ch. 72].
+274	binary	Lamina and anterior process of malleus: (0) small; (1) enlarged [Gaudin 1995: ch. 73].
+275	binary	Angle between manubrium and neck of malleus: (0) much less than 180° (ca. 110° to 130°); (1) near 180° [Gaudin 1995: ch. 74].
+276	binary	Glenoid position relative to superficies meatus (the latter defined by Patterson et al . (1992:5) as "the groove on the ventral surface of the squamosal 1ateral and dorsal to the tympanum"): (0) glenoid at or above meatus; (1) glenoid ventral [Gaudin 1995: ch. 75].
+277	multistate	Shape of glenoid: (0) elongate anteroposteriorly; (1) hemispherical; (2) widened mediolaterally [Sicher 1944; Naples 1982, 1987; Webb 1985; Gaudin 1995: ch. 76].
+278	multistate	Glenoid inclination: (0) posterodorsal; (1) horizontal; (2) anterodorsal [Naples 1982; Gaudin 1995: ch. 77].
+279	binary	Glenoid medial shelf: (0) absent; (1) present [Naples 1987; Gaudin 1995: ch. 78].
+280	binary	Glenoid lateral shelf: (0) absent; (1) present [Naples 1987; Gaudin 1995: ch. 79].
+281	binary	Glenoid posterior shelf: (0) absent; (1) present [Gaudin 1995: ch. 80].
+282	ordered	Posterior surface of glenoid: (0) smooth; (1) grooved; (2) rugose [Gaudin 1995: ch. 81].
+283	multistate	Position of glenoid relative to porus acousticus: (0) just anterior; (1) separate; (2) well-separate [Gaudin 1995: ch. 82].
+284	ordered	Entoglenoid process: (0) rudimentary or absent; (1) weakly developed, appressed against lateral side of descending lamina of pterygoid; (2) weakly developed but free-standing; (3) well-developed [Gaudin 1995: ch. 83].
+285	binary	Postglenoid foramen: (0) reduced or absent; (1) present [Hoffstetter 1958; Engelmann 1978, 1985; Gaudin 1995: ch. 84].
+286	multistate	Direction of root of zygoma: (0) anterior; (1) anterolateral; (2) 1ateral [Gaudin 1995: ch. 85].
+287	binary	Ratio SW/SL: (0) < 0.16; (1) ≥ 0.16.
+288	binary	General shape of scapula: (0) broad and rectangular; (1) roughly triangular.
+289	binary	Suprascapular ossification: (0) present; (1) absent.
+290	binary	Post-scapular fossa (= teres major fossa): (0) small and located on the posterior scapular border; (1) posteriorly expanded.
+291	binary	Accessory scapular spine: (0) short spine located on the posterior scapular border; (1) well-developed and laterally projecting.
+292	binary	Vertebral border of scapula: (0) convex; (1) straight.
+293	binary	Supraspinous fossa and infraspinous fossa: (0) roughly the same size; (1) supraspinous fossa greater in area than the infraspinous fossa.
+294	binary	Acromion process: (0) at the level of the glenoid fossa in lateral view, or fails to reach ventrally to level of glenoid; (1) extended ventral to glenoid in lateral view.
+295	binary	Acromion process fused with the coracoid process: (0) absent; (1) present.
+296	binary	Coraco-scapular foramen: (0) absent; (1) present. [Modified from Gaudin & Branham (1998): ch. 72].
+297	binary	Glenoid fossa, shape of outline: (0) ovoid-piriform; (1) semicircular.
+298	binary	Glenoid fossa and facet for clavicle in ventral view: (0) long axes disposed at acute angle (around 45 degrees); (1) long axes disposed almost perpendicularly.
+299	binary	Ratio HHW/HHL, (0) < 0.80; (1) ≥ 0.80.
+300	binary	Ratio HEMP/HDEW, (0) ≥ 0.36; (1) < 0.36.
+301	binary	Deltoid crest in cranial viewanterior view: (0) faces laterally, occupies part of the cranial viewanterior view; (1) faces anteriorly, reaching the medial side.
+302	binary	Distal border of deltoid crest in frontal viewanterior view: (0) oblique; (1) nearly horizontal.
+303	ordered	Supinator crest in anterior view: (0) without lateral extension (lateral margin oblique proximodistally); (1) with moderate lateral extension (convex profile of lateral margin); (2) with well-developed lateral extension (lateral margin vertical proximodistally).
+304	ordered	Degree of radial protrusion of greater tuberosity versus lesser tuberosity in proximal view: (0) lt>gt; (1) lt ≈ gt; (2) lt<gt. [Modified from De Iuliis et al . (2011): ch. 37].
+305	binary	Olecranon fossa: (0) distinct, deep; (1) shallow depression.
+306	binary	Entepicondylar foramen: (0) present; (1) absent. [From Pujos (2002): ch. 20; Pujos et al . (2007): ch. 27; Amson et al . (2016): ch. 4].
+307	binary	Distinct proximodistally vertical process on the ascending entepicondylar ridge: (0) absent; (1) present.
+308	ordered	Lateral epicondyle versus medial epicondyle in anterior view: (0) lateral epicondyle less mediolaterally expanded than the medial epicondyle; (1) lateral epicondyle and medial epicondyle equally expanded; (2) lateral more expanded than the medial epicondyle.
+309	binary	Capitulum vs trochlear mediolateral width in distal view: (0) trochlea wider transversely than the capitulum; (1) width roughly equivalent.
+310	binary	Capitulum vs trochlear anteroposterior depth in distal view: (0) same anteroposterior depth; (1) trochlea deeper.
+311	binary	Lateral epicondyle in distal view: (0) directed posteriorly; (1) directed laterally.
+312	ordered	Medial epicondyle in distal view: (0) directed medially; (1) directed posteriorly; (2) directed anteriorly.
+313	binary	Capitular tail ( sensu Sargis 2002): (0) present; (1) absent.
+314	ordered	Ratio APDR/RL: (0) ≤ 0.160; (1) > 0.160, ≤ 0.245; (2) > 0.245.
+315	ordered	Radial head shape: (0) deep anteroposteriorly and narrow transversely, RHW/RHL ≤ 0.63; (1) ovoid, RHW/RHL > 0.63, ≤ 0.82; (2) circular or approximately so, RHW/RHL > 0.82, ≤ 1.0.
+316	binary	Posterior border of radius in lateral view: (0) straight; (1) concave anteriorly.
+317	binary	Anterior border of radius in lateral view: (0) convex anteriorly; (1) straight.
+318	binary	Anterior border of radius in anterior view: (0) not inflected medially; (1) inflected medially.
+319	binary	Dorsolateral sulcus on styloid process ( m. abductor pollicis longus groove): (0) absent; (1) present.
+320	binary	Distal articulation of radius: (0) with one single facet for scaphoid and lunar; (1) with distinct facets.
+321	ordered	Ratio UPCDE/UL: (0) ≤ 0.55; (1) > 0.55, ≤ 0.75; (2) > 0.75.
+322	ordered	Ratio THU/UL: (0) < 0.12; (1) ≥ 0.12, < 0.20; (2) ≥ 0.20, ≤ 0.26; (3) > 0.26.
+323	ordered	Angle between olecranon and posterior border of the ulna in lateral view: (0) acute (less than 90 degrees); (1) roughly orthogonal (around 90 degrees); (2) obtuse (more than 90 degrees).
+324	ordered	Medial (trochlear) and lateral (capitular) portions of the trochlear notch in cranial viewanterior view: (0) medial portion extends proximal to lateral; (1) medial and lateral portion with roughly equivalent proximal extent; (2) lateral portion extends proximal to medial.
+325	binary	Radial notch: (0) facet occupying the whole fossa; (1) facet occupying only part of the fossa.
+326	binary	Posterior border of the ulna in posterior view: (0) columnar, with uniform transverse width along whole length; (1) decreasing transverse thickness from proximal to distal.
+327	binary	Styloid process: (0) pedunculated; (1) sessile.
+328	binary	Styloid process: (0) with oblique articular surface; (1) with horizontal articular facet.
+329	binary	Scaphoid and lunar: (0) fused; (1) separate.
+330	binary	Ungual phalanges: (0) bifid, with forked distal tip; (1) single distal point.
+331	binary	Scaphoid, ratio between its minimum and maximum diameters: (0) < 0.64; (1) ≥ 0.64.
+332	binary	Cuneiform-lunar contact, in proximal view: (0) pedunculated; (1) sessile.
+333	ordered	Cuneiform shape, ratio between dorsopalmar and mediolateral widths: (0) < 0.65; (1) ≥ 0.65, < 0.87; (2) ≥ 0.87.
+334	binary	Cuneiform shape, ratio between proximodistal length and mediolateral width: (0) < 0.65; (1) ≥ 0.65. [Modified from Haro et al . (2016): ch. 326].
+335	binary	Cuneiform shape, ratio between proximodistal and dorsopalmar widths: (0) < 0.95; (1) ≥ 0.95. [Modified from Haro et al . (2016): ch. 324].
+336	binary	Unciform shape, ratio between proximodistal and mediolateral widths: (0) < 1.0; (1) ≥ 1.0.
+337	binary	Trapezium and metacarpal I: (0) unfused; (1) fused, forming the carpal-metacarpal complex. [Modified from De Iuliis et al . (2011): ch. 50].
+338	binary	Contact between trapezium (or carpal-metacarpal complex) and trapezoid: present (0); absent (1) [Modified from Haro et al . (2016): ch. 330].
+339	binary	Exposure of contact between metacarpal II and magnum in dorsal view of articulated manus: absent (0); present (1) [From Haro et al . (2016): ch. 331].
+340	binary	Metacarpal 2 - Metacarpal 3 facet: (0) sessile and flat; (1) pedunculated and concavo-convex.
+341	ordered	Metacarpal 3 shape (ratio between mediolateral width at the middle of shaft and total length): (0) ≤ 0.37; (1) > 0.37, < 0.52; (2) ≥ 0.52 [Modified from Haro et al . (2016): ch. 339].
+342	binary	Mediolateral extension of the facet of metacarpal 5 on unciform in dorsal view: (0) well-developed (comparable to the extent of the metacarpal 4-unciform facet); (1) extremely reduced (less than the half of the extent of the metacarpal 4-unciform facet) or absent.
+343	ordered	Number of claws on manus: (0) 5-4; (1) 3; (2) 2 [From Gaudin & Branham (1998): ch. 92].
+344	ordered	Femur shape (ratio between mediolateral width at midshaft and total length): (0) long and narrow, TDF/FL < 0.20; (1) intermediate, TDF/FL ≥ 0.20, < 0.35; (2) short and broad, TDF/FL ≥ 0.35. [Modified from Pujos et al . (2007): ch. 33; De Iuliis et al . (2011): ch. 58; Amson et al . (2016): ch. 26].
+345	ordered	Ratio FCW/FL: (0) ≤ 0.27; (1) > 0.27, ≤ 0.36; (2) > 0.36.
+346	binary	Ratio LCL/MCL: (0) ≥ 0.75; (1) < 0.75.
+347	ordered	Ratio Wtroc/FL: (0) ≤ 0.30; (1) > 0.30, ≤ 0.47; (2) > 0.47.
+348	ordered	Ratio APDF/TDF: (0) ≥ 0.54; (1) < 0.54, ≥ 0.32; (2) < 0.32. [Modified from De Iuliis et al . (2011): ch. 57].
+349	binary	Intertrochanteric ridge: (0) present; (1) absent.
+350	ordered	Femoral head in anterior view: (0) greater trochanter extends proximal to head; (1) proximal extent of head and greater trochanter equivalent; (2) head extends further proximally than the greater trochanter. [Modified from Rincón et al . (2015): ch. 13].
+351	binary	Femoral head protrusion: (0) well-developed (with distinct neck); (1) sessile (without a distinct neck). [Modified from Rincón et al . (2015): ch. 11].
+352	binary	Detached sulcus delimitating, both medially and laterally, the articular surface of the femoral head in frontal viewanterior view: (0) present; (1) absent.
+353	ordered	Third trochanter: (0) absent; (1) prominent but relatively short proximodistally; (2) prominent and proximodistally elongate, forming a lateral blade. [Modified from McDonald & Muizon (2002): ch. 29; Pujos (2002): ch. 25; Pujos et al . (2007): ch. 31; Amson et al . (2016): ch. 28].
+354	binary	Position of proximal and distal epiphyses of femur in distal view: (0) on the same plane of main axis; (1) twisted with respect to the main axis.
+355	binary	Tibial shaft in lateral view: (0) anteriorly convex; (1) straight. [Modified from Rincón et al . (2015), ch. 18.]
+356	ordered	Ratio TDT/TL: (0) < 0.18; (1) ≥ 0.18, < 0.30; (2) ≥ 0.30.
+357	ordered	Ratio TPEL/TL: (0) ≤ 0.25; (1) > 0.25, ≤ 0.35; (2) > 0.35.
+358	ordered	Ratio TML/TPEL: (0) < 0.60; (1) ≥ 0.60, < 0.74; (2) ≥ 0.74.
+359	ordered	Ratio TPEW/TL: (0) < 0.40; (1) ≥ 0.40, < 0.60; (2) ≥ 0.60.
+360	binary	Ratio LTFL/MTFL: (0) ≥ 0.83; (1) < 0.83.
+361	binary	Ratio LTFW/MTFW: (0) ≥ 0.86; (1) < 0.86.
+362	binary	Groove anterior to the tibial lateral condyle in proximal view (pit for attachment of medial meniscal ligament?): (0) absent; (1) present.
+363	binary	Tibia, medial intercondylar eminence: (0) well-developed; (1) reduced or absent.
+364	binary	Tibia, fibular facet in distal view: (0) extended anteroposteriorly; (1) occupying only the posteromedial corner of the tibia’s distal surface.
+365	ordered	Grooves for the tendons of the m. flexor hallucis longus , m. flexor digitorum longus and m. tibialis caudalis , on the distomedial edge of the posterior tibial surface: (0) three well-marked grooves present; (1) two well- marked grooves; (2) single large depression present.
+366	binary	Ratio EFFL/FiTL of fibula: (0) < 0.20; (1) ≥ 0.20.
+367	ordered	Ratio between the maximum proximodistal and anteroposterior length of the astragalus: (0) < 0.80; (1) ≥ 0.80, < 1.00; (2) ≥ 1.00.
+368	ordered	Astragalus, odontoid process-discoid angle in either anterior or posterior view: (0) markedly obtuse ( > 115°); (1) moderately obtuse ( > 90°, ≤ 115°); (2) orthogonal or acute ( ≤ 90°). [Modified from Pujos (2002): ch. 29; Pujos et al . (2007): ch. 37; Amson et al . (2016): ch. 36].
+369	ordered	Astragalus, surface contour of discoid process in lateral view: (0) proximally convex; (1) essentially flat.
+370	binary	Astragalus, sulcus tali: (0) present; (1) absent.
+371	binary	Astragalus, sustentacular facet surface contour: (0) flat; (1) convex.
+372	binary	Astragalus, cuboid facet surface contour: (0) convex; (1) concave.
+373	ordered	Calcaneal posterior mediolateral enlargement: (0) absent; (1) present, forming an arched posterior profile; (2) present, forming a broad surface touching the ground (mediolateral width/total length < 0.55); (3) present, forming a very broad surface touching the ground (mediolateral width/total length ≥ 0.55).
+374	binary	Calcaneum, tuber calcis, distal development of proximal processes: (0) weak; (1) strong (reaching at least the proximal third of the bone). [From Amson et al . (2016): ch. 40].
+375	binary	Sustentacular process of the calcaneum: (0) present; (1) absent.
+376	ordered	Contact of ectocuneiform with cuboid in lateral view: (0) large, nearly twice the size of the navicular-cuboid contact; (1) small, roughly the same size as the navicular-cuboid contact; (2) absent.
+377	binary	Metatarsal 2 fusion with mesocuneiform: (0) absent; (1) present.
+378	binary	Metatarsal 3 and metatarsal 2 contact: (0) present; (1) absent.
+379	ordered	Metatarsal 3 shape (ratio between minimum dorsopalmar depth of shaft and total length): (0) ≤ 0.40; (1) > 0.40, ≤ 0.46; (2) > 0.46, ≤ 0.56; (3) ≥ 0.56.
+380	ordered	Metatarsal 4 shape (ratio between minimum mediolateral width of shaft and total length): (0) ≤ 0.25; (1) > 0.25, ≤ 0.40; (2) > 0.40. [Modified from Amson et al . (2016): ch. 45].
+381	binary	Digit III of pes, proximal and intermediate phalanges: (0) free; (1) co-ossified. [Modified from Pujos et al . (2007): ch. 41; Amson et al . (2016): ch. 44].
+382	binary	Constriction of metatarsal 5 at midshaft: (0) present; (1) absent, distal border forming a continuous surface contacting the ground.
+383	binary	Osteoderms: (0) absent; (1) present. [See McDonald (2018)].
