@@ -1,0 +1,60 @@
+{
+  "species": "Wunyelfia maulensis",
+  "nTrees": 100,
+  "nTaxa": 88,
+  "nAges": 0,
+  "matrixCredit": "Otero and Soto-Acuña (2021), supplementary file aristo25-04-20.nex; Benson and Druckenmiller (2014) matrix expanded",
+  "doi": "10.1016/j.cretres.2020.104651",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Yunguisaurus_liae",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 4,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 88,
+  "nChar": 270,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 1551,
+  "scores": [
+    1551
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 1678,
+      "final": 1551,
+      "best": 1551,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 1642,
+      "final": 1552,
+      "best": 1551,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 1678,
+      "final": 1551,
+      "best": 1551,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 1686,
+      "final": 1551,
+      "best": 1551,
+      "archive": 4
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "species": "Myobradypterygius hauthali",
+  "nTrees": 100,
+  "nTaxa": 54,
+  "nAges": 0,
+  "matrixCredit": "Campos, Fernández, Bosio, Herrera and Manzo (2024), supplementary TNT file (dataset with the Argentine and Chilean specimens as separate OTUs)",
+  "doi": "10.1016/j.cretres.2023.105818",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Temnodontosaurus_spp",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 48,
+    "seed": 4,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 54,
+  "nChar": 130,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 591,
+  "scores": [
+    591
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 633,
+      "final": 598,
+      "best": 598,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 661,
+      "final": 600,
+      "best": 598,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 662,
+      "final": 591,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 3,
+      "wagner": 633,
+      "final": 605,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 4,
+      "wagner": 650,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 5,
+      "wagner": 639,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 6,
+      "wagner": 640,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 629,
+      "final": 604,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 631,
+      "final": 595,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 639,
+      "final": 600,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 649,
+      "final": 600,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 642,
+      "final": 599,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 12,
+      "wagner": 640,
+      "final": 605,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 13,
+      "wagner": 653,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 14,
+      "wagner": 645,
+      "final": 600,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 15,
+      "wagner": 644,
+      "final": 598,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 16,
+      "wagner": 637,
+      "final": 597,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 17,
+      "wagner": 627,
+      "final": 603,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 18,
+      "wagner": 631,
+      "final": 597,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 19,
+      "wagner": 646,
+      "final": 603,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 20,
+      "wagner": 650,
+      "final": 601,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 21,
+      "wagner": 636,
+      "final": 595,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 22,
+      "wagner": 627,
+      "final": 599,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 23,
+      "wagner": 650,
+      "final": 605,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 24,
+      "wagner": 639,
+      "final": 603,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 25,
+      "wagner": 661,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 26,
+      "wagner": 644,
+      "final": 603,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 27,
+      "wagner": 643,
+      "final": 596,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 28,
+      "wagner": 645,
+      "final": 599,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 29,
+      "wagner": 651,
+      "final": 601,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 30,
+      "wagner": 643,
+      "final": 594,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 31,
+      "wagner": 644,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 32,
+      "wagner": 648,
+      "final": 598,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 33,
+      "wagner": 653,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 34,
+      "wagner": 632,
+      "final": 608,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 35,
+      "wagner": 632,
+      "final": 595,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 36,
+      "wagner": 632,
+      "final": 594,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 37,
+      "wagner": 631,
+      "final": 609,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 38,
+      "wagner": 639,
+      "final": 601,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 39,
+      "wagner": 649,
+      "final": 603,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 40,
+      "wagner": 635,
+      "final": 600,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 41,
+      "wagner": 627,
+      "final": 604,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 42,
+      "wagner": 648,
+      "final": 600,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 43,
+      "wagner": 661,
+      "final": 596,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 44,
+      "wagner": 632,
+      "final": 601,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 45,
+      "wagner": 638,
+      "final": 604,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 46,
+      "wagner": 634,
+      "final": 597,
+      "best": 591,
+      "archive": 1
+    },
+    {
+      "rep": 47,
+      "wagner": 643,
+      "final": 602,
+      "best": 591,
+      "archive": 1
+    }
+  ]
+}

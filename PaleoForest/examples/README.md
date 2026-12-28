@@ -19,8 +19,11 @@ Esta carpeta trae los siete conjuntos de datos morfológicos de *Fósiles de Chi
 | `Aristonectes_quiriquinensis/` | Sachs et al. (2024) | 130 | 270 | 67 | 100 | 2085 | 0 |
 | `Notiomastodon_platensis/` | Mothé et al. (2016) | 8 | 24 | 0 | 1 | 32 | 0 |
 | `Gondwananectes_osvaldoi/` | Otero et al. (2026) | 130 | 290 | 0 | 100 | 1993 | 0 |
+| `Wunyelfia_maulensis/` | Otero y Soto-Acuña (2021) | 88 | 270 | 0 | 100 | 1551 | 0 |
+| `Myobradypterygius_CPAP_2011_0019/` | Campos et al. (2024) | 54 | 130 | 0 | 100 | 591 | 0 |
+| `Kaikaifilu_hervei/` | Otero et al. (2017) | 43 | 131 | 0 | 60 | 427 | 0 |
 
-Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken*, de las dos matrices de *Stegouros*, de *Atacamatitan*, de *Orretherium*, de *Aristonectes*, de *Notiomastodon* y de *Gondwananectes* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
+Los árboles de *Arackar*, *Burkesuchus* y *Chilesaurus* vienen del proyecto R de la memoria. Los de *Gonkoken*, de las dos matrices de *Stegouros*, de *Atacamatitan*, de *Orretherium*, de *Aristonectes*, de *Notiomastodon*, de *Gondwananectes*, de *Wunyelfia*, de *Myobradypterygius* y de *Kaikaifilu* los calculó PaleoForest; [`../METODOS.md`](../METODOS.md) documenta la procedencia de cada matriz, la configuración de cada búsqueda y la comparación con los largos publicados, y `node tools/calcular.cjs <clave>` repite esas búsquedas. Las dos carpetas de *Stegouros* describen la misma especie en dos matrices independientes publicadas en 2022. `Arackar_licanantay/` es una copia exacta del ejemplo integrado en [`../data/arackar/`](../data/README.md); en ese conjunto, la línea 97 del archivo de árboles es un consenso estricto que la aplicación excluye, de modo que el análisis usa 96 árboles.
 
 ### Archivos de cada carpeta
 
@@ -51,8 +54,11 @@ This folder holds the seven *Fossils of Chile* morphological datasets of [PaleoF
 | `Aristonectes_quiriquinensis/` | Sachs et al. (2024) | 130 | 270 | 67 | 100 | 2085 | 0 |
 | `Notiomastodon_platensis/` | Mothé et al. (2016) | 8 | 24 | 0 | 1 | 32 | 0 |
 | `Gondwananectes_osvaldoi/` | Otero et al. (2026) | 130 | 290 | 0 | 100 | 1993 | 0 |
+| `Wunyelfia_maulensis/` | Otero y Soto-Acuña (2021) | 88 | 270 | 0 | 100 | 1551 | 0 |
+| `Myobradypterygius_CPAP_2011_0019/` | Campos et al. (2024) | 54 | 130 | 0 | 100 | 591 | 0 |
+| `Kaikaifilu_hervei/` | Otero et al. (2017) | 43 | 131 | 0 | 60 | 427 | 0 |
 
-The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken*, of the two *Stegouros* matrices, of *Atacamatitan*, of *Orretherium*, of *Aristonectes*, of *Notiomastodon* and of *Gondwananectes* were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
+The trees of *Arackar*, *Burkesuchus* and *Chilesaurus* come from the R project of the thesis. Those of *Gonkoken*, of the two *Stegouros* matrices, of *Atacamatitan*, of *Orretherium*, of *Aristonectes*, of *Notiomastodon*, of *Gondwananectes*, of *Wunyelfia*, of *Myobradypterygius* and of *Kaikaifilu* were computed by PaleoForest; [`../METODOS.md`](../METODOS.md) documents the provenance of each matrix, the settings of each search and the comparison with the published lengths, and `node tools/calcular.cjs <key>` repeats those searches. The two *Stegouros* folders describe the same species in two independent matrices published in 2022. `Arackar_licanantay/` is an exact copy of the example embedded in [`../data/arackar/`](../data/README.md); in that dataset, line 97 of the tree file is a strict consensus that the application excludes, so the analysis uses 96 trees.
 
 ### Files in each folder
 

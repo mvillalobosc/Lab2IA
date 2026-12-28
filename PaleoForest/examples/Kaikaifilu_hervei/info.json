@@ -1,0 +1,144 @@
+{
+  "species": "Kaikaifilu hervei",
+  "nTrees": 60,
+  "nTaxa": 43,
+  "nAges": 0,
+  "matrixCredit": "Otero et al. (2017), Supplementary Data III; Jiménez-Huidobro and Caldwell (2016) matrix plus SGO.PV.6509",
+  "doi": "10.1016/j.cretres.2016.11.002",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Outgroup",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 16,
+    "seed": 2,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 43,
+  "nChar": 131,
+  "ordered": [],
+  "unique": 60,
+  "truncated": false,
+  "best": 427,
+  "scores": [
+    427
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 451,
+      "final": 430,
+      "best": 430,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 440,
+      "final": 429,
+      "best": 429,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 440,
+      "final": 431,
+      "best": 429,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 452,
+      "final": 431,
+      "best": 429,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 449,
+      "final": 429,
+      "best": 429,
+      "archive": 3
+    },
+    {
+      "rep": 5,
+      "wagner": 446,
+      "final": 429,
+      "best": 429,
+      "archive": 4
+    },
+    {
+      "rep": 6,
+      "wagner": 462,
+      "final": 427,
+      "best": 427,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 460,
+      "final": 428,
+      "best": 427,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 438,
+      "final": 429,
+      "best": 427,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 444,
+      "final": 431,
+      "best": 427,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 442,
+      "final": 431,
+      "best": 427,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 451,
+      "final": 427,
+      "best": 427,
+      "archive": 2
+    },
+    {
+      "rep": 12,
+      "wagner": 446,
+      "final": 428,
+      "best": 427,
+      "archive": 2
+    },
+    {
+      "rep": 13,
+      "wagner": 459,
+      "final": 431,
+      "best": 427,
+      "archive": 2
+    },
+    {
+      "rep": 14,
+      "wagner": 441,
+      "final": 432,
+      "best": 427,
+      "archive": 2
+    },
+    {
+      "rep": 15,
+      "wagner": 443,
+      "final": 431,
+      "best": 427,
+      "archive": 2
+    }
+  ]
+}

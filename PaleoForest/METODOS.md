@@ -16,8 +16,11 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 × 270 | 67 | 100 | 2085 | 0 de 130 |
 | *Notiomastodon platensis* · Mothé et al. (2016) | 8 × 24 | 0 | 1 | 32 | 0 de 8 |
 | *Gondwananectes osvaldoi* · Otero et al. (2026) | 130 × 290 | 0 | 100 | 1993 | 0 de 130 |
+| *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 × 270 | 0 | 100 | 1551 | 0 de 88 |
+| *Myobradypterygius hauthali* (CPAP 2011-0019) · Campos et al. (2024) | 54 × 130 | 0 | 100 | 591 | 0 de 54 |
+| *Kaikaifilu hervei* · Otero et al. (2017) | 43 × 131 | 0 | 60 | 427 | 0 de 43 |
 
-Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes* y la de *Gondwananectes* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
+Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia* y la de *Myobradypterygius* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
 ## Procedencia y comparación con las publicaciones
 
@@ -69,6 +72,24 @@ Otero et al. (2026). [A new Middle Jurassic marine reptile from Gondwana clarifi
 
 El artículo informa 4 árboles de 1993 pasos (IC 0,221; IR 0,681) con la búsqueda de nuevas tecnologías de TNT. La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 1993 pasos y el límite de 100 árboles; la semilla 2 dio el mismo largo.
 
+### Wunyelfia maulensis
+
+Otero y Soto-Acuña (2021). [Wunyelfia maulensis gen. et sp. nov., a new basal aristonectine (Plesiosauria, Elasmosauridae) from the Upper Cretaceous of central Chile](https://doi.org/10.1016/j.cretres.2020.104651). *Cretaceous Research* 118, 104651. La matriz es el archivo NEXUS `aristo25-04-20.nex` del suplemento (componente multimedia 2, obtenido con acceso institucional), de 88 taxones y 270 caracteres, que amplía la de Benson y Druckenmiller (2014) e incluye a *Aristonectes quiriquinensis* y al holotipo SGO.PV.6507, etiquetado aquí *Wunyelfia maulensis*. Cada fila se cotejó por suma de verificación con el archivo original, los polimorfismos entre llaves se convirtieron a conjuntos TNT y los nombres con punto se escribieron con guion bajo. Se usaron pesos iguales, caracteres no ordenados y *Yunguisaurus liae* como grupo externo.
+
+El artículo informa, con los 88 taxones (búsqueda tradicional en TNT 1.1, 100 réplicas, 500 árboles por réplica), más de 10500 cladogramas de 1551 pasos (IC 0,27; IR 0,65), y 1152 de 1511 pasos tras retirar cinco taxones inestables. La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 1551 pasos y el límite de 100 árboles; la semilla 2 dio el mismo largo.
+
+### Myobradypterygius hauthali (CPAP 2011-0019)
+
+Campos, Fernández, Bosio, Herrera y Manzo (2024). [Revalidation of Myobradypterygius hauthali Huene, 1927 and the phylogenetic signal within the ophthalmosaurid (Ichthyosauria) forefins](https://doi.org/10.1016/j.cretres.2023.105818). *Cretaceous Research* 157, 105818. La especie se describió en Argentina; el ejemplar chileno CPAP 2011-0019 proviene del glaciar Tyndall (Torres del Paine) y es el terminal que motiva el caso. La matriz es el archivo TNT del suplemento (componente multimedia 2, obtenido con acceso institucional), de 54 taxones y 130 caracteres, con los ejemplares argentinos y el chileno como terminales separados; el terminal chileno se etiqueta aquí *Myobradypterygius_CPAP_2011_0019*. Se usaron pesos iguales, caracteres no ordenados y *Temnodontosaurus* como grupo externo.
+
+El artículo informa 6 árboles de 591 pasos (IC 0,259; IR 0,566) con 1000 réplicas y TBR en TNT 1.5. Con 8 réplicas la búsqueda se detuvo en 595 (semillas 1 y 2) y 593 (semilla 3); con 48 réplicas (semillas 4 y 5) alcanzó 591 pasos y el límite de 100 árboles. La corrida incluida es la semilla 4.
+
+### Kaikaifilu hervei
+
+Otero et al. (2017). [Kaikaifilu hervei gen. et sp. nov., a new large mosasaur (Squamata, Mosasauridae) from the upper Maastrichtian of Antarctica](https://doi.org/10.1016/j.cretres.2016.11.002). *Cretaceous Research* 70, 209-225. El ejemplar SGO.PV.6509 proviene de la isla Seymour (Antártica) y fue descrito por un equipo chileno; se incluye por esa razón. De las tres matrices del artículo se tomó la mayor, el suplemento III (componente multimedia 3, obtenido con acceso institucional): la de Jiménez-Huidobro y Caldwell (2016) más SGO.PV.6509, de 43 taxones y 131 caracteres, con el terminal chileno etiquetado aquí *Kaikaifilu hervei* y el terminal `Outgroup` del archivo como grupo externo. Se usaron pesos iguales y caracteres no ordenados.
+
+El artículo analizó esa matriz con pesos implicados (un cladograma de 260 pasos; IC 0,73; IR 0,78) y con un bootstrap de 2000 réplicas cuyo cladograma mide 466 pasos; no informa el largo de los árboles más parsimoniosos con pesos iguales. La corrida incluida (TBR, 16 réplicas, semilla 2) dio 60 árboles de 427 pasos sin alcanzar el límite; las semillas 1 y 3 dieron el mismo largo con 100 árboles. Esa cifra no tiene valor publicado con qué compararse.
+
 ## Edades, cobertura y atribución
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
@@ -101,8 +122,11 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `aristonectes` | TBR | 4 | 1 | 4 |
 | `notiomastodon` | TBR | 8 | 1 | 4 |
 | `gondwananectes` | TBR | 4 | 1 | 4 |
+| `wunyelfia` | TBR | 4 | 1 | 4 |
+| `myobradypterygius` | TBR | 48 | 4 | 4 |
+| `kaikaifilu` | TBR | 16 | 2 | 4 |
 
-Las ocho corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las once corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
@@ -114,6 +138,9 @@ node tools/calcular.cjs orretherium
 node tools/calcular.cjs aristonectes
 node tools/calcular.cjs notiomastodon
 node tools/calcular.cjs gondwananectes
+node tools/calcular.cjs wunyelfia
+node tools/calcular.cjs myobradypterygius
+node tools/calcular.cjs kaikaifilu
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.
