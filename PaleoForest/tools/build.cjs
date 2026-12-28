@@ -24,11 +24,11 @@ for (const sample of PFCases.cases) {
   const csv = sample.ages ? read(dir + 'ages.csv') : '';
   const nwk = read(dir + 'trees.nwk');
   const item = samples[sample.key] = {tnt,csv,nwk};
-  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium'].includes(sample.key)) {
+  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
   }
-  const original={gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
+  const original={atacamichthys:'matrix.nex',gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
   if(original){
     const m=PFNexus.read(read(dir+original),'es'), t=PFImport.matrix(tnt,'es');
     for(const k of ['matrix','taxa','weights','ordered','inactive'])assert.deepEqual(JSON.parse(JSON.stringify(m[k])),JSON.parse(JSON.stringify(t[k])),dir+' · '+k);

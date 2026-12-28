@@ -1,0 +1,25 @@
+ATACAMICHTHYS GREENI Y OTROS PECES DEL JURÁSICO DE CHILE
+
+Datos morfológicos
+Arratia, G., Schultze, H.-P., Gouiric-Cavalli, S. y Quezada-Romegialli, C. (2021).
+The intriguing †Atacamichthys fish from the Middle Jurassic of Chile – an amiiform or a teleosteomorph?
+En A. Pradel, J. S. S. Denton y P. Janvier (eds.), Ancient Fishes and their Living Relatives: a Tribute to John G. Maisey, pp. 19–36. Verlag Dr. Friedrich Pfeil, München. ISBN 978-3-89937-269-4.
+Apéndice 1, definiciones de caracteres. Apéndice 2, matriz impresa de 35 × 130.
+https://www.researchgate.net/publication/355820022_The_intriguing_Atacamichthys_fish_from_the_Middle_Jurassic_of_Chile_-_an_amiiform_or_a_teleosteomorph
+
+Conversión
+Se transcribieron los 4.550 datos del apéndice 2 consultado en la copia de autor. Se comprobó que cada fila contiene 130 celdas y que las dos apariciones de la tabla en la extracción de texto coinciden. Birgeria pasa al primer lugar para orientar los árboles. Los espacios en tres nombres cambian a guiones bajos. Los símbolos ? (desconocido) y - (no aplicable) se mantienen. Los 24 estados A (0/1) y 3 estados B (1/2) pasan a [01] y [12] en TNT y a (01) y (12) en NEXUS. Los dos formatos se generaron localmente y se comprobó que dan matrices equivalentes. El capítulo es © Verlag Dr. Friedrich Pfeil. Esta transcripción de observaciones atribuye los datos a sus autores. No se incluyen páginas ni ilustraciones de la obra.
+
+Análisis local
+Todos los caracteres tienen igual peso y son no ordenados. Se conservan las 35 filas del apéndice, incluidos Birgeria, Polypterus y Australosomus. PaleoForest enraíza la visualización en Birgeria y trata los polimorfismos como conjuntos de estados admisibles y los no aplicables como faltantes. Búsqueda por adición aleatoria, TBR, 24 réplicas, semilla 1, ratchet de 4 iteraciones, fusión activada y tope de 100 árboles. Se guardaron 6 topologías de 354 pasos sin colapsar ramas de longitud cero. Las dos representaciones, TRE y Newick, coinciden. La configuración y bitácora completas están en info.json.
+
+La búsqueda local no reproduce el resultado de PAUP que informa el capítulo. Los autores indican un árbol de 349 pasos con Birgeria y Polypterus como grupos externos y otro de 341 al usar Australosomus y Birgeria. El texto menciona 35 taxones en el primer análisis. No se presupone la causa de la diferencia ni se alteraron las celdas para igualar los puntajes.
+
+Registros chilenos
+Atacamichthys corresponde a A. greeni. Domeykos y Varasichthys corresponden a los géneros monotípicos de D. profetaensis y V. ariasi. Protoclupea representa un género con más de una especie. Las filas conservan los nombres genéricos del apéndice. Para las localidades de Quebrada del Profeta se sigue la asignación al Oxfordiano (Jurásico Superior) del catálogo del Museo Nacional de Historia Natural de Chile. El título del capítulo de 2021 dice «Middle Jurassic», mientras que el cuerpo del texto también alude al Oxfordiano.
+
+Referencias de anatomía y procedencia
+Arratia, G. Los peces osteíctios fósiles de Chile y su importancia en los contextos paleobiogeográfico y evolutivo. Publicación Ocasional del Museo Nacional de Historia Natural de Chile 63, figs. 9, 15, 17 y 18 y apéndice.
+https://publicaciones.mnhn.gob.cl/668/articles-71126_archivo_01.pdf
+Arratia, G. (1994). Phylogenetic and paleogeographic relationships of the varasichthyid group (Teleostei) from the Late Jurassic of Central and South America. Revista Geológica de Chile 21(1), 119–165, fig. 1.
+https://www.andeangeology.cl/index.php/revista1/article/download/V21n1-a07/2542#page=4

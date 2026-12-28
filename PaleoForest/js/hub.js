@@ -51,7 +51,7 @@ function render(){
    <p>${t('Puedes comenzar con una matriz TNT o NEXUS o con tus propios árboles. Para probar ambos módulos, elige una especie y abre su matriz. En Resultados, envía los árboles al segundo módulo.','Start with a TNT or NEXUS matrix or your own trees. To try both modules, choose a species and open its matrix. In Results, send the trees to the second module.','Comece com uma matriz TNT ou NEXUS ou com suas árvores. Para testar os dois módulos, selecione uma espécie e abra sua matriz. Em Resultados, envie as árvores ao segundo módulo.')}</p>
    <button class="btn" id="try" style="margin-top:20px">${t('Elegir una especie','Choose a species','Escolher uma espécie')} ${arrow}</button></div>`;
   d.onclose=()=>d.remove();d.querySelector('.close-pf').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
-  d.querySelector('#try').onclick=()=>{d.close();$('.casebox').focus()};d.showModal()};
+  d.querySelector('#try').onclick=()=>{d.close();$('.spec-controls input').focus()};d.showModal()};
  const one=t('Edita una matriz de caracteres y busca los árboles más parsimoniosos.','Edit a character matrix and search for the most parsimonious trees.','Edite uma matriz de caracteres e busque as árvores mais parcimoniosas.');
  const two=t('Compara árboles, identifica grupos y explora su distribución en el tiempo.','Compare trees, identify clusters and explore their distribution through time.','Compare árvores, identifique grupos e explore sua distribuição no tempo.');
  const module=(i,h,desc,action,url)=>`<a href="${url}" class="portal p${i}"><div class="portal-text"><div class="modno">${t('Módulo','Module','Módulo')} 0${i}</div><h2>${h}</h2><p>${desc}</p><span class="go-mod">${action} ${arrow}</span></div>${diagram(i)}</a>`;

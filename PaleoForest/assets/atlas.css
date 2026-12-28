@@ -56,23 +56,6 @@ html[lang=en] .intro h1{font-size:clamp(46px,4.9vw,68px)}
 .pf-shelf-head>span{font-size:13px;color:var(--muted)}
 .casegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .casebox{padding:15px 8px 15px 14px;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;position:relative;color:var(--ink);transition:.18s;min-width:0}
-.specimen{display:block;flex:none;overflow:hidden;width:66px;height:66px;border-radius:50%;background-color:#f0eddd;background-image:url('taxa.webp');background-size:294% auto;background-position:0% 55%;background-repeat:no-repeat;background-blend-mode:multiply}
-.specimen.stegouros,.specimen.gonkoken{background-image:url('austral.webp');background-size:236% auto;background-position:9% 66%;background-color:#faebdc}
-.specimen.gonkoken{background-color:#e1eeea;background-position:91% 65%}
-.specimen.chilesaurus{background-position:100% 50%;background-color:#e4ecf2}
-.specimen.atacamatitan{background-color:#efe3d6}
-.specimen.orretherium{background-color:#e7e9dc}
-.specimen.aristonectes{background-color:#dde8ee}
-.specimen.notiomastodon{background-color:#e9e0d2}
-.specimen.gondwananectes{background-color:#d9e6e4}
-.specimen.wunyelfia{background-color:#dfe7ee}
-.specimen.myobradypterygius{background-color:#e3e6ea}
-.specimen.kaikaifilu{background-color:#e8e4dc}
-.specimen.chilestylops{background-color:#ece6d8}
-.specimen.archaeotypotherium{background-color:#e6e8dc}
-.specimen.johnbell{background-color:#e4e2e8}
-.specimen.altitypotherium{background-color:#e9e5d6}
-.specimen.burkesuchus{background-position:50% 34%;background-color:#f4eadd;background-size:276% auto}
 .caseword i{display:block;font:italic 17px/1.13 var(--serif);letter-spacing:-.02em}
 .caseword small{font-size:11.5px;color:#607167;display:block;line-height:1.2;margin-top:6px}
 .case-up{position:absolute;top:4px;right:9px;font-size:15px;color:#657c70}
@@ -152,7 +135,6 @@ details.pf-fold[open]>summary{margin-bottom:14px}
 .pf-pipeline .panel:has(#d-analyze) .navbtns:has(:disabled){display:none}
 @media(max-width:1160px){
  .casebox{padding:14px 8px;gap:8px}
- .casebox .specimen{width:53px;height:53px}
  .caseword i{font-size:15.5px}
  .diagram{width:31%}
  .portal{padding:22px}
@@ -205,7 +187,6 @@ details.pf-fold[open]>summary{margin-bottom:14px}
  .portal h2{font-size:20px}
  .go-mod{padding:8px 12px;gap:10px}
  .casebox{padding:12px 9px;flex-direction:column;align-items:start}
- .casebox .specimen{width:58px;height:58px}
  .caseword i{font-size:17px}
  .brand-txt .k{display:none}
  .pf-inferencia .topbar-in,.pf-pipeline .topbar-in{gap:0}
@@ -216,7 +197,6 @@ details.pf-fold[open]>summary{margin-bottom:14px}
  .case-stats{font-size:11px}
  .case-info,.pf-inner p{font-size:13px}
  .case-stats strong{font-size:19px}
- .case-head .specimen{width:52px;height:52px}
  .case-actions{margin-top:15px}
  .case-actions button{min-height:40px}
  .work-belt{font-size:12px;gap:8px}
@@ -235,7 +215,6 @@ details.pf-fold[open]>summary{margin-bottom:14px}
 @media print{.topbar,.navbtns,.steps,.toolbtn,.toplink,.btn,.helpbtn,.loadscrim,.toast-wrap{display:none!important}body,.foot,main{background:white}.chart-frame,.tbl-wrap,.mxwrap{overflow:visible!important;max-height:none!important}body .card{box-shadow:none}main{padding:0;margin:0}}
 .langselect select{padding:0 3px}
 .pf-inferencia main .wrap{margin:0;max-width:100%;padding:0}
-.specimen.chilesaurus{background-size:322% auto}
 .foot .foot-bar{margin-top:24px}
 .pf-index main{padding-bottom:0}
 .pf-index .foot{margin-top:34px}
@@ -257,3 +236,51 @@ details.pf-fold[open]>summary{margin-bottom:14px}
 .pf-partial{margin:0 0 14px;border-left:3px solid #bd6e32;color:#764518;background:#fff5e5;border-radius:7px;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}
 .pf-partial summary{cursor:pointer;font-weight:650}
 .pf-partial p{margin:10px 0}
+
+/* Whole-body plates in the shared species browser */
+.pf-shelf-head{align-items:center;flex-wrap:wrap;gap:10px}
+.pf-fold .pf-shelf-head{display:flex}
+.pf-fold .pf-shelf-head h2{display:none}
+.pf-shelf output{font-size:12px;font-weight:600;color:#315a4e;background:#e4efe7;border-radius:30px;padding:5px 10px}
+.spec-controls{margin-left:auto;display:flex;gap:8px;max-width:100%}
+.spec-controls input,.spec-controls select{min-width:0;background:#fff;border:1px solid #cdd9d0;border-radius:9px;padding:10px 12px;font:500 14px var(--sans);color:#284b40}
+.spec-controls input{width:228px}
+.casegrid{grid-template-columns:repeat(auto-fit,minmax(min(212px,100%),1fr));gap:15px}
+.casebox{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:15px;max-width:350px}
+.casebox[hidden]{display:none}
+.casebox .plate{display:grid;place-items:center;background:#f7f3e9;padding:8px 12px 6px}
+.casebox[data-group="2"] .plate,.casebox[data-group="4"] .plate{background:#edf4f7}
+.casebox[data-group="3"] .plate{background:#f1f4eb}
+.casebox[data-group="1"] .plate{background:#ecf2ea}
+.specimen{width:100%;display:block;flex:none;mix-blend-mode:multiply}
+.specimen>span{display:block;width:100%;background-repeat:no-repeat}
+.caseword{display:flex;flex-direction:column;flex:1;padding:12px 14px 13px;gap:7px}
+.caseword i{font:italic 19px/1.14 var(--serif);color:#153f34;overflow-wrap:anywhere;letter-spacing:-.015em}
+.caseword small{margin: auto 0 0;line-height:1.35;color:#52695e;font-size:12px;padding-right:12px}
+.case-up{top:auto;bottom:9px;right:12px;color:#347063}
+.casebox:hover .case-up{color:var(--usach-orange)}
+.case-head .specimen{width:150px}
+.specimen-dialog{max-width:min(610px,94vw)}
+.specimen-dialog .case-head .specimen{width:40%}
+.case-head>div{min-width:0;overflow-wrap:anywhere}
+.illustration-note,.no-fossils{font-size:13px;color:#52685e;line-height:1.45;margin:14px 0 0}
+.pf-shelf{scroll-margin-top:85px}
+@media(max-width:810px){
+.spec-controls{width:100%;margin-left:0}
+.spec-controls input{flex:1;width:50%}
+.spec-controls select{max-width:48%}
+.casegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.caseword{padding:11px}
+.caseword i{font-size:17px}
+}
+@media(max-width:640px){
+.casegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.casebox .plate{padding:6px}
+.caseword i{font-size:clamp(14px,4.1vw,18px)}
+.caseword small{font-size:11px}
+.case-head{flex-direction:column;align-items:start;gap:6px}
+.specimen-dialog .case-head .specimen{width:min(64%,215px);align-self:center}
+.spec-controls input,.spec-controls select{padding:10px 7px;font-size:13px}
+.pf-shelf-head h2{font-size:22px}
+.case-lab{min-width:0;grid-template-columns:minmax(0,1fr)}
+}

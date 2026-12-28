@@ -1009,7 +1009,7 @@
       <div class="case-head">${c?PFCases.img(c.key):''}<div><div class="eyebrow">${esc(L.ds_current)}</div><h2>${esc(d.name)}</h2></div></div>
       ${handBanner()}
       <div class="statrow">${[[d.nTaxa,L.st_taxa],[d.matrix?.[d.taxa[0]]?.length??'—',tr('Caracteres','Characters','Caracteres')],[d.nTrees,L.st_trees],[Object.keys(d.ages).length,L.st_ages]].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
-      ${c?`<div class="case-info" style="margin-top:14px">${S.data.key==='handoff'?`<a href="https://doi.org/${c.doi}" target="_blank" rel="noopener">${c.ref} ↗</a>`:PFCases.note(c,S.lang)}</div>`:''}
+      ${c?`<div class="case-info" style="margin-top:14px">${S.data.key==='handoff'?`<a href="${PFCases.link(c)}" target="_blank" rel="noopener">${c.ref} ↗</a>`:PFCases.note(c,S.lang)}</div>`:''}
       <button class="btn" id="h-cfg">${L.steps[2]} →</button>
       ${S.computed?`<button class="btn ghost" id="h-forest">${L.steps[5]} →</button>`:''}
     </section>`;

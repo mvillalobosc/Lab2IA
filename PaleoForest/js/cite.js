@@ -81,10 +81,10 @@ function wireFooter(el, onCopy) {
 function extra(el){
  if(!root.PFCases || el.querySelector('.more-refs'))return;
  const dom=el.querySelector('.foot-bar');if(!dom)return;
- const refs=root.PFCases.cases.slice(1).map(c=>[c.ref+' · '+c.name.split(' ')[0],c.doi]);
+ const refs=root.PFCases.cases.slice(1).map(c=>[c.ref+' · '+c.name.split(' ')[0],c.url||c.doi]);
  refs.push(['Soto-Acuña et al. (2021) · Stegouros','10.1038/s41586-021-04147-1']);
  const line=document.createElement('div');line.className='more-refs';
- for(const [title,doi] of refs){const a=document.createElement('a');a.href='https://doi.org/'+doi;a.textContent=title+' ↗';a.target='_blank';a.rel='noopener';line.append(a)}
+ for(const [title,doi] of refs){const a=document.createElement('a');a.href=doi.startsWith('https:')?doi:'https://doi.org/'+doi;a.textContent=title+' ↗';a.target='_blank';a.rel='noopener';line.append(a)}
  dom.before(line)
 }
 root.PFCite = { extra,footerHTML: footerHTML, wireFooter: wireFooter, PUB: PUB, DATA: DATA };

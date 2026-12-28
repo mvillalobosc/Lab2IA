@@ -34,7 +34,7 @@ document.addEventListener('pf:inference-ready',e=>{
  if(h){h.className='matrix-title';h.innerHTML=`<small class="eyebrow">${I18N_HUB[l].m1Name}</small>${I18N_INF[l].mx_h}`}
  root.insertAdjacentHTML('beforeend',PFCases.shelf(l));
  PFCases.wire(root,l,'matrix',choose);
- document.querySelector('#ex').onclick=()=>{root.querySelector('.casebox').focus();root.querySelector('.pf-shelf').scrollIntoView({block:'center'})};
+ document.querySelector('#ex').onclick=()=>{root.querySelector('.spec-controls input').focus();root.querySelector('.pf-shelf').scrollIntoView({block:'start'})};
  if(first){
   first=false;const k=new URLSearchParams(location.search).get('example');
   if(PFCases.get(k))queueMicrotask(()=>choose(k));

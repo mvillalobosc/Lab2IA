@@ -1088,7 +1088,7 @@ function startRun() {
     !M.inactive.has(c) && M.weights[c] !== 0 && v !== '?' && (M.gapAsState || v !== '-')))) return toast(t('no_data'), true);
   const pack = {
     lang:S.lang, ordered: [...M.ordered], inactive: [...M.inactive], weights: M.weights,
-    nst: Math.max(8, mxStats(M).maxSt + 1), gapAsState: M.gapAsState, stripUninformative: !['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium'].includes(M.exampleKey),
+    nst: Math.max(8, mxStats(M).maxSt + 1), gapAsState: M.gapAsState, stripUninformative: !['ignigena','santiagorothia','paucidens','eotypotherium','stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua'].includes(M.exampleKey),
     costs: M.costs,
     implied: C.weighting === 'iw' ? C.k : null
   };

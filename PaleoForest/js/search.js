@@ -124,7 +124,8 @@ function packData(matrix, taxa, opts) {
       keepS.push(c); continue;
     }
     if (!ord.has(c) && hasGap.has(c) && hasV.has(c)) throw new Error('V + - · ' + msg('Trate los guiones como datos faltantes', 'Treat gaps as missing data', 'Trate lacunas como dados ausentes') + ' #' + c);
-    const inf = !strip || isInformative(matrix, taxa, c, gap);
+    // A multistate ordered character may vary with topology even when each state occurs once.
+    const inf = !strip || ord.has(c) || isInformative(matrix, taxa, c, gap);
     if (ord.has(c)) (inf ? keepW : dropW).push(c); else (inf ? keepF : dropF).push(c);
   }
   const nF = keepF.length, nW = keepW.length, nS = keepS.length, nNode = 2 * nTax - 1;

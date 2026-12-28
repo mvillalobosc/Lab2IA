@@ -1,0 +1,89 @@
+{
+  "species": "Thalassocnus natans",
+  "nTrees": 2,
+  "nTaxa": 9,
+  "nAges": 0,
+  "matrixCredit": "de Muizon, McDonald, Salas and Urbina (2003), Appendix 2, p. 894",
+  "doi": "10.1671/2361-13",
+  "chileRecordDoi": "10.7717/peerj.19897",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Hapalops_elongatus",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 8,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 9,
+  "nChar": 33,
+  "ordered": [],
+  "unique": 2,
+  "truncated": false,
+  "best": 45,
+  "scores": [
+    45
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 45,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 45,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 45,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 45,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 46,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 5,
+      "wagner": 45,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 49,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    },
+    {
+      "rep": 7,
+      "wagner": 49,
+      "final": 45,
+      "best": 45,
+      "archive": 2
+    }
+  ]
+}

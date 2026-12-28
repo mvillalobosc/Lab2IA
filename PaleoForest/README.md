@@ -1,4 +1,5 @@
-# PaleoForest 2.1
+# PaleoForest 2.2
+[Portada actualizada · 24 especies y 22 matrices · Novedades y fuentes](NOVEDADES.md)
 
 **Filogenia morfológica y paisajes topológicos · DIINF, Universidad de Santiago de Chile**
 

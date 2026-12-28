@@ -1,0 +1,105 @@
+{
+  "species": "Caraguatypotherium munozi",
+  "nTrees": 81,
+  "nTaxa": 15,
+  "nAges": 0,
+  "matrixCredit": "Flynn, Croft, Charrier, Wyss, Hérail and García (2005), Tables 4 and 5",
+  "doi": "10.1016/j.jsames.2004.06.007",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Archaeohyracidae",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 8,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 15,
+  "nChar": 32,
+  "ordered": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    28
+  ],
+  "unique": 81,
+  "truncated": false,
+  "best": 80,
+  "scores": [
+    80
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 81,
+      "final": 80,
+      "best": 80,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 80,
+      "final": 80,
+      "best": 80,
+      "archive": 3
+    },
+    {
+      "rep": 2,
+      "wagner": 80,
+      "final": 80,
+      "best": 80,
+      "archive": 4
+    },
+    {
+      "rep": 3,
+      "wagner": 82,
+      "final": 80,
+      "best": 80,
+      "archive": 5
+    },
+    {
+      "rep": 4,
+      "wagner": 80,
+      "final": 80,
+      "best": 80,
+      "archive": 6
+    },
+    {
+      "rep": 5,
+      "wagner": 80,
+      "final": 80,
+      "best": 80,
+      "archive": 7
+    },
+    {
+      "rep": 6,
+      "wagner": 80,
+      "final": 80,
+      "best": 80,
+      "archive": 8
+    },
+    {
+      "rep": 7,
+      "wagner": 81,
+      "final": 81,
+      "best": 80,
+      "archive": 8
+    }
+  ]
+}
