@@ -55,6 +55,9 @@ function isInformative(matrix, taxa, c, gap) {
     const tok = matrix[taxa[t]][c];
     if (tok === '?') continue;
     if (tok === '-' && !gap) continue;
+    // Un polimorfismo (p. ej. "01") puede costar distinto según dónde caiga el
+    // taxón, así que el carácter se conserva: quitarlo cambiaría el largo.
+    if (tok.length > 1) return true;
     cnt.set(tok, (cnt.get(tok) || 0) + 1);
   }
   if (cnt.size <= 1) return false;
