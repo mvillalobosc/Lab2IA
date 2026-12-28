@@ -1,0 +1,13 @@
+xread
+'Mothe, Ferretti & Avilla 2016, PLoS ONE 11:e0147009, S1 Appendix'
+24 8
+Gomphotherium_angustidens [0 2]00000[0 1][0 1]0010000000000000
+Cuvieronius_hyodon 221011[1 2][1 2]1101111111211100
+Rhynchotherium_falconeri 221011111101111111211111
+Notiomastodon_platensis [0 1 2][1 2]0111[1 2][1 2]1111011?111111??
+Stegomastodon 0[1 2]011?[2 3]21011000?101001??
+Sinomastodon 0201112110?1000?111100??
+Eubelodon_morrilli 200?1?121000000?100011??
+Gnathabelodon_thorpei 000?1?110010000??00000??
+;
+proc/;

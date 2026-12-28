@@ -14,6 +14,7 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 × 364 | 0 | 100 | 811 | 0 de 34 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 × 321 | 47 | 36 | 1196 | 0 de 59 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 × 270 | 67 | 100 | 2085 | 0 de 130 |
+| *Notiomastodon platensis* · Mothé et al. (2016) | 8 × 24 | 0 | 1 | 32 | 0 de 8 |
 
 Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan* y la de *Aristonectes* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
@@ -55,6 +56,12 @@ Otero et al. (2014) describieron la especie en *Journal of Vertebrate Paleontolo
 
 El artículo informa, con pesos iguales en TNT, 46 árboles de 2085 pasos tras la búsqueda de nuevas tecnologías (500 secuencias de adición) y 200000 árboles tras el intercambio TBR (IC 0,191; IR 0,684). La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 2085 pasos y el límite de 100 árboles; la semilla 2 también alcanzó 2085 y la semilla 3 se detuvo en 2087. Con SPR y 2 réplicas la búsqueda se detuvo en 2109.
 
+### Notiomastodon platensis
+
+Mothé, Ferretti y Avilla (2016). [The Dance of Tusks: Rediscovery of Lower Incisors in the Pan-American Proboscidean Cuvieronius hyodon Revises Incisor Evolution in Elephantimorpha](https://doi.org/10.1371/journal.pone.0147009). *PLoS ONE* 11, e0147009. La matriz es el apéndice S1 del artículo (DOCX, obtenido del depósito de texto completo de Europe PMC, PMC4710528), de 8 taxones y 24 caracteres dentales, mandibulares y craneales, con *Gomphotherium angustidens* como grupo externo; los estados múltiples se escribieron como conjuntos TNT. *Notiomastodon platensis* es la especie de gonfoterio con registros en Chile (Los Vilos, Tagua Tagua, Pilauco).
+
+El artículo informa un único árbol de 32 pasos por enumeración implícita en TNT, con pesos iguales (IC 0,781; IR 0,8). La corrida incluida (TBR, 8 réplicas, semilla 1) dio el mismo árbol de 32 pasos, al igual que las semillas 2 y 3.
+
 ## Edades, cobertura y atribución
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
@@ -85,8 +92,9 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `atacamatitan` | SPR | 64 | 2 | 4 |
 | `orretherium` | TBR | 4 | 1 | 4 |
 | `aristonectes` | TBR | 4 | 1 | 4 |
+| `notiomastodon` | TBR | 8 | 1 | 4 |
 
-Las seis corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las siete corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
@@ -96,6 +104,7 @@ node tools/calcular.cjs stegouros-f
 node tools/calcular.cjs atacamatitan
 node tools/calcular.cjs orretherium
 node tools/calcular.cjs aristonectes
+node tools/calcular.cjs notiomastodon
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.

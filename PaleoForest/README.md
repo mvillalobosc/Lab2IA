@@ -37,6 +37,7 @@ La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivo
 | *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 
 ¹ Las dos búsquedas de *Stegouros*, la de *Atacamatitan* y la de *Aristonectes* alcanzaron el límite de almacenamiento de 100 topologías. Las matrices de *Stegouros* son ampliaciones distintas publicadas en 2022; la de *Atacamatitan* es la matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita del apéndice escaneado de su tesis doctoral. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
 
@@ -184,6 +185,7 @@ Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**.
 | *Atacamatitan chilensis* · Rubilar-Rogers and Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 
 ¹ The two *Stegouros* searches, the *Atacamatitan* search and the *Aristonectes* search reached the storage limit of 100 topologies. The *Stegouros* matrices are two distinct extensions published in 2022; the *Atacamatitan* matrix is the Curry Rogers (2005) matrix modified by Rubilar-Rogers (2008), transcribed from the scanned appendix of his doctoral thesis. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
 
@@ -331,6 +333,7 @@ Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **
 | *Atacamatitan chilensis* · Rubilar-Rogers e Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 
 ¹ As duas buscas de *Stegouros*, a de *Atacamatitan* e a de *Aristonectes* atingiram o limite de armazenamento de 100 topologias. As matrizes de *Stegouros* são ampliações distintas publicadas em 2022; a de *Atacamatitan* é a matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita do apêndice digitalizado da sua tese de doutorado. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
 
