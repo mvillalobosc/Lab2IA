@@ -2820,14 +2820,8 @@
                 <button class="toolbtn" id="cp-bib">${ic(SVGI.copy)}${esc(L.copy_bibtex)}</button>
               </div>
             </div>
-            <div class="cite" style="margin-top:12px">
-              <b>${esc(ARACKAR.authors)}</b> (${ARACKAR.year}). <i>${esc(ARACKAR.title)}</i>. ${esc(ARACKAR.journal)}, ${ARACKAR.volume}, ${ARACKAR.article}.
-              <div class="citebtns">
-                <a class="toolbtn" href="${ARACKAR.url}" target="_blank" rel="noopener">${ic(SVGI.arrowR)}${esc(L.open_paper)}</a>
-                <button class="toolbtn" id="cp-acite">${ic(SVGI.copy)}${esc(L.copy_cite)}</button>
-                <button class="toolbtn" id="cp-abib">${ic(SVGI.copy)}${esc(L.copy_bibtex)}</button>
-              </div>
-            </div>
+            <div class="eyebrow" style="margin-top:18px">${esc(I18N_HUB[S.lang].cr_data)}</div>
+            <div class="more-refs"></div>
           </div>
           <div>
             <div class="eyebrow">${esc(L.cr_theses)}</div>
@@ -2849,8 +2843,6 @@
         </div>
       </div>`;
     $('#cp-cite', FOOT).onclick = () => copy(cite);
-    $('#cp-acite', FOOT).onclick = () => copy(ARACKAR.cite());
-    $('#cp-abib', FOOT).onclick = () => copy(ARACKAR.bibtex());
     $('#cp-bib', FOOT).onclick = () => copy(bibtex);
     PFCite.extra(FOOT);
     FOOT.querySelectorAll('[data-th]').forEach(b => {

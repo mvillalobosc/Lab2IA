@@ -60,7 +60,7 @@ function footerHTML(lang) {
   return `<div class="foot-in">
     <div class="refgrid">
       ${card(PUB, H.cr_pub, 'pub', H)}
-      ${card(DATA, H.cr_data, 'dat', H)}
+      <div class="refcol"><h2 class="eyebrow" id="dat-h">${esc(H.cr_data)}</h2><div class="more-refs" role="list" aria-labelledby="dat-h"></div></div>
     </div>
     <div class="foot-bar"><span>DIINF · Universidad de Santiago de Chile</span></div>
   </div>`;
@@ -70,22 +70,25 @@ function footerHTML(lang) {
 function wireFooter(el, onCopy) {
   extra(el);
   const map = {
-    'pub-cite': () => PUB.cite(), 'pub-bib': () => PUB.bibtex(),
-    'dat-cite': () => DATA.cite(), 'dat-bib': () => DATA.bibtex()
+    'pub-cite': () => PUB.cite(), 'pub-bib': () => PUB.bibtex()
   };
   Array.prototype.forEach.call(el.querySelectorAll('[data-cp]'), b => {
     b.onclick = () => onCopy(map[b.dataset.cp]());
   });
 }
 
+/* Un enlace por artículo de origen, en el orden alfabético de las especies.
+   Cada ficha de caso enlaza además a su propio artículo. */
 function extra(el){
- if(!root.PFCases || el.querySelector('.more-refs'))return;
- const dom=el.querySelector('.foot-bar');if(!dom)return;
- const refs=root.PFCases.cases.slice(1).map(c=>[c.ref+' · '+c.name.split(' ')[0],c.url||c.doi]);
+ if(!root.PFCases)return;
+ const line=el.querySelector('.more-refs');if(!line||line.childElementCount)return;
+ const seen=new Set(), refs=[];
+ for(const c of root.PFCases.cases.slice().sort((a,b)=>a.name.localeCompare(b.name,'es'))){
+  const key=c.ref+'|'+(c.url||c.doi); if(seen.has(key))continue; seen.add(key);
+  refs.push([c.ref+' · '+c.name.split(' ')[0],c.url||c.doi]);
+ }
  refs.push(['Soto-Acuña et al. (2021) · Stegouros','10.1038/s41586-021-04147-1']);
- const line=document.createElement('div');line.className='more-refs';
- for(const [title,doi] of refs){const a=document.createElement('a');a.href=doi.startsWith('https:')?doi:'https://doi.org/'+doi;a.textContent=title+' ↗';a.target='_blank';a.rel='noopener';line.append(a)}
- dom.before(line)
+ for(const [title,doi] of refs){const a=document.createElement('a');a.href=doi.startsWith('https:')?doi:'https://doi.org/'+doi;a.textContent=title+' ↗';a.target='_blank';a.rel='noopener';a.setAttribute('role','listitem');line.append(a)}
 }
 root.PFCite = { extra,footerHTML: footerHTML, wireFooter: wireFooter, PUB: PUB, DATA: DATA };
 

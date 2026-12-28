@@ -34,7 +34,7 @@ const I18N_HUB = {
     m2a: "Reimplementación publicada", m2aD: "Concha-Toro et al. (2026), <i>Organisms Diversity & Evolution</i>.",
     m2b: "Conjunto de ejemplo", m2bD: "<i>Arackar licanantay</i>: 97 árboles, 88 taxones, edades completas.",
     enter: "Entrar", offline: "Funciona sin conexión",
-    cr_data: "Origen del conjunto de ejemplo", cr_pub: "Pipeline y publicación", open_ref: "Abrir", copy_cite: "Copiar cita", copy_bib: "Copiar BibTeX",
+    cr_data: "Fuentes de los casos de ejemplo", cr_pub: "Pipeline y publicación", open_ref: "Abrir", copy_cite: "Copiar cita", copy_bib: "Copiar BibTeX",
     hubFlowT: "Flujo",
     hubFlow: [
       ["Matriz", "Se construye o se carga la matriz de caracteres."],
@@ -58,7 +58,7 @@ const I18N_HUB = {
     m2a: "Published reimplementation", m2aD: "Concha-Toro et al. (2026), <i>Organisms Diversity & Evolution</i>.",
     m2b: "Example dataset", m2bD: "<i>Arackar licanantay</i>: 97 trees, 88 taxa, complete ages.",
     enter: "Enter", offline: "Works offline",
-    cr_data: "Source of the example dataset", cr_pub: "Pipeline and publication", open_ref: "Open", copy_cite: "Copy citation", copy_bib: "Copy BibTeX",
+    cr_data: "Sources of the example cases", cr_pub: "Pipeline and publication", open_ref: "Open", copy_cite: "Copy citation", copy_bib: "Copy BibTeX",
     hubFlowT: "Flow",
     hubFlow: [
       ["Matrix", "Build or load the character matrix."],
@@ -82,7 +82,7 @@ const I18N_HUB = {
     m2a: "Reimplementação publicada", m2aD: "Concha-Toro et al. (2026), <i>Organisms Diversity & Evolution</i>.",
     m2b: "Conjunto de exemplo", m2bD: "<i>Arackar licanantay</i>: 97 árvores, 88 táxons, idades completas.",
     enter: "Entrar", offline: "Funciona sem conexão",
-    cr_data: "Origem do conjunto de exemplo", cr_pub: "Pipeline e publicação", open_ref: "Abrir", copy_cite: "Copiar citação", copy_bib: "Copiar BibTeX",
+    cr_data: "Fontes dos casos de exemplo", cr_pub: "Pipeline e publicação", open_ref: "Abrir", copy_cite: "Copiar citação", copy_bib: "Copiar BibTeX",
     hubFlowT: "Fluxo",
     hubFlow: [
       ["Matriz", "Constrói-se ou carrega-se a matriz de caracteres."],

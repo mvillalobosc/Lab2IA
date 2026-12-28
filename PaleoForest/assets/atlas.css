@@ -86,7 +86,7 @@ html[lang=en] .intro h1{font-size:clamp(46px,4.9vw,68px)}
 .foot .toolbtn{color:#234e40;background:white;border-color:#dae4db}
 .foot .foot-bar{border-color:var(--line)}
 .foot-in{padding-block:25px}
-.more-refs{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid #d5ded5}
+.more-refs{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin:10px 0 0}
 .more-refs a{text-decoration:underline;text-underline-offset:4px;color:#295444}
 body .btn,body .navbtn,body .navbtn.primary,body .toolbtn,body .helpbtn{border-radius:8px;box-shadow:none}
 body .btn:hover,body .navbtn:hover{box-shadow:none}
