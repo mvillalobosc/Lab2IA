@@ -113,7 +113,7 @@ function data(k,lang){
  if(taxa.length!==c.nt || mat.nchar!==c.nc || newicks.length!==c.tr || Object.keys(ages).length!==c.ages) throw Error('Datos / Data · '+c.name);
  applyDefaultAges(k,taxa,ages);
  const name=c.name+(cases.filter(a=>a.name===c.name).length>1?' · '+c.ref.split(' ')[0]:'');
- return {...mat,polymorphs:r.polymorphs||{},name,key:k,ages,newicks,nTaxa:taxa.length,nTrees:newicks.length,group:c.ref,
+ return {...mat,polymorphs:r.polymorphs||{},cnames:r.cnames||[],name,key:k,ages,newicks,nTaxa:taxa.length,nTrees:newicks.length,group:c.ref,
     ...(r.run?{cfg:{...r.run.cfg,threads:1},run:r.run,parsRef:r.run.best,parsRefSrc:'PaleoForest'}:{})};
 }
 function structuredCopy(v){return JSON.parse(JSON.stringify(v))}

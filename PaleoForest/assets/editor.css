@@ -97,3 +97,7 @@ body.mx-wide #mx-expand{border-color:var(--usach-teal);color:var(--usach-teal-d)
   body.mx-wide #main>.card{padding:8px}
   body.mx-wide .mxlegend{display:none}
 }
+#char-wrap .cetbl td.cn{min-width:260px;max-width:420px}
+#char-wrap .cetbl input.cname{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink,#1f2a2e)}
+#char-wrap .cetbl input.cname::placeholder{color:var(--muted);opacity:.8}
+#char-wrap .cetbl input.cname:focus{outline:2px solid var(--usach-teal);outline-offset:1px}

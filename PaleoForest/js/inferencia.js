@@ -103,8 +103,13 @@ const t = k => (I18N_INF[S.lang][k] != null ? I18N_INF[S.lang][k] : k);
 /* ============================ modelo de matriz ============================ */
 function emptyMx(name) {
   return { name: name || '—', taxa: [], matrix: Object.create(null), ordered: new Set(), inactive: new Set(),
-           weights: {}, costs: {}, polymorphs:Object.create(null), gapAsState: false };
+           weights: {}, costs: {}, polymorphs:Object.create(null), gapAsState: false, cnames: [] };
 }
+/* Descripción de cada carácter (nombre y significado de sus estados), una
+   cadena por columna; '' cuando no se ha registrado. Viaja en el proyecto y
+   en los casos de ejemplo sale de examples/<caso>/characters.txt. */
+function cname(mx, c) { return (mx.cnames && typeof mx.cnames[c] === 'string') ? mx.cnames[c] : ''; }
+function cleanCname(v) { return String(v == null ? '' : v).replace(/[\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2000); }
 function nChar(mx) { return mx.taxa.length ? mx.matrix[mx.taxa[0]].length : 0; }
 function mxStats(mx) {
   const n = nChar(mx); let miss = 0, gaps = 0, poly = 0, cells = mx.taxa.length * n, maxSt = 0;
@@ -218,6 +223,7 @@ function makeMatrix(data, example = false) {
   m.weights = {...data.weights};
   m.costs = data.costs ? JSON.parse(JSON.stringify(data.costs)) : {};
   m.gapAsState = !!data.gapAsState;
+  m.cnames = Array.isArray(data.cnames) ? data.cnames.slice(0, nChar(m)).map(cleanCname) : [];
   m.isExample = example;
   m.exampleKey = example ? data.key : typeof data.exampleKey === 'string' ? data.exampleKey : null;
   return m;
@@ -251,6 +257,7 @@ function projectFromText(raw) {
   const valid = w => Number.isFinite(w) && w >= 0;
   const inBounds = k => String(+k) === k && idx(+k);
   if (!m.weights || !m.costs || !Object.keys(m.weights).every(k => inBounds(k) && valid(m.weights[k]))) reject();
+  if (m.cnames != null && !(Array.isArray(m.cnames) && m.cnames.length <= n && m.cnames.every(v => typeof v === 'string'))) reject();
   const M = makeMatrix(m);
   for (const [k, costs] of Object.entries(M.costs)) {
     if (!inBounds(k) || M.ordered.has(+k) || !Array.isArray(costs) ||
@@ -454,7 +461,7 @@ function viewMatrix() {
     const cls = (M.inactive.has(c) ? 'off ' : '') + (M.ordered.has(c) ? 'ord' : '');
     const st = M.inactive.has(c) ? t('mx_inact') : t('mx_act');
     return `<th class="${cls}" data-c="${c}" scope="col" tabindex="0" role="columnheader"
-      aria-label="${esc(t('mx_char'))} ${c + 1}, ${esc(st)}" title="${esc(t('mx_char'))} ${c + 1}">${c + 1}</th>`;
+      aria-label="${esc(t('mx_char'))} ${c + 1}, ${esc(st)}${cname(M,c) ? ', ' + esc(cname(M,c)) : ''}" title="${esc(t('mx_char'))} ${c + 1}${cname(M,c) ? ' · ' + esc(cname(M,c)) : ''}">${c + 1}</th>`;
   }).join('');
   const q = S.mxq.trim().toLowerCase();
   const rows = M.taxa.map((tx, i) => [tx, i]).filter(r => !q || r[0].toLowerCase().indexOf(q) >= 0);
@@ -466,7 +473,7 @@ function viewMatrix() {
         const k = v === '?' ? 'q' : v === '-' ? 'g' : v.length > 1 ? 'p' : '';
         return `<td class="${k} ${M.inactive.has(c) ? 'off' : ''}" data-tx="${ti}" data-c="${c}"
           contenteditable="plaintext-only" tabindex="${!ri && c === c0 ? 0 : -1}" spellcheck="false" role="textbox" autocapitalize="off"
-          aria-label="${esc(tx)}, ${esc(t('mx_char'))} ${c + 1}">${esc(v)}</td>`;
+          aria-label="${esc(tx)}, ${esc(t('mx_char'))} ${c + 1}${cname(M,c) ? ', ' + esc(cname(M,c)) : ''}"${cname(M,c) ? ` title="${esc(cname(M,c))}"` : ''}>${esc(v)}</td>`;
       }).join('')}
     </tr>`).join('') : `<tr><td class="no-matches" colspan="${cols.length + 1}">${esc(t('no_match'))}</td></tr>`;
 
@@ -475,6 +482,7 @@ function viewMatrix() {
     const cov = Math.round(100 * (M.taxa.length - cs.missing - (M.gapAsState ? 0 : cs.gaps)) / M.taxa.length);
     return `<tr class="${M.inactive.has(c) ? 'off' : ''}" data-c="${c}">
       <td class="c1">${c + 1}</td>
+      <td class="cn"><input class="cname" type="text" maxlength="2000" data-c="${c}" value="${esc(cname(M,c))}" placeholder="${esc(t('mx_desc_ph'))}" aria-label="${esc(t('mx_desc'))} ${c + 1}" title="${esc(cname(M,c))}"></td>
       <td class="st">${cs.states.length ? esc(cs.states.join(' ')) : '<span class="c1">—</span>'}</td>
       <td>${cov}%</td>
       <td>${cs.poly || '<span class="c1">·</span>'}</td>
@@ -574,7 +582,7 @@ function viewMatrix() {
       </div>
       <div class="tbl-wrap" id="char-wrap" style="max-height:460px;overflow:auto">
         <table class="cetbl"><thead><tr>
-          <th scope="col">#${qm('mx_num')}</th><th scope="col">${esc(t('mx_st'))}${qm('mx_st')}</th><th scope="col">${esc(t('mx_cov'))}${qm('mx_cov')}</th><th scope="col">${esc(t('mx_poly'))}${qm('mx_poly')}</th>
+          <th scope="col">#${qm('mx_num')}</th><th scope="col">${esc(t('mx_desc'))}${qm('mx_desc')}</th><th scope="col">${esc(t('mx_st'))}${qm('mx_st')}</th><th scope="col">${esc(t('mx_cov'))}${qm('mx_cov')}</th><th scope="col">${esc(t('mx_poly'))}${qm('mx_poly')}</th>
           <th scope="col">${esc(t('mx_type'))}${qm('mx_type')}</th><th scope="col">${esc(t('mx_act'))}${qm('mx_act')}</th><th scope="col">${esc(t('mx_w'))}${qm('mx_w')}</th><th scope="col"><span class="vh">${esc(t('delete'))}</span></th>
         </tr></thead><tbody>${chRows}</tbody></table>
       </div>
@@ -678,12 +686,19 @@ function wireMatrix() {
   if ($('#add-char')) $('#add-char').onclick = () => {
     edit(() => {
       M.taxa.forEach(tx => M.matrix[tx].push('?'));
+      if (M.cnames.length) M.cnames.push('');
       S.page = Math.floor((nChar(M) - 1) / S.perPage);
     });
     const row = visibleRows()[0];
     if (row) focusCell(+row.cells[0].dataset.tx, nChar(M)-1);
   };
   wireCells();
+  $$('.cname').forEach(i => i.onchange = () => {
+    const c = +i.dataset.c, v = cleanCname(i.value);
+    if (v === cname(M, c)) { i.value = v; return; }
+    edit(() => { while (M.cnames.length < nChar(M)) M.cnames.push(''); M.cnames[c] = v; }, false);
+    i.value = v; i.title = v;
+  });
   $$('.tysel').forEach(sel => sel.onchange = () => edit(() => setCharType(M, +sel.dataset.c, sel.value)));
   $$('.cmx').forEach(b => b.onclick = () => openCosts(+b.dataset.c));
   $$('.ck-act').forEach(b => b.onchange = () => toggleChar(+b.dataset.c));
@@ -700,6 +715,7 @@ function wireMatrix() {
     if (nChar(M) <= 1 || !confirm(t('remove_char').replace('{n}',c+1))) return;
     edit(() => {
       for (const tx of M.taxa) M.matrix[tx].splice(c,1);
+      if (M.cnames.length > c) M.cnames.splice(c,1);
       const shift = i => i > c ? i-1 : i;
       for (const key of ['ordered','inactive']) M[key] = new Set([...M[key]].filter(i => i!==c).map(shift));
       for(const [tx,row] of Object.entries(M.polymorphs)){

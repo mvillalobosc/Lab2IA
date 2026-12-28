@@ -24,6 +24,20 @@ for (const sample of PFCases.cases) {
   const csv = sample.ages ? read(dir + 'ages.csv') : '';
   const nwk = read(dir + 'trees.nwk');
   const item = samples[sample.key] = {tnt,csv,nwk};
+  // characters.txt: una línea por carácter, «número<TAB>tipo<TAB>definición con estados»;
+  // las líneas que empiezan con # son comentarios. Se embebe como lista de cadenas.
+  if (fs.existsSync(dir + 'characters.txt')) {
+    const lines = read(dir + 'characters.txt').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#'));
+    const cn = [];
+    for (const l of lines) {
+      const m = l.match(/^(\d+)\t([^\t]*)\t(.*)$/);
+      assert.ok(m, dir + 'characters.txt · línea sin formato: ' + l.slice(0, 40));
+      assert.equal(+m[1], cn.length + 1, dir + 'characters.txt · numeración');
+      cn.push(m[3].trim());
+    }
+    item.cnames = cn;
+    assert.equal(cn.length, PFImport.matrix(tnt,'es').nchar, dir + 'characters.txt · número de caracteres');
+  }
   if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
