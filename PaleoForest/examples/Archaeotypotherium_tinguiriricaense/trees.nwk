@@ -1,0 +1,4 @@
+(Oldfieldthomasia,(Acropithecus,(((((Archaeohyrax,Hegetotherium),Protarchaeohyrax),Archaeotypotherium_tinguiriricaense),Pseudhyrax),Eohyrax)));
+(Oldfieldthomasia,(Eohyrax,(Acropithecus,(Pseudhyrax,(Archaeotypotherium_tinguiriricaense,((Hegetotherium,Archaeohyrax),Protarchaeohyrax))))));
+(Oldfieldthomasia,(Acropithecus,(Eohyrax,(Pseudhyrax,(Archaeotypotherium_tinguiriricaense,((Protarchaeohyrax,Hegetotherium),Archaeohyrax))))));
+(Oldfieldthomasia,(Eohyrax,(Acropithecus,(Pseudhyrax,(Archaeotypotherium_tinguiriricaense,(Archaeohyrax,(Hegetotherium,Protarchaeohyrax)))))));

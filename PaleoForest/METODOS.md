@@ -20,6 +20,8 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 × 270 | 0 | 100 | 1551 | 0 de 88 |
 | *Myobradypterygius hauthali* (CPAP 2011-0019) · Campos et al. (2024) | 54 × 130 | 0 | 100 | 591 | 0 de 54 |
 | *Kaikaifilu hervei* · Otero et al. (2017) | 43 × 131 | 0 | 60 | 427 | 0 de 43 |
+| *Chilestylops davidsoni* · Bradham et al. (2015) | 6 × 6 | 0 | 3 | 8 | 0 de 6 |
+| *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 × 22 | 3 | 4 | 36 | 0 de 8 |
 
 Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia* y la de *Myobradypterygius* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
@@ -93,6 +95,14 @@ Otero et al. (2017). [Kaikaifilu hervei gen. et sp. nov., a new large mosasaur (
 
 El artículo analizó esa matriz con pesos implicados (un cladograma de 260 pasos; IC 0,73; IR 0,78) y con un bootstrap de 2000 réplicas cuyo cladograma mide 466 pasos; no informa el largo de los árboles más parsimoniosos con pesos iguales. La corrida incluida (TBR, 16 réplicas, semilla 2) dio 60 árboles de 427 pasos sin alcanzar el límite; las semillas 1 y 3 dieron el mismo largo con 100 árboles. Esa cifra no tiene valor publicado con qué compararse.
 
+### Chilestylops davidsoni
+
+Bradham, Flynn, Croft y Wyss (2015). [New notoungulates (Notostylopidae and basal toxodontians) from the early Oligocene Tinguiririca Fauna of the Andean Main Range, central Chile](https://doi.org/10.1206/3841.1). *American Museum Novitates* 3841, 1-24. La matriz es la del apéndice del artículo, transcrita del texto OCR de la Biodiversity Heritage Library y comprobada contra la descripción de los seis caracteres: 6 taxones y 6 caracteres dentales, pesos iguales, caracteres no ordenados y *Oldfieldthomasia* como grupo externo. El artículo informa 3 árboles de 8 pasos (IC 0,875; IR 0,8) con búsqueda de ramificación y acotamiento en PAUP 3.1. La corrida incluida (TBR, 8 réplicas, semilla 1) dio los mismos 3 árboles de 8 pasos, igual que las semillas 2 y 3.
+
+### Archaeotypotherium tinguiriricaense
+
+Croft, Bond, Flynn, Reguero y Wyss (2003). [Large archaeohyracids (Typotheria, Notoungulata) from central Chile and Patagonia, including a revision of Archaeotypotherium](https://doi.org/10.5962/bhl.title.5264). *Fieldiana Geology*, nueva serie, 49, 1-38. La matriz es la Tabla 8 del artículo, leída de la página escaneada en Internet Archive (el texto OCR pierde celdas): 8 taxones y 22 caracteres craneodentales. El texto indica que los caracteres multiestado se tratan como ordenados salvo los marcados con asterisco (9 y 17), de modo que quedan ordenados los caracteres 1, 15 y 19; *Oldfieldthomasia* es el grupo externo. El artículo informa 4 árboles de 36 pasos (IC 0,78; IR 0,76) por búsqueda exhaustiva en PAUP 3.1.1. La corrida incluida (TBR, 8 réplicas, semilla 1) dio 4 árboles de 36 pasos, igual que las semillas 2 y 3; con todos los caracteres no ordenados la búsqueda da 35 pasos, lo que confirma la lectura del asterisco.
+
 ## Edades, cobertura y atribución
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
@@ -129,8 +139,10 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `myobradypterygius` | TBR | 48 | 4 | 4 |
 | `kaikaifilu` | TBR | 16 | 2 | 4 |
 | `aristonectes-o` | TBR | 16 | 1 | 4 |
+| `chilestylops` | TBR | 8 | 1 | 4 |
+| `archaeotypotherium` | TBR | 8 | 1 | 4 |
 
-Las doce corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las catorce corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
@@ -146,6 +158,8 @@ node tools/calcular.cjs wunyelfia
 node tools/calcular.cjs myobradypterygius
 node tools/calcular.cjs kaikaifilu
 node tools/calcular.cjs aristonectes-o
+node tools/calcular.cjs chilestylops
+node tools/calcular.cjs archaeotypotherium
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.

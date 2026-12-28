@@ -1,0 +1,88 @@
+{
+  "species": "Chilestylops davidsoni",
+  "nTrees": 3,
+  "nTaxa": 6,
+  "nAges": 0,
+  "matrixCredit": "Bradham, Flynn, Croft and Wyss (2015), appendix",
+  "doi": "10.1206/3841.1",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Oldfieldthomasia",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 8,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 6,
+  "nChar": 6,
+  "ordered": [],
+  "unique": 3,
+  "truncated": false,
+  "best": 8,
+  "scores": [
+    8
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 1
+    },
+    {
+      "rep": 1,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 2
+    },
+    {
+      "rep": 5,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 3
+    },
+    {
+      "rep": 7,
+      "wagner": 8,
+      "final": 8,
+      "best": 8,
+      "archive": 3
+    }
+  ]
+}
