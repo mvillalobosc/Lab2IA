@@ -34,7 +34,7 @@ const aliases=[
  ['paucidens','Altitypotherium paucidens','altitypotherium'],
  ['eotypotherium','Eotypotherium chico','altitypotherium']
 ].map(([key,name,source])=>({...cases.find(c=>c.key===source),key,name,source}));
-const items=[...cases.filter(c=>!c.key.includes('-')),...aliases];
+const items=[...cases.filter(c=>!c.key.includes('-')),...aliases].sort((a,b)=>a.name.localeCompare(b.name,'es'));
 const get=k=>cases.find(d=>d.key===k)||aliases.find(d=>d.key===k);
 get('atacamichthys').url='https://www.researchgate.net/publication/355820022_The_intriguing_Atacamichthys_fish_from_the_Middle_Jurassic_of_Chile_-_an_amiiform_or_a_teleosteomorph';
 const link=c=>c.url||'https://doi.org/'+c.doi;
@@ -101,7 +101,6 @@ function applyDefaultAges(k,taxa,ages){
  return n;
 }
 function defaultAgeCount(k){const c=get(k);return (defaultAges[c.source||k]||[]).length}
-const extras=new Set(['thalassocnus','caragua','atacamichthys',...aliases.map(c=>c.key)]);
 function data(k,lang){
  const c=get(k);if(!c)return;
  if(k==='arackar') return structuredCopy(window.PF_DATA);
@@ -191,7 +190,7 @@ function wire(el,l,target,cb){
    for(const b of root.querySelectorAll('[data-case]')){
     const c=get(b.dataset.case),g=group(c.key);
     b.hidden=!clean(c.name+' '+region(c,l)+' '+pick(l,...groups[g])).includes(clean(search.value))||
-     !(filter.value==='all'||filter.value===String(g)||filter.value==='new'&&extras.has(c.key));
+     !(filter.value==='all'||filter.value===String(g));
     if(!b.hidden)n++;
    }
    root.querySelector('output').textContent=n+' / '+items.length;
@@ -205,7 +204,7 @@ function shelf(l){
  const t=(...a)=>pick(l,...a);
  const placeholder=t('Buscar especie o región','Find species or region','Buscar espécie ou região');
  return `<section class="pf-shelf" id="fosiles"><div class="pf-shelf-head"><h2>${t('Fósiles de Chile y la Antártica','Fossils of Chile and Antarctica','Fósseis do Chile e da Antártica')}</h2><output aria-live="polite">${items.length} / ${items.length}</output>
- <div class="spec-controls"><input type="search" placeholder="${placeholder}" aria-label="${placeholder}"><select aria-label="${t('Filtrar especies','Filter species','Filtrar espécies')}"><option value="all">${t('Todos los grupos','All groups','Todos os grupos')}</option><option value="new">${t('Nuevas especies','New additions','Novas espécies')} (${extras.size})</option>${groups.map((g,i)=>`<option value="${i}">${t(...g)}</option>`).join('')}</select></div></div>
+ <div class="spec-controls"><input type="search" placeholder="${placeholder}" aria-label="${placeholder}"><select aria-label="${t('Filtrar especies','Filter species','Filtrar espécies')}"><option value="all">${t('Todos los grupos','All groups','Todos os grupos')}</option>${groups.map((g,i)=>`<option value="${i}">${t(...g)}</option>`).join('')}</select></div></div>
  ${list(l)}<p class="illustration-note">${t('Reconstrucciones artísticas sin escala común. Los colores y las partes que no se conservaron son interpretaciones.','Artistic reconstructions at different scales. Colours and unpreserved features are interpretive.','Reconstruções artísticas em escalas diferentes. Cores e partes não preservadas são interpretativas.')}</p></section>`
 }
 async function identify(raw,file){
