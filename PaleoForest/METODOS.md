@@ -12,8 +12,10 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 × 383 | 21 | 100 | 1268 | 71 de 75 · PBDB |
 | *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 × 190 | 0 | 100 | 698 | 58 de 66 · PBDB |
 | *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 × 364 | 0 | 100 | 811 | 0 de 34 |
+| *Orretherium tzen* · Martinelli et al. (2021) | 59 × 321 | 47 | 36 | 1196 | 0 de 59 |
+| *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 × 270 | 67 | 100 | 2085 | 0 de 130 |
 
-Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros* y la de *Atacamatitan* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
+Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan* y la de *Aristonectes* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
 ## Procedencia y comparación con las publicaciones
 
@@ -40,6 +42,18 @@ Kellner, Rubilar-Rogers, Vargas y Suárez (2011). [A new titanosaur sauropod fro
 Se usaron pesos iguales, caracteres no ordenados y *Camarasaurus* como grupo externo. El artículo informa 100 árboles de 811 pasos en PAUP (IC 0,48; IR 0,44). La corrida incluida (64 réplicas, semilla 2) alcanzó 811 pasos y el límite de 100 árboles; con 16 réplicas la búsqueda se detuvo en 812. El índice de consistencia calculado sobre la matriz transcrita es 0,485. Las semillas 3 y 4 también alcanzaron 811 pasos con conjuntos de árboles disjuntos. No hay archivo de edades; los rangos se completan en el paso Edades.
 
 Los estados múltiples de los NEXUS se convirtieron a conjuntos TNT entre corchetes. El motor los interpreta como estados posibles y pierde la distinción original entre polimorfismo e incertidumbre. Los signos `?` y `-` se tratan como datos faltantes en estas corridas. En los caracteres ordenados el motor usa intervalos. Para replicaciones formales deben cotejarse las convenciones de codificación y los comandos del programa de referencia.
+
+### Orretherium tzen
+
+Martinelli et al. (2021). [New cladotherian mammal from southern Chile and the evolution of mesungulatid meridiolestidans at the dusk of the Mesozoic era](https://doi.org/10.1038/s41598-021-87245-4). *Scientific Reports* 11, 7594. La matriz es el archivo Supplementary Data 2 del artículo, en formato TNT, obtenido del depósito de texto completo de Europe PMC (PMC8027844), de 59 taxones y 321 caracteres, que amplía la matriz de Rougier et al. Se conservó el `ccode` del archivo, con 47 caracteres ordenados numerados desde cero; el texto del artículo lista 48, porque incluye además el carácter 100, ausente en el `ccode` publicado. Se usó *Probainognathus* como grupo externo.
+
+El artículo informa 1000 réplicas de Wagner con TBR en TNT 1.5, 12 árboles de 1196 pasos (IC 0,372; IR 0,728) tras colapsar ramas de longitud cero. La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 1196 pasos con 36 árboles sin colapsar; las semillas 2 y 3 dieron el mismo largo y el mismo número de árboles.
+
+### Aristonectes quiriquinensis
+
+Otero et al. (2014) describieron la especie en *Journal of Vertebrate Paleontology* 34, 100-125 ([doi](https://doi.org/10.1080/02724634.2013.780953)); su matriz no está disponible en abierto. Se usó la matriz de Sachs, Eggmaier y Madzia (2024). [Exquisite skeletons of a new transitional plesiosaur fill gap in the evolutionary history of plesiosauroids](https://doi.org/10.3389/feart.2024.1341470). *Frontiers in Earth Science* 12, 1341470, tomada de su Data Sheet 1 (bloque `xread` para TNT 1.6), de 130 taxones y 270 caracteres, que amplía la de Benson y Druckenmiller (2014) e incluye a *Aristonectes quiriquinensis* y *Aristonectes parvidens*. Cada fila se cotejó por suma de verificación con el archivo original. Se conservó el `ccode` con 67 caracteres ordenados y se usó *Neusticosaurus pusillus* como grupo externo.
+
+El artículo informa, con pesos iguales en TNT, 46 árboles de 2085 pasos tras la búsqueda de nuevas tecnologías (500 secuencias de adición) y 200000 árboles tras el intercambio TBR (IC 0,191; IR 0,684). La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 2085 pasos y el límite de 100 árboles; la semilla 2 también alcanzó 2085 y la semilla 3 se detuvo en 2087. Con SPR y 2 réplicas la búsqueda se detuvo en 2109.
 
 ## Edades, cobertura y atribución
 
@@ -68,14 +82,20 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `gonkoken` | SPR | 16 | 1 | 4 |
 | `stegouros` | SPR | 14 | 1 | 4 |
 | `stegouros-f` | TBR | 30 | 17 | 5 |
+| `atacamatitan` | SPR | 64 | 2 | 4 |
+| `orretherium` | TBR | 4 | 1 | 4 |
+| `aristonectes` | TBR | 4 | 1 | 4 |
 
-Las tres corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las seis corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
 node tools/calcular.cjs gonkoken
 node tools/calcular.cjs stegouros
 node tools/calcular.cjs stegouros-f
+node tools/calcular.cjs atacamatitan
+node tools/calcular.cjs orretherium
+node tools/calcular.cjs aristonectes
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.
