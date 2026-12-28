@@ -14,6 +14,7 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 × 364 | 0 | 100 | 811 | 0 de 34 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 × 321 | 47 | 36 | 1196 | 0 de 59 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 × 270 | 67 | 100 | 2085 | 0 de 130 |
+| *Aristonectes quiriquinensis* · Otero et al. (2014) | 23 × 90 | 0 | 54 | 254 | 0 de 23 |
 | *Notiomastodon platensis* · Mothé et al. (2016) | 8 × 24 | 0 | 1 | 32 | 0 de 8 |
 | *Gondwananectes osvaldoi* · Otero et al. (2026) | 130 × 290 | 0 | 100 | 1993 | 0 de 130 |
 | *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 × 270 | 0 | 100 | 1551 | 0 de 88 |
@@ -59,6 +60,8 @@ El artículo informa 1000 réplicas de Wagner con TBR en TNT 1.5, 12 árboles de
 Otero et al. (2014) describieron la especie en *Journal of Vertebrate Paleontology* 34, 100-125 ([doi](https://doi.org/10.1080/02724634.2013.780953)); su matriz no está disponible en abierto. Se usó la matriz de Sachs, Eggmaier y Madzia (2024). [Exquisite skeletons of a new transitional plesiosaur fill gap in the evolutionary history of plesiosauroids](https://doi.org/10.3389/feart.2024.1341470). *Frontiers in Earth Science* 12, 1341470, tomada de su Data Sheet 1 (bloque `xread` para TNT 1.6), de 130 taxones y 270 caracteres, que amplía la de Benson y Druckenmiller (2014) e incluye a *Aristonectes quiriquinensis* y *Aristonectes parvidens*. Cada fila se cotejó por suma de verificación con el archivo original. Se conservó el `ccode` con 67 caracteres ordenados y se usó *Neusticosaurus pusillus* como grupo externo.
 
 El artículo informa, con pesos iguales en TNT, 46 árboles de 2085 pasos tras la búsqueda de nuevas tecnologías (500 secuencias de adición) y 200000 árboles tras el intercambio TBR (IC 0,191; IR 0,684). La corrida incluida (TBR, 4 réplicas, semilla 1) alcanzó 2085 pasos y el límite de 100 árboles; la semilla 2 también alcanzó 2085 y la semilla 3 se detuvo en 2087. Con SPR y 2 réplicas la búsqueda se detuvo en 2109.
+
+Otero et al. (2014). [Aristonectes quiriquinensis, sp. nov., a new highly derived elasmosaurid from the upper Maastrichtian of central Chile](https://doi.org/10.1080/02724634.2013.780953). *Journal of Vertebrate Paleontology* 34, 100-125. Segunda variante del mismo taxón, en la carpeta `Aristonectes_Otero/`: la matriz original de la descripción, el archivo NEXUS `dataset A quiriquinensis.nex` del suplemento (obtenido con acceso institucional), de 23 taxones y 90 caracteres, que amplía la de O'Keefe y Street (2009) con nueve taxones y cinco caracteres modificados; los nombres con punto se escribieron con guion bajo y los dos *Aristonectes* con su nombre completo. Se usaron pesos iguales, caracteres no ordenados y *Plesiosaurus* como grupo externo. El artículo informa 6 árboles de 254 pasos (IC 0,52; IR 0,68) con 1000 réplicas y TBR en TNT 1.1; el suplemento incluye esos seis árboles. La corrida incluida (TBR, 16 réplicas, semilla 1) dio 54 árboles de 254 pasos sin colapsar ramas de longitud cero, igual que las semillas 2 y 3.
 
 ### Notiomastodon platensis
 
@@ -125,8 +128,9 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `wunyelfia` | TBR | 4 | 1 | 4 |
 | `myobradypterygius` | TBR | 48 | 4 | 4 |
 | `kaikaifilu` | TBR | 16 | 2 | 4 |
+| `aristonectes-o` | TBR | 16 | 1 | 4 |
 
-Las once corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las doce corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
@@ -141,6 +145,7 @@ node tools/calcular.cjs gondwananectes
 node tools/calcular.cjs wunyelfia
 node tools/calcular.cjs myobradypterygius
 node tools/calcular.cjs kaikaifilu
+node tools/calcular.cjs aristonectes-o
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.

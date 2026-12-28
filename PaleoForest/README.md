@@ -37,6 +37,7 @@ La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivo
 | *Atacamatitan chilensis* · Rubilar-Rogers y Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Aristonectes quiriquinensis* · Otero et al. (2014) | 23 | 90 | 54 | 0 |
 | *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 | *Gondwananectes osvaldoi* · Otero et al. (2026) | 130 | 290 | 100¹ | 0 |
 | *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 | 270 | 100¹ | 0 |
@@ -189,6 +190,7 @@ Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**.
 | *Atacamatitan chilensis* · Rubilar-Rogers and Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Aristonectes quiriquinensis* · Otero et al. (2014) | 23 | 90 | 54 | 0 |
 | *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 | *Gondwananectes osvaldoi* · Otero et al. (2026) | 130 | 290 | 100¹ | 0 |
 | *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 | 270 | 100¹ | 0 |
@@ -341,6 +343,7 @@ Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **
 | *Atacamatitan chilensis* · Rubilar-Rogers e Gutstein (2012) | 34 | 364 | 100¹ | 0 |
 | *Orretherium tzen* · Martinelli et al. (2021) | 59 | 321 | 36 | 0 |
 | *Aristonectes quiriquinensis* · Sachs et al. (2024) | 130 | 270 | 100¹ | 0 |
+| *Aristonectes quiriquinensis* · Otero et al. (2014) | 23 | 90 | 54 | 0 |
 | *Notiomastodon platensis* · Mothé et al. (2016) | 8 | 24 | 1 | 0 |
 | *Gondwananectes osvaldoi* · Otero et al. (2026) | 130 | 290 | 100¹ | 0 |
 | *Wunyelfia maulensis* · Otero y Soto-Acuña (2021) | 88 | 270 | 100¹ | 0 |

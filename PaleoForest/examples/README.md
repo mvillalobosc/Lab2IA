@@ -17,6 +17,7 @@ Esta carpeta trae los siete conjuntos de datos morfológicos de *Fósiles de Chi
 | `Atacamatitan_chilensis/` | Rubilar-Rogers y Gutstein (2012) | 34 | 364 | 0 | 100 | 811 | 0 |
 | `Orretherium_tzen/` | Martinelli et al. (2021) | 59 | 321 | 47 | 36 | 1196 | 0 |
 | `Aristonectes_quiriquinensis/` | Sachs et al. (2024) | 130 | 270 | 67 | 100 | 2085 | 0 |
+| `Aristonectes_Otero/` | Otero et al. (2014) | 23 | 90 | 0 | 54 | 254 | 0 |
 | `Notiomastodon_platensis/` | Mothé et al. (2016) | 8 | 24 | 0 | 1 | 32 | 0 |
 | `Gondwananectes_osvaldoi/` | Otero et al. (2026) | 130 | 290 | 0 | 100 | 1993 | 0 |
 | `Wunyelfia_maulensis/` | Otero y Soto-Acuña (2021) | 88 | 270 | 0 | 100 | 1551 | 0 |
@@ -52,6 +53,7 @@ This folder holds the seven *Fossils of Chile* morphological datasets of [PaleoF
 | `Atacamatitan_chilensis/` | Rubilar-Rogers and Gutstein (2012) | 34 | 364 | 0 | 100 | 811 | 0 |
 | `Orretherium_tzen/` | Martinelli et al. (2021) | 59 | 321 | 47 | 36 | 1196 | 0 |
 | `Aristonectes_quiriquinensis/` | Sachs et al. (2024) | 130 | 270 | 67 | 100 | 2085 | 0 |
+| `Aristonectes_Otero/` | Otero et al. (2014) | 23 | 90 | 0 | 54 | 254 | 0 |
 | `Notiomastodon_platensis/` | Mothé et al. (2016) | 8 | 24 | 0 | 1 | 32 | 0 |
 | `Gondwananectes_osvaldoi/` | Otero et al. (2026) | 130 | 290 | 0 | 100 | 1993 | 0 |
 | `Wunyelfia_maulensis/` | Otero y Soto-Acuña (2021) | 88 | 270 | 0 | 100 | 1551 | 0 |

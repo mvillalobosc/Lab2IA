@@ -1,0 +1,144 @@
+{
+  "species": "Aristonectes quiriquinensis",
+  "nTrees": 54,
+  "nTaxa": 23,
+  "nAges": 0,
+  "matrixCredit": "Otero et al. (2014), supplementary dataset; O'Keefe and Street (2009) matrix expanded",
+  "doi": "10.1080/02724634.2013.780953",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Plesiosaurus",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 16,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 23,
+  "nChar": 90,
+  "ordered": [],
+  "unique": 54,
+  "truncated": false,
+  "best": 254,
+  "scores": [
+    254
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 260,
+      "final": 254,
+      "best": 254,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 259,
+      "final": 254,
+      "best": 254,
+      "archive": 3
+    },
+    {
+      "rep": 2,
+      "wagner": 261,
+      "final": 254,
+      "best": 254,
+      "archive": 4
+    },
+    {
+      "rep": 3,
+      "wagner": 263,
+      "final": 254,
+      "best": 254,
+      "archive": 5
+    },
+    {
+      "rep": 4,
+      "wagner": 267,
+      "final": 254,
+      "best": 254,
+      "archive": 6
+    },
+    {
+      "rep": 5,
+      "wagner": 282,
+      "final": 254,
+      "best": 254,
+      "archive": 7
+    },
+    {
+      "rep": 6,
+      "wagner": 269,
+      "final": 254,
+      "best": 254,
+      "archive": 8
+    },
+    {
+      "rep": 7,
+      "wagner": 265,
+      "final": 254,
+      "best": 254,
+      "archive": 9
+    },
+    {
+      "rep": 8,
+      "wagner": 259,
+      "final": 254,
+      "best": 254,
+      "archive": 10
+    },
+    {
+      "rep": 9,
+      "wagner": 279,
+      "final": 254,
+      "best": 254,
+      "archive": 10
+    },
+    {
+      "rep": 10,
+      "wagner": 262,
+      "final": 254,
+      "best": 254,
+      "archive": 10
+    },
+    {
+      "rep": 11,
+      "wagner": 257,
+      "final": 254,
+      "best": 254,
+      "archive": 11
+    },
+    {
+      "rep": 12,
+      "wagner": 257,
+      "final": 254,
+      "best": 254,
+      "archive": 12
+    },
+    {
+      "rep": 13,
+      "wagner": 263,
+      "final": 254,
+      "best": 254,
+      "archive": 13
+    },
+    {
+      "rep": 14,
+      "wagner": 261,
+      "final": 254,
+      "best": 254,
+      "archive": 14
+    },
+    {
+      "rep": 15,
+      "wagner": 259,
+      "final": 254,
+      "best": 254,
+      "archive": 15
+    }
+  ]
+}
