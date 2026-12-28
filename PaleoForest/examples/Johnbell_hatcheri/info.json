@@ -1,0 +1,144 @@
+{
+  "species": "Johnbell hatcheri",
+  "nTrees": 100,
+  "nTaxa": 21,
+  "nAges": 0,
+  "matrixCredit": "Hitz, Flynn and Wyss (2006), Appendix 1",
+  "doi": "10.1206/0003-0082(2006)3520[1:NBITNM]2.0.CO;2",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Colbertia",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 16,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 21,
+  "nChar": 43,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 70,
+  "scores": [
+    70
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 3
+    },
+    {
+      "rep": 2,
+      "wagner": 71,
+      "final": 70,
+      "best": 70,
+      "archive": 4
+    },
+    {
+      "rep": 3,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 5
+    },
+    {
+      "rep": 4,
+      "wagner": 71,
+      "final": 70,
+      "best": 70,
+      "archive": 6
+    },
+    {
+      "rep": 5,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 7
+    },
+    {
+      "rep": 6,
+      "wagner": 73,
+      "final": 72,
+      "best": 70,
+      "archive": 7
+    },
+    {
+      "rep": 7,
+      "wagner": 71,
+      "final": 70,
+      "best": 70,
+      "archive": 8
+    },
+    {
+      "rep": 8,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 9
+    },
+    {
+      "rep": 9,
+      "wagner": 72,
+      "final": 70,
+      "best": 70,
+      "archive": 10
+    },
+    {
+      "rep": 10,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 11
+    },
+    {
+      "rep": 11,
+      "wagner": 71,
+      "final": 70,
+      "best": 70,
+      "archive": 12
+    },
+    {
+      "rep": 12,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 13
+    },
+    {
+      "rep": 13,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 14
+    },
+    {
+      "rep": 14,
+      "wagner": 73,
+      "final": 70,
+      "best": 70,
+      "archive": 15
+    },
+    {
+      "rep": 15,
+      "wagner": 70,
+      "final": 70,
+      "best": 70,
+      "archive": 16
+    }
+  ]
+}

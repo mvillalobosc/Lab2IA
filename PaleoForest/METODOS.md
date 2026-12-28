@@ -22,6 +22,7 @@ Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. 
 | *Kaikaifilu hervei* · Otero et al. (2017) | 43 × 131 | 0 | 60 | 427 | 0 de 43 |
 | *Chilestylops davidsoni* · Bradham et al. (2015) | 6 × 6 | 0 | 3 | 8 | 0 de 6 |
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 × 22 | 3 | 4 | 36 | 0 de 8 |
+| *Johnbell hatcheri* · Hitz et al. (2006) | 21 × 43 | 0 | 100 | 70 | 0 de 21 |
 
 Las búsquedas son heurísticas. Un empate describe los árboles retenidos y por sí solo no demuestra optimalidad global. Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia* y la de *Myobradypterygius* alcanzaron el límite de 100 árboles. Sus agrupamientos, apoyos y consensos dependen de esa selección. Los porcentajes de biparticiones describen la frecuencia dentro del conjunto analizado. Para estudiar sensibilidad conviene aumentar el límite, variar las semillas y repetir los análisis por separado.
 
@@ -103,6 +104,10 @@ Bradham, Flynn, Croft y Wyss (2015). [New notoungulates (Notostylopidae and basa
 
 Croft, Bond, Flynn, Reguero y Wyss (2003). [Large archaeohyracids (Typotheria, Notoungulata) from central Chile and Patagonia, including a revision of Archaeotypotherium](https://doi.org/10.5962/bhl.title.5264). *Fieldiana Geology*, nueva serie, 49, 1-38. La matriz es la Tabla 8 del artículo, leída de la página escaneada en Internet Archive (el texto OCR pierde celdas): 8 taxones y 22 caracteres craneodentales. El texto indica que los caracteres multiestado se tratan como ordenados salvo los marcados con asterisco (9 y 17), de modo que quedan ordenados los caracteres 1, 15 y 19; *Oldfieldthomasia* es el grupo externo. El artículo informa 4 árboles de 36 pasos (IC 0,78; IR 0,76) por búsqueda exhaustiva en PAUP 3.1.1. La corrida incluida (TBR, 8 réplicas, semilla 1) dio 4 árboles de 36 pasos, igual que las semillas 2 y 3; con todos los caracteres no ordenados la búsqueda da 35 pasos, lo que confirma la lectura del asterisco.
 
+### Johnbell hatcheri
+
+Hitz, Flynn y Wyss (2006). [New basal Interatheriidae (Typotheria, Notoungulata, Mammalia) from the Paleogene of central Chile](https://doi.org/10.1206/0003-0082(2006)3520[1:NBITNM]2.0.CO;2). *American Museum Novitates* 3520, 1-32. La matriz es la del Apéndice 1, que en el PDF va como imagen, así que se leyó celda por celda de la tabla ampliada: 21 taxones y 43 caracteres dentales y craneales, pesos iguales, caracteres no ordenados y *Colbertia* como grupo externo. Además de *Johnbell hatcheri*, la matriz incluye los otros interatéridos chilenos *Ignigena minisculus*, *Santiagorothia chiliensis* y el ejemplar SGOPV 3604 de *Antepithecus*. El artículo informa 623 árboles de 70 pasos (IC 0,74; IR 0,86) con búsqueda de ramificación y acotamiento en PAUP 4.0. La corrida incluida (TBR, 16 réplicas, semilla 1) alcanzó los 70 pasos y llenó el tope de 100 árboles, igual que la semilla 2.
+
 ## Edades, cobertura y atribución
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
@@ -141,8 +146,9 @@ La aplicación se ejecuta al abrir `index.html`. Las siguientes comprobaciones d
 | `aristonectes-o` | TBR | 16 | 1 | 4 |
 | `chilestylops` | TBR | 8 | 1 | 4 |
 | `archaeotypotherium` | TBR | 8 | 1 | 4 |
+| `johnbell` | TBR | 16 | 1 | 4 |
 
-Las catorce corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
+Las quince corridas usan adición aleatoria, un hilo, fusión, tope de 100 topologías, fracción de ratchet de 0,25 e incremento de 2. Conservan los caracteres no informativos y las ramas de longitud cero. En cada carpeta de `examples/`, `info.json` documenta la búsqueda y las réplicas. Para comprobar los datos guardados, agrega `--solo-verificar` al comando correspondiente.
 
 ```bash
 node tests/imports.cjs
@@ -160,6 +166,7 @@ node tools/calcular.cjs kaikaifilu
 node tools/calcular.cjs aristonectes-o
 node tools/calcular.cjs chilestylops
 node tools/calcular.cjs archaeotypotherium
+node tools/calcular.cjs johnbell
 ```
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.

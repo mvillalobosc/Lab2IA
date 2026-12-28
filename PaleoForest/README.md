@@ -45,8 +45,9 @@ La búsqueda ocurre dentro de PaleoForest. El intercambio se realiza por archivo
 | *Kaikaifilu hervei* · Otero et al. (2017) | 43 | 131 | 60 | 0 |
 | *Chilestylops davidsoni* · Bradham et al. (2015) | 6 | 6 | 3 | 0 |
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
+| *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 
-¹ Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia* y la de *Myobradypterygius* alcanzaron el límite de almacenamiento de 100 topologías. Las matrices de *Stegouros* son ampliaciones distintas publicadas en 2022; la de *Atacamatitan* es la matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita del apéndice escaneado de su tesis doctoral. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
+¹ Las dos búsquedas de *Stegouros*, la de *Atacamatitan*, la de *Aristonectes*, la de *Gondwananectes*, la de *Wunyelfia*, la de *Myobradypterygius* y la de *Johnbell* alcanzaron el límite de almacenamiento de 100 topologías. Las matrices de *Stegouros* son ampliaciones distintas publicadas en 2022; la de *Atacamatitan* es la matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita del apéndice escaneado de su tesis doctoral. Para consultar sus fuentes, las cinco matrices originales de 2021 y el caso de *Gonkoken*, revisa [METODOS.md](METODOS.md).
 
 En *Arackar* se excluye por defecto el consenso estricto al final del archivo de 97 árboles. El ejemplo integrado conserva los 24 caracteres ordenados del proyecto original y su referencia de 1322 pasos. El bloque `ccode` del TNT de origen difiere. Para repetir el ejemplo elígelo desde la portada.
 
@@ -200,8 +201,9 @@ Open a single labeled, non-interleaved `STANDARD` NEXUS matrix in **Inference**.
 | *Kaikaifilu hervei* · Otero et al. (2017) | 43 | 131 | 60 | 0 |
 | *Chilestylops davidsoni* · Bradham et al. (2015) | 6 | 6 | 3 | 0 |
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
+| *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 
-¹ The two *Stegouros* searches, the *Atacamatitan*, *Aristonectes*, *Gondwananectes*, *Wunyelfia* and *Myobradypterygius* searches reached the storage limit of 100 topologies. The *Stegouros* matrices are two distinct extensions published in 2022; the *Atacamatitan* matrix is the Curry Rogers (2005) matrix modified by Rubilar-Rogers (2008), transcribed from the scanned appendix of his doctoral thesis. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
+¹ The two *Stegouros* searches, the *Atacamatitan*, *Aristonectes*, *Gondwananectes*, *Wunyelfia*, *Myobradypterygius* and *Johnbell* searches reached the storage limit of 100 topologies. The *Stegouros* matrices are two distinct extensions published in 2022; the *Atacamatitan* matrix is the Curry Rogers (2005) matrix modified by Rubilar-Rogers (2008), transcribed from the scanned appendix of his doctoral thesis. See [METODOS.md](METODOS.md) for sources, the five original 2021 matrices and the *Gonkoken* case.
 
 For *Arackar*, the final strict consensus in the 97-tree file is excluded by default. The built-in case preserves the original project’s 24 ordered characters and 1322-step reference. The source TNT has different `ccode` settings. Select the built-in case to reproduce that reference.
 
@@ -355,8 +357,9 @@ Abra uma matriz NEXUS `STANDARD` única, com rótulos e sem intercalação em **
 | *Kaikaifilu hervei* · Otero et al. (2017) | 43 | 131 | 60 | 0 |
 | *Chilestylops davidsoni* · Bradham et al. (2015) | 6 | 6 | 3 | 0 |
 | *Archaeotypotherium tinguiriricaense* · Croft et al. (2003) | 8 | 22 | 4 | 0 |
+| *Johnbell hatcheri* · Hitz et al. (2006) | 21 | 43 | 100¹ | 0 |
 
-¹ As duas buscas de *Stegouros*, a de *Atacamatitan*, a de *Aristonectes*, a de *Gondwananectes*, a de *Wunyelfia* e a de *Myobradypterygius* atingiram o limite de armazenamento de 100 topologias. As matrizes de *Stegouros* são ampliações distintas publicadas em 2022; a de *Atacamatitan* é a matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita do apêndice digitalizado da sua tese de doutorado. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
+¹ As duas buscas de *Stegouros*, a de *Atacamatitan*, a de *Aristonectes*, a de *Gondwananectes*, a de *Wunyelfia*, a de *Myobradypterygius* e a de *Johnbell* atingiram o limite de armazenamento de 100 topologias. As matrizes de *Stegouros* são ampliações distintas publicadas em 2022; a de *Atacamatitan* é a matriz de Curry Rogers (2005) modificada por Rubilar-Rogers (2008), transcrita do apêndice digitalizado da sua tese de doutorado. Veja [METODOS.md](METODOS.md) para consultar as fontes, as cinco matrizes originais de 2021 e o caso de *Gonkoken*.
 
 Em *Arackar*, o consenso estrito no fim do arquivo de 97 árvores é excluído por padrão. O exemplo integrado conserva os 24 caracteres ordenados do projeto original e a referência de 1322 passos. O `ccode` do TNT de origem difere. Escolha o exemplo integrado para reproduzir a referência.
 
