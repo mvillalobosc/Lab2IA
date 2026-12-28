@@ -24,7 +24,7 @@ for (const sample of PFCases.cases) {
   const csv = sample.ages ? read(dir + 'ages.csv') : '';
   const nwk = read(dir + 'trees.nwk');
   const item = samples[sample.key] = {tnt,csv,nwk};
-  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell'].includes(sample.key)) {
+  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
   }
