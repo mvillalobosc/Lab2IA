@@ -21,3 +21,7 @@ Ignigena minisculus y Santiagorothia chiliensis usan la matriz de Hitz et al. (2
 ## Edades por defecto y botón principal
 
 Cada ficha trae ahora al menos la edad de su especie chilena, tomada de Wikipedia el 2026-12-28 (tabla `defaultAges` en `js/cases.js`, con el enlace a la página en la columna SOURCE). Solo se usa cuando el CSV del caso no trae ese taxón, así que PaleoDB y los CSV propios la reemplazan. Cuando Wikipedia da un piso y no cifras (Maastrichtiense, Bajociense, Tithoniense, Mioceno tardío), se usa el rango del piso según la ICS 2023; para *Chilestylops*, sin página propia, se usa el rango de la edad Tinguiririquense. En las fichas de ejemplo el botón principal pasa a ser «Analizar árboles», porque la matriz ya viene incluida.
+
+## Significado de los caracteres
+
+La pestaña Caracteres de Inferencia tiene ahora una columna Descripción, editable, con el nombre de cada carácter y el significado de cada estado. Se guarda en el proyecto (.inference.json) y se exporta en el TNT como bloque `cnames`, que también se lee al importar un TNT. En los casos de ejemplo la descripción sale de `characters.txt` de la carpeta del caso (Mylodon, Smilodon) o del bloque `cnames` del TNT (Arackar); los demás casos todavía no la traen porque sus apéndices están en PDF y se transcriben uno a uno. El pie de página ya no cita solo a Arackar: lista las fuentes de todos los casos.

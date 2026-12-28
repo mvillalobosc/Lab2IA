@@ -135,7 +135,28 @@ var PFImport = (function () {
       if (token === '?' || token === '-') continue;
       for (const ch of token) nst = Math.max(nst, parseInt(ch, 36) + 1);
     }
-    return { taxa, matrix, nchar, rawCcode, nst, ...cfg };
+    const cnames = cnamesBlock(rows.slice(i).join('\n'), nchar);
+    return { taxa, matrix, nchar, rawCcode, nst, ...cfg, ...(cnames ? { cnames } : {}) };
+  }
+  /* Bloque cnames de TNT: cada entrada «{<índice base 0> <nombre> <estado0> <estado1> ...;»
+     con guiones bajos por espacios. Devuelve una descripción por carácter,
+     «Nombre: (0) estado; (1) estado», o null si el archivo no trae el bloque. */
+  function cnamesBlock(tail, nchar) {
+    const m = /\bcnames\b([\s\S]*?)(?:\n\s*;\s*(?:\n|$)|$)/i.exec(tail);
+    if (!m) return null;
+    const out = new Array(nchar).fill('');
+    const re = /\{\s*(\d+)\s+([^;]*);/g;
+    let e, any = false;
+    while ((e = re.exec(m[1]))) {
+      const idx = Number(e[1]);
+      if (!(idx >= 0 && idx < nchar)) continue;
+      const parts = e[2].trim().split(/\s+/).map(p => p.replace(/_/g, ' ').trim()).filter(Boolean);
+      if (!parts.length) continue;
+      const name = parts.shift();
+      out[idx] = name + (parts.length ? ': ' + parts.map((p, k) => '(' + k + ') ' + p).join('; ') : '');
+      any = true;
+    }
+    return any ? out : null;
   }
 
   // Un nodo siempre consume entrada o informa la posición del error. Las

@@ -17,7 +17,17 @@ const samples = window.PFSamples = {};
 const runFields = ['cfg','nTax','nChar','ordered','unique','truncated','best','scores','log'];
 for (const sample of PFCases.cases) {
   // Arackar usa la matriz y la configuración de referencia en data/arackar/.
-  if (sample.key === 'arackar') continue;
+  if (sample.key === 'arackar') {
+    // Arackar vive en data/arackar/dataset.js (tools/prep.py); el bloque cnames
+    // de su TNT se añade al final de ese archivo para que la ficha muestre
+    // el nombre y los estados de cada carácter.
+    const cn = PFImport.matrix(read('examples/' + sample.path + '/matrix.tnt'), 'es').cnames;
+    const dsPath = 'data/arackar/dataset.js';
+    let ds = read(dsPath).replace(/\n\/\* cnames \*\/[^\n]*\n?$/, '\n');
+    if (cn) ds = ds.replace(/\s*$/, '\n') + '/* cnames */ window.PF_DATA.cnames=' + JSON.stringify(cn) + ';\n';
+    fs.writeFileSync(dsPath, ds);
+    continue;
+  }
   const dir = 'examples/' + sample.path + '/';
   const info = JSON.parse(read(dir + 'info.json'));
   const tnt = read(dir + 'matrix.tnt');

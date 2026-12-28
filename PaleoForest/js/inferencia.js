@@ -108,6 +108,22 @@ function emptyMx(name) {
 /* Descripción de cada carácter (nombre y significado de sus estados), una
    cadena por columna; '' cuando no se ha registrado. Viaja en el proyecto y
    en los casos de ejemplo sale de examples/<caso>/characters.txt. */
+/* Bloque cnames de TNT a partir de las descripciones: «Nombre: (0) a; (1) b»
+   vuelve a «{c Nombre a b;». Los espacios pasan a guiones bajos y los
+   caracteres sin descripción se omiten. */
+function cnamesString(mx) {
+  if (!mx.cnames || !mx.cnames.some(Boolean)) return '';
+  const w = s => s.replace(/[\s;{}]+/g, '_').replace(/^_+|_+$/g, '') || '_';
+  const lines = [];
+  mx.cnames.forEach((d, c) => {
+    if (!d) return;
+    const m = /^(.*?):\s*\(0\)\s*(.*)$/.exec(d);
+    if (!m) { lines.push(`{${c} ${w(d)};`); return; }
+    const states = m[2].split(/;\s*\(\d+\)\s*/).map(x => x.trim()).filter(Boolean);
+    lines.push(`{${c} ${w(m[1])} ${states.map(w).join(' ')};`);
+  });
+  return 'cnames\n' + lines.join('\n') + '\n;\n';
+}
 function cname(mx, c) { return (mx.cnames && typeof mx.cnames[c] === 'string') ? mx.cnames[c] : ''; }
 function cleanCname(v) { return String(v == null ? '' : v).replace(/[\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 2000); }
 function nChar(mx) { return mx.taxa.length ? mx.matrix[mx.taxa[0]].length : 0; }
@@ -191,7 +207,7 @@ function tntString(mx) {
   const quote = tx => /^[A-Za-z_][A-Za-z_0-9.-]*$/.test(tx)&&!/^(ccode|proc)$/i.test(tx) ? tx : "'" + tx.replace(/'/g, "''") + "'";
   const w = mx.taxa.reduce((max,tx) => Math.max(max, quote(tx).length), 8) + 2;
   const rows = mx.taxa.map(tx => quote(tx).padEnd(w) + mx.matrix[tx].map(v => v.length > 1 ? '[' + v + ']' : v).join(''));
-  return `xread\n'${mx.name.replace(/['\r\n]/g, ' ')} — PaleoForest'\n${n} ${mx.taxa.length}\n${rows.join('\n')}\n;\n${ccodeString(mx, 0)}\nproc/;\n`;
+  return `xread\n'${mx.name.replace(/['\r\n]/g, ' ')} — PaleoForest'\n${n} ${mx.taxa.length}\n${rows.join('\n')}\n;\n${ccodeString(mx, 0)}\n${cnamesString(mx)}proc/;\n`;
 }
 function loadTNT(raw, name) {
   const m = PFExchange.matrix(raw, S.lang, 0);
