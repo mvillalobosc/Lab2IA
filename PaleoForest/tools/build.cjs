@@ -38,7 +38,7 @@ for (const sample of PFCases.cases) {
     item.cnames = cn;
     assert.equal(cn.length, PFImport.matrix(tnt,'es').nchar, dir + 'characters.txt · número de caracteres');
   }
-  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon'].includes(sample.key)) {
+  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
   }

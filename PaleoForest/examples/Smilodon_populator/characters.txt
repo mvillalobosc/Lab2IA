@@ -1,0 +1,51 @@
+# Christiansen (2013) Cladistics 29: 543-559, character list from MorphoBank project 681 (matrix 1583). Columns: number, type, definition with states.
+1	multistate	Upper incisor arcade: (0) strongly partabolic; (1) slightly parabolic; (2) straight
+2	multistate	Upper C1 morphology: (0) conical-oval in cross section; (1) primitive sabertoothed, flattened; (2) greatly flattened and scimitartoothed; (3) greatly flattened and dirktoothed
+3	multistate	Carinae on Upper C1: (0) absence of crenulations and serrations; (1) presence of crenulations; (2) presence of serrations
+4	multistate	lower canine morphology: (0) large and caniniform; (1) reduced; (2) greatly reduced and incisiform
+5	binary	Upper M2: (0) presence; (1) absence
+6	multistate	Upper M1: (0) large, multicuspid m1 anteriorly directed; (1) reduced, multicuspid m1 transversely directed; (2) greatly reduced, knoblike; (3) absence
+7	multistate	Upper P4 protocone: (0) ver latge, elongate usually cusped; (1) reduced; (2) markedly reduced and usually uncusped; (3) strongly reduced or absent
+8	binary	Upper P4 protocone angulation: (0) strongly anteriorly directed; (1) lingually directed
+9	multistate	Upper P4 protocone position: (0) rostral to paracone; (1) at paracone-parastyle junction; (2) medial to paracone
+10	binary	Upper P4 parastyle: (0) absent or indistinct; (1) large
+11	multistate	Upper P4 anterior cingulum: (0) indistinct; (1) distinct, often forming ridge; (2) forming distinct ectoparastyle
+12	multistate	Upper P4 anterolateral edge: (0) rounded and medially directed; (1) straight or sinusoid; (2) distinctly medially directed forming trough
+13	binary	Relative size of Upper P4 to CBL: (0) short; (1) large
+14	multistate	Relative size of Upper P3 to CBL: (0) large; (1) reduced; (2) greatly reduced
+15	multistate	Upper P3 posterior cingulum: (0) forming a ridge; (1) forming posterior accessory cusp; (2) indistinct
+16	binary	Upper P3 parastyle: (0) indistinct or absent; (1) distinct cusp
+17	binary	Mediolateral width of Upper P3: (0) narrow across the metacone relative to paracone; (1) wide across the metacone relative to paracone
+18	multistate	Upper P2: (0) unreduced and multicuspid; (1) greatly reduced; (2) absent
+19	multistate	Upper P1: (0) unreduced; (1) greatly reduced; (2) absent
+20	binary	Lower m3: (0) present; (1) absent
+21	binary	Lower m2: (0) present; (1) absent
+22	multistate	Lower m1: (0) large talonid basin with 3 cusps; (1) distinct talonid with or without metaconid; (2) little if any talonid
+23	binary	Anterior edge of lower m1 protoconid: (0) forming curved (sickleshaped) edge; (1) short vertical edge at notch followed by long straight crest
+24	binary	Relative height of lower m1 major cusps: (0) low paraconid relative to protoconid; (1) tall paraconid relative to protoconid
+25	binary	carnassial rotation: (0) absent; (1) present
+26	binary	Relative size of lower p4: (0) small relative to mandible length; (1) large relative to mandible length
+27	binary	Lower p4 paraconid: (0) distinctly asymmetrical; (1) bilaterally symmetrical
+28	binary	Lower p2: (0) present; (1) absent
+29	binary	Lower p1: (0) present; (1) absent
+30	binary	Mandibular glenoid: (0) facing anteriorly; (1) facing ventrally
+31	binary	Preglenoid process: (0) weak or absent; (1) strongly developed
+32	binary	Infraorbital fenestra: (0) situated distinctly anterior to orbit; (1) close to orbit
+33	multistate	Anterior rim of orbit: (0) situated above or behind P4 metastyle; (1) above P4 paraconbe or at paracone-parastyle junction; (2) State 2; (3) State 2; (4) State 2
+34	binary	Snout area: (0) low relative to braincase; (1) distinctly elevated
+35	multistate	Size of mastoid process: (0) small, sometimes knoblike; (1) well developed and elongate; (2) distinctly enlarged; (3) enormous, obscuring bulla in lateral view
+36	binary	Jugal-maxilla suture: (0) strongly sinusoid; (1) weakly sinusoid or straight
+37	binary	Upper P3-P4 junction relative to infraorbital fenestra: (0) posterior to infraorbital fenestra; (1) anterior to infraorbital fenestra
+38	binary	Nasal extension past maxilla-frontal suture: (0) yes; (1) no
+39	binary	Jugal postorbital process: (0) small, rounded, often almost absent; (1) tall and triangular
+40	binary	Facial length relative to CBL: (0) elongate; (1) abbreviated
+41	binary	Angle between occipital condyles: (0) low; (1) high
+42	multistate	Relative width across incisor arcade: (0) narrow; (1) wide; (2) extremely wide
+43	multistate	Relative palatal width across upper P3: (0) narrow relative to CBL; (1) wide relative to CBL; (2) extremely wide relative to CBL
+44	binary	Alisphenoid canal: (0) present; (1) absent
+45	binary	Posterior lacerate foramen: (0) confluent with petrobasilar foramen; (1) separate from petrobasilar foramen
+46	multistate	Mandibular flange: (0) absent; (1) small; (2) large
+47	binary	Relative size of coronoid process: (0) large; (1) short
+48	binary	Retroarticular process: (0) posteriorly or posteroventrally directed; (1) ventrally directed
+49	binary	Mandibular fossa: (0) terminates posterior to carnassial; (1) terminates well anterior to posterior edge of carnassial
+50	binary	Posterior part of horizintal mandibular ramus: (0) slender relative to ramus length; (1) robust relative to ramus length

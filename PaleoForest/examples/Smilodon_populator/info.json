@@ -1,0 +1,144 @@
+{
+  "species": "Smilodon populator",
+  "nTrees": 100,
+  "nTaxa": 22,
+  "nAges": 0,
+  "matrixCredit": "Christiansen (2013), MorphoBank project 681",
+  "doi": "10.1111/cla.12008",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Canis_lupus",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 16,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 22,
+  "nChar": 50,
+  "ordered": [],
+  "unique": 100,
+  "truncated": true,
+  "best": 117,
+  "scores": [
+    117
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 120,
+      "final": 117,
+      "best": 117,
+      "archive": 1
+    },
+    {
+      "rep": 1,
+      "wagner": 120,
+      "final": 117,
+      "best": 117,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 118,
+      "final": 117,
+      "best": 117,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 121,
+      "final": 117,
+      "best": 117,
+      "archive": 4
+    },
+    {
+      "rep": 4,
+      "wagner": 119,
+      "final": 117,
+      "best": 117,
+      "archive": 5
+    },
+    {
+      "rep": 5,
+      "wagner": 124,
+      "final": 117,
+      "best": 117,
+      "archive": 6
+    },
+    {
+      "rep": 6,
+      "wagner": 118,
+      "final": 117,
+      "best": 117,
+      "archive": 7
+    },
+    {
+      "rep": 7,
+      "wagner": 120,
+      "final": 117,
+      "best": 117,
+      "archive": 7
+    },
+    {
+      "rep": 8,
+      "wagner": 119,
+      "final": 117,
+      "best": 117,
+      "archive": 8
+    },
+    {
+      "rep": 9,
+      "wagner": 117,
+      "final": 117,
+      "best": 117,
+      "archive": 9
+    },
+    {
+      "rep": 10,
+      "wagner": 119,
+      "final": 117,
+      "best": 117,
+      "archive": 10
+    },
+    {
+      "rep": 11,
+      "wagner": 119,
+      "final": 117,
+      "best": 117,
+      "archive": 11
+    },
+    {
+      "rep": 12,
+      "wagner": 119,
+      "final": 117,
+      "best": 117,
+      "archive": 12
+    },
+    {
+      "rep": 13,
+      "wagner": 124,
+      "final": 117,
+      "best": 117,
+      "archive": 13
+    },
+    {
+      "rep": 14,
+      "wagner": 125,
+      "final": 117,
+      "best": 117,
+      "archive": 14
+    },
+    {
+      "rep": 15,
+      "wagner": 122,
+      "final": 117,
+      "best": 117,
+      "archive": 15
+    }
+  ]
+}

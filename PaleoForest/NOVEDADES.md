@@ -10,6 +10,7 @@ Descomprime la carpeta y abre index.html. La portada permite buscar por especie 
 | Atacamichthys greeni | 35 × 130 | 6 | 354 | [Arratia et al. 2021](examples/Atacamichthys_greeni/FUENTE.txt) |
 | Caraguatypotherium munozi | 15 × 32 | 81 | 80 | [Flynn et al. 2005](examples/Caraguatypotherium_munozi/FUENTE.md) |
 | Mylodon darwinii | 40 × 383 | 100 | 1147 | [Boscaini et al. 2019](examples/Mylodon_darwinii/FUENTE.md) |
+| Smilodon populator | 22 × 50 | 100 | 117 | [Christiansen 2013](examples/Smilodon_populator/FUENTE.md) |
 
 Los tres puntajes locales difieren de los resultados publicados. Las fichas muestran la comparación. Cada carpeta incluye los datos TNT, árboles, configuración y notas de transcripción. Se conservan todos los caracteres ordenados durante la optimización porque pueden cambiar de costo según la topología.
 
