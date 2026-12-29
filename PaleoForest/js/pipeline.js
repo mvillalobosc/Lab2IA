@@ -501,24 +501,44 @@ function classicalMDS(D, dim = 2) {
   for (let i = 0; i < n; i++)
     for (let j = 0; j < n; j++)
       B[i][j] = -0.5 * (sq[i][j] - rowMean[i] - rowMean[j] + grand);
-  // power iteration for top `dim` eigenvectors
+  // La RF normalizada puede generar valores propios negativos. Desplazar
+  // el espectro antes de iterar ordena por valor, no por valor absoluto.
+  // El cociente de Rayleigh se evalúa sobre la matriz original.
   const vecs = [], vals = [];
-  let Bc = B.map(r => Float64Array.from(r));
+  const shift = B.reduce((mx,row)=>Math.max(mx,row.reduce((s,x)=>s+Math.abs(x),0)),0);
+  function orthonormalize(v) {
+    for (const prev of vecs) {
+      const dot = prev.reduce((s,x,i)=>s+x*v[i],0);
+      for (let i=0; i<n; i++) v[i] -= dot*prev[i];
+    }
+    const norm = Math.sqrt(v.reduce((s,x)=>s+x*x,0));
+    if (!norm) return false;
+    for (let i=0; i<n; i++) v[i] /= norm;
+    return true;
+  }
   for (let d = 0; d < dim; d++) {
     const rnd = rng(7 + d);
     let v = new Float64Array(n).map(() => rnd() - 0.5);
     let lambda = 0;
-    for (let it = 0; it < 300; it++) {
-      const w = new Float64Array(n);
-      for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < n; j++) s += Bc[i][j] * v[j]; w[i] = s; }
-      let norm = Math.hypot(...w) || 1;
-      for (let i = 0; i < n; i++) w[i] /= norm;
-      lambda = norm;
-      let diff = 0; for (let i = 0; i < n; i++) diff += Math.abs(w[i] - v[i]);
-      v = w; if (diff < 1e-9) break;
+    if (shift && d < n-1 && orthonormalize(v)) {
+      for (let it = 0; it < 300; it++) {
+        const w = new Float64Array(n);
+        lambda = 0;
+        for (let i = 0; i < n; i++) {
+          let dot = 0;
+          for (let j = 0; j < n; j++) dot += B[i][j]*v[j];
+          lambda += v[i]*dot;
+          w[i] = dot + shift*v[i];
+        }
+        if (!orthonormalize(w)) break;
+        let diff = 0;
+        for (let i = 0; i < n; i++) diff += Math.abs(w[i] - v[i]);
+        v = w;
+        if (diff < 1e-9) break;
+      }
     }
-    vecs.push(v); vals.push(lambda);
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) Bc[i][j] -= lambda * v[i] * v[j];
+    vecs.push(v);
+    vals.push(lambda > shift*1e-13 ? lambda : 0);
   }
   const coords = [];
   for (let i = 0; i < n; i++) {
@@ -556,28 +576,42 @@ function pam(D, k, seedList) {
       medoids.push(best);
     }
   }
-  function assign() {
-    const a = new Int32Array(n);
-    for (let j = 0; j < n; j++) {
-      let bm = 0, bd = Infinity;
-      medoids.forEach((m, mi) => { if (D[j][m] < bd) { bd = D[j][m]; bm = mi; } });
-      a[j] = bm;
-    }
-    return a;
-  }
-  let a = assign();
-  let improved = true, guard = 0;
-  while (improved && guard++ < 100) {
-    improved = false;
-    for (let mi = 0; mi < k; mi++) {
-      const cluster = []; for (let j = 0; j < n; j++) if (a[j] === mi) cluster.push(j);
-      let bestCost = cluster.reduce((s, j) => s + D[j][medoids[mi]], 0), bestCand = medoids[mi];
-      for (const cand of cluster) {
-        const cost = cluster.reduce((s, j) => s + D[j][cand], 0);
-        if (cost < bestCost) { bestCost = cost; bestCand = cand; }
+  if (medoids.length!==k || new Set(medoids).size!==k ||
+      medoids.some(m=>!Number.isInteger(m)||m<0||m>=n)) throw new RangeError('PAM · medoids');
+  // SWAP considera cualquier candidato externo y permite que los puntos
+  // cambien de grupo. La segunda distancia evita recalcular k distancias
+  // al retirar cada medoide. Los empates conservan cada medoide en su grupo.
+  const a = new Int32Array(n), near = new Float64Array(n), next = new Float64Array(n);
+  for (;;) {
+    let cost=0;
+    for (let i=0; i<n; i++) {
+      near[i]=next[i]=Infinity;
+      for (let m=0; m<k; m++) {
+        const d=D[i][medoids[m]];
+        if (d<near[i] || (d===near[i] && medoids[m]===i)) {
+          next[i]=near[i]; near[i]=d; a[i]=m;
+        } else if (d<next[i]) next[i]=d;
       }
-      if (bestCand !== medoids[mi]) { medoids[mi] = bestCand; improved = true; a = assign(); }
+      cost+=near[i];
     }
+    let best=-Number.EPSILON*Math.abs(cost)*Math.max(n,16), from=-1, to=-1;
+    const penalty=new Float64Array(k);
+    for (let cand=0; cand<n; cand++) {
+      if (medoids.includes(cand)) continue;
+      penalty.fill(0);
+      let add=0;
+      for (let i=0; i<n; i++) {
+        const d=D[i][cand], keep=Math.min(d,near[i]);
+        add+=keep-near[i];
+        penalty[a[i]]+=Math.min(next[i],d)-keep;
+      }
+      for (let m=0; m<k; m++) {
+        const delta=add+penalty[m];
+        if (delta<best) {best=delta; from=m; to=cand;}
+      }
+    }
+    if (from<0) break;
+    medoids[from]=to;
   }
   return { clustering: Array.from(a).map(x => x + 1), medoids };
 }
@@ -703,9 +737,18 @@ function nodeSupport(medoidTree, trees, taxa) {
     if (!node.children.length) { node._bs = null; return; }
     node.children.forEach(rec);
     const bs = new Uint32Array(words);
-    (function collect(nn){ if(!nn.children.length){ const idx=taxonIndex[nn.name]; bs[idx>>5]|=(1<<(idx&31)); } else nn.children.forEach(collect); })(node);
+    let size=0;
+    (function collect(nn){
+      if (!nn.children.length) {
+        const idx=taxonIndex[nn.name];
+        bs[idx>>5] |= 1 << (idx&31);
+        size++;
+      } else nn.children.forEach(collect);
+    })(node);
     const k = canonicalKey(bs, words, n);
-    node.support = (counts.get(k) || 0) / trees.length;
+    // Una raíz insertada junto a una punta induce una partición trivial
+    // presente incluso al orientar los otros árboles por otro taxón.
+    node.support = size >= n-1 ? 1 : (counts.get(k) || 0) / trees.length;
   })(medoidTree);
   return medoidTree;
 }
@@ -826,10 +869,10 @@ function clara(X, k, E) {
     const labels = new Array(n);
     for (let i = 0; i < n; i++) {
       let b = 0, bd = E[i][meds[0]];
-      for (let v = 1; v < meds.length; v++) if (E[i][meds[v]] < bd) { bd = E[i][meds[v]]; b = v; }
+      for (let v = 1; v < meds.length; v++) if (E[i][meds[v]] < bd || meds[v]===i) { bd = E[i][meds[v]]; b = v; }
       labels[i] = b + 1; cost += bd;
     }
-    if (cost < bestCost) { bestCost = cost; best = { clustering: relabel(labels), medoids: meds }; }
+    if (cost < bestCost) { bestCost = cost; best = { clustering: labels, medoids: meds }; }
   }
   return best;
 }
@@ -1051,7 +1094,7 @@ function stateMask(tok, gapAsState) {
    dos hijos son disjuntos, el coste es la distancia entre ellos. Fitch cobra
    1 paso pase lo que pase; Wagner cobra la distancia real entre estados. */
 function stateRange(tok, nst, gapAsState) {
-  if (tok === '?') return [0, nst - 1];
+  if (tok === '?') return [0, gapAsState ? nst : nst - 1];
   if (tok === '-') return gapAsState ? [nst, nst] : [0, nst - 1];
   const v = [];
   for (const c of tok) { const d = parseInt(c, 36); if (!isNaN(d)) v.push(d); }
@@ -1140,7 +1183,16 @@ function charSteps(tree, matrix, c, isOrdered, nst, gapAsState) {
     (function down(nd) {
       if (!nd.children || !nd.children.length) {
         const row = matrix[nd.name];
-        return row ? stateRange(row[c], nst, gapAsState) : [0, nst - 1];
+        return stateRange(row ? row[c] : '?', nst, gapAsState);
+      }
+      if (nd.children.length > 2) {
+        // Politomía dura. La suma de distancias a los intervalos de los
+        // hijos se minimiza entre las dos medianas de sus extremos.
+        const ranges = nd.children.map(down);
+        const ends = ranges.flat().sort((a,b) => a-b);
+        const lo = ends[ranges.length - 1], hi = ends[ranges.length];
+        for (const [a,b] of ranges) steps += Math.max(a - lo, lo - b, 0);
+        return [lo,hi];
       }
       let cur = null;
       for (const kid of nd.children) {
@@ -1160,6 +1212,23 @@ function charSteps(tree, matrix, c, isOrdered, nst, gapAsState) {
       if (!nd.children || !nd.children.length) {
         const row = matrix[nd.name];
         return row ? stateMask(row[c], gapAsState) : PARS_ALL;
+      }
+      if (nd.children.length > 2) {
+        // Fitch generalizado. Un estado cuesta un paso por cada hijo
+        // que no lo admite. No introducir nodos binarios según el orden.
+        const counts = new Uint32Array(32);
+        for (const child of nd.children) {
+          let mask = down(child);
+          while (mask) {
+            counts[31-Math.clz32(mask & -mask)]++;
+            mask &= mask - 1;
+          }
+        }
+        const best = Math.max(...counts);
+        let opt = 0;
+        for (let i=0; i<32; i++) if (counts[i] === best) opt |= 1 << i;
+        steps += nd.children.length - best;
+        return opt;
       }
       let s = null;
       for (const kid of nd.children) {
@@ -1187,51 +1256,7 @@ function charStates(matrix, c) {
 }
 
 function parsimonyScore(tree, matrix, ordered, nst, gapAsState) {
-  const names = Object.keys(matrix);
-  if (!names.length) return null;
-  const nchar = matrix[names[0]].length;
-  const ord = new Set(ordered || []);
-  nst = nst || 8;
-  let total = 0;
-  for (let c = 0; c < nchar; c++) {
-    let steps = 0;
-    if (ord.has(c)) {
-      (function down(nd) {
-        if (!nd.children || !nd.children.length) {
-          const row = matrix[nd.name];
-          return row ? stateRange(row[c], nst, gapAsState) : [0, nst - 1];
-        }
-        let cur = null;
-        for (const kid of nd.children) {
-          const a = down(kid);
-          if (cur === null) cur = a;
-          else {
-            const lo = Math.max(cur[0], a[0]), hi = Math.min(cur[1], a[1]);
-            if (lo <= hi) cur = [lo, hi];
-            else if (cur[1] < a[0]) { steps += a[0] - cur[1]; cur = [cur[1], a[0]]; }
-            else { steps += cur[0] - a[1]; cur = [a[1], cur[0]]; }
-          }
-        }
-        return cur;
-      })(tree);
-    } else {
-      (function down(nd) {
-        if (!nd.children || !nd.children.length) {
-          const row = matrix[nd.name];
-          return row ? stateMask(row[c], gapAsState) : PARS_ALL;
-        }
-        let s = null;
-        for (const kid of nd.children) {
-          const b = down(kid);
-          if (s === null) s = b;
-          else { const inter = s & b; if (inter) s = inter; else { s = s | b; steps++; } }
-        }
-        return s;
-      })(tree);
-    }
-    total += steps;
-  }
-  return total;
+  return parsimonyScoreEx(tree, matrix, {ordered, nst, gapAsState});
 }
 
 // compatibilidad: Fitch puro = parsimonyScore sin caracteres ordenados

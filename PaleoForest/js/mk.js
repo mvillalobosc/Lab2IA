@@ -29,7 +29,9 @@
    ------------------
    Se optimiza UN parámetro global: todas las ramas comparten largo y se busca
    el que maximiza la verosimilitud. NO es ML con ramas libres. Es más
-   restrictivo —equivale a un reloj con ramas iguales— y hay que decirlo: dos
+   restrictivo. En la representación binaria, cada una de las dos ramas
+   incidentes a la raíz artificial recibe t/2 para no contar dos veces
+   una misma arista sin raíz. Dos
    topologías podrían ordenarse distinto bajo ramas libres. Optimizar 173 ramas
    por árbol es lo correcto y no cabe en una pestaña.
 */
@@ -64,7 +66,14 @@ function packMk(matrix, taxa, opts) {
       let s = 0; for (let i = 0; i < k; i++) s += tip[t * k + i];
       if (!s) for (let i = 0; i < k; i++) tip[t * k + i] = 1;   // ilegible: tratar como faltante
     }
-    chars.push({ c: c, k: k, tip: tip });
+    // Patrones constantes compatibles con todas las puntas ambiguas.
+    let compatible=0;
+    for (let a=0; a<k; a++) {
+      let all=true;
+      for (let i=0; i<nTax; i++) if (!tip[i*k+a]) { all=false; break; }
+      if (all) compatible++;
+    }
+    chars.push({ c: c, k: k, tip: tip, compatible });
   }
   return { nTax: nTax, chars: chars, taxa: taxa.slice() };
 }
@@ -72,8 +81,7 @@ function packMk(matrix, taxa, opts) {
 /** lnL de un carácter con longitud de rama global t. Poda de Felsenstein. */
 function charLnL(tree, M, ch, t, scratch) {
   const k = ch.k, n = M.nTax;
-  const b = Math.exp(-k * t / (k - 1));
-  const p0 = (1 - b) / k;                       // parte que no depende del estado
+  const beta = Math.exp(-k * t / (k - 1));                       // parte que no depende del estado
   const L = scratch;                            // (2n-1) × k
   let scale = 0;
   const post = [];
@@ -81,6 +89,8 @@ function charLnL(tree, M, ch, t, scratch) {
   for (let i = 0; i < n; i++) for (let s = 0; s < k; s++) L[i * k + s] = ch.tip[i * k + s];
   for (let i = 0; i < post.length; i++) {
     const nd = post[i], l = tree.left[nd], r = tree.right[nd];
+    const b = nd === tree.root ? Math.sqrt(beta) : beta;
+    const p0 = (1 - b) / k;
     let sl = 0, sr = 0;
     for (let s = 0; s < k; s++) { sl += L[l * k + s]; sr += L[r * k + s]; }
     let mx = 0;
@@ -104,8 +114,7 @@ function charLnL(tree, M, ch, t, scratch) {
 /** lnL de un patrón constante (todas las hojas en el estado `st`). */
 function constLnL(tree, M, ch, t, st, scratch) {
   const k = ch.k, n = M.nTax;
-  const b = Math.exp(-k * t / (k - 1));
-  const p0 = (1 - b) / k;
+  const beta = Math.exp(-k * t / (k - 1));
   const L = scratch;
   let scale = 0;
   const post = [];
@@ -113,6 +122,8 @@ function constLnL(tree, M, ch, t, st, scratch) {
   for (let i = 0; i < n; i++) for (let s = 0; s < k; s++) L[i * k + s] = (s === st) ? 1 : 0;
   for (let i = 0; i < post.length; i++) {
     const nd = post[i], l = tree.left[nd], r = tree.right[nd];
+    const b = nd === tree.root ? Math.sqrt(beta) : beta;
+    const p0 = (1 - b) / k;
     let sl = 0, sr = 0;
     for (let s = 0; s < k; s++) { sl += L[l * k + s]; sr += L[r * k + s]; }
     let mx = 0;
@@ -134,11 +145,15 @@ function treeLnL(tree, M, t, mkv, scratch) {
     const ch = M.chars[i];
     let l = charLnL(tree, M, ch, t, scratch);
     if (mkv) {
-      // condicionar a que el carácter varíe: lnL - log(1 - P(constante))
-      let pc = 0;
-      for (let s = 0; s < ch.k; s++) pc += Math.exp(constLnL(tree, M, ch, t, s, scratch));
-      const rest = 1 - pc;
-      l -= Math.log(rest > 1e-12 ? rest : 1e-12);
+      // Condicionar a que el patrón completo varíe. Si las observaciones
+      // admiten un patrón constante, su probabilidad también se descuenta
+      // del numerador. Por simetría cada patrón constante tiene igual masa.
+      const constant = constLnL(tree, M, ch, t, 0, scratch);
+      if (ch.compatible) {
+        const logRatio = Math.log(ch.compatible) + constant - l;
+        l += Math.log(-Math.expm1(Math.min(0, logRatio)));
+      }
+      l -= Math.log(-Math.expm1(Math.log(ch.k) + constant));
     }
     tot += l;
   }
@@ -149,7 +164,8 @@ function treeLnL(tree, M, t, mkv, scratch) {
 function optLnL(tree, M, opts) {
   opts = opts || {};
   const mkv = opts.mkv !== false;
-  const scratch = new Float64Array((2 * M.nTax) * 8);
+  const maxStates = M.chars.reduce((mx,ch) => Math.max(mx,ch.k), 1);
+  const scratch = new Float64Array((2 * M.nTax - 1) * maxStates);
   let lo = 1e-4, hi = 5;
   const gr = (Math.sqrt(5) - 1) / 2;
   let a = lo, b = hi;

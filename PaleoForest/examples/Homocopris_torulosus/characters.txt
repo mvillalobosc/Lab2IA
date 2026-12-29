@@ -1,0 +1,208 @@
+# Tarasov & Génier (2015), PLOS ONE, S1 Matrix. CC BY.
+# https://doi.org/10.1371/journal.pone.0116671.s009
+# CHARSTATELABELS with whitespace normalized and explicit state numbers. Indices start at 1.
+1	binary	Phallobase, basal area dorsally: (0) with one tubercle on each side; (1) with single median tubercle or swell, sometimes depressed basally
+2	binary	Phallobase, general shape (dorsal view): (0) cylindrical; symmetrical (i.e. sides of phallobase positioned parallel to each other) or sometimes feebly subsymmetrical; (1) asymmetrical; left basal corner of phallobase distinctly skewed toward right corner
+3	binary	Phallobase, ground plan of ventral part: (0) ventral portion reduced presenting large phallobase opening starting at apical margin and continually enlarging toward base; sclerotization of ventral portion (if present laterally) subtle, translucent; (1) ventral part present, distinctly sclerotized; opening small usually occupying only basal area of phallobase; sometimes opening extends apically but never occupies entire ventral portion whose sclerotization is always distinct
+4	binary	Phallobase, rectangular notch of basal margin, presence (rear view): (0) absent; (1) present
+5	binary	Phallobase widened and curved medially in lateral view: (0) absent; (1) present
+6	binary	Parameres, presence of asymmetry: (0) absent; both parameres symmetrical; (1) present; right paramere modified, usually enlarged (rarely reduced) and curved inward or outward; sometimes modification of right paramere subtle in comparison to left one
+7	binary	Parameres, relatively wide, rounded apically (Macroderes ? Xinidium ground plan): (0) absent; (1) present
+8	binary	Parameres, distinctly acute apically (Dicranocara - Byrrhidium ground plan): (0) absent; (1) present
+9	binary	Parameres, simple, tiny, apically acute (Nebulasilvius, Endroedyolus, Odontoloma ground plan): (0) absent; (1) present
+10	binary	Parameres asymmetrical; right paramere widely and obtusely rounded; left paramere widely notched preapically (Hammondantus - Pycnopanelus ground plan): (0) absent; (1) present
+11	binary	Left paramere wide in lateral view, rounded apically; right paramere asymmetrical (Aulacopris - Canthonosoma ground plan): (0) absent; (1) present
+12	binary	Parameres long, thin (Catharsius ground plan): (0) absent; (1) present
+13	binary	Parameres, membrane on lower side strongly sclerotized with two notches basally: (0) absent; (1) present
+14	binary	Parameres, short, rounded apically (Trichillum, Genieridium cryptops, Onoreidium ground plan): (0) absent; (1) present
+15	binary	Parameres, triangular in lateral view, relatively short (Ateuchus ground plan): (0) absent; (1) present
+16	binary	Parameres shortened, basolateral plate projected: (0) absent; (1) present
+17	binary	Parameres long, beak-shaped (Onitis, Bubas ground plan): (0) absent; (1) present
+18	binary	Parameres extremely reduced: (0) absent; (1) present
+19	binary	Parameres, tips curved upward and more or less bent inward: (0) absent; (1) present
+20	binary	Endophallic sclerites located in superior part of the sac (Trichillum, Genieridium, Onoreidium ground plan): (0) absent; (1) present
+21	binary	Axial sclerite more or less aciculiform, simple without complex additional lobes: (0) absent; (1) present
+22	binary	Axial sclerite presence: (0) absent; (1) present
+23	binary	Axial sclerite and aedeagal sac, ground plan (Frankenbergerius, Coptorhina, Paraphytus, Dicranocara, Endroedyolus ground plan): (0) axial sclerite processed in several lobes and occupying basal part of aedeagal sac; basal part of aedeagal sac possess either solely A or A and BSc sclerites; (1) axial sclerite differently shaped i.e. simple, without multiple lobes, normally cylindrical or axial sclerite absent.
+24	binary	Axial sclerite, central spur-shaped lobe extends from median area of surrounding lobe (Endroedyolus, Dicranocara and Paraphytus ground plan): (0) absent; (1) present
+25	binary	Axial sclerite, central lobe thin and long, surrounding lobe notched on right side (Nebulasilvius-Endroedyolus ground plan): (0) absent; (1) present
+26	binary	Axial sclerite, central lobe short, surrounding lobe more or less triangular (Dicranocara-Byrrhidium ground plan): (0) absent; (1) present
+27	binary	Axial sclerite, occupies most of basal area of sac; structurally complex; consists of central spur-like sclerite surrounded by multiple lobes; SA sclerites absent (Frankenbergerius ? Coptorhina ground plan): (0) absent; (1) present
+28	binary	Axial sclerite, inferior part significantly narrower than remaining portion of sclerite (Macroderes ? Xinidium groundplan): (0) absent; (1) present
+29	binary	Axial sclerite, aciculiform or with few lobes inferiorly joint with BSc (Trichillum, Genieridium cryptops, Onoreidium ground plan): (0) absent; (1) present
+30	binary	Axial sclerite, bi- or trifurcated: (0) absent; (1) present
+31	binary	Axial sclerite, has unique elongate shape with multiple surrounding lobes located in different planes (Canthochilum ground plan): (0) absent; (1) present
+32	binary	Axial sclerite associated with multiple surrounding sclerites ( Gymnopleurus ground plan): (0) absent; (1) present
+33	binary	Axial sclerite, median portion or tip with sclerotized process extending inferiorly: (0) absent; (1) present
+34	binary	Axial sclerite, tip with sclerotized process extending inferiorly: (0) absent; (1) present
+35	binary	Axial sclerite, ?-shaped (largely bifurcated inferiorly): (0) absent; (1) present
+36	binary	SA sclerite: (0) absent; (1) present
+37	binary	SA sclerite tightly wrapped within axial sclerite; almost inseparable but recognizable (Anachalcos, Gyronotus ground plan): (0) absent (either SA and A not wrapped tightly or SA and A sclerites not fused, and easy separable or SA and A sclerites distinctly fused or SA and/or A absent); (1) present
+38	binary	SA and A sclerites distantly located however interlinked with basal extension of A sclerite (Pedaria, Coptodactyla): (0) absent; (1) present
+39	binary	SA sclerite bifurcate (Microcopris, Pseudopedaria): (0) absent; (1) present
+40	binary	A and SA joint inferiorly by means of inferior accessory sclerite (IAS1) (Microcopris, Pseudopedaria ground plan): (0) absent; (1) present
+41	binary	SA and A strongly fused (Amphistomus ground plan): (0) absent; (1) present
+42	binary	SA and A sclerites long, occupies at least entire inferior half of sac: (0) absent; (1) present
+43	binary	SA and A sclerites fused together (Epactoides ground plan): (0) absent; (1) present
+44	binary	FLP*, presence: (0) absent; (1) present
+45	binary	FLP*, large, roughly c-shaped: (0) absent; (1) present
+46	binary	FLP* small, slightly bent right: (0) absent; (1) present
+47	binary	SRP, presence: (0) absent; (1) present
+48	binary	SRP ring-shaped: (0) absent (SRP differently shaped: without any trace of ring-shaped structure, or absent); (1) present or at least ring-shape partly formed by poorly visible membrane
+49	binary	SRP semicircular or straight (not ring-shaped): (0) absent; (1) present
+50	binary	SRP sclerite represents flat lamella located along right side of aedeagal sack; SRP bears small ring structure apically (Epirinus - Neosisyphus ground plan): (0) absent; (1) present
+51	binary	SRP not ringed, thin, its left tip enlarged (Agamopus ground plan): (0) absent; (1) present
+52	binary	SRP sclerite located in vertical plane, flat, ringed on the top, and with arm-like process toward rear side (Cryptocanthon ? Paracanthon ground plan): (0) absent; (1) present
+53	binary	Spiculum gastrale, basal sclerites: (0) absent or very weakly sclerotized; (1) distinctly present
+54	binary	Spiculum gastrale, basal margin with narrow process apically (Dicranocara-Byrrhidium ground plan): (0) absent; (1) present
+55	binary	Spiculum gastrale, apical margin widely rounded; basal margin with triangular process (Coptodactyla ? Demarziella ground plan): (0) absent; (1) present
+56	binary	Spiculum gastrale, medial portion narrow, straight; basal process long (Catharsius ground plan): (0) absent; (1) present
+57	binary	FLP sclerite(s), presence: (0) absent; (1) present
+58	binary	FLP sclerite, small c-shaped, superior apical portion indistinctly sclerotized (Dichotomius groundplan): (0) absent; (1) present
+59	binary	FLP sclerite, located in front of SA and A sclerites and composed of three distinct lobes: (0) absent; (1) present
+60	binary	FLP sclerite, big, long, comprising 2-3 distinct lobes located in the same plane: (0) absent; (1) present
+61	binary	BSc sclerite, semicircularly shaped, presence: (0) absent; (1) present
+62	binary	LC large, ring-shaped in horizontal plane (Dichotomius ground plan): (0) absent; (1) present
+63	binary	LC well developed and composed of superior and inferior lobes: (0) absent; (1) present
+64	binary	IAS2 sclerite, presence (Microcopris, Pseudopedaria): (0) absent; (1) present
+65	binary	Elytron with 7 distinctly visible striae: (0) absent; (1) present
+66	binary	Elytron with 8 distinctly visible striae: (0) absent; (1) present
+67	binary	Elytron with 9 distinctly visible striae: (0) absent; (1) present
+68	binary	Elytron with 10 distinctly visible striae: (0) absent; (1) present
+69	binary	Elytron with 7 stria and/or traces of striation: (0) absent; (1) present
+70	binary	Elytron with 8 stria and/or traces of striation 8: (0) absent; (1) present
+71	binary	Elytron with 9 stria and/or traces of striation: (0) absent; (1) present
+72	binary	Elytron with 10 stria and/or traces of striation: (0) absent; (1) present
+73	binary	Elytron, 1st elytral carina: (0) absent; (1) present
+74	binary	Elytron, internal margin of 1st elytral carina adjoins 7th stria: (0) absent; (1) present
+75	binary	Elytron, internal margin of 1st elytral carina adjoins 8th stria: (0) absent; (1) present
+76	binary	Elytron, 2nd elytral carina located on pseudoepipleuron: (0) absent; (1) present
+77	binary	Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 8th stria: (0) absent; (1) present
+78	binary	Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 9th stria: (0) absent; (1) present
+79	binary	Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 10th stria: (0) absent; (1) present
+80	binary	Elytron, 2nd elytral not located on non-pseudoepipleuron; its internal margin adjoins 8th stria (): (0) absent; (1) present
+81	binary	Elytron, 1st elytral carina, number of ridges: (0) one; (1) two
+82	binary	Elytron, 8th stria largely reduced (Anomiopus - Scatonomus): (0) absent; (1) present
+83	binary	Elytron, 9th stria closely approaches 10th stria preapically, and diverges from 10th stria basally: (0) absent; (1) present
+84	binary	Elytron, lateral margin subrectangularly protruded preapically: (0) absent; (1) present
+85	binary	Elytron notched laterally by protrusion of metepisternum (Frankenbergerius ? Delopleurus): (0) absent; (1) present
+86	binary	Elytron, last stria (9th or 8th) visible only preapically: (0) absent; (1) present
+87	binary	Epipleuron, size: (0) relatively narrow; (1) large
+88	binary	Elytron, 7th and 8th striae largely reduced and visible only preapically: (0) absent; (1) present
+89	binary	Elytron, 8th and 9th striae fused but trace of interstria interval visible: (0) absent; (1) present
+90	binary	Epipleuron, slightly protruded downward submedially: (0) absent; (1) present
+91	binary	Elytron, 8th or 8th+9th stria(ae) distinctly depressed: (0) absent; (1) present
+92	binary	Elytron, 8th stria extends from apex to median portion of elytra, and very closely located to the 9th stria extending all way from apex to base: (0) absent; (1) present
+93	binary	Elytron, out of two last striae (8th and 9th or 9th and 10th), inner one extends from apex to median portion of elytra, and closely located to (merged with) outer one extending from apex to base: (0) absent; (1) present
+94	binary	Elytron, 8th stria developed only in medial portion of elytron: (0) absent; (1) present
+95	binary	Elytron, notched laterally by protrusion of abdominal tergites: (0) absent; (1) present
+96	binary	Wing, RA4 significantly longer than RP1; RP1 arcuate, not parallel to RA4: (0) absent; (1) present
+97	binary	Wing, MPa largely extends toward junction of Cu and MP1+2, and consists of two distinct halves; of them anterior significantly wider than posterior one: (0) absent; (1) present
+98	binary	Wing, AA4 widened along posterior margin: (0) absent; (1) present
+99	binary	Wing, Cu widened along posterior margin: (0) absent; (1) present
+100	binary	Wing, RP1 with posterior sclerite: (0) absent; (1) present
+101	binary	Wing, RP1 posterior sclerite represents small basal appendix of RP1: (0) absent; (1) present
+102	binary	Wing, RP1 with wide posterior sclerite: (0) absent; (1) present
+103	binary	Wing, RA4 significantly thinner than RP1 , arcuate and not parallel to RA4; RA4 fused basally with RP1: (0) absent; (1) present
+104	binary	Wing, RP1 with small anterior sclerite basally: (0) absent; (1) present
+105	binary	Wing, posterior sclerite of RP1 separated from RP1: (0) absent; (1) present
+106	binary	Wing, RP1 and its posterior sclerite fused proximally but bifurcate distally, distinctly diverging from each other: (0) absent; (1) present
+107	binary	Wing, MP4 curved and fused with Cu: (0) absent; (1) present
+108	binary	Wing, RA4 gradually thinner medially where it fuses with RP1: (0) absent; (1) present
+109	binary	Wing, RA3 with posterior sclerite extending toward RA4 or even merging with it: (0) absent; (1) present
+110	binary	Wing, RP1 posterior sclerite approaches RP1 basally, almost fusing with it (Ochicanthon, Epactoides ground plan): (0) absent; (1) present
+111	binary	Wing, junction of RA3 and RP1 forms round notch (Ochicanthon - Epactoides ground plan): (0) absent; (1) present
+112	binary	Wing, J vein well developed; AP3+4 reduced: (0) absent; (1) present
+113	binary	Wing, apical area bears sclerite located posteriorly of RP1: (0) absent; (1) present
+114	binary	Wing, posterior sclerite of RA3 extends from median portion of RA3 to its tip: (0) absent; (1) present
+115	binary	Wing, posterior sclerite of RA3 extends from base of RA3 to its median part: (0) absent; (1) present
+116	binary	Wing, MPa vein presence: (0) either absent or very weakly developed; (1) distinctly present
+117	binary	Galea, dorsal part covered with big spurs: (0) absent; (1) present
+118	binary	Galea elongate and covered with long hairs: (0) absent; (1) present
+119	binary	Galea and lacinia very closely located to each other; galea strongly sclerotized, hook-like: (0) absent; (1) present
+120	binary	Galea and lacinia, galea strongly sclerotized, hook-like: (0) absent; (1) present
+121	binary	Galea basal sclerite, small, more or less round: (0) absent; (1) present
+122	binary	Galea, basal sclerite longitudinally elongate: (0) absent; (1) present
+123	binary	Maxilla, stipital sclerite II medially grooved; surface of groove shagreened: (0) absent; (1) present
+124	binary	Galea, dorsal articular sclerite forms longitudinal carina on galea dorsal surface: (0) absent; (1) present
+125	binary	Maxilla, stipital sclerite II, groove on anterior outer margin: (0) absent; (1) present
+126	binary	Maxilla, enlarged, strongly sclerotized, galea and lacinia reduced in size, round: (0) absent; (1) present
+127	binary	Glossal flap ?-shaped, bending inward; its tip covered with big blunt spurs: (0) absent; (1) present
+128	binary	Glossal flap thick; internal margin usually densely haired: (0) absent; (1) present
+129	binary	Glossal flap thick; its tip bears membranous lobe that bent downward: (0) absent; (1) present
+130	binary	Glossal flap short, with membranous lobes bent inward: (0) absent; (1) present
+131	binary	Glossal flap triangularly enlarged frontally, haired: (0) absent; (1) present
+132	binary	Glossal flap shortened and wide: (0) absent; (1) present
+133	binary	Glossa, internal margin, with dense brush of yellow hairs: (0) absent; (1) present
+134	binary	Glossa, internal margin with thick dense wire-like hairs: (0) absent; (1) present
+135	binary	Glossa, internal margin with distinct hairs: (0) absent; (1) present
+136	binary	Glossa considerably enlarged, remarkably bigger than glossal flap: (0) absent; (1) present
+137	binary	Hypopharyngeal suspensorium, lateral labial sclerite: (0) absent; (1) present
+138	binary	Epipharynx, anterior third entirely sclerotized; its anterior margin tuberculated: (0) absent; (1) present
+139	binary	Epipharynx with triangular deep notch anteriorly: (0) absent; (1) present
+140	binary	Epipharynx anteriorly with large notch bearing large, strongly sclerotized tooth medially: (0) absent; (1) present
+141	binary	Epipharynx, anterior margin slightly processed frontally and blunt medially: (0) absent; (1) present
+142	binary	Epipharynx, anterior margin v-shaped: (0) absent; (1) present
+143	binary	Epipharynx, anterior margin blunt, with small medial notch; anterior angles slightly rounded: (0) absent; (1) present
+144	binary	Mandibles, incisor lobe: (0) mandibles with largely extended membranous incisor lobes; (1) membranous incisor lobes of mandibles distinctly reduced
+145	binary	Right mandible, molar lobe enlarged, with big denticles: (0) absent; (1) present
+146	binary	Right mandible, molar lobe enlarged, round: (0) absent; (1) present
+147	binary	Gula, ventral surface with longitudinal groove: (0) absent; (1) present
+148	binary	Gula, emarginated anteriorly; emargination shagreened and/or haired: (0) absent; (1) present
+149	binary	Gula, internal structure: (0) gular ridges invaginated only posteriorly, forming longitudinal lamella (dorsal process of tentorium); (1) gular ridges invaginated almost along entire area of gula forming a sclerotized roof over gula with dorsal process of tentorium posteriorly
+150	binary	Eye, degree of development: (0) well-developed; (1) significantly reduced
+151	binary	Clypeus, ventral anterior area with ridges forming rectangular pattern that medially divided into two parts: (0) absent; (1) present
+152	binary	Clypeus, anterior margin with sharp ventral process: (0) absent; (1) present
+153	binary	Clypeus, dorsal surface with two big fascicle of dense hairs laterally: (0) absent; (1) present
+154	binary	Clypeus, apical emargination with medial pit: (0) absent; (1) present
+155	binary	Head, posterior portion setting off anterior edges of eyes, shielded by pronotum (shielded area recognized by sculpture distinctly different from that of the rest of head); eyes not exposed dorsally: (0) absent; (1) present
+156	binary	Antennal club, cavity on anterior surface of 1st and 2nd segments: (0) absent; (1) present
+157	binary	Hypomera, anterior ridge stretches toward lateral margin of hypomera: (0) absent; (1) present
+158	binary	Hypomera, anterior ridge stretches to anterior angles of pronotum: (0) absent; (1) present
+159	binary	Hypomera, anterior portion depressed: (0) absent; (1) present
+160	binary	Hypomera, anterior ridge interrupted medially; lateral premarginal area of hypomera with short ridge: (0) absent; (1) present
+161	binary	Hypomera, posterior longitudinal ridge: (0) absent; (1) present
+162	binary	Pronotum, internal surface of basal margin with medial carina: (0) absent; (1) present
+163	binary	Pronotum, basal margin with two depressions medially (or at least with their traces): (0) absent; (1) present
+164	binary	Prothorax, basisternal furca: (0) absent; (1) present
+165	binary	Prosternum, sternellum remarkably enlarged: (0) absent; (1) present
+166	binary	Prosternum, coxal depressions widened, closely approaching lateral margin of pronotum: (0) absent; (1) present
+167	binary	Proleg with trochantofemoral pit: (0) absent; (1) present
+168	binary	Protibia, internal apical angle processed and bears lamella-like setae: (0) absent; (1) present
+169	binary	Protibia, apical spur: (0) absent/invisible; (1) present/visible
+170	binary	Protarsus in male: (0) absent; (1) present
+171	binary	Protarsus in female: (0) absent; (1) present
+172	binary	Protarsus, last tarsomere triangularly processed apically: (0) absent; (1) present
+173	binary	Protarsus, claws: (0) absent; (1) present
+174	binary	Protarsus, claws big, bifurcate preapically: (0) absent; (1) present
+175	binary	Pro-, meso-, and metatarsus and apex of meso- and metatibia distinctly haired and/or setose: (0) absent; (1) present
+176	binary	Pro-, meso-, and metatarsus and apex of meso- and metatibia, ventral surface, with short dense hairs: (0) absent; (1) present
+177	binary	Meso- and metatarsus, claws: (0) absent; (1) present
+178	binary	Meso- and metatarsus with one fixed claw: (0) absent; (1) present
+179	binary	Metatarsus and mesotarsus with thick tarsomere and big ?laws: (0) absent; (1) present
+180	binary	Meso- and metatarsus, last tarsomere triangularly projected apically: (0) absent; (1) present
+181	multistate	Metatibia, number of apical spurs: (0) no visible spurs; (1) one; (2) two
+182	multistate	Mesotibia, number of apical spurs: (0) no visible spurs; (1) one; (2) two
+183	binary	Metepisternum, apex of lateral surface modified, convex and/or depressed (sometimes with unclear keel): (0) absent; (1) present
+184	binary	Metepisternum widened (lateral view) cut into elytron by notching it: (0) absent; (1) present
+185	binary	Metepisternum shape (lateral view) more or less rectangular with apical part rounded: (0) absent; (1) present
+186	binary	Metepisternum, lateral surface, apical suture: (0) absent; (1) present
+187	binary	Mesofurcal arm with: (0) only one lateral process; (1) with two processes - lateral, and rear directed backward
+188	binary	Mesofurcal arm, rear process gross, reaches metendosternite: (0) absent; (1) present
+189	binary	Meso-metasternal pits: (0) absent; (1) present
+190	binary	Metasternum, frontal part raised and projected forward: (0) absent; (1) present
+191	binary	Mesoscutellum, visible from above in undissected specimen: (0) absent; (1) present
+192	binary	Metascutellum, small, truncate, with bunch of hairs apically: (0) absent; (1) present
+193	binary	Abdomen general structure: (0) abdomen soft; sternites separated from each other by membrane; 1st sternite well developed laterally; (1) abdomen strongly sclerotized; sternites tightly attached to each other lacking membranous interconnection; 1st sternite small
+194	binary	Abdomen, 7th sternite largely expanded and crowding out remain sternites along midline; remain sternites visible only laterally: (0) absent; (1) present
+195	binary	Abdomen, 6th and 5th sternites almost or entirely fused; border between them almost or entirely invisible: (0) absent; (1) present
+196	binary	Abdomen, 7th sternite distinctly squeezed along midline in both male and female: (0) absent; (1) present
+197	binary	Abdomen, 7th sternite distinctly squeezed along midline only in male while more or less normally developed in female: (0) absent; (1) present
+198	binary	Abdomen, ventral surface of 2nd-4th abdominal sternites runs over its dorsal surface: (0) absent; (1) present
+199	binary	Abdomen, ventral surface of 2nd-4th abdominal sternites runs over its dorsal surface; ventral surface lacks suture between 2nd and 3rd sternites: (0) absent; (1) present
+200	binary	Abdomen, lateral pheromone glands: (0) absent; (1) present
+201	binary	Abdomen, 7th sternite grooved basally: (0) absent; (1) present
+202	binary	Abdomen, sternites 3-6 fused along midline: (0) absent; (1) present
+203	binary	Pygidium distinctly swollen: (0) absent; (1) present
+204	binary	Pygidium with grooved line(s) and/or ring: (0) absent; (1) present
+205	binary	Pygidium, medial pit: (0) absent; (1) present

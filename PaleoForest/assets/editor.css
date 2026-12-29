@@ -120,3 +120,16 @@ body.mx-wide #mx-expand{border-color:var(--usach-teal);color:var(--usach-teal-d)
 .cell-description strong{color:#155b50}
 .cell-description span:last-child{grid-column:2;color:#155b50;font-weight:600}
 @media(max-width:650px){.char-display #char-list{margin-left:0}.char-display .seg button{font-size:13px;padding:7px 9px}.cell-description{display:block}.cell-description span{display:block;margin-top:5px}}
+
+.taxon-tools{display:flex;gap:4px;align-items:center;min-width:0;max-width:100%}
+.taxon-tools button{border:none;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;line-height:1.4}
+.taxon-tools .taxon-name{min-width:0;text-align:left;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:24px}
+.taxon-tools [data-read]{color:#105748;font-weight:700;text-decoration:underline dotted #71a393;text-underline-offset:3px}
+.taxon-tools .taxon-name:hover{text-decoration:underline}
+.taxon-tools .tx-pencil{font:18px/1 system-ui;width:24px;height:24px;flex:none;border-radius:5px;color:#47695c}
+.taxon-tools .tx-pencil:hover{background:#c8e4d5;color:#14392d}
+.mxtbl tbody th.tx{padding-block:0;padding-right:4px}
+@media(max-width:700px){
+ .mxtbl tbody th.tx{min-width:119px;max-width:min(40vw,154px)}
+ .taxon-tools .tx-pencil{height:31px;width:26px}
+}

@@ -1,0 +1,54 @@
+# Choo y Escapa (2018), DOI 10.1002/ajb2.1121. MorphoBank P1192, definiciones del bloque cnames.
+# Traducción al español. El TNT original incluye los rótulos en inglés. Se conservan los límites compartidos entre algunos estados.
+# Numeración desde 1 para las columnas y desde 0 para los estados.
+1	binary	Forma de las frondes fértiles y estériles: (0) monomorfas; (1) dimorfas
+2	binary	Grado de dimorfismo: (0) holodimorfismo; (1) hemidimorfismo
+3	binary	Posición de los esporangios: (0) sobre la lámina; (1) en el margen
+4	ordered	Porcentaje de la lámina de la fronde cubierto por esporangios: (0) menos del 50 %; (1) del 50 al 90 %; (2) más del 90 %
+5	binary	Forma de los soros: (0) circular a ovalada; (1) oblonga a lineal
+6	binary	Disposición de los esporangios en cada soro: (0) una sola fila; (1) varias filas
+7	binary	Indusio: (0) ausente; (1) presente
+8	binary	Indusio peltado: (0) no; (1) sí
+9	binary	Receptáculo central prominente en el soro: (0) ausente; (1) presente
+10	ordered	Número de esporangios por soro: (0) de 3 a 8; (1) de 9 a 15; (2) más de 15
+11	binary	Maduración de los esporangios: (0) simultánea; (1) mixta
+12	ordered	Diámetro de la cápsula del esporangio: (0) hasta 200 µm; (1) de 200 a 400 µm; (2) de 400 a 600 µm; (3) de 600 a 800 µm; (4) más de 800 µm
+13	multistate	Número de hileras de células en el pedicelo del esporangio: (0) ninguna; (1) una; (2) dos; (3) tres; (4) cuatro; (5) más de cuatro
+14	binary	Relación entre la longitud del pedicelo y el diámetro de la cápsula del esporangio: (0) menor o igual que 1; (1) mayor que 1
+15	binary	Anillo del esporangio: (0) ausente; (1) presente
+16	binary	Disposición de las células del anillo: (0) en una placa; (1) en un anillo
+17	binary	Orientación del anillo: (0) lateral; (1) oblicua a vertical
+18	binary	Anillo interrumpido a la altura del pedicelo: (0) no; (1) sí
+19	ordered	Tamaño de las esporas en Gleicheniales: (0) menos de 30 µm; (1) de 30 a 50 µm; (2) más de 50 µm
+20	binary	Tipo de espora: (0) trilete; (1) monolete
+21	binary	Crecimiento del rizoma: (0) erecto; (1) rastrero
+22	ordered	Sistema vascular del rizoma: (0) protostela de tipo haplostela; (1) solenostela; (2) dictiostela
+23	binary	Solenostela: (0) simple; (1) policíclica
+24	binary	Indumento del rizoma: (0) ausente; (1) presente
+25	multistate	Tipo de indumento del rizoma: (0) pelos uniseriados; (1) cerdas multiseriadas sin aplanar; (2) escamas
+26	binary	Sistema vascular del pecíolo: (0) un solo haz; (1) varios haces
+27	multistate	Forma del sistema vascular del pecíolo: (0) en C; (1) en omega; (2) circular; (3) haz central macizo
+28	binary	Arquitectura del raquis: (0) dos o más ejes de crecimiento; (1) un eje de crecimiento
+29	binary	Primera bifurcación del raquis: (0) isótoma, con ramas de igual desarrollo; (1) anisótoma, con ramas de distinto desarrollo
+30	binary	Bifurcaciones posteriores del raquis: (0) isótomas; (1) anisótomas
+31	binary	Dirección de las bifurcaciones anisótomas: (0) catádroma; (1) alterna
+32	binary	Reducción del eje bifurcado a una yema del raquis: (0) nunca; (1) en ocasiones
+33	ordered	Frondes pedadas, número de segmentos primarios por brazo del raquis: (0) de 1 a 2; (1) de 3 a 6; (2) de 7 a 12; (3) de 12 a 20; (4) de 20 a 50; (5) más de 50
+34	ordered	Frondes pedadas, grado de unión de la lámina entre segmentos primarios: (0) segmentos libres; (1) hasta un tercio; (2) entre uno y dos tercios; (3) de dos tercios a casi completa, con lóbulos poco profundos; (4) completa, puede haber dientes pero sin lóbulos
+35	ordered	Frondes pedadas con nervaduras simples, grado de unión de la lámina entre nervaduras secundarias: (0) ninguna, lámina completamente dividida; (1) de cero a un tercio, lóbulos profundos; (2) de uno a dos tercios, lóbulos intermedios; (3) de dos tercios a casi completa, lóbulos poco profundos; (4) completa, puede haber dientes pero sin lóbulos
+36	ordered	Frondes pedadas, grado de unión de la lámina entre nervaduras terciarias: (0) ninguna, lámina completamente dividida; (1) hasta un tercio; (2) entre uno y dos tercios; (3) desde dos tercios hasta la unión completa
+37	binary	Frondes pedadas, nervaduras primarias: (0) simples; (1) dicotómicas
+38	binary	Frondes pedadas con nervaduras primarias simples, forma del segmento primario: (0) lineal; (1) lanceolada u oblanceolada
+39	binary	Frondes pedadas con nervaduras primarias dicotómicas, anastomosis entre nervaduras primarias: (0) nunca; (1) presente
+40	binary	Frondes pedadas, nervaduras secundarias: (0) simples; (1) dicotómicas
+41	ordered	Frondes pedadas, diámetro máximo: (0) menos de 50 cm; (1) de 50 a 100 cm; (2) más de 1 m
+42	binary	Frondes pedadas sin segmentos primarios libres, lámina bipartida: (0) no; (1) sí
+43	binary	Frondes pedadas, división de la lámina dentro de un segmento primario entre nervaduras primarias ramificadas: (0) ausente; (1) presente
+44	ordered	Tipo de nervadura: (0) libre; (1) anastomosada; (2) anastomosada con vénulas dirigidas hacia el interior
+45	binary	Taxones con nervaduras libres, patrón de dicotomías simpodiales múltiples en las últimas nervaduras: (0) ausente; (1) presente
+46	binary	Proporción de aréolas de último orden con vénulas de terminación libre: (0) hasta el 50 %; (1) más del 50 %
+47	binary	Ramificación de las vénulas de terminación libre en las aréolas: (0) la mayoría sin ramificar; (1) la mayoría ramificadas
+48	binary	Distribución de las aréolas de último orden: (0) solo en algunas zonas; (1) red de aréolas en toda la lámina
+49	multistate	Área de las aréolas de último orden: (0) menos de 1 mm²; (1) de 1 a 3 mm²; (2) más de 3 mm²
+50	binary	Nervaduras secundarias y terciarias dispuestas en un patrón ortogonal regular: (0) sí; (1) no
+51	multistate	Tipo de estoma: (0) anomocítico; (1) paracítico; (2) ciclocítico; (3) otro

@@ -1,0 +1,1368 @@
+# Musser y Clarke (2024). Apéndice S1 de PLOS ONE. https://doi.org/10.1371/journal.pone.0278737.s008
+# CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+# Transcripción de los caracteres y estados en inglés. Se normalizaron la numeración de Word, los espacios y los separadores.
+# El apéndice reserva el código 0 para la ausencia. Se conservan los códigos publicados sin renumerarlos desde 0.
+# Se restauraron los números de estado de 522 por el orden de S1 y su antecedente 499 (https://doi.org/10.3390/d13120651).
+# La matriz NEXUS incluye ocho códigos sin definición específica en S1. Se conservan en la matriz sin atribuirles una descripción.
+# Carácter (estado) afectado: 9 (5), 167 (3), 243 (0), 383 (3), 424 (3), 441 (0), 621 (0), 678 (0).
+# En 691, S1 indica «Processus calcaris» y el NEXUS indica «Metatarsal II, plantar aspect, metatarsi I». Se identifica la diferencia en la línea.
+# En 714 (2), S1 indica «omnivorous» y el NEXUS dice «omnivorous and/or carnivorous». Se mantienen ambas etiquetas con sus fuentes.
+# TYPESET del NEXUS marca 712, 714 y 716 como ordenados. PAUP excluyó 712, 713, 715 y 717 de la búsqueda de parsimonia.
+# Al final se conservan las notas de comparabilidad y las referencias de S1. Los números entre corchetes remiten a la bibliografía del artículo.
+1	multistate	Premaxilla, dorsal aspect of rostral apex, distinct pair of foramina: (0) absent; (1) present; (2) present, with associated rostral sulcus
+2	multistate	Premaxilla, rostral apex, curvature: (1) slightly curved inferiorly; (2) markedly curved inferiorly, hooked; (3) lacking inferior curvature so that bill appears to be flat or recurved superiorly
+3	multistate	Rostrum, ventral aspect, caudal mediolateral width equal to or broader than width across the paroccipital processes: (1) no; (2) yes, subequal or rostrum is wider through anterior portion; (3) yes, subequal or rostrum is wider at base but is slender toward anterior portion
+4	multistate	Rostrum, if as wide or wider than width across paroccipital processes, width of anterior portion of rostrum: (1) tapered; (2) subequal; (3) further expanded laterally
+5	binary	Rostrum, if as wide or wider than width across paroccipital processes, dorsal thickening of dorsomedial margin of rostral apex: (0) absent; (1) present
+6	binary	Rostrum, so extensively fused that nares are small, slit-like and appear non-perforate: (1) no; (2) yes
+7	multistate	Maxilla, anterocaudal length along ventral rostrum compared to that of premaxilla: (1) maxilla makes up approximately ¾ of premaxilla; (2) ½ of premaxilla; (3) 1/3 or less of rostrum
+8	binary	Premaxilla, processus frontalis, caudal terminus and associated suture between premaxilla and nasals: (1) triangular; (2) rounded
+9	multistate	Rostrum, curvature along ventral margin, not including anterior terminus of premaxilla: (1) lacking inferior curvature so that bill appears to be flat or recurved superiorly; (2) curved inferiorly; (3) curved extremely inferiorly, distal half of rostrum essentially perpendicular to proximal half; (4) distal half of rostrum recurved dorsally
+10	multistate	Rostrum, ventral aspect, tomial crest, caudomedial extent and ventral enclosure of rostrum and consequent shape of ventromedial fenestra: (1) almost completely fused along midline to border of antorbital angle so that rostrum essentially closed by tomial crest ventrally, slit-like fenestra along midline may be visible in ventral aspect; (2) fused along about 1/2 of midline or less near rostral apex so that pair of cylindrical cavities at apex visible but separated toward antorbital fenestra, creating "leaf-shaped" fenestra that is wider near antorbital fenestra; (3) ventral enclosure of rostrum lost completely; (4) like state 2 but over 1/2 of rostral portion is enclosed, pair of concavities concealed by tomial crest; (5) completely closed ventrally by inflated bone
+11	multistate	Rostrum, tomial crest, lateral margins, ventral extension: (1) essentially none, tomial crest at same level of ventral face of rostrum; (2) marked caudal to apex; (3) marked at rostral apex
+12	multistate	Lamellae for filter feeding: (0) absent; (1) present, vestigial; (2) present, well developed
+13	multistate	Nares, length as compared to total length of rostrum: (1) less than 1/2 of rostrum; (2) 1/2 of rostrum; (3) over 1/2 length of rostrum
+14	binary	Rostrum, lateral aspect, tomial margin ventral to nares, dorsovental width at midpoint of nares compared to dorsoventral width of dorsal narial bar: (1) narrow, subequal; (2) wide, at least three times the width of the dorsal narial bar
+15	binary	Rostrum, lateral aspect, nasal bar, anterocaudal width at dorsoventral midpoint of caudal portion of nares: (1) narrow, mediolateral width subequal to dorsoventral width of dorsonarial bar; (2) wide, at least twice width
+16	multistate	Premaxilla, length facies apertura nasalis compared to width craniofacial hinge, which in Palaeognathae is interpreted as the rostral side of lacrimal: (1) long, greater than width of craniofacial hinge; (2) intermediate, subequal; (3) short, much less than width craniofacial hinge
+17	binary	Nares, nasal sulcus beginning from rostral limit of nares: (1) present, complete to terminal end of rostrum; (2) lost or truncated
+18	binary	Nares, nasal sulcus beginning from rostral limit of nares, depth and magnitude: (1) shallow or barely visible; (2) extremely deep and elongate, length over half of rostrum
+19	binary	Nares, rostral margin: (1) rounded; (2) acuminate
+20	binary	Nares, ventral margin: (1) sharply defined as a crista; (2) softened and lost evidently due to growth of maxillpalatines and maxilla at same level of margin in anterolateral aspect
+21	binary	Nares, internal bony septum ankylosed to ventral face of dorsal bar along midline: (0) absent; (1) present
+22	multistate	Nares, maxillary process, caudal margin, thickness of dorsal limit of maxillary process of nasals compared to thickness of ventral limit: (1) subequal in rostrocaudal width, narial bar often thin and rod like; (2) wider at dorsal end; (3) wider at ventral end
+23	binary	Nasals, maxillary process, ventral terminus, lack of fusion to ventral rostrum: (1) present; (2) lost, fused
+24	multistate	Nasals, maxillary processes: (1) rostrocaudally flattened; (2) mediolaterally flattened; (3) both, narial bars mediolaterally flattened rostrally and rostrocaudally flattened caudally
+25	binary	Zona flexoria craniofacialis, depth: (1) slight to moderate; (2) deep, concave and fissure-like
+26	multistate	Zona flexoria craniofacialis, mediolateral alignment of caudal margin of processus frontalis of premaxilla and caudal margin of premaxillary (and maxillary, if separated as in schizorhiny) processes of nasal bone: (1) absent, processus frontalis rostral to premaxillary processes of nasal bone; (2) present, caudal termini of processes aligned mediolaterally; (3) lost, caudal margin of processus frontalis of nasal bone extends further caudally than those of premaxillary processes of nasal bone
+27	binary	Zona flexoria craniofacialis: (1) zona absent or indistinct, no transverse sulcus, overlap of processus frontalis of premaxilla and frontals and os nasales continuous over zona; (2) well developed zona present marked by transverse sulcus, nasals and processus frontalis cross zona
+28	binary	Nasals and/or frontal, (typically) subtriangular depression just caudal to caudal limit of processus frontalis of premaxilla, status (regardless of furrowing of interorbital area): (1) present; (2) lost
+29	multistate	Nasals and/or frontal, rostrally protruding so that processus frontalis of premaxilla (and sometimes premaxillary processes of nasal bone) is obscured: (1) no; (2) yes, small, 1-2 rounded rostral bulb(s) protruding dorsal to proccessus frontalis of nasal bone; (3) yes, mediolaterally wide, rostrally protruding lamina; (4) yes, extremely dorsally inflated frontal bone protrudes dorsal to proccessus frontalis of nasal bone
+30	multistate	Rostrum, dorsal face, midline length from the apex of the premaxilla to the zona flexoria craniofacialis relative to that of the cranium: (1) rostrum is less than cranial length; (2) subequal; (3) rostrum longer than cranium
+31	binary	Antorbital angle, angle created by ankylosis of maxillary process of nasal and maxilla: (1) large, essentially 90 degrees; (2) small, approximately 45 degrees
+32	binary	Mesethmoid, osseous interorbital septum, rostral extension: (1) restricted to posterior or another just surpassing premaxillae/frontal contact in rostral extent does not surpass posterior edge of external nares in rostral extent; (2) extending rostral to posterior extent of frontal processes of premaxillae and rostral to posterior edge of external nares
+33	binary	Orbital margin, salt gland sulcus: (0) absent or non-distinct; (1) present
+34	binary	Orbital margin, salt gland sulcus (if present), depth: (1) shallow; (2) deep, typically mediolaterally expansive
+35	binary	Interorbital area, midline: (1) convex and not furrowed; (2) furrowed along midline, concave
+36	binary	Cranium (postorbital braincase), general form: (1) craniocaudally elongate; (2) craniocaudally compressed
+37	multistate	Cranium (postorbital braincase), dorsal aspect, concavity or convexity along parietal to occipital: (1) neither is present; (2) concave, furrowed; (3) convex, with a cristae present along midline
+38	binary	Frontoparietal suture, status in adults: (1) present; (2) lost
+39	binary	Maxilla, tomial crest, tomial angle, extension of caudal terminal end as distinct tubercle or short process caudal to jugomaxillary suture and lateral to, and variably free from, arc of jugum: (0) absent; (1) present
+40	binary	Maxilla, tomial crest, tomial angle, extension of caudal terminal end as distinct tubercle or short process caudal to jugomaxillary suture and lateral to, and variably free from, arc of jugum (if present), shape: (1) triangular; (2) subrectangular
+41	binary	Maxilla, tomial crest, tomial angle, extension of caudal terminal end as distinct tubercle or short process caudal to jugomaxillary suture and lateral to, and variably free from, arc of jugum (if present), length: (1) truncate; (2) elongate
+42	binary	Maxillopalatine processes, fused along midline: (1) yes; (2) no
+43	binary	Maxillopalatine processes, fused to caudal margin of nasal bar so that most of maxillopalatine process visible in antorbital fenestra: (1) no; (2) yes
+44	binary	Maxillopalatine processes, lateral portion if fused to nasal bar, in line with lateral margin of nasal bar so that maxillopalatine process appears to be a caudal extension of nasal bar: (1) no; (2) yes
+45	multistate	Maxillopalatine processes, craniocaudal elongation: (1) present, extreme; (2) lost; (3) present, moderate
+46	binary	Maxillopalatine processes, ventral margin, dorsoventral location relative to palatines: (1) ventral or subequal to palatines; (2) dorsal to palatines
+47	binary	Maxillopalatine processes, extensive ankylosis to and/or contact with palatines: (1) present; (2) lost
+48	multistate	Maxillopalatine processes, enclosure of lateral (when mediolaterally flattened) or dorsal (when dorsoventrally flattened) face so that inflated, cone-like structure is created: (1) not enclosed; (2) partially enclosed; (3) completely enclosed
+49	binary	Orbital margin, crista-like orbital margin or supraorbital crest (see Musser and Cracraft 2019): (0) absent, orbital margins not laterally extended and are mostly or completely rounded; (1) present
+50	binary	Orbital margin, large pores: (0) absent; (1) present
+51	binary	Postorbital process, length: (1) truncate; (2) extremely elongate, subequal in length to height of quadrate
+52	binary	Postorbital process, orientation of apex: (1) facing rostroventrally; (2) facing ventrally
+53	binary	Postorbital process, concavity: (1) convex; (2) concave along caudal length of process
+54	binary	Postorbital process, dorsal aspect, extends lateral to cranium: (1) no; (2) yes
+55	binary	Interorbital septum, mediolateral thickness: (1) thin, in some places translucent; (2) thick, opaque throughout
+56	binary	Lacrimofrontal suture: (1) lost or indistinguishable; (2) present
+57	multistate	Lacrimals, site of ankylosis to nasals relative to zona flexoria craniofacialis (ZFC): (1) at same level of ZFC; (2) caudal to ZFC; (3) rostral to ZFC
+58	binary	Lacrimal, ankylosed to jugal or touching jugal bar: (0) absent; (1) present
+59	binary	Lacrimal, supraorbital process, length: (1) truncate; (2) elongate
+60	binary	Lacrimal, rostral margin, retractor notch: (0) absent; (1) present
+61	binary	Lacrimal, especially supraorbital process, inflated: (1) no; (2) yes
+62	binary	Lacrimal, supraorbital process, general mediolateral width: (1) narrow; (2) wide
+63	binary	Lacrimal, supraorbital process, gap present between interorbital area and caudal terminus of supraorbital process: (1) no; (2) yes
+64	binary	Lacrimal, rostral terminus of head of lacrimal, shape of apex: (1) rounded or subrectangular; (2) acuminate
+65	binary	Lacrimal, rostral terminus of head of lacrimal, ankylosed to nasals: (1) yes; (2) no
+66	binary	Lacrimal, rostral terminus of head of lacrimal, extends rostrally with terminus medial to nasals: (1) no; (2) yes
+67	multistate	Lacrimal, additional rostral process (if present), shape: (1) rounded; (2) acuminate; (3) subrectangular
+68	binary	Lacrimal, body/orbital process, foramen: (0) absent; (1) present
+69	binary	Lacrimal, descending process: (1) wide and robust; (2) narrow
+70	binary	Lacrimal, descending process, convexity: (1) concave; (2) convex
+71	binary	Lacrimal, descending process: (1) elongate; (2) truncate
+72	binary	Lacrimal, ventral apex, shape: (1) rounded or subrectangular; (2) acuminate
+73	multistate	Ectethmoid, pneumatic foramen (exclusive of foramen orbitonasale laterale): (0) absent; (1) present, one; (2) present, 2 or more
+74	multistate	Ectethmoid, size: (0) absent; (1) well developed; (2) poorly developed
+75	binary	Ectethmoid, ankylosed to lacrimal: (1) present; (2) lost
+76	multistate	Ectehmoid, foramen orbitonasalis medialis: (1) v-shaped; (2) small, circular; (3) elongate, ovoid; (4) lost
+77	binary	Olfactory sulcus, status and depth: (1) shallow; (2) deep
+78	binary	Fonticulus interorbitalis, status: (1) present; (2) lost, only optic foramen present
+79	binary	Fonticulus orbitocranialis, caudal extent: (1) limited or essentially absent; (2) extensive, continues along coronal plane of squamosal region
+80	binary	Jugal, slight medial bowing (concavity): (0) absent; (1) present
+81	binary	Jugal, maxillojugal articulation, triangular projection on dorsal margin that points dorsally: (0) absent; (1) present
+82	binary	Jugal, maxillojugal articulation, rostrocaudal location: (1) within rostral 1/3 of jugal; (2) just rostral to rostrocaudal midpoint of jugal
+83	binary	Jugal, maxillary portion, ovoid projection along rostral portion of ventral margin that may contact maxilla: (0) absent; (1) present
+84	binary	Vomer contacts premaxilla: (0) absent; (1) present
+85	binary	Vomers, mediolaterally wide: (1) yes; (2) no
+86	binary	Vomers, forming a midline, narrow, and dorsoventrally high lamella: (1) yes; (2) no
+87	binary	Vomers, caudal ends not fused, more or less deeply cleft: (1) no; (2) yes
+88	binary	Extensive articulation between the vomer and pterygoid: (1) no; (2) yes
+89	binary	Palatines, contact with premaxilla or maxilla: (1) palatines have contact with maxillae only; (2) palatines have contact with premaxillae
+90	binary	Palatines, long and thin, especially anteriorly, poorly developed posteriorly, and widely separated anteriorly: (0) absent; (1) present
+91	binary	Palatines, contact each other along midline along ventromedial margin: (1) yes; (2) no
+92	multistate	Palatines, ventral height of medial and lateral crests relative to each other: (1) height of lateral crest greater than that of medial crest; (2) heights subequal or crests barely visible; (3) height of medial crest is greater than that of lateral crest
+93	binary	Palatines, inflated: (1) no; (2) yes
+94	binary	Palatines, lateral portion: (1) well developed; (2) rudimentary or vestigial
+95	binary	Palatines, ventrally raised oblique crest that extends from lateral to medial margins of ventral face: (0) absent; (1) present
+96	binary	Palatines, caudomedial angle, pneumatic foramen: (0) absent; (1) present
+97	binary	Palatines, choanalis, ventral lamella, medial separation of bilateral lamellae: (1) moderate; (2) great
+98	multistate	Palatines, choanalis, ventral lamella, rostrocaudal position of caudomedial angle relative to that of caudolateral angle: (1) coincident; (2) rostral; (3) caudal
+99	binary	Palatines, caudolateral angle: (0) absent; (1) present
+100	multistate	Palatines, caudolateral angle, position relative to area of ankylosis with pterygoids: (1) rostral; (2) subequal; (3) caudal
+101	binary	Palatines, caudolateral angle, shape: (1) rounded; (2) acuminate
+102	binary	Palatines, pterygoid process, pneumatic foramen: (1) present; (2) lost
+103	multistate	Pterygopalatine juncture, form: (1) syndesmosis and pterygo-palatina propria, extensive rostrocaudally, caudal terminus approaching processus quadraticus pterygoidei; (2) articulatio mesipterygo-palatina, with rudimentary gomphosis intrapterygoidea; (3) articulatio pterygo- palatina simplex; (4) articulatio mesipterygo-palatina, with complete gomphosis intrapterygoidea
+104	binary	Palatines and pterygoids: (1) sutured; (2) segmented (articulated)
+105	multistate	Pterygoid, facies articularis palatina, dorsoventral site of pterygopalatine juncture relative to parasphenoid rostrum (regardless of articulation via basipterygoid processes): (1) slightly ventral, articulatio pterygo-rostroparasphenoidalis absent; (2) on rostrum, articulatio pterygo- rostroparasphenoidalis present; (3) markedly ventral, articulation of pterygo- rostroparasphenoidalis absent
+106	binary	Pterygoid, rostral end markedly widened: (0) absent; (1) present
+107	binary	Pterygoid, regardless of rostral widening, extreme cranial elongtaion of lateral process at pterygo-palatine articulation: (1) no; (2) yes
+108	binary	Pterygoid, regardless of rostral widening, extreme cranial elongtaion of medial process at pterygo-palatine articulation: (1) no; (2) yes
+109	binary	Pterygoid, dorsomedial margin, craniocaudally elongate crista that is well projected dorsally and/or medially, may or may not have a facet for articulation with basipterygoid processes: (0) absent; (1) present
+110	binary	Pterygoid, dorsomedial margin, craniocaudally elongate crista that projects dorsally and/or medially (if present), rostrocaudal length: (1) truncate, typically the length of roughly 1/4-1/2 of corpus; (2) elongate, makes up entire length of pterygoid
+111	binary	Pterygoid, dorsolateral margin, concavity: (1) lost or slight; (2) deep
+112	binary	Pterygoid, ventromedial concavity: (1) lost or slight; (2) deep
+113	binary	Pterygoid, area medial to area of articulation with quadrate, additional craniocaudally elongate crista projecting dorsally, present along dorsal margin: (0) absent; (1) present
+114	binary	Pterygoid, basipterygoid processes, continuous with medial crista or lamina: (1) no, projects well medially beyond crista; (2) yes
+115	binary	Basisphenoid, basipterygoid processes, rostrocaudal location: (1) well rostral to hypoglossal canals (typically well rostral to basioccipital); (2) just rostral to hypoglossal canals (typically within margin of basioccipital)
+116	binary	Basisphenoid, basipterygoid processes, orientation: (1) project ventrally; (2) project laterally
+117	binary	Basisphenoid, basipterygoid processes, mediolateral proximity of pair: (1) widely separated; (2) coincident, sometimes in contact long midline
+118	binary	Basisphenoid, basipterygoid processes, mediolateral length: (1) elongate; (2) truncate
+119	binary	Basisphenoid, basipterygoid processes, craniocaudal length of facet: (1) craniocaudally truncate; (2) craniocaudally elongate
+120	binary	Basiparasphenoid plate is inflated, rounded and broad: (0) absent; (1) present
+121	binary	Alaparasphenoidalis is inflated by the rostral tympanic diverticulum: (0) absent; (1) present
+122	multistate	Cranium, ventral view, location of external aperture of carotid canal: (1) posterior to paroccipital notch; (2) in paroccipital notch, including if within fossa parabasalis; (3) anterior to paroccipital notch
+123	multistate	Quadratopterygoid juncture: (0) articulatio complex, involving both broad contact on facies medialis of processus orbitalis supplementary to condylus pterygoideus quadraticum; (1) articulatio duplex, moderate dorsal extension on medial face of orbital process combined with condylus pterygoideus; (2) articulatio simplex, retaining vestigial contact on basis of processus orbitalis in addition to primary articulatio with condylus pterygoideus; (3) articulatio simplex, virtually limited to condylus pterygoideus
+124	binary	Temporal fossa and/or sometimes segmented fossa caudal to crista m. depressor mandibulae, extent: (1) mostly only visible from lateral view, terminal end located ventrocranially to nuchal crest; (2) edges of temporal fossae almost meet or do meet above nuchal crest
+125	binary	Temporal fossa, depth: (1) shallow; (2) deep
+126	binary	Temporal fossa, crest: (1) shallow, at same level of top of skull; (2) consists of a distinctive crest that is raised prominently
+127	binary	Crista m. depressor mandibulae or nearby crista, continued dorsally so that it divides temporal fossa: (1) no; (2) yes
+128	binary	Zygomatic process, status: (1) present; (2) lost
+129	binary	Zygomatic process, if present, dorsoventral location relative to head of quadrate: (1) immediately dorsal to head of quadrate; (2) well dorsal to head of quadrate
+130	binary	Zygomatic process, length: (1) truncate; (2) elongate, reaches level of base of orbital process of quadrate
+131	binary	Zygomatic process, ankylosed to postorbital process: (1) no; (2) yes
+132	binary	Zygomatic process, articular notch for lateral head of quadrate: (1) notch facing cranially; (2) notch angled ventrally
+133	binary	Zygomatic process, ossifications (aponeurosis): (0) absent; (1) present
+134	binary	Processus suprameaticus: (0) absent as distinct processus, in most or all cases the homologous bone evidently continuous as rostral margin of meatus acusticus externus; (1) present as variably prominent postorbital process
+135	binary	Processus suprameaticus (if present), shape: (1) subrectangular; (2) acuminate
+136	binary	Occipital, foramen dorsomediana, cf. foramen (ostium): (0) absent, foramina bilaterally symmetrical within occipital region; (1) present, distinctly dorsal, often proximate to transverse nuchal crest
+137	binary	Occipital, transverse nuchal crest, dorsal portion: (1) shallow or barely visible; (2) distinct and prominent, raised dorsally
+138	binary	Occipital, fonticuli occipitalis: (0) absent; (1) present, large, ovoid and perforate
+139	binary	Occipital, foramen v. occipitalis externae: (1) present or very distinctly visible; (2) absent or smoothed to the point of being hardly or not visible
+140	binary	Occipital, supraoccipital eminence: (1) right and left portions of occipital complex indistinguishable or have very faint, smoothed division; (2) occipital complex distinctly separated by median nuchal crest, appearance of a line or extremely bulbous process dividing the complex
+141	binary	Occipital, foramen n. abducentis: (1) round; (2) craniocaudally elongate
+142	multistate	Occipital, occipital condyle, form: (1) essentially circular; (2) distinctly bilobate or reniform, lobes partitioned by medial condylar notch, lateromedially elongate; (3) essentially round but flattened along ventral margin of foramen magnum
+143	binary	Occipital, occipital condyle, rostrocaudal position relative to exoccipital, processus paroccipitalis: (1) rostral; (2) approximately equal or caudal
+144	multistate	Occipital, subcondylar fossa: (1) deep; (2) shallow; (3) lost
+145	binary	Occipital, hypoglossal nerve foramen: (1) circular; (2) elongate
+146	binary	Occipital, dorsal apex of nuchal crest, dorsoventral position: (1) subequal or ventral to dorsal base of postorbital process; (2) dorsal to postorbital process
+147	binary	Occipital, basioccipital and basiparasphenoid: (1) medially compressed; (2) laterally splayed
+148	binary	Occipital, fossa parabasalis: (0) absent; (1) present
+149	binary	Cranium, proc. paroccipitalis, strongly protruding caudally or caudoventrally, caudally convex: (1) no; (2) yes
+150	binary	Occipital, basioccipital, crista basilaris transversa: (0) absent or barely visible; (1) present
+151	binary	Occipital, basioccipital, crista basilaris transversa or homologous site, deeply cleft: (1) no; (2) yes
+152	binary	Occipital, basiparasphenoid, pneumatic foramen in center: (0) absent; (1) present
+153	binary	Occipital, basioccipital/basiparasphenoid, concave: (1) no, convex; (2) yes
+154	binary	Occipital, basioccipital (parasphenoid), ventrally prominent crista running craniocaudally along midline (regardless of concavity): (0) absent; (1) present
+155	binary	Parasphenoid, medial process, alignment: (1) lateral; (2) ventral
+156	binary	Parasphenoid, lateral process, alignment: (1) lateral; (2) ventral
+157	binary	Eustacian tubes, direction of opening: (1) open laterally; (2) open at midline
+158	binary	Basiparasphenoid, eustacian tubes fossa: (1) deep; (2) shallow
+159	binary	Basisphenoid, pair of foramina on either side of eustacian tubes fossa, mediolateral position: (1) on either side of fossa, contacting or near contacting fossa; (2) caudal to and further lateral form eustacian tubes fossa
+160	binary	Basisphenoid, pair of foramina on either side of eustacian tubes fossa, shape: (1) small, circular; (2) craniocaudally elongate, ovoid
+161	binary	Basisphenoid, crista on either side of eustacian tubes fossa, ventral prominence: (1) shallow; (2) prominent
+162	binary	Skull with highly pneumatic bone posterior to the articulation with the quadrate: (0) absent; (1) present
+163	multistate	Quadrate, otic process, lateral face: (1) convex or flat; (2) slightly concave; (3) deeply concave
+164	binary	Quadrate, otic process, medial head, markedly extended caudally compared to lateral head: (1) no, positions subequal; (2) yes
+165	binary	Quadrate, medial condyle: (1) globose; (2) linear
+166	multistate	Quadrate, lateral capitulum, rostrocaudal position relative to quadratojugal articulation: (1) quadratojugal articulation rostral; (2) subequal; (3) caudal to lateral head
+167	binary	Quadrate, tuberculum subcapitulare (if present), prominence: (1) prominent, tuberculate; (2) diminuitive, barely raised scar
+168	binary	Quadrate, tuberculum subcapitulare (if present), pars profunda: (1) separated from squamosal capitulum; (2) contiguous with squamosal capitulum
+169	binary	Quadrate, tuberculum subcapitulare (if present), orientation of projection: (1) rostral; (2) lateral
+170	binary	Quadrate, otic process, crista lateralis, prominence: (1) absent or extremely shallow; (2) present, prominent crista
+171	multistate	Quadrate, otic process, crista tympanica, prominence: (1) absent or indiscernible; (2) present, shallow; (3) present, extremely prominent crista
+172	binary	Quadrate, otic process, crista tympanica, ventral apex, dorsoventral location: (1) within dorsal half of quadrate or at midpoint; (2) within ventral half of quadrate
+173	binary	Quadrate, development of intercotylar incisure between prootic and squamosal cotylae: (0) absent; (1) present
+174	binary	Quadrate, otic process, cotylae, degree of separation: (1) cotylae confluent; (2) cotylae completely separated
+175	multistate	Quadrate, otic process, cotyla, relative size: (1) medial head significantly smaller than lateral hed, almost absent; (2) subequal; (3) medial head larger
+176	binary	Quadrate, otic process, caudal face dorsal to crista tympanica (or homologous site), deeply concave: (1) no; (2) yes
+177	binary	Quadrate, cluster of pneumatic foramina on posterior surface of the tip of dorsal process: (0) absent; (1) present
+178	binary	Quadrate, otic process, capitulum, medial face, pneumatic foramen (if present), location with respect to crista medialis and crista tympanica: (1) rostral to crista medialis and crista tympanicum; (2) rostral to crista tympanicum but caudal to crista medialis or homologous site
+179	binary	Quadrate, otic process, capitulum, medial face, pneumatic foramen, dorsoventral location: (1) present within dorsal 2/3; (2) present within ventral third
+180	binary	Quadrate, otic process, capitulum, medial face, additional large pneumatic foramen: (1) no; (2) yes
+181	binary	Quadrate, otic process, capitulum, caudal face, pneumatic foramen, status: (1) present; (2) lost
+182	binary	Quadrate, orbital process, medial face, depressio protractoris, form: (1) flattened or only slightly concave; (2) deeply concave
+183	binary	Quadrate, orbital process, lateral concavity: (1) convex; (2) concave
+184	binary	Quadrate, orbital process, medially bowed: (1) yes; (2) no
+185	binary	Quadrate, orbital process, crista orbitocaudilaris, prominence: (1) shallow; (2) prominent
+186	binary	Quadrate, orbital process, crista orbitalis, prominence: (1) shallow; (2) prominent
+187	binary	Quadrate, orbital process, shape of terminus: (1) terminus subequal or wider than orbital process; (2) exceptionally tapered toward terminus
+188	binary	Quadrate, orbital process, further medial bowing of tip even if rest of process is medially bowed: (1) no; (2) yes
+189	binary	Quadrate, orbital process, rostral tip, shape: (1) subrectangular or rounded; (2) acuminate
+190	binary	Quadrate, medial condyle, orientation: (1) aligned cranio-caudally; (2) aligned medio-laterally
+191	binary	Quadrate, mandibular process, facies articulais pterygoidea (ventral face in those taxa having two): (1) facies articularis, with slight anteromedial eminentia on basis; (2) condylar, tubercular, or jugosublinear
+192	binary	Quadrate, orbital process, pterygoid articulation: (1) pterygoid articulation does not reach anteriormost tip; (2) pterygoid articulation with no extent up orbital process, restricted to quadrate corpus
+193	multistate	Quadrate, mandibular articulation: (0) bicondylar articulation with mandible; (1) tricondylar articulation, with additional caudal condyle; (2) functionally bicondylar articulation, with additional third articulation developed as a shelf caudal and dorsal to lateral condyle
+194	multistate	Quadrate, lateral condyle, location relative to articulation with quadratojugal: (1) caudal; (2) rostral; (3) subequal
+195	binary	Quadrate, lateral condyle, oriented lateromedially: (0) absent; (1) present
+196	binary	Quadrate, facies articularis quadratojugalis: (1) fovea and cotyla; (2) incisura—concave, troughlike, raised margin lacking entirely or at least in two, geometrically opposing points
+197	binary	Quadrate, lateral margin of processus lateralis dorsal to cotyla quadratojugalis, prominent tubercle present that projects rostrolaterally past cotyla quadratojugalis: (0) absent; (1) present
+198	binary	Quadrate, facies articularis quadratojugalis, cotyla quadratojugalis, exceptional dorsoventral thickening of the rostroventral margin of cotyla: (0) absent; (1) present
+199	binary	Quadrate, caudal aspect, prominentia submeatica, status: (0) absent; (1) present
+200	binary	Quadrate, caudal aspect, processus submeaticus that diverges from complete contact with quadratojugal articulation, status: (0) absent; (1) present
+201	binary	Articular surface, having single centrally located ridge oriented anteroposteriorly: (0) absent; (1) present
+202	binary	Articular surface, having full articulation for caudal condyle: (1) present; (2) lost
+203	binary	Articular surface, posteromedial and lateral walls: (0) absent; (1) present
+204	binary	Symphysis, lamina ventral to foramina neurovascularis, craniocaudal alignment with dorsal lamina of symphysis: (1) subequal, dorsal and ventral lamina craniocaudally aligned; (2) ventral lamina extends caudal to dorsal lamina
+205	multistate	Symphysis, length as proportion of total length of mandible (not including retroarticular process if present): (1) short, less than 1/5; (2) intermediate, between 1/5 and 1/3; (3) long, between 1/3 and 1/2
+206	binary	Symphysis, symphyseal foramen/foramina: (1) single; (2) paired
+207	binary	Symphysis, two strong grooves on ventral surface: (0) absent; (1) present
+208	binary	Symphysis, dorsal surface essentially flat: (1) no; (2) yes
+209	binary	Ramus, deep groove in ventral surface of the anterior portion: (0) absent; (1) present
+210	binary	Symphysis, orientation: (1) straight or dorsally oriented; (2) apex ventrally recurved
+211	binary	Prominent coronoid process: (0) lost or obsolete; (1) present
+212	binary	Ramus, portion rostral to coronoid process, curvature: (1) present, variably but distinctly decurved; (2) obsolete, i.e. virtually straight
+213	binary	Ramus, dorsal ramus rostral to coronoid process, mediolateral thickening and dorsoventral flattening: (1) no; (2) yes
+214	binary	Coronoid process, caudal apex, shape: (1) rounded; (2) subrectangular
+215	binary	Coronoid process, lateral aspect, concave: (1) no; (2) yes
+216	binary	Coronoid process or homologous site, lateral aspect, prominent crista that runs rostroventally from fenestra rostralis mandibulae: (1) absent or shallow; (2) present, prominent
+217	binary	Coronoid process, caudal apex, ramus between coronoid process and articular surface for quadrate: (1) well ventral to caudal apex; (2) at same dorsal height as caudal apex
+218	binary	Coronoid process, caudal apex, dorsoventral location relative to articular surface for quadrate: (1) immediately dorsal to or subequal to articular surface of quadrate; (2) well dorsal
+219	binary	Coronoid process, rostral apex, height compared to rostral ramus: (1) well dorsal to ramus; (2) at same dorsal height as rostral ramus
+220	binary	Coronoid process, dorsal height relative to height of dentary/splenial below: (1) subequal or shorter; (2) roughly 2x that of dentary/splenial
+221	multistate	Splenial, anterior extent: (1) splenial stops well posterior to mandibular symphysis; (2) extending to mandibular symphysis, though noncontacting; (3) extending to proximal tip of mandible, contacting on midline
+222	multistate	Coronoid process, rostral and caudal apices, relative heights: (1) subequal; (2) caudal apex higher; (3) rostral apex higher
+223	binary	Ramus, portion caudal to coronoid process or homologous site, medial curvature of dorsal margin: (1) present; (2) lost
+224	binary	Ramus, portion caudal to coronoid process or homlogous site, medial aspect, depth caudal to fenestra rostralis mandibulae: (1) shallowly concave; (2) extremely deep and concave
+225	binary	Articular, ventral border caudal to fenestra caudalis mandibulae, medial aspect concavity: (1) convex; (2) concave
+226	binary	Tuberculum m. adductor mandibulae externus, pars articularis, caput externus (see tuberc. m. AME in Livezey and Zusi [88]), laterally extensive: (0) absent; (1) present
+227	binary	Ventral angle: (0) absent or indistinct; (1) present, marked
+228	binary	Fenestra caudalis mandibulae, medial aspect, large circular foramen penetrating caudally: (0) absent; (1) present
+229	binary	Surangular, dorsoventrally thick: (1) no; (2) yes
+230	binary	Surangular and dentary, dorsoventrally thicker than articular area/angular: (1) no; (2) yes
+231	binary	Angulus mandibulae, dorsally prominent: (1) no; (2) yes
+232	binary	Articular, notch between articular area and medial articular process (recessus conicalis of Tambussi et al. [28]): (0) absent; (1) present
+233	binary	Medial articular process, length: (1) elongate; (2) truncate
+234	binary	Medial articular process, foramen on dorsal face: (0) absent; (1) present
+235	binary	Medial articular process, rostrally flattened cotyle located at terminus: (1) yes; (2) no
+236	binary	Medial articular process, concave along medial margin: (1) no; (2) yes
+237	binary	Medial articular process, concave along lateral margin: (1) no; (2) yes
+238	binary	Medial articular process, dorsal prominence (distinctly exceeding fossa articularis quadratica): (1) no; (2) yes
+239	binary	Medial articular process, orientation: (1) medial; (2) caudal
+240	binary	Condylar area, lateral condyle, mediolaterally compressed: (1) no; (2) yes
+241	binary	Retroarticular process (if present), dorsoventral thickening: (1) absent, processes thin and elongate; (2) present, processes dorsoventrally thick and mediolaterally flattened
+242	multistate	Retroarticular process (if present), ventral protrusion of rostral portion of ventral margin of process relative to ventral margin of articular area: (1) significantly ventral; (2) slightly ventral; (3) in line or rostral
+243	binary	Dentary, caudal development: (1) strongly forked; (2) weakly forked posteriorly into dorsal and ventral rami
+244	binary	Pseudotooth bony projections: (0) absent; (1) present
+245	binary	Area of articulation with quadrate, lateral cotyle, orientation of rostral margin compared to that of caudal margin: (1) oriented laterally; (2) oriented medially
+246	binary	Area of articulation with quadrate, cotylae fossae articularis, tuberculum intercotylare: (1) variably tuberculate with intervening depressions; (2) single, centrally positioned, rostrocaudally oriented jugum
+247	binary	Area of articulation with quadrate, processus lateralis mandibulae, size: (1) small, diminutive; (2) prominent
+248	binary	Proc. lat. mand., process continues rostrally past articular surface: (1) no; (2) yes
+249	binary	If only 2 condylar articulations present and/or single ridge present, lateral articulation, size: (1) rounded, robust; (2) craniocaudally compressed to a sliver
+250	binary	Condylar area, dorsally projecting hook-like accessory projection caudolateral to cotyla caudalis: (0) absent; (1) present
+251	binary	Condylar area, dorsally projecting hook-like accessory projection present caudolateral to cotyla caudalis, if present, form: (1) present, dorsoventrally elongate and hook-like; (2) present but truncate and rounded, sometimes present as a pedestal-like projection with a flattened dorsal surface
+252	binary	True retroarticular process: (0) absent; (1) present
+253	binary	True retroarticular process, if present, medial margin and impr. m. mand., recessus conicalis present: (1) no; (2) yes
+254	binary	True retroarticular process, if present, rostrocaudal length: (1) truncate; (2) elongate
+255	binary	True retroarticular process, if present, rostroventral margin ventral to ventral margin of articular: (1) no; (2) yes
+256	binary	True retroarticular process, if present, exceptionally tapered throughout: (1) no; (2) yes
+257	binary	True retroarticular process, if present, recurvature: (1) abrupt, terminus just dorsally at almost a right angle; (2) homogenously recurved
+258	multistate	Area of fossa caudalis/impressio m. depressor mandibulae, ventral apex, rostrocaudal position: (1) apex subequal in rostrocaudal position to caudal margin of area of articulation with quadrate; (2) rostral, apex rostral to caudal margin of area of articulation with quadrate; (3) caudal, apex extended caudally so that caudal fossa visible in dorsal aspect
+259	multistate	Fossa caudalis, status and depth: (0) absent; (1) present, shallow; (2) present, deep
+260	multistate	Number of presacral vertebrae: (1) 20-22; (2) 18-19; (3) 23 or more
+261	binary	Atlas, processus ventralis corporis, location of caudal apex: (1) caudal; (2) ventrocaudal
+262	binary	Atlas, fossa condyloidea, shape: (1) a complete, circular facet; (2) lateromedially elongate with a subrectangular facet, does not form circle
+263	binary	Atlas, foramina transversaria: (0) absent; (1) present
+264	binary	Axis, spinous process, terminus caudal to corpus: (1) no; (2) yes
+265	multistate	Axis, ventral process: (0) essentially absent; (1) present, represented by variably thick, rounded or subangular crista; (2) present, represented by a ventrally elongated, caudally deflected, rounded spina; (3) present, represented by a ventrally elongated, bilaterally compressed, craniocaudally restricted lamina
+266	binary	Axis, foramen transversarium: (0) absent; (1) present
+267	binary	Axis, lateral lamina of arcus, pneumatic foramen: (0) absent; (1) present
+268	binary	Cervical vertebrae, marked heterogeneity of form involving relative elongation of intermediate elements (regardless of length): (1) present; (2) lost
+269	binary	Cervical vertebrae, corpus, extremely craniocaudally elongate and mediolaterally compressed: (1) no; (2) yes
+270	binary	Cervical vertebrae, section I, arcus interzygopophysialis lateralis: (0) absent on all elements; (1) present
+271	binary	Cervical vertebrae, section I, arcus vertebrae, spinous processes, craniocaudal location of apices: (1) close to cranial margin or midpoint of vertebrae; (2) reaching caudal margin of vertebrae
+272	binary	Cervical vertebrae, section II, arcus vertebrae, spinous processes, craniocaudal locations of apices: (1) close to cranial margin of vertebrae; (2) at midpoint of vertebrae
+273	binary	Cervical vertebrae, section II, zygapophysis caudalis, dorsal portion (torus dorsalis): (1) convex; (2) concave
+274	binary	Cervical vertebrae, section II, zygapophysis caudalis: (1) craniocaudally elongate; (2) craniocaudally truncate
+275	multistate	Cervical vertebrae, section II, ansa costotransversaria: (1) as craniocaudally elongate as at approximately half of vertebra; (2) craniocaudally short so that ansa is as elongate as 1/3 of vertebra or less; (3) like state 1 but toward cranial elements can be essentially as craniocaudally elongate as entire corpus
+276	binary	Cervical vertebrae, section II, costal processes (if present), ansa costotransversaria, foramen: (0) absent; (1) present
+277	multistate	Number of thoracic vertebrae: (1) 6 or less; (2) 8-13; (3) 14 or more
+278	binary	Thoracic vertebrae, spinous process with pneumatic fossa between corpus and spinous process: (0) absent; (1) present
+279	binary	Thoracic vertebrae, corpus, lateral face, pneumatic foramen: (0) absent; (1) present
+280	binary	Thoracic vertebrae, corpus, bilateral compression manifested by virtually laminar structure of corpus between facies articulares craniali et caudalis: (1) no, corpus cylindrical; (2) present
+281	binary	Thoracic vertebrae, dorsal margins of spinous processes, overlapping craniocaudally (excluding those within notarium, if present): (1) no; (2) yes
+282	binary	Thoracic vertebrae, dorsal surface and spinous processes, extensive aponeurosis ossificans: (1) no; (2) yes
+283	binary	Thoracic vertebrae, dorsal lamina of arcus, recessus dorsocranialis pneumatici: (0) absent; (1) present
+284	binary	Thoracic vertebrae, dorsal lamina of arcus, fovea interzygopophysialis, pneumatic foramina: (0) absent; (1) present
+285	binary	Thoracic vertebrae, transverse processes, craniocaudal gradual but distinct lateral elongation of processes in seratium among presynsacral elements: (0) absent, transverse processes essentially of uniform width throughout the presynsacral elements or moderately reversed grade; (1) present, transverse processes distinctly increasing in width throughout the presynsacral elements
+286	binary	Thoracic and sacral vertebrae, caudalmost elements (cranial to synsacral vertebrae), facies articularis caudalis (of penultimate element) and facies articularis cranialis (of ultimate element), type: (1) series completely heterocoelous; (2) at least part of series with subround, central articular surfaces (e.g., amphicoelous/opisthocoelous) that lack the dorsoventral compression and saddle- shaped articular surface seen in heterocoelous vertebrae
+287	binary	Thoracic vertebrae, notarium: (1) present; (2) lost
+288	binary	Thoracic vertebrae, ventral processes, widely bifurcated (lateral termini extending laterally beyond costal facets): (1) no; (2) yes
+289	binary	Caudalmost presacral vertebrae with deep lateral excavations: (1) no; (2) yes
+290	binary	Caudalmost praesacral vertebrae deep lateral excavations, if present, form: (1) deep depressions that are not medially deeper than corpus of vertebrae; (2) truly pleurocoelous, with clearly defined hole-like appearance
+291	binary	Synsacrum (maximally including thoracic vertebrae): (1) 14-19; (2) 13-13
+292	binary	Synsacrum, cranialmost vertebrae caudales synsacri, lateral faces of vertebrae, penetration and visibility through foramen ilioischiadicum (lateral perspective): (0) absent; (1) present
+293	binary	Synsacrum, mediolateral compression of the corpi of the synsacro-thoracic and synsacro- lumbar vertebrae: (1) not very mediolaterally compressed; (2) two or more vertebrae conspicuously mediolaterally compressed
+294	multistate	Free caudal vertebrae, number (including pygostyle): (1) 5-6; (2) 7-8; (3) 9-13
+295	binary	Pygostyle, fused to last free caudal via spinous process of caudal vertebra(e): (1) no; (2) yes
+296	binary	Pygostyle, fused to last free caudal(s) via ventral processes: (1) no; (2) yes
+297	binary	Pygostyle, foramen in lateral lamina: (0) absent; (1) present
+298	binary	Free caudal vertebrae, spinous processes, mediolaterally wide bifurcation throughout series, status: (1) present; (2) lost
+299	binary	Free caudal vertebrae, ventral processes, status: (1) present; (2) lost
+300	binary	Free caudal vertebrae, ventral processes (if present), general orientation of apex: (1) cranioventral; (2) cranial
+301	binary	Free caudal vertebrae, spinous process, form: (1) rounded; (2) subrectangular
+302	binary	Free caudal vertebrae, transverse processes: (1) truncate; (2) elongate
+303	multistate	Pygostyle, apex, shape: (1) subrectangular, tapered; (2) rounded; (3) hamate; (4) spatulate
+304	multistate	Pygostyle, apex, dorsoventral departure from major axis of pygostyle: (0) absent; (1) dorsal; (2) ventral
+305	binary	Pygostyle, craniocaudal length: (1) elongate; (2) truncate
+306	binary	Spina externa rostri: (0) absent or obsolete; (1) present
+307	binary	Spina externa rostri, length: (1) truncate, shorter than craniolateral processes; (2) elongate, longer than craniolateral processes
+308	binary	Spina externa rostri, shape: (1) fan-shaped; (2) spine-like
+309	binary	Spina interna rostri: (1) present; (2) lost
+310	binary	Spina interna rostri (if present), pneumatic foramen: (0) absent; (1) present
+311	binary	Spina externa rostri (if present), pneumatic foramen: (0) absent; (1) present
+312	binary	Spina externa rostri (if present), lateral faces deeply concave: (1) no; (2) yes
+313	binary	Depressiones (sulcus) articulares coracoidei, ventral lip: (1) reaches ventrally; (2) reaches dorsally
+314	binary	Depressiones (sulcus) articulares coracoidei, crossed: (1) no; (2) yes
+315	multistate	Processus craniolateralis: (1) extremely long, creates fenestra; (2) prominent but more truncate than state 1; (3) extremely truncate, barely projected
+316	binary	Processus craniolateralis with respect to major axis of carina, angle: (1) extending laterally; (2) extending rostrally
+317	multistate	Processus craniolateralis, apex, shape: (1) trapezoidal; (2) rounded; (3) cruciate
+318	multistate	Processus craniolateralis, apex, cranial extension of lateral margin (sometimes accompanied by cranial extension of dorsal margin and/or caudal extension of lateral margin): (1) no; (2) yes; (3) yes, extreme
+319	binary	Processus craniolateralis, apex, width compared to width of base: (1) subequal; (2) apex more narrow than base
+320	binary	Ventral face of sternum, base of processi craniolateralis and/or processus craniolateralis proprius, impressio origii m. sternocoracoidei: (1) present; (2) lost or extremely shallow
+321	multistate	Visceral face of sternum, sulcus medianus sterni immediately caudal to cranial margin, pneumatic foramen and/or depression exclusive of pneumatic pores: (0) absent; (1) present, undivided, enclosing pneumatic pores and os spongiosum; (2) present, divided medially by osseus lamina or trabecula, enclosing pneumatic pores and os spongiosum
+322	binary	Visceral face of sternum, sulcus medianus sterni and/or pneumatic foramen: (1) begins within margin of or is immediately caudal to pila coracoidea; (2) significantly caudal to pila coracoidea, approximately caudal to base of carina
+323	multistate	Visceral face of sternum, pneumatic pores, exclusive of those included within pneumatic foramen: (0) absent; (1) present, at cranial margin; (2) present, along medial sulcus; (3) present, within both cranial margin and medial sulcus
+324	binary	Facies visceralis sterni, sulcus medianus sterni: (1) present; (2) lost
+325	binary	Ventral face, facies muscularis, sulcus ventrolateralis (longitudinal trough on ventral surface of element immediately medial to processus costales): (1) absent or indistinct; (2) distinct, typically for length of costal margin
+326	multistate	Costal margin, craniocaudal length relative to that of entire sternum along median axis: (1) less than ¼; (2) between 1/4 and ¾; (3) greater than ¾
+327	multistate	Costal margin, articular surfaces for sternal ribs: (1) 4 or less; (2) 5-7; (3) 8-9
+328	binary	Costal margin, linea intermuscularis dorsolateralis: (0) absent; (1) present
+329	multistate	Costal margin, linea intermuscularis dorsolateralis, mediolateral location of caudal terminus: (1) medial only to trabecula caudolateralis (if present); (2) medial to trabecula cauolateralis and intermediana (if present) but lateral to mediana; (3) medial to lateral margin of trabecula mediana
+330	binary	Costal margin, linea intermuscularis dorsolateralis, caudal extent: (1) within rostral half of sternum only; (2) extends to caudal margin of sternum or well within caudal half of sternum
+331	binary	Carina, cranial margin, lateral crest: (1) present; (2) lost
+332	binary	Carina, cranial margin, sulcus carinae: (0) absent; (1) present
+333	binary	Carina, sulcus carinae or homologous site, pneumatic foramen: (0) absent; (1) present, variable size and shape
+334	multistate	Carina, apex, site relative to spina externa rostri or most proximal point of sternum: (1) subequal to caudal location of spina externa rostri or homologous site; (2) located caudally; (3) located extremely cranially
+335	binary	Carina, apex, facet for articulation with furcula: (0) absemt; (1) present as incisura or cavity
+336	multistate	Carina, cranial margin, relative widths of dorsal and ventral portions: (1) dorsal margin wider; (2) ventral margin wider; (3) width of both portions subequal
+337	binary	Carina, maximal depth ventral and normal to body of sternum, facies muscularis, relative to minimal width of body of sternum (exclusive of processes laterales, if present) across points on costal margin directly lateral to that of maximal depth of carina: (1) height is equal to or greater than width of body, not including processus craniolateralis; (2) height is less than width of body
+338	multistate	Carina, apex, shape: (1) rounded; (2) acuminate; (3) trapezoidal; (4) bifurcated
+339	binary	Carina, recurvature of cranial margin: (0) absent; (1) present
+340	binary	Carina, apex and ventral keel, reinforced with thickened jugum: (1) no; (2) yes
+341	binary	Carina, linea intermuscularis ventromedialis, status: (1) present; (2) lost
+342	binary	Carina, caudal margin, continues to caudal margin of trabecula mediana: (1) yes; (2) no
+343	multistate	Sternum, caudal margin: (1) with 4 or more notches/fenestrae; (2) with 2 notches/fenestrae; (3) without notches/fenestrae; (4) with 3 notches/fenestrae
+344	multistate	Incisura and fenestra caudolateralis (if present), cranial extent (length of fenestra measured using body of sternum, not trabecula lateralis): (1) elongate—length of incisura and fenestra greater than 2/3 craniocaudal length of corpus sterni, approaching terminis caudalis of processus costales sterni; (2) intermediate—length of incisura and fenestra between 1/3 and 2/3 of craniocaudal length of corpus sterni; (3) abbreviate—length of incisura and fenestra less than 1/3 craniocaudal length of corpus sterni
+345	multistate	Processus caudolateralis (if present), orientation relative to body of sternum as reflected (in part) by angle defined by incisura caudolateralis, cranial vertex of angle: (1) angle undefined, processus is parallel to costal margin and "vertex" is ellipsoidal; (2) laterally splayed, approximately 45 degrees; (3) angle acute, less than 15 degrees
+346	binary	Trabecula lateralis, status: (0) absent; (1) present
+347	multistate	Trabecula caudolateralis (if present), shape of caudal terminal margin: (1) rounded or (sub)rectangular; (2) (sub)acuminate; (3) cruciate, with transverse pila
+348	multistate	Trabecula caudolateralis (if present), orientation of caudal terminal margin: (1) caudal, does not deviate from trabecula lateralis axis; (2) medial; (3) lateral
+349	binary	Trabecula mediana, thickened, raised and bifurcated crista that connects to the ventral margin of the carina and extends to the caudolateral margin of trabecula mediana: (0) absent; (1) present
+350	binary	Dorsal lip, labrum interna sterni, pair of rostrally oriented projections: (0) absent; (1) present
+351	binary	Dorsal lip, labrum interna sterni, pair of rostrally oriented projections (if present), mediolateral position: (1) gap present between 2 processes; (2) 2 processes contact each other
+352	binary	Dorsal lip, labrum interna sterni, pair of rostrally oriented projections (if present), mediolateral width: (1) wide; (2) narrow
+353	binary	Trabecula mediana, margin and caudal terminus, tapering: (1) untapered or weakly tapered; (2) distinctly tapered
+354	multistate	Trabecula mediana, caudal terminus, shape: (1) subrectangular; (2) rounded or acuminate; (3) cruciate with rounded transverse pila extending laterally beyond mediana; (4) cruciate with elongate, acuminate transverse pila extending laterally beyond mediana
+355	binary	Trabecula mediana or intermediana, fused to trabecula lateralis: (1) no; (2) yes
+356	binary	Trabecula mediana, mediolateral width: (1) mediolaterally narrow, essentially confined to midline of sternum; (2) mediolaterally wide
+357	binary	Trabecula caudolateralis and mediana, relative caudal extents: (1) mediana>caudolateralis; (2) caudolateralis>mediana
+358	binary	Thoracic ribs, medial face, pneumatic foramina between capitulae: (1) present; (2) lost
+359	binary	Thoracic ribs, dorsal portion, craniocaudally thickened: (1) yes; (2) no
+360	binary	Uncinate processes on thoracic ribs: (0) absent; (1) present
+361	binary	Uncinate processes on thoracic ribs, fusion to ribs: (1) fused; (2) unfused
+362	binary	Uncinate processes on thoracic ribs, shape of terminus: (1) subrectangular; (2) rounded
+363	binary	Uncinate processes on thoracic ribs, angle of articulation: (1) oriented caudally; (2) oriented dorsocaudally
+364	binary	Uncinate processes on thoracic ribs, length: (1) truncate; (2) elongate
+365	binary	Omal end, processus acrocoracoideus: (1) craniocaudally aligned; (2) mediolaterally aligned
+366	binary	Coracoid, acrocoracoid tip: (1) straight; (2) hooked medially
+367	binary	Coracoid, processus acrocoracoideus, orientation relative to facies articularis humeralis in dorsal aspect: (1) acrocoracoid directed primarily cranially, forming wide angle with humeral facet; (2) directed primarily medially forming near right angle with medial margin of humeral facet
+368	binary	Coracoid, omal end, facies articularis humeralis: (1) concave; (2) flat or convex
+369	multistate	Coracoid, omal end, facies articularis humeralis, orientation: (1) dorsoventral; (2) oblique, dorsolateroventral; (3) horizontal, mediolateral
+370	binary	Coracoid, recess. infra acrocoracoid, single prominent ridge present along midline, stretching craniocaudally: (0) absent; (1) present
+371	binary	Coracoid, recess. infra acrocoracoid, large pneumatic foramen: (0) absent; (1) present
+372	binary	Coracoid, insertion of ligamentum acrocoracoprocoracoideum strongly ventromedially protruding: (1) no, essentially coplanar with craniocaudal axis of shaft of coracoid; (2) yes
+373	binary	Coracoid, facies articularis clavicularis overhanging sulcus supracoracoideus or homologous site: (1) no; (2) yes
+374	binary	Coracoid, facies articularis clavicularis, if overhanging sulcus supracoracoideus, (medial aspect): (1) subhorizontal; (2) diagonal, with most proximal portion being located along dorsal margin
+375	binary	Coracoid, facies articularis clavicularis, if overhanging sulcus supracoracoideus, insertion of ligamentum acrocoracoprocoracoideum, markedly concave: (1) no; (2) yes
+376	binary	Coracoid processus acrocoracoideus, impressio ligamenti acrocoracohumeralis: (1) deep; (2) shallow
+377	binary	Processus procoracoideus, angle of articulation with shaft of coracoid: (1) at right angle to shaft; (2) at acute angle
+378	binary	Processus procoracoideus, medial length: (1) truncate; (2) elongate
+379	multistate	Processus procoracoideus, terminus, shape: (1) no spatulation or expansion present; (2) spatulation and expansion of terminus present; (3) tapering present
+380	binary	Processus procoracoideus, terminus, caudally projecting, acuminate flange: (0) absent; (1) present
+381	binary	Processus procoracoideus, tuberculum apicalis procoracoidei, ventral curvature: (1) absent or slight; (2) present
+382	binary	Processus procoracoideus, extending distally as a craniocaudally elongate, sharp, crest along midline of shaft (crista procoracoidei of Livezey [137]): (1) no; (2) yes
+383	binary	Scapular cotyla, form: (1) shallow; (2) deep, cuplike
+384	multistate	Coracoid, scapular cotyla, shape of surrounding labrum: (1) triangular, all three apices acuminate; (2) proximal apex acuminate, distal apices rounded; (3) all apices rounded; (4) two (typically distal) apices acuminate, one (typically proximal) apex rounded
+385	multistate	Coracoid, scapular cotyla, dorsal prominence of labrum: (1) prominent along all margins; (2) only prominent along caudal margin, omal margin grades into shaft; (3) no margins prominent; (4) like state 2 except medial margin grades into shaft, lateral omal margin prominence is preserved
+386	binary	Scapular cotyla, large pneumatic foramen or foramina: (0) absent; (1) present
+387	multistate	Coracoid, scapular cotyla, angle of primary axis as determined by location of proximal apex versus those of distal apices: (1) skewed laterally, proximal apex lateral to midline; (2) central, proximal apex exactly in line between distal apices in accordance with coracoid axis craniocaudally; (3) skewed medially
+388	binary	Coracoid, scapular cotyla, proximodorsal elevation along caudal margin: (1) none, cotyla flush with scapula; (2) present
+389	binary	Scapular cotyla, distolateral apex (or apices), lateral extension beyond level of proximal apex: (1) absent or negligible; (2) present
+390	binary	Coracoid, scapular cotyla, crista above cotyle extending to head, form: (1) mediolaterally wide at base so a triangular space is created; (2) mediolaterally compressed so that a true, single crista is present
+391	binary	Coracoid shaft, foramen nervi supracoracoidei: (0) absent; (1) present
+392	binary	Processus procoracoideus, pneumatic foramen directly below facies articularis scapularis which does not penetrate shaft: (0) absent; (1) present
+393	binary	Processus procoracoideus, large, ovoid pneumatic foramen directly below facies articularis scapularis which does not penetrate shaft: (0) absent; (1) present
+394	multistate	Coracoid shaft, general form sensu length relative to width of facies articularis sternalis (not including additional projections): (1) elongate—length between 3 and 4x width; (2) typically proportioned—length between 2 and 3x width; (3) truncate (less than 2x width)
+395	binary	Coracoid shaft, linea musc. vent., prominent and raised crista craniocaudally: (1) no; (2) yes
+396	binary	Coracoid shaft, dorsal surface, lateral angle, crista extending cranially, position: (1) extends to medial portion of shaft proximally just under scapular cotyla; (2) lateral, in line with lateral margin of coracoid
+397	binary	Sternal coracoid, impressio musculi sternocoracoidei on dorsal surface of extremitas sternalis: (1) shallow; (2) deep
+398	binary	Sternal coracoid, impressio musculi sternocoracoidei, sulcus m. sternocoracoideus: (0) absent, area smooth; (1) present, defined ridges present
+399	binary	Sternal coracoid, dorsal surface, impressio m. sternocoracoidei, pneumatic foramen, status: (0) absent; (1) present
+400	binary	Sternal coracoid, crista articularis sternalis, cranial recurvature: (0) absent; (1) present
+401	binary	Sternal coracoid, crista articularis sternalis, ventral recurvature: (0) absent; (1) present
+402	binary	Sternal coracoid, medial angle: (1) rounded; (2) acuminate
+403	binary	Sternal coracoid, medial angle, additional cranially oriented projection along cranial margin: (0) absent; (1) present
+404	binary	Sternal coracoid, medial angle, additional cranially oriented projection along cranial margin (if present), shape of apex: (1) rounded; (2) acuminate
+405	binary	Sternal coracoid, medial angle, additional cranially oriented projection along cranial margin, if present, craniocaudal length: (1) craniocaudally truncate; (2) craniocaudally elongate
+406	binary	Sternal coracoid, processus lateralis, length: (1) truncate; (2) elongate
+407	binary	Sternal coracoid, processus lateralis, shape of terminus: (1) rounded or subrectangular; (2) acuminate
+408	binary	Sternal coracoid, processus lateralis, recurvature of cranial margin: (0) absent or negligible; (1) present
+409	binary	Sternal coracoid, processus lateralis, recurvature of caudal margin: (0) absent or negligible; (1) present
+410	multistate	Sternal coracoid, processus lateralis, apex, orientation: (1) lateral; (2) rostral; (3) caudal
+411	binary	Sternal coracoid, processus lateralis, apex, craniocaudal location: (1) well cranial to lateral angle; (2) just above lateral angle or subequal
+412	binary	Sternal coracoid, lateral angle, mediolateral position relative to shaft of coracoid: (1) medial to lateral margin of shaft; (2) lateral to lateral margin of shaft
+413	binary	Sternal coracoid, ventral aspect, distolateral corpus (just medial to lateral angle), deeply concave: (1) no; (2) yes
+414	binary	Sternal portion of coracoid, ventral aspect, distomedial corpus (just lateral to medial angle), deeply concave: (1) no; (2) yes
+415	multistate	Sternal coracoid, facies articularis sternalis, labrum externa, general cranial extent of cranial margin (and correlated cranial expanse) relative to those of labrum interna: (1) former approximately equal to latter, producing facies articularis of dorsoventrally equal expanse; (2) former distinctly caudal to latter, producing internally (dorsally) angled facies articularis; (3) former significantly cranial to the latter, producing externally (ventrally) angled facies articularis
+416	binary	Sternal coracoid, facies articularis sternalis, labrum externa, labrum along lateral angle ventrocranially angled: (1) no; (2) yes
+417	binary	Sternal coracoid, facies articularis sternalis, labrum externa, labrum along medial angle ventrocranially angled: (1) no; (2) yes
+418	binary	Sternal coracoid, facies articularis sternalis, notch in labrum: (0) absent; (1) present
+419	binary	General shape: (1) laterally splayed, "u-shaped"; (2) mediolaterally compressed, "v-shaped"
+420	binary	Apophysis, status: (0) absent; (1) present
+421	multistate	Apophysis if present, caudal prominence: (1) diminutive, barely raised; (2) extremely elongate; (3) intermediate
+422	binary	Apophysis (if present), continues ventrally beyond symphysis and is dorsoventrally elongate: (1) no; (2) yes
+423	binary	Apophysis (if present), mediolaterally wide: (1) no; (2) yes
+424	binary	Scapus clavicle, mediolateral width: (1) intermediate; (2) extremely thick
+425	binary	Scapus clavicle, ventral curvature: (0) absent; (1) present
+426	binary	Scapus clavicle, pneumatic foramen on lateral face: (0) absent; (1) present
+427	binary	Scapus clavicle, craniocaudal length: (1) truncate; (2) elongate
+428	binary	Scapus clavicle, direction of compression: (1) craniocaudal; (2) mediolateral
+429	multistate	Symphysis, orientation of compression: (1) craniocaudally flattened; (2) slightly dorsoventrally flattened; (3) completely dorsoventrally flattened
+430	binary	Furcula, symphysis, shape: (1) not prominent, in line with furcula; (2) rectangular, deviates from symphysis
+431	binary	Processus acrocoracoideus, length: (1) truncate; (2) elongate
+432	binary	Processus acromialis, length: (1) truncate; (2) elongate
+433	multistate	Processus acromialis, mediolateral orientation: (1) does not deviate from axis of scapus clavicle; (2) lateral; (3) medial
+434	binary	Processus acromialis, shape: (1) blunt or broadly rounded; (2) tapered to a point
+435	multistate	Scapus clavicle, width compared to that of acromion and acrocoracoideus region: (1) more narrow; (2) subequal; (3) larger
+436	multistate	Scapus clavicle, width of lateral margin compared to that just lateral to symphysis: (1) more narrow; (2) subequal; (3) larger
+437	binary	Acromion, cranially elongate, reaches cranially beyond other articular faces: (1) no; (2) yes
+438	binary	Acromion, hooked: (1) no; (2) yes
+439	binary	Collum and head, width as compared to fac. art. hum.: (1) width of fac. art. hum. subequal to width of collum; (2) width of collum at least 3x width of fac. art. hum. (including fac. art. hum.)
+440	binary	Collum, medial face, pointed, ventrally oriented projection: (0) absent; (1) present
+441	binary	Collum, medial face, large pneumatic foramen: (1) present; (2) lost
+442	binary	Scapus, monotonic ventral curvature general to scapus, regardless of deviation of terminal end: (1) straight to moderate, body and distal margin of scapula is slightly to moderately convex; (2) pronounced, body and distal margin of scapula conspicuously convex
+443	binary	Scapus, lateral face, concavitas longitudinalis: (1) present, concave throughout; (2) lost, essentially planar throughout or shallow concavitas limited to cranial and medial portion
+444	binary	Scapus, ventrolateral face, tubercle of variable size located cranially, often accompanied by pitted crest trailing distally: (1) present; (2) lost
+445	binary	Dorsal angle: (1) prominent, deviates from body of scapula; (2) small or lost, does not interrupt curvature of body of scapula
+446	multistate	Dorsal angle of scapula, apex, if discernible: (1) cranial to midpoint of shaft; (2) at midpoint of shaft; (3) caudal to midpoint of shaft
+447	multistate	Terminal margin, narrowing and/or expansion (regardless of prominence of dorsal angle): (1) none; (2) spatulation and expansion of terminus present; (3) tapering present
+448	binary	Terminal margin, tip, dorsal orientation of terminus: (1) no; (2) yes
+449	binary	Scapula, length: (1) shorter than humerus; (2) as long or longer than humerus
+450	binary	Tuberculum ventrale and crista m. scapulohumeralis caudalis, general form and caudal prominence: (1) smoothed and often rounded, not very prominent; (2) extremely prominent and laterally flattened, projects well beyond rest of bone caudally
+451	multistate	Tuberculum ventrale, proximal elevation regardless of fossa pneumotricipitalis exposure: (1) located inferior to tuberculum dorsale, projects caudally; (2) subequal in elevation to that of tuberculum dorsale, projects caudally; (3) elevated proximally to (above) tuberculum dorsale, projects caudally or caudoproximally
+452	binary	Tuberculum dorsale, proximodistally elongate: (1) no; (2) yes, tuberculum dorsale at least 1.5 times as long as it is wide
+453	binary	Incisura capitis, depth: (1) extremely deep and prominent; (2) shallow
+454	multistate	Incisura capitis, distal closure: (1) not closed by additional structures distally; (2) enclosed by distal projection of caput humeri; (3) closed by transverse ridge
+455	binary	Incisura capitis, distal closure or homologous site, location: (1) well proximal, incisura truncate; (2) distocaudal, located along same axis as center of shaft
+456	binary	Tuberculum ventrale and crista along proximal margin of fossa pneumotricipitalis: (1) typical, flattened craniocaudally; (2) domed and distally prominent/overhanging
+457	binary	Proximal humerus, attachment site of m. scapulohumeralis cranialis, location relative to crus dorsal fossae: (1) partly on or dorsal to crus dorsal fossa; (2) ventral to crus
+458	binary	Fossa pneumotricipitalis: (1) pneumatic; (2) apneumatic
+459	binary	Fossa pneumotricipitalis, large pneumatic foramen: (0) absent; (1) present
+460	binary	Fossa pneumotricipitalis (fossa pneumotricipitalis dorsalis): (0) absent; (1) present
+461	binary	Fossa pneumotricipitalis dorsalis (if present), depth: (1) shallow; (2) deep and concave
+462	binary	Crista between tuberculum ventrale and capital ridge, deep triangular depression: (0) absent; (1) present
+463	binary	Crista between tuberculum ventrale and capital ridge, deep triangular depression if present, location: (1) on caudal surface; (2) on ventral surface
+464	binary	Proximal portion of humerus, caudal surface, fossa pneumotricipitalis, crus dorsale fossae: (1) dorsoventrally narrow; (2) dorsoventrally broad
+465	binary	Head of humerus, craniocaudally flattened: (1) no, globose; (2) yes
+466	binary	Head, distally reaching apex near ventral tubercle: (1) present; (2) lost
+467	binary	Head, orientation: (1) horizontal or dorsoventral; (2) diagonal
+468	binary	Impressio coracobrachialis: (1) absent or shallow; (2) deep
+469	binary	Sulcus ligamentosus transversus, dorsoventral length: (1) abbreviate; (2) elongate, at least half dorsoventral width of humeral head
+470	binary	Sulcus ligamentosus transversus, depth: (1) shallow; (2) deep
+471	binary	Impressio m. pect: (1) shallow or absent; (2) deep
+472	binary	Bicipital crest, proximodistal length relative to that of deltopectoral crest: (1) less than 1/2 length of deltopectoral crest; (2) over 1/2 length of deltopectoral crest
+473	binary	Bicipital crest, terminus on body of humerus, ventral margin: (1) abruptly discontinued proximally on corpus humeri, ventral margin; (2) gradually continued by shallow, low but distinct jugum along corpus humeri, ventral margin
+474	binary	Head of humerus, separation from crista deltopectoralis and tuberculum dorsale ("externus"): (1) pronounced, caput offset and well distinguished from tuberculum dorsale; (2) diminished, caput low and poorly distinguished adjacent features
+475	binary	Crista deltopectoralis, orientation relative to head of humerus: (1) cranial; (2) craniolateral
+476	binary	Crista deltopectoralis, shape: (1) rounded; (2) trapezoidal
+477	binary	Crista deltopectoralis, comparative proximodistal length relative to that of body of humerus: (1) great, well developed and extending at least 1/3 length of corpus humeri; (2) small, diminuative, extending less than 1/3 length of corpus humeri
+478	multistate	Crista deltopectoralis, width compared to that of shaft: (1) less than shaft width; (2) same width; (3) dorsoventral width greater than shaft width
+479	binary	Proximal humerus, long and narrow accessory scar for m. supracoracoideus: (0) absent; (1) present
+480	binary	Proximal section of shaft with triangular cross section: (0) absent; (1) present
+481	binary	Capital ridge, present and caudally prominent proximal to dorsomedial attachment of crista defining fossa pneumotricipitalis: (1) no; (2) yes
+482	multistate	Capital ridge shaft, when present and prominent proximal to dorsomedial attachment of crista defining fossa pneumotricipitalis: (1) directed towards head; (2) directed towards region between head and tuberculum dorsale; (3) directed towards and/or extends to dorsal tuberosity
+483	binary	Caudal surface of proximal shaft with centrally positioned, raised muscle attachment scar for m. latissimus dorsi, pars caudalis: (0) absent; (1) present
+484	multistate	Additional, ovate muscle attachment scar for m. latissimus dorsi pars cranialis located along anteriodorsal margin of capital ridge: (0) absent; (1) present, an elongate but narrow ovoid depression that is shallow; (2) present, round, large, deep ovoid depression
+485	binary	Shaft with essentially parallel sides in caudal or cranial aspect: (1) yes; (2) no, narrowest near midshaft point
+486	binary	Fossa olecrani, depth: (1) limited depth; (2) present, markedly deep
+487	binary	Flexor process, proximodistally elongate: (1) no; (2) yes
+488	multistate	Sulcus tendinis m. scapulotricipitalis: (0) absent; (1) present, weakly defined, typically broad, shallow and truncate; (2) present, conspicuously defined, usually narrow, deep and elongate
+489	binary	Fossa m. brachialis, dorsoventral position relative to median axis of humerus: (1) ventral; (2) medial
+490	binary	Impression of brachialis anticus (brachial depression): (1) shallow and small, ovoid, or brachial depression nonexistent; (2) deep and part of brachial depression, distal portion of humerus appears to have been "scooped" out
+491	multistate	Condylus dorsalis humeri, proximal extent relative to distal margin of fossae m. brachialis: (1) condylus distal to distal terminus of fossa and typically separated from distal margin of fossae m. brachialis by smooth area of bone from latter; (2) condylus (proximal margin) typically extending at least proximal to distal margin of fossae m. brachialis; (3) condylus markedly proximal to fossa, including extreme proximal condylorum dorsalis and ventralis
+492	binary	Condylus ventralis humeri, length: (1) length of long axis of condyle less than the same measure of the dorsal condyle; (2) same or greater
+493	binary	Processus cotylaris dorsalis, pronounced ventral orientation such that apex processi is approximately coplanar with dorsal face of ulna: (0) absent, apex of process variably elevated dorsally to body of ulna; (1) present
+494	binary	Processus cotylaris dorsalis, facies articularis relative to that of cotyla ventralis: (1) less expansive; (2) subequal
+495	binary	Processus cotylaris dorsalis, crista intercotylaris: (1) crista rudimentary but evident despite more typically conformed cotylae; (2) variably prominent, cotylae dorsalis and ventralis distinct
+496	binary	Impressio insertii m. brachialis: (1) absent or shallow; (2) deep
+497	binary	Incisura radialis: (0) absent or indistinct; (1) present and variably pronounced
+498	binary	Trochlea humeroulnaris: (1) no articular facet visible or exhibits shallow articular facet; (2) exhibits deep articular facet
+499	binary	Impressio scapulotricipitalis, depth: (1) shallow; (2) deep
+500	binary	Olecranon process, proximal prominence: (1) prominent; (2) limited, at about level of cotylae
+501	binary	Bicipital tubercle: (0) absent; (1) present
+502	binary	Distal ulna, dorsal aspect, tab-like distally oriented projection along ventromedial margin of labrum condyli dorsalis: (0) absent; (1) present
+503	binary	Olecranon fossa, depth: (1) shallow; (2) deep
+504	binary	Depressio radialis, depth: (1) shallow; (2) deep
+505	binary	Incisura tub. carp., depth: (1) shallow; (2) extremely deep and pit-like
+506	binary	Trochlea carpalis, sulcus trochlearis: (1) shallow, rounded in cranial or caudal view, or is somewhat deep laterally but not cranially; (2) deep, subangular in cranial or caudal view
+507	binary	Marked ridge between processus pisiformis and trochlea carpalis: (0) absent; (1) present
+508	binary	Fossa infratrochlearis, depth: (1) shallow; (2) extremely deep and pit-like
+509	binary	Extensor process, spur or prominent calcar alae: (1) no; (2) yes
+510	binary	Extensor process, concave facet at terminus: (0) absent; (1) present
+511	binary	Extensor process, length: (1) elongate; (2) truncate
+512	binary	Metacarpal 1, proximodistal length: (1) truncate; (2) elongate, extends distally onto shaft below head
+513	binary	Metacarpal III strongly bowed, delimiting a large spatium intermetacarpale: (1) no; (2) yes
+514	binary	Trochlea carpalis, dorsal aspect, labrum dorsalis, proximal terminus of dorsal rim of trochlea: (1) weakly angular or rounded; (2) strongly angular, almost pointed, elongated proximally
+515	multistate	Metacarpal III, ventral aspect, tuberculum intermetacarpalis (small tubercle on metacarpal III immediately distal to synostosis metacarpalis proximalis): (1) elongate; (2) distinct and rounded; (3) obsolete
+516	multistate	Synostosis metacarpalis distalis, dorsal aspect, sulcus interosseus ventralis: (1) present, but shallow; (2) lost; (3) present, deep
+517	binary	Synostosis metacarpalis distalis, synostosis of II and III, craniocaudal length of synostosis: (1) truncate; (2) elongate
+518	multistate	Synostosis metacarpalis distalis, synostosis of II and III, craniocaudal length of digits: (1) subequal; (2) II distally > III; (3) III distally > II
+519	binary	Manual digit II: phalanx 1, index process: (1) absent or barely protruding; (2) present, prominent
+520	binary	Pelvis, corpus of first synsacrothoracic vertebra: (1) about equally compressed mediolaterally, as are the corpi of the following vertebrae; (2) first synsacrothoracic vertebra significantly more mediolaterally compressed than in the following vertebrae
+521	binary	Preacetabular iliac blades and synsacrum, fusion: (1) fused; (2) unfused
+522	multistate	Thoracic vertebrae, if fused within preacetabular synsacrum and iliac blades, degree of fusion of transverse processes of thoracic vertebrae to iliac blades: (1) transverse processes of 3 caudalmost thoracic vertebrae incompletely fused to preacetabular iliac blades; (2) transverse processes of 1-2 caudalmost thoracic vertebrae incompletely fused to preacetabular iliac blades; (3) transverse processes of all thoracic vertebrae completely fused to preacetabular iliac blades; (4) transverse processes of all thoracic vertebrae incompletely fused to preacetabular iliac blades
+523	multistate	Preacetabular and postacetabular ilium, dorsal face, relative craniocaudal lengths, indexed by ratio of length of former divided by length of latter: (1) preacetabular ilium greater in craniocaudal length than postacetabular ilium, ratio significantly greater than unity; (2) subequal; (3) postacetabular ilium greater in craniocaudal length than preacetabular ilium, ratio less than unity
+524	binary	Preacetabular ilium, dorsal face, dorsomedial margin, dorsal iliac crest, dorsomedial synostosis forming carina iliaca dorsales: (1) present; (2) lost
+525	multistate	Carina iliaca dorsales (if present) extent of dorsal fossae created on either side of crista spinosa synsacra: (1) moderate, approximately half or less the length of the carina; (2) extremely elongate, extending proximally over half of the carina, typically extending proximolaterally; (3) essentially absent
+526	binary	Preacetabular synsacrum, dorsal prominence of crista spinosa synsacra or carina iliaca dorsales relative to postacetabular synsacrum: (1) subequal in dorsoventral height; (2) dorsally prominent and elevated above level of postacetabular synsacrum
+527	binary	Preacteabular ilium, lateral face, angle respective to transverse plane of synsacrum: (1) oblique or subvertical; (2) subhorizontal
+528	multistate	Preacetabular ilium, shape of anterior terminus: (1) subrectangular, does not narrow cranially; (2) rounded (sometimes exhibits incomplete ossification); (3) trapezoidal, narrows cranially; (4) triangular, narrows cranially toward apex
+529	binary	Preacetabular ilium, anterior terminus, extends anteriorly well beyond proximal margin of synsacrum: (1) no; (2) yes
+530	binary	Preacetabular tubercles, status: (1) present; (2) lost
+531	binary	Preacetabular tubercles, length: (1) elongate; (2) diminutive, close to body of pelvis
+532	binary	Preacetabular tubercles, shape of termini: (1) subrectangular; (2) acuminate
+533	multistate	Acetabular ilium, dorsal face, interacetabular width relative to synsacral length: (1) great, exceeds 1/2 synsacral length; (2) moderate, 1/2 to 1/3 synsacral length; (3) small, approximately 1/4 synsacral length; (4) extremely small, approximately 1/6 synsacral length
+534	binary	Acetabular and postacetabular dorsal synsacrum, osseous sheet covering fenestrae intertransversae synsacrales: (1) yes; (2) lost or incomplete along medial or lateral margins
+535	binary	Antitrochanter, lateral face: (1) raised dorsally so that it is more visible and robust; (2) depressed ventrally so that it is less visible and somewhat obscures the acetabulum
+536	multistate	Ilioischiadic foramen: (0) absent; (1) oblong; (2) essentially circular
+537	binary	Obturator foramen, closed caudally: (1) no; (2) yes
+538	binary	Obturator foramen, shape: (1) circular, often with wider dorsoventral margin; (2) elongate, ovoid
+539	multistate	Obturator foramen, axis of orientation: (1) dorsal cranially and ventral caudally; (2) craniocaudal or horizontal; (3) ventral cranially and dorsal caudally
+540	binary	Vertex craniolateralis ilii, dorsally protrudes above antitrochanteric sulcus: (1) no; (2) yes
+541	binary	Vertex craniolateralis ilii, if dorsally protruding above antitrochanteric sulcus, shape: (1) crest- like; (2) elongate and tab-like, typically laterally directed
+542	multistate	Vertex caudolateralis ilii: (1) tab-like laterally directed; (2) a simple crest; (3) lost; (4) a ventrally directed flange
+543	binary	Postacetabular ilium and ischium, lateral face, fusion: (0) unfused posteriorly; (1) fused posteriorly, ilioischiatic fenestra is closed
+544	binary	Postacetabular ilium and ischium, lateral face, synchondrosis ilioischiadica: (1) extremely smooth, barely visible or absent; (2) line-like and distinctly etched craniocaudally or caudoventrally
+545	multistate	Caudal extent of caudal terminus of postacetabular ilium relative to that of ischium: (1) ilium distinctly cranial to ischium; (2) ischium distinctly cranial to ilium; (3) subequal
+546	multistate	Acetabular synsacrum, ankylosis of acetabular transverse process (often synostotic) to acetabular area beyond lateral margin of synsacrum: (0) absent, transverse process does not ankylose to acetabular area; (1) present, ankyloses to dorsal margin of acetabulum, often within dorsocaudal margin of the acetabulum; (2) present, ankyloses to craniodorsal margin of ilioischiadic foramen with variable separation between acetabulum and ankylosis, accompanied by sessile concavity between ankylosis and margin of acetabulum; (3) present, ankyloses to ventral site between caudal acetabular margin and cranial margin of ilioischiadic foramen, ankylosed to pila that extends from ankyloses between the ilioischiadic foramen toward the dorsal margin of the obturator foramen
+547	multistate	Acetabular synsacrum, ankylosis of acetabular transverse process (often synostotic) to acetabular area beyond lateral margin of synsacrum, if present: (1) present, ankyloses to dorsal margin of acetabulum, often within dorso-caudal margin of the acetabulum; (2) present, ankyloses cranio-dorsal margin of ilioischiadic foramen with variable separation between acetabulum and ankylosis, accompanied by sessile concavity between ankylosis and margin of acetabulum; (3) ankylosed to extreme dorsal area between caudal acetabular margin and cranial margin of ilioischiadic foramen, ankylosed to pila that extends from ankyloses between the described foramina and dorsal margin of obturator foramen
+548	binary	Syndesmosis of synsacrum and iliac blades, acetabular and postacetabular portion in dorsal aspect, shape: (1) caudalmost portion more narrow than acetabular portion and appears as a diamond shape; (2) width subequeal throughout
+549	binary	Preacetabular and acetabular synsacrum, ventral face, ventral sulcus of synsacrum: (1) present; (2) lost or barely discernible
+550	binary	Ischium: (1) forked, dorsal process present; (2) straight, no dorsal process present
+551	binary	Postacetabular ischium, ventral face, foramen in oblique iliac crest: (1) present; (2) lost
+552	binary	Fossa renalis, depth: (1) shallow or lost; (2) deep
+553	binary	Lamina of ischium anteriorly extensive so as to create pons for recessus caudalis fossae: (1) yes; (2) no
+554	binary	Ischial lamina creating pons for recessus caudalis fossae (if present), visible through ilioischiadic foramen in lateral aspect: (1) no; (2) yes
+555	binary	Recessus caudalis fossae (if present): (1) shallow; (2) deep
+556	multistate	Caudal margin of postacetabular ilium and in relation to caudal portion of synsacrum: (1) caudal portion of synsacrum separating from and continuing caudally past caudal margin of ilium and splaying laterally towards apex; (2) caudal portion of synsacrum fused to caudal margin of ilium completely; (3) caudal portion of synsacrum separating from and continuing caudally past caudal margin of ilium and tapered toward apex
+557	binary	Caudalmost synsacral vertebrae, fused to costal processes of closest proximal vertebra: (1) no; (2) yes
+558	binary	Iliosynsacral incisura, shape: (1) semicircular; (2) subrectangular
+559	binary	Processus marginis caudalis, termini invaginated on caudodorsal surface so that termini are medially oriented: (1) no; (2) yes
+560	multistate	Processus marginis caudalis, length: (1) diminuitive, close to body of pelvis; (2) intermediate; (3) extremely elongate
+561	binary	Processus marginis caudalis, exceptional tapering present: (1) no; (2) yes
+562	binary	Processus marginis caudalis, direction of flattening: (1) mediolateral; (2) dorsoventral
+563	binary	Processus marginis caudalis, concavity present on lateral or dorsal surface: (0) absent; (1) present
+564	multistate	Processus terminalis ischii, shape: (1) acuminate; (2) subrectangular; (3) rounded
+565	multistate	Processus terminalis ischii, length: (1) diminutive, close to body of pelvis; (2) intermediate; (3) extremely elongate
+566	binary	Processus terminalis ischii, direction of terminus: (1) caudal; (2) ventral
+567	binary	Processus terminalis ischii, ankylosed to pubis: (1) no; (2) yes
+568	binary	Spatium ischiopubicum, dorsoventral width: (1) wide; (2) narrow, ischium and pubis nearly in contact
+569	multistate	Scapus pubis, exclusive of marked departures in apex: (1) recurved, dorsal margin variably concave; (2) essentially straight or slightly sigmoid, approximately aligned with major axis of apex of pubis; (3) decurved, dorsal margin convex
+570	binary	Scapus and apex of pubis, length of extension beyond ischium: (1) pubis not extending beyond caudal margin of ischium or, if it does, extended portion makes up less than one fourth of entire length of pubis; (2) portion extending beyond caudal portion of ischium makes up at least one fourth that of entire length of pubis or more
+571	binary	Apex pubis, dorsoventral orientation: (1) projecting dorsally; (2) projecting ventrally
+572	binary	Apex pubis, dorsomedial form: (1) dorsoventrally spatulate and cruciate; (2) spatulation negligible, apex pubis subparallel along ventral and dorsal margins, terminal end subrectangular or acuminate
+573	multistate	Apex pubis, mediolateral curvature: (1) absent or slight; (2) present, prominent departure from craniocaudal axis, apex of pubis medial to caudal ischium; (3) present, apex of pubis curves lateral to caudal ischium
+574	binary	Intratendinous ossification in hindlimbs: (0) absent; (1) present
+575	binary	Crista trochanteris, markedly projected cranially: (1) yes; (2) no
+576	binary	Crista trochanteris, caudal face distal to facies articularis antitrochantericus: (1) thickening developed; (2) lacking distinct, distal thickening
+577	binary	Fossa trochantericus: (1) lost or shallow; (2) present, deep and extends across entire width of facies articularis antitrochantericus
+578	binary	Collum femoris, facies articularis antitrochanterica, caudal margin: (1) located at 90 degree angle to femoral body; (2) projecting proximally
+579	binary	Proximal femur, pneumatic foramen on craniolateral side: (0) absent; (1) present
+580	binary	Proximal femur, large circular depression on caudal face, located laterally near impr. m. obtur.: (0) absent; (1) present
+581	binary	Proximal femur, large circular depression on caudal face if present, depth: (1) shallow; (2) deep
+582	binary	Proximal femur, impr. m. obtur., depth: (1) shallow or absent; (2) deep
+583	binary	Proximal femur, impr. m. iliotrocant., depth: (1) shallow or absent; (2) deep
+584	binary	Proximal femur, impr. m. iliotrocant., prominent cristae on either side of scar: (1) diminutive or lost; (2) present
+585	binary	Fossa poplitea: (1) shallow, weakly delimited; (2) deep
+586	binary	Fossa poplitea, pneumatic foramen: (1) small or absent; (2) present, large
+587	binary	Impressio ligamentum collateralis lateralis, depth: (1) shallow; (2) deep
+588	binary	Epicondylus medialis, prominence of tubercle: (1) prominently elevated, typically tubercular; (2) not prominently elevated, grading essentially smoothly
+589	binary	Epicondylus lateralis, elongate ridge extending proximal from this to roughly half shaft of femur: (0) absent; (1) present
+590	binary	Condylus lateralis, crista tibiofibularis, distal extent relative to condylus medialis: (1) subequal to condylus medialis; (2) distinctly and significantly distal to condylus medialis
+591	binary	Shaft of femur, cranial recurvature, status: (0) absent; (1) present
+592	multistate	Condylus lateralis, caudal aspect, lateromedial width relative to that of condylus medialis: (1) subequal; (2) lateral condyle significantly wider; (3) lateral condyle significantly more narrow
+593	multistate	Condylus lateralis, relative proximodistal position of crista tibiofibularis and trochlea fibularis: (1) crista tibiofibularis crest located more proximally than trochlea fibularis; (2) subequal in proximal position; (3) trochlea fibularis more proximal
+594	binary	Condylus medialis, caudal aspect, general form: (1) spherical, distal portion greatly rounded, extremely convex; (2) triangular, distal portion somewhat rounded
+595	binary	Crista supracondylaris medialis, medial aspect, form relative to condylus medialis and facies caudalis corporis: (1) absent or rudimentary, condylus not extended by crista, caused by one distinct (often abrupt) angle or incision above the medial condyle, rarely also a second is present (comparatively proximal), interrupting an otherwise gradual curving crest; (2) present and prominent, medial condyle continued by crest without interruption by angle or incision above the medial condyle
+596	binary	Fovea tendineus m. tibialis cranialis, depth: (1) shallow; (2) deep
+597	multistate	Femur, length compared to that of tibiotarsus: (1) 1/2 length of tibiotarsus; (2) over 1/2 length of tibiotarsus; (3) less than 1/2 length of tibiotarsus
+598	binary	Patella, foramen: (0) absent; (1) present
+599	binary	Patella, size: (1) large, trihedral; (2) small, a sliver of bone
+600	binary	Cnemial fossa retropatellaris: (1) shallow; (2) deep
+601	binary	Cnemial fossa retropatellaris, shape: (1) circular; (2) elongate and ovoid
+602	binary	Cnemial fossa retropatellaris or homologous site, recessus and/or pneumatic foramina (pores): (1) no; (2) yes
+603	binary	Lateral fossa retropatellaris: (1) shallow; (2) deep
+604	binary	Lateral fossa retropatellaris or homologous site, recessus and/or pneumatic foramina (pores): (1) no; (2) yes
+605	multistate	Pneumatic foramen underneath jugum between facies articularis lateralis and area interarticularis (typically found distal to incisura, if present): (1) present, 1; (2) present, 2 or more; (3) lost
+606	multistate	Fossae retropatellares, angle relative to facies articularis medialis and lateralis: (1) on same plane as articular area; (2) proximocranially oriented between 45 and 138 degrees; (3) proximocranially oriented at approximately 90 degrees so that fossae are perpendicular to articular areas
+607	multistate	Crista cnemialis and crista patellaris, apex, proximodistal height relative to head of tibiotarsus: (1) at same height of fossae retropatellares or only slightly elevated above fossae; (2) well projected proximally to fossae; (3) extremely proximally projected, at least 3 times the length of the fossae above the fossae
+608	multistate	Crista cnemialis lateralis apex, proximodistal height relative to head of tibiotarsus: (1) essentially at level of fossae retropatellares; (2) proximal to fossae retropatellares; (3) extremely proximally projected, at least 3 times the length of the fossae above the fossae; (4) extremely distally projected
+609	multistate	Crista cnemialis lateralis and cranialis, distal apices (distal angles of cristae, not attachment locations on shaft of tibiotarsus), relative proximodistal heights: (1) subequal; (2) apex of crista cnemialis lateralis located proximally to that of crista cnemialis cranialis; (3) apex of crista cnemialis cranialis proximal to that of crista cnemialis lateralis
+610	binary	Crista cnemialis cranialis, pronounced lateral curvature (especially proximally): (1) present; (2) lost
+611	multistate	Crista cnemialis lateralis, shape: (1) hamate but intermediate, but hook rounded and does not protrude beyond jugum of lateral crista; (2) more prominent and hamate, acuminate hook protrudes distolaterally beyond lateral crest jugum; (3) rounded, tuberculate
+612	multistate	Crista cnemialis cranialis, especially cranially projected: (1) no, but is still well projected; (2) yes; (3) no, extremely reduced
+613	multistate	Crista cnemialis cranialis, apex of crista cnemialis cranialis and crista patellaris or apex of crista cnemialis cranialis only, shape: (0) apex lost; (1) rounded; (2) acuminate
+614	multistate	Crista cnemialis cranialis, concavity of lateral and medial surfaces: (1) both surfaces concave; (2) medial surface convex, lateral surface concave; (3) both surfaces convex; (4) medial surface concave, lateral surface convex
+615	binary	Crista cnemialis cranialis, anteriorly raised crista that descends at least 1/3 of shaft: (1) lost; (2) present
+616	multistate	Crista cnemialis lateralis, concavity of lateral and medial surfaces: (1) both surfaces concave; (2) medial surface convex, lateral surface concave; (3) both surfaces convex; (4) medial surface concave, lateral surface convex
+617	binary	Crista cnemialis lateralis, proximal crista, width compared to crista patellaris: (1) extremely wide; (2) narrow, subequal in width to crista patellaris
+618	binary	Lateral fossa retropatellaris, extremely reduced: (1) no; (2) yes
+619	binary	Facies articularis medialis: (1) convex; (2) concave
+620	binary	Crista between fossae retropatellares: (0) absent; (1) present
+621	binary	Facies articularis lateralis, concavity: (1) absent or small; (2) present, large
+622	binary	Interarticular area: (1) convex; (2) concave
+623	binary	Crista cnemialis lateralis, lateral prominence relative to articulated fibula: (1) not lateral to fibular head; (2) lateral to fibular head
+624	binary	Cristae cnemiales cranialis and lateralis, comparative distal extents on shaft of tibiotarsus: (1) crista cnemialis cranialis terminating distinctly distal to crista cnemialis lateralis; (2) cristae subequal in distal extent (typically truncated), both lacking jugae
+625	binary	Crista cnemialis cranialis, recurvature of distal margin: (0) absent; (1) present
+626	multistate	Fibular crest, length: (1) over 1/4 length of tibiotarsus; (2) about 1/4 length of tibiotarsus; (3) less than 1/4 length of tibiotarsus
+627	binary	Fibular crest, lateral prominence: (1) little to none; (2) prominently projected
+628	binary	Foramen interosseum proximale: (1) sublinear and incisurate, relatively narrow; (2) approximately ovate, relatively spacious
+629	multistate	Foramen interosseum distale, length as compared to length of the tibiotarsus: (1) more than 1/4 length of the tibiotarsus; (2) less than 1/4 length of tibiotarsus; (3) exactly 1/4 length of tibiotarsus
+630	binary	Proximal shaft of tibiotarsus, cranial aspect: (1) rounded; (2) craniocaudally flattened and mediolaterally broad
+631	binary	Epicondylus medialis: (1) pronounced tubercle; (2) lost or diminutive
+632	binary	Epicondylus lateralis: (1) lost or diminutive; (2) pronounced tubercle
+633	multistate	Trochlea cartilaginis tibialis, lateral and medial margins: (1) splayed laterally; (2) medially compressed; (3) only medial margin splayed laterally
+634	binary	Condylus lateralis, depressio epicondylaris lateralis: (1) shallow or absent; (2) deep
+635	binary	Condylus lateralis, depressio epicondylaris lateralis, accessory depression located along caudal margin of condylus lateralis: (0) absent; (1) present
+636	binary	Condylus lateralis, depressio epicondylaris lateralis, accessory depression (if present), depth: (1) shallow; (2) deep
+637	binary	Condylus medialis, depressio epicondylaris medialis: (1) shallow or absent; (2) deep
+638	binary	Condylus medialis, depressio epicondylaris medialis, accessory depression (if present), depth: (1) shallow; (2) deep
+639	binary	Condylus medialis, medial deflection: (1) no; (2) yes
+640	binary	Condylus medialis and condylus lateralis, relative positions: (1) pulled in medially; (2) spread laterally
+641	binary	Ossified pons supratendinous: (0) absent; (1) present
+642	multistate	Tuberositas retinaculi extensorius lateralis, if ossified retinaculum absent, comparative prominence of lateral and medial cristae: (1) subequal; (2) medial crista more prominent; (3) lateral crista more prominent
+643	binary	Tubercle laterodistal to pons supratendinous: (0) absent; (1) present
+644	binary	Tubercle laterodistal to pons supratendinous (if present), prominence: (1) diminutive; (2) prominent
+645	binary	Crista extending proximally from tubercle laterodistal to pons supratendinous or homologous site: (0) absent; (1) present
+646	binary	Crista extending proximally from tubercle laterodistal to pons supratendinous or homologous site (if present), length: (1) proximodistally truncate; (2) proximodistally elongate
+647	binary	Crista extending proximally from tubercle laterodistal to pons supratendinous or homologous site (if present), foramen at base: (0) absent; (1) present
+648	binary	Medial and lateral condyles, relative cranial extensions (compare looking at distal surface): (1) subequal; (2) medial condyle extended more cranially
+649	multistate	Medial and lateral condyles, relative mediolateral thickness (compare looking at distal surface): (1) subequal; (2) medial condyle mediolaterally thinner; (3) lateral condyle thinner
+650	binary	Tuberositas retinaculi extensorius medialis (if present), form: (1) tab-like, prominent; (2) small and diminutive crest
+651	binary	Tuberositas retinaculi extensorius medialis (if present), craniomedial orientation: (1) oriented medially; (2) oriented cranially
+652	binary	Tuberositas retinaculi extensorius lateralis, extreme lateral extension: (1) no; (2) yes
+653	multistate	Pons supratendinous, location of distal opening: (1) above medial condyle; (2) just lateral to medial condyle but within medial margin of tibiotarsus; (3) centered along midline
+654	multistate	Canalis extensorius, depth: (1) shallow; (2) deep; (3) extremely deep and cavernous
+655	multistate	Medial and lateral condyles, relative proximal extents: (1) lateral condyle located more proximally than medial condyle; (2) subequal; (3) medial condyle located more proximally than lateral condyle
+656	binary	Length of Tibiotarsus compared to that of tarsometatarsus: (1) tarsometatarsus roughly half length of tibiotarsus or less; (2) subequal or tarsometatarsus well over half of tibiotarsus
+657	binary	Calcaneum: (1) small, unfused to ascending process; (2) large, fused to ascending process
+658	binary	Medial cotyle, dorsolateral margin margin, exceptionally projected proximally and crista- like: (1) no; (2) yes
+659	multistate	Medial cotyle, plantar margin, exceptionally projected proximally and crista-like: (1) no; (2) yes, moderately projected to roughly the same level of the proximal margin of the hypotarsal eminence; (3) yes, prominently projected proximal to hypotarsal eminence
+660	multistate	Medial cotyle, proximodistal orientation of dorsal margin: (1) cotyla perpendicular to shaft of tarsometatarsus, proximal surface of cotyla not visible in dorsal aspect; (2) dorsal margin of cotyla positioned slightly more distally than that dorsal half of cotyla somewhat visible in dorsal aspect; (3) dorsal margin of cotyla positioned much more distally than that of plantar margin so that cotyla is largely visible in dorsal aspect
+661	binary	Lateral cotyle, dorsal margin, crista-like margin and/or subtending angle present: (1) yes; (2) no, dorsal margin of cotyle essentially absent and cotyla is coplanar with and almost indistinguishable from cotyla corpus
+662	binary	Lateral cotyle, depth: (1) deep, concave; (2) flat or only slightly concave
+663	multistate	Lateral cotyle, proximodistal orientation of dorsal margin: (1) dorsal margin of cotyla positioned slightly more distally than that dorsal half of cotyla somewhat visible in dorsal aspect; (2) cotyla perpendicular to shaft of tarsometatarsus, proximal surface of cotyla not visible in dorsal aspect; (3) dorsal margin of cotyla positioned much more distally than that of plantar margin so that cotyla is largely visible in dorsal aspect
+664	binary	Hypotarsal eminence, proximally prominent: (1) no; (2) yes
+665	multistate	Lateral and medial cotylae (dorsal perspective), relative proximal elevation: (1) cotyla lateralis distinctly distal to cotyla medialis; (2) cotyla lateralis subequal to cotyla medialis; (3) cotyla medialis distinctly distal to cotyla lateralis
+666	binary	Fossa parahypotarsalis lateralis, depth: (1) shallow or barely visible; (2) deep
+667	binary	Fossa parahypotarsalis medialis, depth: (1) shallow or barely visible; (2) deep
+668	multistate	Hypotarsus, crista(e) medialis hypotarsi and crista(e) lateralis hypotarsi, relative plantar prominence: (1) crista(e) medialis hypotarsi more plantarly prominent than crista(e) lateralis hypotarsi; (2) crista(e) subequal in plantar prominence; (3) crista(e) medialis hypotarsi less plantarly prominent than crista(e) lateralis hypotarsi
+669	multistate	Crista medialis hypotarsi and crista lateralis hypotarsi, relative distal extents and magnitude: (1) distal-most terminus(i) of medial crest(s) much more distally extensive, lateral crista(e) proximodistally truncate, about 1/2-2/3 proximodistal length of the medial crista; (2) subequal; (3) distal-most terminus(i) of lateral crest(s) more distally extensive, medial crista(e) proximodistally truncate, approximately 1/2 proximodistal length of the lateral crista, and reduced to a mediolaterally thin, osseous sheet; (4) distal-most terminus(i) of lateral crest(s) more distally extensive, medial crista(e) proximodistally truncate, reduced to at least approximately 1/3 or less proximodistal length, thin lamina
+670	binary	Hypotarsus, tendon of m. flexor digitorum longus (FDL) enclosed by a canal: (1) no, sulcus present for m.; (2) m. enclosed in a canal
+671	binary	Hypotarsus, canal for tendon of m. flexor digitorum longus (FDL, if present), centrally located: (1) no; (2) yes
+672	binary	Hypotarsus, tendon of m. flexor perforatus digiti II (FPII) enclosed in a canal: (1) no, sulcus present for m.; (2) m. enclosed in a canal
+673	binary	Hypotarsus, tendon of m. flexor hallicis longus (FHL) enclosed in a canal: (1) no, sulcus present for m.; (2) m. enclosed in a canal
+674	multistate	Hypotarsus, major hypotarsal ridge, distal end: (1) markedly hooked caudodistally forming notch, includes if joined to crista plantaris medialis; (2) ridge terminates abruptly, drops steeply to shaft; (3) ridge terminates by gradually lowering to shaft
+675	multistate	Hypotarsus, number of ridges separating grooves: (1) 1; (2) 2; (3) 3
+676	multistate	Hypotarsus, depth of grooves: (1) 3 subequally deep grooves present; (2) 1 deep groove or canal and up to 2 shallow grooves present; (3) all grooves shallow
+677	binary	Fossa infracotylaris dorsalis, depth: (1) shallow; (2) deep
+678	binary	Proximal tarsometatarsus, dorsal aspect (medial portion), arcus extensiorius (ossified retinaculum): (1) not present, remains of retinaculum are only impressio retinaculi extensorii; (2) present
+679	multistate	Proximal portion of tarsometatarsus, dorsal aspect, foramina vascularia proximalia: (1) essentially equal in height; (2) lateral foramina distinctly distal to medial foramina; (3) medial foramina distal to lateral foramina
+680	multistate	Sulcus extensorius, proximal portion medial to dorsal foramina vascularia proximalia, depth: (1) essentially absent; (2) present, shallow; (3) present, deep
+681	multistate	Sulcus extensorius, proximal portion lateral to dorsal foramina vascularia proximalia, depth: (1) essentially absent; (2) present, shallow; (3) present, deep
+682	multistate	Dorsal foramina vascularia proximalia, enclosed in ovoid depression that is plantar to plane of sulcus extensorius: (1) yes; (2) no, foramina coplanar with sulcus extensorius; (3) yes, but only lateral foramen is plantar to sulcus extensorius
+683	multistate	Proximal portion of tarsometatarsus, dorsal aspect, additional foramen or pair of circular foramina proximal to foramina vascularia proximalia that do not open to plantar face: (0) absent; (1) present, one foramen; (2) present, pair of foramina
+684	multistate	Proximal portion of tarsometatarsus, plantar aspect, foramina vascularia proximalia, number: (1) a pair is present; (2) a pair is present with an additional foramen located on the lateral side; (3) only one foramen is present; (4) a pair is present with at least an additional foramen located on the medial side
+685	binary	Proximal portion of tarsometatarsus, plantar aspect, foramina vascularia proximalia: (1) lateral foramina distinctly distal to medial foramina; (2) lateral and medial foramina about equal in height
+686	multistate	Sulcus extensorius, depth along shaft of tarsometatarsus: (1) shallow or absent; (2) deep sulcus depth is roughly half that of tarsometatarsus; (3) cavernous, only planter lamina of tarsometatarsus present
+687	multistate	Sulcus extensorius, medial and lateral cristae, relative dorsal prominence: (1) medial crista more dorsally prominent than lateral crista; (2) subequal; (3) lateral crista more dorsally prominent than medial crista
+688	binary	Tuberositas m. tibialis cranialis, dorsal prominence: (1) prominent and raised dorsal to sulcus extensorius; (2) diminutive, barely raised dorsally
+689	binary	Tuberositas m. tibialis cranialis, number: (1) 1; (2) 2
+690	binary	Metatarsal II, plantar aspect, fossa for metatarsi I: (1) shallow notch; (2) conspicuous ovoid fossa
+691	binary	Processus calcaris [S1] / Metatarsal II, plantar aspect, metatarsi I [NEXUS]: (1) absent or diminutive; (2) present
+692	binary	Vasculare distale, plantar opening: (1) opens flush onto plantar surface; (2) directed distoplantarly, so partially recessed into incisura intertrochlearis lateralis
+693	binary	Fossa supratrochlearis plantaris: (0) absent or indistinct; (1) present, distinctly concave
+694	binary	Trochlea metatarsi II, plantarly prominent eminentia (medio) plantaris (ala): (0) absent; (1) present
+695	binary	Trochlea metatarsi II, eminentia (medio) plantaris (ala), form: (1) rounded; (2) subrectangular
+696	binary	Trochlea metatarsi II, small, tab-like eminence present proximal to sulci (not ala): (0) absent; (1) present
+697	binary	Trochlea metatarsi III, proximodistal length as compared to that of body of tarsometatarsus: (1) length from proximal to distal end is less than 1/5 length of entire tarsometatarsus from top of eminentia intercotylaris to distal end of trochlea metatarsi III; (2) length from proximal to distal end is 1/5 or greater length of entire tarsometatarsus
+698	binary	Trochlea metatarsi III, plantar aspect, proximal extent of lateral and medial edges of trochlea: (1) trochlear edges approximately equal in proximal extent; (2) lateral edge extends farther
+699	binary	Trochlea metatarsi IV, foveae ligamentorum collateralium, status and form sensu depth and width relative to that of associated trochlea: (1) present, moderate depression; (2) small, shallow, almost absent
+700	multistate	Trochleae metatarsalia II-IV, relative distal extents: (1) II<III>=IV and II<IV; (2) II<III>IV and II subequal to IV; (3) II>IV, III>=IV
+701	binary	Distal portion of tarsometatarsus, trochlea metatarsi II, facies articularis phalangealis, sulcus trochlearis (narrow groove between lateral and medial rims of trochlea): (1) remains distinct on facies dorsalis; (2) obsolete on facies dorsalis, terminating medially toward fovea ligamentorum collaterallium at distal apex of trochlea
+702	binary	Trochlea metatarsi II, plantarly deflected: (1) no; (2) yes
+703	binary	Trochlea metatarsi IV, plantar ala: (1) not prominent, plantar extent significantly less than that of trochlea metatarsi II; (2) conspicuously prominent, plantar extent subequal to that of trochlea metatarsi II
+704	multistate	Pedal digit IV, phalanges 3 and 4, relative lengths: (1) phalanx 4 longer; (2) both phalanges of equal length; (3) phalanx 4 shorter
+705	binary	Pedal I:1, length as compared to III:1: (1) not as follows; (2) I:1 about half the length of III:1
+706	binary	Proximal end of pedal II:2 extending little beyond proximal end of III:2: (1) no; (2) yes
+707	binary	Feet, webbed or lobed: (1) no; (2) yes, fully webbed and palmate
+708	binary	Musculus femorotibialis externus, distal head: (0) absent; (1) present
+709	binary	Musculus flexor cruris lateralis, pars accessoria (‘‘Y’’ muscle in the formula of George and Berger, 1966, Tab. IX.1): (0) absent; (1) present
+710	binary	Syrinx, presence of ossified pessulus: (0) absent; (1) present
+711	binary	Syrinx, asymmetry at the tracheobronchial juncture: (1) no; (2) yes
+712	ordered	Habitat: (1) terrestrial; (2) aquatic; (3) semiaquatic
+713	multistate	Swimming mode: (1) non-swimmer; (2) foot propelled; (3) wing propelled; (4) surface swimmer; (5) plunger; (6) foot and wing propelled
+714	ordered	Diet: (1) primarily herbivorous; (2) omnivorous [S1] / omnivorous and/or carnivorous [NEXUS]
+715	multistate	Lamellae for filter feeding: (0) absent; (1) present; (2) present but vestigial
+716	ordered	Lamellae for filter feeding: (0) absent; (1) present
+717	multistate	Feeding mode: (1) mixed feeders; (2) diving graspers; (3) filter-feeding; (4) grazer
+718	binary	Feet, webbed: (1) none; (2) present
+719	binary	Pedal III, subequal to or longer than tarsometatarsus: (1) yes; (2) no
+# Notas y referencias del apéndice S1 por número de carácter
+# 1   Musser and Clarke [83], character 1; Musser and Clarke [77], character 1.
+# 2   Musser and Clarke [83], character 2; Musser and Clarke [77], character 4.
+# 4   Noncomparable where rostrum is mediolaterally less wide than the width across the paroccipital processes.
+# 5   Noncomparable where rostrum is mediolaterally less wide than the width across the paroccipital processes.
+# 8   Noncomparable where suture obscured by nasal and/or frontal. Musser and Clarke [83], character 5.
+# 9   Musser and Clarke [83], character 6.
+# 10   Musser and Clarke [83], character 8.
+# 11   Not applicable if rostrum not closed ventrally by tomial crest. Musser and Clarke [83], character 9.
+# 12   Mayr and Clarke [81], character 3; Worthy et al. [27], character 6.
+# 13   Musser and Clarke [83], character 14.
+# 16   Worthy et al. [27], character 2.
+# 17   Musser and Clarke [83], character 12; Musser and Clarke [77], character 9; Livezey and Zusi [88], character 272.
+# 18   Noncomparable where sulcus absent.
+# 21   Musser and Clarke [83], character 14.
+# 22   Musser and Clarke [83], character 16.
+# 23   Musser and Clarke [83], character 17.
+# 24   Not comparable where nasals are extremely small and slit-like, i.e. in Diatryma or Pelagornis. Musser and Clarke [83], character 18.
+# 25   Musser and Clarke [83], character 19.
+# 26   Not comparable when frontonasal suture indiscernible or where caudal termini of sutures are obscured by frontal bone. Musser and Clarke [83], character 20; Musser and Clarke [77], character 14; Livezey and Zusi [88], character 603.
+# 27   Mayr and Clarke [81], character 5; Worthy et al. [27], character 8; Livezey [13], character 35.
+# 28   Musser and Clarke [83], character 21.
+# 29   Musser and Clarke [83], character 27.
+# 30   Worthy et al. [27], character 1.
+# 31   Musser and Clarke [83], character 27.
+# 32   Clarke and Norell [136], character 26.
+# 33   Musser and Clarke [83], character 30; Musser and Clarke [77], character 17; Mayr and Clarke [81], character 25; Livezey [129], character 72.
+# 34   Noncomparable where absent. Musser and Clarke [83], character 31.
+# 35   Musser and Clarke [83], character 32; Musser and Clarke [77], character 18; Livezey [129], character 70.
+# 36   Musser and Clarke [83], character 34; Musser and Clarke [77], character 16; Livezey and Zusi [88], character 7.
+# 38   Musser and Clarke [83], character 35; Musser and Clarke [77], character 20; Livezey and Zusi [88], character 213; Mayr and Clarke [81], character 32; Clarke and Norell [136], character 51; Worthy et al. [27], character 15.
+# 39   Musser and Clarke [83], character 36; Livezey and Zusi [88], character 408; Livezey [13], character 37.
+# 40   Noncomparable where absent. Musser and Clarke [83], character 37; Musser and Clarke [77], character 21; Livezey and Zusi [88], character 408.
+# 41   Noncomparable where absent.
+# 42   Musser and Clarke [83], character 38; Mayr and Clarke [81], character 14; Worthy et al. [27], character 7; Livezey [13], character 38.
+# 44   Noncomparable where not fused to caudolateral portion of nasal bar. Worthy et al. [27], character 33.
+# 45   Musser and Clarke [83], character 41.
+# 46   Musser and Clarke [83], character 42.
+# 47   Musser and Clarke [83], character 43.
+# 48   Musser and Clarke [83], character 44; Musser and Clarke [77], character 22; Livezey and Zusi [88], character 420; Ericson [14], character 13.
+# 49   Musser and Clarke [83], character 49; Musser and Clarke [77], character 27.
+# 50   Musser and Clarke [83], character 52; Musser and Clarke [77], character 23.
+# 51   Musser and Clarke [83], character 54; Musser and Clarke [77], character 26; Mayr and Weidig [52], character 2; Ericson [14], character 2.
+# 52   Musser and Clarke [83], character 55; Mayr and Weidig [52], character 2.
+# 53   Musser and Clarke [83], character 56; Musser and Clarke [77], character 27.
+# 55   Musser and Clarke [83], character 57; Musser and Clarke [77], character 28.
+# 56   Musser and Clarke [83], character 58; Ericson [14], character 5; Livezey [13], character 15.
+# 57   Musser and Clarke [83], character 61.
+# 58   Musser and Clarke [83], character 62; Musser and Clarke [77], character 30; Livezey and Zusi [88], character 195; Mayr and Clarke [81], character 12.
+# 59   Musser and Clarke [83], character 64; Livezey and Zusi [88], character 206.
+# 60   Noncomparable where lacrimal absent [130]. Cracraft [138].
+# 61   Musser and Clarke [83], character 65.
+# 62   Musser and Clarke [83], character 66.
+# 63   Musser and Clarke [83], character 67; Musser and Clarke [77], character 31; Worthy et al. [27], character 13; Livezey and Zusi [88], character 206.
+# 64   Musser and Clarke [83], character 70.
+# 65   Musser and Clarke [83], character 77.
+# 66   Musser and Clarke [83], character 73.
+# 67   Noncomparable where absent or where incomplete ossification present, and noncomparable where region fused to bill or mesethmoid or jugal. Musser and Clarke [83], character 75.
+# 68   Musser and Clarke [77], character 32; Livezey and Zusi [88], character 197. Musser and Clarke [83], character 83.
+# 69   Musser and Clarke [83], character 78; Musser and Clarke [77], character 33; Livezey [13], character 14.
+# 70   Musser and Clarke [83], character 138.
+# 71   Musser and Clarke [83], character 81; Worthy et al. [27], character 12; Livezey [13], character 14.
+# 72   Musser and Clarke [83], character 88.
+# 73   Noncomparable in absence of ectehmoid. Musser and Clarke [83], character 84; Musser and Clarke [77], character 37.
+# 74   Musser and Clarke [83], character 85; Musser and Clarke [77], character 38; Livezey and Zusi [88], character 189; Mayr [52], character 1; Mayr and Clarke [81], character 14.
+# 75   Noncomparable where absent. Musser and Clarke [83], character 86; Musser and Clarke [77], character 44.
+# 76   Nonomparable when absent due to lack of ankylosis of ectehmoid to ventral portion of antorbital area. Musser and Clarke [83], character 87.
+# 77   Musser and Clarke [83], character 88.
+# 78   Musser and Clarke [83], character 89.
+# 79   Musser and Clarke [83], character 91.
+# 80   Musser and Clarke [83], character 97.
+# 84   Clarke and Norell [136], character 17.
+# 85   Musser and Clarke [83], character 98; Worthy et al. [27], character 39; Mayr and Clarke [81], character 20.
+# 86   Musser and Clarke [83], character 99; Worthy et al. [27], character 40; Mayr and Clarke [81], character 21.
+# 87   Musser and Clarke [83], character 130; Worthy et al. [27], character 37; Mayr and Clarke [81], character 19.
+# 88   Clarke and Norell [136], character 14; Livezey [13], character 43.
+# 89   Musser and Clarke [83], character 131; Musser and Clarke [77], character 45; Clarke and Norell [136], character 16; Cracraft and Clarke [85], character 8.
+# 90   Musser and Clarke [83], character 132; Cracraft and Clarke [85], character 36; Ericson [14], character 9.
+# 91   Musser and Clarke [83], character 133; Worthy et al. [27], character 36; Mayr and Clarke [81], character 17.
+# 92   Musser and Clarke [83], character 134; Musser and Clarke [77], character 52.
+# 93   Musser and Clarke [83], character 135.
+# 94   Musser and Clarke [83], character 136; Musser and Clarke [77], character 47; Worthy et al. [27], character 34; Livezey and Zusi [88], character 447; Mayr and Clarke [81], character 16; Livezey [13], character 41.
+# 95   Musser and Clarke [83], character 138; Musser and Clarke [77], character 50; Livezey and Zusi [88], character 457.
+# 96   Noncomparable where absent. Musser and Clarke [83], character 143; Musser and Clarke [77], character 51.
+# 97   Musser and Clarke [83], character 141; Musser and Clarke [77], character 53; Livezey and Zusi [88], character 444.
+# 98   Not comparable where caudolateral angle and/or caudomedial angle absent. Musser and Clarke [83], character 142; Musser and Clarke [77], character 55; Livezey and Zusi [88], character 443.
+# 99   Musser and Clarke [83], character 143.
+# 100   Not comparable where caudolateral angle absent. Musser and Clarke [83], character 144.
+# 101   Not comparable where caudolateral angle absent. Musser and Clarke [83], character 145.
+# 102   Not comparable in absence of pterygoid process. Musser and Clarke [83], character 146; Musser and Clarke [77], character 57.
+# 103   Musser and Clarke [83], character 147; Musser and Clarke [77], character 58; Worthy et al. [27], character 43; Livezey and Zusi [88], character 601; Livezey [13], characters 44 and 45.
+# 104   Musser and Clarke [83], character 148; Musser and Clarke [77], character 59; Worthy et al. [27], character 41; Mayr and Clarke [81], character 22; Clarke and Norell [136], character 15; Cracraft and Clarke [85], character 6.
+# 105   Musser and Clarke [83], character 149; Musser and Clarke [77], character 61; Livezey and Zusi [88], character 4138; Ericson [14], character 8.
+# 106   Noncomparable for Paleognathae. Musser and Clarke [83], character 120; Bertelli et al. [139], character 9; Mayr (2008).
+# 107   Noncomparable where fused to Palatines, eg. Palaeognathae.
+# 108   Noncomparable where fused to Palatines, eg. Palaeognathae.
+# 109   Musser and Clarke [83], character 121.
+# 110   Noncomparable where crista absent. Musser and Clarke [83], character 122.
+# 111   Musser and Clarke [83], character 123.
+# 112   Musser and Clarke [83], character 127.
+# 114   Noncomparable where absent. Clarke and Norell [136], character 23.
+# 115   Noncomparable where absent. Musser and Clarke [83], character 128; Worthy et al. [27], characters 28 and 44; Clarke and Norell [136], character 21; Cracraft and Clarke [85], character 33.
+# 116   Noncomparable where absent. Clarke and Norell [136], character 22.
+# 117   Noncomparable where absent.
+# 118   Noncomparable where absent. Musser and Clarke [83], character 130; Worthy et al. [27], character 29; Mayr and Clarke [81], character 27; Clarke and Norell [136], character 19.
+# 119   Noncomparable where absent.
+# 120   Musser and Clarke [83], character 132; Mayr and Clarke [81], character 26; Cracraft and Clarke [85].
+# 121   Cracraft and Clarke [85], charater 13.
+# 122   Worthy et al [27], character 32.
+# 123   Musser and Clarke [83], character 134; Musser and Clarke [77], character 65; Livezey and Zusi [88], character 600; Mayr and Clarke [81], character 26; Clarke and Norell [136], character 32.
+# 124   Musser and Clarke [83], character 135.
+# 126   Musser and Clarke [83], character 136; Musser and Clarke [77], character 67.
+# 128   Musser and Clarke [83], character 137; Worthy et al. [27], character 17; Mayr and Clarke [81], character 33.
+# 130   Noncomparable where absent. Musser and Clarke [83], character 138; Musser and Clarke [77], character 68; Livezey and Zusi [88], character 152; Clarke and Norell [136], character 30.
+# 131   Musser and Clarke [83], character 139. Noncomparable where absent.
+# 132   Noncomparable in absence of the zygomatic process. Musser and Clarke [83], character 142; Musser and Clarke [77], character 70.
+# 133   Noncomparable where absent. Musser and Clarke [83], character 143; Worthy et al. [27], character 18; Mayr and Weidig [52], character 2.
+# 134   Musser and Clarke [83], character 145; Musser and Clarke [77], character 77; Livezey and Zusi [88], character 143.
+# 135   Noncomparable where absent. Musser and Clarke [83], character 152.
+# 136   Musser and Clarke [83], character 147; Musser and Clarke [77], character 72; Livezey and Zusi [88], character 83.
+# 137   Musser and Clarke [83], character 148; Musser and Clarke [77], character 73.
+# 138   Musser and Clarke [83], character 149; Musser and Clarke [77], character 74; Worthy et al. [27], character 30; Mayr and Clarke [81], character 27; Livezey [16], character 9; Ericson [14], character 1; Livezey [13], character 5.
+# 139   Musser and Clarke [83], character 150; Musser and Clarke [77], character 76.
+# 140   Musser and Clarke [83], character 151; Musser and Clarke [77], character 83.
+# 141   Musser and Clarke [83], character 153; Musser and Clarke [77], character 85.
+# 142   Musser and Clarke [83], character 154; Musser and Clarke [77], character 138; Livezey and Zusi [88], character 21; Livezey [13], character 1.
+# 143   Musser and Clarke [83], character 155; Musser and Clarke [77], character 81; Livezey and Zusi [88], character 27.
+# 144   Musser and Clarke [83], character 156; Musser and Clarke [77], character 88.
+# 145   Musser and Clarke [83], character 157; Musser and Clarke [77], character 83.
+# 146   Musser and Clarke [83], character 159.
+# 147   Musser and Clarke [83], character 160; Musser and Clarke [77], character 86.
+# 148   Musser and Clarke [83], character 161; Musser and Clarke [77], character 87; Livezey and Zusi [88], character 120.
+# 149   Worthy et al. [27], character 45; Livezey [13], character 3.
+# 150   Musser and Clarke [83], character 163; Livezey [13], character 6.
+# 152   Musser and Clarke [83], character 164; Musser and Clarke [77], character 92.
+# 153   Musser and Clarke [83], character 165.
+# 157   Clarke and Norell [136], character 27; Cracraft and Clarke [85], character 12.
+# 158   Noncomparable where basisphenoid covering homologous site. Musser and Clarke [83], character 167; Musser and Clarke [77], character 94.
+# 161   Noncomparable where ala sphenoid covering homologous site.
+# 162   Cracraft and Clarke [85], character 14.
+# 163   Musser and Clarke [83], character 177; Musser and Clarke [77], character 96.
+# 164   Noncomparable where heads not well separated. Musser and Clarke [83], character 172.
+# 165   Musser and Clarke [83], character 174.
+# 166   Musser and Clarke [83], character 175.
+# 167   Noncomparable where absent. Musser and Clarke [83], character 183.
+# 168   Noncomparable where absent.
+# 169   Noncomparable where absent.
+# 171   Musser and Clarke [83], character 185.
+# 172   Not comparable where crista absent. Musser and Clarke [83], character 1438.
+# 173   Clarke and Norell [136], character 36; Cracraft and Clarke [85], character 18.
+# 174   Musser and Clarke [83], character 188; Musser and Clarke [77], characters 97-98; Worthy et al. [27], character 49; Livezey and Zusi [88], characters 150 and 551; Mayr and Clarke [81], character 34; Ericson [14], character 16.
+# 176   Musser and Clarke [83], character 183.
+# 177   Clarke and Norell [136], character 39.
+# 178   Noncomparable where foramen absent. Musser and Clarke [83], character 186.
+# 179   Noncomparable where foramen absent. Musser and Clarke [83], character 187.
+# 181   Musser and Clarke [83], character 188; Musser and Clarke [77], character 130; Worthy et al. [27], characters 51 and 55; Livezey and Zusi [88], character 554; Mayr and Clarke [81], character 36.
+# 182   Noncomparable where orbital process absent. Musser and Clarke [83], character 190.
+# 183   Noncomparable where orbital process absent.
+# 184   Noncomparable where orbital process absent. Musser and Clarke [83], character 193; Livezey and Zusi [88], character 535.
+# 185   Noncomparable where orbital process absent.
+# 186   Noncomparable where orbital process absent. Musser and Clarke [83], character 194.
+# 187   Noncomparable where orbital process absent. Musser and Clarke [83], character 195; Musser and Clarke [77], character 134-135; Bertelli et al. [139], character 25; Livezey and Zusi [88], character 535 and 538.
+# 188   Noncomparable where orbital process absent.
+# 189   Noncomparable where orbital process absent. Elzanowski and Stidham [49], character 5.
+# 190   Musser and Clarke [83], character 196; Musser and Clarke [77], character 137; Livezey [13], character 52.
+# 191   Musser and Clarke [83], character 198; Musser and Clarke [77], character 139; Worthy et al. [27], character 56; Livezey and Zusi [88], character 523.
+# 192   Clarke and Norell [136], character 31.
+# 193   Clarke and Norell [136], character 37; Livezey [13], character 51.
+# 194   Musser and Clarke [83], character 201.
+# 195   Musser and Clarke [83], character 202; Cracraft and Clarke [85], character 38.
+# 196   Musser and Clarke [83], character 207; Musser and Clarke [77], character 144; Livezey and Zusi [88], character 514.
+# 197   Noncomparable where cotyla/fovea absent. Musser and Clarke [83], character 208; Musser and Clarke [77], character 40; Livezey and Zusi [88], character 514; Clarke and Norell [136], character 34.
+# 198   Noncomparable where cotyla/fovea absent. Musser and Clarke [83], character 214.
+# 199   Noncomparable where full caudal condyle present.
+# 200   Noncomparable where full caudal condyle present.
+# 201   Musser and Clarke [83], character 213; Worthy et al. [27], character 60; Mayr and Clarke [81], character 38; Cracraft and Clarke [85], character 39; Ericson [14], character 18; Livezey [13], character 26.
+# 203   Musser and Clarke [83], character 214; Cracraft and Clarke [85], character 39.
+# 204   Musser and Clarke [83], character 215; Musser and Clarke [77], character 145; Livezey and Zusi [88], character 654; Clarke and Norell [136], character 47; Livezey [13], character 16.
+# 205   Musser and Clarke [83], character 216; Musser and Clarke [77], character 146; Livezey and Zusi [88], character 676.
+# 206   Clarke and Norell [136], character 52.
+# 207   Mayr and Clarke [81], character 40; Clarke and Norell [136], character 7.
+# 208   Mayr and Clarke [81], character 43; Clarke and Norell [136], character 44.
+# 209   Worthy et al. [27], character 62; Ericson [14], character 20.
+# 210   Musser and Clarke [83], character 218.
+# 211   Livezey [13], character 18.
+# 212   Musser and Clarke [83], character 219; Musser and Clarke [77], character 149; Livezey and Zusi [88], character 673.
+# 213   Livezey [13], character 23.
+# 214   Noncomparable where coronoid does not protrude above surangular.
+# 215   Noncomparable where coronoid does not protrude above surangular.
+# 218   Noncomparable where coronoid does not protrude above surangular.
+# 219   Noncomparable where coronoid does not protrude above surangular.
+# 220   Noncomparable where coronoid does not protrude above surangular.
+# 221   Clarke and Norell [136], character 43.
+# 222   Noncomparable where coronoid does not protrude above surangular.
+# 226   Musser and Clarke [83], character 221.
+# 227   Musser and Clarke [83], character 222, Musser and Clarke [77], character 120; Livezey and Zusi [88], character 681; Livezey [13], character 17.
+# 229   Musser and Clarke [83], character 225.
+# 230   Musser and Clarke [83], character 226.
+# 231   Noncomparable for Anseriformes. Musser and Clarke [83], character 227.
+# 233   Musser and Clarke [83], character 236; Worthy et al. [27], character 68; Mayr and Clarke [81], character 45.
+# 234   Musser and Clarke [83], character 233; Worthy et al. 2017, character 66; Clarke and Norell [136], character 41.
+# 235   Noncomparable where truncate.
+# 236   Noncomparable where truncate.
+# 237   Noncomparable where truncate.
+# 238   Noncomparable where truncate. Livezey [13], character 25.
+# 240   Noncomparable where truncate.
+# 241   Noncomparable where absent. Musser and Clarke [83], character 230; Livezey and Zusi [88], character 620.
+# 242   Noncomparable where absent.
+# 243   Musser and Clarke [83], character 231; Musser and Clarke [77], character 123; Cracraft and Clarke [85], character 4.
+# 245   Musser and Clarke [83], character 232; Musser and Clarke [77], character 127.
+# 246   Musser and Clarke [83], character 235; Livezey and Zusi [88]; character 698.
+# 247   Note: not to be confused with cotyla lateralis, it is located rostral to this feature. Musser and Clarke [83], character 237.
+# 249   Noncomparable where articulation for caudal condyle is not a ridge. Livezey [13], character 27.
+# 250   Musser and Clarke [83], character 238; Musser and Clarke [77], character 129; Bertelli et al. [139], character 26. Note: This character is not to be confused with a true retroarticular process seen in eg. galloanserines and Phoenicopteridae. The difference is that while the hook-like process seen in Neoaves (eg. Gruiformes) is only present caudolateral to the caudal condyle (between area of articulation of caudal and lateral condyles of quadrate), the true retroarticular process is medial to or within the margin of the caudal cotyla or medial to the cotyla lateralis where the articulation for the caudal condyle is absent. The true retroarticular process must incorporate medial lamina of the mandible. Some Sphenisciformes appear to have a true retroarticular process, but that is actually the area of the caudal fossa of the mandible that has been elevated and flattened dorsally.
+# 251   Musser and Clarke [83], character 238; Musser and Clarke [77], character 129; Bertelli et al. [139], character 26.
+# 252   Musser and Clarke [83], character 270; Worthy et al. [27], character 64; Mayr and Clarke [81], character 44; Ericson [14], character 19; Livezey [13], character 20.
+# 253   Noncomparable where absent. Musser and Clarke [83], character 271; Worthy et al. [27], character 65; Livezey [13], character 21.
+# 254   Noncomparable where absent. Worthy et al. [27], character 64.
+# 255   Noncomparable where absent.
+# 256   Noncomparable where absent.
+# 257   Noncomparable where absent. Ericson [14], character 19.
+# 258   Musser and Clarke [83], character 273.
+# 259   Noncomparable where hollow. Musser and Clarke [83], character 274. Noncomparable where recessus conicalis present.
+# 260   Musser and Clarke [83], character 275; Mayr and Clarke [81], character 55.
+# 261   Musser and Clarke [83], character 276; Livezey and Zusi [88], character 832.
+# 262   Musser and Clarke [83], character 277.
+# 263   Worthy et al. [27], character 72; Mayr and Clarke [81], character 47.
+# 264   Musser and Clarke [83], character 278.
+# 265   Musser and Clarke [83], character 285; Musser and Clarke [77], character 133; Worthy et al. [27], character 75; Livezey and Zusi [88], character 783.
+# 266   Note: related in part to prominence of processus costalis. Musser and Clarke [83], character 251; Musser and Clarke [77], character 135; Worthy et al. [27], character 73; Mayr and Clarke [81], character 49; Livezey [129], character 134.
+# 267   Musser and Clarke [83], character 252; Musser and Clarke [77], character 136; Mayr and Clarke [81], character 48; Livezey [129], character 137.
+# 268   Musser and Clarke [83], character 253; Musser and Clarke [77], character 137; Livezey [129], character 141.
+# 269   Musser and Clarke [83], character 254 and 255; Mayr and Clarke [81], character 54.
+# 270   Musser and Clarke [83], character 256; Musser and Clarke [77], character 138; Worthy et al. [27], character 76; Livezey and Zusi [88], character 1386; Mayr and Clarke [81], character 52; Livezey [129], character 1386.
+# 271   Musser and Clarke [83], character 257.
+# 272   Musser and Clarke [83], character 260.
+# 273   Musser and Clarke [83], character 261.
+# 274   Musser and Clarke [83], character 262.
+# 275   Musser and Clarke [83], character 264.
+# 276   Noncomparable where absent. Musser and Clarke [83], character 265.
+# 277   Clarke and Norell [136], character 54.
+# 278   See description of this feature in Clarke [53].
+# 279   Musser and Clarke [83], character 266; Musser and Clarke [77], character 143; Livezey and Zusi [88], character 850; Clarke and Norell [136], character 58; Ericson [14], character 23; Livezey [13], character 83.
+# 280   Musser and Clarke [83], character 267; Livezey and Zusi [88], character 858; Ericson [14], character 27.
+# 281   Musser and Clarke [83], character 268.
+# 282   Musser and Clarke [83], character 269.
+# 283   Musser and Clarke [83], character 270; Musser and Clarke [77], character 145; Livezey and Zusi [88], character 866.
+# 284   Musser and Clarke [83], character 277; Musser and Clarke [77], character 152; Livezey and Zusi [88], character 867.
+# 285   Musser and Clarke [83], character 272; Musser and Clarke [77], character 147; Livezey and Zusi [88], character 875.
+# 286   Musser and Clarke [83], character 273; Musser and Clarke [77], character 148; Livezey and Zusi [88], character 888; Mayr and Clarke [81], character 57; Ericson [14], character 22.
+# 287   Musser and Clarke [83], character 274; Musser and Clarke [77], character 151; Worthy et al. [27], character 78; Livezey and Zusi [88], character 892; Mayr and Clarke [81], character 55; Clarke and Norell [136], character 60; Ericson [14], character 25; Livezey [13], character 56.
+# 288   Musser and Clarke [83], character 278.
+# 289   Musser and Clarke [83], character 285; Worthy et al. [27], character 77; Mayr and Clarke [81], character 58; Clarke and Norell [136], character 58; Ericson [14], character 23.
+# 290   Clarke and Norell [136], character 58; Ericson [14], character 23.
+# 291   Musser and Clarke [83], character 2138; Musser and Clarke [77], character 154; Livezey and Zusi [88], character 897; Mayr and Clarke [81], character 91; Clarke and Norell [136], character 61; Livezey [13], character 57.
+# 292   Musser and Clarke [83], character 281; Musser and Clarke [77], character 158; Livezey and Zusi [88], character 933.
+# 293   Ericson [14], character 28.
+# 294   Musser and Clarke [83], character 288; Clarke and Norell [136], character 63.
+# 295   Musser and Clarke [83], character 283.
+# 296   Musser and Clarke [83], character 284.
+# 297   Musser and Clarke [83], character 285.
+# 298   Musser and Clarke [83], character 286.
+# 299   Musser and Clarke [83], character 287; Mayr and Clarke [81], character 59.
+# 300   Musser and Clarke [83], character 288.
+# 301   Musser and Clarke [83], character 289.
+# 302   Musser and Clarke [83], character 290; Clarke and Norell [136], character 65.
+# 303   Musser and Clarke [83], character 291.
+# 304   Noncomparable if spatulate. Musser and Clarke [83], character 292.
+# 305   Musser and Clarke [83], character 293.
+# 306   Musser and Clarke [83], character 294; Musser and Clarke [77], character 159; Worthy et al. [27], character 85; Livezey and Zusi [88], character 1457; Mayr and Clarke [81], character 70; Livezey [13], character 60.
+# 307   Noncomparable where spina externa absent. Musser and Clarke [83], character 296; Musser and Clarke [77], character 159; Worthy et al. [27], character 85; Livezey and Zusi [88], character 1457; Mayr and Clarke [81], character 70.
+# 308   Musser and Clarke [83], character 297; Worthy et al. [27], character 85; Mayr and Clarke [81], character 70.
+# 309   Musser and Clarke [83], character 299; Worthy et al. [27], character 83; Bertelli et al. [139], character 45.
+# 310   Noncomparable where spina interna absent. Musser and Clarke [83], character 301.
+# 311   Noncomparable where spina externa absent. Musser and Clarke [83], character 302.
+# 312   Musser and Clarke [83], character 306.
+# 313   Musser and Clarke [77], character 162. Musser and Clarke [83], character 308.
+# 314   Musser and Clarke [83], character 309; Mayr and Clarke [81], character 69; Clarke and Norell [136], character 75; Ericson [14], character 34.
+# 315   Musser and Clarke [83], character 313; Musser and Clarke [77], character 164; Livezey and Zusi [88], character 1441; Livezey [13], character 62.
+# 316   Musser and Clarke [83], character 314; Musser and Clarke [77], character 165; Livezey and Zusi [88], character 1442.
+# 317   Musser and Clarke [83], character 312.
+# 319   Musser and Clarke [83], character 313.
+# 320   Musser and Clarke [77], character 166; Livezey and Zusi [88], character 1449. Musser and Clarke [83], character 314.
+# 321   Musser and Clarke [83], character 315; Musser and Clarke [77], character 167; Livezey and Zusi [88], character 1438; Mayr and Clarke [81], character 72; Livezey [13], character 66.
+# 322   Musser and Clarke [83], character 316; Musser and Clarke [77], character 168; Livezey and Zusi [88], character 1439.
+# 323   Musser and Clarke [83], character 317; Musser and Clarke [77], character 169; Worthy et al. [27], characters 85 and 138; Livezey and Zusi [88], character 1413; Livezey [13], character 64.
+# 324   Livezey and Zusi [88], character 1414.
+# 325   Musser and Clarke [83], character 318; Musser and Clarke [77], character 177; Livezey [129], character 153.
+# 326   Musser and Clarke [83], character 319; Musser and Clarke [77], character 172; Worthy et al. [27], character 86; Livezey and Zusi [88], character 1414; Livezey [129], character 1414.
+# 327   Musser and Clarke [83], character 320; Musser and Clarke [77], character 173; Worthy et al. [27], character 81; Mayr and Clarke [81], character 77; Clarke and Norell [136], character 76.
+# 328   Musser and Clarke [83], character 322; Clarke and Norell [136], character 83.
+# 329   Noncomparable where linea intermuscularis dorsolateralis absent. Musser and Clarke [83], character 323.
+# 330   Noncomparable where linea intermuscularis dorsolateralis absent. Musser and Clarke [83], character 327.
+# 331   Noncomparable for taxa without a carina. Musser and Clarke [83], character 325; Musser and Clarke [77], character 176; Livezey and Zusi [88], character 1207.
+# 332   Not comparable for taxa without a carina. Musser and Clarke [83], character 326; Musser and Clarke [77], character 183; Livezey and Zusi [88], character 1213.
+# 333   Not comparable for taxa without a carina. Musser and Clarke [83], character 327; Musser and Clarke [77], character 178; Livezey and Zusi [88], character 1218.
+# 334   Noncomparable where carina absent. Musser and Clarke [83], character 329; Musser and Clarke [77], character 185; Livezey and Zusi [88], character 1498; Clarke and Norell [136], character 72; Ericson [14], character 35.
+# 335   Musser and Clarke [77], character 178; Musser and Clarke [83], character 327; Livezey and Zusi 2006), character 1218.
+# 336   Noncomparable where carina absent. Musser and Clarke [83], character 332; Musser and Clarke [77], character 181.
+# 337   Noncomparable where carina absent. Musser and Clarke [83], character 333; Musser and Clarke [77], character 188; Livezey and Zusi [88], character 1499; Ericson [14], character 35.
+# 338   Noncomparable where carina absent. Musser and Clarke [83], character 334.
+# 339   Noncomparable where carina absent. Musser and Clarke [83], character 335.
+# 340   Noncomparable where carina absent. Musser and Clarke [83], character 336.
+# 341   Noncomparable where carina absent. Musser and Clarke [83], character 337.
+# 342   Noncomparable where carina absent. Musser and Clarke [83], character 339.
+# 343   Musser and Clarke [83], character 340; Musser and Clarke [77], character 183; Livezey and Zusi [88], character 1488; Mayr and Clarke [81], character 73.
+# 344   Noncomparable where incisura (fenestra) and/or trabecula absent. Musser and Clarke [83], character 341; Musser and Clarke [77], character 184; Livezey and Zusi [88], character 1483.
+# 345   Noncomparable where incisura (fenestra) and/or trabecula absent. Musser and Clarke [83], character 342; Musser and Clarke [77], character 185; Livezey and Zusi [88], character 1484.
+# 346   Musser and Clarke [83], character 344.
+# 347   Noncomparable where presence of trabecula uncertain or known to be absent. Musser and Clarke [83], character 345; Musser and Clarke [77], character 186; Livezey and Zusi [88], character 1485.
+# 348   Noncomparable where presence of trabecula uncertain or known to be absent. Musser and Clarke [83], character 352.
+# 349   Noncomparable where carina absent. Musser and Clarke [83], character 347.
+# 350   Musser and Clarke [83], character 348; Musser and Clarke [77], character 161.
+# 351   Noncomparable where processes absent. Musser and Clarke [83], character 352.
+# 352   Noncomparable where processes absent. Musser and Clarke [83], character 353.
+# 353   Musser and Clarke [83], character 355; Livezey and Zusi [88], character 1491.
+# 354   Musser and Clarke [83], character 356; Musser and Clarke [77], character 189; Livezey and Zusi [88], character 1491.
+# 355   Noncomparable where trabeculae absent. Musser and Clarke [83], character 357.
+# 356   Musser and Clarke [83], character 359.
+# 357   Noncomparable if no notches or fenestrae present. Musser and Clarke [83], character 360; Musser and Clarke [77], character 190; Livezey and Zusi [88], character 1492; Livezey [13], character 63.
+# 358   Musser and Clarke [83], character 366; Musser and Clarke [77], character 191; Livezey [129], character 132; Livezey [13], character 59.
+# 359   Musser and Clarke [83], character 367.
+# 360   Musser and Clarke [83], character 368; Mayr and Clarke [81], character 74; Livezey [13], character 58.
+# 361   Noncomparable where absent. Musser and Clarke [83], character 369; Clarke and Norell [136], character 69.
+# 362   Noncomparable where absent. Musser and Clarke [83], character 370.
+# 363   Noncomparable where absent. Musser and Clarke [83], character 377.
+# 364   Noncomparable where absent. Musser and Clarke [83], character 373.
+# 366   Clarke and Norell [136], character 95.
+# 367   Worthy et al. [27], character 99.
+# 368   Worthy et al. [27], character 130.
+# 369   Worthy et al. [27], character 132.
+# 371   Worthy et al. [27], character 96.
+# 372   Musser and Clarke [83], character 375; Musser and Clarke [77], character 193; Livezey and Zusi [88], character 1267.
+# 373   Musser and Clarke [83], character 376; Mayr and Clarke [81], character 64; Clarke and Norell [136], character 95.
+# 374   Noncomparable where not overhanging. Musser and Clarke [83], character 378.
+# 376   Musser and Clarke [83], character 385; Musser and Clarke [77], character 195; Livezey and Zusi [88], character 1276; Mayr and Clarke [81], character 67.
+# 377   Noncomparable where processus absent.
+# 378   Noncomparable where processus procoracoideus absent. Musser and Clarke [83], character 388; Musser and Clarke [77], character 197; Livezey and Zusi [88], character 1283.
+# 379   Noncomparable where processus procoracoideus absent or fused to head of coracoid. Musser and Clarke [83], character 385.
+# 380   Noncomparable where processus procoracoideus absent or fused to head of coracoid.
+# 381   Noncomparable where processus procoracoideus absent. Musser and Clarke [83], character 387.
+# 382   Noncomparable where processus procoracoideus absent. Musser and Clarke [83], character 388; Livezey and Zusi [88], character 1283.
+# 383   Musser and Clarke [83], character 391; Worthy et al. [27], character 95; Bertelli et al. [139], character 37; Clarke and Norell [136], character 84; Ericson [14], character 40.
+# 386   Musser and Clarke [83], character 392.
+# 391   Musser and Clarke [83], character 393; Worthy et al. [27], character 93; Livezey and Zusi [88], character 1286; Mayr and Clarke [81], character 63; Clarke and Norell [136], character 96; Ericson [14], character 37; Livezey [13], character 69.
+# 392   Musser and Clarke [83], character 394; Musser and Clarke [77], character 198; Livezey and Zusi [88], character 1286.
+# 393   Note: homology with previous character uncertain. Mayr and Clarke [81], character 66; Ericson [14], character 39.
+# 394   Musser and Clarke [83], character 395; Musser and Clarke [77], character 199; Livezey and Zusi [88], character 1292; Clarke and Norell [136], character 86.
+# 395   Clarke and Norell [136], character 93.
+# 397   Musser and Clarke [83], character 396; Musser and Clarke [77], character 200; Livezey and Zusi [88], character 1294; Mayr and Clarke [81], character 67.
+# 398   Musser and Clarke [83], character 397; Worthy et al. [27], character 135; Ericson [14], character 38.
+# 399   Musser and Clarke [83], character 398; Musser and Clarke [77], character 201; Worthy et al. [27], character 134; Bertelli and Chiappe [140], character 29; Mayr and Clarke [81], character 67; Livezey [13], character 70.
+# 400   Musser and Clarke [83], character 399.
+# 401   Musser and Clarke [83], character 400.
+# 402   Musser and Clarke [83], character 401; Livezey [129], character 194.
+# 403   Noncomparable where crista extends along length of coracoid. Musser and Clarke [83], character 402.
+# 404   Noncomparable where absent. Musser and Clarke [83], character 403; Musser and Clarke [77], character 202; Livezey [129], character 194.
+# 405   Noncomparable where absent. Musser and Clarke [83], character 402.
+# 406   Musser and Clarke [83], character 405; Clarke and Norell [136], character 92.
+# 407   Musser and Clarke [83], character 406.
+# 408   Musser and Clarke [83], character 407.
+# 409   Musser and Clarke [83], character 408.
+# 410   Musser and Clarke [83], character 409; Musser and Clarke [77], character 203; Livezey and Zusi [88], character 1303.
+# 411   Musser and Clarke [83], character 413.
+# 412   Musser and Clarke [83], character 414.
+# 413   Musser and Clarke [83], character 412.
+# 414   Musser and Clarke [83], character 413.
+# 415   Musser and Clarke [83], character 414; Livezey and Zusi [88], character 1314.
+# 417   Musser and Clarke [83], character 415; Musser and Clarke [77], character 205; Livezey and Zusi [88], character 1314.
+# 418   Based on discussion in Mayr et al. [11].
+# 419   Musser and Clarke [83], character 416; Worthy et al. [27], character 144.
+# 420   Musser and Clarke [83], character 417; Mayr and Clarke [81], character 63; Ericson [14], character 52; Livezey [13], character 67.
+# 421   Noncomparable where apophysis absent. Musser and Clarke [83], character 418; Worthy et al. [27], character 142; Clarke and Norell [136], character 138; Ericson [14], character 52.
+# 422   Noncomparable where apophysis absent. Musser and Clarke [83], character 419.
+# 423   Noncomparable where apophysis absent. Musser and Clarke [83], character 420.
+# 424   Musser and Clarke [83], character 422; Ericson [14], character 44.
+# 425   Musser and Clarke [83], character 423.
+# 426   Musser and Clarke [83], character 427; Worthy et al. [27], character 143.
+# 427   Musser and Clarke [83], character 425.
+# 428   Musser and Clarke [83], character 426.
+# 429   Musser and Clarke [83], character 427.
+# 431   Musser and Clarke [83], character 428.
+# 432   Musser and Clarke [83], character 429; Clarke and Norell [136], character 88.
+# 433   Musser and Clarke [83], character 431.
+# 434   Worthy et al. [27], character 143.
+# 437   Worthy et al. [27], character 89; Clarke and Norell [136], character 133; Ericson [14], character 48; Livezey [13], character 68.
+# 438   Clarke and Norell [136], character 134.
+# 440   Musser and Clarke [83], character 433; Musser and Clarke [77], character 206; see also Musser et al. (2019), character 41 for further discussion.
+# 441   Musser and Clarke [83], character 434; Worthy et al. [27], character 90.
+# 442   Musser and Clarke [83], character 436; Musser and Clarke [77], character 207; Livezey and Zusi [88], character 1260; Clarke and Norell [136], character 131; Ericson [14], character 49.
+# 443   Musser and Clarke [83], character 437; Musser and Clarke [77], character 208; Livezey and Zusi [88], character 1257.
+# 444   Musser and Clarke [83], character 438; Musser and Clarke [77], character 209.
+# 445   Musser and Clarke [83], character 439.
+# 446   Musser and Clarke [83], character 440.
+# 447   Musser and Clarke [83], character 442; Musser and Clarke [77], character 213; Livezey and Zusi [88], character 1264; Clarke and Norell [136], character 130.
+# 448   Musser and Clarke [83], character 444.
+# 449   Mayr (2004), character 4; Clarke and Norell [136], character 132.
+# 450   Musser and Clarke [83], character 445; Musser and Clarke [77], character 214; Worthy et al. [27], character 128 and 142; Livezey and Zusi [88], character 1364; Ericson [14], character 54.
+# 451   Musser and Clarke [83], character 452; Musser and Clarke [77], character 213.
+# 452   Musser and Clarke [83], character 447; Musser et al. [142], character 65l; Worthy et al. [27], character 125; Mayr and Clarke [81], character 76.
+# 453   Musser and Clarke [83], character 448; Musser and Clarke [77], character 215; Livezey and Zusi [88], character 1358.
+# 454   Musser and Clarke [83], character 449; Musser and Clarke [77], character 221; Norell and Clakre [86], character 139; Bertelli et al. [139], character 54; Ericson [14], characters 52 and 53.
+# 457   Note: see Hiroshige and Yoshikazu (2007). Worthy et al. [27], character 127.
+# 458   Musser and Clarke [83], character 450; Musser and Clarke [77], character 216; Livezey and Zusi [88], character 1414-1415; Mayr and Clarke [81], character 83.
+# 459   Mayr and Clarke [81], character 83.
+# 460   Musser and Clarke [83], character 451; Worthy et al. [27], character 148.
+# 461   Noncomparable where absent. Musser and Clarke [83], character 452; Worthy et al. [27], character 149.
+# 462   Based on description in Clarke and Norell [126].
+# 463   Noncomparable where absent.
+# 464   Musser and Clarke [83], character 453; Musser and Clarke [77], character 219; Livezey [129], character 202.
+# 465   Musser and Clarke [77], character 220; Musser and Clarke [83], character 454.
+# 466   Musser and Clarke [83], character 455.
+# 467   Musser and Clarke [83], character 456.
+# 468   Musser and Clarke [77], character 222; Livezey and Zusi [88], character 1428. Musser and Clarke [83], character 457; Ericson [14], character 57.
+# 469   Musser and Clarke [83], character 458; Musser and Clarke [77], character 223; Livezey and Zusi [88], character 1431.
+# 470   Musser and Clarke [83], character 459; Musser and Clarke [77], character 223; Livezey and Zusi [88], character 1431.
+# 472   Musser and Clarke [83], character 520; Musser and Clarke [77], character 231; Worthy et al. [27], character 122; Livezey and Zusi [88], character 1383; Bertelli, Giannini and Goloboff [141], character 52.
+# 473   Musser and Clarke [83], character 521; Musser and Clarke [77], character 227; Livezey and Zusi [88], character 1413.
+# 474   Musser and Clarke [83], character 522; Musser and Clarke [77], character 228; Livezey and Zusi [88], character 1354.
+# 475   Musser and Clarke [83], character 523; Musser and Clarke [77], character 229; Livezey and Zusi [88], character 1374; Clarke and Norell [136], character 142; Ericson [14], character 56.
+# 476   Musser and Clarke [83], character 524.
+# 477   Musser and Clarke [83], character 525; Musser and Clarke [77], character 230; Livezey and Zusi [88], character 1388.
+# 478   Clarke and Norell [136], character 143.
+# 479   Musser and Clarke [83], character 526; Musser and Cracraft [77], character 61; Worthy et al. [27], character 126.
+# 480   Musser and Clarke [83], character 527; Musser and Clarke [77], character 232; Bertelli et al. [139], character 56.
+# 481   Worthy et al. [27], character 145.
+# 482   Noncomparable where not prominent. Worthy et al. [27], character 146.
+# 483   Musser and Clarke [83], character 528.
+# 486   Musser and Clarke [83], character 529; Musser and Clarke [77], character 236; Worthy et al. [27], character 145; Livezey and Zusi [88], character 1488.
+# 487   Musser and Clarke [83], character 477; Worthy et al. [27], character 137; Clarke and Norell [136], character 122.
+# 488   Not comparable for Spheniscidae. Musser and Clarke [83], character 472; Musser and Clarke [77], character 237; Livezey and Zusi [88], character 1488; Mayr and Clarke [81], character 81; Clarke and Norell [136], characters 127 and 140.
+# 489   Musser and Clarke [83], character 473; Musser and Clarke [77], character 239; Livezey and Zusi [88], character 1520.
+# 490   Musser and Clarke [83], character 474; Musser and Clarke [77], character 270; Livezey and Zusi [88], character 1456; Mayr and Clarke [81], character 138.
+# 491   Musser and Clarke [83], character 475; Musser and Clarke [77], character 274; Livezey and Zusi [88], character 1447.
+# 492   Clarke and Norell (2001), character 125.
+# 493   Not comparable for Spheniscidae. Musser and Clarke [83], character 478; Musser and Clarke [77], character 275; Livezey and Zusi [88], character 1492.
+# 494   Not comparable for Spheniscidae. Musser and Clarke [83], character 485; Musser and Clarke [77], character 276; Livezey and Zusi [88], character 1496.
+# 495   Musser and Clarke [83], character 4138; Musser and Clarke [77], character 277; Livezey and Zusi [88], character 1497.
+# 496   Musser and Clarke [83], character 481; Musser and Clarke [77], character 278; Livezey and Zusi [88], character 1502.
+# 497   Musser and Clarke [83], character 488; Musser and Clarke [77], character 285; Livezey and Zusi [88], character 1505.
+# 498   Musser and Clarke [83], character 483.
+# 499   Musser and Clarke [83], character 484.
+# 500   Musser and Clarke [83], character 485.
+# 501   Clarke and Norell [136], character 133.
+# 502   Musser and Clarke [83], character 486.
+# 503   Musser and Clarke [83], character 487.
+# 504   Musser and Clarke [83], character 488; Worthy et al. [27], character 153; Mayr and Clarke [81], character 84.
+# 506   Musser and Clarke [83], character 490; Musser and Clarke [77], character 251; Worthy et al. [27], character 156; Livezey [129], character 236.
+# 507   Musser and Clarke [83], character 491; Worthy et al. [27], character 161; Livezey [129], character 272; Mayr (2013), character 27.
+# 508   Worthy et al. [27], character 160; Clarke and Norell [136], character 152.
+# 509   Livezey [13], character 73.
+# 511   Worthy et al. [27], character 163; Clarke and Norell [136], character 142.
+# 513   Musser and Clarke [83], character 492; Mayr (2004), character 7; Mayr and Clarke [81], character 85; Livezey [13], character 75.
+# 514   Musser and Clarke [83], character 493; Musser and Clarke [77], character 252; Livezey [129], character 238.
+# 515   Musser and Clarke [83], character 494; Musser and Clarke [77], character 253; Worthy et al. [27], character 169; Clarke and Norell [136], character 149; Livezey [129], character 274; Livezey [13], character 74.
+# 516   Musser and Clarke [83], character 495; Musser and Clarke [77], character 254; Livezey [129], character 253.
+# 517   Worthy et al. [27], character 177; Clarke and Norell [136], character 147.
+# 518   Worthy et al. [27], character 172; Clarke and Norell [136], character 148.
+# 519   Musser and Clarke [83], character 496.
+# 520   Ericson [14], character 27.
+# 521   Bertelli et al. [139], character 178; Musser and Clarke [83], character 498.
+# 522   Note: Here incomplete fusion is defined by a lack of fusion across entire or almost entire ventral suture. Noncomparable where iliac blades completely unfused to synsacrum. Musser and Clarke [83], character 499; Musser and Clarke [77], character 281.
+# 523   Musser and Clarke [83], character 500; Musser and Clarke [77], character 255; Worthy et al. [27], character 173; Livezey and Zusi [88], character 1890.
+# 524   Musser and Cracraft (219), character 256; Livezey and Zusi [88], character 1814; Mayr and Clarke [81], character 852.
+# 525   Noncomparable where carina iliaca dorsales absent. Musser and Clarke [83], character 503.
+# 526   Musser and Clarke [83], character 504; Musser and Clarke [77], character 257; Livezey and Zusi [88], character 1819.
+# 527   Musser and Clarke [83], character 505; Musser and Clarke [77], character 258; Livezey and Zusi [88], character 1883.
+# 528   Musser and Clarke [83], character 506.
+# 529   Musser and Clarke [83], character 507; Clarke and Norell [136], character 161.
+# 530   Musser and Clarke [83], character 508; Musser and Clarke [77], character 259; Worthy et al. [27], character 184; Livezey and Zusi [88], character 1813; Mayr and Clarke [81], character 93; Clarke and Norell [136], character 159.
+# 531   Noncomparable where absent. Musser and Clarke [77], character 259; Livezey and Zusi [88], character 1813; Mayr ad Clarke (2003), character 93.
+# 532   Noncomparable where preacetabulear tubercles absent. Musser and Clarke [83], character 513; Musser and Clarke [77], character 259; Livezey and Zusi [88], character 1813.
+# 533   Musser and Clarke [83], character 514; Musser and Clarke [77], character 260; Worthy et al. [27], character 181; Livezey and Zusi [88], character 1845.
+# 534   Musser and Clarke [83], character 512.
+# 535   Musser and Clarke [77], character 263.
+# 536   Musser and Clarke [83], character 515; Musser and Clarke [77], character 265; Worthy et al. [27], character 188; Livezey and Zusi [88], character 1851.
+# 537   Musser and Clarke [83], character 516; Musser and Clarke [77], character 268; Livezey and Zusi [88], character 1783.
+# 538   Musser and Clarke [83], character 517; Musser and Clarke [77], character 268; Livezey and Zusi [88], character 1783.
+# 539   Musser and Clarke [83], character 518; Musser and Clarke [77], character 269.
+# 540   Musser and Clarke [83], character 519; Livezey [13], character 84.
+# 541   Noncomparable where not dorsally protruding. Musser and Clarke [83], character 520.
+# 542   Noncomparable for Paleognathae. Musser and Clarke [83], character 521; Musser and Clarke [77], character 272; Livezey [129], character 286.
+# 543   Musser and Clarke [83], character 522; Musser and Clarke [77], character 273; Worthy et al. [27], character 183; Mayr and Clarke [81], character 94; Clarke and Norell [136], character 154; Cracraft and Clarke [85], character 27; Livezey [13], character 78.
+# 544   Noncomparable for Paleognathae. Musser and Clarke [83], character 523; Musser and Clarke [77], character 275.
+# 545   Noncomparable for Paleognathae. Musser and Clarke [83], character 525; Musser and Clarke [77], character 278; Livezey and Zusi [88], character 1892.
+# 546   Noncomparable for Paleognathae. Musser and Clarke [83], character 527; Musser and Clarke [77], character 2138.
+# 547   Noncomparable where absent or where ilioischiadic foramen not closed caudally.
+# 549   Musser and Clarke [83], character 528; Musser and Clarke [77], character 288.
+# 550   Noncomparable where fused posteriorly to close ilioischiadic foramen. Clarke and Norell 2001, character 155.
+# 551   Musser and Clarke [83], character 529; Musser and Clarke [77], character 283.
+# 552   Musser and Clarke [83], character 531; Musser and Clarke [77], character 284; Livezey and Zusi [88], character 1853; Clarke and Norell [136], character 163.
+# 553   Noncomparable for Paleognathae. Musser and Clarke [83], character 532; Musser and Clarke [77], character 286; Worthy et al. [27], character 1438; Livezey and Zusi [88], character 14382; Mayr and Clarke [81], character 95; Ericson [14], character 31; Livezey [13], character 85.
+# 554   Noncomparable where recessus caudalis fossae absent. Musser and Clarke [83], character 533.
+# 555   Noncomparable where absent. Musser and Clarke [83], character 534; Musser and Clarke [77], character 286; Worthy et al. [27], character 1438; Livezey and Zusi [88], character 14382; Mayr and Clarke [81], character 95.
+# 556   Musser and Clarke [83], character 536; Musser and Clarke [77], character 289.
+# 557   Musser and Clarke [83], character 537.
+# 558   Musser and Clarke [83], character 539.
+# 559   Musser and Clarke [83], character 541; Musser and Clarke [77], character 292; Ericson [14], character 33.
+# 564   Musser et al. (2019), character 88. Musser and Clarke [83], character 542.
+# 567   Musser and Clarke [83], character 543.
+# 568   Musser and Clarke [83], character 544; Ericson [14], character 30.
+# 569   Musser and Clarke [83], character 545; Musser and Clarke [77], character 294; Worthy et al. [27]; character 185; Livezey and Zusi [88], character 1928.
+# 570   Musser and Clarke [83], character 552; Musser and Clarke [77], character 295; Livezey and Zusi [88], character 2006.
+# 571   Musser and Clarke [83], character 547; Musser and Clarke [77], character 296; Livezey and Zusi [88], character 1945; Livezey [13], character 81.
+# 572   Note: Not to be confused with dorsal angle (can be seen in Rallidae) that is a point of attachment between pubis and ischium. Musser and Clarke [83], character 548; Musser and Clarke [77], character 297; Worthy et al. [27], character 186; Livezey and Zusi [88], character 1940.
+# 573   Musser and Clarke [83], character 549.
+# 574   Musser and Clarke [77], character 298; Bertelli et al. [139], character 138. Musser and Clarke [83], character 550.
+# 575   Musser and Clarke [83], character 552; Musser and Clarke [77], character 299; Mayr and Clarke [81], character 97.
+# 576   Musser and Clarke [83], character 553; Musser and Clarke [77], character 300; Livezey [129], character 301.
+# 577   Musser and Clarke [83], character 554; Musser and Clarke [77], character 301; Worthy et al. [27], character 189; Livezey and Zusi [88], character 1978.
+# 578   Musser and Clarke [83], character 555; Musser and Clarke [77], character 303; Livezey and Zusi [88], character 1975.
+# 579   Musser and Clarke [83], character 556; Worthy et al. [27], character 192; Mayr and Clarke [81], character 98.
+# 581   Noncomprable where absent.
+# 585   Musser and Clarke [83], character 558; Musser and Clarke [77], character 306; Worthy et al. [27], character 215; Livezey and Zusi [88], character 2047.
+# 586   Musser and Clarke [83], character 559; Musser and Clarke [77], character 307; Worthy et al. [27], character 216; Livezey and Zusi [88], character 2048.
+# 587   Musser and Clarke [83], character 560; Worthy et al. [27], character 127.
+# 588   Musser and Clarke [83], character 561; Musser and Clarke [77], character 314; Livezey [129], character 308.
+# 590   Musser and Clarke [83], character 562; Musser and Clarke [77], character 312; Worthy et al. [27], character 213; Livezey and Zusi [88], character 2012.
+# 592   Musser and Clarke [83], character 564; Musser and Clarke [77], character 314; Livezey and Zusi [88], character 2027.
+# 593   Musser and Clarke [83], character 565; Musser and Clarke [77], character 315; Worthy et al. [27], character 219; Livezey and Zusi [88], character 2013.
+# 594   Musser and Clarke [83], character 567; Musser and Clarke [77], character 316; Worthy et al. [27], character 212; Livezey and Zusi [88], character 2030.
+# 595   Musser and Clarke [83], character 569; Musser and Clarke [77], character 318; Worthy et al. [27], character 218; Livezey and Zusi [88], character 2042.
+# 596   Musser and Clarke [83], character 570.
+# 597   Musser and Clarke [83], character 572.
+# 600   Musser and Clarke [83], character 573; Musser and Clarke [77], character 321; Livezey and Zusi [88], character 2142.
+# 601   Musser and Clarke [83], character 574.
+# 602   Musser and Clarke [83], character 575; Musser and Clarke [77], character 322; Livezey and Zusi [88], character 2143.
+# 603   Musser and Clarke [83], character 576.
+# 604   Musser and Clarke [83], character 583.
+# 605   Musser and Clarke [83], character 585; Musser and Clarke [77], character 327.
+# 606   Musser and Clarke [83], character 5138.
+# 607   Musser and Clarke [83], character 581; Worthy et al. [27], character 222; Mayr and Clarke [81], character 99; Livezey [13], character 85.
+# 608   Musser and Clarke [83], character 588.
+# 609   Musser and Clarke [83], character 583.
+# 610   Musser and Clarke [83], character 584; Musser and Clarke [77], character 329; Worthy et al. [27], character 225; Livezey and Zusi [88], character 2088.
+# 611   Musser and Clarke [83], character 585.
+# 612   Musser and Clarke [83], character 586.
+# 613   Musser and Clarke [83], character 588.
+# 614   Musser and Clarke [83], character 589; Musser and Clarke [77], character 328; Livezey and Zusi [88], character 2078.
+# 615   Note: not to be confused with muscular linea.
+# 616   Musser and Clarke [83], character 590; Musser and Clarke [77], character 328; Livezey and Zusi [88], character 2078.
+# 617   Musser and Clarke [83], character 591.
+# 618   Musser and Clarke [83], character 592.
+# 619   Musser and Clarke [83], character 593.
+# 620   Musser and Clarke [83], character 594.
+# 621   Musser and Clarke [83], character 595.
+# 622   Musser and Clarke [83], character 596.
+# 623   Musser and Clarke [83], character 597; Musser and Clarke [77], character 331; Livezey and Zusi [88], character 2094.
+# 624   Musser and Clarke [83], character 598; Musser and Clarke [77], character 332; Worthy et al. [27], character 229; Livezey and Zusi [88], character 2099.
+# 625   Musser and Clarke [83], character 599.
+# 626   Musser and Clarke [83], character 601; Worthy et al. [27], character 230.
+# 627   Musser and Clarke [83], character 602.
+# 628   Musser and Clarke [83], character 605; Musser and Clarke [77], character 335; Livezey and Zusi [88], character 2128.
+# 629   Musser and Clarke [83], character 606; Musser and Clarke [77], character 336; Livezey and Zusi [88], character 2129.
+# 630   Musser and Clarke [83], character 607.
+# 631   Musser and Clarke [83], character 608; Musser and Clarke [77], character 337; Worthy et al. [27], character 232.
+# 632   Musser and Clarke [83], character 609.
+# 633   Musser and Clarke [83], character 613; Musser and Clarke [77], character 338.
+# 634   Musser and Clarke [83], character 613; Musser and Clarke [77], character 341.
+# 635   Musser and Clarke [83], character 614; Musser and Clarke [77], character 341.
+# 636   Noncomparable where depressio epicondylaris lateralis absent. Musser and Clarke [83], character 615.
+# 637   Musser and Clarke [83], character 617.
+# 638   Noncomparable where depressio epicondylaris absent. Musser and Clarke [83], character 619.
+# 639   Worthy et al. [27], character 274; Livezey [13], character 87.
+# 640   Musser and Clarke [83], character 620; Worthy et al. [27], character 275; Livezey and Zusi [88], character 2142.
+# 641   Worthy et al. [27], character 272; Mayr and Clarke [81], character 130; Clarke and Norell [136], character 1438; Ericson [14], character 68.
+# 642   Musser and Clarke [83], character 623.
+# 643   Mayr and Clarke [81], character 131. Musser and Clarke [83], character 627; Mayr and Clarke [81], character 131.
+# 644   Noncomparable where tubercle absent. Musser and Clarke [83], character 625; Mayr and Clarke [81], character 131.
+# 645   Musser and Clarke [83], character 626.
+# 646   Noncomparable where crista absent. Musser and Clarke [83], character 627.
+# 647   Noncomparable where crest absent. Musser and Clarke [83], character 628.
+# 648   Musser and Clarke [83], character 630; Worthy et al. [27], character 235; Clarke and Norell [136], character 185; Livezey [13], character 86.
+# 649   Musser and Clarke [83], character 631; Clarke and Norell [136], character 188.
+# 650   Noncomparable where absent. Musser and Clarke [83], character 632.
+# 651   Noncomparable where absent. Musser and Clarke [83], character 633.
+# 652   Musser and Clarke [83], character 636; Worthy et al. [27], character 277.
+# 653   Musser and Clarke [83], character 637; Worthy et al. [27], character 273; Ericson [14], character 69.
+# 654   Musser and Clarke [83], character 638.
+# 655   Musser and Clarke [83], character 639.
+# 656   Livezey [13], character 88.
+# 657   Cracraft and Clarke [85], character 28.
+# 658   Musser and Clarke [83], character 641.
+# 659   Musser and Clarke [83], character 642.
+# 660   Musser and Clarke [83], character 643.
+# 661   Musser and Clarke [83], character 644.
+# 662   Musser and Clarke [83], character 645.
+# 663   Musser and Clarke [83], character 652.
+# 664   Musser and Clarke [83], character 647; Worthy et al. [27], characters 254 and 255.
+# 665   Musser and Clarke [83], character 648; Musser and Clarke [77], character 352; Livezey and Zusi [88], character 2250.
+# 666   Musser and Clarke [83], character 649; Musser and Clarke [77], character 347; Livezey and Zusi [88], character 2258.
+# 667   Musser and Clarke [83], character 650; Musser and Clarke [77], character 348; Wrothy et al. (2017), character 261; Livezey and Zusi [88], character 2257.
+# 668   Musser and Clarke [83], character 651; Musser and Clarke [77], character 349; Livezey [129], character 336.
+# 669   Musser and Clarke [83], character 652.
+# 670   Noncomparable where muscle absent or sulcus/canal for muscle absent/indiscernible, or where homology is uncertain. Musser and Clarke [83], character 653; Musser and Clarke [77], character 350; Livezey and Zusi [88], characters 2284-2286; Mayr and Clarke [81], character 133.
+# 671   Noncomparable where not enclosed in canal. Musser and Clarke [83], character 654.
+# 672   Noncomparable where muscle absent or sulcus/canal for muscle absent/indiscernible, or where homology is uncertain. Musser and Clarke [83], character 655; Musser and Clarke [77], character 352; Bertelli et al. [139], character 75.
+# 673   Noncomparable where muscle absent or sulcus/canal for muscle absent/indiscernible, or where homology is uncertain. Musser and Clarke [83], character 657; Mayr and Clarke [81], character 136.
+# 674   Worthy et al. [27], character 258.
+# 675   Noncomparable where absent or only one large canal is present.
+# 677   Musser and Clarke [83], character 658; Musser and Clarke [77], character 354; Livezey and Zusi [88], character 2259; Mayr and Clarke [81], character 134.
+# 678   Musser and Clarke [83], character 660; Mayr (2004), character 35.
+# 679   Musser and Clarke [83], character 661; Musser and Clarke [77], character 353; Livezey and Zusi [88], character 2264.
+# 680   Musser and Clarke [83], character 662.
+# 681   Musser and Clarke [83], character 663.
+# 682   Musser and Clarke [83], character 664; Musser and Clarke [77], character 354; Livezey and Zusi [88], character 2259.
+# 683   Musser and Clarke [83], character 667.
+# 684   Musser and Clarke [83], character 668; Musser and Clarke [77], character 355; Livezey and Zusi [88], character 2264.
+# 685   Noncomparable where only one foramen is present. Musser and Clarke [83], character 669; Musser and Clarke [77], character 356. Ksepka and Clarke (2012), character 78.
+# 686   Musser and Clarke [83], character 670; Musser and Clarke [77], character 357; Worthy et al. [27], character 262; Livezey and Zusi [88], character 2305.
+# 687   Musser and Clarke [83], character 677.
+# 688   Musser and Clarke [83], character 672; Worthy et al. [27], character 264.
+# 689   Noncomparable for taxa with scoring (1) for character (canal) due to fusion of tuberosities. Musser and Clarke [83], character 673; Worthy et al. [27], character 263.
+# 690   Clarke and Norell [136], character 196; Worthy et al 2017, character 277; Livezey 1997, character 91.
+# 691   Musser and Clarke [83], character 676; Worthy et al. [27], character 272; Livezey and Zusi [88], character 2312.
+# 692   Worthy et al. [27], character 283; Livezey [13], character 92.
+# 693   Musser and Clarke [83], character 683; Musser and Clarke [77], character 363; Livezey and Zusi [88], character 2329.
+# 694   Musser and Clarke [83], character 678; Worthy et al. [27], character 276; Livezey and Zusi [88], character 2352.
+# 695   Noncomparable in absence of ala. Musser and Clarke [83], character 685; Musser and Clarke [77], character 364; Livezey and Zusi [88], character 2352.
+# 697   Musser and Clarke [83], character 681; Musser and Clarke [77], character 365.
+# 698   Clarke and Norell [136], character 201.
+# 699   Musser and Clarke [83], character 688; Musser and Clarke [77], character 366; Livezey and Zusi [88], character 2349.
+# 700   Musser and Clarke [83], character 684; Worthy et al. [27], character 273; Clarke and Norell [136], character 202; Livezey [13], character 94.
+# 701   Musser and Clarke [83], character 685; Musser and Clarke [77], character 368; Worthy et al. [27], character 274; Clarke and Norell [136], character 197; Livezey [129], character 354.
+# 702   Mayr and Clarke [81], character 138. Musser and Clarke [83], character 686; Clarke and Norell [136], character 138.
+# 703   Note: not to be confused with flange on plantar surface of trochlea metatarsi II, common in many genera. Musser and Clarke [83], character 687.
+# 704   Bertelli et al. [139], character 76. Musser and Clarke [83], character 688.
+# 705   Musser and Clarke [83], character 691; Mayr and Clarke [81], character 143; Livezey [13], character 96.
+# 706   Musser and Clarke [83], character 693.
+# 707   Worthy et al. [27], character 285; Mayr and Clarke [81], characters 141 and 142.
+# 708   Mayr and Clarke [81], character 147; McKitrick [143], character 8.
+# 709   Mayr and Clarke [81], character 148; McKitrick [143], character 8.
+# 710   Worthy et al. [27], character 288; also based on descriptions and CT scans presented in Clarke et al. [40].
+# 711   Worthy et al. [27], character 289; also based on descriptions and CT scans presented in Clarke et al. [40].
+# 712   Based on ecomorphological attribute characters of Livezey [13].
+# 713   Based on swimming mode categories of Hinic-Frlog and Motani [102].
+# 714   Based on ecomorphological attribute characters of Livezey [13].
+# 717   Based on feeding modes interpreted from thorough literature compilation presented in Li and Clarke [17].

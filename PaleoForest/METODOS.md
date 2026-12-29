@@ -1,13 +1,19 @@
-# PaleoForest 2.2.2 · Fósiles de Chile
+# PaleoForest 2.6.0 · Fósiles de Chile
 
 ## Qué calcula la aplicación
 
 Cada conjunto conserva sus propios taxones, columnas y definiciones de estados. Para estudiar una especie se carga la matriz completa de su grupo. Concatenar las filas de *Gonkoken* y *Stegouros* produciría una comparación sin homología de caracteres establecida. Tampoco se deben comparar directamente los largos de matrices diferentes.
 
-**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. Los árboles que acompañan a los cinco casos destacados en [Novedades](NOVEDADES.md) fueron calculados por PaleoForest. Las publicaciones y sus suplementos aportan las matrices y los puntos de comparación.
+**Abrir matriz** permite editar y ejecutar una nueva búsqueda. **Analizar árboles** usa las topologías guardadas y calcula de nuevo sus puntajes, distancias Robinson–Foulds, agrupamientos y medoides. El catálogo combina árboles de archivos de ejemplo y búsquedas de PaleoForest. Esta tabla presenta una selección de estudios. El [inventario de las 34 matrices](examples/README.md) detalla su procedencia y la [cobertura por ficha](COBERTURA_260.tsv) identifica las filas seleccionadas. Los rangos disponibles en la tabla cuentan las edades de los archivos antes de aplicar estimaciones.
 
 | Especie y fuente | Taxones × caracteres | Ordenados | Árboles retenidos | Pasos por árbol | Rangos disponibles |
 |---|---:|---:|---:|---:|---:|
+| *Arackar licanantay* · Rubilar-Rogers et al. (2021) | 88 × 405 | 24 | 96 | 1322 | 77 de 88 · PBDB |
+| *Burkesuchus mallingrandensis* · Novas et al. (2021) | 111 × 448 | 0 | 100 | — | 87 de 111 · PBDB |
+| *Domeykodactylus ceciliae* · Longrich et al. (2018), bloque discreto | 132 × 220 | 32 | 50 | 907 | 0 de 132 |
+| *Megatherium medinae* · Brandoni (2006) | 18 × 34 | 2 | 300 | 55 | 0 de 18 |
+| *Pelagornis chilensis* · Field et al. (2020) | 39 × 297 | 64 | 1 | 1492 | 0 de 39 |
+| *Pelagornis chilensis* · Musser y Clarke (2024) | 41 × 719 | 3 | 3 | 2850 | 0 de 41 |
 | *Gonkoken nanoi* · Alarcón-Muñoz et al. (2023) | 77 × 365 | 0 | 6 | 1335 | 77 de 77 · S8 |
 | *Stegouros elengassen* · Riguetti et al. (2022) | 75 × 383 | 21 | 100 | 1268 | 71 de 75 · PBDB |
 | *Stegouros elengassen* · Frauenfelder et al. (2022) | 66 × 190 | 0 | 100 | 698 | 58 de 66 · PBDB |
@@ -130,7 +136,9 @@ Cuando falta la edad de un taxón reconocido, la aplicación añade una estimaci
 
 Las edades de *Gonkoken* corresponden a la planilla S8. Para las dos matrices de *Stegouros* se añadió una capa independiente de rangos de la [Paleobiology Database](https://paleobiodb.org/), consultada el 26 de diciembre de 2026. Estos intervalos pueden ser más amplios que las dataciones de un ejemplar concreto. El archivo `ages.csv` registra en `SOURCE` la identificación del taxón y la referencia de PBDB para auditar cada registro.
 
-La consulta usó `occs/taxa.json` de la API 1.2 con `base_name`, `show=app,classext`, `vocab=pbdb` y `limit=all`. Se exigió coincidencia exacta con el nombre consultado y el nombre aceptado, rango de especie y dos límites numéricos válidos en `firstapp_max_ma` y `lastapp_min_ma`. Para la comparación se reemplazaron los guiones bajos por espacios y se quitaron los espacios externos. Se conservaron sin cambios las etiquetas de la matriz. No se asignaron edades automáticamente por similitud de nombre.
+Las consultas de *Stegouros* usaron `occs/taxa.json` de la API 1.2 con `base_name`, `show=app,classext`, `vocab=pbdb` y `limit=all`. Se exigió coincidencia exacta con el nombre consultado y el nombre aceptado, rango de especie y dos límites numéricos válidos en `firstapp_max_ma` y `lastapp_min_ma`. Para la comparación se reemplazaron los guiones bajos por espacios y se quitaron los espacios externos. Se conservaron sin cambios las etiquetas de la matriz. No se asignaron edades automáticamente por similitud de nombre.
+
+En *Arackar* y *Burkesuchus* se sustituyeron las edades heredadas por [consultas de PBDB del 28 de diciembre de 2026](PBDB_260.tsv). El registro conserva el nombre consultado para cada fila, incluidas las equivalencias de nombres abreviados, el rango taxonómico, los identificadores y la consulta por lote. Se usan los extremos de primera y última aparición del taxón en PBDB. Las coincidencias de género (6 en *Arackar* y 72 en *Burkesuchus*) pueden abarcar distintas especies. Quedaron sin coincidencia única 11 y 24 filas, respectivamente. En conjunto, los cuatro CSV de PBDB contienen 293 rangos. El quinto CSV contiene los 77 de S8, sin las columnas de incertidumbre de la planilla.
 
 Con al menos dos rangos disponibles, la figura temporal muestra el subárbol de los taxones fechados y explicita la cobertura. Se suprimen solo en la figura las hojas sin edad y los nodos que quedarían con un único descendiente. La matriz, la parsimonia, las distancias, los medoides y la descarga **Newick completo** conservan todos los taxones. **Edades** permite completar los faltantes por CSV o manualmente. Las consultas externas requieren internet. La imputación por las medias de FAD y LAD es opcional, reduce la variación y queda marcada en los resultados.
 
@@ -140,7 +148,7 @@ Se acredita a los autores citados y a los colaboradores de PBDB. Las matrices de
 
 El [formato NEXUS](https://doi.org/10.1093/sysbio/46.4.590) permite almacenar matrices y árboles en bloques separados. [Mesquite](https://www.mesquiteproject.org/Files.html) admite además instrucciones que dependen de sus propios módulos. PaleoForest lee una matriz morfológica `STANDARD` en `DATA` o `CHARACTERS`, con filas etiquetadas, sin intercalado y con un símbolo por estado de 0 a 9 o de A a V. Se leen los conjuntos activos estándar `TYPESET`, `WTSET` y `EXSET` con rangos de caracteres. Los índices se convierten de base uno a base cero al escribir `ccode`.
 
-Al exportar a NEXUS se conservan en las celdas originales los paréntesis del polimorfismo y las llaves de la incertidumbre. El motor y el archivo TNT los tratan como conjuntos de estados. Las celdas con estados múltiples creadas en el editor se exportan como incertidumbre. Un archivo TNT por sí solo no permite reconstruir la distinción NEXUS original. Los modelos probabilísticos de Mesquite, comandos externos, notas, etiquetas de caracteres y otros bloques de un proyecto no se reproducen en el archivo de salida. Conserva el NEXUS original y el JSON de PaleoForest. El lector de matrices omite los bloques de árboles.
+Al exportar a NEXUS se conservan en las celdas originales los paréntesis del polimorfismo y las llaves de la incertidumbre. El motor y el archivo TNT los tratan como conjuntos de estados. Las celdas con estados múltiples creadas en el editor se exportan como incertidumbre. Un archivo TNT por sí solo no permite reconstruir la distinción NEXUS original. Los modelos probabilísticos de Mesquite, comandos externos, notas y otros bloques de un proyecto no se reproducen en el archivo de salida. Conserva el NEXUS original y el JSON de PaleoForest. Las etiquetas de caracteres se exportan en `CHARSTATELABELS`. En la exportación conjunta se conservan las longitudes de rama y las etiquetas internas de los árboles disponibles. El lector de matrices omite los bloques de árboles.
 
 PaleoForest realiza la búsqueda con su motor JavaScript. Los archivos de intercambio permiten llevar los resultados a otras aplicaciones. Esta versión se comprobó leyendo los archivos S1 y Soto de los autores, comparando cada celda con la matriz TNT y reabriendo las exportaciones NEXUS con CommonNexus y DendroPy. La prueba integrada `node tests/mesquite.cjs` recorre los seis conjuntos en ambos formatos y comprueba la lectura de los índices TNT de los árboles. Las aplicaciones de escritorio Mesquite y TNT no se ejecutaron en estas pruebas.
 
@@ -171,6 +179,8 @@ Las dieciséis corridas usan adición aleatoria, un hilo, fusión, tope de 100 t
 
 ```bash
 node tests/imports.cjs
+node tools/auditar.cjs
+node tests/numeric-audit.cjs --completa
 node tools/calcular.cjs gonkoken
 node tools/calcular.cjs stegouros
 node tools/calcular.cjs stegouros-f
@@ -191,3 +201,13 @@ node tools/calcular.cjs altitypotherium
 
 En la interfaz, Fitch trata caracteres no ordenados y Wagner los ordenados. Sankoff usa costos de transición declarados por el usuario y admite pesos fijos. La opción de pesos implícitos minimiza la suma de inaptitudes `e/(k+e)` para cada carácter activo con peso positivo, donde `e` representa los pasos extra y `k` la concavidad. La inaptitud se interpreta por separado del largo en pasos. Sankoff y pesos implícitos requieren árboles binarios en el segundo módulo y se utilizan en búsquedas separadas. Para conservar los costos y ajustes personalizados, guarda el proyecto JSON junto con las exportaciones de resultados.
 
+
+## Interpretación de los puntajes
+
+En la parsimonia de pesos fijos, una politomía se puntúa con todos sus descendientes directos a la vez. Para caracteres no ordenados se cuentan los conjuntos hijos compatibles con cada estado y se conservan los estados de máxima frecuencia. Para los ordenados se usan los dos extremos centrales de la lista ordenada de límites de los intervalos hijos. Así se evita que el orden de las ramas imponga una resolución binaria arbitraria. El control con Sankoff reproduce esta misma convención.
+
+En *Arackar*, los 96 árboles analizados se puntúan con los 24 caracteres ordenados del proyecto integrado. El `ccode` del archivo original difiere. El consenso estricto final queda fuera del análisis. En *Pelagornis*, el [árbol depositado](examples/Pelagornis_Musser/FUENTE.md) `MorphWWilaru` obtiene 2.853 pasos con el tratamiento corregido de las politomías. Los tres árboles de la búsqueda local sin restricciones tienen 2.850 pasos. Los 2.928 pasos informados para otra búsqueda en PAUP incluyen una restricción topológica.
+
+La convención de intervalos cerrados de Wagner interpreta `[02]` como todos los estados de 0 a 2. El control `node tools/auditar.cjs` detecta 13 celdas ordenadas con estados intermedios omitidos en cinco matrices. Interpretarlas como conjuntos discretos puede cambiar la longitud. La [lista de códigos sin definición](ESTADOS_260.tsv) documenta por separado los estados observados cuyo significado no consta en las etiquetas disponibles.
+
+El cálculo Mk/Mkv compara árboles ya obtenidos. Ajusta un único parámetro de longitud compartido por las ramas. Una raíz artificial de dos ramas divide esa longitud entre ambas. Mkv condiciona el cálculo a patrones variables y descuenta los patrones constantes compatibles con datos ambiguos. Estos puntajes no equivalen a optimizar una longitud independiente por rama.

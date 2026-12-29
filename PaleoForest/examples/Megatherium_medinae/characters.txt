@@ -1,0 +1,36 @@
+# Brandoni (2006), tesis doctoral UNLP, cap. 5, pp. 196–202. https://sedici.unlp.edu.ar/handle/10915/4453
+# Síntesis en español. Las columnas 14–34 proceden de la codificación de Pujos adaptada por Brandoni. La fuente no asigna un estado al valor exacto de 90 en el carácter 24.
+1	binary	Compresión anteroposterior de los molariformes: (0) comprimidos; (1) sin compresión, isodiamétricos
+2	binary	Porción predentaria del maxilar: (0) larga; (1) corta
+3	binary	Margen posterior de m4 en relación con el borde anterior del proceso coronoideo: (0) por delante; (1) por detrás
+4	binary	Extremo posterior de la sínfisis mandibular respecto de la cara anterior de m1: (0) por delante; (1) por detrás
+5	multistate	Salida posterior del canal mandibular respecto de la base del proceso coronoideo: (0) lateral; (1) sobre su borde anterior; (2) medial
+6	ordered	Hipsodoncia: (0) baja; (1) intermedia; (2) alta
+7	binary	Cresta deltopectoral del húmero: (0) bien desarrollada; (1) reducida o ausente
+8	binary	Constitución del húmero: (0) grácil; (1) robusto
+9	multistate	Faceta patelar del fémur: (0) central y desarrollada, unida a los dos cóndilos; (1) desarrollada, unida solo al cóndilo lateral; (2) muy reducida, unida solo al cóndilo lateral
+10	binary	Bordes medial y lateral del fémur: (0) paralelos; (1) cóncavos
+11	ordered	Porción de la faceta navicular del astrágalo situada dorsalmente al plano de la faceta discoidal: (0) 50 %; (1) 33 %; (2) entre 0 y 33 %; (3) 0 %, extremo dorsomedial alineado con el plano
+12	binary	Contacto de la parte ventral de la faceta fibular del astrágalo con la faceta ectal: (0) presente; (1) ausente
+13	binary	Separación de las facetas ectal y discoidal del astrágalo: (0) separadas; (1) casi en contacto
+14	binary	Fusión entre premaxilar y maxilar: (0) ausente; (1) presente
+15	multistate	Dedos funcionales de la mano: (0) cinco, I a V; (1) cuatro, II a V; (2) tres, III a V
+16	binary	Fusión de las dos primeras falanges del dedo III de la mano: (0) ausente; (1) presente
+17	binary	Complejo metacarpocarpiano: (0) ausente; (1) presente
+18	multistate	Forma del metacarpiano III: (0) en Y; (1) en Y con la rama medial reducida; (2) en I
+19	binary	Continuidad de las facetas de la articulación entre atlas y axis: (0) continua; (1) discontinua
+20	multistate	Fusión distal de tibia y peroné: (0) ausente; (1) parcial; (2) completa
+21	binary	Dedos funcionales del pie: (0) cinco, I a V; (1) tres, III a V
+22	binary	Cuneiformes del pie: (0) tres, mesocuneiforme, entocuneiforme y ectocuneiforme; (1) dos, mesoentocuneiforme y ectocuneiforme
+23	binary	Falanges del dedo IV del pie: (0) tres; (1) dos
+24	binary	Índice crural, longitud tibial dividida por la femoral y multiplicada por 100: (0) menor de 90; (1) mayor de 90
+25	binary	Escotadura pospalatina: (0) en U; (1) en V
+26	binary	Forma del premaxilar: (0) corto, subtriangular y aplanado; (1) largo, en Y o X
+27	multistate	Forma del occipucio y de sus cóndilos: (0) cóndilos hundidos e inclinados hacia atrás y abajo, región redondeada; (1) cóndilos de inclinación moderada, región algo redondeada; (2) cóndilos prominentes proyectados hacia atrás, perfil casi recto en vista lateral
+28	binary	Serie continua de cinco molariformes superiores y cuatro inferiores sin diastema: (0) ausente; (1) presente
+29	binary	Relieve de la superficie de oclusión: (0) reborde periférico; (1) dos crestas transversales separadas por un surco en V
+30	binary	Rugosidad del ectotimpánico: (0) intensa; (1) leve
+31	multistate	Robustez del fémur: (0) escasa, forma casi cilíndrica; (1) marcada, forma aplanada; (2) muy marcada
+32	binary	Apófisis odontoidea del astrágalo: (0) ausente; (1) presente
+33	binary	Faceta ectal del astrágalo muy ensanchada con cierre ocasional del surco astragalino: (0) ausente; (1) presente con frecuencia
+34	multistate	Ángulo entre las facetas discoidal y odontoidea del astrágalo: (0) mayor de 120°; (1) entre 100° y 120°; (2) menor de 100°

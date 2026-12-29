@@ -1,0 +1,395 @@
+{
+  "species": "Goeppertella taverai",
+  "nTrees": 100,
+  "nTaxa": 72,
+  "nAges": 0,
+  "matrixCredit": "Choo & Escapa (2018), MorphoBank P1192, 72 morphological terminals without numeric variants",
+  "doi": "10.1002/ajb2.1121",
+  "url": "https://morphobank.org/permalink/?P1192",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Christensenia_aesculifolia",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 50,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 72,
+  "nChar": 51,
+  "ordered": [
+    3,
+    9,
+    11,
+    18,
+    21,
+    32,
+    33,
+    34,
+    35,
+    40,
+    43
+  ],
+  "unique": 100,
+  "truncated": true,
+  "best": 162,
+  "scores": [
+    162
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 172,
+      "final": 164,
+      "best": 164,
+      "archive": 1
+    },
+    {
+      "rep": 1,
+      "wagner": 182,
+      "final": 164,
+      "best": 164,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 179,
+      "final": 165,
+      "best": 164,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 179,
+      "final": 166,
+      "best": 164,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 177,
+      "final": 164,
+      "best": 164,
+      "archive": 3
+    },
+    {
+      "rep": 5,
+      "wagner": 182,
+      "final": 165,
+      "best": 164,
+      "archive": 3
+    },
+    {
+      "rep": 6,
+      "wagner": 182,
+      "final": 163,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 7,
+      "wagner": 182,
+      "final": 165,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 8,
+      "wagner": 173,
+      "final": 164,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 9,
+      "wagner": 182,
+      "final": 165,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 10,
+      "wagner": 180,
+      "final": 164,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 11,
+      "wagner": 185,
+      "final": 164,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 12,
+      "wagner": 181,
+      "final": 164,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 13,
+      "wagner": 181,
+      "final": 164,
+      "best": 163,
+      "archive": 2
+    },
+    {
+      "rep": 14,
+      "wagner": 179,
+      "final": 163,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 15,
+      "wagner": 187,
+      "final": 169,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 16,
+      "wagner": 184,
+      "final": 165,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 17,
+      "wagner": 171,
+      "final": 164,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 18,
+      "wagner": 174,
+      "final": 164,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 19,
+      "wagner": 177,
+      "final": 166,
+      "best": 163,
+      "archive": 3
+    },
+    {
+      "rep": 20,
+      "wagner": 175,
+      "final": 163,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 21,
+      "wagner": 177,
+      "final": 167,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 22,
+      "wagner": 181,
+      "final": 165,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 23,
+      "wagner": 177,
+      "final": 165,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 24,
+      "wagner": 179,
+      "final": 164,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 25,
+      "wagner": 178,
+      "final": 165,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 26,
+      "wagner": 175,
+      "final": 167,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 27,
+      "wagner": 186,
+      "final": 165,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 28,
+      "wagner": 174,
+      "final": 164,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 29,
+      "wagner": 179,
+      "final": 164,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 30,
+      "wagner": 180,
+      "final": 167,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 31,
+      "wagner": 185,
+      "final": 164,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 32,
+      "wagner": 173,
+      "final": 165,
+      "best": 163,
+      "archive": 4
+    },
+    {
+      "rep": 33,
+      "wagner": 184,
+      "final": 163,
+      "best": 163,
+      "archive": 5
+    },
+    {
+      "rep": 34,
+      "wagner": 169,
+      "final": 163,
+      "best": 163,
+      "archive": 6
+    },
+    {
+      "rep": 35,
+      "wagner": 176,
+      "final": 164,
+      "best": 163,
+      "archive": 6
+    },
+    {
+      "rep": 36,
+      "wagner": 177,
+      "final": 165,
+      "best": 163,
+      "archive": 6
+    },
+    {
+      "rep": 37,
+      "wagner": 177,
+      "final": 162,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 38,
+      "wagner": 174,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 39,
+      "wagner": 182,
+      "final": 166,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 40,
+      "wagner": 176,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 41,
+      "wagner": 185,
+      "final": 168,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 42,
+      "wagner": 182,
+      "final": 165,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 43,
+      "wagner": 179,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 44,
+      "wagner": 186,
+      "final": 165,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 45,
+      "wagner": 183,
+      "final": 165,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 46,
+      "wagner": 177,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 47,
+      "wagner": 176,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 48,
+      "wagner": 175,
+      "final": 163,
+      "best": 162,
+      "archive": 2
+    },
+    {
+      "rep": 49,
+      "wagner": 168,
+      "final": 164,
+      "best": 162,
+      "archive": 2
+    }
+  ]
+}

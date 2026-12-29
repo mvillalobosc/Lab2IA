@@ -5,9 +5,30 @@ for(const src of ['js/pipeline.js','js/geoscale.js','js/chile-ages.js','js/cases
  vm.runInThisContext(fs.readFileSync(path.resolve(__dirname,'..',src),'utf8'),{filename:src});
 }
 const targets={
+ "nematherium": ["Nematherium_sp.", 19.8, 18], "catonyx": ["Catonyx_sp.", 0.129, 0.0117], "otaria": ["Otaria_flavescens", 0.00654, 0.00562], "eohyrax": ["Eohyrax", 45, 38], "notostylops": ["Notostylops", 45, 38], "medinae": ["Megatherium_medinae", 0.129, 0.0117], "domeykodactylus": ["Domeykodactylus_ceciliae", 143.1, 100.5], "caragua-croft": ["Caragua_New_Taxon", 15, 9],
+ pelagornis:['Pelagornis_chilensis',11.63,5.333],
+ "pseudoglyptodon":["Pseudoglyptodon_sp.", 33.6, 31.3],
+ "antepithecus":["SGOPV_3604", 41.7, 39],
+ "pseudhyrax":["Pseudhyrax", 33.6, 31.3],
+ "protarchaeohyrax":["Protarchaeohyrax", 33.6, 31.3],
+ "protypotherium":["Protypotherium", 17.7, 16.4],
+ "interatherium":["Interatherium", 19, 15.97],
+ "hapalops":["Hapalops_sp.", 19, 15.97],
+ "hegetotherium":["Hegetotherium", 19, 15.97],
+
+ "muizoni":["Spheniscus_muizoni", 11.63, 5.333],
+ "magellanicus":["Spheniscus_magellanicus", 0.00654, 0.00562],
+ "patagonicus":["Aptenodytes_patagonicus", 0.005895, 0.00521],
+ "humboldti":["Spheniscus_humboldti", 0.00422, 0.00414],
+ "cinerea":["Procellaria_cinerea", 0.00654, 0.00562],
+ "exulans":["Diomedea_exulans", 0.00654, 0.00562],
+ "papua":["Pygoscelis_papua", 0.00654, 0.00562],
+ "muraenosaurus":["Muraenosaurus", 161.5, 154.8],
+ "temnodontosaurus":["Temnodontosaurus_spp", 201.4, 192.9],
+
  myobradypterygius:['Myobradypterygius_CPAP_2011_0019',137.05,125.77],
  gondwananectes:['MUHNCAL_20173',170.9,168.2],
- glossotherium:['Glossotherium_robustum',2.58,0.0117],
+ glossotherium:['Glossotherium_robustum',0.012975,0.012700],
  metriorhynchus:['M._casamequelai',165.3,161.5],
  varasichthys:['Varasichthys',161.5,154.8],
  domeykos:['Domeykos',161.5,154.8],
@@ -38,11 +59,11 @@ for(const item of PFCases.entries){
   const a=PFChile.lookup(focal,d.taxa);
   assert.equal(focal,target[0],item.key);
   assert.deepEqual([focal,a.fad,a.lad],target,item.key);
-  assert.equal(PFChile.lookup(item.name),a,item.name);
+  if(item.key!=='myobradypterygius')assert.equal(PFChile.lookup(item.name),a,item.name);
   assert(a.context && a.reference && a.source.startsWith('PF-CL estimate |'));
   if(item.key==='metriorhynchus'){
-   // Keep the original CSV interval. Restoring missing ages uses the local Callovian.
-   assert.deepEqual([old[focal].fad,old[focal].lad],[174.1,161.2]);
+   // The exact PBDB match agrees with the local Callovian interval.
+   assert.deepEqual([old[focal].fad,old[focal].lad],[165.3,161.5]);
    const restored={};
    PFChile.apply(d.taxa,restored,key);
    assert.equal(restored[focal].source,a.source);
@@ -51,12 +72,18 @@ for(const item of PFCases.entries){
  if(item.key!=='kaikaifilu')assert(d.ages[focal],item.key+' '+focal);
  else assert(d.ages[focal].source.startsWith('PF-REF estimate |'));
  if(item.key==='smilodon'||item.key==='mylodon')assert.equal(d.ages[focal].reference.split(' ')[0],'10.1111/ecog.01606');
- if(item.key==='myobradypterygius')assert(d.ages.Myobradypterygius_hauthali.source.startsWith('PF-REF estimate |'));
+ if(item.key==='myobradypterygius'){
+  assert.equal(d.ages.Myobradypterygius_hauthali.fad,125.77);
+  assert.equal(PFChile.lookup('Myobradypterygius_hauthali'),undefined);
+ }
+ if(item.key==='piscophoca')assert.match(d.ages[focal].source,/^PF-REF estimate .*72218/);
+ if(item.key==='smilodon')assert.equal(d.ages.Smilodon_fatalis,undefined);
+ for(const age of Object.values(d.ages)) assert(!/wikipedia|mindat|christies/i.test(age.source));
  console.log(item.key,added.length,added.join(', '));
 }
 assert.equal(PFChile.lookup('Aristonectes_parvidens'),undefined);
 assert.equal(PFChile.lookup('Pygoscelis_adeliae'),undefined);
-assert.equal(PFChile.lookup('Spheniscus_humboldti'),undefined);
+assert.equal(PFChile.lookup('Spheniscus_mendiculus'),undefined);
 assert.equal(PFChile.lookup('Thalassocnus_littoralis'),undefined);
 assert.equal(PFChile.lookup('Protoclupea sp.'),undefined);
 assert.equal(PFChile.lookup('Eudyptes_kalaoina'),PFChile.lookup('Eudyptes_calauina'));

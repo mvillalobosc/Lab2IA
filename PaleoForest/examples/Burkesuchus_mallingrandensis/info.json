@@ -2,12 +2,13 @@
   "species": "Burkesuchus mallingrandensis",
   "nTrees": 100,
   "nTaxa": 111,
-  "nAges": 111,
+  "nAges": 87,
   "note": "Crocodiliforme del Jurasico Superior de Aysen, Chile.",
   "files": [
     "ages.csv",
     "matrix.tnt",
     "trees.nwk",
     "trees.tre"
-  ]
+  ],
+  "ageSource": "Paleobiology Database · 2026-12-28 · PBDB_260.tsv"
 }

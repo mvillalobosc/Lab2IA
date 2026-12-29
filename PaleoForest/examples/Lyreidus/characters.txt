@@ -1,0 +1,74 @@
+# Síntesis de caracteres y estados de Karasawa et al. (2014), tabla 2. Numeración desde 1.
+# https://doi.org/10.1163/1937240X-00002216 · Pesos iguales. Ningún carácter ordenado.
+1	binary	Contorno del caparazón: (0) alargado; (1) igual de ancho que largo o más ancho
+2	binary	Lugar de máxima anchura del caparazón: (0) mitad del cuerpo; (1) parte anterior
+3	binary	Espinas ornamentales del caparazón: (0) ausente; (1) presente
+4	binary	Punteado grueso sobre el caparazón: (0) ausente; (1) presente
+5	binary	Ornamentación escalonada en terrazas sobre el caparazón: (0) ausente; (1) presente
+6	binary	Superficie anterior del caparazón: (0) lisa; (1) con tubérculos definidos
+7	binary	Nitidez del surco cervical: (0) marcado; (1) indistinto
+8	multistate	Recorrido ventral del surco cervical: (0) bien desarrollado; (1) termina en la sutura pleural; (2) ausente
+9	multistate	Extremo anterior del rostro: (0) simple; (1) bífido o trífido; (2) ausente
+10	binary	Depresión detrás de la frente: (0) ausente; (1) presente
+11	binary	Anchura del margen frontoorbitario: (0) hasta la mitad del ancho del caparazón; (1) más de la mitad
+12	binary	Nitidez del surco branquiocardíaco: (0) marcado; (1) indistinto
+13	binary	Carena longitudinal media: (0) ausente; (1) presente
+14	binary	Surco branquial: (0) ausente; (1) presente
+15	binary	Relieve de la cresta epibranquial: (0) nulo o débil; (1) claramente visible
+16	binary	Crestas del área branquial: (0) ausente; (1) presente
+17	multistate	Fisura orbitaria interna: (0) ausente; (1) tenue; (2) marcada
+18	multistate	Fisura orbitaria externa: (0) ausente; (1) tenue; (2) marcada
+19	binary	Lóbulos o espinas intraorbitarios o del borde interno de la órbita: (0) vestigiales o poco nítidos; (1) bien desarrollados
+20	multistate	Lóbulo o espina supraorbitaria: (0) ausente; (1) definido pero débil; (2) bien desarrollado
+21	multistate	Lóbulo o espina del borde orbitario externo: (0) ausente; (1) definido pero débil; (2) bien desarrollado
+22	binary	Inclinación del borde orbitario: (0) horizontal; (1) oblicuo hacia atrás
+23	binary	Bucle entre los márgenes supraorbitario y orbitario externo: (0) ausente; (1) presente
+24	multistate	Dientes o espinas del margen anterolateral: (0) ninguno; (1) uno; (2) dos o más
+25	binary	Ramificación de la espina anterolateral: (0) simple; (1) con espina secundaria
+26	multistate	Último diente anterolateral: (0) ausente; (1) de longitud igual o menor que el diente orbitario externo; (2) más largo que el diente orbitario externo
+27	multistate	Diente o espina epibranquial: (0) ausente; (1) débil; (2) bien desarrollado
+28	binary	Encuentro de los márgenes anterolateral y posterolateral: (0) indefinido; (1) nítido
+29	binary	Dientes o espinas en los márgenes posterolaterales: (0) ausente; (1) presente
+30	binary	Espina o tubérculo en el ángulo posterior: (0) ausente; (1) presente
+31	binary	Condición oxistomada: (0) ausente; (1) presente
+32	binary	Longitud del mero del tercer maxilípedo: (0) igual o menor que la del isquio; (1) mayor que la del isquio
+33	binary	Surco longitudinal del mero del tercer maxilípedo: (0) ausente; (1) presente
+34	binary	Coxa del tercer maxilípedo: (0) grande o en abanico; (1) pequeña y plana
+35	binary	Cresta oblicua del isquio del tercer maxilípedo: (0) ausente; (1) presente
+36	binary	Base del tercer maxilípedo: (0) diferenciada; (1) fusionada al isquio
+37	binary	Pinza del tipo observado en Notopodinae: (0) ausente; (1) presente
+38	binary	Forma de los pereiópodos segundo a cuarto: (0) ordinarios; (1) anchos y aplanados
+39	binary	Proporciones del propodio del cuarto pereiópodo: (0) más largo que ancho; (1) más ancho que largo
+40	binary	Tamaño de la coxa del quinto pereiópodo: (0) grande; (1) pequeña
+41	binary	Dáctilos de los pereiópodos segundo a cuarto: (0) ordinarios; (1) muy modificados
+42	binary	Desarrollo del branquiostegito: (0) ordinario; (1) reducido
+43	binary	Visibilidad de los pleuritos quinto a séptimo: (0) totalmente cubiertos; (1) expuestos
+44	binary	Depresión esternopleonal: (0) presente; (1) ausente
+45	binary	Lugar de apertura de la espermateca: (0) sutura esternal torácica 7/8; (1) endoesternito 7/8
+46	binary	Depresión esternocoxal en los episternitos cuarto a séptimo: (0) presente; (1) ausente
+47	binary	Elevación de los episternitos: (0) débil o moderada; (1) pronunciada
+48	binary	Límite entre los esternitos tercero y cuarto: (0) claramente separado; (1) sin separación
+49	multistate	Borde anterior de los esternitos tercero y cuarto: (0) triangular simple; (1) en forma de corona; (2) estrecho
+50	binary	Anchura del cuarto esternito: (0) ancho; (1) estrecho
+51	multistate	Relieve central del cuarto esternito: (0) cóncavo; (1) casi plano; (2) algo convexo
+52	binary	Línea posterior del quinto esternito: (0) indistinta; (1) en forma de V
+53	multistate	Relieve central del quinto esternito: (0) cóncavo; (1) casi plano; (2) elevado
+54	binary	Prolongación foliácea del quinto esternito: (0) ausente; (1) presente
+55	binary	Prolongación lateral de los esternitos quinto y sexto: (0) ausente; (1) presente
+56	multistate	Relieve central del sexto esternito: (0) cóncavo; (1) casi plano; (2) elevado
+57	binary	Anchura del sexto esternito: (0) ancho; (1) muy estrecho
+58	binary	Contacto del sexto esternito con el sexto pleurito: (0) estrecho; (1) ancho
+59	binary	Anchura del séptimo esternito: (0) ancho; (1) muy estrecho
+60	binary	Relieve central del séptimo esternito: (0) cóncavo; (1) elevado
+61	binary	Sutura entre el quinto y el sexto esternito: (0) incompleta; (1) completa
+62	binary	Sutura entre el sexto y el séptimo esternito: (0) incompleta; (1) completa
+63	multistate	Línea media esternal: (0) ausente; (1) alcanza el séptimo esternito; (2) alcanza el quinto esternito
+64	multistate	Contacto del esternón con el pterigostoma: (0) ausente; (1) estrecho; (2) ancho
+65	binary	Mecanismo de fijación del pleon: (0) presente; (1) ausente
+66	multistate	Posición de la fijación del pleon cuando existe: (0) coxas de los maxilípedos; (1) cuarto esternito; (2) quinto esternito
+67	binary	Dos salientes de sujeción sobre el esternito: (0) ausente; (1) presente
+68	binary	Gancho esternal de tipo lireídido: (0) ausente; (1) presente
+69	multistate	Alcance del pleon: (0) largo, llega al cuarto esternito; (1) llega al quinto esternito; (2) corto
+70	binary	Plegamiento del pleon: (0) plegado; (1) sin plegar
+71	binary	Espina del cuarto segmento del pleon: (0) ausente; (1) presente
+72	binary	Longitud del sexto segmento del pleon: (0) igual a la del quinto; (1) mayor que la del quinto

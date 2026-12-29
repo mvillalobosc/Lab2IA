@@ -1,0 +1,447 @@
+{
+  "species": "Pelagornis chilensis",
+  "nTrees": 1,
+  "nTaxa": 39,
+  "nAges": 0,
+  "matrixCredit": "Field et al. (2020), MorphoBank matrix X26512, project P3665",
+  "doi": "10.1038/s41586-020-2096-0",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Ichthyornis_dispar",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 50,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 39,
+  "nChar": 297,
+  "ordered": [
+    0,
+    1,
+    5,
+    6,
+    7,
+    11,
+    12,
+    13,
+    17,
+    27,
+    28,
+    31,
+    48,
+    69,
+    77,
+    79,
+    80,
+    94,
+    95,
+    96,
+    97,
+    105,
+    111,
+    115,
+    121,
+    129,
+    130,
+    139,
+    155,
+    159,
+    160,
+    171,
+    175,
+    176,
+    179,
+    181,
+    199,
+    201,
+    216,
+    226,
+    227,
+    228,
+    229,
+    230,
+    235,
+    239,
+    240,
+    241,
+    242,
+    248,
+    256,
+    260,
+    261,
+    262,
+    268,
+    269,
+    270,
+    271,
+    272,
+    277,
+    278,
+    279,
+    282,
+    284
+  ],
+  "unique": 1,
+  "truncated": false,
+  "best": 1492,
+  "scores": [
+    1492
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 1503,
+      "final": 1493,
+      "best": 1493,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 1509,
+      "final": 1495,
+      "best": 1493,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 1504,
+      "final": 1495,
+      "best": 1493,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 1525,
+      "final": 1493,
+      "best": 1493,
+      "archive": 3
+    },
+    {
+      "rep": 4,
+      "wagner": 1526,
+      "final": 1492,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 5,
+      "wagner": 1527,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 6,
+      "wagner": 1526,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 1516,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 1506,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 1542,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 1514,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 1534,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 12,
+      "wagner": 1508,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 13,
+      "wagner": 1513,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 14,
+      "wagner": 1535,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 15,
+      "wagner": 1521,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 16,
+      "wagner": 1514,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 17,
+      "wagner": 1512,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 18,
+      "wagner": 1511,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 19,
+      "wagner": 1530,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 20,
+      "wagner": 1518,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 21,
+      "wagner": 1512,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 22,
+      "wagner": 1531,
+      "final": 1494,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 23,
+      "wagner": 1532,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 24,
+      "wagner": 1509,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 25,
+      "wagner": 1523,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 26,
+      "wagner": 1513,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 27,
+      "wagner": 1517,
+      "final": 1494,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 28,
+      "wagner": 1513,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 29,
+      "wagner": 1516,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 30,
+      "wagner": 1525,
+      "final": 1497,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 31,
+      "wagner": 1520,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 32,
+      "wagner": 1531,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 33,
+      "wagner": 1537,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 34,
+      "wagner": 1509,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 35,
+      "wagner": 1521,
+      "final": 1494,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 36,
+      "wagner": 1538,
+      "final": 1500,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 37,
+      "wagner": 1501,
+      "final": 1492,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 38,
+      "wagner": 1528,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 39,
+      "wagner": 1523,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 40,
+      "wagner": 1524,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 41,
+      "wagner": 1514,
+      "final": 1495,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 42,
+      "wagner": 1506,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 43,
+      "wagner": 1518,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 44,
+      "wagner": 1510,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 45,
+      "wagner": 1524,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 46,
+      "wagner": 1530,
+      "final": 1497,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 47,
+      "wagner": 1533,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 48,
+      "wagner": 1513,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    },
+    {
+      "rep": 49,
+      "wagner": 1505,
+      "final": 1493,
+      "best": 1492,
+      "archive": 1
+    }
+  ]
+}

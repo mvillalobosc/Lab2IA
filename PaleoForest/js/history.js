@@ -2,6 +2,42 @@
 (() => {
   'use strict';
   const releases = [
+    ['2.6.0','2026-12-28',
+      ['Siete animales y dos matrices nuevas','Seven animals and two new matrices','Sete animais e duas novas matrizes'],
+      ['Domeykodactylus y Megatherium medinae tienen matrices propias. En Caraguatypotherium se pueden comparar dos estudios.',
+       'Domeykodactylus and Megatherium medinae have their own datasets. Two studies are available for Caraguatypotherium.',
+       'Domeykodactylus e Megatherium medinae têm matrizes próprias. Em Caraguatypotherium é possível comparar dois estudos.'],
+      ['El catálogo reúne 71 fichas y 2.407 árboles de análisis. En el pterosaurio se usaron solo los caracteres discretos.',
+       'The catalogue includes 71 profiles and 2,407 trees for analysis. The pterosaur analysis uses discrete traits only.',
+       'O catálogo reúne 71 fichas e 2.407 árvores para análise. O estudo do pterossauro usa apenas caracteres discretos.'],
+      ['Se corrigió el cálculo en politomías, el tratamiento de estados ambiguos, los modelos Mk y Mkv y la exportación de longitudes y soportes en NEXUS.',
+       'Corrections cover polytomies, ambiguous states, Mk and Mkv models, and branch lengths and support in NEXUS exports.',
+       'Correções no cálculo para politomias, estados ambíguos, modelos Mk e Mkv e na exportação de comprimentos e suporte em NEXUS.']
+    ],
+    ['2.5.0','2026-12-28',
+      ['64 fichas con árboles y matriz','64 profiles with trees and matrices','64 fichas com árvores e matriz'],
+      ['Cada ficha permite recorrer sus árboles sin ejecutar un análisis. La rama resaltada indica la posición del taxón elegido.',
+       'Browse the trees in any profile without running a new analysis. The highlighted branch marks the selected taxon.',
+       'Veja as árvores em cada ficha sem executar uma análise. O ramo destacado indica a posição do táxon selecionado.'],
+      ['Incorporamos nueve mamíferos, ocho aves y dos reptiles marinos. Pelagornis chilensis tiene dos matrices, cuatro árboles estimados y un árbol de referencia de los autores. El filtro de arqueozoología reúne seis aves actuales con restos en sitios prehistóricos.',
+       'We added nine mammals, eight birds and two marine reptiles. Pelagornis chilensis has two matrices, four estimated trees and the authors’ reference tree. The zooarchaeology filter shows six living bird species known from prehistoric sites.',
+       'Incluímos nove mamíferos, oito aves e dois répteis marinhos. Pelagornis chilensis tem duas matrizes, quatro árvores estimadas e uma árvore de referência dos autores. O filtro de zooarqueologia reúne seis aves atuais com restos em sítios pré-históricos.'],
+      ['Las 32 matrices contienen 2.057 árboles de análisis. La ficha de Aristonectes permite elegir el ejemplar juvenil SGO.PV.260. Retiramos seis registros sin árboles.',
+       'The 32 matrices include 2,057 trees for analysis. Select juvenile specimen SGO.PV.260 in the Aristonectes profile. We removed six records without trees.',
+       'As 32 matrizes contêm 2.057 árvores para análise. Na ficha de Aristonectes é possível escolher o exemplar juvenil SGO.PV.260. Retiramos seis registros sem árvores.']
+    ],
+    ['2.4.0', '2026-12-28',
+      ['Fichas en la matriz y en los árboles', 'Profiles in matrices and trees', 'Fichas na matriz e nas árvores'],
+      ['Pulsa un nombre para ver la reseña del taxón o un resumen de sus datos. El lápiz permite editar la fila. Mejoramos las 39 reseñas anteriores.',
+       'Click a name for its profile or row summary. Use the pencil to edit the row. We revised all 39 previous profiles.',
+       'Toque em um nome para ver a descrição do táxon ou um resumo dos seus dados. O lápis permite editar a linha. Revisamos as 39 descrições anteriores.'],
+      ['Sumamos 12 fichas ilustradas, entre ellas cuatro de Algarrobo. Los filtros incluyen plantas, artrópodos y algas.',
+       'We added 12 illustrated profiles, including four from Algarrobo. Filters now include plants, arthropods and algae.',
+       'Adicionamos 12 fichas ilustradas, incluindo quatro de Algarrobo. Os filtros incluem plantas, artrópodes e algas.'],
+      ['En esa versión, 45 de las 51 fichas tenían matriz. Las 30 matrices reunían 5.773 columnas descritas.',
+       'In that release, 45 of 51 profiles had matrix data. The 30 matrices had 5,773 described columns.',
+       'Naquela versão, 45 das 51 fichas tinham matriz. As 30 matrizes reuniam 5.773 colunas descritas.']
+    ],
     ['2.3.0', '2026-12-28',
       ['13 fichas nuevas y tres matrices', '13 new profiles and three matrices', '13 novas fichas e três matrizes'],
       ['El catálogo reúne 39 fichas ilustradas y 27 matrices con 5.445 columnas descritas. El filtro Aves muestra seis pingüinos fósiles.',
@@ -55,6 +91,9 @@
     ]
   ];
   const additions = {
+    '2.6.0':["domeykodactylus", "medinae", "nematherium", "catonyx", "otaria", "eohyrax", "notostylops"],
+    '2.5.0':['pelagornis',"pseudoglyptodon", "antepithecus", "pseudhyrax", "protarchaeohyrax", "protypotherium", "interatherium", "hapalops", "hegetotherium", "piscophoca", "muizoni", "magellanicus", "patagonicus", "humboldti", "cinerea", "exulans", "papua", "muraenosaurus", "temnodontosaurus"],
+    '2.4.0':['goeppertella','dictyophyllum','lyreidus','raninoides','homocopris','belonostomus'],
     '2.3.0':['domeykos','eudyptes','glossotherium','hadrokirus','metriorhynchus','protoclupea','calderensis','grandis','schilensis','megaramphus','urbinai','carolomartini','varasichthys']
   };
   const tab = document.getElementById('release-tab');
@@ -70,7 +109,7 @@
       </button>
       <div class="release-tiles" id="${id}" hidden>
         ${keys.map(k=>`<button type="button" data-profile="${k}" aria-haspopup="dialog">
-          ${PFCases.img(k)}<i>${PFCases.get(k).name}</i>
+          ${PFCases.img(k)}<i>${PFCases.title(PFCases.get(k),document.documentElement.lang)}</i>
         </button>`).join('')}
       </div>`;
   }
@@ -97,6 +136,7 @@
           ${day?`<time datetime="${day}">${date.format(new Date(day))}</time>`:''}
         </span><strong>${tr(...heading)}</strong></summary>
         <ul>${lines.map(line=>`<li>${tr(...line)}</li>`).join('')}</ul>
+        ${i?'':`<p><a href="Auditoria_PaleoForest_260.html" target="_blank" rel="noopener" style="color:#145749;font-weight:650;text-decoration:underline">${tr('Auditoría por taxón y por matriz','Audit by taxon and matrix (Spanish)','Auditoria por táxon e matriz (espanhol)')} ↗</a></p>`}
         ${profiles(v)}
       </details>`).join('')}
     </div>`;

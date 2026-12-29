@@ -411,6 +411,10 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const t = k => I18N[S.lang][k];
   const tr=(...a)=>PFCases.pick(S.lang,...a);
+  const rowName=(tx,label)=>{
+    const c=PFCases.profile(tx,S.data);
+    return c?`<button type="button" class="read-taxon" data-read="${c.key}" aria-haspopup="dialog">${esc(label)}</button>`:esc(label);
+  };
   const activeCase=()=>PFCases.get(S.data?.exampleKey || S.data?.key);
   const kLimit=()=>Math.max(2,Math.min(30,(S.trees?.length||3)-1));
   const setDirty=()=>{S.computed=false;S.applied=null;renderSteps()};
@@ -427,7 +431,7 @@
       format:'PaleoForest.landscape',version:1,
       name:d.name,taxa:d.taxa,source:activeCase()?.doi||activeCase()?.url||null,inputRun:d.run||d._handoff||null,
       trees:d.newicks,ages:d.ages,ageSources:S.ageSrc,
-      characterSettings:S.applied||S.parsCfg,matrix:d.matrix,cnames:d.cnames||[],excludedConsensus:S.consensus,
+      characterSettings:S.applied||S.parsCfg,matrix:d.matrix,polymorphs:d.polymorphs||{},cnames:d.cnames||[],excludedConsensus:S.consensus,
       analysis:{methods:Object.keys(S.methods).filter(k=>S.trees.length>=3&&S.methods[k]&&(k!=="DBSCAN"||S.trees.length>=5)),k:[S.kmin,S.kmax],projection:S.proj,rfDecimals:2},
       results:{scores:S.pars,medoid:S.gm+1,clusterMedoids:Object.fromEntries(Object.entries(S.cm).map(([k,v])=>[k,v+1])),groups:S.labels,metrics:S.rows.map(({_labels,...r})=>r)}
     };
@@ -491,7 +495,7 @@
   // toasts
   let toastWrap;
   function toast(msg, okIcon) {
-    if (!toastWrap) { toastWrap = document.createElement('div'); toastWrap.className = 'toast-wrap'; document.body.appendChild(toastWrap); }
+    if (!toastWrap) { toastWrap = document.createElement('div'); toastWrap.className = 'toast-wrap'; toastWrap.setAttribute('role','status'); toastWrap.setAttribute('aria-live','polite'); document.body.appendChild(toastWrap); }
     const el = document.createElement('div'); el.className = 'toast';
     el.innerHTML = (okIcon !== false ? ic(SVGI.check) : '') + '<span>' + esc(msg) + '</span>';
     toastWrap.appendChild(el);
@@ -503,7 +507,7 @@
   function download(name, content, mime) {
     const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     toast(t('downloaded'));
   }
 
@@ -584,6 +588,7 @@
     if(/^(?:PF-REF estimate \||Wikipedia ·)/.test(a.source||''))return 'ref_est';
     if(/^PF-CL estimate \|/.test(a.source||''))return 'cl_est';
     if(/^Paleobiology Database ·/.test(a.source||''))return 'pbdb';
+    if(/^Macrostrat ·/.test(a.source||''))return 'strat';
     if(['env','pbdb','manual','strat'].includes(a.source))return a.source;
     return tag||'csv';
   }
@@ -918,7 +923,7 @@
       if(S.step>0){
         const line=document.createElement('div'); line.className='work-belt';
         const c=activeCase();
-        line.innerHTML=`<b>${esc(S.data.name)}</b> · ${S.trees.length} ${esc(t('st_trees').toLowerCase())} · ${S.data.taxa.length} ${esc(t('st_taxa').toLowerCase())}
+        line.innerHTML=`${c?PFCases.previewButton(c,S.lang):`<b>${esc(S.data.name)}</b>`} · ${S.trees.length} ${esc(t('st_trees').toLowerCase())} · ${S.data.taxa.length} ${esc(t('st_taxa').toLowerCase())}
           ${S.data.run?.truncated||S.data._handoff?.truncated?`<span>· ${tr('Muestra limitada','Capped sample','Amostra limitada')}</span>`:''}
           ${S.parsCfg.implied?'· '+tr('Pesos implícitos','Implied weights','Pesos implícitos')+' k='+S.parsCfg.implied:''}
           ${S.step===2?charactersButton():''}
@@ -975,8 +980,10 @@
   }
   function wireUpload(p){
     const files={}, status=$('#d-status',p), btn=$('#d-analyze',p);
+    // A new choice, drop or reset invalidates any reads still in flight.
+    let revision=0;
     const update=()=>{
-      btn.disabled=!files.tre;
+      revision++; status.style.color=''; btn.disabled=!files.tre;
       status.textContent=Object.values(files).filter(Boolean).map(f=>f.name).join(' · ');
     };
     const keys=['tre','tnt','csv'];
@@ -1001,11 +1008,11 @@
       update();
     };
     btn.onclick=async()=>{
-      const {tre,tnt,csv}=files; if(!tre)return;
+      const {tre,tnt,csv}=files, pending=revision; if(!tre)return;
       btn.disabled=true;
       try{
         const [nw,tn,ag]=await Promise.all([tre,tnt,csv].map(f=>f?PFImport.text(f):''));
-        if(!p.isConnected)return;
+        if(!p.isConnected || pending!==revision)return;
         const m=tnt?PFExchange.matrix(tn,S.lang):{};
         const newicks=PFImport.trees(nw,m.taxa||null,S.lang);
         const taxa=m.taxa||PFImport.taxa(newicks[0]),ages=csv?PFImport.ages(ag,taxa,S.lang):{};
@@ -1013,8 +1020,8 @@
         S.handFailed=false;S.keepConsensus=false;
         loadDataset({...m,key:null,name:tre.name.replace(/\.[^.]+$/,''),taxa,newicks,ages,nTaxa:taxa.length,nTrees:newicks.length});
         go(2);if(m.warnings?.length)toast(m.warnings.join(" · "));
-      }catch(e){status.textContent=String(e.message||e);status.style.color='#a53920'}
-      finally{btn.disabled=!files.tre}
+      }catch(e){if(pending===revision){status.textContent=String(e.message||e);status.style.color='#a53920'}}
+      finally{if(pending===revision)btn.disabled=!files.tre}
     };
     PFCases.wire(p,S.lang,'forest',chooseCase);
   }
@@ -1027,7 +1034,7 @@
   function cardActive(){
     const L=I18N[S.lang],d=S.data,c=activeCase();
     return `<section class="case-current card pad">
-      <div class="case-head">${c?PFCases.img(c.key):''}<div><div class="eyebrow">${esc(L.ds_current)}</div><h2>${esc(d.name)}</h2></div></div>
+      <div class="case-head">${c?`<button type="button" data-read="${c.key}" class="read-art" aria-label="${PFCases.see(S.lang)}" aria-haspopup="dialog">${PFCases.img(c.key)}</button>`:''}<div><div class="eyebrow">${esc(L.ds_current)}</div><h2>${c?`<button type="button" class="read-taxon" data-read="${c.key}" aria-haspopup="dialog">${esc(d.name)}</button>`:esc(d.name)}</h2></div></div>
       ${handBanner()}
       <div class="statrow">${[[d.nTaxa,L.st_taxa],[d.matrix?.[d.taxa[0]]?.length??'—',tr('Caracteres','Characters','Caracteres')],[d.nTrees,L.st_trees],[Object.keys(d.ages).length,L.st_ages]].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('')}</div>
       ${c?`<div class="case-info" style="margin-top:14px">${S.data.key==='handoff'?`<a href="${PFCases.link(c)}" target="_blank" rel="noopener">${c.ref} ↗</a>`:PFCases.note(c,S.lang)}</div>`:''}
@@ -1070,7 +1077,7 @@
       ${parsConfigCard()}${charEditorCard()}
       <details class="pf-fold"><summary>${L.st_taxa} · ${L.st_ages}</summary><div class="tbl-wrap" style="max-height:400px">
       <table><thead><tr><th>${L.st_taxa}</th><th>FAD</th><th>LAD</th><th>${L.geo_hier}</th></tr></thead>
-      <tbody>${S.data.taxa.map(tx=>{const a=ageOf(tx);return `<tr><td><i>${esc(pretty(tx))}</i></td><td>${a?.fad??'—'}</td><td>${a?.lad??'—'}</td><td>${a?esc(geoLabel(a)):'—'}</td></tr>`}).join('')}</tbody></table></div></details>`);
+      <tbody>${S.data.taxa.map(tx=>{const a=ageOf(tx);return `<tr><td><i>${rowName(tx,pretty(tx))}</i></td><td>${a?.fad??'—'}</td><td>${a?.lad??'—'}</td><td>${a?esc(geoLabel(a)):'—'}</td></tr>`}).join('')}</tbody></table></div></details>`);
     wireActive(p);wireUpload(p);parsConfigWire(p);charEditorWire(p);
     return p;
   }
@@ -1170,7 +1177,7 @@
         <button class="toolbtn" id="pc-reset">${esc(L.pc_reset)}</button>
         <input type="file" id="pc-file" accept=".tnt,.txt,.nex,.nexus" hidden>
       </div>
-      <div id="pc-out"></div>
+      <div id="pc-out" role="status"></div>
     </div>`;
   }
 
@@ -1292,9 +1299,9 @@
         <td class="ce-desc">${esc(names[i]||tr('Sin descripción','No description','Sem descrição'))}
           <div class="ce-reading">${esc(PFCases.readState(S.data,i,tx,S.lang))}</div>
         </td>
-        <td><button class="pcb ${ord.has(i) ? 'on' : ''}" data-tog="ord" data-c="${i}">${ord.has(i) ? '+' : '−'}</button></td>
-        <td><button class="pcb ${off.has(i) ? 'no' : 'on'}" data-tog="act" data-c="${i}">${off.has(i) ? ']' : '['}</button></td>
-        <td><input class="pcw" type="number" min="0" step="any" value="${w}" data-c="${i}"></td>
+        <td><button class="pcb ${ord.has(i) ? 'on' : ''}" data-tog="ord" aria-label="${esc(L.ce_add)} · ${esc(L.ce_char)} ${i+1}" aria-pressed="${ord.has(i)}" data-c="${i}">${ord.has(i) ? '+' : '−'}</button></td>
+        <td><button class="pcb ${off.has(i) ? 'no' : 'on'}" data-tog="act" aria-label="${esc(L.ce_act)} · ${esc(L.ce_char)} ${i+1}" aria-pressed="${!off.has(i)}" data-c="${i}">${off.has(i) ? ']' : '['}</button></td>
+        <td><input class="pcw" aria-label="${esc(L.ce_w)} · ${esc(L.ce_char)} ${i+1}" type="number" min="0" step="any" value="${w}" data-c="${i}"></td>
         <td class="mono st">${st.states.join(' ') || '—'}</td>
         <td class="mono dim">${st.missing}?${st.gaps ? ' · ' + st.gaps + '-' : ''}${st.poly ? ' · ' + st.poly + '[]' : ''}</td>
       </tr>`;
@@ -1311,13 +1318,14 @@
       <div class="ce-choice">
         <label for="ce-taxon">${tr('Estado en','State in','Estado em')}</label>
         <select id="ce-taxon">${S.data.taxa.map((name,j)=>`<option value="${j}"${tx===name?' selected':''}>${esc(taxonLabel(name))}</option>`).join('')}</select>
+        ${PFCases.previewButton(PFCases.profile(tx,S.data),S.lang)}
         <span>${names.filter(Boolean).length} / ${nchar} ${tr('con descripción','described','com descrição')}</span>
       </div>
       <div class="toolbar" style="margin-bottom:10px">
         <div class="lvls" id="ce-filter">
           ${[['all', L.ce_all + ' (' + nchar + ')'], ['observed',tr('Con dato','Scored','Com dado')+' ('+observed.length+')'], ['ord', '+ ' + cfg.ordered.length],
       ['off', '] ' + cfg.inactive.length], ['w', '/ ' + Object.keys(cfg.weights).filter(k => cfg.weights[k] !== 1).length]]
-        .map(([k, lb]) => `<button class="lvl${cfg.filter === k ? ' on' : ''}" data-f="${k}">${esc(lb)}</button>`).join('')}
+        .map(([k, lb]) => `<button class="lvl${cfg.filter === k ? ' on' : ''}" data-f="${k}" aria-pressed="${cfg.filter===k}">${esc(lb)}</button>`).join('')}
         </div>
       </div>
       <p class="hint" style="margin-bottom:10px">${ic(SVGI.info)}${esc(L.ce_p)}</p>
@@ -1329,9 +1337,9 @@
         </tr></thead><tbody>${rows || `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px">${esc(L.ce_none)}</td></tr>`}</tbody></table>
       </div>
       <div class="toolbar" style="margin-top:10px">
-        <button class="toolbtn" id="ce-prev" ${page === 0 ? 'disabled' : ''}>←</button>
+        <button class="toolbtn" id="ce-prev" aria-label="${tr('Página anterior','Previous page','Página anterior')}" ${page === 0 ? 'disabled' : ''}>←</button>
         <span class="mono" style="font-size:11.5px;color:var(--muted)">${page + 1} / ${pages}</span>
-        <button class="toolbtn" id="ce-next" ${page >= pages - 1 ? 'disabled' : ''}>→</button>
+        <button class="toolbtn" id="ce-next" aria-label="${tr('Página siguiente','Next page','Próxima página')}" ${page >= pages - 1 ? 'disabled' : ''}>→</button>
         <span style="flex:1"></span>
         <button class="toolbtn" id="ce-paste">${esc(L.ce_paste)}</button>
         <button class="toolbtn" id="pc-ccode">${esc(L.pc_ccode)}</button>
@@ -1442,14 +1450,23 @@
    * ================================================================== */
   function ageOf(tx) { return S.data.ages[tx] || null; }
   function setAge(tx, fad, lad, src, extra) {
-    if (fad == null || lad == null || isNaN(fad) || isNaN(lad)) { delete S.data.ages[tx]; delete S.ageSrc[tx]; return; }
-    if (fad < lad) { const s = fad; fad = lad; lad = s; }   // FAD siempre más antiguo
+    if (!Number.isFinite(fad) || !Number.isFinite(lad) || fad < lad || lad < 0) return false;
     const h = GEO.hierarchyAt(fad);
-    S.data.ages[tx] = Object.assign({
-      fad: fad, lad: lad, eon: h.eon, era: h.era, period: h.period, epoch: h.epoch, stage: h.stage, diet: ''
-    }, extra || {});
+    S.data.ages[tx] = {
+      ...extra, fad, lad, eon:h.eon, era:h.era, period:h.period, epoch:h.epoch, stage:h.stage,
+      diet:ageOf(tx)?.diet || ''
+    };
     S.ageSrc[tx] = src;
-    S.computed = S.computed; // las edades no invalidan el clustering (solo la temporalidad)
+    return true;
+  }
+  // El campo SOURCE conserva la procedencia al exportar e importar el CSV.
+  function setSourceAge(tx, row, src) {
+    const {tip, status, hierarchy, hierarchyEnd, fad, lad, name, ...metadata} = row;
+    return setAge(tx, fad, lad, src, {...metadata, match:name || row.match});
+  }
+  function sourceDetails(row) {
+    const ids = row.source?.split(' · ').slice(2).join(' · ');
+    return ids ? '<br><small style="overflow-wrap:anywhere">'+esc(ids)+'</small>' : '';
   }
   function missingTaxa() { return S.data.taxa.filter(tx => !S.data.ages[tx]); }
 
@@ -1528,7 +1545,7 @@
           <button class="toolbtn" id="ag-clear"${withAge ? '' : ' disabled'}>${esc(L.ag_clear)}</button>
         </div>
         <p class="hint" style="margin-top:10px">${ic(SVGI.info)}${esc(L.ag_net)}</p>
-        <div id="ag-status"></div>
+        <div id="ag-status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="card pad" style="margin-top:18px">
@@ -1568,15 +1585,15 @@
       if (only.src === 'none') list = missingTaxa();
       else if (only.src) list = list.filter(tx => (S.ageSrc[tx] || '') === only.src);
       const q = only.q.trim().toLowerCase();
-      if (q) list = list.filter(tx => taxonLabel(tx).toLowerCase().indexOf(q) >= 0);
+      if (q) list = list.filter(tx => matchLabel(tx,q.replace(/ /g,'_')));
       if (!list.length) return `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">${esc(q ? L.ag_no_hits : L.ag_all_done)}</td></tr>`;
       return list.map(tx => {
         const a = ageOf(tx), src = S.ageSrc[tx] || '';
         const badge = src ? `<span title="${esc(a?.source||'')}" class="srcb ${src}">${esc(L['src_' + src] || src)}</span>` : `<span class="srcb none">${esc(L.src_none)}</span>`;
         return `<tr data-tx="${esc(tx)}">
-          <td style="text-align:left;font-style:italic">${esc(taxonLabel(tx))}</td>
-          <td><input class="ain" type="number" step="any" min="0" data-f="fad" value="${a ? a.fad : ''}" placeholder="—"></td>
-          <td><input class="ain" type="number" step="any" min="0" data-f="lad" value="${a ? a.lad : ''}" placeholder="—"></td>
+          <td style="text-align:left;font-style:italic">${rowName(tx,taxonLabel(tx))}</td>
+          <td><input class="ain" type="number" step="any" min="0" data-f="fad" aria-label="FAD (Ma) · ${esc(taxonLabel(tx))}" value="${a ? a.fad : ''}" placeholder="—"></td>
+          <td><input class="ain" type="number" step="any" min="0" data-f="lad" aria-label="LAD (Ma) · ${esc(taxonLabel(tx))}" value="${a ? a.lad : ''}" placeholder="—"></td>
           <td style="text-align:left;font-size:12px;color:var(--muted)">${a ? esc(isEstimated(src) ? a.context||a.source?.split(' | ')[1]||geoLabel(a) : geoLabel(a)) : '—'}</td>
           <td>${badge}</td></tr>`;
       }).join('');
@@ -1586,12 +1603,38 @@
       p.querySelectorAll('.ain').forEach(inp => {
         inp.onchange = () => {
           const tr = inp.closest('tr'), tx = tr.dataset.tx;
-          const fad = parseFloat($('.ain[data-f="fad"]', tr).value);
-          const lad = parseFloat($('.ain[data-f="lad"]', tr).value);
-          if (isNaN(fad) || isNaN(lad)) { toast(L.ag_need_both); return; }
-          if(fad<lad||lad<0){toast('FAD ≥ LAD ≥ 0',false);paint();return}
+          const first = $('.ain[data-f="fad"]', tr), last = $('.ain[data-f="lad"]', tr);
+          const fad = first.valueAsNumber, lad = last.valueAsNumber, previous = ageOf(tx);
+          if (!Number.isFinite(fad) || !Number.isFinite(lad)) {
+            toast(L.ag_need_both, false);
+            // Leave a new record editable, but never show a cleared saved age as committed.
+            if (previous) { first.value=previous.fad; last.value=previous.lad; }
+            return;
+          }
+          if (fad<lad || lad<0) {
+            toast('FAD ≥ LAD ≥ 0',false);
+            if (previous) { first.value=previous.fad; last.value=previous.lad; }
+            else inp.value='';
+            return;
+          }
+          if (fad===previous?.fad && lad===previous?.lad) return;
           setAge(tx, fad, lad, 'manual');
-          toast(L.ag_saved); paint(); refreshHead();
+          // Keep both controls mounted so that Tab can move from FAD to LAD.
+          tr.cells[3].textContent = geoLabel(ageOf(tx));
+          const badge = tr.cells[4].querySelector('.srcb');
+          badge.textContent=L.src_manual;
+          badge.className='srcb manual';
+          badge.removeAttribute('title');
+          if (only.src && only.src!=='manual' && !tr.dataset.filterPending) {
+            tr.dataset.filterPending='true';
+            tr.addEventListener('focusout', () => {
+              setTimeout(() => { if(!tr.contains(document.activeElement) && tr.isConnected) {
+                tr.remove();
+                if (!$('#ag-body',p).rows.length) paint();
+              } },0);
+            });
+          }
+          toast(L.ag_saved); refreshHead();
         };
       });
     }
@@ -1644,38 +1687,43 @@
         <button class="btn" id="ms-go">${esc(L.ms_search)}</button>
       </div>
       <div id="ms-out" style="margin-top:14px"></div>`);
-    const out = () => $('#ms-out', modalBk);
+    const output = $('#ms-out', modalBk);
+    let request = 0;
     $('#ms-go', modalBk).onclick = async () => {
+      const current = ++request;
       const q = $('#ms-q', modalBk).value.trim();
-      if (!q) return;
-      out().innerHTML = `<p class="hint">${ic(SVGI.globe)}${esc(L.ms_searching)}</p>`;
+      if (!q) { output.textContent = ''; return; }
+      output.innerHTML = `<p class="hint">${ic(SVGI.globe)}${esc(L.ms_searching)}</p>`;
       try {
         const rows = await PFMacro.findUnit(q);
+        if (current !== request || !output.isConnected) return;
         if (!rows.length) {
           const sug = await PFMacro.suggest(q);
-          out().innerHTML = `<p class="hint">${esc(L.ms_none)}</p>` + (sug.length
+          if (current !== request || !output.isConnected) return;
+          output.innerHTML = `<p class="hint">${esc(L.ms_none)}</p>` + (sug.length
             ? `<p class="hint" style="margin-top:8px">${esc(L.ms_maybe)}</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">` +
               sug.map(x => `<button class="toolbtn" data-sug="${esc(x.name)}">${esc(x.name)}</button>`).join('') + '</div>'
             : '');
-          out().querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { $('#ms-q', modalBk).value = b.dataset.sug; $('#ms-go', modalBk).click(); });
+          output.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { $('#ms-q', modalBk).value = b.dataset.sug; $('#ms-go', modalBk).click(); });
           return;
         }
-        out().innerHTML = `<div class="cluout">` + rows.slice(0, 8).map((r, i) => `
+        output.innerHTML = `<div class="cluout">` + rows.map((r, i) => `
           <div class="clurow">
-            <span class="clun">${esc(r.name)}</span>
+            <span class="clun">${esc(r.name)}${sourceDetails(r)}</span>
             <span class="clus">${esc(r.rank)}</span>
             <span class="clum mono">${r.fad} – ${r.lad} Ma</span>
             <button class="toolbtn" data-pick="${i}">${esc(L.ms_use)}</button>
           </div>`).join('') + '</div>';
-        out().querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+        output.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
           const r = rows[+b.dataset.pick], tx = $('#ms-tx', modalBk).value;
-          setAge(tx, r.fad, r.lad, 'strat');
+          if (!setSourceAge(tx, r, 'strat')) return;
           closeModal();
           toast(L.ms_ok.replace('{t}', pretty(tx)).replace('{u}', r.name));
           render();
         });
       } catch (e) {
-        out().innerHTML = `<p class="hint">${esc(L.ms_err)} ${esc(String(e.message || e))}</p>`;
+        if (current !== request || !output.isConnected) return;
+        output.innerHTML = `<p class="hint">${esc(L.ms_err)} ${esc(String(e.message || e))}</p>`;
       }
     };
     $('#ms-q', modalBk).onkeydown = e => { if (e.key === 'Enter') $('#ms-go', modalBk).click(); };
@@ -1717,7 +1765,7 @@
     statusEl.innerHTML = `<div class="notice" style="margin-top:14px">${ic(SVGI.globe)}<div><b>${esc(L.ag_querying)}</b><div class="prog" style="margin-top:8px"><i id="ag-bar" style="width:4%"></i></div><div id="ag-cnt" class="hint" style="margin-top:6px">0 / ${tips.length}</div></div></div>`;
     const dataset=S.data;
     const originals=new Map(tips.map(tx=>[tx,ageOf(tx)]));
-    PBDB.lookup(tips, {
+    return PBDB.lookup(tips, {
       onProgress: (d, tot) => {
         const b = document.getElementById('ag-bar'); if (b) b.style.width = Math.max(4, d / tot * 100) + '%';
         const c = document.getElementById('ag-cnt'); if (c) c.textContent = d + ' / ' + tot;
@@ -1725,21 +1773,13 @@
     }).then(res => {
       if(S.data!==dataset)return;
       res=res.filter(r=>ageOf(r.tip)===originals.get(r.tip));
-      // Similar spellings and genus-only matches require an explicit choice.
-      for(const r of res){
-        if(r.status==='found' && (PFChile.lookup(r.tip,dataset.taxa)||isEstimated(S.ageSrc[r.tip])) &&
-            PFChile.norm(r.tip)!==PFChile.norm(r.match)){
-          r.status='ambiguous';r.candidates=[{name:r.match,fad:r.fad,lad:r.lad}];
-        }
-      }
       S.pbdb = res;
       let ok = 0, amb = 0, nf = 0;
       res.forEach(r => {
-        if (r.status === 'found') { setAge(r.tip, r.fad, r.lad, 'pbdb', { match: r.match, family: r.family, genus: r.genus }); ok++; }
+        if (r.status === 'found' && setSourceAge(r.tip, r, 'pbdb')) ok++;
         else if (r.status === 'ambiguous') amb++;
         else nf++;
       });
-      fillChile();
       if(!statusEl.isConnected){render();return}
       const ambList = res.filter(r => r.status === 'ambiguous');
       statusEl.innerHTML = `<div class="notice" style="margin-top:14px">${ic(SVGI.check)}<div>
@@ -1752,7 +1792,7 @@
       toast(L.ag_done); done();
     }).catch(err => {
       if(S.data!==dataset)return;
-      fillChile();done();
+      done();
       statusEl.innerHTML = `<div class="notice" style="margin-top:14px;background:rgba(214,69,69,.08);border-color:rgba(214,69,69,.3)">${ic(SVGI.info)}<div>
         <b>${esc(L.ag_offline_h)}</b><div class="hint" style="margin-top:6px">${esc(L.ag_offline_p)}</div>
         <div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px">${esc(String(err.message || err))}</div></div></div>`;
@@ -1762,19 +1802,22 @@
   // resolución de taxones ambiguos (el R los marcaba "AMBIGUO" y los descartaba)
   function openAmbiguous(list, done) {
     const L = I18N[S.lang];
-    openModal(L.ag_resolve, `<p class="hint" style="margin-bottom:12px">${esc(L.ag_resolve_p)}</p>
+    const hint = tr('Revisa las coincidencias parciales o múltiples. Elige un registro solo si corresponde al taxón.',
+      'Review partial or multiple matches. Choose a record only if it represents the taxon.',
+      'Revise as correspondências parciais ou múltiplas. Escolha um registro apenas se corresponder ao táxon.');
+    openModal(L.ag_resolve, `<p class="hint" style="margin-bottom:12px">${esc(hint)}</p>
       <div style="display:grid;gap:14px">${list.map((r, i) => `
         <div class="card pad" style="padding:12px">
           <div style="font-style:italic;font-weight:700;font-size:13.5px">${esc(pretty(r.tip))}</div>
           <div style="display:grid;gap:6px;margin-top:8px">
-            ${r.candidates.map((c, j) => `<button class="navbtn" style="justify-content:flex-start;font-size:12.5px" data-i="${i}" data-j="${j}">
-              <span style="font-style:italic">${esc(c.name)}</span><span class="mono" style="margin-left:auto;color:var(--muted)">${c.fad}–${c.lad} Ma</span></button>`).join('')}
+            ${r.candidates.map((c, j) => `<button class="navbtn" style="justify-content:flex-start;white-space:normal;text-align:left;font-size:12.5px" data-i="${i}" data-j="${j}">
+              <span style="font-style:italic">${esc(c.name)}${sourceDetails(c)}</span><span class="mono" style="margin-left:auto;color:var(--muted)">${c.fad}–${c.lad} Ma</span></button>`).join('')}
           </div>
         </div>`).join('')}</div>`);
     modalBk.querySelectorAll('[data-i]').forEach(b => {
       b.onclick = () => {
         const r = list[+b.dataset.i], c = r.candidates[+b.dataset.j];
-        setAge(r.tip, c.fad, c.lad, 'pbdb', { match: c.name });
+        if (!setSourceAge(r.tip, c, 'pbdb')) return;
         b.closest('.card').style.opacity = '.4';
         b.closest('.card').querySelectorAll('button').forEach(x => x.disabled = true);
         toast(L.ag_saved); done();
@@ -2424,7 +2467,9 @@
   }
   function downloadNwk(i) {
     const L = I18N[S.lang];
-    const header = `[ ${S.data.name} · #${i + 1} · ${treeRole(i)}${parsTag(i)} · PaleoForest ]\n`;
+    // The source filename is free text, while square brackets delimit Newick comments.
+    const label = String(S.data.name || 'tree').replace(/[\[\]\r\n]/g, ' ');
+    const header = `[ ${label} · #${i + 1} · ${treeRole(i)}${parsTag(i)} · PaleoForest ]\n`;
     download(nwkName(i), header + S.data.newicks[i] + '\n', 'text/plain');
   }
 
@@ -2441,7 +2486,7 @@
           ${treePickerHTML('md-pick')}
           <span class="pickrole" id="md-role">${esc(treeRole(idx) + parsTag(idx))}</span>
           <span style="flex:1"></span>
-          <div class="searchbox">${ic(SVGI.search)}<input id="md-search" placeholder="${esc(t('search_taxon'))}"></div>
+          <div class="searchbox">${ic(SVGI.search)}<input id="md-search" type="search" aria-label="${esc(t('search_taxon'))}" placeholder="${esc(t('search_taxon'))}"></div>
         </div>
         <div class="toolbar" style="margin:12px 0"><div id="md-tools"></div></div>
         <div class="viz" id="md-viz" style="max-height:640px"></div>
@@ -2509,6 +2554,7 @@
     })(root);
     s += `</svg>`;
     mount.innerHTML = s;
+    PFCases.treeLinks(mount,S.data,S.lang);
     mount.querySelectorAll('.mnode').forEach(el => {
       el.onmousemove = e => showTip(`<b>${L.tip_node}</b><br>${L.tip_support}: <span class="mono">${el.dataset.s}</span> · ${el.dataset.taxa} ${L.tip_taxa}`, e.clientX, e.clientY);
       el.onmouseleave = hideTip;
@@ -2674,7 +2720,7 @@
           ${treePickerHTML('tm-pick')}
           <span class="pickrole" id="tm-role">${esc(treeRole(idx) + parsTag(idx))}</span>
           <span style="flex:1"></span>
-          <div class="searchbox">${ic(SVGI.search)}<input id="tm-search" placeholder="${esc(t('search_taxon'))}"></div>
+          <div class="searchbox">${ic(SVGI.search)}<input id="tm-search" type="search" aria-label="${esc(t('search_taxon'))}" placeholder="${esc(t('search_taxon'))}"></div>
         </div>
         <div class="toolbar" style="margin:12px 0;align-items:center">
           <button class="toolbtn" id="tm-clades">${ic(SVGI.globe)}${esc(S.clades ? L.cl_again : L.cl_get)}</button>${hchip('icons')}
@@ -2898,6 +2944,7 @@
     }
     s += `</svg>`;
     mount.innerHTML = s;
+    PFCases.treeLinks(mount,S.data,S.lang);
     mount.querySelectorAll('.trange').forEach(el => {
       el.onmousemove = e => {
         const diet = el.dataset.diet; const dl = diet ? `<br>${L.tip_diet}: ${esc(t('diet_' + diet.toLowerCase()) || diet)}` : '';
@@ -3060,7 +3107,7 @@
       taxa: h.taxa,
       newicks: h.newicks,
       ages, inactive:h.inactive,weights:h.weights,costs:h.costs,gapAsState:h.gapAsState,nst:h.nst,implied:h.implied,
-      matrix: h.matrix, cnames:Array.isArray(h.cnames)?h.cnames:[],
+      matrix: h.matrix, polymorphs:h.polymorphs||{}, cnames:Array.isArray(h.cnames)?h.cnames:[],
       ordered: h.ordered || [],
       parsRef: h.best,
       parsRefSrc: tr('módulo 1','module 1','módulo 1'),

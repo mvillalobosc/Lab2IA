@@ -14,14 +14,21 @@ for (const file of ['js/pipeline.js', 'js/search.js', 'data/arackar/dataset.js']
 
 function bundled() {
   const expected = {
+    Domeykodactylus_ceciliae:[132,220,32,50,0],
+    Megatherium_medinae:[18,34,2,300,0],
+    Pelagornis_chilensis:[39,297,64,1,0],
+    Pelagornis_Musser:[41,719,3,3,0],
+    Goeppertella_taverai:[72,51,11,100,0],
+    Lyreidus:[56,72,0,45,0],
+    Homocopris_torulosus:[110,205,0,50,0],
     Eudyptes_calauina:[70,254,36,100,0],
     Hadrokirus_martini:[31,85,3,100,0],
     Pygoscelis_calderensis:[72,281,0,100,0],
     Stegouros_elengassen:[75,383,21,100,71],
     Stegouros_Frauenfelder:[66,190,0,100,58],
     Gonkoken_nanoi:[77,365,0,6,77],
-    Arackar_licanantay: [88, 405, 24, 97, 88],
-    Burkesuchus_mallingrandensis: [111, 448, 0, 100, 111],
+    Arackar_licanantay: [88, 405, 24, 97, 77],
+    Burkesuchus_mallingrandensis: [111, 448, 0, 100, 87],
     Chilesaurus_diegosuarezi: [62, 412, 34, 100, 0]
   };
   for (const name of fs.readdirSync(path.join(dir, 'examples'))) {

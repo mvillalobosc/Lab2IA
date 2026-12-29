@@ -1,0 +1,135 @@
+xread
+'Karasawa et al. 2014. Table S1. DOI 10.1163/1937240X-00002216'
+72 56
+Homolodromia 0000010010100000000010000-0000000000000100000000000000000000000000000000
+Homola 0000010010100000000010000-0000000000000100000000000000000000000001000000
+Cenocorystes 010000011010000022111002011000101000?????000?101100000000000000002?00?01
+Notopocorystes 010001011010111022111002011000101000011000000001100000000000000002100001
+Eucorystes 01000001101001102211100201100010100001?00000?001100000000000000002100001
+Joeranina 01000001101011102211100201100010100001???0000001100000000000000002100001
+Cretacoranina 01000011101100002211100201100010100001100000?001100000000000000002100001
+Ferroranina 01000001111100002211100201100010100001100000?001100000000000000002100001
+Necrocarcinus 10000101100011112211100201111010?00000?1?0000110000000000000000002100001
+Corazzatocarcinus 1000010?10001?112211100201111010???000?100????????????????????????????01
+Paranecrocarcinus 1000010110001111221110020111101??????????0??????????????????????????????
+Planocarcinus 100001011000111122111002011100???????????0?0?1100000000?????0????????0??
+Hadrocarcinus 100001011000111122111002012110???00000???000?1100000000?????0?00?????001
+Camarocarcinus 10000101100000102211100201211110000000?10000?1100000000000000000021000?1
+Cretacocarcinus 1000010110000110221110020111111000000????0????100???????????????????????
+Cenomanocarcinus 100001011000101122111002012111100000010100000101100000000000000002100001
+Campylostoma 10000101100010112211100201211?1000000??1?0000101100000000000000002100001
+Orithopsis 1000010100001111221110020121000??00?0????0000100000000000000000002100001
+Silvacarcinus 1000010100001111221110020121000??00?0????00001000000000000000000021000?1
+Lyreidus 0000001200010000[01]000200[01]0[01]0000110100011101101101100000100001011202011011
+Lysirude 0000001200010000[01]000200[12]010000110100011101101101100000100001011202011011
+Ranidina 0100001200011000000020010100001???000????1?0?1011000001000?????2????10?1
+Macroacaena_johnsoni 01010012?01100001000?001010000110100???101?0?1011000001000?????20201101?
+Macroacaena_succedana 01000012000100001110200202000011010001110110?1011000001000????1202011011
+Macroacaena_alseana 01010012000100001110200202000011010001???1?0?1011000001000????1202011011
+Macroacaena_naselensis 01010012000110001110200202000011010001???1?0?1011000001000????1202011011
+Raninoides_willapensis 010100120011100022122001020000110100011??1?0?1011000001000????120201????
+Macroacaena_fudoujii 010100120011100022122001020000110100011??1?0?1011000001000????1202011001
+Bicornisranina 010000120011000022122001120000??????0??1?1??????????????????????????????
+Rogueus 0100001210110000201010011200001?010?0????1?0?1011000001000????120201????
+Marylyreidus 00000012101100002211100101000011010001?10110?1011100001000????1?020110?1
+Bournelyreidus 00000012101100002211100201000011010001?10110?1011100001000????12020110?1
+Lophoranina 01101012111100002211200201000010010101100111110110111112101111221-002100
+Vegaranina 01101012111100002211200201000010010101?00111110110111112101111221-002100
+Raninella 01000012111100002211200201000010010101?00111110110111012101111221-002100
+Ranina 01100012011100002212200211000010010101100111110110111112101111221-002100
+Raninoides 010000120[01]110000221220010[12]000010010101110111110110101012011111221-002100
+Quasilaeviranina 0100001201110000221110010100001????1011101?1?1011010101201??1?221-0021??
+Notopoides 01000012110100002211100000000010010101110111110110101012011111221-002100
+Notosceles 01000012[01]11100002212[12]00101000010010101110111110110101012011111221-002100
+Ranilia 01000012001100002011110101000010011111100111110110111011101111221-002100
+Umalia 01000012000100002211100101000010011111100111110110111011101111221-002100
+Cosmonotus 00000012201110001100010101000010011111100111110110111011101111221-002100
+Notopus_dorsipes 01000012011110002010100101000010011111100111110110111011101111221-002100
+Ponotus 010000120011100020101001010000100111111??111?1011011101110?111221-002100
+Notopella 010000120011000020101001010000??????1???????????????????????????????????
+Lianira 01000012001100002011001101000010011111100111110110111011101111221-002100
+Raniliformis 010000120011000021100111010000?????111???11?????????????????????????????
+Eumorphocorystes 010000120011100021100111010000?????11???????????????????????????????????
+Notopus_muelleri 0100001201110000201101110100001????11110011?????10????1???????2?1-002100
+Notopus_beyrichi 0100001201110000201101110100001001111????111?1011011101110????22????????
+Ranilia_punctulata 01000012000100002010010101000010011111100111?1011011101110????221-002100
+Lovarina 00001012001100002110010101000010011111100111110110111011101111221-002100
+Symethis 00000012110100000100100101000010010101101111110010102012101111211-002100
+Cyrtorhina 00100012000100002211100201000010010101101111110121202012101111211-002100
+Antonioranina 00000012000100002211100201000010010101101111110121202012101111211-002100
+;
+cnames
+{0 Contorno_del_caparazón alargado igual_de_ancho_que_largo_o_más_ancho;
+{1 Lugar_de_máxima_anchura_del_caparazón mitad_del_cuerpo parte_anterior;
+{2 Espinas_ornamentales_del_caparazón ausente presente;
+{3 Punteado_grueso_sobre_el_caparazón ausente presente;
+{4 Ornamentación_escalonada_en_terrazas_sobre_el_caparazón ausente presente;
+{5 Superficie_anterior_del_caparazón lisa con_tubérculos_definidos;
+{6 Nitidez_del_surco_cervical marcado indistinto;
+{7 Recorrido_ventral_del_surco_cervical bien_desarrollado termina_en_la_sutura_pleural ausente;
+{8 Extremo_anterior_del_rostro simple bífido_o_trífido ausente;
+{9 Depresión_detrás_de_la_frente ausente presente;
+{10 Anchura_del_margen_frontoorbitario hasta_la_mitad_del_ancho_del_caparazón más_de_la_mitad;
+{11 Nitidez_del_surco_branquiocardíaco marcado indistinto;
+{12 Carena_longitudinal_media ausente presente;
+{13 Surco_branquial ausente presente;
+{14 Relieve_de_la_cresta_epibranquial nulo_o_débil claramente_visible;
+{15 Crestas_del_área_branquial ausente presente;
+{16 Fisura_orbitaria_interna ausente tenue marcada;
+{17 Fisura_orbitaria_externa ausente tenue marcada;
+{18 Lóbulos_o_espinas_intraorbitarios_o_del_borde_interno_de_la_órbita vestigiales_o_poco_nítidos bien_desarrollados;
+{19 Lóbulo_o_espina_supraorbitaria ausente definido_pero_débil bien_desarrollado;
+{20 Lóbulo_o_espina_del_borde_orbitario_externo ausente definido_pero_débil bien_desarrollado;
+{21 Inclinación_del_borde_orbitario horizontal oblicuo_hacia_atrás;
+{22 Bucle_entre_los_márgenes_supraorbitario_y_orbitario_externo ausente presente;
+{23 Dientes_o_espinas_del_margen_anterolateral ninguno uno dos_o_más;
+{24 Ramificación_de_la_espina_anterolateral simple con_espina_secundaria;
+{25 Último_diente_anterolateral ausente de_longitud_igual_o_menor_que_el_diente_orbitario_externo más_largo_que_el_diente_orbitario_externo;
+{26 Diente_o_espina_epibranquial ausente débil bien_desarrollado;
+{27 Encuentro_de_los_márgenes_anterolateral_y_posterolateral indefinido nítido;
+{28 Dientes_o_espinas_en_los_márgenes_posterolaterales ausente presente;
+{29 Espina_o_tubérculo_en_el_ángulo_posterior ausente presente;
+{30 Condición_oxistomada ausente presente;
+{31 Longitud_del_mero_del_tercer_maxilípedo igual_o_menor_que_la_del_isquio mayor_que_la_del_isquio;
+{32 Surco_longitudinal_del_mero_del_tercer_maxilípedo ausente presente;
+{33 Coxa_del_tercer_maxilípedo grande_o_en_abanico pequeña_y_plana;
+{34 Cresta_oblicua_del_isquio_del_tercer_maxilípedo ausente presente;
+{35 Base_del_tercer_maxilípedo diferenciada fusionada_al_isquio;
+{36 Pinza_del_tipo_observado_en_Notopodinae ausente presente;
+{37 Forma_de_los_pereiópodos_segundo_a_cuarto ordinarios anchos_y_aplanados;
+{38 Proporciones_del_propodio_del_cuarto_pereiópodo más_largo_que_ancho más_ancho_que_largo;
+{39 Tamaño_de_la_coxa_del_quinto_pereiópodo grande pequeña;
+{40 Dáctilos_de_los_pereiópodos_segundo_a_cuarto ordinarios muy_modificados;
+{41 Desarrollo_del_branquiostegito ordinario reducido;
+{42 Visibilidad_de_los_pleuritos_quinto_a_séptimo totalmente_cubiertos expuestos;
+{43 Depresión_esternopleonal presente ausente;
+{44 Lugar_de_apertura_de_la_espermateca sutura_esternal_torácica_7/8 endoesternito_7/8;
+{45 Depresión_esternocoxal_en_los_episternitos_cuarto_a_séptimo presente ausente;
+{46 Elevación_de_los_episternitos débil_o_moderada pronunciada;
+{47 Límite_entre_los_esternitos_tercero_y_cuarto claramente_separado sin_separación;
+{48 Borde_anterior_de_los_esternitos_tercero_y_cuarto triangular_simple en_forma_de_corona estrecho;
+{49 Anchura_del_cuarto_esternito ancho estrecho;
+{50 Relieve_central_del_cuarto_esternito cóncavo casi_plano algo_convexo;
+{51 Línea_posterior_del_quinto_esternito indistinta en_forma_de_V;
+{52 Relieve_central_del_quinto_esternito cóncavo casi_plano elevado;
+{53 Prolongación_foliácea_del_quinto_esternito ausente presente;
+{54 Prolongación_lateral_de_los_esternitos_quinto_y_sexto ausente presente;
+{55 Relieve_central_del_sexto_esternito cóncavo casi_plano elevado;
+{56 Anchura_del_sexto_esternito ancho muy_estrecho;
+{57 Contacto_del_sexto_esternito_con_el_sexto_pleurito estrecho ancho;
+{58 Anchura_del_séptimo_esternito ancho muy_estrecho;
+{59 Relieve_central_del_séptimo_esternito cóncavo elevado;
+{60 Sutura_entre_el_quinto_y_el_sexto_esternito incompleta completa;
+{61 Sutura_entre_el_sexto_y_el_séptimo_esternito incompleta completa;
+{62 Línea_media_esternal ausente alcanza_el_séptimo_esternito alcanza_el_quinto_esternito;
+{63 Contacto_del_esternón_con_el_pterigostoma ausente estrecho ancho;
+{64 Mecanismo_de_fijación_del_pleon presente ausente;
+{65 Posición_de_la_fijación_del_pleon_cuando_existe coxas_de_los_maxilípedos cuarto_esternito quinto_esternito;
+{66 Dos_salientes_de_sujeción_sobre_el_esternito ausente presente;
+{67 Gancho_esternal_de_tipo_lireídido ausente presente;
+{68 Alcance_del_pleon largo,_llega_al_cuarto_esternito llega_al_quinto_esternito corto;
+{69 Plegamiento_del_pleon plegado sin_plegar;
+{70 Espina_del_cuarto_segmento_del_pleon ausente presente;
+{71 Longitud_del_sexto_segmento_del_pleon igual_a_la_del_quinto mayor_que_la_del_quinto;
+;
+proc/;

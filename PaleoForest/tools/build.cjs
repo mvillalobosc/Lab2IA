@@ -27,6 +27,17 @@ for (const sample of PFCases.cases) {
     const dsPath = 'data/arackar/dataset.js';
     let ds = read(dsPath).replace(/\n\/\* cnames \*\/[^\n]*\n?$/, '\n');
     if (cn) ds = ds.replace(/\s*$/, '\n') + '/* cnames */ window.PF_DATA.cnames=' + JSON.stringify(cn) + ';\n';
+    // Read the dated subset directly from its audited CSV on every build.
+    const rows=read('examples/'+sample.path+'/ages.csv');
+    assert.equal(rows,read('data/arackar/ages.csv'));
+    const snapshot={window:{}};
+    vm.runInNewContext(ds,snapshot);
+    const current=snapshot.window.PF_DATA;
+    current.ages=PFImport.ages(rows,current.taxa,'es');
+    assert.equal(Object.keys(current.ages).length,sample.ages);
+    const headerDS=ds.split('window.PF_DATA=')[0];
+    delete current.cnames;
+    ds=headerDS+'window.PF_DATA='+JSON.stringify(current)+';\n/* cnames */ window.PF_DATA.cnames='+JSON.stringify(cn)+';\n';
     fs.writeFileSync(dsPath, ds);
     // Export the same numbered list as for all other examples. Order flags
     // here describe the embedded study, whose ccode differs from the TNT.
@@ -67,11 +78,11 @@ for (const sample of PFCases.cases) {
     item.cnames = cn;
     assert.equal(cn.length, PFImport.matrix(tnt,'es').nchar, dir + 'characters.txt · número de caracteres');
   }
-  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon','hadrokirus','eudyptes','calderensis'].includes(sample.key)) {
+  if (['stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon','hadrokirus','eudyptes','calderensis','goeppertella','lyreidus','homocopris','pelagornis','pelagornis-musser','domeykodactylus','medinae'].includes(sample.key)) {
     for (const field of runFields) assert.ok(Object.hasOwn(info,field),dir + 'info.json · ' + field);
     item.run = Object.fromEntries(runFields.map(k=>[k,info[k]]));
   }
-  const original={hadrokirus:'matrix.nex',eudyptes:'matrix.nex',calderensis:'matrix.nex',atacamichthys:'matrix.nex',gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
+  const original={domeykodactylus:'matrix.nex',medinae:'matrix.nex',pelagornis:'matrix.nex','pelagornis-musser':'matrix.nex',homocopris:'matrix.nex',lyreidus:'matrix.nex',hadrokirus:'matrix.nex',eudyptes:'matrix.nex',calderensis:'matrix.nex',atacamichthys:'matrix.nex',gonkoken:'S1.nex','stegouros-f':'Soto.nex'}[sample.key];
   if(original){
     const m=PFNexus.read(read(dir+original),'es'), t=PFImport.matrix(tnt,'es');
     for(const k of ['matrix','taxa','weights','ordered','inactive'])assert.deepEqual(JSON.parse(JSON.stringify(m[k])),JSON.parse(JSON.stringify(t[k])),dir+' · '+k);
@@ -79,6 +90,13 @@ for (const sample of PFCases.cases) {
   }
   const data = PFCases.data(sample.key,'es');
   assert.deepEqual(PFImport.trees(read(dir + 'trees.tre'),data.taxa,'es'),data.newicks,dir + 'TRE y NWK no coinciden');
+  if(info.reference?.file){
+    item.reference = read(dir+info.reference.file);
+    const refs=PFImport.trees(item.reference,data.taxa,'es');
+    assert.equal(refs.length,1);
+    assert.deepEqual(PFImport.trees(read(dir+'autores.tre'),data.taxa,'es'),refs);
+    assert.equal(PFMakeTreeScorer(data.matrix,data)(parseNewick(refs[0])),info.reference.localSteps);
+  }
   if (item.run) {
     assert.equal(data.nTrees,info.unique);
     assert.equal(data.nTaxa,info.nTax);

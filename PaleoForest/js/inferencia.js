@@ -77,8 +77,7 @@ function toast(msg, warn = false) {
   setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 250); }, warn ? 5200 : 2100);
 }
 async function copy(txt) {
-  try { await navigator.clipboard.writeText(txt); toast(t('copied')); }
-  catch { toast(t('copy_error'), true); }
+  return PFUI.copy(txt,t('copied'),toast);
 }
 function download(name, content) {
   const b = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -476,6 +475,7 @@ function viewMatrix() {
 
   const st = mxStats(M), n = st.n;
   const chars=S.mxView==='chars', selected=chars?focalTaxon(M):null;
+  const selectedProfile=PFCases.profile(selected||focalTaxon(M),M);
   const normalize=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const query=chars?normalize(S.charQuery.trim()):'';
   const observed=chars?M.matrix[selected].filter(PFCases.observed).length:0;
@@ -495,10 +495,14 @@ function viewMatrix() {
       aria-label="${esc(t('mx_char'))} ${c + 1}, ${esc(st)}${cname(M,c) ? ', ' + esc(cname(M,c)) : ''}" title="${esc(t('mx_char'))} ${c + 1}${cname(M,c) ? ' · ' + esc(cname(M,c)) : ''}">${c + 1}</th>`;
   }).join('');
   const q = S.mxq.trim().toLowerCase();
-  const rows = M.taxa.map((tx, i) => [tx, i]).filter(r => !q || r[0].toLowerCase().indexOf(q) >= 0);
+  const rows = M.taxa.map((tx, i) => [tx, i]).filter(r => !q || normalize(r[0].replaceAll('_',' ')).includes(normalize(q.replaceAll('_',' '))));
+  const taxonCell=tx=>{
+    const c=PFCases.profile(tx,M), name=esc(tx.replaceAll('_',' '));
+    return `<div class="taxon-tools"><button type="button" class="taxon-name" ${c?`data-read="${c.key}"`:'data-row-info'} aria-haspopup="dialog" title="${PFCases.see(S.lang)} · ${name}">${name}</button>
+      <button type="button" class="tx-pencil" title="${esc(t('mx_rename'))}" aria-label="${esc(t('mx_rename'))} · ${name}">✎</button></div>`;
+  };
   const body = S.mxView === 'cells' && rows.length ? rows.map(([tx, ti], ri) => `<tr>
-      <th class="tx" data-tx="${ti}" scope="row" tabindex="0" title="${esc(tx)}"
-        aria-label="${esc(t('mx_rename'))}: ${esc(tx)}">${esc(tx)}</th>`+`
+      <th class="tx" data-tx="${ti}" scope="row">${taxonCell(tx)}</th>`+`
       ${cols.map(c => {
         const v = M.matrix[tx][c];
         const k = v === '?' ? 'q' : v === '-' ? 'g' : v.length > 1 ? 'p' : '';
@@ -531,7 +535,8 @@ function viewMatrix() {
 
   return `
   <div class="mx-title">
-    <div><h2>${esc(t('mx_h'))}</h2><div class="mx-name">${esc(M.name)}</div></div>
+    <div><h2>${esc(t('mx_h'))}</h2>${M.name!==selectedProfile?.name?`<div class="mx-name">${esc(M.name)}</div>`:''}</div>
+    ${PFCases.previewButton(selectedProfile,S.lang,true)}
     <div class="spacer"></div>
     <button class="toolbtn" id="mx-close">${esc(t('switch_matrix'))}</button>
     <button class="toolbtn" id="mx-save" title="${esc(t('project_tip'))}">${ic(SVGI.dl)}${esc(t('project'))}</button>
@@ -563,9 +568,9 @@ function viewMatrix() {
     ${st.poly?`<p class="viewnote">${esc(t('sets_note'))}</p>`:''}
     ${M.gapAsState || Object.keys(M.costs).length ? `<p class="viewnote">${esc(t('warn_tnt'))}</p>` : ''}
     <div class="viewbar">
-      <div class="seg mxseg" id="mx-view" role="tablist">
-        <button data-v="cells" class="${S.mxView === 'cells' ? 'on' : ''}" role="tab" aria-selected="${S.mxView === 'cells'}">${esc(t('mx_grid'))}</button>
-        <button data-v="chars" class="${S.mxView === 'chars' ? 'on' : ''}" role="tab" aria-selected="${S.mxView === 'chars'}">${esc(t('mx_charpanel'))}</button>
+      <div class="seg mxseg" id="mx-view" role="tablist" aria-label="${esc(t('mx_h'))}">
+        <button data-v="cells" id="mx-tab-cells" tabindex="${S.mxView==='cells'?0:-1}" aria-controls="mx-panel" class="${S.mxView === 'cells' ? 'on' : ''}" role="tab" aria-selected="${S.mxView === 'cells'}">${esc(t('mx_grid'))}</button>
+        <button data-v="chars" id="mx-tab-chars" tabindex="${S.mxView==='chars'?0:-1}" aria-controls="mx-panel" class="${S.mxView === 'chars' ? 'on' : ''}" role="tab" aria-selected="${S.mxView === 'chars'}">${esc(t('mx_charpanel'))}</button>
       </div>
       ${qm(S.mxView === 'cells' ? 'mx_grid' : 'mx_charpanel')}
       <div class="mx-history">
@@ -586,6 +591,7 @@ function viewMatrix() {
     </div>
     <p class="viewnote">${esc(t(S.mxView === 'cells' ? 'mx_grid_p' : 'mx_charpanel_p'))}</p>
 
+    <div id="mx-panel" role="tabpanel" aria-labelledby="mx-tab-${S.mxView}">
     ${S.mxView === 'cells' ? `
     <div class="card pad">
       <div class="legend mxlegend">
@@ -649,6 +655,7 @@ function viewMatrix() {
         ${qm('mx_base')}
       </div>
     </div>`}
+    </div>
 
   `;
 }
@@ -679,9 +686,19 @@ function wireMatrix() {
   $('#mx-save').onclick = () => exportProject();
   $('#undo').onclick = () => restore(false);
   $('#redo').onclick = () => restore(true);
-  $$('#mx-view button').forEach(b => b.onclick = () => {
-    if(S.charQuery||S.charScored)S.page=0;
-    S.charQuery=''; S.mxView = b.dataset.v; render();
+  const tabs=$$('#mx-view button');
+  tabs.forEach((b,i) => {
+    b.onclick=()=>{
+      if (S.mxView===b.dataset.v) return;
+      if(S.charQuery||S.charScored)S.page=0;
+      S.charQuery=''; S.mxView = b.dataset.v; render();
+      $('#mx-view [aria-selected="true"]').focus({preventScroll:true});
+    };
+    b.onkeydown=e=>{
+      const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+      if(!Number.isInteger(next)||e.altKey||e.metaKey||e.ctrlKey)return;
+      e.preventDefault();tabs[next].click();
+    };
   });
   $('#pg-prev').onclick = () => { S.page--; render(); };
   $('#pg-next').onclick = () => { S.page++; render(); };
@@ -950,8 +967,15 @@ function wireCells() {
   const first=table.querySelector('th[data-c]');
   if(first)showCellDescription(focalTaxon(S.mx),+first.dataset.c);
   for (const th of $$('th[data-tx], th[data-c]',table)) {
+    if(th.dataset.tx!=null){
+      const i=+th.dataset.tx, btn=th.querySelector('.taxon-name');
+      th.querySelector('.tx-pencil').onclick=()=>editTaxon(i);
+      if(!btn.dataset.read)btn.onclick=()=>PFCases.readRow(S.mx,S.mx.taxa[i],S.lang);
+      th.onclick=e=>{if(!e.target.closest('button'))btn.click()};
+      continue;
+    }
     th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } };
-    th.onclick = () => th.dataset.tx != null ? editTaxon(+th.dataset.tx) : toggleChar(+th.dataset.c);
+    th.onclick = () => toggleChar(+th.dataset.c);
   }
   // Delegation keeps keyboard navigation and pasted ranges cheap on large matrices.
   table.addEventListener('focusin',e => {
@@ -1087,7 +1111,7 @@ function viewSearch() {
           ${C.weighting === 'iw' ? `
           <div class="cfgrow" style="margin:0 0 10px">
             <label>${esc(t('se_k'))}${qm('se_k')}</label>
-            <input type="number" class="pcin num" id="c-k" min="0.5" max="1000" step="0.5" value="${C.k}">
+            <input type="number" class="pcin num" id="c-k" aria-label="${esc(t('se_k'))}" min="0.5" max="1000" step="0.5" value="${C.k}">
           </div>
           <p class="viewnote" style="margin:0 0 8px">${esc(t('se_iw_slow'))}</p>` : ''}
           ${mix.sank?`<p class="viewnote">${PFCases.pick(S.lang,'Sankoff requiere pesos iguales o declarados. Para elegir pesos implícitos, desactiva los caracteres Sankoff.','Sankoff requires equal or declared weights. Disable Sankoff characters to use implied weights.','Sankoff exige pesos iguais ou declarados. Desative os caracteres Sankoff para usar pesos implícitos.')}</p>`:C.weighting==='iw'&&Object.values(S.mx.weights).some(w=>w>0&&w!==1)?`<p class="viewnote">${PFCases.pick(S.lang,'Con pesos implícitos, cada carácter activo con peso positivo aporta una vez a la inaptitud.','With implied weights, each active character with positive weight contributes once to the total misfit.','Com pesos implícitos, cada caráter ativo com peso positivo contribui uma vez para a inaptidão.')}</p>`:''}
@@ -1110,7 +1134,7 @@ function viewSearch() {
           </div>
         </div>
         <div class="cfgrow"><label>${esc(t('se_reps'))}${qm('se_reps')}</label>
-          <input type="number" class="pcin num" id="c-reps" min="1" max="500" value="${C.replicates}"></div>
+          <input type="number" class="pcin num" id="c-reps" aria-label="${esc(t('se_reps'))}" min="1" max="500" value="${C.replicates}"></div>
 
         <div class="eyebrow" style="margin-top:20px">${esc(t('se_swap'))}</div>
         <div class="cfgrow">
@@ -1128,21 +1152,21 @@ function viewSearch() {
         </div>
 
         <div class="eyebrow" style="margin-top:20px">${esc(t('se_ratchet'))}</div>
-        <div class="cfgrow"><label>${esc(t('se_ratiter'))}${qm('se_ratiter')}</label><input type="number" class="pcin num" id="c-rit" min="0" max="200" value="${C.ratchetIter}"></div>
-        <div class="cfgrow"><label>${esc(t('se_ratfrac'))}${qm('se_ratfrac')}</label><input type="number" class="pcin num" id="c-rfr" min="1" max="90" value="${Math.round(C.ratchetFrac * 100)}"></div>
-        <div class="cfgrow"><label>${esc(t('se_ratamt'))}${qm('se_ratamt')}</label><input type="number" class="pcin num" id="c-ram" min="2" max="10" value="${C.ratchetAmount}"></div>
+        <div class="cfgrow"><label>${esc(t('se_ratiter'))}${qm('se_ratiter')}</label><input type="number" class="pcin num" id="c-rit" aria-label="${esc(t('se_ratiter'))}" min="0" max="200" value="${C.ratchetIter}"></div>
+        <div class="cfgrow"><label>${esc(t('se_ratfrac'))}${qm('se_ratfrac')}</label><input type="number" class="pcin num" id="c-rfr" aria-label="${esc(t('se_ratfrac'))}" min="1" max="90" value="${Math.round(C.ratchetFrac * 100)}"></div>
+        <div class="cfgrow"><label>${esc(t('se_ratamt'))}${qm('se_ratamt')}</label><input type="number" class="pcin num" id="c-ram" aria-label="${esc(t('se_ratamt'))}" min="2" max="10" value="${C.ratchetAmount}"></div>
       </div>
 
       <div class="card pad">
         <div class="eyebrow">${esc(t('se_out'))}</div>
         <div class="cfgrow"><label>${esc(t('se_hold'))}${qm('se_hold')}</label>
-          <input type="number" class="pcin num" id="c-hold" min="1" max="200000" step="1" value="${C.hold}"></div>
+          <input type="number" class="pcin num" id="c-hold" aria-label="${esc(t('se_hold'))}" min="1" max="200000" step="1" value="${C.hold}"></div>
 
         <div class="cfgrow"><label>${esc(t('se_threads'))}${qm('se_threads')}</label>
-          <input type="number" class="pcin num" id="c-th" min="0" max="64" step="1" value="${C.threads}"
+          <input type="number" class="pcin num" id="c-th" aria-label="${esc(t('se_threads'))}" min="0" max="64" step="1" value="${C.threads}"
                  placeholder="0" title="${esc(t('se_threads_auto'))}"></div>
         <div class="cfgrow"><label>${esc(t('se_seed'))}${qm('se_seed')}</label>
-          <input type="number" class="pcin num" id="c-seed" min="0" max="4294967295" step="1" value="${C.seed}"></div>
+          <input type="number" class="pcin num" id="c-seed" aria-label="${esc(t('se_seed'))}" min="0" max="4294967295" step="1" value="${C.seed}"></div>
 
         <div class="statrow" style="grid-template-columns:1fr 1fr;margin-top:20px">
           <div class="stat"><div class="v">${S.mx.taxa.length}</div><div class="l">${esc(t('mx_taxa'))}</div></div>
@@ -1197,7 +1221,7 @@ function startRun() {
     !M.inactive.has(c) && M.weights[c] !== 0 && v !== '?' && (M.gapAsState || v !== '-')))) return toast(t('no_data'), true);
   const pack = {
     lang:S.lang, ordered: [...M.ordered], inactive: [...M.inactive], weights: M.weights,
-    nst: Math.max(8, mxStats(M).maxSt + 1), gapAsState: M.gapAsState, stripUninformative: !['ignigena','santiagorothia','paucidens','eotypotherium','stegouros','stegouros-f','gonkoken','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon'].includes(M.exampleKey),
+    nst: Math.max(8, mxStats(M).maxSt + 1), gapAsState: M.gapAsState, stripUninformative: !window.PFSamples?.[PFCases.get(M.exampleKey)?.source||M.exampleKey]?.run,
     costs: M.costs,
     implied: C.weighting === 'iw' ? C.k : null
   };
@@ -1532,7 +1556,7 @@ function wireResults() {
          tiempo evita que un envío viejo reviva días después. */
       localStorage.setItem('pf_handoff', JSON.stringify({
         from: 'inferencia', at: Date.now(), name: S.mx.name, taxa: S.mx.taxa,
-        exampleKey:S.mx.exampleKey, matrix:S.mx.matrix, cnames:S.mx.cnames, ordered:[...S.mx.ordered], inactive:[...S.mx.inactive], weights:S.mx.weights,
+        exampleKey:S.mx.exampleKey, matrix:S.mx.matrix, polymorphs:S.mx.polymorphs, cnames:S.mx.cnames, ordered:[...S.mx.ordered], inactive:[...S.mx.inactive], weights:S.mx.weights,
         gapAsState:S.mx.gapAsState, nst:Math.max(8,mxStats(S.mx).maxSt + 1), costs:S.mx.costs,
         implied:R.cfg.weighting === 'iw' ? R.cfg.k : null,
         newicks: R.newicks,

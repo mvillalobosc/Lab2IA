@@ -5,7 +5,7 @@
  *   pbdb_temp_range(..., rank="species")  ->  FAD / LAD
  *   emparejamiento por stringdist(method="lv") <= 4  |  coincidencia de prefijo
  *   estados: encontrada / AMBIGUO / NO ENCONTRADA
- * Único punto de la app que usa la red, y solo bajo acción explícita del
+ * La consulta usa la red solo bajo acción explícita del
  * usuario. Sin conexión, el flujo continúa con ingreso manual.
  * ==================================================================== */
 (function (global) {
@@ -35,7 +35,7 @@
   }
 
   // "Arackar_licanantay" -> "Arackar licanantay"  (formatear_nombre_especies del R)
-  function formatName(t) { return String(t).replace(/_/g, ' ').trim(); }
+  function formatName(t) { return String(t ?? '').replace(/[_\s]+/g, ' ').trim(); }
   const norm = s => formatName(s).toLowerCase();
 
   /* ---------- consulta HTTP ---------- */
@@ -48,13 +48,28 @@
   }
 
   /* ---------- rango temporal por registro PBDB ---------- */
-  function recRange(r) {
-    const fad = num(r.firstapp_max_ma) != null ? num(r.firstapp_max_ma) : num(r.max_ma);
-    const lad = num(r.lastapp_min_ma) != null ? num(r.lastapp_min_ma) : num(r.min_ma);
-    if (fad == null || lad == null) return null;
-    return { fad: fad, lad: lad };
+  // JSON puede devolver números o decimales en texto. No convertir vacíos en cero.
+  function ageNumber(value) {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string' || !/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) return NaN;
+    return Number(value);
   }
-  function num(v) { const x = parseFloat(v); return isFinite(x) ? x : null; }
+  function record(r) {
+    const name = formatName(r?.taxon_name || r?.accepted_name || r?.nam);
+    if (!name) return null;
+    // No mezclar dos pares distintos ni ocultar errores de un par con el otro.
+    const app = 'firstapp_max_ma' in r || 'lastapp_min_ma' in r;
+    const fad = ageNumber(app ? r.firstapp_max_ma : r.max_ma);
+    const lad = ageNumber(app ? r.lastapp_min_ma : r.min_ma);
+    if (!Number.isFinite(fad) || !Number.isFinite(lad) || lad < 0 || fad < lad) return null;
+    const ids = {};
+    for (const field of ['taxon_no','orig_no','accepted_no','reference_no','oid','acc','rid']) {
+      if (r[field] != null && String(r[field]).trim()) ids[field] = String(r[field]).trim();
+    }
+    const source = ['Paleobiology Database', name, ...Object.entries(ids).map(([k,v]) => k+'='+v)].join(' · ');
+    return {name, fad, lad, ...ids, source, rank:r.taxon_rank || r.rnk || '',
+      family:r.family || '', genus:r.genus || '', clazz:r.class || ''};
+  }
 
   /**
    * Consulta PBDB para una lista de taxones y devuelve, por cada uno:
@@ -74,43 +89,29 @@
       const slice = queries.slice(i, i + CHUNK);
       const tipSlice = tips.slice(i, i + CHUNK);
       onProgress(i, queries.length, slice[0]);
-      return fetchChunk(slice, signal)
+      const names = slice.filter(Boolean);
+      return (names.length ? fetchChunk(names, signal) : Promise.resolve([]))
         .then(records => {
-          // índice nombre PBDB -> rango temporal (equivalente a pbdb_temp_range rank="species")
-          const rows = records.map(r => ({
-            name: r.taxon_name || r.accepted_name || r.nam || '',
-            rank: r.taxon_rank || r.rnk || '',
-            range: recRange(r),
-            family: r.family || '', genus: r.genus || '', clazz: r.class || ''
-          })).filter(r => r.name && r.range);
-
+          const rows = records.map(record).filter(Boolean);
           tipSlice.forEach(tip => {
             const q = norm(tip);
-            // mismo criterio que el R: lv<=4 O el nombre consultado es prefijo/substring del PBDB
-            const hits = rows.filter(r => {
-              const p = norm(r.name);
-              return lev(q, p) <= LV_MAX || p.indexOf(q) >= 0 || q.indexOf(p) >= 0;
-            });
-            // prioriza rango de especie exacto
-            const exact = hits.filter(r => norm(r.name) === q);
-            const pool = exact.length ? exact : hits;
-            if (!pool.length) { out.push({ tip: tip, status: 'notfound' }); return; }
-            if (pool.length > 1 && !exact.length) {
-              // AMBIGUO en el R; aquí conservamos los candidatos para que el usuario elija
-              out.push({
-                tip: tip, status: 'ambiguous',
-                candidates: pool.slice(0, 8).map(r => ({ name: r.name, fad: r.range.fad, lad: r.range.lad }))
-              });
-              return;
+            const exact = [], partial = [];
+            if (q) for (const row of rows) {
+              const p = norm(row.name);
+              if (p === q) exact.push(row);
+              else if (p.includes(q) || q.includes(p) ||
+                (Math.abs(q.length-p.length) <= LV_MAX && lev(q,p) <= LV_MAX)) partial.push(row);
             }
-            const r = pool[0];
-            out.push({
-              tip: tip, status: 'found', match: r.name,
-              fad: r.range.fad, lad: r.range.lad,
-              family: r.family, genus: r.genus, clazz: r.clazz,
-              hierarchy: global.GEO ? global.GEO.hierarchyAt(r.range.fad) : null,
-              hierarchyEnd: global.GEO ? global.GEO.hierarchyAt(r.range.lad) : null
-            });
+            // Una coincidencia parcial, incluso única, nunca actualiza la edad.
+            if (!exact.length && !partial.length) out.push({tip, status:'notfound'});
+            else if (exact.length !== 1 || partial.length) {
+              out.push({tip, status:'ambiguous', candidates:exact.concat(partial)});
+            } else {
+              const r = exact[0];
+              out.push({...r, tip, status:'found', match:r.name,
+                hierarchy:global.GEO ? global.GEO.hierarchyAt(r.fad) : null,
+                hierarchyEnd:global.GEO ? global.GEO.hierarchyAt(r.lad) : null});
+            }
           });
           i += CHUNK;
           onProgress(Math.min(i, queries.length), queries.length, '');

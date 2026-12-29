@@ -1,0 +1,205 @@
+{
+  "species": "Megatherium medinae",
+  "nTrees": 300,
+  "nTax": 18,
+  "nTaxa": 18,
+  "nChar": 34,
+  "nAges": 0,
+  "matrixCredit": "Brandoni (2006)",
+  "doi": "10.35537/10915/4453",
+  "scored": 25,
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 24,
+    "seed": 1,
+    "hold": 300,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "outgroup": "Planops",
+  "ordered": [
+    5,
+    10
+  ],
+  "inactive": [],
+  "generate": "PFSearch.searchMPA · stripUninformative=false · 1 thread",
+  "scores": [
+    55
+  ],
+  "best": 55,
+  "unique": 300,
+  "truncated": true,
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 57,
+      "final": 55,
+      "best": 55,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 61,
+      "final": 57,
+      "best": 55,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 4
+    },
+    {
+      "rep": 4,
+      "wagner": 58,
+      "final": 55,
+      "best": 55,
+      "archive": 5
+    },
+    {
+      "rep": 5,
+      "wagner": 60,
+      "final": 55,
+      "best": 55,
+      "archive": 6
+    },
+    {
+      "rep": 6,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 7
+    },
+    {
+      "rep": 7,
+      "wagner": 61,
+      "final": 55,
+      "best": 55,
+      "archive": 8
+    },
+    {
+      "rep": 8,
+      "wagner": 68,
+      "final": 55,
+      "best": 55,
+      "archive": 9
+    },
+    {
+      "rep": 9,
+      "wagner": 58,
+      "final": 55,
+      "best": 55,
+      "archive": 10
+    },
+    {
+      "rep": 10,
+      "wagner": 59,
+      "final": 55,
+      "best": 55,
+      "archive": 11
+    },
+    {
+      "rep": 11,
+      "wagner": 58,
+      "final": 55,
+      "best": 55,
+      "archive": 12
+    },
+    {
+      "rep": 12,
+      "wagner": 56,
+      "final": 55,
+      "best": 55,
+      "archive": 13
+    },
+    {
+      "rep": 13,
+      "wagner": 57,
+      "final": 57,
+      "best": 55,
+      "archive": 13
+    },
+    {
+      "rep": 14,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 14
+    },
+    {
+      "rep": 15,
+      "wagner": 62,
+      "final": 55,
+      "best": 55,
+      "archive": 15
+    },
+    {
+      "rep": 16,
+      "wagner": 60,
+      "final": 55,
+      "best": 55,
+      "archive": 16
+    },
+    {
+      "rep": 17,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 17
+    },
+    {
+      "rep": 18,
+      "wagner": 57,
+      "final": 57,
+      "best": 55,
+      "archive": 17
+    },
+    {
+      "rep": 19,
+      "wagner": 59,
+      "final": 55,
+      "best": 55,
+      "archive": 18
+    },
+    {
+      "rep": 20,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 19
+    },
+    {
+      "rep": 21,
+      "wagner": 60,
+      "final": 55,
+      "best": 55,
+      "archive": 20
+    },
+    {
+      "rep": 22,
+      "wagner": 58,
+      "final": 57,
+      "best": 55,
+      "archive": 20
+    },
+    {
+      "rep": 23,
+      "wagner": 55,
+      "final": 55,
+      "best": 55,
+      "archive": 21
+    }
+  ]
+}

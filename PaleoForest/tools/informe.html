@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaleoForest · Auditoría por taxón | 2.6.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1e3932;font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:1024px;margin:auto;padding:22px 30px}header{background:#103f36;color:#faf9ef;border-bottom:5px solid #c1d7ab}header>div{padding-top:36px;padding-bottom:30px}h1,h2{font:normal 42px/1.12 Georgia,serif;margin:8px 0 14px}h2{font-size:25px}p{margin:8px 0}header p{max-width:780px;color:#e2ebe1}header small{color:#cadeae;letter-spacing:.16em;font-weight:700}header aside{display:flex;flex-wrap:wrap;gap:8px 38px;margin-top:19px}aside b{font-size:22px;margin-right:5px}summary,a,button,select{cursor:pointer}a{color:#136054;text-underline-offset:3px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 12px}button,input,select{color:inherit;font-size:15px;padding:11px 15px;background:white;border:1px solid #c7d5cc;border-radius:8px}button[aria-pressed=true]{background:#145c50;color:white;border-color:#145c50}button:hover{border-color:#145c50}form{display:flex;gap:10px;flex-wrap:wrap}input{min-width:170px;flex:1}summary{list-style:none;display:flex;align-items:center;gap:14px;font-weight:600;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:21px;color:#306954;margin-left:auto}details[open]>summary:after{content:'−'}summary em{font:italic 22px/1.25 Georgia,serif;display:block}summary small{font-weight:400;display:block;color:#526b63;margin-top:5px}.sheet,details{background:#fff;border:1px solid #d9dfd4;border-radius:11px;padding:15px 20px;overflow-wrap:anywhere;margin:9px 0}details[open]{border-color:#97b6a3}details[open]>summary{border-bottom:1px solid #d9dfd4;padding-bottom:10px;margin-bottom:12px}.caution{color:#854400;background:#fcf0d9;border-radius:6px;font-size:14px;padding:5px 9px;display:inline-block;margin:4px 0}article{background:#f5f8f5;border-left:3px solid #8caf96;padding:12px;margin-top:14px}article p{font-size:15px}code{color:#254237;background:#e8eee8;padding:1px 4px;white-space:normal;font-size:14px}small,#status,.muted{font-size:14px;color:#4b635a}.muted{margin-top:4px}#status{margin:12px 0}#more{margin:14px 0}footer{border-top:1px solid #cfdbd2;font-size:14px;padding:20px 0 32px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c5873c;outline-offset:4px} @media(max-width:620px){main,header>div{padding:18px 14px}h1{font-size:34px}summary em{font-size:20px}details{padding:13px}select{width:100%}button{font-size:14px;padding:9px}header aside{gap:5px 14px}aside span{font-size:14px}aside b{font-size:17px}article{padding:9px}} @media print{header{background:white;color:#143d32}header small,header p{color:#1e3932}form,nav,#more{display:none}article,details{break-inside:avoid}}
+</style></head><body>
+<header><div><small>PALEOFOREST  ·  2.6.0  /  28 DIC 2026</small><h1>Auditoría por taxón</h1><p>Consulta la evidencia del hallazgo, la fila que usa cada análisis y los límites de la identificación. Las fichas incluyen géneros, especies y ejemplares. Un mismo taxón puede aparecer en varios estudios.</p>
+<aside><span><b>71</b>fichas revisadas</span><span><b>34</b>matrices</span><span><b>1.863</b>filas</span><span><b>2.407</b>árboles de análisis</span></aside></div></header>
+<main>
+<details id="methods"><summary>Qué se comprobó y qué sigue pendiente</summary>
+<p>Se revisaron la identificación, la procedencia y el contexto temporal de las 71 fichas. Cada una incluye la fuente del registro y su relación con una o varias matrices. Hay 83 combinaciones de ficha, estudio y ejemplar. Las 7 fichas arqueozoológicas corresponden a animales actuales. También hay comparaciones de Perú y la Antártica.</p>
+<p>Las 1.863 filas, con 1.592 rótulos distintos, pasaron controles de dimensión, estados, etiquetas y correspondencia con árboles. Son 488.143 celdas. Hay 255.769 con datos, 226.575 desconocidas y 5.799 inaplicables. Se verificó la coherencia interna de todas ellas. Falta cotejar individualmente cada celda con su publicación original y revisar la taxonomía de cada terminal de comparación.</p>
+<p><strong>16 fichas tienen al menos un estado pendiente.</strong> En 36 caracteres hay 39 combinaciones de carácter y código sin definición verificable en los rótulos disponibles. Afectan a 236 celdas, entre ellas 29 de las filas seleccionadas. Se conservan los códigos de la matriz en los cálculos. La ausencia de una definición limita la interpretación anatómica.</p>
+<p><strong>452 filas tienen intervalo y 1.411 carecen de él.</strong> Se cotejaron 293 filas con PaleoDB y 77 con la tabla S8 de Gonkoken. Otras 79 usan referencias de Chile y 3 referencias externas. Los límites geológicos o de un yacimiento pueden ser mucho más amplios que la edad de un ejemplar. Ma significa millones de años y AP significa antes del presente. Los fechados radiocarbónicos sin calibrar se identifican como tales. En un árbol sin escala se mantienen las filas sin fecha.</p>
+<p>Hay 7.043 caracteres rotulados. La app estimó 2.111 árboles por parsimonia y heredó 296 del proyecto. Las referencias de los registros y las matrices documentan los datos de partida. Las estimaciones locales se identifican por separado. En los casos nuevos de Domeykodactylus y Megatherium se alcanzó el límite de árboles guardados. En el primero se analizaron solo 220 de los 271 caracteres originales. El total de árboles se cuenta por matriz y excluye un consenso de Arackar y un árbol de referencia de Pelagornis. Las ilustraciones son interpretaciones artísticas.</p>
+</details>
+<nav aria-label="Secciones"><button data-id="0" aria-pressed="true">Fichas · 71</button><button data-id="1" aria-pressed="false">Filas · 1.863</button><button data-id="2" aria-pressed="false">Estados pendientes · 39</button></nav>
+<form id="filters"><input type="search" id="q" aria-label="Buscar" placeholder="Busca un taxón, lugar, autor o código de ejemplar"><select id="filter" aria-label="Filtrar resultados"></select></form>
+<div id="status" role="status"></div><section id="list"></section><button id="more" hidden>Mostrar más</button>
+<footer>El informe se puede consultar sin conexión. Los enlaces a la bibliografía requieren acceso a internet.</footer>
+<script>
+'use strict';
+const data=/*DATOS*/null;
+if(!data){document.querySelector('main').textContent='La plantilla se completa con node tools/auditar.cjs --exportar. Abre Auditoria_PaleoForest_260.html en la raíz de la aplicación.'}
+else{
+const {profiles,all,issues}=data, $=x=>document.getElementById(x);
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[ _.-]+/g,' ');
+const link=(u,t)=>'<a target="_blank" rel="noopener" href="'+e(u)+'">'+e(t)+'</a>';
+const refs=text=>String(text).split(/(https?:\/\/[^\s|]+)/).map(t=>t.startsWith('https://')?link(t,'Consultar registro'):e(t)).join('');
+const num=n=>Number(n).toLocaleString('es-CL',{maximumFractionDigits:9});
+const time=r=>r[9]===''?'Sin edad registrada':num(r[9])+'–'+num(r[10])+' Ma';
+const byRow=new Map(all.map(r=>[r[13]+'|'+r[2],r]));
+const match=p=>byRow.get(p[3]+'|'+p[4]);
+const groups=new Map();
+for(const p of profiles){if(!groups.has(p[0]))groups.set(p[0],[]);groups.get(p[0]).push(p)}
+const cards=Array.from(groups.values()).sort((a,b)=>a[0][0].localeCompare(b[0][0],'es'));
+const warn=t=>'<span class="caution">'+e(t)+'</span>';
+const line=r=>`<article><strong>${link(r[12],r[1])}</strong><p>Fila ${r[14]} · <code>${e(r[2])}</code></p>
+<p>${r[5]} de ${r[4]} con dato · ${r[6]} desconocidos · ${r[7]} inaplicables · ${r[15]} árboles en la matriz</p>
+<p class="muted">${e(r[16])} · ${e(r[17])} pasos${r[18]==='Sí'?' · Se alcanzó el límite de árboles guardados.':''}</p>
+${r[8]?warn('Sin definición verificada (carácter=estado) · '+r[8]):''}
+<p>${time(r)}</p><div class="muted">${refs(r[11])}</div><div class="muted">${e(r[13])}/matrix.tnt</div></article>`;
+const pending=card=>card.some(p=>p[9]>0);
+const card=g=>`<details><summary><span><em>${e(g[0][0])}</em><small>${e(g[0][15])} · ${g.length===1?'1 fila':g.length+' filas'} · ${time(match(g[0]))}</small>${pending(g)?warn('Hay estados sin definición'):''}</span></summary>
+<p>${e(g[0][16])}</p>${link(g[0][17],'Fuente del registro')}${g.map(p=>line(match(p))).join('')}</details>`;
+const row=r=>`<details><summary><span>${e(r[2])}<small>${e(r[1])} · ${e(r[3])} · ${r[5]}/${r[4]} con dato · ${time(r)}</small>${r[8]?warn('Hay estados sin definición'):''}</span></summary>${line(r)}</details>`;
+const issue=i=>`<details><summary><span>${e(i[0])} · Carácter ${i[1]} · Estado ${e(i[2])}<small>${i[3]} filas afectadas</small></span></summary><p>${e(i[5])}</p><p>${i[4]?'En el catálogo · '+e(i[4]):'Solo en filas de comparación'}</p><p>${e(all.filter(r=>r[0]===i[0]&&r[8].split(', ').includes(i[1]+'='+i[2])).map(r=>r[2]).join(', '))}</p></details>`;
+const choices=[['Todas las fichas','Con estados pendientes','Con varias filas'],['Todas las filas','Sin edad registrada','Con estados pendientes','Filas del catálogo','Filas de comparación'],['Todos los casos','Afectan al catálogo','Solo comparaciones']];
+let tab=0,limit=80;
+function render(){
+ const a=$('filter').selectedIndex,q=norm($('q').value).trim();
+ const filtered=[cards,all,issues][tab].filter(r=>!q||norm(r.flat().join(' ')).includes(q)||tab===2&&all.some(x=>x[0]===r[0]&&x[8].split(', ').includes(r[1]+'='+r[2])&&norm(x[2]).includes(q))).filter(r=>!a||(tab===0?(a===1?pending(r):r.length>1):tab===1?[true,r[9]==='',!!r[8],r[3]==='Ficha',r[3]==='Comparación'][a]:a===1?!!r[4]:!r[4]));
+ const show=filtered.slice(0,limit);
+ $('status').textContent=filtered.length===1?'1 resultado.':filtered.length?'Se muestran '+num(show.length)+' de '+num(filtered.length)+' resultados.':'Sin coincidencias. Prueba con el nombre del género o del estudio.';
+ $('list').innerHTML=show.map([card,row,issue][tab]).join('');
+ $('more').hidden=limit>=filtered.length;
+}
+function reset(){limit=80;render()}
+function switchTab(n){tab=n;document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));$('filter').innerHTML=choices[tab].map(s=>'<option>'+s+'</option>').join('');reset()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(+b.dataset.id));
+$('filters').onsubmit=ev=>ev.preventDefault();$('q').oninput=reset;$('filter').onchange=reset;$('more').onclick=()=>{limit+=100;render()};switchTab(0);
+}
+</script></body></html>

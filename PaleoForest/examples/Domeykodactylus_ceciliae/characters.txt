@@ -1,0 +1,223 @@
+# Longrich, Martill & Andres (2018). PLOS Biology. https://doi.org/10.1371/journal.pbio.2001663.s001 · CC BY 4.0
+# Subconjunto discreto. El carácter local n corresponde al índice TNT n + 50 (0 a 270) y a la columna n + 51 si se cuenta desde uno.
+# Se conservan las definiciones de cnames. La matriz utiliza algunos códigos sin etiqueta en los índices TNT 63, 131 y 141.
+1	ordered	Rostrum anterior margin, shape: (0) flat surface; (1) blunt; (2) sharp tip; (3) rostral process
+2	unordered	Rostral process cross-section, shape: (0) triangular; (1) elliptical
+3	ordered	Rostrum anterior end, orientation: (0) upturned; (1) straight; (2) downturned
+4	unordered	Palate anterior end, shape: (0) absent; (1) present
+5	unordered	Rostrum, anterior end, lateral expansion: (0) absent; (1) present
+6	unordered	Jaws, anterior expansion, horizontal outline shape: (0) elliptical; (1) triangular; (2) quadrangular
+7	unordered	Rostrum, anterior occlusal margins, shape: (0) rounded edges; (1) sharp or ridged
+8	unordered	Rostrum, middle expansion: (0) absent; (1) present
+9	unordered	Rostrum, posterior occlusal margins, shape: (0) rounded; (1) sharp or ridged
+10	unordered	Rostrum, shape: (0) laterally attenuated; (1) anteroposteriorly shortened; (2) dorsoventrally depressed; (3) laterally flattened
+11	unordered	Rostrum, dorsal taper: (0) subparallel; (1) attenuated
+12	unordered	Jaws, anterior end, lateral taper: (0) attenuated; (1) subparallel
+13	ordered	Skull, entire margin, lateral shape: (0) concave; (1) straight attenuated; (2) convex
+14	ordered	Skull dorsal margin, curvature exclusive of cranial crests: (0) convex; (1) straight; (2) concave
+15	unordered	External naris dorsal and ventral margins, orientation: (0) acute angle; (1) subparallel
+16	unordered	External naris (or nasoantorbital fenestra) anterior margin, position relative to premaxillary toothrow: (0) dorsal; (1) posterior
+17	unordered	Antorbital (or nasoantorbital) fossa on jugal: (0) present; (1) absent
+18	unordered	Antorbital fenestra dorsal and ventral margins, orientation: (0) subparallel; (1) acute angle
+19	unordered	Antorbital fenestra ventral margin, position relative to external naris ventral margin: (0) same level; (1) ventral
+20	unordered	External naris and antorbital fenestra, configuration: (0) separate; (1) confluent
+21	unordered	Antorbital (or nasoantorbital fenestra) posterior margin, shape: (0) subangular; (1) beveled
+22	unordered	Nasoantorbital fenestra dorsal and ventral margins, orientation: (0) acute angle; (1) subparallel
+23	unordered	Orbit outline, shape: (0) subcircular; (1) piriform; (2) inverted triangle
+24	unordered	Orbit, dorsal position: (0) middle of the skull with the ventral margin of the orbit below the middle of the antorbital (or nasoantorbital) fenestra and the dorsal margin of the orbit above the dorsal margin of the antorbital (or nasoantorbital) fenestra; (1) high in the skull with the ventral margin of the orbit the same level or above the middle of the antorbital (or nasoantorbital) fenestra; (2) low in the skull with the entire orbit lower than the dorsal margin of the antorbital (or nasoantorbital) fenestra
+25	unordered	Infratemporal fenestra, shape: (0) trapezoidal; (1) inverted triangle; (2) upright triangle; (3) oval; (4) elliptical
+26	unordered	Infratemporal fenestra, position relative to orbit: (0) posterior to orbit; (1) reaches under orbit
+27	unordered	Infratemporal fenestra, orientation: (0) subvertical; (1) inclined
+28	unordered	Premaxillary bar (internasal process), width: (0) wide; (1) narrow
+29	ordered	Premaxilla, maxillary process, position: (0) contacts nasal; (1) reaches posterior half of external naris; (2) anterior to middle of external naris
+30	unordered	Premaxilla, posterior process, posterior margin position: (0) terminate between nasals; (1) contacts frontals
+31	unordered	Premaxillary crest: (0) absent; (1) present
+32	unordered	Premaxillary crest anterior margin, position relative to skull anterior margin: (0) level; (1) posterior
+33	ordered	Premaxillary crest anterior margin, orientation: (0) inclined posteriorly; (1) subvertical; (2) curving anterodorsally
+34	unordered	Premaxillary crest, shape: (0) tall triangle decreasing in height posteriorly; (1) low blade; (2) low with anterior humped margin; (3) comb-like with straight dorsal margin; (4) semicircular; (5) tall triangle increasing in height posteriorly; (6) rectangular
+35	ordered	Premaxillary crest posterior margin, position: (0) anterior to external naris (or nasoantorbital fenestra) anterior margin; (1) between external naris (or nasoantorbital fenestra) anterior margin and orbit; (2) above orbit; (3) above occipital region
+36	unordered	Premaxillary crest dorsal spine: (0) absent; (1) present
+37	unordered	Premaxillary crest, thickness: (0) single plate; (1) two plates separated by trabeculae
+38	unordered	Premaxillary crest, texture: (0) striated; (1) smooth; (2) branching system of grooves
+39	unordered	Maxilla posterior end, shape: (0) narrow; (1) ventrally expanded
+40	unordered	Maxilla ascending process, shape: (0) broad; (1) tapered; (2) slender
+41	unordered	Antorbital fossa on maxilla: (0) present; (1) absent
+42	unordered	Maxilla and nasal contact, position: (0) maxilla contacts main body of nasal; (1) maxilla contacts only descending process of nasal
+43	unordered	Maxilla, premaxillary and jugal processes, shape: (0) jugal process wider; (1) both narrow; (2) premaxillary process wider; (3) both wide
+44	unordered	Nasal descending process: (0) present; (1) absent
+45	unordered	Nasal descending process, position: (0) lateral; (1) medial
+46	unordered	Nasal descending process, length: (0) short; (1) elongate
+47	ordered	Nasal descending process, orientation: (0) inclined anteriorly; (1) ventral; (2) inclined posteriorly
+48	unordered	Nasal process, lateral pneumatic foramen: (0) absent; (1) present
+49	unordered	Frontal crest: (0) absent; (1) present
+50	unordered	Frontal crest, shape: (0) low and blunt; (1) low and elongated; (2) high and expanded
+51	ordered	Frontal crest anterior margin, position: (0) anterior to orbit; (1) above orbit; (2) posterior to orbit
+52	unordered	Frontal anterior margin, position relative to preorbital bar anterior margin: (0) anterior; (1) posterior
+53	unordered	Lacrimal foramen: (0) absemt; (1) present
+54	unordered	Lacrimal descending process posterior margin, shape: (0) flat; (1) orbital process
+55	unordered	Parietal crest: (0) absent; (1) present
+56	unordered	Parietal crest, shape: (0) blunt; (1) expanded into rounded margin; (2) tapered into triangular process; (3) elongate process
+57	unordered	Squamosal, shape: (0) unexpanded; (1) rounded; (2) expanded
+58	unordered	Squamosal, position: (0) above base of lacrimal process of jugal; (1) below or level with base of lacrimal process of jugal
+59	unordered	Jugal posterior process: (0) present; (1) absent
+60	ordered	Quadrate, inclination relative to ventral margin of skull: (0) anteriorly; (1) subvertical; (2) 120˚ posteriorly; (3) 150˚ posteriorly
+61	ordered	Mandibular articulation, position relative to center of orbit: (0) posterior to orbit; (1) posterior to center below orbit; (2) underneath center below orbit; (3) anterior to center below orbit; (4) anterior to orbit
+62	unordered	Quadrate, shape: (0) wide; (1) thin and cylindrical
+63	unordered	Jugal ventral margin, shape: (0) straight; (1) concave
+64	unordered	Jugal anterior margin, position relative to nasoantorbital fenestra anterior margin: (0) posterior; (1) same level or anterior
+65	unordered	Jugal maxillary process: (0) absent; (1) present
+66	unordered	Jugal postorbital process and lacrimal, configuration: (0) do not contact; (1) contact to form lower orbital bar
+67	unordered	Jugal ascending and postorbital processes, shape: (0) separated by distinct angle; (1) infilled by concave flange
+68	unordered	Jugal ascending process base, width: (0) broad; (1) narrow
+69	ordered	Jugal ascending process, inclination: (0) anterodorsal; (1) vertical; (2) posterodorsal
+70	unordered	Jugal postorbital process anterior margin, shape: (0) flat; (1) orbital process
+71	unordered	Jugal posterior process, orientation: (0) posterior; (1) ventral
+72	unordered	Jugal maxillary process: (0) absent; (1) present
+73	unordered	Occiput, orientation: (0) posterior; (1) posteroventral; (2) ventral
+74	unordered	Basioccipital, length relative to width: (0) shorter than wide; (1) longer than wide
+75	unordered	Basisphenoid body, length: (0) shorter than wide; (1) at least longer than wide
+76	unordered	Elongate basipterygoid processes: (0) absent; (1) present
+77	unordered	Supraoccipital crest: (0) absent; (1) present
+78	unordered	Supraoccipital, pneumatic foraminae: (0) absent; (1) present
+79	unordered	Palate, posterior end, shape: (0) concave; (1) convex
+80	unordered	Palatal ridge: (0) absent; (1) present
+81	unordered	Palatal ridge, position: (0) tapering anteriorly; (1) confined posteriorly
+82	unordered	Palatal ridge shape: (0) narrow strip; (1) strong keel
+83	unordered	Palatines, shape: (0) broad and flat; (1) thin bars
+84	unordered	Internal nares and maxilla, configuration: (0) contact; (1) do not contact
+85	unordered	Pterygoids, ventral position relative to jaw margin: (0) level or dorsal; (1) ventral
+86	unordered	Interpterygoid opening, length relative to subtemporal fenestra length: (0) at least subtemporal fenestra; (1) shorter than subtemporal fenestra
+87	unordered	Mandible articulation condyles, orientation: (0) parasagittal; (1) oblique
+88	unordered	Foramina positioned in a row along the lateral margin of the jaws: (0) present; (1) absent
+89	ordered	Mandible anterior end, orientation: (0) upturned; (1) straight; (2) downturned
+90	ordered	Mandible anterior margin, shape: (0) blunt; (1) sharp tip; (2) prow
+91	unordered	Mandible anterior end, shape: (0) compressed laterally; (1) shortened anteroposteriorly; (2) depressed dorsoventrally
+92	unordered	Mandible, anterior expansion: (0) absent; (1) present
+93	unordered	Mandible anterior end dorsal jaw margins, shape: (0) level; (1) eminence
+94	unordered	Mandible anterior end distinct eminence, height: (0) low; (1) high
+95	unordered	Mandibular symphysis, fusion: (0) unfused; (1) fused
+96	unordered	Mandibular symphysis, orientation: (0) subparallel to rami; (1) oblique to rami
+97	unordered	Mandible, anterior end lateral surfaces, texture: (0) flat; (1) large foramina; (2) pitted
+98	unordered	Mandible, anterior occlusal margins, shape: (0) rounded edges; (1) sharp or ridged
+99	unordered	Mandible, distinct middle expansion: (0) absent; (1) present
+100	unordered	Mandible, posterior occlusal margins, shape: (0) rounded; (1) sharp or ridged
+101	unordered	Mandibular rami distinct dorsal eminence: (0) present; (1) absent
+102	unordered	Mandibular rami dorsal eminence, shape: (0) rounded; (1) pointed
+103	unordered	Mandibular sulcus: (0) absent; (1) present
+104	unordered	Mandible symphysis occlusal surface anterior end, shape: (0) flat or concave; (1) fossa; (2) keel
+105	unordered	Mandible, dorsal surface, parasagittal ridges: (0) absent; (1) present
+106	unordered	Mandible, symphyseal cavity: (0) absent; (1) present
+107	unordered	Mandibular symphyseal cavity, dorsal shelf, posterior margin relative to ventral symphysis posterior margin: (0) dorsal shelf posterior margin extends posterior to ventral symphysis posterior margin; (1) ventral shelf posterior margin extends at least posterior to dorsal symphysis posterior margin
+108	ordered	Mandibular rami dorsal margin, shape: (0) convex; (1) straight; (2) concave
+109	unordered	Mandibular rami, orientation: (0) straight to upturned; (1) downcurved
+110	ordered	Retroarticular process, orientation relative to mandible: (0) posteroventral; (1) subhorizontal; (2) posterodorsal
+111	unordered	Retroarticular process, shape: (0) triangular; (1) subcircular; (2) elongate; (3) blunt
+112	unordered	Mandible ventral margin, shape: (0) flat; (1) keel; (2) crest
+113	unordered	Mandibular crest, shape: (0) blade like and low; (1) massive and deep
+114	unordered	Mandibular crest anterior margin, position: (0) posterior to mandible anterior margin; (1) mandible anterior margin
+115	unordered	Dentary, length: (0) do not separate angular and surangular; (1) separate angular and surangular
+116	unordered	Teeth: (0) present; (1) absent
+117	ordered	Teeth, spacing along jaws: (0) mesial teeth spaced wider apart; (1) even along the jaws; (2) distal teeth spaced wider apart
+118	unordered	Teeth, variation in shape along tooth row: (0) isodont; (1) heterodont
+119	unordered	Mesial heterodont teeth, shape: (0) recurved triangle; (1) slender needle; (2) recurved spike
+120	unordered	Teeth, shape: (0) recurved triangle; (1) bulbous triangle; (2) slender needle; (3) recurved cone; (4) labiolingually compressed triangle; (5) recurved spike
+121	unordered	Teeth, texture: (0) smooth; (1) striated; (2) sharp mesial and distal keels; (3) medial carinae
+122	unordered	Teeth, maximum crown height relative to basal width: (0) less than four times width; (1) at least four times width
+123	unordered	Teeth, lateral orientation: (0) vertical; (1) inclined laterally
+124	ordered	Mesial teeth, average spacing between successive teeth: (0) nearly touching; (1) at most diameter of teeth; (2) more than diameter of teeth
+125	ordered	Cheek teeth, average spacing between successive teeth: (0) nearly touching; (1) at most diameter of teeth; (2) more than diameter of teeth
+126	unordered	Teeth, size variation: (0) transition along tooth row; (1) disparity in size between mesial and distal teeth
+127	ordered	Upper dentition, size relative to lower dentition: (0) upper dentition significantly larger; (1) subequal; (2) upper dentition significantly smaller
+128	unordered	Teeth, maximum curvature: (0) displacement of curvature less than tooth diameter; (1) displacement of curvature at least tooth diameter
+129	unordered	Teeth, curvature orientation: (0) posterior; (1) lingual
+130	ordered	Teeth, inclination: (0) upright; (1) mesial teeth procumbent; (2) procumbent
+131	unordered	Cheek alveoli, shape: (0) set in grooves; (1) low; (2) undulating occlusal margins; (3) raised rims; (4) inflated
+132	unordered	Cheek teeth, denticles: (0) present; (1) absent
+133	ordered	Teeth largest denticles, shape: (0) serrations; (1) cuspules; (2) crenulations; (3) low cusps; (4) tall cusps
+134	ordered	Teeth, maximum denticle number: (0) more than 50; (1) between six and 49; (2) five
+135	ordered	Rostral tooth row, anterior end, position: (0) posterior to tip of rostrum; (1) tip of rostrum; (2) anterior surface of rostrum
+136	unordered	Maxillary teeth, position of largest teeth: (0) mesial; (1) middle; (2) distal
+137	unordered	Fifth and sixth teeth, distinctly smaller than fourth and seventh and subequal in size: (0) absent; (1) present
+138	unordered	Mandibular tooth row, anterior end, position: (0) tip of mandible; (1) posterior to tip of mandible
+139	unordered	Occlusal margin, orientation with respect to jaw margin: (0) parallel; (1) dorsally reflected
+140	unordered	Atlantoaxis, fusion: (0) unfused; (1) fused
+141	unordered	Mid-cervical vertebra neural arch lateral surface, pneumatic foramen: (0) absent; (1) present
+142	unordered	Mid-cervical vertebra centrum lateral surface, pneumatic foramen: (0) absent; (1) present
+143	unordered	Cervical vertebra lateral to neural canal, pneumatic foramina: (0) absent; (1) present
+144	ordered	Mid-cervical vertebra neural spines, height: (0) tall; (1) low; (2) extremely reduced
+145	unordered	Mid-cervical vertebrae neural spines, lateral outline shape: (0) blade; (1) triangular; (2) ridge; (3) fan
+146	unordered	Mid-cervical vertebra, postexapophyses: (0) absent; (1) present
+147	unordered	Mid-cervical vertebra neural arch and centrum, configuration: (0) distinct; (1) confluent
+148	unordered	Mid-cervical vertebra ribs, shape: (0) elongate; (1) reduced
+149	unordered	Cervical 8 neural spine, height: (0) tall; (1) low
+150	unordered	Cervical 9, shape: (0) similar to dorsal vertebrae; (1) similar to cervicals
+151	unordered	Notarium: (0) absent; (1) present
+152	unordered	Anterior dorsal vertebra neural spines, shape: (0) unfused; (1) supraneural plate
+153	unordered	Sacral ribs, configuration: (0) contact at ilium; (1) contact medial to ilium
+154	unordered	Synsacral supraneural plate: (0) absent; (1) present
+155	unordered	Caudal vertebra, number: (0) more than 15; (1) at most 15
+156	ordered	Caudal vertebra zygapophyses, length: (0) short; (1) elongate; (2) extremely elongate
+157	unordered	Caudal vertebra centrum, shape: (0) single; (1) duplex
+158	unordered	Scapulocoracoid, orientation relative to vertebral column: (0) subparallel; (1) rotated laterally
+159	unordered	Scapula proximal end, shape: (0) elongate andcompressed; (1) suboval and expanded
+160	unordered	Scapula, shape: (0) elongate process; (1) stout with constricted shaft
+161	unordered	Scapula articulates with vertebral column: (0) absent; (1) present
+162	unordered	Coracoid ventral margin, shape: (0) rounded; (1) broad tubercle; (2) deep flange
+163	ordered	Coracoid, shape: (0) semicircular; (1) broad shaft; (2) narrow shaft
+164	unordered	Sternocoracoid articulations, position with respect to one another: (0) lateral; (1) anterior and posterior
+165	unordered	Sternum, constriction posterior to sternocoracoid articulations: (0) present; (1) absent
+166	unordered	Cristopine, shape: (0) shallow; (1) deep
+167	unordered	Cristospine, length: (0) stout; (1) elongate
+168	unordered	Sternocoracoid articulations, shape: (0) flattened; (1) oval
+169	unordered	Sternocoracoid articulations, posterior expansion: (0) absent; (1) present
+170	unordered	Sternum plate, shape: (0) narrow; (1) quadrangular; (2) semicircular; (3) triangular; (4) laterally expanded
+171	unordered	Humerus proximal end ventral surface, pneumatic foramen: (0) absent; (1) present
+172	unordered	Humerus proximal end, cross section: (0) crescent; (1) horseshoe
+173	unordered	Humerus proximal end dorsal surface, pneumatic foramen: (0) absent; (1) present
+174	unordered	Humerus shaft, shape: (0) straight; (1) bowed
+175	unordered	Humerus, mid-shaft, shape: (0) tapered; (1) subcylindrical
+176	unordered	Humerus entepicondyle, anteroposterior width relative to ectepicondyle anteroposterior width: (0) entepicondyle wider than ectepicondyle; (1) ectepicondyle at most entepicondyle width
+177	unordered	Humerus, between distal condyles, pneumatic foramen: (0) absent; (1) present
+178	unordered	Humerus distal aspect, pneumatic foramen: (0) absent; (1) present
+179	unordered	Humerus distal aspect, shape: (0) hourglass; (1) crescentic or D-shape; (2) triangular; (3) trapezoidal
+180	unordered	Deltopectoral crest, position on humerus: (0) proximal; (1) more distally on shaft
+181	unordered	Humerus deltopectoral crest, shape: (0) subtriangular with proximal apex; (1) proximally leaning trapezoid; (2) proximally curving hook; (3) oblong process with constricted neck; (4) low and rectangular; (5) elongate and proximally expanded; (6) hatchet-shape; (7) distally leaning trapezoid; (8) tall rectangular process
+182	unordered	Humerus deltopectoral crest, curvature: (0) parallel to shaft; (1) warped distally
+183	unordered	Ulnar crest of humerus, size: (0) reduced; (1) developed
+184	unordered	Humerus ulnar crest, orientation: (0) posterior; (1) ventral
+185	unordered	Ulna shaft proximal anterior surface, shape: (0) flat; (1) longitudinal ridge
+186	unordered	Ulna distal tubercle, position: (0) middle of the distal end; (1) ventral part of the distal end
+187	unordered	Radius distal end cross-section, shape: (0) suboval; (1) subtriangular with large anterior process
+188	unordered	Distal syncarpal ventral articular facet for Metacarpal IV, size relative to dorsal facet: (0) ventral facet larger; (1) subequal in size
+189	unordered	Distal syncarpal, cross-section shape: (0) rectangular; (1) triangular
+190	unordered	Pteroid, shape: (0) angled at midsection; (1) stout hook; (2) straight and tapered with expanded proximal end; (3) straight with expanded ends; (4) curved slender rod; (5) curved and subparallel-sided
+191	unordered	Preaxial carpal, shape: (0) longer than wide; (1) at most long as wide
+192	ordered	Metacarpals, number articulating with carpus: (0) four or more; (1) two; (2) one
+193	unordered	Metacarpals I to III distal ends, positions: (0) disparate; (1) approximate
+194	unordered	Metacarpal IV proximal cross-section, shape: (0) anteroposteriorly compressed; (1) subrectangular
+195	unordered	Metacarpal IV shaft cross-section, shape: (0) rounded rectangle; (1) anteroposteriorly compressed oval
+196	unordered	Metacarpal distal end between condyles, shape: (0) flat; (1) median ridge
+197	unordered	Manual unguals, size relative to pedal unguals: (0) less than twice the size of pedal unguals; (1) at least twice the size of pedal unguals
+198	unordered	Manual digit IV first phalanx proximal end ventral surface, pneumatic foramen: (0) absent; (1) present
+199	unordered	Manual digit IV second or third phalanges shaft cross-sections, shape: (0) round to subtriangular; (1) concave posteriorly; (2) oval; (3) ventral ridge
+200	ordered	Pubis anterior margin, shape in lateral view: (0) convex; (1) straight; (2) slightly concave; (3) deeply concave
+201	unordered	Pubis and ischium contact, shape: (0) confluent along length; (1) partially separated by oval opening
+202	unordered	Ischium ventral margin, shape: (0) straight; (1) convex
+203	unordered	Prepubis shaft, constriction: (0) absent; (1) present
+204	unordered	Prepubis, shape: (0) elongate paddle; (1) medially curved with short lateral process; (2) triradiate; (3) expanded fan
+205	unordered	Ilium preactetabular anterior margin, shape: (0) rounded; (1) pointed
+206	unordered	Ilium preacetabular process, orientation: (0) straight; (1) dorsiflected
+207	unordered	Ilium postacetabular process, orientation: (0) subhorizontal; (1) posterodorsal
+208	unordered	Ilium postacetabular process shaft, constriction: (0) absent; (1) present
+209	unordered	Ilium postacetabular process, terminal expansion: (0) absent; (1) present
+210	unordered	Acetabulum, shape: (0) anteroposteriorly ovate; (1) subcircular
+211	unordered	Ilium postacetabular process apex, shape: (0) flat; (1) torus
+212	unordered	Femur, shape: (0) strongly bowed; (1) slight curvature
+213	unordered	Femur proximal end, pneumatic foramen: (0) absent; (1) present
+214	unordered	Femoral neck, shape: (0) indistinct; (1) constricted
+215	ordered	Greater trochanter, shape: (0) reduced; (1) distinct process; (2) anteriorly-curved hook
+216	unordered	Femur distal end, epicondyles size: (0) reduced and confluent with distal condyles; (1) expanded into distinct distal flanges
+217	unordered	Femoral head, angle relative to shaft: (0) at most 145°; (1) greater than 145°
+218	unordered	Metatarsal IV, length relative to metatarsals I to III: (0) subequal; (1) significantly shorter
+219	ordered	Pedal digit V, number of phalanges: (0) four; (1) three; (2) two; (3) one; (4) zero
+220	ordered	Pedal digit V ultimate phalanx, shape: (0) straight; (1) curved; (2) bent at midsection; (3) nubbin

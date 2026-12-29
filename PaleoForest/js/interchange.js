@@ -80,7 +80,12 @@ function exportNexus(m,newicks=[]){
  lines.push('END;');
  if(newicks.length){
    // Quote taxa even when they contain underscores. Avoid Newick / NEXUS space conversion.
-   const render=node=>node.children.length?'('+node.children.map(render).join(',')+')':quote(node.name);
+   const render=node=>{
+     let text=node.children.length?'('+node.children.map(render).join(',')+')':quote(node.name);
+     if(node.children.length && node.name)text+=quote(node.name);
+     if(node.branch!=null)text+=':'+node.branch;
+     return text;
+   };
    lines.push('','BEGIN TREES;');
    newicks.forEach((text,i)=>lines.push('  TREE pf_'+(i+1)+' = [&U] '+render(PFImport.newick(text))+';'));
    lines.push('END;');
@@ -130,10 +135,10 @@ function match(mx,l){
  for(const c of PFCases.cases){
   if(!PFSamples[c.key]?.run||c.nt!==mx.taxa.length||c.nc!==n)continue;
   const src=PFImport.matrix(PFSamples[c.key].tnt,l);
-  if(!src.taxa.every((tx,i)=>mx.taxa[i]===tx&&mx.matrix[tx].every((v,j)=>v===src.matrix[tx][j])))continue;
-  const same=(a,b)=>a.size===b.length&&b.every(x=>a.has(x));
+  if(!src.taxa.every((tx,i)=>mx.taxa[i]===tx&&mx.matrix[tx]?.length===n&&mx.matrix[tx].every((v,j)=>v===src.matrix[tx][j])))continue;
+  const same=(a,b)=>{const set=new Set(a);return set.size===b.length&&b.every(x=>set.has(x))};
   if(!same(mx.ordered,src.ordered)||!same(mx.inactive,src.inactive))continue;
-  if(!mx.matrix[mx.taxa[0]].every((_,i)=>(mx.weights[i]??1)===(src.weights[i]??1)))continue;
+  if(!mx.matrix[mx.taxa[0]].every((_,i)=>(mx.weights?.[i]??1)===(src.weights[i]??1)))continue;
   return c;
  }
  return null;

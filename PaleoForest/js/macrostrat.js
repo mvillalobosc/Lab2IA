@@ -21,7 +21,14 @@
   const ENDPOINT = 'https://macrostrat.org/api/v2/defs/strat_names';
   const UNITS = 'https://macrostrat.org/api/v2/units';
 
-  /** Busca una unidad por nombre. Devuelve [{name, rank, b_age, t_age, ref}]. */
+  // JSON puede devolver números o decimales en texto. No convertir vacíos en cero.
+  function ageNumber(value) {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string' || !/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())) return NaN;
+    return Number(value);
+  }
+
+  /** Devuelve unidades candidatas para selección explícita. */
   async function findUnit(name) {
     const q = String(name || '').trim();
     if (!q) return [];
@@ -33,18 +40,25 @@
     const out = [];
     const seen = new Set();
     rows.forEach(u => {
-      if (u.b_age == null || u.t_age == null) return;
-      const key = (u.strat_name_long || u.unit_name) + '|' + u.b_age + '|' + u.t_age;
+      const name = String(u?.strat_name_long || u?.unit_name || u?.strat_name || '').trim();
+      if (!name) return;
+      const fad = ageNumber(u.b_age), lad = ageNumber(u.t_age);
+      if (!Number.isFinite(fad) || !Number.isFinite(lad) || lad < 0 || fad < lad) return;
+      const ids = {};
+      for (const field of ['unit_id','strat_name_id','col_id','ref_id']) {
+        if (u[field] != null && String(u[field]).trim()) ids[field] = String(u[field]).trim();
+      }
+      const refs = (Array.isArray(u.refs) ? u.refs : [u.refs])
+        .map(x => String(x?.ref_id ?? x ?? '').trim()).filter(Boolean);
+      const source = ['Macrostrat', name, ...Object.entries(ids).map(([k,v]) => k+'='+v),
+        ...(refs.length ? ['refs='+refs.join(',')] : [])].join(' · ');
+      const item = {name, rank:u.strat_name_rank || '', fad, lad, col:u.col_area || '',
+        ...ids, refs, ref:refs[0] || '', source};
+      // Las unidades homónimas pueden tener las mismas edades y distintos IDs.
+      const key = JSON.stringify(item);
       if (seen.has(key)) return;
       seen.add(key);
-      out.push({
-        name: u.strat_name_long || u.unit_name || q,
-        rank: u.strat_name_rank || '',
-        fad: +u.b_age,                 // base = más antiguo
-        lad: +u.t_age,                 // techo = más joven
-        col: u.col_area || '',
-        ref: u.refs && u.refs.length ? String(u.refs[0]) : ''
-      });
+      out.push(item);
     });
     // el rango más acotado primero: es el más informativo
     out.sort((a, b) => (a.fad - a.lad) - (b.fad - b.lad));

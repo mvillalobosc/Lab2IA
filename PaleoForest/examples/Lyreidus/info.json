@@ -1,0 +1,177 @@
+{
+  "species": "Lyreidus",
+  "nTrees": 45,
+  "nTaxa": 56,
+  "nAges": 0,
+  "matrixCredit": "Karasawa, Schweitzer, Feldmann and Luque (2014), Table S1",
+  "doi": "10.1163/1937240X-00002216",
+  "generate": "PaleoForest · PFSearch.searchMPA · single thread · stripUninformative=false · no zero-length collapse",
+  "outgroup": "Homolodromia",
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 20,
+    "seed": 1,
+    "hold": 100,
+    "ratchetIter": 4,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "nTax": 56,
+  "nChar": 72,
+  "ordered": [],
+  "unique": 45,
+  "truncated": false,
+  "best": 171,
+  "scores": [
+    171
+  ],
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 195,
+      "final": 172,
+      "best": 172,
+      "archive": 1
+    },
+    {
+      "rep": 1,
+      "wagner": 180,
+      "final": 172,
+      "best": 172,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 180,
+      "final": 172,
+      "best": 172,
+      "archive": 3
+    },
+    {
+      "rep": 3,
+      "wagner": 180,
+      "final": 173,
+      "best": 172,
+      "archive": 3
+    },
+    {
+      "rep": 4,
+      "wagner": 182,
+      "final": 173,
+      "best": 172,
+      "archive": 3
+    },
+    {
+      "rep": 5,
+      "wagner": 186,
+      "final": 172,
+      "best": 172,
+      "archive": 4
+    },
+    {
+      "rep": 6,
+      "wagner": 182,
+      "final": 171,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 7,
+      "wagner": 184,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 8,
+      "wagner": 180,
+      "final": 173,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 9,
+      "wagner": 179,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 10,
+      "wagner": 180,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 11,
+      "wagner": 181,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 12,
+      "wagner": 182,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 13,
+      "wagner": 180,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 14,
+      "wagner": 183,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 15,
+      "wagner": 176,
+      "final": 172,
+      "best": 171,
+      "archive": 1
+    },
+    {
+      "rep": 16,
+      "wagner": 178,
+      "final": 171,
+      "best": 171,
+      "archive": 2
+    },
+    {
+      "rep": 17,
+      "wagner": 178,
+      "final": 172,
+      "best": 171,
+      "archive": 2
+    },
+    {
+      "rep": 18,
+      "wagner": 175,
+      "final": 172,
+      "best": 171,
+      "archive": 2
+    },
+    {
+      "rep": 19,
+      "wagner": 182,
+      "final": 173,
+      "best": 171,
+      "archive": 2
+    }
+  ],
+  "focalGenera": [
+    "Lyreidus",
+    "Raninoides"
+  ],
+  "ranks": "Genera only. The matrix has no separate scores for L. lebuensis or R. araucana."
+}

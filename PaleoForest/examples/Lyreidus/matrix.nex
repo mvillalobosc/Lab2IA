@@ -1,0 +1,203 @@
+#NEXUS
+[Karasawa et al. 2014. Table S1, DOI 10.1163/1937240X-00002216]
+BEGIN TAXA;
+  DIMENSIONS NTAX=56;
+  TAXLABELS
+    'Homolodromia'
+    'Homola'
+    'Cenocorystes'
+    'Notopocorystes'
+    'Eucorystes'
+    'Joeranina'
+    'Cretacoranina'
+    'Ferroranina'
+    'Necrocarcinus'
+    'Corazzatocarcinus'
+    'Paranecrocarcinus'
+    'Planocarcinus'
+    'Hadrocarcinus'
+    'Camarocarcinus'
+    'Cretacocarcinus'
+    'Cenomanocarcinus'
+    'Campylostoma'
+    'Orithopsis'
+    'Silvacarcinus'
+    'Lyreidus'
+    'Lysirude'
+    'Ranidina'
+    'Macroacaena_johnsoni'
+    'Macroacaena_succedana'
+    'Macroacaena_alseana'
+    'Macroacaena_naselensis'
+    'Raninoides_willapensis'
+    'Macroacaena_fudoujii'
+    'Bicornisranina'
+    'Rogueus'
+    'Marylyreidus'
+    'Bournelyreidus'
+    'Lophoranina'
+    'Vegaranina'
+    'Raninella'
+    'Ranina'
+    'Raninoides'
+    'Quasilaeviranina'
+    'Notopoides'
+    'Notosceles'
+    'Ranilia'
+    'Umalia'
+    'Cosmonotus'
+    'Notopus_dorsipes'
+    'Ponotus'
+    'Notopella'
+    'Lianira'
+    'Raniliformis'
+    'Eumorphocorystes'
+    'Notopus_muelleri'
+    'Notopus_beyrichi'
+    'Ranilia_punctulata'
+    'Lovarina'
+    'Symethis'
+    'Cyrtorhina'
+    'Antonioranina'
+  ;
+END;
+
+BEGIN CHARACTERS;
+  DIMENSIONS NCHAR=72;
+  FORMAT DATATYPE=STANDARD GAP=- MISSING=? SYMBOLS="0 1 2";
+  CHARSTATELABELS
+    1 'Contorno del caparazón' / 'alargado' 'igual de ancho que largo o más ancho',
+    2 'Lugar de máxima anchura del caparazón' / 'mitad del cuerpo' 'parte anterior',
+    3 'Espinas ornamentales del caparazón' / 'ausente' 'presente',
+    4 'Punteado grueso sobre el caparazón' / 'ausente' 'presente',
+    5 'Ornamentación escalonada en terrazas sobre el caparazón' / 'ausente' 'presente',
+    6 'Superficie anterior del caparazón' / 'lisa' 'con tubérculos definidos',
+    7 'Nitidez del surco cervical' / 'marcado' 'indistinto',
+    8 'Recorrido ventral del surco cervical' / 'bien desarrollado' 'termina en la sutura pleural' 'ausente',
+    9 'Extremo anterior del rostro' / 'simple' 'bífido o trífido' 'ausente',
+    10 'Depresión detrás de la frente' / 'ausente' 'presente',
+    11 'Anchura del margen frontoorbitario' / 'hasta la mitad del ancho del caparazón' 'más de la mitad',
+    12 'Nitidez del surco branquiocardíaco' / 'marcado' 'indistinto',
+    13 'Carena longitudinal media' / 'ausente' 'presente',
+    14 'Surco branquial' / 'ausente' 'presente',
+    15 'Relieve de la cresta epibranquial' / 'nulo o débil' 'claramente visible',
+    16 'Crestas del área branquial' / 'ausente' 'presente',
+    17 'Fisura orbitaria interna' / 'ausente' 'tenue' 'marcada',
+    18 'Fisura orbitaria externa' / 'ausente' 'tenue' 'marcada',
+    19 'Lóbulos o espinas intraorbitarios o del borde interno de la órbita' / 'vestigiales o poco nítidos' 'bien desarrollados',
+    20 'Lóbulo o espina supraorbitaria' / 'ausente' 'definido pero débil' 'bien desarrollado',
+    21 'Lóbulo o espina del borde orbitario externo' / 'ausente' 'definido pero débil' 'bien desarrollado',
+    22 'Inclinación del borde orbitario' / 'horizontal' 'oblicuo hacia atrás',
+    23 'Bucle entre los márgenes supraorbitario y orbitario externo' / 'ausente' 'presente',
+    24 'Dientes o espinas del margen anterolateral' / 'ninguno' 'uno' 'dos o más',
+    25 'Ramificación de la espina anterolateral' / 'simple' 'con espina secundaria',
+    26 'Último diente anterolateral' / 'ausente' 'de longitud igual o menor que el diente orbitario externo' 'más largo que el diente orbitario externo',
+    27 'Diente o espina epibranquial' / 'ausente' 'débil' 'bien desarrollado',
+    28 'Encuentro de los márgenes anterolateral y posterolateral' / 'indefinido' 'nítido',
+    29 'Dientes o espinas en los márgenes posterolaterales' / 'ausente' 'presente',
+    30 'Espina o tubérculo en el ángulo posterior' / 'ausente' 'presente',
+    31 'Condición oxistomada' / 'ausente' 'presente',
+    32 'Longitud del mero del tercer maxilípedo' / 'igual o menor que la del isquio' 'mayor que la del isquio',
+    33 'Surco longitudinal del mero del tercer maxilípedo' / 'ausente' 'presente',
+    34 'Coxa del tercer maxilípedo' / 'grande o en abanico' 'pequeña y plana',
+    35 'Cresta oblicua del isquio del tercer maxilípedo' / 'ausente' 'presente',
+    36 'Base del tercer maxilípedo' / 'diferenciada' 'fusionada al isquio',
+    37 'Pinza del tipo observado en Notopodinae' / 'ausente' 'presente',
+    38 'Forma de los pereiópodos segundo a cuarto' / 'ordinarios' 'anchos y aplanados',
+    39 'Proporciones del propodio del cuarto pereiópodo' / 'más largo que ancho' 'más ancho que largo',
+    40 'Tamaño de la coxa del quinto pereiópodo' / 'grande' 'pequeña',
+    41 'Dáctilos de los pereiópodos segundo a cuarto' / 'ordinarios' 'muy modificados',
+    42 'Desarrollo del branquiostegito' / 'ordinario' 'reducido',
+    43 'Visibilidad de los pleuritos quinto a séptimo' / 'totalmente cubiertos' 'expuestos',
+    44 'Depresión esternopleonal' / 'presente' 'ausente',
+    45 'Lugar de apertura de la espermateca' / 'sutura esternal torácica 7/8' 'endoesternito 7/8',
+    46 'Depresión esternocoxal en los episternitos cuarto a séptimo' / 'presente' 'ausente',
+    47 'Elevación de los episternitos' / 'débil o moderada' 'pronunciada',
+    48 'Límite entre los esternitos tercero y cuarto' / 'claramente separado' 'sin separación',
+    49 'Borde anterior de los esternitos tercero y cuarto' / 'triangular simple' 'en forma de corona' 'estrecho',
+    50 'Anchura del cuarto esternito' / 'ancho' 'estrecho',
+    51 'Relieve central del cuarto esternito' / 'cóncavo' 'casi plano' 'algo convexo',
+    52 'Línea posterior del quinto esternito' / 'indistinta' 'en forma de V',
+    53 'Relieve central del quinto esternito' / 'cóncavo' 'casi plano' 'elevado',
+    54 'Prolongación foliácea del quinto esternito' / 'ausente' 'presente',
+    55 'Prolongación lateral de los esternitos quinto y sexto' / 'ausente' 'presente',
+    56 'Relieve central del sexto esternito' / 'cóncavo' 'casi plano' 'elevado',
+    57 'Anchura del sexto esternito' / 'ancho' 'muy estrecho',
+    58 'Contacto del sexto esternito con el sexto pleurito' / 'estrecho' 'ancho',
+    59 'Anchura del séptimo esternito' / 'ancho' 'muy estrecho',
+    60 'Relieve central del séptimo esternito' / 'cóncavo' 'elevado',
+    61 'Sutura entre el quinto y el sexto esternito' / 'incompleta' 'completa',
+    62 'Sutura entre el sexto y el séptimo esternito' / 'incompleta' 'completa',
+    63 'Línea media esternal' / 'ausente' 'alcanza el séptimo esternito' 'alcanza el quinto esternito',
+    64 'Contacto del esternón con el pterigostoma' / 'ausente' 'estrecho' 'ancho',
+    65 'Mecanismo de fijación del pleon' / 'presente' 'ausente',
+    66 'Posición de la fijación del pleon cuando existe' / 'coxas de los maxilípedos' 'cuarto esternito' 'quinto esternito',
+    67 'Dos salientes de sujeción sobre el esternito' / 'ausente' 'presente',
+    68 'Gancho esternal de tipo lireídido' / 'ausente' 'presente',
+    69 'Alcance del pleon' / 'largo, llega al cuarto esternito' 'llega al quinto esternito' 'corto',
+    70 'Plegamiento del pleon' / 'plegado' 'sin plegar',
+    71 'Espina del cuarto segmento del pleon' / 'ausente' 'presente',
+    72 'Longitud del sexto segmento del pleon' / 'igual a la del quinto' 'mayor que la del quinto';
+  MATRIX
+    'Homolodromia'  0000010010100000000010000-0000000000000100000000000000000000000000000000
+    'Homola'  0000010010100000000010000-0000000000000100000000000000000000000001000000
+    'Cenocorystes'  010000011010000022111002011000101000?????000?101100000000000000002?00?01
+    'Notopocorystes'  010001011010111022111002011000101000011000000001100000000000000002100001
+    'Eucorystes'  01000001101001102211100201100010100001?00000?001100000000000000002100001
+    'Joeranina'  01000001101011102211100201100010100001???0000001100000000000000002100001
+    'Cretacoranina'  01000011101100002211100201100010100001100000?001100000000000000002100001
+    'Ferroranina'  01000001111100002211100201100010100001100000?001100000000000000002100001
+    'Necrocarcinus'  10000101100011112211100201111010?00000?1?0000110000000000000000002100001
+    'Corazzatocarcinus'  1000010?10001?112211100201111010???000?100????????????????????????????01
+    'Paranecrocarcinus'  1000010110001111221110020111101??????????0??????????????????????????????
+    'Planocarcinus'  100001011000111122111002011100???????????0?0?1100000000?????0????????0??
+    'Hadrocarcinus'  100001011000111122111002012110???00000???000?1100000000?????0?00?????001
+    'Camarocarcinus'  10000101100000102211100201211110000000?10000?1100000000000000000021000?1
+    'Cretacocarcinus'  1000010110000110221110020111111000000????0????100???????????????????????
+    'Cenomanocarcinus'  100001011000101122111002012111100000010100000101100000000000000002100001
+    'Campylostoma'  10000101100010112211100201211?1000000??1?0000101100000000000000002100001
+    'Orithopsis'  1000010100001111221110020121000??00?0????0000100000000000000000002100001
+    'Silvacarcinus'  1000010100001111221110020121000??00?0????00001000000000000000000021000?1
+    'Lyreidus'  0000001200010000(01)000200(01)0(01)0000110100011101101101100000100001011202011011
+    'Lysirude'  0000001200010000(01)000200(12)010000110100011101101101100000100001011202011011
+    'Ranidina'  0100001200011000000020010100001???000????1?0?1011000001000?????2????10?1
+    'Macroacaena_johnsoni'  01010012?01100001000?001010000110100???101?0?1011000001000?????20201101?
+    'Macroacaena_succedana'  01000012000100001110200202000011010001110110?1011000001000????1202011011
+    'Macroacaena_alseana'  01010012000100001110200202000011010001???1?0?1011000001000????1202011011
+    'Macroacaena_naselensis'  01010012000110001110200202000011010001???1?0?1011000001000????1202011011
+    'Raninoides_willapensis'  010100120011100022122001020000110100011??1?0?1011000001000????120201????
+    'Macroacaena_fudoujii'  010100120011100022122001020000110100011??1?0?1011000001000????1202011001
+    'Bicornisranina'  010000120011000022122001120000??????0??1?1??????????????????????????????
+    'Rogueus'  0100001210110000201010011200001?010?0????1?0?1011000001000????120201????
+    'Marylyreidus'  00000012101100002211100101000011010001?10110?1011100001000????1?020110?1
+    'Bournelyreidus'  00000012101100002211100201000011010001?10110?1011100001000????12020110?1
+    'Lophoranina'  01101012111100002211200201000010010101100111110110111112101111221-002100
+    'Vegaranina'  01101012111100002211200201000010010101?00111110110111112101111221-002100
+    'Raninella'  01000012111100002211200201000010010101?00111110110111012101111221-002100
+    'Ranina'  01100012011100002212200211000010010101100111110110111112101111221-002100
+    'Raninoides'  010000120(01)110000221220010(12)000010010101110111110110101012011111221-002100
+    'Quasilaeviranina'  0100001201110000221110010100001????1011101?1?1011010101201??1?221-0021??
+    'Notopoides'  01000012110100002211100000000010010101110111110110101012011111221-002100
+    'Notosceles'  01000012(01)11100002212(12)00101000010010101110111110110101012011111221-002100
+    'Ranilia'  01000012001100002011110101000010011111100111110110111011101111221-002100
+    'Umalia'  01000012000100002211100101000010011111100111110110111011101111221-002100
+    'Cosmonotus'  00000012201110001100010101000010011111100111110110111011101111221-002100
+    'Notopus_dorsipes'  01000012011110002010100101000010011111100111110110111011101111221-002100
+    'Ponotus'  010000120011100020101001010000100111111??111?1011011101110?111221-002100
+    'Notopella'  010000120011000020101001010000??????1???????????????????????????????????
+    'Lianira'  01000012001100002011001101000010011111100111110110111011101111221-002100
+    'Raniliformis'  010000120011000021100111010000?????111???11?????????????????????????????
+    'Eumorphocorystes'  010000120011100021100111010000?????11???????????????????????????????????
+    'Notopus_muelleri'  0100001201110000201101110100001????11110011?????10????1???????2?1-002100
+    'Notopus_beyrichi'  0100001201110000201101110100001001111????111?1011011101110????22????????
+    'Ranilia_punctulata'  01000012000100002010010101000010011111100111?1011011101110????221-002100
+    'Lovarina'  00001012001100002110010101000010011111100111110110111011101111221-002100
+    'Symethis'  00000012110100000100100101000010010101101111110010102012101111211-002100
+    'Cyrtorhina'  00100012000100002211100201000010010101101111110121202012101111211-002100
+    'Antonioranina'  00000012000100002211100201000010010101101111110121202012101111211-002100
+  ;
+END;
+
+BEGIN ASSUMPTIONS;
+  TYPESET * PFTypes = unord: 1-72;
+END;

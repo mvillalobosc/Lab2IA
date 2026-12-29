@@ -1,0 +1,151 @@
+{
+  "species": "Domeykodactylus ceciliae",
+  "nTrees": 50,
+  "nTax": 132,
+  "nTaxa": 132,
+  "nChar": 220,
+  "nAges": 0,
+  "matrixCredit": "Longrich et al. (2018)",
+  "doi": "10.1371/journal.pbio.2001663",
+  "scored": 30,
+  "cfg": {
+    "mode": "TBR",
+    "replicates": 12,
+    "seed": 1,
+    "hold": 50,
+    "ratchetIter": 2,
+    "start": "ras",
+    "fuse": true,
+    "ratchetFrac": 0.25,
+    "ratchetAmount": 2
+  },
+  "outgroup": "Euparkeria_capensis",
+  "ordered": [
+    0,
+    2,
+    12,
+    13,
+    28,
+    32,
+    34,
+    46,
+    50,
+    59,
+    60,
+    68,
+    88,
+    89,
+    107,
+    109,
+    116,
+    123,
+    124,
+    126,
+    129,
+    132,
+    133,
+    134,
+    143,
+    155,
+    162,
+    191,
+    199,
+    214,
+    218,
+    219
+  ],
+  "inactive": [],
+  "generate": "PFSearch.searchMPA · stripUninformative=false · 1 thread",
+  "scores": [
+    907
+  ],
+  "best": 907,
+  "unique": 50,
+  "truncated": true,
+  "log": [
+    {
+      "rep": 0,
+      "wagner": 1019,
+      "final": 907,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 1,
+      "wagner": 994,
+      "final": 909,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 2,
+      "wagner": 1022,
+      "final": 909,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 3,
+      "wagner": 991,
+      "final": 914,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 4,
+      "wagner": 1031,
+      "final": 910,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 5,
+      "wagner": 993,
+      "final": 909,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 6,
+      "wagner": 1064,
+      "final": 915,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 7,
+      "wagner": 1037,
+      "final": 912,
+      "best": 907,
+      "archive": 2
+    },
+    {
+      "rep": 8,
+      "wagner": 1050,
+      "final": 907,
+      "best": 907,
+      "archive": 3
+    },
+    {
+      "rep": 9,
+      "wagner": 997,
+      "final": 909,
+      "best": 907,
+      "archive": 3
+    },
+    {
+      "rep": 10,
+      "wagner": 949,
+      "final": 910,
+      "best": 907,
+      "archive": 3
+    },
+    {
+      "rep": 11,
+      "wagner": 994,
+      "final": 907,
+      "best": 907,
+      "archive": 4
+    }
+  ]
+}

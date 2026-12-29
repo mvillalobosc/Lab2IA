@@ -11,9 +11,9 @@ for (const f of ['js/pipeline.js','js/cases.js']) vm.runInThisContext(read(f), {
 require('../js/search.js');
 
 async function main(key, option) {
-  if (!['gonkoken','stegouros','stegouros-f','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon','hadrokirus','eudyptes','calderensis'].includes(key) ||
+  if (!['gonkoken','stegouros','stegouros-f','atacamatitan','orretherium','aristonectes','notiomastodon','gondwananectes','wunyelfia','myobradypterygius','kaikaifilu','aristonectes-o','chilestylops','archaeotypotherium','johnbell','altitypotherium','thalassocnus','atacamichthys','caragua','mylodon','smilodon','hadrokirus','eudyptes','calderensis','goeppertella','lyreidus','homocopris','pelagornis','pelagornis-musser','domeykodactylus','medinae'].includes(key) ||
       (option && option !== '--solo-verificar') || process.argv.length > 4) {
-    throw new Error('Uso · node tools/calcular.cjs gonkoken | stegouros | stegouros-f | atacamatitan | orretherium | aristonectes | notiomastodon | gondwananectes | wunyelfia | myobradypterygius | kaikaifilu | aristonectes-o | chilestylops | archaeotypotherium | johnbell | altitypotherium | thalassocnus | atacamichthys | caragua | mylodon | smilodon | hadrokirus | eudyptes | calderensis [--solo-verificar]');
+    throw new Error('Uso · node tools/calcular.cjs gonkoken | stegouros | stegouros-f | atacamatitan | orretherium | aristonectes | notiomastodon | gondwananectes | wunyelfia | myobradypterygius | kaikaifilu | aristonectes-o | chilestylops | archaeotypotherium | johnbell | altitypotherium | thalassocnus | atacamichthys | caragua | mylodon | smilodon | hadrokirus | eudyptes | calderensis | goeppertella | lyreidus | homocopris | pelagornis | pelagornis-musser | medinae | domeykodactylus [--solo-verificar]');
   }
   const sample = PFCases.get(key);
   const dir = 'examples/' + sample.path + '/';

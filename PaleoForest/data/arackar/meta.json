@@ -2,6 +2,7 @@
   "species": "Arackar licanantay",
   "nTrees": 97,
   "nTaxa": 88,
-  "nAges": 88,
-  "note": "Titanosaurio del Cretacico Superior de Atacama, Chile (Rubilar-Rogers et al. 2021)."
+  "nAges": 77,
+  "note": "Titanosaurio del Cretacico Superior de Atacama, Chile (Rubilar-Rogers et al. 2021).",
+  "ageSource": "Paleobiology Database · 2026-12-28 · PBDB_260.tsv"
 }

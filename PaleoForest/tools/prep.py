@@ -138,7 +138,7 @@ def parse_ages(path):
     ci = lambda n: header.index(n) if n in header else None
     c = dict(tip=ci('TIPS'), fad=ci('FIRST'), lad=ci('LAST'),
              eon=ci('INI_EON'), era=ci('INI_ERA'), per=ci('INI_PERIOD'),
-             epo=ci('INI_EPOCH'), stg=ci('INI_AGE'), diet=ci('DIET'))
+             epo=ci('INI_EPOCH'), stg=ci('INI_AGE'), diet=ci('DIET'), source=ci('SOURCE'))
     g = lambda cells, i: cells[i].strip() if (i is not None and i < len(cells)) else ''
     ages = {}
     for row in ann[1:]:
@@ -152,7 +152,7 @@ def parse_ages(path):
         except ValueError:
             continue
         ages[g(cells, c['tip'])] = {
-            'fad': fad, 'lad': lad,
+            'fad': fad, 'lad': lad, 'source': g(cells,c['source']),
             'eon': g(cells, c['eon']), 'era': g(cells, c['era']),
             'period': g(cells, c['per']), 'epoch': g(cells, c['epo']),
             'stage': g(cells, c['stg']), 'diet': g(cells, c['diet'])

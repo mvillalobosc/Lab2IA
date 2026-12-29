@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PaleoForest · Paisajes topológicos filogenéticos — DIINF USACH</title>
 <meta name="description" content="Agrupamiento de topologías y selección de medoides en filogenia morfológica. Reimplementación web del pipeline de Concha-Toro et al. (2026). DIINF, Universidad de Santiago de Chile.">
-<link rel="stylesheet" href="assets/styles.css">
-<link rel="stylesheet" href="assets/atlas.css?v=230">
-<link rel="stylesheet" href="assets/forest.css?v=230">
+<link rel="stylesheet" href="assets/styles.css?v=260">
+<link rel="stylesheet" href="assets/atlas.css?v=260">
+<link rel="stylesheet" href="assets/forest.css?v=260">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="pf-pipeline">
@@ -34,31 +34,33 @@
 <div class="tip" id="tip"></div>
 
 <!-- 1. Escala de tiempo geológico (ICS/IUGS) -->
-<script src="js/geoscale.js"></script>
-<script src="js/chile-ages.js?v=230"></script>
+<script src="js/geoscale.js?v=260"></script>
+<script src="js/chile-ages.js?v=260"></script>
 <!-- 2. Textos trilingües, banderas, logo, autoría -->
-<script src="js/i18n.js"></script>
+<script src="js/i18n.js?v=260"></script>
 <!-- 2b. Referencias (Arackar) + pie compartido -->
-<script src="js/i18n-inf.js"></script>
-<script src="js/cite.js"></script>
-<script src="data/cases.js?v=230"></script>
-<script src="js/species.js?v=230"></script>
-<script src="js/cases.js?v=230"></script>
-<script src="js/ui.js?v=230"></script>
-<script src="js/tour.js"></script>
+<script src="js/i18n-inf.js?v=260"></script>
+<script src="js/cite.js?v=260"></script>
+<script src="data/cases.js?v=260"></script>
+<script src="js/species.js?v=260"></script>
+<script src="js/evidence.js?v=260"></script>
+<script src="js/cases.js?v=260"></script>
+<script src="js/ui.js?v=260"></script>
+<script src="js/tour.js?v=260"></script>
 <!-- 3. Pipeline: RF -> MDS -> clustering -> hipervolumen -> medoides -> soporte -->
-<script src="js/pipeline.js?v=230"></script>
-<script src="js/nexus.js?v=230"></script>
-<script src="js/interchange.js?v=230"></script>
+<script src="js/pipeline.js?v=260"></script>
+<script src="js/nexus.js?v=260"></script>
+<script src="js/interchange.js?v=260"></script>
 <!-- 4. Cliente Paleobiology Database (único componente que usa la red) -->
-<script src="js/paleodb.js"></script>
+<script src="js/paleodb.js?v=260"></script>
 <!-- 4b. Macrostrat: edades por unidad estratigráfica -->
-<script src="js/macrostrat.js"></script>
-<script src="js/search.js"></script>
-<script src="data/arackar/dataset.js?v=230"></script>
+<script src="js/macrostrat.js?v=260"></script>
+<script src="js/search.js?v=260"></script>
+<script src="data/arackar/dataset.js?v=260"></script>
 <!-- 6. Aplicación -->
-<script src="js/app.js?v=230"></script>
+<script src="js/app.js?v=260"></script>
 
-<script src="js/history.js?v=230"></script>
+<script src="js/tree-viewer.js?v=260"></script>
+<script src="js/history.js?v=260"></script>
 </body>
 </html>

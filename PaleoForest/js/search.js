@@ -42,7 +42,7 @@ function tokMaskF(tok, gap) {
   return m || ALLF;
 }
 function tokRangeW(tok, nst, gap) {
-  if (tok === '?') return [0, nst - 1];
+  if (tok === '?') return [0, gap ? nst : nst - 1];
   if (tok === '-') return gap ? [nst, nst] : [0, nst - 1];
   let lo = 1e9, hi = -1;
   for (let i = 0; i < tok.length; i++) { const d = parseInt(tok[i], 36); if (!isNaN(d)) { if (d < lo) lo = d; if (d > hi) hi = d; } }
@@ -64,6 +64,26 @@ function isInformative(matrix, taxa, c, gap) {
   let multi = 0;
   cnt.forEach(function (v) { if (v >= 2) multi++; });
   return multi >= 2;
+}
+function minStateCover(cells) {
+  const ordered = [...cells].sort((a,b)=>popcnt(a)-popcnt(b));
+  const reduced = [];
+  for (const m of ordered) if (!reduced.some(p=>(m & p)===p)) reduced.push(m);
+  const memo = new Map();
+  function cover(rest) {
+    if (!rest.length) return 0;
+    const key = rest.join(',');
+    if (memo.has(key)) return memo.get(key);
+    let best = 32;
+    for (let bits=rest[0]; bits; bits &= bits-1) {
+      const state = bits & -bits;
+      best = Math.min(best, 1+cover(rest.filter(m=>!(m & state))));
+      if (best===1) break;
+    }
+    memo.set(key,best);
+    return best;
+  }
+  return cover(reduced);
 }
 function complement(n, keep) {
   const k = new Set(keep), out = [];
@@ -197,28 +217,28 @@ function packData(matrix, taxa, opts) {
     }
   }
 
-  /* Pasos mínimos posibles de cada carácter: los que cuesta en CUALQUIER árbol.
-     Fitch: nº de estados observados - 1. Wagner: el rango observado. Lo que
-     exceda eso es homoplasia, y es lo que los pesos implícitos penalizan. */
-  for (let j = 0; j < nF; j++) {
-    const c = keepF[j], seen = new Set();
-    for (let t = 0; t < nTax; t++) {
-      const tok = matrix[taxa[t]][c];
-      if (tok === '?' || (tok === '-' && !gap)) continue;
-      for (const ch of tok) { const d = parseInt(ch, 36); if (!isNaN(d)) seen.add(d); }
-      if (tok === '-' && gap) seen.add(GAP_STATE);
+  /* Bajo pesos implícitos una celda ambigua admite un estado de su
+     conjunto. El mínimo de Fitch es el tamaño de la menor selección de
+     estados que cubre todas las puntas menos uno. Contar la unión de los
+     estados sobreestima ese mínimo y oculta cambios homoplásicos. */
+  if (D.implied) {
+    for (let j = 0; j < nF; j++) {
+      const cells = new Set();
+      for (let t = 0; t < nTax; t++) {
+        const mask = D.dsF[t*nF+j];
+        if (mask !== ALLF) cells.add(mask);
+      }
+      D.minF[j] = Math.max(0, minStateCover(cells) - 1);
     }
-    D.minF[j] = Math.max(0, seen.size - 1);
-  }
-  for (let j = 0; j < nW; j++) {
-    const c = keepW[j];
-    let lo = 1e9, hi = -1;
-    for (let t = 0; t < nTax; t++) {
-      const tok = matrix[taxa[t]][c];
-      if (tok === '?' || tok === '-') continue;
-      for (const ch of tok) { const d = parseInt(ch, 36); if (!isNaN(d)) { if (d < lo) lo = d; if (d > hi) hi = d; } }
+    // La amplitud mínima debe intersecar cada intervalo de Wagner.
+    for (let j = 0; j < nW; j++) {
+      let lo = 0, hi = nst;
+      for (let t = 0; t < nTax; t++) {
+        lo = Math.max(lo, D.dsWlo[t*nW+j]);
+        hi = Math.min(hi, D.dsWhi[t*nW+j]);
+      }
+      D.minW[j] = Math.max(0, lo - hi);
     }
-    D.minW[j] = hi < 0 ? 0 : Math.max(0, hi - lo);
   }
   if (dropF.length || dropW.length) {
     const sub = packData(matrix, taxa, {
@@ -1172,8 +1192,8 @@ function searchMP(D, opts) {
       if (t.len < best) register(t);
     }
     register(t);
-    if (opts.fuse !== false) pool.push(cloneTree(t));
-    log.push({ rep: from + r, wagner: wagLen, final: t.len, best: best, archive: archive.size() });
+    // El cruzamiento asíncrono sólo se ejecuta en searchMPA.
+    log.push({ rep: r, wagner: wagLen, final: t.len, best: best, archive: archive.size() });
     if (opts.onProgress) opts.onProgress({
       phase: 'replicate', rep: r, of: reps, wagner: wagLen, final: t.len,
       best: best, archive: archive.size(), ms: Date.now() - t0

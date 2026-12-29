@@ -1,0 +1,40 @@
+﻿Matriz	Carácter (desde 1)	Estado	Filas afectadas	Filas del catálogo afectadas	Rótulo en la aplicación
+domeykodactylus	13	3	5		Skull, entire margin, lateral shape: (0) concave; (1) straight attenuated; (2) convex
+domeykodactylus	81	2	2		Palatal ridge, position: (0) tapering anteriorly; (1) confined posteriorly
+domeykodactylus	91	3	1		Mandible anterior end, shape: (0) compressed laterally; (1) shortened anteroposteriorly; (2) depressed dorsoventrally
+arackar	404	2	3		Number of phalanges in pedal digit III: (0) 4; (1) 3
+gondwananectes	188	3	2		Facetas costales caudales proximales y medias: (0) dorsales, tocan o casi tocan el arco neural; (1) dorsales, sin participación del arco; (2) a media altura del centro o más abajo; (3) -
+gondwananectes	279	1	7		Forma del complejo clavícula-interclavícula: (0) triangular; (1) -; (2) -
+gondwananectes	279	2	2		Forma del complejo clavícula-interclavícula: (0) triangular; (1) -; (2) -
+gondwananectes	288	3	1		Número de vértebras sacras: (0) dos o tres; (1) cuatro o más; (3) -
+wunyelfia	13	2	3		Margen alveolar superior de perfil: (0) recto o poco convexo; (1) ondulado; (2) -
+wunyelfia	45	9	5		Entorno del foramen pineal: (0) solo parietales; (1) toca frontal o premaxilar; (9) -
+wunyelfia	46	9	6		Foramen pineal respecto a la barra postorbitaria: (0) alineado; (1) algo posterior; (9) -
+wunyelfia	47	9	2		Forma del foramen pineal: (0) oval; (1) ranura longitudinal; (9) -
+wunyelfia	58	3	1		Sutura posterodorsal entre escamosos: (0) plana; (1) proyección bulbosa; (2) convexidad baja y ancha; (3) -
+wunyelfia	64	9	1		Ubicación de la fosita notocordal: (0) central o en los dos tercios ventrales; (1) cuarto dorsal del cóndilo; (9) -
+wunyelfia	81	2	1		Escotadura posterior profunda del basiesfenoides: (0) ausente; (1) presente; (2) -
+wunyelfia	110	9	1		Ancho / longitud de la prominencia ectopterigoidea y pterigoidea: (0) cercano a 1; (1) >1,5; (9) -
+wunyelfia	152	7	3		Vértebras cervicales: (0) <15; (1) 18–23; (2) 24–29; (3) 30–36; (4) 37–49; (5) >50; (6) >60; (7) -
+wunyelfia	219	9	1		Borde anterior del complejo clavícula-interclavícula: (0) cóncavo, ancho al menos 1,25 veces la profundidad; (1) convexo o puntiagudo; (2) ancho y casi recto; (3) concavidad pequeña y estrecha; (9) -
+wunyelfia	223	9	4		Expansión dorsal del ilion: (0) simétrica en la mitad dorsal; (1) simétrica o reducida en el tercio dorsal; (2) asimétrica, predomina hacia atrás; (9) -
+wunyelfia	245	3	2		Margen preaxial del húmero distal: (0) recto o convexo; (1) cóncavo, escasa expansión anterior; (2) cóncavo, expansión anterior casi igual a la posterior; (3) -
+mylodon	5	1	33	Hapalops_sp., Nematherium_sp., Catonyx_sp., Glossotherium_robustum, Mylodon_darwinii	Inclination of teeth: (0) teeth implanted vertically; (0) upper teeth slant labially posteriorly, lower lingually posteriorly [Naples 1982; Gaudin 2004: ch. 5].
+mylodon	59	2	4	Catonyx_sp.	Condyle orientation in dorsal view: (0) directed posteromedially; (1) orientated orthogonal to long axis of mandible; (1) directed posterolaterally [Sicher 1944; Gaudin 2004: ch. 59].
+mylodon	59	1	5	Nematherium_sp.	Condyle orientation in dorsal view: (0) directed posteromedially; (1) orientated orthogonal to long axis of mandible; (1) directed posterolaterally [Sicher 1944; Gaudin 2004: ch. 59].
+mylodon	101	1	21	Hapalops_sp., Nematherium_sp., Catonyx_sp., Glossotherium_robustum, Pseudoglyptodon_sp.	Nasal width: (0) uniform along entire length; (2) expands anteriorly and/or posteriorly [Webb 1989; Gaudin 2004: ch. 101].
+mylodon	236	2	1		Mastoid process: (0) rudimentary or absent; (1) well developed; (1) greatly enlarged [Gaudin 1995: ch. 35].
+mylodon	236	1	20	Hapalops_sp., Nematherium_sp., Catonyx_sp., Glossotherium_robustum, Mylodon_darwinii	Mastoid process: (0) rudimentary or absent; (1) well developed; (1) greatly enlarged [Gaudin 1995: ch. 35].
+eudyptes	125	6	2		Vértebras integradas en el sinsacro: (0) 9; (1) 11; (2) 12; (3) 13; (4) 14; (5) 15 o más; (6) -
+eudyptes	133	2	1		Espina externa del esternón: (0) ausente; (1) presente; (2) -
+eudyptes	146	1	7	Aptenodytes_patagonicus, Pygoscelis_papua	Región del tubérculo braquial del acrocoracoides: (0) comprimida craneocaudalmente; (1) -
+eudyptes	178	3	9	Diomedea_exulans, Procellaria_cinerea	Tubérculo supracondilar dorsal humeral: (0) ausente; (1) compacto; (2) proceso alargado; (3) -
+eudyptes	196	1	29	Aptenodytes_patagonicus, Pygoscelis_papua, Spheniscus_magellanicus, Spheniscus_humboldti, Spheniscus_urbinai, Spheniscus_megaramphus, Spheniscus_muizoni	Extensión de metacarpianos II y III: (0) similar o III ligeramente más corto; (1) -
+pelagornis-musser	9	5	5		Rostrum, curvature along ventral margin, not including anterior terminus of premaxilla: (1) lacking inferior curvature so that bill appears to be flat or recurved superiorly; (2) curved inferiorly; (3) curved extremely inferiorly, distal half of rostrum essentially perpendicular to proximal half; (4) distal half of rostrum recurved dorsally
+pelagornis-musser	167	3	16		Quadrate, tuberculum subcapitulare (if present), prominence: (1) prominent, tuberculate; (2) diminuitive, barely raised scar
+pelagornis-musser	243	0	1		Dentary, caudal development: (1) strongly forked; (2) weakly forked posteriorly into dorsal and ventral rami
+pelagornis-musser	383	3	5		Scapular cotyla, form: (1) shallow; (2) deep, cuplike
+pelagornis-musser	424	3	18	Pelagornis_chilensis	Scapus clavicle, mediolateral width: (1) intermediate; (2) extremely thick
+pelagornis-musser	441	0	3		Collum, medial face, large pneumatic foramen: (1) present; (2) lost
+pelagornis-musser	621	0	2		Facies articularis lateralis, concavity: (1) absent or small; (2) present, large
+pelagornis-musser	678	0	1		Proximal tarsometatarsus, dorsal aspect (medial portion), arcus extensiorius (ossified retinaculum): (1) not present, remains of retinaculum are only impressio retinaculi extensorii; (2) present

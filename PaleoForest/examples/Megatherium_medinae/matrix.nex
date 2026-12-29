@@ -1,0 +1,89 @@
+#NEXUS
+[PaleoForest]
+BEGIN TAXA;
+  DIMENSIONS NTAX=18;
+  TAXLABELS
+    'Planops'
+    'Megathericulus_patagonicus'
+    'Plesiomegatherium_halmyronomum'
+    'Eomegatherium_nanum'
+    'Megatheriops_rectidens'
+    'Pyramiodontherium_bergi'
+    'Pyramiodontherium_brevirostrum'
+    'Pyramiodontherium_scillatoyanei'
+    'Plesiomegatherium_hansmeyeri'
+    'Eremotherium_laurillardi'
+    'Megatherium_tarijense'
+    'Megatherium_americanum'
+    'Eremotherium_eomigrans'
+    'Megatherium_medinae'
+    'Megatherium_sundti'
+    'Megatherium_altiplanicum'
+    'Megatherium_urbinai'
+    'Megatherium_celendinense'
+  ;
+END;
+
+BEGIN CHARACTERS;
+  DIMENSIONS NCHAR=34;
+  FORMAT DATATYPE=STANDARD GAP=- MISSING=? SYMBOLS="0 1 2 3";
+  CHARSTATELABELS
+    1 'Compresión anteroposterior de los molariformes' / 'comprimidos' 'sin compresión, isodiamétricos',
+    2 'Porción predentaria del maxilar' / 'larga' 'corta',
+    3 'Margen posterior de m4 en relación con el borde anterior del proceso coronoideo' / 'por delante' 'por detrás',
+    4 'Extremo posterior de la sínfisis mandibular respecto de la cara anterior de m1' / 'por delante' 'por detrás',
+    5 'Salida posterior del canal mandibular respecto de la base del proceso coronoideo' / 'lateral' 'sobre su borde anterior' 'medial',
+    6 'Hipsodoncia' / 'baja' 'intermedia' 'alta',
+    7 'Cresta deltopectoral del húmero' / 'bien desarrollada' 'reducida o ausente',
+    8 'Constitución del húmero' / 'grácil' 'robusto',
+    9 'Faceta patelar del fémur' / 'central y desarrollada, unida a los dos cóndilos' 'desarrollada, unida solo al cóndilo lateral' 'muy reducida, unida solo al cóndilo lateral',
+    10 'Bordes medial y lateral del fémur' / 'paralelos' 'cóncavos',
+    11 'Porción de la faceta navicular del astrágalo situada dorsalmente al plano de la faceta discoidal' / '50 %' '33 %' 'entre 0 y 33 %' '0 %, extremo dorsomedial alineado con el plano',
+    12 'Contacto de la parte ventral de la faceta fibular del astrágalo con la faceta ectal' / 'presente' 'ausente',
+    13 'Separación de las facetas ectal y discoidal del astrágalo' / 'separadas' 'casi en contacto',
+    14 'Fusión entre premaxilar y maxilar' / 'ausente' 'presente',
+    15 'Dedos funcionales de la mano' / 'cinco, I a V' 'cuatro, II a V' 'tres, III a V',
+    16 'Fusión de las dos primeras falanges del dedo III de la mano' / 'ausente' 'presente',
+    17 'Complejo metacarpocarpiano' / 'ausente' 'presente',
+    18 'Forma del metacarpiano III' / 'en Y' 'en Y con la rama medial reducida' 'en I',
+    19 'Continuidad de las facetas de la articulación entre atlas y axis' / 'continua' 'discontinua',
+    20 'Fusión distal de tibia y peroné' / 'ausente' 'parcial' 'completa',
+    21 'Dedos funcionales del pie' / 'cinco, I a V' 'tres, III a V',
+    22 'Cuneiformes del pie' / 'tres, mesocuneiforme, entocuneiforme y ectocuneiforme' 'dos, mesoentocuneiforme y ectocuneiforme',
+    23 'Falanges del dedo IV del pie' / 'tres' 'dos',
+    24 'Índice crural, longitud tibial dividida por la femoral y multiplicada por 100' / 'menor de 90' 'mayor de 90',
+    25 'Escotadura pospalatina' / 'en U' 'en V',
+    26 'Forma del premaxilar' / 'corto, subtriangular y aplanado' 'largo, en Y o X',
+    27 'Forma del occipucio y de sus cóndilos' / 'cóndilos hundidos e inclinados hacia atrás y abajo, región redondeada' 'cóndilos de inclinación moderada, región algo redondeada' 'cóndilos prominentes proyectados hacia atrás, perfil casi recto en vista lateral',
+    28 'Serie continua de cinco molariformes superiores y cuatro inferiores sin diastema' / 'ausente' 'presente',
+    29 'Relieve de la superficie de oclusión' / 'reborde periférico' 'dos crestas transversales separadas por un surco en V',
+    30 'Rugosidad del ectotimpánico' / 'intensa' 'leve',
+    31 'Robustez del fémur' / 'escasa, forma casi cilíndrica' 'marcada, forma aplanada' 'muy marcada',
+    32 'Apófisis odontoidea del astrágalo' / 'ausente' 'presente',
+    33 'Faceta ectal del astrágalo muy ensanchada con cierre ocasional del surco astragalino' / 'ausente' 'presente con frecuencia',
+    34 'Ángulo entre las facetas discoidal y odontoidea del astrágalo' / 'mayor de 120°' 'entre 100° y 120°' 'menor de 100°';
+  MATRIX
+    'Planops'  0000000000000000000000000000000000
+    'Megathericulus_patagonicus'  000010000?0000?????0????1??1???100
+    'Plesiomegatherium_halmyronomum'  0000?0?????100????????????111????2
+    'Eomegatherium_nanum'  1?0010????110??????????????11??102
+    'Megatheriops_rectidens'  10112000?????0??????????0?011?????
+    'Pyramiodontherium_bergi'  10112000111100?????01001??011?2102
+    'Pyramiodontherium_brevirostrum'  1011200011???0?????0???10?011?21??
+    'Pyramiodontherium_scillatoyanei'  ??????0011110??????0???1??????2102
+    'Plesiomegatherium_hansmeyeri'  1?1121?????????????????????11??1??
+    'Eremotherium_laurillardi'  1011201110110021110011101011111111
+    'Megatherium_tarijense'  1111211120211011101111100121101101
+    'Megatherium_americanum'  1111221121311111121211100111102111
+    'Eremotherium_eomigrans'  101121111011?00?11001????01111110?
+    'Megatherium_medinae'  11112111102110????10???00?211?1101
+    'Megatherium_sundti'  1111211110???0?????0????0?211?2???
+    'Megatherium_altiplanicum'  1111221121???1????1????????11?2???
+    'Megatherium_urbinai'  1????11110111?1110?01110????1?1111
+    'Megatherium_celendinense'  11??2111??21001?1?101????12?1??111
+  ;
+END;
+
+BEGIN ASSUMPTIONS;
+  TYPESET * PFTypes = unord: 1-5 7-10 12-34, ord: 6 11;
+END;

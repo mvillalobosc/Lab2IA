@@ -1,0 +1,325 @@
+#NEXUS
+[Tarasov and Genier 2015, S1 Matrix, doi 10.1371/journal.pone.0116671.s009]
+BEGIN DATA;
+ DIMENSIONS NTAX=110 NCHAR=205;
+ FORMAT DATATYPE=STANDARD GAP=- MISSING=? SYMBOLS="012";
+ CHARSTATELABELS
+ 1 'Phallobase, basal area dorsally' / 'with one tubercle on each side' 'with single median tubercle or swell, sometimes depressed basally',
+ 2 'Phallobase, general shape (dorsal view)' / 'cylindrical; symmetrical (i.e. sides of phallobase positioned parallel to each other) or sometimes feebly subsymmetrical' 'asymmetrical; left basal corner of phallobase distinctly skewed toward right corner',
+ 3 'Phallobase, ground plan of ventral part' / 'ventral portion reduced presenting large phallobase opening starting at apical margin and continually enlarging toward base; sclerotization of ventral portion (if present laterally) subtle, translucent' 'ventral part present, distinctly sclerotized; opening small usually occupying only basal area of phallobase; sometimes opening extends apically but never occupies entire ventral portion whose sclerotization is always distinct',
+ 4 'Phallobase, rectangular notch of basal margin, presence (rear view)' / 'absent' 'present',
+ 5 'Phallobase widened and curved medially in lateral view' / 'absent' 'present',
+ 6 'Parameres, presence of asymmetry' / 'absent; both parameres symmetrical' 'present; right paramere modified, usually enlarged (rarely reduced) and curved inward or outward; sometimes modification of right paramere subtle in comparison to left one',
+ 7 'Parameres, relatively wide, rounded apically (Macroderes ? Xinidium ground plan)' / 'absent' 'present',
+ 8 'Parameres, distinctly acute apically (Dicranocara - Byrrhidium ground plan)' / 'absent' 'present',
+ 9 'Parameres, simple, tiny, apically acute (Nebulasilvius, Endroedyolus, Odontoloma ground plan)' / 'absent' 'present',
+ 10 'Parameres asymmetrical; right paramere widely and obtusely rounded; left paramere widely notched preapically (Hammondantus - Pycnopanelus ground plan)' / 'absent' 'present',
+ 11 'Left paramere wide in lateral view, rounded apically; right paramere asymmetrical (Aulacopris - Canthonosoma ground plan)' / 'absent' 'present',
+ 12 'Parameres long, thin (Catharsius ground plan)' / 'absent' 'present',
+ 13 'Parameres, membrane on lower side strongly sclerotized with two notches basally' / 'absent' 'present',
+ 14 'Parameres, short, rounded apically (Trichillum, Genieridium cryptops, Onoreidium ground plan)' / 'absent' 'present',
+ 15 'Parameres, triangular in lateral view, relatively short (Ateuchus ground plan)' / 'absent' 'present',
+ 16 'Parameres shortened, basolateral plate projected' / 'absent' 'present',
+ 17 'Parameres long, beak-shaped (Onitis, Bubas ground plan)' / 'absent' 'present',
+ 18 'Parameres extremely reduced' / 'absent' 'present',
+ 19 'Parameres, tips curved upward and more or less bent inward' / 'absent' 'present',
+ 20 'Endophallic sclerites located in superior part of the sac (Trichillum, Genieridium, Onoreidium ground plan)' / 'absent' 'present',
+ 21 'Axial sclerite more or less aciculiform, simple without complex additional lobes' / 'absent' 'present',
+ 22 'Axial sclerite presence' / 'absent' 'present',
+ 23 'Axial sclerite and aedeagal sac, ground plan (Frankenbergerius, Coptorhina, Paraphytus, Dicranocara, Endroedyolus ground plan)' / 'axial sclerite processed in several lobes and occupying basal part of aedeagal sac; basal part of aedeagal sac possess either solely A or A and BSc sclerites' 'axial sclerite differently shaped i.e. simple, without multiple lobes, normally cylindrical or axial sclerite absent.',
+ 24 'Axial sclerite, central spur-shaped lobe extends from median area of surrounding lobe (Endroedyolus, Dicranocara and Paraphytus ground plan)' / 'absent' 'present',
+ 25 'Axial sclerite, central lobe thin and long, surrounding lobe notched on right side (Nebulasilvius-Endroedyolus ground plan)' / 'absent' 'present',
+ 26 'Axial sclerite, central lobe short, surrounding lobe more or less triangular (Dicranocara-Byrrhidium ground plan)' / 'absent' 'present',
+ 27 'Axial sclerite, occupies most of basal area of sac; structurally complex; consists of central spur-like sclerite surrounded by multiple lobes; SA sclerites absent (Frankenbergerius ? Coptorhina ground plan)' / 'absent' 'present',
+ 28 'Axial sclerite, inferior part significantly narrower than remaining portion of sclerite (Macroderes ? Xinidium groundplan)' / 'absent' 'present',
+ 29 'Axial sclerite, aciculiform or with few lobes inferiorly joint with BSc (Trichillum, Genieridium cryptops, Onoreidium ground plan)' / 'absent' 'present',
+ 30 'Axial sclerite, bi- or trifurcated' / 'absent' 'present',
+ 31 'Axial sclerite, has unique elongate shape with multiple surrounding lobes located in different planes (Canthochilum ground plan)' / 'absent' 'present',
+ 32 'Axial sclerite associated with multiple surrounding sclerites ( Gymnopleurus ground plan)' / 'absent' 'present',
+ 33 'Axial sclerite, median portion or tip with sclerotized process extending inferiorly' / 'absent' 'present',
+ 34 'Axial sclerite, tip with sclerotized process extending inferiorly' / 'absent' 'present',
+ 35 'Axial sclerite, ?-shaped (largely bifurcated inferiorly)' / 'absent' 'present',
+ 36 'SA sclerite' / 'absent' 'present',
+ 37 'SA sclerite tightly wrapped within axial sclerite; almost inseparable but recognizable (Anachalcos, Gyronotus ground plan)' / 'absent (either SA and A not wrapped tightly or SA and A sclerites not fused, and easy separable or SA and A sclerites distinctly fused or SA and/or A absent)' 'present',
+ 38 'SA and A sclerites distantly located however interlinked with basal extension of A sclerite (Pedaria, Coptodactyla)' / 'absent' 'present',
+ 39 'SA sclerite bifurcate (Microcopris, Pseudopedaria)' / 'absent' 'present',
+ 40 'A and SA joint inferiorly by means of inferior accessory sclerite (IAS1) (Microcopris, Pseudopedaria ground plan)' / 'absent' 'present',
+ 41 'SA and A strongly fused (Amphistomus ground plan)' / 'absent' 'present',
+ 42 'SA and A sclerites long, occupies at least entire inferior half of sac' / 'absent' 'present',
+ 43 'SA and A sclerites fused together (Epactoides ground plan)' / 'absent' 'present',
+ 44 'FLP*, presence' / 'absent' 'present',
+ 45 'FLP*, large, roughly c-shaped' / 'absent' 'present',
+ 46 'FLP* small, slightly bent right' / 'absent' 'present',
+ 47 'SRP, presence' / 'absent' 'present',
+ 48 'SRP ring-shaped' / 'absent (SRP differently shaped: without any trace of ring-shaped structure, or absent)' 'present or at least ring-shape partly formed by poorly visible membrane',
+ 49 'SRP semicircular or straight (not ring-shaped)' / 'absent' 'present',
+ 50 'SRP sclerite represents flat lamella located along right side of aedeagal sack; SRP bears small ring structure apically (Epirinus - Neosisyphus ground plan)' / 'absent' 'present',
+ 51 'SRP not ringed, thin, its left tip enlarged (Agamopus ground plan)' / 'absent' 'present',
+ 52 'SRP sclerite located in vertical plane, flat, ringed on the top, and with arm-like process toward rear side (Cryptocanthon ? Paracanthon ground plan)' / 'absent' 'present',
+ 53 'Spiculum gastrale, basal sclerites' / 'absent or very weakly sclerotized' 'distinctly present',
+ 54 'Spiculum gastrale, basal margin with narrow process apically (Dicranocara-Byrrhidium ground plan)' / 'absent' 'present',
+ 55 'Spiculum gastrale, apical margin widely rounded; basal margin with triangular process (Coptodactyla ? Demarziella ground plan)' / 'absent' 'present',
+ 56 'Spiculum gastrale, medial portion narrow, straight; basal process long (Catharsius ground plan)' / 'absent' 'present',
+ 57 'FLP sclerite(s), presence' / 'absent' 'present',
+ 58 'FLP sclerite, small c-shaped, superior apical portion indistinctly sclerotized (Dichotomius groundplan)' / 'absent' 'present',
+ 59 'FLP sclerite, located in front of SA and A sclerites and composed of three distinct lobes' / 'absent' 'present',
+ 60 'FLP sclerite, big, long, comprising 2-3 distinct lobes located in the same plane' / 'absent' 'present',
+ 61 'BSc sclerite, semicircularly shaped, presence' / 'absent' 'present',
+ 62 'LC large, ring-shaped in horizontal plane (Dichotomius ground plan)' / 'absent' 'present',
+ 63 'LC well developed and composed of superior and inferior lobes' / 'absent' 'present',
+ 64 'IAS2 sclerite, presence (Microcopris, Pseudopedaria)' / 'absent' 'present',
+ 65 'Elytron with 7 distinctly visible striae' / 'absent' 'present',
+ 66 'Elytron with 8 distinctly visible striae' / 'absent' 'present',
+ 67 'Elytron with 9 distinctly visible striae' / 'absent' 'present',
+ 68 'Elytron with 10 distinctly visible striae' / 'absent' 'present',
+ 69 'Elytron with 7 stria and/or traces of striation' / 'absent' 'present',
+ 70 'Elytron with 8 stria and/or traces of striation 8' / 'absent' 'present',
+ 71 'Elytron with 9 stria and/or traces of striation' / 'absent' 'present',
+ 72 'Elytron with 10 stria and/or traces of striation' / 'absent' 'present',
+ 73 'Elytron, 1st elytral carina' / 'absent' 'present',
+ 74 'Elytron, internal margin of 1st elytral carina adjoins 7th stria' / 'absent' 'present',
+ 75 'Elytron, internal margin of 1st elytral carina adjoins 8th stria' / 'absent' 'present',
+ 76 'Elytron, 2nd elytral carina located on pseudoepipleuron' / 'absent' 'present',
+ 77 'Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 8th stria' / 'absent' 'present',
+ 78 'Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 9th stria' / 'absent' 'present',
+ 79 'Elytron, internal margin of 2nd elytral carina on pseudoepipleuron adjoins 10th stria' / 'absent' 'present',
+ 80 'Elytron, 2nd elytral not located on non-pseudoepipleuron; its internal margin adjoins 8th stria ()' / 'absent' 'present',
+ 81 'Elytron, 1st elytral carina, number of ridges' / 'one' 'two',
+ 82 'Elytron, 8th stria largely reduced (Anomiopus - Scatonomus)' / 'absent' 'present',
+ 83 'Elytron, 9th stria closely approaches 10th stria preapically, and diverges from 10th stria basally' / 'absent' 'present',
+ 84 'Elytron, lateral margin subrectangularly protruded preapically' / 'absent' 'present',
+ 85 'Elytron notched laterally by protrusion of metepisternum (Frankenbergerius ? Delopleurus)' / 'absent' 'present',
+ 86 'Elytron, last stria (9th or 8th) visible only preapically' / 'absent' 'present',
+ 87 'Epipleuron, size' / 'relatively narrow' 'large',
+ 88 'Elytron, 7th and 8th striae largely reduced and visible only preapically' / 'absent' 'present',
+ 89 'Elytron, 8th and 9th striae fused but trace of interstria interval visible' / 'absent' 'present',
+ 90 'Epipleuron, slightly protruded downward submedially' / 'absent' 'present',
+ 91 'Elytron, 8th or 8th+9th stria(ae) distinctly depressed' / 'absent' 'present',
+ 92 'Elytron, 8th stria extends from apex to median portion of elytra, and very closely located to the 9th stria extending all way from apex to base' / 'absent' 'present',
+ 93 'Elytron, out of two last striae (8th and 9th or 9th and 10th), inner one extends from apex to median portion of elytra, and closely located to (merged with) outer one extending from apex to base' / 'absent' 'present',
+ 94 'Elytron, 8th stria developed only in medial portion of elytron' / 'absent' 'present',
+ 95 'Elytron, notched laterally by protrusion of abdominal tergites' / 'absent' 'present',
+ 96 'Wing, RA4 significantly longer than RP1; RP1 arcuate, not parallel to RA4' / 'absent' 'present',
+ 97 'Wing, MPa largely extends toward junction of Cu and MP1+2, and consists of two distinct halves; of them anterior significantly wider than posterior one' / 'absent' 'present',
+ 98 'Wing, AA4 widened along posterior margin' / 'absent' 'present',
+ 99 'Wing, Cu widened along posterior margin' / 'absent' 'present',
+ 100 'Wing, RP1 with posterior sclerite' / 'absent' 'present',
+ 101 'Wing, RP1 posterior sclerite represents small basal appendix of RP1' / 'absent' 'present',
+ 102 'Wing, RP1 with wide posterior sclerite' / 'absent' 'present',
+ 103 'Wing, RA4 significantly thinner than RP1 , arcuate and not parallel to RA4; RA4 fused basally with RP1' / 'absent' 'present',
+ 104 'Wing, RP1 with small anterior sclerite basally' / 'absent' 'present',
+ 105 'Wing, posterior sclerite of RP1 separated from RP1' / 'absent' 'present',
+ 106 'Wing, RP1 and its posterior sclerite fused proximally but bifurcate distally, distinctly diverging from each other' / 'absent' 'present',
+ 107 'Wing, MP4 curved and fused with Cu' / 'absent' 'present',
+ 108 'Wing, RA4 gradually thinner medially where it fuses with RP1' / 'absent' 'present',
+ 109 'Wing, RA3 with posterior sclerite extending toward RA4 or even merging with it' / 'absent' 'present',
+ 110 'Wing, RP1 posterior sclerite approaches RP1 basally, almost fusing with it (Ochicanthon, Epactoides ground plan)' / 'absent' 'present',
+ 111 'Wing, junction of RA3 and RP1 forms round notch (Ochicanthon - Epactoides ground plan)' / 'absent' 'present',
+ 112 'Wing, J vein well developed; AP3+4 reduced' / 'absent' 'present',
+ 113 'Wing, apical area bears sclerite located posteriorly of RP1' / 'absent' 'present',
+ 114 'Wing, posterior sclerite of RA3 extends from median portion of RA3 to its tip' / 'absent' 'present',
+ 115 'Wing, posterior sclerite of RA3 extends from base of RA3 to its median part' / 'absent' 'present',
+ 116 'Wing, MPa vein presence' / 'either absent or very weakly developed' 'distinctly present',
+ 117 'Galea, dorsal part covered with big spurs' / 'absent' 'present',
+ 118 'Galea elongate and covered with long hairs' / 'absent' 'present',
+ 119 'Galea and lacinia very closely located to each other; galea strongly sclerotized, hook-like' / 'absent' 'present',
+ 120 'Galea and lacinia, galea strongly sclerotized, hook-like' / 'absent' 'present',
+ 121 'Galea basal sclerite, small, more or less round' / 'absent' 'present',
+ 122 'Galea, basal sclerite longitudinally elongate' / 'absent' 'present',
+ 123 'Maxilla, stipital sclerite II medially grooved; surface of groove shagreened' / 'absent' 'present',
+ 124 'Galea, dorsal articular sclerite forms longitudinal carina on galea dorsal surface' / 'absent' 'present',
+ 125 'Maxilla, stipital sclerite II, groove on anterior outer margin' / 'absent' 'present',
+ 126 'Maxilla, enlarged, strongly sclerotized, galea and lacinia reduced in size, round' / 'absent' 'present',
+ 127 'Glossal flap ?-shaped, bending inward; its tip covered with big blunt spurs' / 'absent' 'present',
+ 128 'Glossal flap thick; internal margin usually densely haired' / 'absent' 'present',
+ 129 'Glossal flap thick; its tip bears membranous lobe that bent downward' / 'absent' 'present',
+ 130 'Glossal flap short, with membranous lobes bent inward' / 'absent' 'present',
+ 131 'Glossal flap triangularly enlarged frontally, haired' / 'absent' 'present',
+ 132 'Glossal flap shortened and wide' / 'absent' 'present',
+ 133 'Glossa, internal margin, with dense brush of yellow hairs' / 'absent' 'present',
+ 134 'Glossa, internal margin with thick dense wire-like hairs' / 'absent' 'present',
+ 135 'Glossa, internal margin with distinct hairs' / 'absent' 'present',
+ 136 'Glossa considerably enlarged, remarkably bigger than glossal flap' / 'absent' 'present',
+ 137 'Hypopharyngeal suspensorium, lateral labial sclerite' / 'absent' 'present',
+ 138 'Epipharynx, anterior third entirely sclerotized; its anterior margin tuberculated' / 'absent' 'present',
+ 139 'Epipharynx with triangular deep notch anteriorly' / 'absent' 'present',
+ 140 'Epipharynx anteriorly with large notch bearing large, strongly sclerotized tooth medially' / 'absent' 'present',
+ 141 'Epipharynx, anterior margin slightly processed frontally and blunt medially' / 'absent' 'present',
+ 142 'Epipharynx, anterior margin v-shaped' / 'absent' 'present',
+ 143 'Epipharynx, anterior margin blunt, with small medial notch; anterior angles slightly rounded' / 'absent' 'present',
+ 144 'Mandibles, incisor lobe' / 'mandibles with largely extended membranous incisor lobes' 'membranous incisor lobes of mandibles distinctly reduced',
+ 145 'Right mandible, molar lobe enlarged, with big denticles' / 'absent' 'present',
+ 146 'Right mandible, molar lobe enlarged, round' / 'absent' 'present',
+ 147 'Gula, ventral surface with longitudinal groove' / 'absent' 'present',
+ 148 'Gula, emarginated anteriorly; emargination shagreened and/or haired' / 'absent' 'present',
+ 149 'Gula, internal structure' / 'gular ridges invaginated only posteriorly, forming longitudinal lamella (dorsal process of tentorium)' 'gular ridges invaginated almost along entire area of gula forming a sclerotized roof over gula with dorsal process of tentorium posteriorly',
+ 150 'Eye, degree of development' / 'well-developed' 'significantly reduced',
+ 151 'Clypeus, ventral anterior area with ridges forming rectangular pattern that medially divided into two parts' / 'absent' 'present',
+ 152 'Clypeus, anterior margin with sharp ventral process' / 'absent' 'present',
+ 153 'Clypeus, dorsal surface with two big fascicle of dense hairs laterally' / 'absent' 'present',
+ 154 'Clypeus, apical emargination with medial pit' / 'absent' 'present',
+ 155 'Head, posterior portion setting off anterior edges of eyes, shielded by pronotum (shielded area recognized by sculpture distinctly different from that of the rest of head); eyes not exposed dorsally' / 'absent' 'present',
+ 156 'Antennal club, cavity on anterior surface of 1st and 2nd segments' / 'absent' 'present',
+ 157 'Hypomera, anterior ridge stretches toward lateral margin of hypomera' / 'absent' 'present',
+ 158 'Hypomera, anterior ridge stretches to anterior angles of pronotum' / 'absent' 'present',
+ 159 'Hypomera, anterior portion depressed' / 'absent' 'present',
+ 160 'Hypomera, anterior ridge interrupted medially; lateral premarginal area of hypomera with short ridge' / 'absent' 'present',
+ 161 'Hypomera, posterior longitudinal ridge' / 'absent' 'present',
+ 162 'Pronotum, internal surface of basal margin with medial carina' / 'absent' 'present',
+ 163 'Pronotum, basal margin with two depressions medially (or at least with their traces)' / 'absent' 'present',
+ 164 'Prothorax, basisternal furca' / 'absent' 'present',
+ 165 'Prosternum, sternellum remarkably enlarged' / 'absent' 'present',
+ 166 'Prosternum, coxal depressions widened, closely approaching lateral margin of pronotum' / 'absent' 'present',
+ 167 'Proleg with trochantofemoral pit' / 'absent' 'present',
+ 168 'Protibia, internal apical angle processed and bears lamella-like setae' / 'absent' 'present',
+ 169 'Protibia, apical spur' / 'absent/invisible' 'present/visible',
+ 170 'Protarsus in male' / 'absent' 'present',
+ 171 'Protarsus in female' / 'absent' 'present',
+ 172 'Protarsus, last tarsomere triangularly processed apically' / 'absent' 'present',
+ 173 'Protarsus, claws' / 'absent' 'present',
+ 174 'Protarsus, claws big, bifurcate preapically' / 'absent' 'present',
+ 175 'Pro-, meso-, and metatarsus and apex of meso- and metatibia distinctly haired and/or setose' / 'absent' 'present',
+ 176 'Pro-, meso-, and metatarsus and apex of meso- and metatibia, ventral surface, with short dense hairs' / 'absent' 'present',
+ 177 'Meso- and metatarsus, claws' / 'absent' 'present',
+ 178 'Meso- and metatarsus with one fixed claw' / 'absent' 'present',
+ 179 'Metatarsus and mesotarsus with thick tarsomere and big ?laws' / 'absent' 'present',
+ 180 'Meso- and metatarsus, last tarsomere triangularly projected apically' / 'absent' 'present',
+ 181 'Metatibia, number of apical spurs' / 'no visible spurs' 'one' 'two',
+ 182 'Mesotibia, number of apical spurs' / 'no visible spurs' 'one' 'two',
+ 183 'Metepisternum, apex of lateral surface modified, convex and/or depressed (sometimes with unclear keel)' / 'absent' 'present',
+ 184 'Metepisternum widened (lateral view) cut into elytron by notching it' / 'absent' 'present',
+ 185 'Metepisternum shape (lateral view) more or less rectangular with apical part rounded' / 'absent' 'present',
+ 186 'Metepisternum, lateral surface, apical suture' / 'absent' 'present',
+ 187 'Mesofurcal arm with' / 'only one lateral process' 'with two processes - lateral, and rear directed backward',
+ 188 'Mesofurcal arm, rear process gross, reaches metendosternite' / 'absent' 'present',
+ 189 'Meso-metasternal pits' / 'absent' 'present',
+ 190 'Metasternum, frontal part raised and projected forward' / 'absent' 'present',
+ 191 'Mesoscutellum, visible from above in undissected specimen' / 'absent' 'present',
+ 192 'Metascutellum, small, truncate, with bunch of hairs apically' / 'absent' 'present',
+ 193 'Abdomen general structure' / 'abdomen soft; sternites separated from each other by membrane; 1st sternite well developed laterally' 'abdomen strongly sclerotized; sternites tightly attached to each other lacking membranous interconnection; 1st sternite small',
+ 194 'Abdomen, 7th sternite largely expanded and crowding out remain sternites along midline; remain sternites visible only laterally' / 'absent' 'present',
+ 195 'Abdomen, 6th and 5th sternites almost or entirely fused; border between them almost or entirely invisible' / 'absent' 'present',
+ 196 'Abdomen, 7th sternite distinctly squeezed along midline in both male and female' / 'absent' 'present',
+ 197 'Abdomen, 7th sternite distinctly squeezed along midline only in male while more or less normally developed in female' / 'absent' 'present',
+ 198 'Abdomen, ventral surface of 2nd-4th abdominal sternites runs over its dorsal surface' / 'absent' 'present',
+ 199 'Abdomen, ventral surface of 2nd-4th abdominal sternites runs over its dorsal surface; ventral surface lacks suture between 2nd and 3rd sternites' / 'absent' 'present',
+ 200 'Abdomen, lateral pheromone glands' / 'absent' 'present',
+ 201 'Abdomen, 7th sternite grooved basally' / 'absent' 'present',
+ 202 'Abdomen, sternites 3-6 fused along midline' / 'absent' 'present',
+ 203 'Pygidium distinctly swollen' / 'absent' 'present',
+ 204 'Pygidium with grooved line(s) and/or ring' / 'absent' 'present',
+ 205 'Pygidium, medial pit' / 'absent' 'present'
+;
+MATRIX
+'Aphodius_erraticus' 1100000000000000000000100000000000000000000000000000100000000000000100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001001110000010002200000000000000000000000
+'Podotenus_fulviventris' 1100000000000000000000100000000000000000000000000000100000000000000100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000010002200000000000000000000000
+'Aulonocnemis_crassecostata' 1100000000000000000000100000000000000000000000000000100000000000000100010000000000000000000000000000000000000000000000001000000000000000000000000000000000000110000000001110000010001200000010001000000000000
+'Manjarivolo_sp' 11000000000000000000001000000000000000000000000000001000000000000010001010100000000000000000000---------------------00000000000000000000000000000000010000000110000000001110000010001200000010001000000000000
+'Coptorhina_auspicata' 0010000000000000000001000010000000000000000110000000000000001000000100010000000000001000000000011100000000000000000100000000000000000000000000000010000000001010010000001110000010001201010000001000000000000
+'Delopleurus_sp' 0011000000000000000001000010000000000000000110000000000000001000000100010000000000001000000000011100000000000000000110000000000000000000000000000010000000001010010000001110000010001201010000001000000000000
+'Frankenbergerius_armatus' 0010000000000000000001000010000000000000000101000000000000001000000100010000000000001000000000011010000000000000000100000000000000000000000000000010000000001010010100001110000010001201000000001000000000010
+'Sarophorus_costatus' 0010000000000000000000100000000000000000000000000000000000000000000100010000000000001000000000011010000000000000000100000000000000000000000000000010000000001010000100001110000010001201000000001000000000000
+'Odontoloma_sp' 00100000100000000000011000000000000100000000000000000000000010000010001011000000000000000000000---------------------00000000000000000000000000000000100000001010000100101110000010001200000000001000000010010
+'Nebulasilvius_insularis' 00100000100000000000010110000000000000000000000000000000000010000010100011000000000000010000000---------------------00000000000000000000000000000000110000001010000100101110000010000000000000001000000000001
+'Endroedyolus_paradoxus' 00100000100000000000010110000000000000000000000000000000000010000010100011000000000000010000000---------------------00000000000000000000000000000000110000001010000100101110000010001200000010001000000000001
+'Dicranocara_deschodti' 10100001000000000000010101000000000000000000000000000100000010000010001000000000000000100000000---------------------00100000101000000000010000010000100000001010000100001110000010001200000000001000000000000
+'Byrrhidium_namaquensis' 10100001000000000000010101000000000000000000000000000100000010000010001000000000000000100000000---------------------00100000101000000000010000010000100000001010000100001110000010001200000000001000000000000
+'Paraphytus_sp' 00100000000000000000010100000000000000000000000000000000000000000001000100000000000000000100000---------------------00000000000000000000000010000000000000001010000100001110000010000200000000001000000001011
+'Epirinus_sp' 0011010000000000000011100000000000010000000000110100000010000000001001001010000000000100000000000001010000000000000100000100000000000000000000000000100000000100010100001110000010001200000000001000000000000
+'Neosisyphus_sp' 1010000000000000000011100000010000010000000000110100000010000000010001000000000000000100000000000001010000000000000100000100000000000000000000000000100000000100010100001110000010001200000000001000000000000
+'Macroderes_mutilans' 10100010000000000000111000010000000100000000001100000000100000000001000110100000000000000000000---------------------00000100000000000000000000000000100000001000000000001110000010001200000000001000000000000
+'Xinidium_dentilabris' 1010001000000000000011100001000000010000000000110000000010000000000100010000000000000000000000000000000000000000000100000100000000000000000000000000100000001000000000001110000010001200000000001000000000000
+'Pedaria_sp' 1010010000000000000011100000000000010100000000110000000010000000000100010000000000000000000000000000000000000000000100000100000000000000000000000000100000001010?00100101110000010001200000000001100000000010
+'Gyronotus_carinatus' 10100100000000000000111000000000000110000000001100000000100000000010001011000000000000000000000---------------------00000100000000000000000000000000100000000000000100001000000010001200000000001000000000000
+'Anachalcos_convexus' 1010010000000000000011100000000000011000000000110000000010000000001000101100000000000000000000000000000000000000100100000100000000000001000000000001100000001000000100001000000010001200000000001000000000000
+'Hammondantus_psammophilus' 1010010001000000000011100000000000010000000000110000000010000000001000100000000000000000000001000000000000000000000100000100000000000000000000000000100000000000000100001110100010001200000000001000000000000
+'Pycnopanelus_krikkeni' 1010010001000000000011100000000000010000000000110000000010000000001000100000000000000000000001000000000000000000000100000100000000000000000000000000100000001010000100001110000010001200000000001000000000000
+'Janssensantus_pauliani' 1010010000000000000011100000000000010000000000110000000010000000001000101011010000000000000000000000000000000000000100000100000000000000000000000000100000001010100100001110000010001200001000001000000000000
+'Aphengoecus_multiserratus' 10100100000000000000111000000000000100000000001100000000100000000010010011010100000000000000000---------------------00000100000000000000000000000000100000001010000100011110000010001200000000001000000000000
+'Bohepilissus_sp' 10100100000000000000111000000000000000000000001100000000000000000100010011000000100000000000000---------------------0000??00000000000000000000000000100000001010000100011110000010001200000000001000000000000
+'Circellium_bacchus' 10100100000000000000111000000000000100000100001100000000000000000010001011000000000000000000000---------------------00000100000000000000000000000000100000000000000100001000000010001200000000001000000000000
+'Dwesasilvasedis_medinae' 10100100000000000000111000000000000100000000001100000000100000000001000110100000000000000000000---------------------00000100000000000000000000000000100000001000000000000110000010001200000000001000000000000
+'Coptodactyla_nitida' 1010000000000000000011100000000000010100000000110000001010000000000100010000000000000000000000000000000000000000000100000100000000000000000001000000100000001010100000101000000010001200000000101000000000010
+'Amphistomus_calcaratus' 1010000000000000000011100000000000010000100000110000000000000000000100011100000000000000000000000000000000000000000100000100000000000000000001000001100000001010000100001110000010001200000000001000000000000
+'Aulacopris_maximus' 1010010000100000000011100000000000010000000000110000000000000000001000101100000000000000000000000000000000000000000100001000000000000000000000000001100000001000000100001110000010001200000000001000000000000
+'Canthonosoma__macleayi' 10100100001000000000111000000000000100000000001100000000000000000010001011000000000000000000000---------------------00001000000000000000000000000001100000001000000100001000000010001200000000001000000000000
+'Boletoscapter_cornutus' 1010000000000000000011100000000000010000000000110000000000000000000100011100000000000000000000000000000000000000000100000100000000000000000000000000100000001010000000011110000010001200000000001000000000000
+'Gen._nov._sp._nov.' 10100100000000000000111000000000000100001000001100000010100000000001000111000000000000000000000---------------------00000000000000000000000000000000100000001010000100101110001110001200000000001000000000000
+'Cephalodesmius_armiger' 10100000000000000000111000000000000100000000001100000000000000000010001011000000000000000000000---------------------00001000000000000000000000000000100000001000000100001110000010001200000000001000000000000
+'Coproecus_hemisphaericus' 10100100000000000000111000000100000100000000001100000000100000000010001011000000000000000000000---------------------00000100000000000000000000000000100000001010000100001110000010001200000000001000000000010
+'Demarziella_interrupta' 1010010000000000000011100000000000010000000000110000001000000000000100010000000000000000000000000000000000000000000100000000000000000000000000000000100000001010100100111110000010001200000000001000000000010
+'Diorygopyx_tibialis' 10100100000000000000111000000000000100000000001100000000100000000001001010110010000000000000000---------------------00001000000000000000000000000000100000001010000100111110001010001200000000001000000000010
+'Mentophilus_hollandiae' 10100100000000000000111000000100000100000000001100000000100000000010001011000000000000000000000---------------------00001000000000000000000000000000100000001000000100001110000010001200000000001000000000010
+'Onthobium__gutierrez' 10100100000000000000111000000100000100000000001100000000100000000001000111000000000000000000000---------------------00000100000000000000000000000000100000001010100100011110011110001200000000001000000000010
+'Pseudonthobium_sinuatotibiale' 10100100000000000000111000000100000100000000001100000000100000000001000111000000000000000000000---------------------00000100000000000000000000000000100000001010100100011110011110001200000000001000000000010
+'Tesserodon_erratum' 1010010000000000000011100000000000010000000000110000000010000000000100011100000000000000000000000000000000000000000100000100000000000000000000000000100000001010000100101110000010001200000000001000000000010
+'Saphobius_sp' 10100000000000000000111000000000000100000000001100000010100000000001000111000000000000000000000---------------------00000100000000000000000000000000100000001010000100111110001110001200000000001000000000000
+'Bdelyrus_seminudus' 1010000000000000000011100000000000010000000000110000001010000000010000101101100010000000000000000000000000000000000100000100000000000000000000000000100000001010000100011110001110011200000000001000000000000
+'Tesserodoniella__elguetai' 10100100000000000000111000000000000100000000001100000000100000000010001000000000000000000000000---------------------00000100000000000000000000000000100000001010100100001110001010001200000000001000000000000
+'Canthochilum_tureyra' 10100100000000000100?11000000010000?0000000000???0000000?0000000010001001100000000000000000000000000000000000000000100000000000000000000000000000000100000001010000100001110001010001200000000001000000000000
+'Canthonella_silphoides' 10100000000000000000??1000000000000?0000000000???0000000?0000000100010001100000010000000000000000000000000000000000100000000000000000000000000000000100000001010100100001110001010001200000000001000000000000
+'Cryptocanthon_paradoxus' 10100000000000000000111000000000000100000000001100010000100000000100001011000000000000000000000---------------------00000100000000000000000000000000100000101010000100011110001010001200000000001000000000000
+'Paracanthon_sp_sp_n_' 1010010000000000000011100000000000010000000000110001000010000000010001000000000000000000000000000000000000000000000100000000000000000000000000000000100000001010100100001110001010001200000000001000000000000
+'Streblopus_opatroides' 1010010000000000000011100000000000010000000000110000000000000000001000101100000000000000000000000000000000000000000100000100000000000000100000000000100000000000000000000000000010001200000000001000000000000
+'Zonocopris_gibbicollis' 1010000000000000000011100000000000010000000000110000001000000000010001001100000000000000001000000000000000000000000100000000000000000000000000000000100001001010000100001111000010011200000010001000000000010
+'Genieridium_margareteae' 1010000000000100000111100000100000000000000000000000000010001000010000100000000000000000111000000000000000000000010100001000000000000000000000000000100000011010100100101110000010001210000000001100000000010
+'Onoreidium_howdeni' 1010000000000100000101100000100000000000000000000000000000001000010001000000000000000000001000000000000000000000000100001000000000000000000000000000100000011010100100101110000010001210000000001110000000010
+'Trichillum_pauliani' 1010000000000100000101100000100000000000000000000000000010001000010001000000000000000000011000000000000000000000010100000000000000000000000000000000100000011010100100101110000010001210000000001110000000010
+'Scatimus_strandi' 1010000000000000000011100000000000010000000000110000000000000000010000100000000000000000101000000000000000000000000100000100000000000000000000000000100000011010000100101110000010001210000000001000000000010
+'Aphengium_cupreum' 1010000000000000000011100000000000010000000000101000000010000000010001001100000000000000011000000000000000000000000100001000000000000100000000000000101000001010000100001110000010001210001000001100000000010
+'Ateuchus_squalidus' 1010000000000010000011100000000000010000000000101000000010000000010000100000000000000000011000000000000000000000000100001000000000000100000000000000101000001010000100001110000010001200001000001000000000010
+'Ateuchus_histeroides' 1010000000000010000011100000000000010000000000101000000010000000010001000000000000000000011000000000000000000000000100001000000000000100000000000000101000001010000100001110000010001200001000001000000000010
+'Agamopus_lampros' 1010000000000000000011100000000000000000000000101010000000000000010001000000000000000000001000000000000000000000000100001000000000000000000000000000100000001010100100101110000010001200001100001000000000010
+'Agamopus_viridis' 1010000000000000000011100000000000110000000000101010000010000000010001000000000000000000001000000000000000000000000100001000000000000000000000000000100000001010100100101110000010001200001100001000000000010
+'Canthidium_bokermanni' 1010000000000000000011100000000000010000000000101000000010000000001000100000000000000000000110000001000000000000000100000100000000000000000000000000100000000000000000001110000010001200000000001000100000000
+'Chalcocopris_hesperus' 1010000000001000000011100000000000010000000000101000000011000100010000100000000000000000000000000000000010000000000100001011000100000000101000000000100100000000000000001110000010001200000000001000000000000
+'Dichotomius_sp' 1010000000001000000011100000000000010000000000101000000011000100010000100000000000000000000000000001000010000000000100001011000100000000101000000000100100000000000000001110000010001200000000001000000000000
+'Dichotomius_sericeus' 1010000000001000000011100000000000010000000000101000000011000100010000100000000000000000000000000001000010000000000100001011000100000000101000000000100100000000000000001110000010001200000000001000000000000
+'Homocopris_torulosus' 1010000000000000000011100000000000010000000000101000000010000000001000100000000000000000000110000000000000000000000100000100000100000000000000000000100000001000000000001110000010001200000000001000100000000
+'Ontherus_appendiculatus' 1010010000000000000011100000000000010000000000110000000010000000001000100000000000000000000110000000000000000001000100001000000100001000000000000000100000011000100000001110000010001200000000001000100010000
+'Uroxys_latesulcatus' 1010000000000000000011100000000000110000000000110000000010000000001000100000000000000000000110000000000000000000000100000100000000000000000000000000100000001000000000101110000010001200001000001000000010010
+'Uroxys_epipleuralis' 10100000000000000000111000000000000100000000001100000000100000000100010011000000000000000110000---------------------00000100000000000000000000000000100000001010000100101110000010001200001000001000000010010
+'Uroxys_pauliani' 1010000000000000000011100000000000010000000000110000000010000000010001000000000000000000010000000000000000000000000100000100000000000000000000000000100000001010000100101110000010001200001000001000000010010
+'Bdelyropsis_bowditchi' 1010000000000000000011100000000000010000000000110000001010000000010001001100000000000000001000000000000000000000000100000100000000000000000000000000100000001000000100101110000010001200001000001000000010010
+'Canthon_virens' 1010000000000000000011100000000000010000000000110000000010000000000100011010000000100000000000000001101100000000000100000100000000000010000000000000100000001001000100001110000010101200000000001000000000000
+'Malagoniella_yucateca' 1010000000000000000011100000000000010000000000110000000010000000000100011010000000100000000000000001101100000000000100000100000010000010000000000000100000001000000100001110000010101200000000101000000000000
+'Megathoposoma_candezei' 1010000000000000000011100000000000010000000000110000000010000000000100011010000000110000000000000001101000000000000100000100000010000010000000000000100000000000000100001110000010101200000000101000000000000
+'Scybalophagus_rugosus' 1010000000000000000011100000000000010000000000110000000010000000000100011010000000100000000000000001101100000000000100000100000010000010000000000001100000000000000100001110000010001200000001001000000000000
+'Deltochilum_sp__' 1010000000000000000011100000000000010000000000110000000010000000000100011010000000110000000000000001101100000000000100000100000010000010000000000001100000000000000100001110000010101200000000001000000000000
+'Scybalocanthon_nigriceps' 1010010000000000000011100000000000010000000000110000000010000000001000101010000000000000000000000001101100000000000100000100000000000000000000000000100000000000000100001110000010101200000000001000000000000
+'Hansreia_sp' 1010000000000000000011100000000000010000000000110000000010000000001000010000000000000000000000000001101100000000000100000100000010000010000000000001100000001000000100001110000010101200000000001000000000000
+'Silvicanthon_bridarollii' 1010000000000000000011100000000000010000000000110000000010000000001000100000000000000000000000000001101100000000000100000100000010000010000000000000100000001000000100001110000010101200000000001000000000000
+'Tetraechma_sanguineomaculata' 1010000000000000000011100000000000010000000000110000000010000000001000101010000000000000000000000001101100000000000100000000000010000010000000000000100000000000000100001110000010001200000000001000000000000
+'Anomiopus_edmondsi' 1010000000000000000011100000000000010000000000110000000010000000010000010000000001000000000000000001101100000000000100000100000000000000000000000000100000001001000100001110000010001200000000001000000000000
+'Scatonomus_fasciculatus' 1010000000000000000011100000000000010000000000110000000010000000001000010000000001000000000000000001101100000000000101000100000000000000000000000000100010001000000100001110000010001200000000001000000000000
+'Sinapisoma_sp' 1010000000000000000011100000000000010000000000101000000000000000010001000000000000000000000000000000000000000000000100000000000000000000000000000000101000001010000000001110000010001200000000001000000000000
+'Heliocopris_sp' 10100000000000000000111000000000000100000000001??000000010000000000100011100000000000000000000000000000000000000100100001000000100000000100000000000100000000000000000001110000010001200000000001000000000000
+'Catharsius_sp' 1010010000010000000011100000000000010000000000110000000110000000001000101010000000000000000000000000000000000001100100000100000000001000100000000000100000000000000000001110000010001200000000001000000000000
+'Metacatharsius_sp' 1010000000010000000011100000000000010000000000110000000010000000000100101010000000000000000000000000000000000001000100000100000000001000100000000000100000001000000000001110000010001200000000001000000000000
+'Copris_sp' 1010000000000000000011100000000000010000000000101000000010000000000100100000000000000000000010000000000000000000100100001000000000000000000000100000100000001000100000001110000010001200000000001000000000000
+'Pseudopedaria_grossa' 1010000000000000000011100000000000010011000000101000000010000001000100100000000000000000000000000000000000000000100100000100000000000000000000000000100000001000100000001110000010001200000000001000000000000
+'Microcopris_sp' 1010000000000000000011100000000000010011000000101000000010000001000100100000000000000000000000000000000000000000100100001000000000000000000000100000100000001000000000001110000010001200000000001000000000000
+'Gromphas_aeruginosa' 1010000000000000000011100000000001010000000000101000000010000000001000100000000000000000000000000001000010000000000100000100000100000000100000000000100000000000001000001010000000001200000001001000100000000
+'Coprophanaeus_telamon' 1010000000000000000011100000000011010000000000101000000010000000001000100000000000000000000000000001000010000000000100000100000100000000100000000000100000000000001000001000000000001200000001011001000000000
+'Oruscatus_davus' 1010000000000000000011100000000001010000000000101000000010000000000100010000000000000000000000000001000000000000000100000100000100000000100000000000100000000000001000001000000000001200000001011001000000000
+'Phanaeus_splendidulus' 1010000000000000000011100000000011010000000000101000000010000000001000100000000000000000000000000001000000000000000100001000000100000000100000000000100100000000001000001000000000001200000001011001000000000
+'Ennearabdus_lobocephalus' 1010100000000000000011100000000001010000000000101000000010000000000100010000000000000000000000000000000000000000000100001000000100000000100000000000100100000000001000001000000010001200000001001000000000000
+'Eucranium_arachnoides' 10101000000000000000111000000000010100000000001010000000100000000010001000000000000000000000000---------------------00001000010000010000100100001000100100000000000000001000000000001200000000001000000000000
+'Glyphoderus_monticola' 10101000000000000000111000000000010100000000001010000000100000000010001011000000000000000000000---------------------00001000010000010000100100001000000100000000000000001000000000001200000000001000000000000
+'Eurysternus_hamaticollis' 1010000000000000000011100000000001010000000000101000000010000000010001000000000000000000000000000001000100000000000100000100000000100000100000000000100000000100000110000110000010001200000000101000000000000
+'Pachysoma_aesculapius' 10100000000000000000111000000000000100000100001100000000000000000010001011000000100000000000000---------------------00010000000001000000000100000100100100000000000000001000000010001200000000001000000100000
+'Scarabaeus_aegyptiorum' 1010010000000000000011100000000000010000010000110000000000000000001000101100000100000000000000000001000001000000000100000000000000000000000000000000100000000000000000001000000011001100000001001000000000000
+'Paragymnopleurus_sp' 10100000000000000000111000000001000100000000001100000000?0000000001000100000000000000000000000000001000001110000000100000000000000000000000000000001100000000100000100001110000010001200100001001000010000000
+'Gymnopleurus_leei' 10100000000000000000111000000001000100000000001100000000?0000000001000100000000000000000000000100001000101110000000100000000000000000000000000000001100000000100000100001110000010001200100001001000011000000
+'Epactoides_sp1' 1010000000000000000011100000000000010000001000110000000000000000001000101100000010000000000000000001000000000110000100000100000000000000000000000000100000001010000101011110000010001200000000001000000000100
+'Epactoides_sp2' 101000000000000000001110000000000001000000100011000000000000000000100010110000001000000000000000000100000000011000010000010000000000000000000000000010000000??00000101011110000010001200000000001000000000100
+'Ochicanthon_sp' 1010000000000000000011100000000000010000000000101000000000000000001000101100000010000000000000000001000000000110000100000100000000000000000000000000100000001010000100011110000010001200000000001000000000100
+'Apotolamprus__quadrimaculatus' 1010000000000000001011100000000000010000010000110000000010000000010000101100000000000000000000000000000000000000000100000100000000000000000000000000100000001010100100001110001110001200000000001000000000100
+'Arachnodes_sp_' 1010010000000000001011100000000000010000010000110000000000000000010000100000000000000000000000000000000000000000000100000100000000000000000000000000100000001010000100001110001110001200000000001000000000000
+'Tanzanolus_sp' 1010000000000000000011100000000000000000000000000000000000000000001000101100000010000000000000000000000000000000001100000100000000000000000000000000100000001010100100001110000010001200000000001000000000100
+'Onthophagus_avocetta' 1010000000000001000011100000000000010000000000101000000010100010010001000000000000000000000000000001010000001000000100000100000000000000000000000000100000011000000000001110000010001200000000001000100000000
+'Helictopleurus_quadripunctatus' 1010000000000001000011100000000000010000000000110000000010100010010001000000000000000000000000000001010000001000000100000100000000000000000000000000100000011000000000001110000010001200000000101000100000000
+'Bubas_bison' 1010010000000000100011100000000001010000000000110000000010010000000100011010000000000000000000000001000000001000000100000100000000000000000000000000100000000000001000000000000010001200000000101000100000000
+'Onitis_sp' 1010000000000000100011100000000001010000000000110000000010010000000100011010000000000000000000000001000000001000000100000100000000000000000000000000100000000000001000000000000010001200000000101000100000000
+;
+END;
