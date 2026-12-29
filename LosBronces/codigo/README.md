@@ -1,4 +1,4 @@
-**Versión 2026.12.26.2 · 26 de diciembre de 2026 a las 22:45 de Chile.**
+**Versión 2026.12.28.1 · 28 de diciembre de 2026 a las 11:30 de Chile.**
 
 Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 26-12 a las 10:44 y simulación hasta el 26-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
@@ -60,6 +60,7 @@ Con conda, los mismos comandos sin `uv run`.
 ```bash
 uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
+uv run python scripts/revisar_sma.py   # lo mismo y además: ¿hay documentos o muestras nuevas? ¿sigue la descarga informada?
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
 uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
@@ -70,6 +71,35 @@ uv run --group dev pytest                                     # tests
 ```
 
 `build.py` es determinista: con las mismas entradas produce los mismos bytes. La página muestra el commit, las versiones de las librerías y el hash de cada entrada.
+
+## Actualización con datos nuevos
+
+Las muestras se publican cada mañana. La meta es ponerlas en la página el mismo día. La cadena completa (P1 a P8,
+`docs/agents/calibration-pipeline.md`) incluye la calibración con nautilus, que tarda cerca de 30 horas, así que
+solo se corre cuando los datos lo piden:
+
+1. **Si no cambia la verosimilitud de la calibración**, no se recalibra. Lo dice `python scripts/comprobar_p2.py`,
+   que la recalcula para 64 puntos de la calibración publicada con los datos y el código actuales. Es el caso de una
+   ventana más larga, caudales posteriores a la última muestra, lecturas de la SISS que solo sirven de prueba o datos
+   que van solo a contrastes o al panel. Se
+   rehacen las bandas (`calibrar.py --rehacer-bandas`, ~17 min), el mar y la página. Un modelo causal no cambia lo
+   que calculó antes de su última observación: el 28-12 se comprobó que 64 miembros de E6 dan exactamente la misma
+   verosimilitud con la ventana al 26 y al 28 de diciembre.
+2. **Si llegan muestras que entran a la calibración**, se comparan con el modelo vigente, punto por punto.
+   - Si no hay un desajuste sistemático, la forma de la descarga sigue valiendo y basta la actualización incremental
+     (paso 3).
+   - Si lo hay, por ejemplo un pulso que la exponencial del residual no sigue, se propone extender los factores
+     diarios del residual a esos días (hoy existen del 5 al 17-12). Quien mantiene el modelo decide, porque cambia el
+     modelo, y después se corre nautilus completo.
+3. **Actualización incremental (planeada, #110).** Las muestras de la calibración anterior se repesan con la
+   verosimilitud nueva. Si el tamaño efectivo cae demasiado, se remuestrean y se mueven con Monte Carlo secuencial
+   (SMC). Mientras no exista, el paso 2 sin desajuste también termina en nautilus completo.
+4. **El mar siempre llega al último día de muestras**: se vuelve a correr cada vez que cambian la calibración o las
+   bandas.
+
+También están planeados:
+- un simulador vectorizado en GPU, que es el mismo trabajo que necesita el modelo diferenciable para estimar juntas
+  la hidráulica y la descarga (#110).
 
 ## Datos
 
@@ -137,6 +167,12 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 
 ## Pendiente
 
+- [x] Saltar la calibración cuando no cambia su verosimilitud (`scripts/comprobar_p2.py`)
+- [ ] Actualización incremental de la calibración (#110)
+- [x] Puntos de control de nautilus (`RIOSIM_CONTROL`, `RIOSIM_LIMITE_H`, `RIOSIM_SOLO_POSTERIOR`; #100)
+- [x] Simular solo hasta la última observación en la calibración (#100)
+- [x] Paso de tiempo propio de cada miembro: la calibración corre unas 2 veces más rápido (#27)
+- [ ] Modelo diferenciable para estimar juntas la hidráulica y la descarga (NUTS / SMC-HMC, #110)
 - [ ] Caudal variable en el tiempo (el San Francisco bajó a la mitad desde el 11-12)
 - [ ] Caudal medido del Maipo
 - [x] Referencias de vida acuática: CCME (Mn, Cu, pH) y US EPA (Fe, pH), con la dureza del Mapocho

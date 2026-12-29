@@ -268,21 +268,31 @@ class Red:
 
     def paso_maximo(self, cfl=0.8):
         """Paso de tiempo más largo que cumple la condición de estabilidad en todo el lote."""
-        return min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for hr in self.reg_h for h in hr.values())
+        return float(np.min(self.paso_maximo_miembro(cfl)))
+
+    def paso_maximo_miembro(self, cfl=0.8):
+        """Por miembro (B,): el paso más largo que cumple la condición de estabilidad en todos sus tramos y regímenes."""
+        return np.min([np.min([cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2) for h in hr.values()], axis=0)
+                       for hr in self.reg_h], axis=0) * np.ones(self.B)
 
     def simular(self):
         m = self.m
         cfl = m.get("cfl", 0.8)
         T = m["horas"] * 3600.0
         dt_out = m.get("salida_min", 10) * 60.0
-        # El paso lo fija el miembro más restrictivo del lote. Si se pasa n_sub, se usa ese: así el
-        # resultado de cada miembro no depende de con quiénes comparta lote y la corrida se puede
-        # repartir entre procesos sin cambiar nada (scripts/calibrar.py).
-        n_sub = m.get("n_sub") or max(1, int(np.ceil(dt_out / self.paso_maximo(cfl))))
-        dt = dt_out / n_sub
+        # El paso de tiempo. Por omisión lo fija el miembro más restrictivo del lote, y si se pasa n_sub se usa ese.
+        # Con paso="miembro" (#27), cada miembro usa el suyo: su resultado depende solo de sus parámetros, no de con
+        # quiénes comparta lote, y no da subpasos de más (en la posterior de E6, ×2,2 menos trabajo en el núcleo).
+        if m.get("paso") == "miembro":
+            n_sub_b = np.maximum(1, np.ceil(dt_out / self.paso_maximo_miembro(cfl))).astype(np.int64)
+        else:
+            n_sub_b = np.full(self.B, m.get("n_sub") or max(1, int(np.ceil(dt_out / self.paso_maximo(cfl)))), np.int64)
+        dt_b = dt_out / n_sub_b
+        n_sub = int(n_sub_b.max())
+        dt = float(dt_b[0]) if np.all(n_sub_b == n_sub_b[0]) else dt_b
         n_out = int(round(T / dt_out))
         ns, B = len(ESPECIES), self.B
-        decae = np.stack([np.exp(-self.k_tramo[t["id"]] * dt) for t in self.orden])   # (tramos, B, ns)
+        decae = np.stack([np.exp(-self.k_tramo[t["id"]] * dt_b[:, None]) for t in self.orden])   # (tramos, B, ns)
         hay_decaimiento = bool(any(np.any(k > 0) for k in self.k_tramo.values()))
 
         # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal.
@@ -346,12 +356,21 @@ class Red:
         else:
             celdas = np.arange(off[-1], dtype=np.int64)
         masa0 = self.masa({t["id"]: c0[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)})
+        # especies a transportar (m["especies"], nombres); las demás salen como NaN para que nadie las use por error
+        activas = np.array([ESPECIES.index(e) for e in m["especies"]] if m.get("especies") else range(ns), np.int64)
         salida, c, entra, sale, descarga, perdido = _nucleo(
             c0, fondo_flat, nx, dx, off, hid["Q"], hid["U"], hid["K"], hid["A"], up_ptr, up_idx,
             tiene_ap, ap_Q, ap_c, i_desc, nseg, seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal,
-            np.array(self.reg_ini, float), decae, hay_decaimiento or hay_sumidero, sumidero, hay_sumidero, dt, n_out, n_sub, celdas)
+            np.array(self.reg_ini, float), decae, hay_decaimiento or hay_sumidero, sumidero, hay_sumidero, dt_b, n_out, n_sub_b, celdas,
+            activas)
+        if len(activas) < ns:
+            fuera = np.setdiff1d(np.arange(ns), activas)
+            salida[:, :, fuera] = np.nan
+            c[:, fuera] = np.nan
+            for v in (entra, sale, descarga, perdido, masa0):
+                v[:, fuera] = np.nan
         # la red queda en el régimen del último paso
-        self._regimen(max([r for r in range(R) if (n_out * n_sub - 1) * dt / 3600.0 >= self.reg_ini[r]], default=0))
+        self._regimen(max([r for r in range(R) if (n_out * n_sub - 1) * (dt_out / n_sub) / 3600.0 >= self.reg_ini[r]], default=0))
         cd = {t["id"]: c[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)}
         balance = dict(entra=entra, sale=sale, descarga=descarga, perdido=perdido, masa0=masa0, masa=self.masa(cd))
         tiempos = np.arange(n_out + 1) * dt_out / 3600.0
@@ -380,12 +399,15 @@ def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0, alk=None):
 @njit(cache=True)
 def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_Q, ap_c, i_desc, nseg,
             seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal, reg_ini, decae, hay_decaimiento,
-            sumidero, hay_sumidero, dt, n_out, n_sub, celdas):
+            sumidero, hay_sumidero, dt, n_out, n_sub, celdas, activas):
     """El bucle de tiempo de Red.simular (numba; sin compilar con NUMBA_DISABLE_JIT=1). Estado c
     (B, especies, celdas de todos los tramos seguidas). Devuelve las
-    celdas pedidas en cada salida, el estado final y el balance (entra, sale, descarga, perdido)."""
+    celdas pedidas en cada salida, el estado final y el balance (entra, sale, descarga, perdido).
+    Solo se transportan las especies `activas` (índices): las especies no interactúan en el transporte, así que
+    las activas dan lo mismo, bit a bit, que con todas. Las demás quedan en su estado inicial."""
     B, ns, ncel = c.shape
     nt, R, nobs = nx.shape[0], reg_ini.shape[0], celdas.shape[0]
+    na = activas.shape[0]
     salida = np.empty((n_out + 1, B, ns, nobs))
     for b in range(B):
         for s in range(ns):
@@ -395,7 +417,8 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
     sale = np.zeros((B, ns))
     descarga = np.zeros((B, ns))
     perdido = np.zeros((B, ns))
-    nuevo = np.empty_like(c)
+    st = np.empty((2, B, ns, ncel))               # dos búferes por miembro: actual y nuevo, alternados
+    st[0] = c
     mx = 0
     for i in range(nt):
         mx = max(mx, nx[i])
@@ -404,19 +427,23 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
     flujo = np.empty(mx + 1)
     F = np.empty(ns)
     Fd = np.empty(ns)
-    reg = 0
-    for k in range(n_out * n_sub):
-        tnow = k * dt / 3600.0
-        seg = -1
-        if nseg > 0:
-            i0 = np.searchsorted(seg_ini[:nseg], tnow, side="right") - 1
-            if i0 >= 0 and tnow < seg_fin[i0]:
-                seg = i0
-        while reg + 1 < R and tnow >= reg_ini[reg + 1]:
-            reg += 1
-        for i in range(nt):
-            n, o, dxi = nx[i], off[i], dx[i]
-            for b in range(B):
+    # Cada miembro avanza solo, con su paso dt[b] y sus n_sub[b] subpasos por salida (#27). Los miembros no se
+    # tocan entre sí, así que con un paso común el resultado es el mismo, bit a bit, que recorrerlos juntos.
+    for b in range(B):
+        dtb, nsb = dt[b], n_sub[b]
+        cu = 0
+        reg = 0
+        for k in range(n_out * nsb):
+            tnow = k * dtb / 3600.0
+            seg = -1
+            if nseg > 0:
+                i0 = np.searchsorted(seg_ini[:nseg], tnow, side="right") - 1
+                if i0 >= 0 and tnow < seg_fin[i0]:
+                    seg = i0
+            while reg + 1 < R and tnow >= reg_ini[reg + 1]:
+                reg += 1
+            for i in range(nt):
+                n, o, dxi = nx[i], off[i], dx[i]
                 # flujo de masa que entra al tramo (Red._entrada)
                 Qm = 0.0
                 for s in range(ns):
@@ -426,7 +453,7 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
                     qu = Qh[reg, u, b]
                     ult = off[u + 1] - 1
                     for s in range(ns):
-                        F[s] += qu * c[b, s, ult]
+                        F[s] += qu * st[cu, b, s, ult]
                     Qm += qu
                 if tiene_ap[i]:
                     qa = ap_Q[reg, i, b]
@@ -444,52 +471,58 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
                         else:
                             Fd[s] = q_hid[reg, b] * mezcla
                 U, K, A, Q = Uh[reg, i, b], Kh[reg, i, b], Ah[reg, i, b], Qh[reg, i, b]
-                for s in range(ns):
+                for si in range(na):
+                    s = activas[si]
                     F_in = F[s] + Fd[s]
                     cg = F_in / Q
                     g[0] = cg
                     g[1] = cg
                     for j in range(n):
-                        g[2 + j] = c[b, s, o + j]
-                    g[n + 2] = c[b, s, o + n - 1]
-                    g[n + 3] = c[b, s, o + n - 1]
+                        g[2 + j] = st[cu, b, s, o + j]
+                    g[n + 2] = st[cu, b, s, o + n - 1]
+                    g[n + 3] = st[cu, b, s, o + n - 1]
                     for j in range(n + 3):
                         dd[j] = g[j + 1] - g[j]
                     for j in range(n + 1):
                         dj, djm = dd[j + 1], dd[j]
                         r = 0.0 if abs(dj) <= 1e-15 else djm / dj
                         vl = (r + abs(r)) / (1.0 + abs(r))
-                        cara = g[1 + j] + 0.5 * (1 - U * dt / dxi) * vl * dj
+                        cara = g[1 + j] + 0.5 * (1 - U * dtb / dxi) * vl * dj
                         flujo[j] = U * cara - K * dj / dxi
                     flujo[0] = F_in / A                      # entrada exacta (unión conservativa)
                     suma = 0.0
                     for j in range(n):
-                        v = c[b, s, o + j] - dt / dxi * (flujo[j + 1] - flujo[j])
+                        v = st[cu, b, s, o + j] - dtb / dxi * (flujo[j + 1] - flujo[j])
                         if hay_decaimiento:
                             f0 = fondo[reg, b, s, o + j]
                             tras = f0 + (v - f0) * decae[i, b, s]
                             if hay_sumidero:
-                                tras -= dt * sumidero[reg, b, s, o + j]
+                                tras -= dtb * sumidero[reg, b, s, o + j]
                             suma += v - tras
                             v = tras
-                        nuevo[b, s, o + j] = v
+                        st[1 - cu, b, s, o + j] = v
                     if hay_decaimiento:
                         perdido[b, s] += suma * (A * dxi)
                     if tiene_ap[i]:
-                        entra[b, s] += dt * ap_Q[reg, i, b] * ap_c[i, b, s]
-                    entra[b, s] += dt * Fd[s]
-                    descarga[b, s] += dt * Fd[s]
-        for i in range(nt):
-            if terminal[i]:
-                ult = off[i + 1] - 1
-                for b in range(B):
-                    for s in range(ns):
-                        sale[b, s] += dt * Qh[reg, i, b] * c[b, s, ult]
-        c, nuevo = nuevo, c
-        if (k + 1) % n_sub == 0:
-            t_out = (k + 1) // n_sub
-            for b in range(B):
-                for s in range(ns):
+                        entra[b, s] += dtb * ap_Q[reg, i, b] * ap_c[i, b, s]
+                    entra[b, s] += dtb * Fd[s]
+                    descarga[b, s] += dtb * Fd[s]
+            for i in range(nt):
+                if terminal[i]:
+                    ult = off[i + 1] - 1
+                    for si in range(na):
+                        s = activas[si]
+                        sale[b, s] += dtb * Qh[reg, i, b] * st[cu, b, s, ult]
+            cu = 1 - cu                              # el estado nuevo de este miembro pasa a ser el actual
+            if (k + 1) % nsb == 0:
+                t_out = (k + 1) // nsb
+                for si in range(na):
+                    s = activas[si]
                     for j in range(nobs):
-                        salida[t_out, b, s, j] = c[b, s, celdas[j]]
-    return salida, c, entra, sale, descarga, perdido
+                        salida[t_out, b, s, j] = st[cu, b, s, celdas[j]]
+        if cu == 1:
+            for si in range(na):
+                s = activas[si]
+                for j in range(ncel):
+                    st[0, b, s, j] = st[1, b, s, j]
+    return salida, st[0], entra, sale, descarga, perdido

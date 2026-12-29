@@ -416,6 +416,9 @@ class Evento:
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
         - factor_pls: factor propio para la descarga informada o supuesta de PLS (19 y 20-12); si falta, se usa factor.
+        - fin_descarga_h (opcional, #86): horas desde el inicio del bloque `corte_descarga.inicio` hasta que la
+          descarga se detiene. El volumen del bloque se conserva y se concentra en ese lapso, y el residual
+          parte en el corte en vez de en `residual.desde`.
         - residual: desde el 07-12 14:00, Q_res·exp(−(t−t_res)/τ) con composición de agua neutralizada:
           representa lo que la descarga informada no explica (filtraciones no informadas o removilización
           de Mn depositado en el cauce; con estos datos no se distinguen).
@@ -431,11 +434,17 @@ class Evento:
         def solape(a, b, ini, fin):
             return np.clip(np.minimum(fin, b) - np.maximum(ini, a), 0, 1)
 
+        # La composición de cada bloque solo depende de los datos medidos, no de los parámetros: se guarda por
+        # instancia (como _memo) y se reutiliza entre lotes. Quien la lee no la modifica.
+        comps = self.__dict__.setdefault("_comp_bloque", {})
+
         def comp_h(tipo, a, b):
             """Composición en cada bloque horario: la del centro de la parte del bloque que cae en [a, b]."""
             def g(h0):
-                c = self.composicion_interpolada(tipo, (max(h0, a) + min(h0 + 1, b)) / 2)
-                return self.comp_agua(c)
+                t = (max(h0, a) + min(h0 + 1, b)) / 2
+                if (tipo, t) not in comps:
+                    comps[tipo, t] = self.comp_agua(self.composicion_interpolada(tipo, t))
+                return comps[tipo, t]
             return g
 
         # Sin balance: el caudal baja en línea recta desde el último informado hasta `cierre_frac` de él al detenerse.
@@ -445,6 +454,13 @@ class Evento:
         def cierre(h0, a, b):
             ini, fin = max(h0, a), min(h0 + 1, b)
             return (1 - (1 - fc) * ((ini + fin) / 2 - a) / (b - a)) * max(0.0, fin - ini)
+
+        # Corte de un bloque del balance (#86): la descarga para a las a + L y el volumen del bloque cabe en [a, a + L]
+        corte = cfg.get("corte_descarga", {}).get("inicio") if "fin_descarga_h" in p else None
+        L_corte = np.asarray(p.get("fin_descarga_h", 0.0), float)
+
+        def cortada(h0, a, b):
+            return (b - a) / L_corte * solape(h0, h0 + 1, a, a + L_corte)
 
         def agregar(nombre, r, forma, **extra):
             """Un intervalo del balance, separado en PLS y agua neutralizada cuando el titular informó ambos."""
@@ -456,17 +472,19 @@ class Evento:
             # (desde el 19-12); si el titular no la informó, todo el intervalo es PLS
             pls = r.get("descarga_pls") or ""
             qn = max(0.0, q - float(pls) / 1000.0) if es_pls and pls != "" else (0.0 if es_pls else q)
+            # horas fuera de las que el caudal es cero: [a, b], o [a, a + L] en el bloque cortado (#86)
+            soporte = (a, max(b, a + float(np.max(L_corte)))) if forma is cortada else (a, b)
             for tipo, qt, ff in (("pls", q - qn, f_pls), ("neutralizada", qn, f)):
                 if qt <= 1e-9:
                     continue
                 c = self.composicion(tipo, (a + b) / 2)
                 fuente = c.pop("fuente")
                 out.append(dict(nombre=nombre, tipo=tipo, fuente=fuente, crudo=c, comp_h=comp_h(tipo, a, b), inicio_h=a, fin_h=b,
-                                comp=self.comp_agua(c),
+                                comp=self.comp_agua(c), soporte=soporte,
                                 q=lambda h0, a=a, b=b, qt=qt, ff=ff: qt * ff * forma(h0, a, b), **extra))
 
         for r in self.descargas:
-            agregar("informada", r, lambda h0, a, b: solape(h0, h0 + 1, a, b))
+            agregar("informada", r, cortada if r["inicio"] == corte else (lambda h0, a, b: solape(h0, h0 + 1, a, b)))
         for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
             agregar("supuesta", r, cierre, estimado=True)
         if "rebalse_Q" in p:
@@ -484,6 +502,8 @@ class Evento:
         if "residual_Q" in p:
             tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
             cr = self.composicion("neutralizada", tr)
+            if corte:   # el residual parte cuando se corta la descarga (vector del lote)
+                tr = horas(self.t0, *corte.split("T")) + L_corte
             q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
             abajo = np.asarray(p.get("frac_residual_abajo", 0.0), float)   # el resto entra bajo SF-AYL (ver modelo)
             # Multiplicador opcional por día (`residual_mDD`: bloque de 24 h desde las 14:00 del DD-12, el mismo
@@ -506,7 +526,7 @@ class Evento:
                 return 1.0 if c <= tc else np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=self.comp_agua(cr),
-                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-np.maximum(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
     def serie_descarga(self, p: dict) -> list[dict]:
@@ -519,6 +539,9 @@ class Evento:
             masa = {e: 0.0 for e in ESPECIES}
             partes = {}
             for fu in fuentes:
+                s = fu.get("soporte")
+                if s and (h0 + 1 <= s[0] or h0 >= s[1]):   # fuera de su intervalo el caudal es exactamente cero
+                    continue
                 q = np.asarray(fu["q"](float(h0)), float)
                 if not np.any(q > 0):
                     continue

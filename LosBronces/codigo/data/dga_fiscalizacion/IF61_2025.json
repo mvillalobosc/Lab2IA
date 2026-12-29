@@ -1,0 +1,76 @@
+{
+ "documento": "Informe Técnico de Fiscalización N° 61, DGA Región Metropolitana",
+ "expediente": "FD-1306-178",
+ "fecha": "2025-09-26",
+ "muestreo": "2025-06-02",
+ "archivo": "IF61_2025.pdf",
+ "sha256": "32c5ceb6ee7f28b674390ab01fa40c3ad4eb014946cbbe88d6e2002e6465ffc4",
+ "url": "https://interferencia.cl/sites/default/files/if_61.pdf",
+ "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=dCedAVTAX7s=&i=VRrnUyg17s0=",
+ "publicado_por": "Interferencia, noviembre de 2025 (documento firmado electrónicamente por la DGA)",
+ "consultado": "2026-12-28",
+ "puntos": [
+  "Río Mapocho, km 7 del camino a Farellones",
+  "FRA NSCA OBS Río San Francisco antes junta estero Yerba Loca",
+  "EYL NSCA OBS Estero Yerba Loca antes junta Río San Francisco",
+  "MOL NSCA OBS Río Molina antes junta Río San Francisco"
+ ],
+ "normas_de_referencia": [
+  "NCh 1333 Of.1978 (riego y otros usos)",
+  "NCh 409/1 Of.2005 (agua potable)"
+ ],
+ "conclusion": "«se presume una eventual responsabilidad que amerita ser investigada en profundidad» (tranque de relaves Pérez Caldera, Anglo American Sur S.A., «la única actividad minera presente en el área de influencia»). Deriva los antecedentes a la SMA y cierra su procedimiento sin presunto infractor.",
+ "datos": "La serie histórica de las tres estaciones NSCA está en data/dga_mapocho_alto.csv (base nacional de calidad de aguas de la DGA), que también trae el muestreo del 02-06-2025, pero sin manganeso ni aluminio y con valores distintos a los de la Tabla 5 del informe para el mismo día.",
+ "nota": "Los porcentajes del texto del informe son el cociente medido/umbral (1310 % = 13,1 veces), no el exceso sobre el umbral. El texto atribuye el 3240 % de cobre al río Molina, pero la Tabla 5 da <0,007 mg/L en el Molina y 6,48 mg/L (32,4 veces 0,20) en el estero Yerba Loca: se usan los valores de la tabla.",
+ "licencia": "Documento público de un servicio del Estado, sin licencia explícita; se usa citándolo.",
+ "diferencias_con_base_nacional": [
+  {
+   "punto": "San Francisco antes de Yerba Loca",
+   "parametro": "sulfato (mg/L)",
+   "informe": 308.6,
+   "base_nacional": 230.8
+  },
+  {
+   "punto": "San Francisco antes de Yerba Loca",
+   "parametro": "cobre total (mg/L)",
+   "informe": 0.974,
+   "base_nacional": 0.981
+  },
+  {
+   "punto": "San Francisco antes de Yerba Loca",
+   "parametro": "arsénico total (mg/L)",
+   "informe": 0.012,
+   "base_nacional": 0.011
+  },
+  {
+   "punto": "Estero Yerba Loca",
+   "parametro": "sulfato (mg/L)",
+   "informe": 170.1,
+   "base_nacional": 65.6
+  },
+  {
+   "punto": "Estero Yerba Loca",
+   "parametro": "cobre total (mg/L)",
+   "informe": 6.48,
+   "base_nacional": 6.38
+  },
+  {
+   "punto": "Río Molina",
+   "parametro": "sulfato (mg/L)",
+   "informe": 23.6,
+   "base_nacional": 13.4
+  },
+  {
+   "punto": "San Francisco antes de Yerba Loca",
+   "parametro": "manganeso total (mg/L)",
+   "informe": 2.62,
+   "base_nacional": null
+  }
+ ],
+ "tabla5_mn_mg_L": {
+  "Mapocho km 7": 0.439,
+  "San Francisco": 2.62,
+  "Yerba Loca": 1.08,
+  "Molina": 0.023
+ }
+}

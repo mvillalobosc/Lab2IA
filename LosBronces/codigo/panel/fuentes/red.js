@@ -292,7 +292,7 @@ function detalle(){
  info.innerHTML='<div><h4>'+limpieza(c.nombre)+'</h4><span>'+limpieza(ram?'Ramal de '+p.nombre:'Canal con captación directa')+' · '+nf(c.km_trazado,2)+' km de trazado</span></div>'+
  '<div><b>'+rios(p)+'</b><span>'+(p.km_rio!=null?'Km '+nf(p.km_rio,2)+' del recorrido'+(ram?' · Bocatoma de '+limpieza(p.nombre):''):'Sin una ubicación comparable en el río')+'</span></div>'+
  '<div><b>'+(zona?'Reabierta el 24 dic · cierre previo del 22 dic':aviso(p)?'Cierre informado':'Estado sin confirmar')+'</b><span>'+(aviso(p)||zona?(ram?'Canal matriz · ':'')+avisoFuente:'No se encontró un aviso individual para este canal.')+'</span></div>';
- if(active==='ph'){leer.innerHTML='<p class="lb-p">No se estima el pH del río en las bocatomas. Consulta las muestras de la DGA en los 12 puntos de riego.</p>';return}
+ if(active==='ph'){leer.innerHTML=window.LBcifras.texto('<p class="lb-p">No se estima el pH del río en las bocatomas. Consulta las muestras de la DGA en los {{dga_riego_ph_n}} puntos de riego.</p>');return}
  if(!serie.has(p.codigo)){
   leer.innerHTML='<p class="lb-p">No se estimó la concentración. '+(p.lon==null?'No se pudo asociar una bocatoma a este trazado.':p.distancia_m>500?'La bocatoma queda a más de 500 metros del recorrido simulado.':'Esta captación está fuera del tramo simulado del Maipo.')+(p.nombre==='Corral Quemado'?' El 1 de diciembre se midió manganeso en el río San Francisco, en el sector de Corral Quemado. El resultado equivalía a 96,8 veces el límite de riego. Se desconoce la concentración dentro del canal.':'')+'</p>';return;
  }

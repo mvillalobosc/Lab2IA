@@ -686,7 +686,7 @@ function cards(){
  const pub=$('#fuentes .chem-summary');if(pub)pub.textContent=t('Muestras de la SMA','SMA samples','Amostras da SMA')+' · '+labName(chem)+' · '+D.mediciones.filter(v=>v.param===chem).length;
  const ct=$('#regantes .chem-summary');
  if(ct)ct.textContent=chem==='ph'?t('Solo mediciones de pH','pH measurements only','Apenas medições de pH'):labName(chem)+' · '+t('Misma escala para el río y el canal','Same scale for river and canal','Mesma escala para rio e canal');
- txt('#nota-red',chem==='ph'?t('Consulta el pH medido por la DGA en 12 puntos de riego.','See the DGA pH readings at 12 irrigation sites.','Consulte o pH medido pela DGA em 12 pontos de irrigação.'):t('El modelo sigue el agua desde la bocatoma en 107 de los 906 trazados. Supone que la toma estaba abierta.','The model tracks water from the intake for 107 of 906 records, assuming an open intake.','O modelo acompanha a água desde a captação em 107 dos 906 registros, supondo a captação aberta.'));
+ txt('#nota-red',chem==='ph'?window.LBcifras.texto(t('Consulta el pH medido por la DGA en {{dga_riego_ph_n}} puntos de riego.','See the DGA pH readings at {{dga_riego_ph_n}} irrigation sites.','Consulte o pH medido pela DGA em {{dga_riego_ph_n}} pontos de irrigação.')):window.LBcifras.texto(t('El modelo sigue el agua desde la bocatoma en {{destinos_n}} de los {{inv_n}} trazados. Supone que la toma estaba abierta.','The model tracks water from the intake for {{destinos_n}} of {{inv_n}} records, assuming an open intake.','O modelo acompanha a água desde a captação em {{destinos_n}} dos {{inv_n}} registros, supondo a captação aberta.')));
 }
 const related=['hpar','par','epar','tpar','dpar','spar'];
 function choose(p,origin){

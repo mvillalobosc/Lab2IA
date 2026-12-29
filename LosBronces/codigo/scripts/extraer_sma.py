@@ -58,7 +58,7 @@ def main() -> None:
     docs = {d["n"]: d for d in indice["documentos"]}
     filas = defaultdict(list)          # clave -> [(valor, ind, doc, ...)]
     puntos, descargas = {}, []
-    for arch in sorted(DESC.iterdir()):
+    for arch in sorted(DESC.glob("[0-9][0-9]_*")):     # descargas/fuera_de_indice/ queda fuera (#122)
         n = int(arch.name[:2])
         for interno, b in planillas(arch):
             with tempfile.NamedTemporaryFile(suffix=".xlsx") as t:

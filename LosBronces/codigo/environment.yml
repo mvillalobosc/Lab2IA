@@ -26,6 +26,7 @@ dependencies:
   - mapbox-vector-tile=2.3.0
   # calibración bayesiana y figuras de los experimentos
   - nautilus-sampler=1.0.6
+  - h5py=3.16.0             # punto de control de nautilus (RIOSIM_CONTROL, #100)
   - matplotlib-base=3.11.2
   - corner=2.3.0
   - cmcrameri=2.0.2

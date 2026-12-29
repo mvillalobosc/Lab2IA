@@ -1,5 +1,23 @@
 # Cambios
 
+## 2026.12.28.1 · 28-12-2026, 11:30 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `3db94e5`. El modelo, la ventana simulada y la calibración E6 no cambian. Toma del PR #108 (Manuel Villalobos Cid) lo que no depende de recalibrar.
+
+### Datos
+- `scripts/importar_dga_visor.py` (nuevo) baja el Visor ciudadano de calidad de aguas de la DGA y guarda sus archivos sin cambios en `data/dga_visor/crudo/`, con su SHA-256. Desde esas copias escribe `data/dga_visor/mn_cu_visor.csv` y las filas del visor en `data/mediciones_terceros.csv`. Son 497 lecturas de manganeso y cobre, total y disuelto, de todas las estaciones de la SISS (109) y de Aguas Andinas (388), del 18-11 al 17-12, y 16 resultados de cuatro muestras de la DGA del 2-12 (canal El Bollo, Mapocho en Los Almendros, Yerba Loca y Molina) que no estaban entre los informes de laboratorio. Ninguna entra al modelo.
+  - Frente a la transcripción del PR #108, las 425 filas coinciden una a una. Se suman 68 lecturas de Aguas Andinas en el agua cruda que llega a planta, del 18 al 25-11: las anteriores al 24-11, y el Mn y el Cu total del 24 y 25-11, que faltaban. Antes del inicio del derrame (24-11 a las 14:00), el Mn total varió entre 0,235 y 0,602 mg/L. También se suman las estaciones 138 y 196 del 19-11 (cuatro lecturas) y los dos resultados «menor que», que quedan en `limite_deteccion`.
+  - Los datos son públicos y el sitio no declara licencia.
+- Lectura de la SISS del 27-12 a las 07:00 en San Enrique, 0,470 mg/L (BioBioChile y Reporte Mapocho), en la tabla de otras instituciones. Es posterior al fin de la simulación (26-12 a las 23:00) y no se compara con el modelo.
+
+### Página
+- Cronología del 27-12, en es/en/pt. La lectura, las 24 horas sin descargas, las bocatomas y el tranque al 87 % vienen de BioBioChile. Las piscinas al 39 % y al 95,5 % y la clausura de Sernageomin vienen del Reporte Mapocho. El bombeo a 36 L/s viene de La Tercera. Las tres fuentes se leyeron el 28-12.
+- Dos fuentes nuevas en la lista de fuentes: la vocería del 27 y el visor de la DGA.
+- En inglés, las cifras entre 0 y 1 con tres decimales ya no salen con coma («0,012 mg of nickel», «median was 0,526 mg/L»): `localize()` las tomaba por números con punto de miles (#109).
+
+### Pendiente
+- La ventana al 27-12 (y al 28-12, con los caudales de la DGA hasta el 28 a las 09:44 y la lectura de la SISS del 28, 0,391 mg/L) espera la recalibración E7 del PR #108.
+
 ## 2026.12.26.2 · 26-12-2026, 22:45 de Santiago
 
 Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a`. El modelo y los datos de Los Bronces no cambian respecto de la 2026.12.26.1.

@@ -76,6 +76,10 @@ To add a role, write `docs/agents/roles/<role>.md` and the three pointer files.
 13. **Translations.** Every new or changed Spanish string in the panel needs en/pt in
     `panel/fuentes/idiomas.js` (exact-string dictionary), or `t(es,en,pt)` in JS. Never translate
     place names (Yerba Loca, San Francisco, Los Almendros, ...).
+14. **The sea always reaches the last day of samples.** Whenever P2 or P6 changes, P7 runs again with
+    ocean forcing up to that day. Ask only when to run it, not whether (rule 7). New data follow
+    `docs/agents/calibration-pipeline.md` §2d: check whether the P2 likelihood changed, then whether the
+    source function still holds, before proposing a full P2.
 
 ## 3. Ask, don't assume
 

@@ -56,6 +56,8 @@ SEMILLA, N, LOTE, M = 2026, int(os.environ.get("RIOSIM_N", 1200)), 200, 100
 # es idéntico, bit a bit, corra en uno o en dieciséis núcleos (tests/test_calibrar.py lo comprueba).
 # NUCLEOS=1 vuelve al modo serie. RIOSIM_NUCLEOS lo cambia sin editar el archivo.
 NUCLEOS = int(os.environ.get("RIOSIM_NUCLEOS", 0)) or (os.cpu_count() or 1)
+# Paso de tiempo propio de cada miembro (#27). RIOSIM_PASO=lote vuelve al paso común del lote (E1–E7).
+PASO_MIEMBRO = os.environ.get("RIOSIM_PASO", "miembro") == "miembro"
 MIN_TROZO = 25
 PESOS = {"mn": 1.0, "cu": 0.5, "so4": 1.0}   # so4: trazador sin pérdida, fija la dilución (issue #18)
 if os.environ.get("RIOSIM_PESOS"):          # "mn:1,cu:0.5" para probar otras funciones objetivo (#20)
@@ -110,7 +112,14 @@ def _lote(ab):
     if _TRABAJO.get("sin_descarga"):
         m = modelo_sin_descarga(m)
     m["observar"], _ = ev.celdas_observadas(m, puntos)
-    m["n_sub"] = _TRABAJO["n_sub"]
+    if _TRABAJO.get("horas"):            # simular solo hasta aquí (la última observación): el modelo es causal
+        m["horas"] = min(m["horas"], _TRABAJO["horas"])
+    if _TRABAJO.get("especies"):         # solo las que se comparan: las otras no cambian las que sí (#28)
+        m["especies"] = _TRABAJO["especies"]
+    if PASO_MIEMBRO:
+        m["paso"] = "miembro"
+    else:
+        m["n_sub"] = _TRABAJO["n_sub"]
     t, y, _ = Red(m).simular()
     return t, y
 
@@ -143,19 +152,23 @@ def sorteo_valido(ev, sortear, n, fijos, hasta="C-MOL"):
     return {k: np.concatenate([q[k] for q in partes])[:n] for k in partes[0]}
 
 
-def simular(ev, p, n, hasta, puntos, sin_descarga=False):
-    """Corre n combinaciones. Con `sin_descarga`, el río de fondo: los mismos caudales sin la masa vertida."""
-    # El lote se mantiene en LOTE pase lo que pase: Red elige un solo paso de tiempo para todo el
-    # lote (el del miembro más restrictivo), así que partirlo distinto cambiaría los últimos decimales.
+def simular(ev, p, n, hasta, puntos, sin_descarga=False, horas=None, especies=None):
+    """Corre n combinaciones. Con `sin_descarga`, el río de fondo: los mismos caudales sin la masa vertida.
+    Con `horas`, la simulación se corta ahí; hasta esa hora el resultado es el mismo, bit a bit. Con `especies`
+    (nombres), solo esas se transportan: dan lo mismo, bit a bit, y las demás salen como NaN."""
+    # Con PASO_MIEMBRO (por omisión, #27) cada miembro usa su propio paso de tiempo: su resultado no depende del
+    # lote ni del reparto. Con RIOSIM_PASO=lote, el paso común de antes, el del miembro más restrictivo de todo el lote.
     # Trozos ni muy grandes (dejarían núcleos ociosos) ni muy chicos (numpy vectoriza peor y se
     # quema CPU de más): se reparte entre los núcleos con un piso de MIN_TROZO.
     trozo = min(LOTE, max(MIN_TROZO, math.ceil(n / NUCLEOS))) if NUCLEOS > 1 else LOTE
     trozos = [(a, min(n, a + trozo)) for a in range(0, n, trozo)]
     # El paso de tiempo se fija una vez con TODAS las combinaciones, antes de repartir: así cada
     # miembro avanza igual en uno o en dieciséis procesos.
-    m0 = ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
-    n_sub = max(1, int(math.ceil((m0.get("salida_min", 10) * 60.0) / Red(m0).paso_maximo(m0.get("cfl", 0.8)))))
-    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub, sin_descarga=sin_descarga)
+    n_sub = None
+    if not PASO_MIEMBRO:
+        m0 = ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
+        n_sub = max(1, int(math.ceil((m0.get("salida_min", 10) * 60.0) / Red(m0).paso_maximo(m0.get("cfl", 0.8)))))
+    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub, sin_descarga=sin_descarga, horas=horas, especies=especies)
     if NUCLEOS == 1 or len(trozos) == 1:
         res = []
         for ab in trozos:
@@ -318,7 +331,7 @@ def main(rehacer: bool = False, publicar: bool = False) -> None:
     if rehacer and previa.get("nautilus"):
         # rehacer las bandas de una calibración con nautilus: el método, el objetivo y la evidencia son los suyos
         meta = {k: previa[k] for k in ("objetivo", "metodo", "semilla", "n_ronda", "puntaje_mediana_ronda1")}
-        extra = {k: previa[k] for k in ("nautilus", "error_modelo", "prensa_ajuste", "pendiente_ajuste", "rangos_usados", "ajuste_abajo", "ajuste_cierre")
+        extra = {k: previa[k] for k in ("nautilus", "error_modelo", "prensa_ajuste", "pendiente_ajuste", "rangos_usados", "ajuste_abajo", "ajuste_cierre", "huella_p2")
                  if k in previa}
         return salidas(ev, pa, puntos, meta, rehacer=True, t_ini=t_ini, extra=extra)
     meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
