@@ -1,5 +1,6 @@
 """Corte del 26 de diciembre: ventana, estado oficial y lecturas agregadas de la DGA."""
 import csv
+import datetime as dt
 import json
 import re
 import shutil
@@ -24,7 +25,7 @@ def test_la_barra_de_tiempo_y_los_textos_siguen_a_la_ventana_simulada():
 
 
 def test_el_dato_del_26_se_dice_igual_en_todas_partes():
-    v = json.loads(lee("data/estado_oficial.json"))["vigente"]
+    v = json.loads(lee("data/estado_oficial.json"))["dato_26"]      # desde el corte del 27, «vigente» es la lectura del 27
     u = json.loads(lee("data/estado_oficial.json"))["ultima"]
     assert v["fecha"] == "2026-12-26" and v["mn_mg_L"] == u["mn_mg_L"]      # sin hora: se cuenta como la misma lectura
     valor = f"{v['mn_mg_L']:.3f}".replace(".", ",") + " mg/L"
@@ -45,12 +46,13 @@ def test_agregar_lecturas_de_la_dga(tmp_path, monkeypatch):
     antes = (tmp_path / "los_almendros.csv").read_text(encoding="utf-8")
     ult = list(csv.DictReader(antes.splitlines()))[-1]
     fila = lambda t, q: f"{t},{q},{ult['ce_uScm']},{ult['ph']}\n"
+    nueva = (dt.datetime.fromisoformat(ult["fecha_hora"]) + dt.timedelta(hours=1)).isoformat(timespec="minutes")   # después de la última guardada
     cab = "fecha_hora,q_m3s,ce_us_cm,ph\n"
-    (tmp_path / "mala.csv").write_text(cab + fila(ult["fecha_hora"], float(ult["q_m3s"]) + 1) + fila("2026-12-26T11:14", 7.6))
+    (tmp_path / "mala.csv").write_text(cab + fila(ult["fecha_hora"], float(ult["q_m3s"]) + 1) + fila(nueva, 7.6))
     with pytest.raises(SystemExit):
         I.agregar(tmp_path / "mala.csv")
     assert (tmp_path / "los_almendros.csv").read_text(encoding="utf-8") == antes
-    (tmp_path / "buena.csv").write_text(cab + fila(ult["fecha_hora"], ult["q_m3s"]) + fila("2026-12-26T11:14", 7.6))
+    (tmp_path / "buena.csv").write_text(cab + fila(ult["fecha_hora"], ult["q_m3s"]) + fila(nueva, 7.6))
     I.agregar(tmp_path / "buena.csv")
     despues = (tmp_path / "los_almendros.csv").read_text(encoding="utf-8")
     assert despues.replace("\r\n", "\n").startswith(antes.replace("\r\n", "\n"))

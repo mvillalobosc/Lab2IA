@@ -594,7 +594,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Aguas arriba planta San Enrique",
   "fecha": "2026-12-22",
   "hora": "11:22",
@@ -609,7 +609,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Junta Molina",
   "fecha": "2026-12-22",
   "hora": "10:13",
@@ -624,7 +624,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Paso Marchant",
   "fecha": "2026-12-22",
   "hora": "10:05",
@@ -639,7 +639,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Yerba Loca",
   "fecha": "2026-12-22",
   "hora": "09:54",
@@ -654,7 +654,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "San Francisco antes de Yerba Loca",
   "fecha": "2026-12-22",
   "hora": "09:48",
@@ -669,7 +669,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Estero San Francisco en Ventana 1 (Entrada Tunel)",
   "fecha": "2026-12-22",
   "hora": "09:34",
@@ -684,7 +684,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Punto 2 Quebrada Valenzuela",
   "fecha": "2026-12-22",
   "hora": "09:20",
@@ -699,7 +699,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Quebrada Valenzuela antes Estero San Francisco",
   "fecha": "2026-12-22",
   "hora": "09:07",
@@ -714,7 +714,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Estero San Francisco en Ventana 4 (Salida Tunel)",
   "fecha": "2026-12-22",
   "hora": "08:59",
@@ -729,7 +729,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Estero San Francisco En Vertedero 2950",
   "fecha": "2026-12-22",
   "hora": "08:47",
@@ -744,7 +744,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Quebrada Los Piches antes Estero San Francisco",
   "fecha": "2026-12-22",
   "hora": "08:46",
@@ -759,7 +759,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Aguas abajo quebrada Los Piches",
   "fecha": "2026-12-22",
   "hora": "08:30",
@@ -774,7 +774,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Túnel Ortiga",
   "fecha": "2026-12-22",
   "hora": "07:53",
@@ -789,7 +789,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Estero El Plomo antes Estero Dolores",
   "fecha": "2026-12-22",
   "hora": "07:35",
@@ -804,7 +804,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Estero Dolores antes Estero Plomo",
   "fecha": "2026-12-22",
   "hora": "07:29",
@@ -819,7 +819,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "Vega Dolores Km 42",
   "fecha": "2026-12-22",
   "hora": "07:16",
@@ -834,7 +834,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 49",
+  "fuente": "SNIFA 50",
   "lugar": "San Francisco frente a la planta",
   "fecha": "2026-12-22",
   "hora": "04:22",
@@ -978,7 +978,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Junta Molina",
   "fecha": "2026-12-21",
   "hora": "10:59",
@@ -993,7 +993,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Aguas arriba planta San Enrique",
   "fecha": "2026-12-21",
   "hora": "10:56",
@@ -1008,7 +1008,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Yerba Loca",
   "fecha": "2026-12-21",
   "hora": "10:37",
@@ -1023,7 +1023,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "San Francisco antes de Yerba Loca",
   "fecha": "2026-12-21",
   "hora": "10:28",
@@ -1038,7 +1038,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Paso Marchant",
   "fecha": "2026-12-21",
   "hora": "09:56",
@@ -1053,7 +1053,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Estero San Francisco en Ventana 4 (Salida Tunel)",
   "fecha": "2026-12-21",
   "hora": "09:51",
@@ -1068,7 +1068,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Estero San Francisco en Ventana 1 (Entrada Tunel)",
   "fecha": "2026-12-21",
   "hora": "09:29",
@@ -1083,7 +1083,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Quebrada Los Piches antes Estero San Francisco",
   "fecha": "2026-12-21",
   "hora": "09:25",
@@ -1098,7 +1098,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Punto 2 Quebrada Valenzuela",
   "fecha": "2026-12-21",
   "hora": "09:16",
@@ -1113,7 +1113,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Aguas abajo quebrada Los Piches",
   "fecha": "2026-12-21",
   "hora": "09:04",
@@ -1128,7 +1128,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Estero San Francisco En Vertedero 2950",
   "fecha": "2026-12-21",
   "hora": "09:04",
@@ -1143,7 +1143,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Quebrada Valenzuela antes Estero San Francisco",
   "fecha": "2026-12-21",
   "hora": "08:46",
@@ -1158,7 +1158,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Túnel Ortiga",
   "fecha": "2026-12-21",
   "hora": "08:25",
@@ -1173,7 +1173,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "San Francisco frente a la planta",
   "fecha": "2026-12-21",
   "hora": "08:13",
@@ -1188,7 +1188,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Estero Dolores antes Estero Plomo",
   "fecha": "2026-12-21",
   "hora": "07:56",
@@ -1203,7 +1203,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Estero El Plomo antes Estero Dolores",
   "fecha": "2026-12-21",
   "hora": "07:49",
@@ -1218,7 +1218,7 @@
  },
  {
   "tipo": "lab",
-  "fuente": "SNIFA 45",
+  "fuente": "SNIFA 46",
   "lugar": "Vega Dolores Km 42",
   "fecha": "2026-12-21",
   "hora": "07:26",
@@ -2217,5 +2217,29 @@
   "aprox": true,
   "fecha_aprox": false,
   "id": "R-MH9GM"
+ },
+ {
+  "tipo": "puntual",
+  "fuente": "SISS · vocería del Gobierno del 27-12",
+  "lugar": "Captación San Enrique",
+  "lat": -33.36306,
+  "lon": -70.47952,
+  "fecha": "2026-12-27",
+  "hora": "07:00",
+  "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml",
+  "aprox": true,
+  "MnP": 0.47
+ },
+ {
+  "tipo": "puntual",
+  "fuente": "SISS · vocería del Gobierno del 28-12",
+  "lugar": "Captación San Enrique",
+  "lat": -33.36306,
+  "lon": -70.47952,
+  "fecha": "2026-12-28",
+  "hora": "07:00",
+  "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/28/gobierno-dice-que-riesgo-de-racionamiento-de-agua-por-los-bronces-ha-bajado-a-su-minima-expresion.shtml",
+  "aprox": true,
+  "MnP": 0.391
  }
 ]

@@ -1,0 +1,79 @@
+/* El cartograma, las fotos y los gráficos usan sus propios colores de referencia. */
+@media screen {
+ html[data-grande]{font-size:120%;--aumento:1.2}
+ html[data-grande] body .lb{font-size:1rem}
+ html[data-grande] #cabecera{gap:7px}
+ html[data-grande] #cabecera #csv span{display:none}
+ html[data-grande] #cabecera #csv{width:40px;padding:0}
+ html[data-grande] #explore:not(.expanded)>.vista-resumen{flex-wrap:wrap;gap:13px}
+ html[data-grande] #explore .mc-actions{flex-wrap:wrap}
+ html[data-grande] #mapocho-fauna :is(p,li,small),html[data-grande] .lb :is(.lb-p,.lb-intro,.lb-pie,.ec-info p){font-size:1rem!important}
+ html[data-grande] .lb :is(.lb-ctrl,.lb-subtabs,.fa-actions){flex-wrap:wrap}
+ html[data-grande] #explore #ux-tools :is(button,select){font-size:clamp(.8rem,1.2vw,.94rem);min-height:44px}
+ html[data-grande] #cabecera #principal :is(.mc-trigger,.lb-tab){padding-inline:7px}
+ html[data-grande] .lb :is(h1,h2,h3,h4,p,li,button,summary){overflow-wrap:anywhere}
+ html[data-grande] #explore .mapkey{--aumento:1.08}
+ html[data-grande] .lb :is(.fa-grid,.ec-grid){line-height:1.28}
+ html[data-tema=oscuro],html[data-tema=oscuro] body,html[data-tema=oscuro] body .lb{
+  --papel:#091c28;--carta:#122e3b;--tinta:#f1faff;--tinta2:#c5dae4;--linea:#3b5d69;--teal:#7eedda;--teal-h:#b3f9ed;--ink:#ecf7fa;--fade:#bbd2d9;--hair:#3f6170;
+  --mc-deep:#edfaff;--mc-dim:#c4d9e1;--mc-hair:#446773;--mc-bg:#091c28;--mc-soft:#154a4c;
+  --color-fg:#f1faff;--color-fg-muted:#c3d7df;--color-bg:#091c28;--color-panel:#122e3b;--color-border-line:#436875;
+  background-color:#091c28;color:#f1faff;
+ }
+ html[data-tema=oscuro] body .lb :is(#cabecera,.mc-menu,#exports,#principal.visible,.mapcard,.reading,.cinta-mapa,.mc-shelf,.lb-blq,.mc-caution,.lb-subtabs,.met-part,.met-side,.ec-filters,.ec-profile,.ec-card,.fa-detail,.fa-grid button,.fila-mas,.detalle-interior,.ac-dialog,.lb-sec>article,.lb-sec>details,table:not(.gm-panel table,#grilla-mediciones table),.lectura-datos,.lb-dos>div,.lb-dos>article,.sim-controles,.mc-phone){
+  background-color:#122e3b!important;background-image:none!important;color:#e8f5fb!important;border-color:#3a6170!important
+ }
+ html[data-tema=oscuro] #cabecera .brand{padding:3px 6px;background:#fff;border-radius:8px}
+ html[data-tema=oscuro] #cabecera .brand img{display:block}
+ html[data-tema=oscuro] #cabecera :is(button,.mc-lang,summary,.idiomas svg){color:#e1f4f5!important}
+ html[data-tema=oscuro] #cabecera #herramientas button,html[data-tema=oscuro] #cabecera #opennav{background:#163f4b;border-color:#45757f}
+ html[data-tema=oscuro] #cabecera #principal :is(.lb-on,.mc-active,button:hover,button[aria-expanded=true]){background:#146059!important;color:#faffff!important}
+ html[data-tema=oscuro] #cabecera :is(.mc-download,.menu-grupo button){background-color:#123240;border-color:#537680}
+ html[data-tema=oscuro] #cabecera #exports :is(.menu-cita,em,strong){color:#e0fafa;background:#122e3b}
+ html[data-tema=oscuro] .lb .ac-dialog :is(p,.ac-estado){color:#d2e8ed}
+ html[data-tema=oscuro] #contenido :is(.mc-shelf,#ux-tools,.mc-shelf .primer-panel,.cinta-mapa>*,.reading>*,.reading .point-top,.reading .point-main,.mc-phone>span,.mc-player,.lb-subtabs,#mapocho-fauna .fa-detail,.ec-profile,.ec-card,.ec-profile .ec-info,.ec-profile .ec-water,.ec-filters label,.lectura-datos thead,.lb-blq>header){background:#122e3b!important;color:#eef8fd!important}
+ html[data-tema=oscuro] #contenido :is(#ux-tools .mc-select,#ux-tools button,#ux-tools select,.lb-subtab:not(.lb-on),.fa-tools input,.fa-tools select,.fa-list button,.fa-nav button,.ec-groups button,.ec-filters select,.ec-filters input,.mc-stepper button,.fa-actions button,.ec-csv,.fa-foot button,.mc-link,.mc-phone-back,.lectura-datos summary,.mc-layers #gw-main){background-color:#193c4a!important;border-color:#60808c!important;color:#f3fdff!important}
+ html[data-tema=oscuro] #contenido :is(.fa-list,.ec-groups,.fa-grid,.lb-subtabs,.ec-grid) :is(button[aria-pressed=true],.lb-on),html[data-tema=oscuro] #contenido .lb-subtab.lb-on{background:#10675e!important;color:white!important;border-color:#98f9e4!important}
+ html[data-tema=oscuro] #contenido :is(.fa-list,.ec-groups,.fa-grid,.ec-grid) button:hover{border-color:#96eadf!important}
+ html[data-tema=oscuro] #contenido :is(.cinta-mapa,.reading,.mc-caution,.mc-phone,.lb-blq,.ec-detail,.fa-detail,.fa-list,.fa-grid,.ec-grid,.ec-filters,.met-part,.met-side,.fa-nav,.fila-mas) :is(h1,h2,h3,h4,h5,span,p,li,small,i,em,label,b,strong,summary,figcaption,td,th,dt,dd,div):not(.scape *,.lb-chart *,.bi-c .answer-bio *,.ec-water .ec-loc *,.gm-panel *,.gm-leyenda *,#grilla-mediciones *,#historial-cifras *,[style*="background"],.lb-key,.ico,.fc-zoom){
+  color:#def0f4
+ }
+ html[data-tema=oscuro] #contenido :is(.lb-blq,.met-part,.met-side,.fa-detail,.ec-detail,.mc-caution) a:not(#historial-cifras *,#grilla-mediciones *){color:#85f3da!important}
+ html[data-tema=oscuro] #contenido :is(h2,.lb-intro,.lb-p,.lb-pie,.fa-total,.fa-over,.ec-summary,.fa-foot,.lb-sec>p,.met-side>strong,.ec-filters label,.fa-detail figcaption,.fa-detail small,.fc-identidad,.fc-identidad i){color:#d9f1f7!important}
+ html[data-tema=oscuro] #contenido :is(.fa-note,.met-find,.ec-title,.ec-profile .ec-loc,.nn-preview,.point-compare,.ec-summary,.fa-nav,.mc-caution,.fila-mas>summary,.lb-blq>summary,.ec-profile .ec-refs,.ec-profile p,.ec-profile ul,.ec-card strong,.fa-detail p,.fa-detail .fa-note){color:#def0f4!important;background:#153744!important}
+ html[data-tema=oscuro] #contenido :is(.lb-chart,.lb-box,.lb-ctrl,.lb-scroll,.mc-layer b,.gm-panel,.scape,.mapkey,.point-chart,.mc-player,.player,.timeline,.ec-loc,.lectura-datos div){--tinta:#123342;--tinta2:#354d5e;--carta:white;--color-fg:#123342;--teal:#006b66;--linea:#cbdbdf;--ink:#0e3441;--fade:#45606d}
+ html[data-tema=oscuro] #contenido :is(.lb-chart,.lb-box,.lb-ctrl,.lb-scroll,.point-chart){color:#102f3e!important;background-color:#f4fafa!important;border-radius:8px}
+ html[data-tema=oscuro] #contenido :is(.lb-chart,.lb-ctrl,.lb-scroll) :is(label,td,th,span,summary,strong,small,p,h4,div):not([style*="background"],.gm-panel *){color:#133543!important}
+ html[data-tema=oscuro] #contenido :is(.fa-tools,.ec-filters) input::placeholder{color:#bdd4dd}
+ html[data-tema=oscuro] #contenido #mapocho-fauna .fa-grid button i{background-image:var(--fg-plates)!important}
+ html[data-tema=oscuro] #contenido .lectura-datos{color:#d7eef3}
+ html[data-tema=oscuro] #contenido .lectura-datos :is(td,th,p,caption){color:#eefbff!important;background:#163845!important}
+ html[data-tema=oscuro] .lb #contenido .lectura-datos :is(th,td){border-color:#47717e}
+ html[data-tema=oscuro] .lb :focus-visible{outline-color:#ffde8e!important}
+}
+@media(max-width:1250px) and (min-width:876px){
+ html[data-grande] #cabecera #principal :is(.lb-tab,.mc-trigger){font-size:15px;gap:4px;padding-inline:5px}
+ html[data-grande] #cabecera :is(.idiomas svg,#principal>button .ico,#principal>.mc-group>.mc-trigger .ico:first-child){display:none}
+ html[data-grande] #cabecera .brand img{max-width:90px}
+}
+@media(max-width:690px){
+ html[data-grande] #explore #ux-tools :is(button,select){font-size:.76rem}
+ html[data-grande] #explore #ux-tools .mc-select{padding-inline:5px}
+ html[data-grande] #explore #ux-tools .mc-select .ico:first-child{display:none}
+ html[data-grande] #cabecera .brand img{max-width:74px}
+ html[data-grande] #contenido .fa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen{
+ html[data-tema=oscuro] body .lb #contenido #mapa-rio :is(#mn,#mn-unidad,.cinta-mapa button,.cinta-mapa button span){color:#edfafd!important}
+ html[data-tema=oscuro] body .lb #contenido #riesgo-mn{background:#224451!important}
+ html[data-tema=oscuro] #mapa-rio .reading svg text{fill:#cfe3eb}
+ html[data-tema=oscuro] body .lb #contenido .fa-list button[aria-pressed=true]{background:#006559!important;box-shadow:0 0 0 2px #71ecce inset}
+ html[data-tema=oscuro] body .lb #contenido .mc-select .ico{color:#90e5cf!important}
+ html[data-tema=oscuro] body #dash-root .lb #contenido .lb-sec [data-tinta=clara]{color:#fff!important}
+ html[data-tema=oscuro] body #dash-root .lb #contenido .lb-sec [data-tinta=oscura]{color:#04141c!important}
+}
+
+@media screen {
+ html[data-tema=oscuro] #contenido #simulador #sim-numeros :is(b,span,div){color:#e3f7fa!important}
+ html[data-tema=oscuro] #contenido #mapa-rio #franja-descargas svg text{fill:#deeef2}
+}

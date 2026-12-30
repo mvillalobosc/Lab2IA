@@ -44,6 +44,9 @@ def filas(db: dict, E: dict) -> list[dict]:
 
     # --- Mediciones de la SMA en Junta Molina
     fila("sma_ult_dia", _dia(max(x["t"] for x in M if x["punto"] in RIO)), "día de la última muestra de la SMA en el cauce")
+    for p in ("mn", "cu", "so4"):      # el mapa marca «Proyección» después de la última muestra de cada parámetro
+        fila(f"ult_muestra_{p}", max(x["t"] for x in M if x["punto"] in RIO and x["param"] == p)[:16],
+             f"fecha y hora de la última muestra de la SMA en el cauce con {p}")
     dias = sorted({x["t"][:10] for x in jm})[-3:]
     for i, d in enumerate(dias, 1):
         fila(f"jm_ult{i}_dia", _dm(d), "día con muestra en Junta Molina (de los tres últimos)")
@@ -112,8 +115,22 @@ def filas(db: dict, E: dict) -> list[dict]:
 
     # --- Simulación al cierre
     fin = db["cortes"][0]["fin_mapa"]
+    fila("ini_dia", _dia(E["t0"]), "día de la primera hora simulada")
     fila("fin_dia", _dia(fin), "día de la última hora simulada")
     fila("fin_hora", fin[11:16], "última hora simulada")
+
+    # --- Último balance de la empresa: documento, cierre y la descarga de Trampa de Piedra (#114, #122)
+    ult = E["descarga"]["ultima"]
+    fila("balance_doc", int(E["descarga"]["doc"]), "documento del SNIFA con el último balance de la empresa")
+    fila("balance_fin_dia", _dia(ult[-1]["fin"]), "día en que cierra el último balance")
+    fila("balance_fin_hora", ult[-1]["fin"][11:16], "hora en que cierra el último balance")
+    i = len(ult)
+    while i and ult[i - 1]["q_ls"] > 0:
+        i -= 1
+    tp = ult[i]  # primer día del tramo final con descarga, después del último día en cero
+    fila("trampa_desde_dia", _dia(tp["inicio"]), "día desde el que el balance informa la descarga de Trampa de Piedra")
+    fila("trampa_desde_hora", tp["inicio"][11:16], "hora desde la que el balance informa esa descarga")
+    fila("trampa_q", tp["q_ls"], "caudal informado en Trampa de Piedra", "L/s")
     sim = lambda pt, t: next(x for x in db["simulacion"] if x["punto"] == pt and x["param"] == "mn" and x["t"] == t)
     for pt, k in (("RM-LA", "jm"), ("MAI", "mai"), ("MAR", "mar")):
         s = sim(pt, fin)
@@ -171,6 +188,8 @@ def filas(db: dict, E: dict) -> list[dict]:
     pc = E["calibracion"]["parametros"]                          # medianas del conjunto (scripts/ajuste_cierre.py)
     fila("cierre_m", pc["cierre_m"]["p50"], "nivel del aporte residual al cese del 20-12, frente a la exponencial de diciembre", "veces", pc["cierre_m"]["p05"], pc["cierre_m"]["p95"])
     fila("cierre_tau_h", pc["cierre_tau_h"]["p50"], "horas en que ese aporte cae a un 37 % después del cese", "h", pc["cierre_tau_h"]["p05"], pc["cierre_tau_h"]["p95"])
+    if "cierre_s" in pc:                                          # aporte sostenido después del cese (#114)
+        fila("cierre_s", pc["cierre_s"]["p50"], "aporte sostenido después del cese, que no decae, frente a la exponencial de diciembre", "veces", pc["cierre_s"]["p05"], pc["cierre_s"]["p95"])
     # --- Contraste con la conductividad en Los Almendros (horas sin balance)
     for i, c in enumerate(db["contraste_almendros"], 1):
         fila(f"contraste{i}_n", c["lecturas"], f"lecturas de conductividad {c['desde']}–{c['hasta']}")
@@ -398,3 +417,46 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     fila("cuph_r2", float(1 - np.sum(res ** 2) / np.sum((y - y.mean()) ** 2)), "R² del borde")
     fila("cuph_bajo5", 100 * float(np.median(y[x < 5])), "mediana de Cu disuelto con pH bajo 5", "%")
     fila("cuph_5_65", 100 * float(np.median(y[(x >= 5) & (x < 6.5)])), "mediana de Cu disuelto con pH entre 5 y 6,5", "%")
+
+
+# Historial de la página, separado de la versión de la biblioteca (#80, #151).
+# Se guardan únicamente los cuantiles finales de cada publicación. Los experimentos
+# intermedios no incluyen necesariamente los ajustes posteriores al muestreo.
+def _masas_publicadas(calibracion: dict) -> dict:
+    mar = calibracion["mar"]
+    campos = (("mn_desc", "mn", "kg_descargado"), ("mn_mar", "mn", "kg_mar"), ("cu_mar", "cu", "kg_mar"))
+    masas = {}
+    for nombre, especie, campo in campos:
+        q = mar[especie][campo]
+        valores = [q[p] for p in ("p05", "p50", "p95")]
+        if not all(math.isfinite(x) and x >= 0 for x in valores) or valores != sorted(valores):
+            raise ValueError(f"Cuantiles inválidos para {nombre}")
+        masas[nombre] = valores
+    return masas
+
+
+def historial_publicado() -> list[dict]:
+    """Masas acumuladas en toneladas y cambio de la mediana respecto al corte anterior.
+
+    Funciona sin red ni historial Git en una descarga del código o en GitHub Pages.
+    Si el cálculo local difiere de la última publicación se identifica por separado.
+    """
+    import json
+    from pathlib import Path
+
+    carpeta = Path(__file__).resolve().parent
+    archivo = carpeta / "data/historial_publicado.json"
+    versiones = json.loads(archivo.read_text(encoding="utf-8"))
+    actual = json.loads((carpeta.parents[1] / "data/calibracion.json").read_text(encoding="utf-8"))
+    masas = _masas_publicadas(actual)
+    if versiones[-1]["kg"] != masas:
+        versiones.append(dict(fecha=None, commit=None, serie="local", kg=masas))
+    resultado = []
+    for version in versiones:
+        fila = {k: version[k] for k in ("fecha", "commit", "serie")}
+        for nombre, q in version["kg"].items():
+            lo, valor, hi = (x / 1000 for x in q)
+            cambio = valor - resultado[-1][nombre]["valor"] if resultado else None
+            fila[nombre] = dict(valor=valor, lo=lo, hi=hi, unidad="t", cambio=cambio)
+        resultado.append(fila)
+    return resultado

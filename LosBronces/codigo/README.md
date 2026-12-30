@@ -1,6 +1,6 @@
-**Versión 2026.12.28.1 · 28 de diciembre de 2026 a las 11:30 de Chile.**
+**Versión 2026.12.29.2 · 29 de diciembre de 2026 a las 14:00 de Chile.**
 
-Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 26-12 a las 10:44 y simulación hasta el 26-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
+Muestras del río hasta el 27-12 a las 10:57, caudales de la DGA hasta el 28-12 a las 09:44 y simulación hasta el 28-12 a las 23:00, con la calibración E7. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
 ---
 
@@ -61,6 +61,8 @@ Con conda, los mismos comandos sin `uv run`.
 uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
 uv run python scripts/revisar_sma.py   # lo mismo y además: ¿hay documentos o muestras nuevas? ¿sigue la descarga informada?
+                                       #   y lista los informes nuevos del Laboratorio DGA (#142)
+uv run python scripts/importar_dga_laboratorio.py   # informes del Laboratorio DGA -> data/dga_laboratorio/; verificar con verificar_dga_laboratorio.py
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
 uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
@@ -234,6 +236,11 @@ conjunto; se publica en los mismos términos. Trae sus propias dependencias con 
 ([SIL OFL](panel/fuentes/assets/OFL.txt)). Sus insumos de la Comisión Nacional de Riego
 (`panel/analisis/data/`) y el trazado de canales de la Asociación de Canalistas de Mallarauco
 conservan las condiciones de su fuente.
+
+Cada imagen de las fichas conserva los términos de su autor o de su fuente. Consulta
+[el registro de créditos por imagen](panel/biodiversidad/CREDITOS.csv) y
+[las condiciones y el alcance de la revisión](panel/biodiversidad/IMAGENES.md).
+Los detalles sobre el corte documental y las mediciones están en [Fuentes del 30 de diciembre](panel/analisis/FUENTES30.md).
 
 Los datos de `data/` conservan las condiciones de su fuente y se citan como tales:
 

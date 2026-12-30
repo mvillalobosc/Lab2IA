@@ -1,5 +1,33 @@
 # Cambios
 
+## 2026.12.29.2 · 29-12-2026, 14:00 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `574dfec` (E7). El modelo, la calibración y los datos no cambian.
+
+### Página
+- Interfaz del PR #127 (Manuel Villalobos Cid), llevada a `panel/fuentes/` (#130, #135): menú de cinco entradas con submenús, banda de título oscura, controles del mapa en una barra con menú de capas, fecha y hora en la barra de tiempo, flechas de estación en la ficha del punto, aviso de que el mapa no determina si el agua es apta, pliegues en los bloques largos y buscadores en la cronología, las fuentes y los documentos de la SMA. La cronología y los documentos muestran primero lo más reciente.
+- Textos en `idiomas.js` (es/en/pt). La franja de cifras queda sobre el mapa.
+
+## 2026.12.29.1 · 29-12-2026, 13:30 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `e012e45`. Calibración nueva (E7). Incluye el trabajo del PR #108 (Manuel Villalobos Cid), cuyos datos ya habían entrado en la 2026.12.28.1.
+
+### Modelo
+- E7: nautilus con la ventana al 28-12 (hora 825), muestras de la SMA hasta el 27-12 y caudales de la DGA en Los Almendros hasta el 28-12 a las 09:44. Ninguna cifra principal sale del rango publicado con E6: Mn descargado 351 t (314–419), Mn al mar 75 t (42–116), Cu al mar 206 t (135–257).
+- El cierre se reajusta con un aporte que no decae después del cese (`cierre_s`, 0,135; 0,019–0,58), por la filtración de 1 L/s que informó la empresa (#114). Es provisorio: se ajustó después de P2 y queda pendiente volver a correr P2 con `cierre_s` libre (#132).
+- Descarga: el balance del documento 64 de la SMA (1 L/s desde Trampa de Piedra del 22-12 a las 14:00 al 27-12 a las 14:00) da 340.687 m³. Los textos leen el cierre del balance desde los datos.
+- Mar: deriva con HYCOM hasta el 27-12 a las 12 UTC y con SMOC hasta el 28-12.
+
+### Datos
+- Índice de SNIFA identificado por el id de cada documento y su sha256 (#122, #123, #124). Las citas a los documentos 32 a 49 se corrieron en uno.
+
+### Página
+- La etiqueta «Proyección · muestras hasta el …» del mapa lee la fecha de la última muestra de cada parámetro; antes decía 24 dic en todos los idiomas.
+- Novedades, README y LEEME con las fechas de corte de E7.
+
+### Pruebas
+- `test_exceso_y_caudal` pide que el fondo suba más de 1,5 veces en algún momento de la ventana, no al final (con E7 el final queda en 1,43 y el máximo en 2,03). Se revisa junto con `cierre_s` (#134).
+
 ## 2026.12.28.1 · 28-12-2026, 11:30 de Santiago
 
 Base: `master` de `miguelcarcamov/mapocho_sim` en `3db94e5`. El modelo, la ventana simulada y la calibración E6 no cambian. Toma del PR #108 (Manuel Villalobos Cid) lo que no depende de recalibrar.

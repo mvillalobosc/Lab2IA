@@ -10,7 +10,8 @@
    const [cr,desc]=conjuntos;
    const qmax=d3.max(desc,r=>r.q_informado_ls);
    el.replaceChildren();
-   for(const c of cr){
+   // Lo más reciente primero.
+   for(const c of [...cr].reverse()){
      const f=tm(c.fecha),end=d3.timeDay.offset(f,1);
      let qty=0,ms=0;
      for(const r of desc){
@@ -38,7 +39,7 @@
  const explicaciones={
   vida:['Manganeso disuelto en Túnel Ortiga','veces la referencia para la vida acuática',window.LBcifras.texto('El 19 de diciembre se midieron {{mn_dis_max}} mg/L de manganeso disuelto. La referencia para exposición prolongada es de 0,53 mg/L. La comparación es solo orientativa, porque esa referencia rige para aguas con un pH de 5,8 a 8,4 y ese día el pH era menor que 4.')],
   potable:['Agua del río en Junta Molina','veces el límite para el agua potable',window.LBcifras.texto('La muestra del río alcanzó los {{mn_max_rmla:2}} mg/L de manganeso. El límite para el agua potable es de 0,1 mg/L. La muestra se tomó en el río, antes del tratamiento. Las muestras anteriores al derrame también superaban ese límite.')],
-  piscinas:['Volumen declarado por la empresa','piscinas olímpicas',window.LBcifras.texto('Los {{vol_informado}} m³ reconstruidos hasta las 18:18 del 23 de diciembre llenarían unas {{piscinas_n}} piscinas de 2.500 m³ cada una. El cierre del balance se explica en Cronología.')],
+  piscinas:['Volumen declarado por la empresa','piscinas olímpicas',window.LBcifras.texto('Los {{vol_informado}} m³ reconstruidos hasta las {{balance_fin_hora}} del {{balance_fin_dia}} de diciembre llenarían unas {{piscinas_n}} piscinas de 2.500 m³ cada una. El cierre del balance se explica en Cronología.')],
   caudal:['Mayor caudal informado','piscinas olímpicas por hora',window.LBcifras.texto('Entre el {{q_max_dia1}} y el {{q_max_dia2}} de diciembre, la descarga promedió {{q_max}} litros por segundo. A ese ritmo se llenaría una piscina olímpica en poco más de una hora.')],
   dias_muerte:['Duración de la exposición en Junta Molina','días por encima de la referencia',window.LBcifras.texto('Entre una muestra y la siguiente se supone un cambio gradual. Con ese supuesto, el manganeso disuelto habría superado los 7,98 mg/L durante unas {{jm_horas_corto}} horas.')],
   plantas:['Capacidad de las plantas de agua potable','veces la concentración máxima tratable',window.LBcifras.texto('En Junta Molina, la concentración de manganeso llegó a {{mn_max_rmla:2}} mg/L. Según los antecedentes de prensa, las plantas podían tratar hasta 1,2 mg/L.')],

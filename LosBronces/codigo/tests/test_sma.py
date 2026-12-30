@@ -57,6 +57,9 @@ def test_bloques_horarios_conservan_el_volumen(ev):
     H = ev.cfg["horas"]
     informado = sum(max(0.0, min(H, horas(ev.t0, *r["fin"].split("T"))) - horas(ev.t0, *r["inicio"].split("T"))) * float(r["descarga_sf"] or 0) / 1000
                     for r in ev.descargas) * 3600 * p["factor"]   # recortado al horizonte del modelo
+    # continuar_descarga (28-12): la última tasa informada sigue hasta el fin de la ventana
+    ult = max((r for r in ev.descargas if float(r["descarga_sf"] or 0) > 0), key=lambda r: r["fin"])
+    informado += max(0.0, H - horas(ev.t0, *ult["fin"].split("T"))) * float(ult["descarga_sf"]) / 1000 * 3600 * p["factor"]
     w1 = horas(ev.t0, *ev.cfg["rebalse"]["ventana"][1].split("T"))
     tr = horas(ev.t0, *ev.cfg["residual"]["desde"].split("T"))
     rebalse = p["rebalse_Q"] * p["rebalse_duracion_h"] * 3600
@@ -85,9 +88,9 @@ def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
 
 
 def test_balance_del_20_sustituye_caudal_supuesto(ev):
-    """SNIFA 49, Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
+    """SNIFA 50 (hoy, el balance del documento 64), Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
     ini = horas(ev.t0, "2026-12-20", "14:00")
-    assert ev.doc_descarga == 53 and not ev.cfg["descarga_supuesta"]
+    assert ev.doc_descarga == 64 and not ev.cfg["descarga_supuesta"]
     for fn, fp, expected in [(1., 1., .175), (1., 0., .045), (0., 1., .130)]:
         p = dict(factor=fn, factor_pls=fp, residual_Q=0.0, residual_tau_h=100.0)
         q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
@@ -95,16 +98,17 @@ def test_balance_del_20_sustituye_caudal_supuesto(ev):
         assert tramo == pytest.approx([expected]*10)
         assert sum(tramo)*3600 == pytest.approx(expected*36000)
         assert q.get(ini+10, 0) == 0
-    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340280.779,abs=.01)
+    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340686.499,abs=.01)   # 1 L/s de PLS en Trampa de Piedra del 22-12 14:00 al 27-12 14:00
 
 
-def test_muestras_del_21_y_22(ev):
+def test_muestras_del_21_al_27(ev):
     assert [(m['fecha'],m['hora'],m['valor']) for m in ev.serie('RM-LA','mn',desde='2026-12-21')] == [
-        ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3), ('2026-12-23','11:35',2.34)]
-    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-26T10:44'
+        ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3), ('2026-12-23','11:35',2.34),
+        ('2026-12-24','09:39',1.84), ('2026-12-25','09:56',1.82), ('2026-12-26','11:55',1.6), ('2026-12-27','10:57',1.45)]
+    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-28T09:44'
     from datetime import datetime, timedelta
     fin = datetime.fromisoformat(ev.cfg['t0']) + timedelta(hours=ev.cfg['horas'])
-    assert fin == datetime(2026, 12, 26, 23)
+    assert fin == datetime(2026, 12, 28, 23)
 
 
 def test_nada_cambia_en_el_rio_antes_del_primer_rebalse():

@@ -98,6 +98,7 @@
   // Capa de lectura: busca el punto más cercano en x y muestra el tooltip con una línea guía
   function hover(f, x, pts) {
     pts = pts.slice().sort((a, b) => a.x - b.x);
+    window.lecturaGrafico?.(f,pts);
     const hl = f.g.append('line').attr('class', 'lb-hair').attr('y1', 0).attr('y2', f.h).attr('hidden', '');
     const bis = d3.bisector((d) => d.x).center;
     f.g.append('rect').attr('width', f.w).attr('height', f.h).attr('fill', 'transparent')
@@ -178,6 +179,7 @@
   function openPage(id,save=true,scroll=true) {
     const target=document.getElementById(id);
     const section=target?.closest('.lb-sec') || $('#mapa-rio');
+    const desdeMenu=save&&document.activeElement?.matches('#principal button:focus-visible,.brand:focus-visible,button[data-go]:focus-visible');
     if(section.id==='metodologia'){
       const selected=target?.closest('.met-part, #alcance') || $('#met-alcance');
       for(const block of $$('.met-part, #alcance'))block.hidden=block!==selected;
@@ -192,11 +194,24 @@
     if (sub) {
       section.querySelectorAll('.lb-sub').forEach(s=>s.hidden=s!==sub);
       section.querySelectorAll('[data-sub]').forEach(b=>toggle(b,b.dataset.sub===sub.id));
+      // Al abrir una pestaña desde el menú o un enlace, mostrar su nombre sin mover la página.
+      const actual=section.querySelector('.lb-subtabs [aria-selected=true]'),barra=actual?.parentElement;
+      if(barra&&barra.scrollWidth>barra.clientWidth){
+        const btn=actual.getBoundingClientRect(),rect=barra.getBoundingClientRect();
+        if(btn.left<rect.left || btn.right>rect.right)barra.scrollLeft+=btn.left-rect.left+(btn.width-rect.width)/2
+      }
     }
     for(let p=target;p&&p!==section;p=p.parentElement) if(p.tagName==='DETAILS')p.open=true;
     if(section.id!=='mapa-rio')document.dispatchEvent(new Event('leave-map'));
+    else if(id==='mapa-rio'&&document.querySelector('#explore.od-on'))document.querySelector('#od-modos [data-m="0"]')?.click();
     closeMenus();
     if(save && location.hash!=='#'+id)history.pushState({},'','#'+id);
+    document.dispatchEvent(new Event('panel-route'));
+    if(desdeMenu){
+      const destino=section.querySelector('h1:not([hidden]),h2:not([hidden])')||$('#contenido');
+      destino.tabIndex=-1;
+      destino.focus({preventScroll:true});
+    }
     if(scroll) window.scrollTo(0,0);
     window.__redibujar();
     // Un enlace que abre una sub-pestaña del alcance interactivo (canal, mar) debe dejarla a la vista.
@@ -212,10 +227,21 @@
     e.preventDefault();t.click();t.focus();
   }));
   $('.brand').addEventListener('click',e=>{e.preventDefault();openPage('mapa-rio')});
-  $('#opennav').onclick=()=>{const open=!$('#principal').classList.contains('visible');closeMenus();$('#opennav').setAttribute('aria-expanded',open);$('#principal').classList.toggle('visible',open)};
+  $('#opennav').onclick=e=>{
+    const open=!$('#principal').classList.contains('visible');closeMenus();$('#opennav').setAttribute('aria-expanded',open);$('#principal').classList.toggle('visible',open);
+    if(open&&e.detail===0)$('#principal button')?.focus({preventScroll:true});
+  };
   $('#csv').onclick=()=>{const open=$('#exports').hidden;closeMenus();$('#exports').hidden=!open;$('#csv').setAttribute('aria-expanded',open)};
   document.addEventListener('click',e=>{if(!e.target.closest('.export,#opennav,#principal'))closeMenus()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('dialog[open]'))return;
+    const trigger=!$('#exports').hidden?$('#csv'):$('#principal').classList.contains('visible')?$('#opennav'):null;
+    if(trigger){e.preventDefault();closeMenus();trigger.focus({preventScroll:true})}
+  });
+  document.addEventListener('focusin',e=>{
+    if(!$('#exports').hidden&&!e.target.closest('.export'))closeMenus();
+    if($('#principal').classList.contains('visible')&&!e.target.closest('#principal,#opennav'))closeMenus();
+  });
   // Todas las descargas salen con el mismo formato: punto y coma, coma decimal, UTF-8 con BOM y nombre con el prefijo Mapocho_.
   window.bajarCSV=(nombre,filas,columnas)=>{
     const v=x=>typeof x==='number'?(Number.isFinite(x)?String(+x.toPrecision(7)).replace('.',','):''):x??'';
@@ -226,10 +252,15 @@
     const k=b.dataset.csv, all=k==='todo', data=window.__DATOS, fmt=d3.dsvFormat(';');
     const str=all?JSON.stringify(data):'\uFEFF'+fmt.format(data[k].map(r=>Object.fromEntries(Object.entries(r).map(([l,v])=>[l,typeof v==='number'?String(v).replace('.',','):v]))));
     const url=URL.createObjectURL(new Blob([str],{type:all?'application/json':'text/csv;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='Mapocho_'+k+(all?'.json':'.csv');a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),3000);closeMenus();
+    const archivo=k==='red_mn'?'red_'+(data[k][0]?.parametro||'mn'):k;
+    const a=document.createElement('a');a.href=url;a.download='Mapocho_'+archivo+(all?'.json':'.csv');a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    const conTeclado=b.matches(':focus-visible');
+    closeMenus();
+    if(conTeclado)$('#csv').focus({preventScroll:true});
   });
-  const hash=()=>decodeURIComponent(location.hash.slice(1));
+  window.panelNavigate=openPage;
+  const hash=()=>location.hash.slice(1).split('?')[0];
   if(location.hash) openPage(hash(),false);
   addEventListener('popstate',()=>openPage(hash(),false));
   let before=null,pliegues=[];

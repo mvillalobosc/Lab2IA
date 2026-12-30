@@ -30,16 +30,20 @@ def test_nada_cambia_antes_del_cese():
     assert np.array_equal(sin[antes], con[antes])
     cola = con[~antes]
     assert np.all(np.diff(cola) < 0)                                  # después del cese el aporte solo baja
-    tau, tau_dic = CAL["mejor"]["cierre_tau_h"], CAL["mejor"]["residual_tau_h"]
-    assert np.allclose(cola[1:] / cola[:-1], np.exp(-1 / tau - 1 / tau_dic))
+    mej = CAL["mejor"]
+    tau, tau_dic = mej["cierre_tau_h"], mej["residual_tau_h"]
+    c = np.arange(len(sin))[~antes] + 0.5
+    f = mej["cierre_m"] * np.exp(-(c - tc) / tau) + mej.get("cierre_s", 0.0)   # parte que decae + aporte sostenido
+    assert np.allclose(cola[1:] / cola[:-1], f[1:] / f[:-1] * np.exp(-1 / tau_dic))
 
 
 def test_las_lecturas_de_prueba_no_entran_al_ajuste():
-    """Solo la lectura de la SISS del 24-12 a las 12:00 entró al ajuste. Las demás, del 23 al 25-12, comprueban la proyección."""
+    """Solo la lectura de la SISS del 24-12 a las 12:00 entró al ajuste. Las demás, del 23 al 28-12, comprueban la proyección."""
     ev = Evento(RAIZ)
     obs = Z.observaciones(ev)
     esperadas = [("2026-12-23", "07:00", .95), ("2026-12-23", "19:00", .921), ("2026-12-24", "07:00", .828), ("2026-12-24", "09:00", .8222),
-                 ("2026-12-25", "07:00", .693), ("2026-12-25", "19:00", .601)]
+                 ("2026-12-25", "07:00", .693), ("2026-12-25", "19:00", .601), ("2026-12-27", "07:00", .47),
+                 ("2026-12-28", "07:00", .391)]
     prueba = sorted((o["h"], o["medido"]) for o in obs if o["grupo"] == "prueba")
     assert prueba == [(horas(ev.t0, f, h), v) for f, h, v in esperadas]
     e = np.zeros((len(obs), 3))
@@ -53,16 +57,17 @@ def test_la_comparacion_con_las_lecturas_corresponde_a_la_simulacion_vigente():
     assert AJ["caudales_hasta"] == ev.dga_linea[-1]["fecha_hora"]
     mn = CAL["bandas"]["C-ARR"]["mn"]
     filas = [f for f in AJ["observaciones"] if f["grupo"] == "prueba"]
-    assert len(filas) == 6
+    assert len(filas) == 8      # seis hasta el 26 y las lecturas del 27 y el 28 a las 07:00
     for f in filas:
         i = int(f["h"]); w = f["h"] - i
         for k, q in enumerate(("p05", "p50", "p95")):
             assert f["despues"][k] == pytest.approx(mn[q][i] * (1 - w) + mn[q][min(i + 1, len(mn[q]) - 1)] * w, rel=.03)
     c = AJ["comprobacion"]
-    assert c["n"] == 6 and 1 < c["razon"][0] < c["razon"][1] < 2      # el modelo queda sobre la SISS, menos del doble
+    assert c["n"] == 8 and 1 < c["razon"][0] < c["razon"][1] < 2      # el modelo queda sobre la SISS, menos del doble
     assert c["laboratorio"][0]["razon"] == pytest.approx(1.40, abs=.02)   # y el laboratorio también, ese mismo día
-    assert abs(c["mitad_modelo_d"] / c["mitad_medida_d"] - 1) < .20   # la rapidez con que baja, dentro de un 20 %:
-    # con una sola exponencial después del cese, el modelo baja algo más rápido que la SISS (validacion.js lo dice)
+    assert abs(c["mitad_modelo_d"] / c["mitad_medida_d"] - 1) < .15   # la rapidez con que baja coincide
+    # Con una sola exponencial después del cese el modelo bajaba más rápido que la SISS (17 a 34 %, #104). Con el
+    # aporte sostenido (`cierre_s`, la filtración que sigue, #114) la diferencia es de un 4 %.
 
 
 def test_el_conjunto_trae_los_parametros_del_ajuste():

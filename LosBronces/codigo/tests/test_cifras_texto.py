@@ -17,6 +17,10 @@ def _ids_definidos() -> set[str]:
     ids |= set(re.findall(r"""['"]id['"]\s*:\s*['"]([a-z0-9_]+)['"]""", texto))
     ids |= set(re.findall(r"""\(\s*'([a-z0-9_]+)',\s*'kg_""", texto))       # filas de masa en analisis.py
     # filas con f-string: jm_ult{i}_dia, contraste{i}_n, frac_{m}_n, muni_{k}, dga_ref_{k}, sim_{k}_fin...
+    # cifras de las últimas observaciones publicadas, que panel/generar.py calcula de los datos en «pub»
+    generar = (RAIZ / "panel/generar.py").read_text(encoding="utf-8")
+    ids |= set(re.findall(r"'([a-z0-9_]+)'\s*:", re.search(r"pub=\{(.*?)\}", generar, re.S).group(1)))
+    ids |= {i.replace("%d", "{j}") for i in re.findall(r"pub\['([a-z0-9_%]+)'\s*(?:%\s*\w+)?\]", generar)}
     return ids
 
 

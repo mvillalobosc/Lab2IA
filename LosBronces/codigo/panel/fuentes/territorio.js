@@ -20,6 +20,8 @@
   const z=canal?Math.min((w-65)/705,(h-66)/315):Math.min((w-42)/243,(h-60)/147);
   let x=w/2-z*cent[0],y=h/2-z*cent[1];
   raster.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+  const noche=window.AtlasCuenca?.auxiliar(raster);
+  if(noche)raster.after(noche);
   const pt=([a,b])=>[a*z+x,b*z+y];
   const refrescar=agua.cauceEnMapa(svg,x,y,z,w<450?5.5:7);
   const trozos=[];

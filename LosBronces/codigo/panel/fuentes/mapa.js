@@ -95,6 +95,7 @@ const points=[
  const peak=d3.maxIndex(data,d=>d[id]);
  return {id,km,name,xy,obs,peak,water};
 });
+const KM_MAIPO=points.find(p=>p.id==='MAI').km;   // desde la junta con el Maipo, el aviso del cobre (#144)
 const site=()=>libre||paradas.find(p=>p.id===current);
 const select=$('#station');
 const c=$('#cuenca'), svg=d3.select('#water'), img=$('.basemap'), input=$('#mp-rango');
@@ -142,7 +143,7 @@ let frameMap, legendBox;
 const centers={'Santiago':[2578.88,1034.88],'Colina':[2544.25,625],'Curacaví':[1882.38,973],'Casablanca':[1473.5,830.62],'Melipilla':[1758.25,1468],'Talagante':[2172.25,1431.12],'San Antonio':[1177.62,1285],'San José de Maipo':[3013.38,1389.12],'Buin':[2446.5,1549.38],'Lampa':[2255.75,771.12],'Peñaflor':[2247.62,1328.75],'Algarrobo':[1097.88,915.38],'María Pinto':[1896,1171.62],'Isla de Maipo':[2210.62,1587.5],'Valparaíso':[1168.25,352.62],'Paine':[2450.88,1686.25]};
 const fixed=points.map(p=>p.km);
 window.mnEnRio=(r,k,s)=>mnAt(r,k,s,'mn');
-window.aguaRio=(p,h,k)=>mnAt({h},k,'mejor',p);
+window.aguaRio=(p,h,k,s='mejor')=>mnAt({h},k,s,p);
 // Río sin la descarga, con los caudales de cada día. Contra esta serie se mide lo que aportó el derrame.
 const sinDerrame={};
 window.aguaFondo=(p,h,k)=>{
@@ -269,9 +270,15 @@ function verResumenCanal(r){
  realceCanal.selectAll('*').remove();
  for(const [color,w] of [['white',7],[tonoToma(r),4.8]])node(realceCanal,'path',{d:trazo,stroke:color,'stroke-dasharray':color==='white'?null:'6 4',class:color==='white'?'fondo':'canal-referencia',fill:'none','stroke-width':w,'vector-effect':'non-scaling-stroke','pointer-events':'none','stroke-linejoin':'round'}).datum(r);
 }
-$('#rc-cerrar').onclick=ocultarCanal;
+function cerrarFichaCanal(ev){
+ if(!canalAbierto)return;
+ ev.preventDefault();ev.stopPropagation();
+ ocultarCanal();$('#cuenca').focus({preventScroll:true});
+}
+$('#rc-cerrar').onclick=cerrarFichaCanal;
+sobreCanal.addEventListener('keydown',ev=>{if(ev.key==='Escape')cerrarFichaCanal(ev)});
 $('#cuenca').addEventListener('keydown',ev=>{
- if(ev.key==='Escape'){ocultarCanal();return}
+ if(ev.key==='Escape'){cerrarFichaCanal(ev);return}
  if(ev.altKey||ev.ctrlKey||ev.metaKey||vista==='red')return;
  const b=ev.key==='ArrowLeft'?anteriorP:ev.key==='ArrowRight'?siguienteP:null;
  if(!b)return;
@@ -370,13 +377,9 @@ function menu(){
  document.querySelectorAll('[data-vista]:not(#explore)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===(window.coastMode?'mar':vista)));
  $('#explore').dataset.vista=vista;
  window.uxZone?.(window.coastMode?'mar':vista);
- const etiqueta=$('#explore .supuesto');
  $('#alcance-vista').textContent=mar?par().nombre+' en el mar':enRed?par().nombre+' en el canal':par().titulo;
  $('.medallon use').setAttribute('href',mar?'#ic-ola':enRed?'#ic-canal':'#ic-gota');
- // Última muestra del río que usa el modelo: manganeso en San Enrique, 24 dic 12:00 (SISS); cobre y sulfato, 23 dic.
- const ultima=PAR==='mn'?'2026-12-24T12:00':'2026-12-23T23:59',dia=ultima.slice(8,10),forecast=!mar&&!enRed&&PAR!=='ph'&&data[step].t>ultima;
- etiqueta.dataset.forecast=forecast?'yes':'no';
- etiqueta.textContent=forecast?({en:'Projection · samples through Dec '+dia,pt:'Projeção · amostras até '+dia+' dez'}[$('#idioma').value]||'Proyección · muestras hasta el '+dia+' dic'):PAR==='ph' &&!mar?'Mediciones de la SMA y la DGA, sin simulación.':mar?'Simulación de deriva con OpenDrift.':enRed?'Escenario con la toma abierta.':'Modelo basado en muestras del río.';
+ avisoDeSerie();
  $('#ocean-byline').hidden=!mar;window.Litoral.vista(vista,step);$('#clave-mar').hidden=!window.Litoral.tieneMar(PAR)||!['todo','maipo','mar'].includes(vista);
  $('#zoombase').title=vista==='todo'?'Encuadrar todo el recorrido':'Centrar este tramo';
  $('#zoombase').setAttribute('aria-label',$('#zoombase').title);
@@ -617,7 +620,27 @@ function pintarCanalesResumen(){
 }
 window.aguaEnMapa={valorCanal,kmCanal,cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
 // para el diagrama km–tiempo (hovmoller.js; window.hovmoller es el elemento #hovmoller)
-window.mapaRio={par:()=>PAR,paso:()=>step,datos:()=>data,puntos:points,tono:v=>tone(v),valor:(h,km)=>mnAt({h},km),ir:i=>go(i),estado:()=>({vista,punto:current,paso:step}),restaura:e=>{cambiarVista(e.vista,e.punto,false);go(e.paso)},unidad:()=>par().unidad,mediciones:()=>D.mediciones};
+window.mapaRio={
+ elegirKm:k=>{cambiarVista('todo');seleccionarKm(k)},
+ compartir:()=>({zona:vista,punto:vista==='red'?canal.codigo:current,
+   km:libre?+libre.km.toFixed(5):vista==='mar'?R.sol.mar:vista==='red'&&las(canal)?R.sol.km:null,
+   fecha:data[step].t,agua:PAR}),
+ abrir:({zona,punto,km,fecha})=>{
+   const c=canalPorId.get(punto);
+   if(zona==='red'&&c){canal=c;cambiarVista('red')}
+   else if(zona==='mar')cambiarVista('mar','MAR');
+   else if(Object.hasOwn(vistas,zona)){
+     const elegido=paradas.find(p=>p.id===punto&&contiene(p,vistas[zona]));
+     cambiarVista(zona,elegido?.id);
+     if(punto==='libre'&&Number.isFinite(km))seleccionarKm(km)
+   }
+   if((vista==='mar'||(vista==='red'&&las(canal)))&&Number.isFinite(km)){
+     const campo=vista==='mar'?'mar':'km',el=$('[data-ruta='+campo+']');
+     if(Array.from(el?.options||[]).some(o=>o.value===String(km)))controlRuta(campo,km)
+   }
+   const i=data.findIndex(r=>r.t===fecha);if(i>=0)go(i)
+ },
+ par:()=>PAR,paso:()=>step,datos:()=>data,puntos:points,tono:v=>tone(v),valor:(h,km)=>mnAt({h},km),ir:i=>go(i),estado:()=>({vista,punto:current,paso:step}),restaura:e=>{cambiarVista(e.vista,e.punto,false);go(e.paso)},unidad:()=>par().unidad,mediciones:()=>D.mediciones};
 
 // Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
 // (en pH, el mínimo medido), los trazos del mapa y la leyenda. La geometría,
@@ -676,11 +699,17 @@ function paint(){
  c.style.setProperty('--borde-y',Math.max(0,Y)+'px');
  const tr='translate('+X+' '+Y+') scale('+S+')';
  img.style.transform='translate('+X+'px,'+Y+'px) scale('+S+')';
+ window.AtlasCuenca?.encuadre('cuenca',img.style.transform);
  realceCanal.attr('transform',tr);tactil.attr('transform',tr);resaltado.attr('transform',tr).selectAll('*').remove();grupoRed.attr('transform',tr);cauce.attr('transform',tr);flow.attr('transform',tr);casing.attr('transform',tr);
  marks.selectAll('*').remove();labels.selectAll('*').remove();scale.selectAll('*').remove();
  const small=W<625, tiny=W<435;
- const avoid=[(innerWidth<=495?[W-84,H-95,W,H]:[(window.innerWidth<=690?W-86:W-60),4,W,(window.innerWidth<=690?86:196)]),[0,H-44,150,H],[W-Math.min(W,270),H-21,W,H]];
+ const avoid=[(innerWidth<=690?[W-89,H-106,W,H]:[(window.innerWidth<=690?W-86:W-60),4,W,(window.innerWidth<=690?86:196)]),[0,H-44,150,H],[W-Math.min(W,270),H-21,W,H]];
  if(legendBox)avoid.push(legendBox);
+ if(vista!=='mar'){
+   // Reservar también el espacio del salto al día o a la noche.
+   if(innerWidth<=690)avoid.push([0,0,228,46],[W-52,0,W,50]);
+   else avoid.push([W-272,H-80,W,H]);
+ }
  // Los puntos con mediciones se dibujan antes que los rótulos, para que ningún nombre quede debajo.
  window.obs24({project:r=>project(base(r)),w:W,h:H,sea:vista==='mar'},data[step].t);
  avoid.push(...window.GW.cajas(svg.node(),'#obs-puntos>*',W));
@@ -811,7 +840,7 @@ function paint(){
   node(g,'path',{d:'M0-10L9 6H-9Z',stroke:'#fff','stroke-width':2.4,fill:'#ac1736','stroke-linejoin':'round'});
  }
  avoid.push([x0-10,y0-9,x0+10,y0+8]);
- label(x0,y0,'Los Bronces',[[ -15,-16,'right'],[0,-24],[-16,0,'right'],[0,-27],[-14,13,'right'],[-17,18,'right'],[-16,25,'right']],current==='DESC'?'chosen':'origin',tiny?11:13,700,()=>change('DESC'));
+ label(x0,y0,'Los Bronces',[[ -15,-16,'right'],[0,-24],[-16,0,'right'],[0,-27],[-14,13,'right'],[-17,18,'right'],[-16,25,'right'],[-32,-18,'right'],[-45,-14,'right']],current==='DESC'?'chosen':'origin',tiny?11:13,700,()=>change('DESC'));
  }
  const [x,y]=active;
  if(fluvial()&&current!=='DESC')label(x,y,(select.selectedOptions[0]?.dataset.original||select.selectedOptions[0]?.textContent)||site().name,[[18,24,'left'],[tiny?14:0,34,'right'],[-16,-29,'right'],[-14,-35,'right'],[2,33],[1,-34],[-19,25,'right'],[17,-27,'left'],[-19,1,'right'],[-5,47,'right'],[-10,66,'right']],'chosen',tiny?11:13,700,()=>select.focus());
@@ -867,6 +896,7 @@ function paint(){
  node(compass,'text',{x:22+len/2,y:1,class:'map-label compass','text-anchor':'middle'}).text(nf(km,km<1?1:0)+' km');
  drawWater();
  window.GW.map(svg,r=>project(base(r)),W,H,vista==='mar',PAR,avoid);
+ window.Cercania?.marcar(svg,p=>project(base(p)),vista,vista==='red'?canal.codigo:null);
  if(!origenVista)origenVista=[X,Y];
  const enInicio=Math.abs(zoom-inicioVista)<.001&&Math.hypot(X-origenVista[0],Y-origenVista[1])<2;
  $('#toda-cuenca').hidden=vista==='todo'&&enInicio;
@@ -887,7 +917,7 @@ function baseLayout(force=false){
   xy=canal.trazos.flat().map(q=>proj(q));
   const p=principal(canal);if(p.lon!=null)xy.push(base(p));if(canal!==p)xy.push(...p.trazos.flat().map(q=>proj(q)));
   }else {const [u,v]=near(217).xy;xy=[[u-175,v-62],[u+46,v+62]]}
- if(vista==='todo'||vista==='maipo'){const [u,v]=near(217).xy;xy=[...xy,[u-850,v]]}
+ if(vista==='todo'||vista==='maipo'){const [u,v]=near(217).xy;xy=[...xy,[u-(vista==='todo'?(W<450?680:545):850),v]]}
  const [x0,x1]=d3.extent(xy,q=>q[0]),[y0,y1]=d3.extent(xy,q=>q[1]);
  const todo=vista==='todo'&&mostrarRed;
  const left=phone?32:55,right=phone?(W<450?18:39):67,top=todo?(phone?15:21):phone?32:42,bot=todo?(phone?22:22):phone?38:42;
@@ -909,7 +939,10 @@ function zoomTo(k,x=W/2,y=H/2){
 $('#zoomin').onclick=()=>zoomTo(zoom*1.45);
 $('#zoomout').onclick=()=>{if(vista==='todo'&&mostrarRed&&zoom/1.45<=inicioVista)baseLayout(true);else zoomTo(zoom/1.45)};
 $('#zoombase').onclick=()=>{ocultarCanal();baseLayout(true)};
-$('#toda-cuenca').onclick=()=>{if(vista==='todo'){ocultarCanal();menu();baseLayout(true)}else cambiarVista('todo')};
+$('#toda-cuenca').onclick=()=>{
+ if(!window.GW.flags.r)$('#gw-main [data-gw=r]').click();
+ if(vista==='todo'){ocultarCanal();menu();baseLayout(true)}else cambiarVista('todo');
+};
 const fluid=d3.zoom().filter(e=>e.type==='wheel'?(e.ctrlKey||e.metaKey):!e.button&&!e.target.closest('.mark,.hit-label')).touchable(()=>true)
  .on('start',()=>{hideTip();c.classList.add('panning')})
  .on('zoom',e=>{
@@ -937,7 +970,9 @@ function expand(yes){
  baseLayout(true);
 }
 $('#expand').onclick=()=>expand(!$('#explore').classList.contains('expanded'));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#explain').open&&$('#explore').classList.contains('expanded'))expand(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&$('#explore').classList.contains('expanded')){
+  e.preventDefault();expand(false);$('#expand').focus({preventScroll:true})
+ }});
 document.addEventListener('leave-map',()=>{pause();if($('#explore').classList.contains('expanded'))expand(false)});
 function tip(p,x,y){
  const t=$('#tipMap');t.hidden=false;t.innerHTML='<b>'+p.name+'</b><br>km '+nf(p.km-(elegido()?.de||0),2)+' · '+fmtMn(mnAt(data[step],p.km))+'<br>'+(p.obs?'Punto de muestreo':PAR==='ph'?'Sin medición de pH':'Solo simulación');
@@ -1056,10 +1091,13 @@ listaCanal.onchange=()=>{canal=canalPorId.get(listaCanal.value);cambiarVista('re
 filtroCanal.oninput=()=>cargarCanales(true);
 $('#detalle-red').onclick=()=>window.elegirCanal(canal.codigo);
 window.verCanalMapa=codigo=>{
- canal=canalPorId.get(codigo);
- if(!canal)return;
+ const elegido=canalPorId.get(codigo);
+ if(!elegido)return;
+ canal=elegido;
+ if(!window.GW.flags.c)$('#gw-main [data-gw=c]').click();
  if($('#mapa-rio').hidden)document.querySelector('[data-tab="mapa-rio"]').click();
  cambiarVista('red');
+ if($('#ux-more').getAttribute('aria-expanded')==='false')$('#ux-more').click();
  $('#explore').scrollIntoView({block:'start'});
 };
 window.mostrarZona=id=>{
@@ -1067,7 +1105,7 @@ window.mostrarZona=id=>{
  if($('#mapa-rio').hidden)document.querySelector('[data-tab="mapa-rio"]').click();
  cambiarVista(id==='MAR'?'maipo':'mar','MAR');$('#explore').scrollIntoView({block:'start'});
 };
-document.querySelectorAll('[data-vista]').forEach(b=>b.onclick=()=>cambiarVista(b.dataset.vista));
+document.querySelectorAll('.tramo-menu button[data-vista]').forEach(b=>b.onclick=()=>cambiarVista(b.dataset.vista));
 $('#volver-final').onclick=()=>go(last);
 // Con pH, el mapa solo se colorea cerca de una medición: este botón lleva a la última hora que tiene una.
 $('#ir-ph').onclick=()=>{const h=Math.max(...Object.values(lecturasPH).flat().map(r=>r.h).filter(h=>h<=last));if(Number.isFinite(h))go(Math.ceil(h))};
@@ -1129,7 +1167,7 @@ function drawChart(){
   }else if(PAR==='mn'&&(p.id==='C-ARR'||p.id==='PFA')){
    $('#siteNote').textContent='En las muestras del 4 de diciembre, el Gobierno de Santiago registró '+(p.id==='PFA'?'14,446 mg/L en el Parque de la Familia.':'18,772 mg/L en El Arrayán.')+' La muestra sirve de referencia para este sector.';
    $('#moreData').textContent='Comparar las muestras →';
-   $('#moreData').onclick=()=>$('[data-tab=medido]').click()||$('#datos-cruzados').scrollIntoView();
+   $('#moreData').onclick=()=>window.panelNavigate('datos-cruzados');
   }
  if(PAR==='ph'){
   if(p.id==='DESC')$('#siteNote').textContent='En el origen se muestra la medición de Túnel Ortiga, 800 m aguas abajo.';
@@ -1190,37 +1228,49 @@ function graficoPH(p){
  }).on('pointerleave',()=>tooltip.attr('hidden','')).on('click',e=>go(clip(Math.ceil(s[d3.bisector(q=>q.h).center(s,seek(e))].h),0,last)));
 }
 // Descargas al estero en cada momento, con la hora que informó la empresa. Nada se muestra antes de esa hora.
-const horasDescarga=D.horas_descarga,CESE=D.cortes[0].cese_informado,INFORMES='2026-11-27T14:00';
-const sinBalance=D.intervalo_estimado[0],aporteInicial=d3.max(D.balance_modelo.filter(b=>b.t<INFORMES),b=>b.no_informada||0);
+// Cese que informó la empresa (20-12 23:51). El último balance (cese_informado) ahora llega más tarde por la filtración de Trampa de Piedra.
+const horasDescarga=D.horas_descarga,CESE=D.cortes[0].cese_principal||D.cortes[0].cese_informado;
 // La altura representa caudal. El tipo de episodio usa la misma clave arriba y abajo.
 const txtQ=(es,en,pt)=>({es,en,pt})[document.documentElement.lang.slice(0,2)]||es;
 const colorQ={red:'#b51d43',amber:'#bb650b',extra:'#587187',none:'#768b99'};
-const claseQ=d=>d.tipo==='modelo'?'extra':/^(11-25|12-(11|13|16|17|19|20))/.test(d.inicio.slice(5))?'red':'amber';
-const qBlocks=[{inicio:horasDescarga[0].fin,fin:INFORMES,caudal_ls:aporteInicial,tipo:'modelo'},...horasDescarga].sort((a,b)=>a.inicio.localeCompare(b.inicio));
+const claseQ=d=>/^(11-25|12-(11|13|16|17|19|20))/.test(d.inicio.slice(5))?'red':'amber';
+// Aporte que el modelo estima y que no está en el balance de la empresa (simulación representativa, L/s), con la banda
+// p05–p95 del conjunto para el residual (#138). La filtración informada que sigue después del último balance (#114) es un supuesto.
+const estimado=D.balance_modelo.map(r=>{const e=(r.rebalse||0)+(r.no_informada||0)+(r.residual||0),otros=e-(r.residual||0);
+ return {t:r.t,q:e,lo:r.residual_p05!=null?otros+r.residual_p05:e,hi:r.residual_p95!=null?otros+r.residual_p95:e}}).filter(r=>r.q>0);
+const estimadoEn=t=>estimado.find(r=>r.t===t.slice(0,13)+':00');
+const ultimoBalance=horasDescarga.reduce((a,b)=>b.fin>a.fin?b:a),continuada=D.balance_modelo.some(r=>r.continuada&&r.t>=ultimoBalance.fin);
+const finVentana=d3.timeHour.offset(tm(data[last].t),1),iso16=f=>d3.timeFormat('%Y-%m-%dT%H:%M')(f);
+const qBlocks=[...horasDescarga,...(continuada?[{inicio:ultimoBalance.fin,fin:iso16(finVentana),caudal_ls:ultimoBalance.caudal_ls,tipo:'continuada'}]:[])].sort((a,b)=>a.inicio.localeCompare(b.inicio));
 const datoQ=t=>qBlocks.find(d=>t>=d.inicio&&t<d.fin);
 const qNum=q=>Number(q).toLocaleString(document.documentElement.lang,{maximumFractionDigits:1})+' L/s';
 const qDate=t=>t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11);
-const qName=d=>d.tipo==='modelo'?txtQ('Aporte estimado','Estimated input','Aporte estimado'):d.tipo==='supuesta'?txtQ('Sin balance (supuesto)','Assumed flow (no report)','Sem balanço (hipótese)'):d===horasDescarga[0]?txtQ('Caudal calculado a partir del volumen','Flow derived from volume','Vazão calculada a partir do volume'):d.tipo==='promedio diario'?txtQ('Promedio diario informado','Reported daily mean','Média diária informada'):txtQ('Caudal informado','Reported flow','Vazão informada');
+const qName=d=>d.tipo==='continuada'?txtQ('Filtración informada, continuada (supuesto)','Reported seepage, continued (assumption)','Infiltração informada, continuada (hipótese)'):d.tipo==='supuesta'?txtQ('Sin balance (supuesto)','Assumed flow (no report)','Sem balanço (hipótese)'):d===horasDescarga[0]?txtQ('Caudal calculado a partir del volumen','Flow derived from volume','Vazão calculada a partir do volume'):d.tipo==='promedio diario'?txtQ('Promedio diario informado','Reported daily mean','Média diária informada'):txtQ('Caudal informado','Reported flow','Vazão informada');
 const qLabel=d=>qDate(d.inicio)+' – '+qDate(d.fin)+' · '+qName(d)+' · '+qNum(d.caudal_ls);
+const estimadoLabel=r=>txtQ('Aporte estimado por el modelo','Input estimated by the model','Aporte estimado pelo modelo')+' · '+qNum(r.q)+(r.hi>r.lo?' ('+qNum(r.lo).replace(' L/s','')+'–'+qNum(r.hi)+')':'');
 const markerQ=t=>8.5+($('#franja-descargas').clientWidth-17)*(+tm(t)-+tm(data[0].t))/(+tm(data[last].t)-+tm(data[0].t));
 function pintarDescargas(){
  const el=$('#franja-descargas'),w=el.clientWidth;if(w<60)return;
  const legend=$('.clave-descargas');
- const label=txtQ('Caudal al estero San Francisco (L/s)','Discharge to San Francisco Creek (L/s)','Vazão para o riacho San Francisco (L/s)');
+ const label=txtQ('Caudal al estero San Francisco (L/s, escala logarítmica)','Discharge to San Francisco Creek (L/s, log scale)','Vazão para o riacho San Francisco (L/s, escala logarítmica)');
  legend.innerHTML='<strong>'+label+'</strong>'+[
  ['red',txtQ('Derrame o filtración','Spill or leak','Derramamento ou vazamento')],
  ['amber',txtQ('Otras descargas','Other discharges','Outros despejos')],
- ['extra',txtQ('Aporte estimado','Estimated input','Aporte estimado')],
+ ['extra',txtQ('Aporte estimado por el modelo','Input estimated by the model','Aporte estimado pelo modelo')],
 ].map(([k,s])=>'<span><i class="q-'+k+'"></i>'+s+'</span>').join('');
  el.replaceChildren();
- const h=el.clientHeight||40,y=d3.scaleLinear([0,1000],[h-1,3]),x=markerQ;
+ // Escala logarítmica (symlog): 1 L/s y el derrame del 19 se leen en el mismo eje.
+ const h=el.clientHeight||40,y=d3.scaleSymlog([0,1000],[h-1,3]).constant(1),x=markerQ;
  const g=d3.select(el).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label',label);
  const pat=g.append('defs').append('pattern').attr('id','q-trama').attr('patternUnits','userSpaceOnUse').attr('width',5).attr('height',5).attr('patternTransform','rotate(38)');
  pat.append('rect').attr('width',5).attr('height',5).attr('fill','#f9dae3');
  pat.append('rect').attr('width',2.6).attr('height',5).attr('fill',colorQ.red);
- for(const tick of [0,500,1000]){
+ for(const tick of [0,1,10,100,1000]){
   g.append('line').attr('x1',8.5).attr('x2',w-8.5).attr('y1',y(tick)).attr('y2',y(tick)).attr('stroke',tick?'#dce6ea':'#c3d0d4').attr('stroke-dasharray',tick?'3 4':'');
  }
+ const paso=estimado.flatMap(r=>[[x(r.t),r],[x(iso16(d3.timeHour.offset(tm(r.t),1))),r]]);
+ g.append('path').attr('d',d3.area().x(p=>p[0]).y0(p=>y(p[1].lo)).y1(p=>y(p[1].hi))(paso)).attr('fill',colorQ.extra).attr('opacity',.25).attr('pointer-events','none');
+ g.append('path').attr('d',d3.area().x(p=>p[0]).y0(h-1).y1(p=>y(p[1].q))(paso)).attr('fill',colorQ.extra).attr('opacity',.65).attr('pointer-events','none');
  const bars=g.append('g');
  for(const d of qBlocks){
   const a=x(d.inicio),b=x(d.fin),v=Math.max(1.7,h-1-y(d.caudal_ls));
@@ -1235,9 +1285,10 @@ function pintarDescargas(){
   const d=qBlocks.find(r=>pos>=x(r.inicio)&&pos<x(r.fin))||qBlocks.find(r=>Math.abs(x(r.inicio)-pos)<2.5);
   return {pos,d}
  };
+ const horaEn=pos=>data[clip(Math.round((pos-8.5)/(w-17)*last),0,last)].t;
  el.onpointermove=e=>{
-  const {pos,d}=nearest(e);tip.hidden=!d;if(!d)return;
-  tip.textContent=qLabel(d);tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,pos-tip.offsetWidth/2))+'px'
+  const {pos,d}=nearest(e),r=estimadoEn(horaEn(pos));tip.hidden=!d&&!r;if(tip.hidden)return;
+  tip.textContent=[d&&qLabel(d),r&&estimadoLabel(r)].filter(Boolean).join(' · ');tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,pos-tip.offsetWidth/2))+'px'
  };
  el.onpointerleave=()=>tip.hidden=true;
  el.onclick=e=>{
@@ -1258,21 +1309,23 @@ function marcarDescarga(){
  let heading,body;
  if(d){
   heading=qName(d)+' · '+qNum(d.caudal_ls);
-  body=d.tipo==='modelo'?txtQ('El modelo infiere este aporte a partir de las muestras del río. La empresa no declaró otro vertido en ese intervalo.','The model infers this input from river samples. The company reported no further discharge in this interval.','O modelo estima esse aporte com base nas amostras do rio. A empresa não declarou outro despejo nesse intervalo.'):
+  body=d.tipo==='continuada'?txtQ('El último balance de la empresa cierra aquí. La simulación supone que la filtración sigue con el mismo caudal hasta el final.','The company\'s last report ends here. The simulation assumes the seepage continues at the same flow until the end.','O último balanço da empresa termina aqui. A simulação supõe que a infiltração continua com a mesma vazão até o fim.'):
 
   d===horasDescarga[0]?txtQ('La empresa estimó primero 5.600 m³ de solución ácida en 3 horas y 10 minutos, y después entre 6.500 y 8.500 m³.','The company first estimated 5,600 m³ of acidic solution over 3 hours and 10 minutes, and later 6,500 to 8,500 m³.','A empresa estimou primeiro 5.600 m³ de solução ácida em 3 horas e 10 minutos, e depois entre 6.500 e 8.500 m³.'):
   qDate(d.inicio)+' – '+qDate(d.fin)+(d.tipo==='promedio diario'?txtQ(' · El promedio del balance puede diferir del caudal a esta hora.',' · The reported mean may differ from the flow at this time.',' · A média do balanço pode diferir da vazão neste horário.'):'');
  }else if(t>=CESE){
-  heading=txtQ('Cese informado','Reported stop','Fim informado');body=txtQ('Anglo American informó que dejó de verter el 20 de diciembre a las 23:51. La SMA constató unos 10 L/s la mañana del 21 de diciembre. La simulación sigue el manganeso que ya estaba en el río.','Anglo American reported that discharges stopped on December 20 at 23:51. The SMA observed about 10 L/s on the morning of December 21. The model tracks the manganese already in the river.','A Anglo American informou que os despejos cessaram em 20 de dezembro às 23:51. A SMA constatou cerca de 10 L/s na manhã de 21 de dezembro. O modelo acompanha o manganês que já estava no rio.');
+  heading=txtQ('Cese informado','Reported stop','Fim informado');body=txtQ('Anglo American informó que dejó de verter el 20 de diciembre a las 23:51. La SMA constató unos 10 L/s la mañana del 21 de diciembre.','Anglo American reported that discharges stopped on December 20 at 23:51. The SMA observed about 10 L/s on the morning of December 21.','A Anglo American informou que os despejos cessaram em 20 de dezembro às 23:51. A SMA constatou cerca de 10 L/s na manhã de 21 de dezembro.');
  }else if(breve){
   heading=txtQ('Episodio entre dos pasos del mapa','Event between map steps','Episódio entre dois passos do mapa');body=qLabel(breve)
  }else if(t<horasDescarga[0].inicio){
   heading=txtQ('Antes del primer derrame','Before the first spill','Antes do primeiro derramamento');body=txtQ('El rebalse comenzó a las 03:40 del 25 de noviembre.','The overflow began at 03:40 on November 25.','O transbordamento começou às 03:40 de 25 de novembro.')
  }else{
   heading=txtQ('Sin descarga informada a esta hora','No reported discharge at this time','Sem despejo informado neste horário');
-  const residual=D.balance_modelo.find(r=>r.t===t)?.residual;
-  body=residual?txtQ('El modelo estima un aporte residual equivalente a ','The model estimates a residual input equivalent to ','O modelo estima um aporte residual equivalente a ')+qNum(residual)+'.':txtQ('Los espacios sin barras indican que no hay un caudal asignado en esta cronología.','Gaps mean that the timeline has no assigned flow.','Os espaços sem barras indicam que não há vazão atribuída nesta cronologia.');
+  body=estimadoEn(t)?'':txtQ('Los espacios sin barras indican que no hay un caudal asignado en esta cronología.','Gaps mean that the timeline has no assigned flow.','Os espaços sem barras indicam que não há vazão atribuída nesta cronologia.');
  }
+ // El aporte que estima el modelo se suma al texto en cualquier momento: no está en el balance de la empresa.
+ const est=estimadoEn(t);
+ if(est)body=(body?body+' ':'')+txtQ('El modelo estima además un aporte de ','The model also estimates an input of ','O modelo estima também um aporte de ')+qNum(est.q)+(est.hi>est.lo?txtQ(' (entre ',' (between ',' (entre ')+qNum(est.lo).replace(' L/s','')+txtQ(' y ',' and ',' e ')+qNum(est.hi)+')':'')+txtQ(', que no está en el balance de la empresa y se infiere de las muestras del río.',', which is not in the company\'s report and is inferred from the river samples.',', que não está no balanço da empresa e é inferido das amostras do rio.');
  el.style.setProperty('--tono-descarga',colorQ[k]);el.dataset.estado=d?d.tipo:'ninguna';
  el.querySelector('b').textContent=heading;el.querySelector('span').textContent=body;
  $('#mp-rango').setAttribute('aria-valuetext',day(step)+' '+hour(step)+' · '+heading);
@@ -1342,6 +1395,16 @@ function stageReadout(){
  $('#mn-rango').textContent=conRango()?tr('Rango probable, con el error del modelo','Likely range, including model error','Faixa provável, com o erro do modelo')+' · '+fmtLocal(mnAt(data[step],km,'p05'))+' – '+fmtV(mnAt(data[step],km,'p95')):'';
  if(conRango()&&fmtLocal(mnAt(data[step],km,'p05'))===fmtLocal(mnAt(data[step],km,'p95')))$('#mn-rango').textContent=tr('El rango probable se reduce a un solo valor con este redondeo.','The likely range rounds to one value.','A faixa provável resulta em um valor após o arredondamento.');
  if(early&&PAR!=='ph')$('#mn-rango').textContent=tr('Valor inicial del modelo, antes del primer derrame.','Initial model value, before the spill.','Valor inicial do modelo, antes do derramamento.');
+ // En el Maipo el cobre del modelo no calza con las mediciones que no se usaron en la calibración (#144); el
+ // manganeso sí. Cifras de data/contraste_terceros_abajo.json (scripts/contraste/terceros_abajo.py).
+ const cuMaipo=D.contraste_terceros?.vigente?.resumen?.maipo?.cu,mnMaipo=D.contraste_terceros?.vigente?.resumen?.maipo?.mn,aviso=$('#aviso-modelo');
+ aviso.hidden=!(cuMaipo&&mnMaipo&&PAR==='cu'&&km>=KM_MAIPO&&!early);
+ if(!aviso.hidden){
+  const v=fmtLocal(Math.round(cuMaipo.modelo_sobre_medido)),a=cuMaipo.dentro,n=cuMaipo.n,am=mnMaipo.dentro,nm=mnMaipo.n;
+  aviso.innerHTML=tr(`<b>El cobre del modelo no calza en el Maipo.</b> Frente a ${n} mediciones de la DGA, la PUCV y la UPLA que no entraron en la calibración, da en promedio unas ${v} veces más cobre, y solo ${a} quedan dentro del rango. Lo medido muestra un pulso más bajo y más largo. El manganeso sí calza: ${am} de ${nm} dentro.`,
+   `<b>The model copper does not match in the Maipo.</b> Against ${n} measurements by DGA, PUCV and UPLA that did not enter the calibration, it gives on average about ${v} times more copper, and only ${a} fall within the range. The measurements show a lower and longer pulse. Manganese does match: ${am} of ${nm} within.`,
+   `<b>O cobre do modelo não confere no Maipo.</b> Frente a ${n} medições da DGA, da PUCV e da UPLA que não entraram na calibração, dá em média cerca de ${v} vezes mais cobre, e só ${a} ficam dentro da faixa. O medido mostra um pulso mais baixo e mais longo. O manganês confere: ${am} de ${nm} dentro.`);
+ }
  const ev=datoQ(date), source=ev===horasDescarga[0];
  let msg,lectura='';
  if(early){
@@ -1349,8 +1412,8 @@ function stageReadout(){
  }else if(date>=D.estado_oficial.fecha+'T00:00'&&PAR==='mn'&&fluvial()&&!window.coastMode){
   // Mostrar solo las lecturas que ya existían a la hora seleccionada. No modifican la proyección.
   const O=D.estado_oficial,A=O.bocatomas.apertura_total;
-  const r=[O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
-  const C=window.LBcifras.cifra,V=O.vigente;
+  const r=[O.vigente,O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
+  const C=window.LBcifras.cifra,V=O.dato_26;
   msg=tr(`Los colores muestran el cálculo del modelo, con caudales de la DGA hasta el ${C('dga_ult_dia')} de diciembre a las ${C('dga_ult_hora')}.`,`The map colors show the model result, with DGA flows up to December ${C('dga_ult_dia')} at ${C('dga_ult_hora')}.`,`As cores mostram o cálculo do modelo, com vazões da DGA até ${C('dga_ult_dia')} de dezembro às ${C('dga_ult_hora')}.`);
   if(r){
    const v=fmtLocal(r.mn_mg_L);
@@ -1362,7 +1425,7 @@ function stageReadout(){
   if(date>=V.fecha+'T00:00')msg+=' '+tr(`El Reporte Mapocho mantuvo ${fmtLocal(V.mn_mg_L)} mg/L como dato del ${+V.fecha.slice(8,10)} de diciembre, sin indicar la hora.`,`The Government report kept ${fmtLocal(V.mn_mg_L)} mg/L as the figure for December ${+V.fecha.slice(8,10)}, without giving the hour.`,`O relatório do Governo manteve ${fmtLocal(V.mn_mg_L)} mg/L como dado de ${+V.fecha.slice(8,10)} de dezembro, sem indicar a hora.`);
   if(date>=A.fecha+'T'+A.leida)msg+=' '+tr('El Gobierno ordenó abrir todas las bocatomas de riego.','The Government ordered all irrigation intakes to be opened.','O Governo ordenou abrir todas as tomadas de irrigação.');
  }else if(date>='2026-12-23T11:00'){
-  msg=tr('Trampa de Piedra · 23 dic, 11:00–18:18. La empresa informó 1 L/s. Los canales se muestran con toma abierta. Para los pozos se simula un cierre desde el 19 dic.','Trampa de Piedra · Dec 23, 11:00–18:18. The operator reported 1 L/s. Canals assume open intakes. Wells assume a closure from Dec 19.','Trampa de Piedra · 23 dez, 11h–18h18. A empresa informou 1 L/s. Os canais supõem captação aberta. Os poços simulam fechamento desde 19 dez.');
+  msg=window.LBcifras.texto(tr('Trampa de Piedra · desde el {{trampa_desde_dia}} dic, {{trampa_desde_hora}}. La empresa informa {{trampa_q:0}} L/s día por día. Los canales se muestran con toma abierta. Para los pozos se simula un cierre desde el 19 dic.','Trampa de Piedra · from Dec {{trampa_desde_dia}}, {{trampa_desde_hora}}. The operator reports {{trampa_q:0}} L/s day by day. Canals assume open intakes. Wells assume a closure from Dec 19.','Trampa de Piedra · desde {{trampa_desde_dia}} dez, {{trampa_desde_hora}}. A empresa informa {{trampa_q:0}} L/s dia a dia. Os canais supõem captação aberta. Os poços simulam fechamento desde 19 dez.'));
  }else if(late){
   msg=tr('La empresa informó el cese el 20 dic a las 23:51 y la SMA constató unos 10 L/s la mañana del 21. La última descarga sigue río abajo. El descenso simulado no confirma la recuperación.','The company reported a stop on Dec 20 at 23:51, and the SMA observed about 10 L/s on the morning of the 21st. The last discharge is still moving downstream. A simulated drop does not confirm recovery.','A empresa informou o fim do despejo em 20 dez às 23:51, e a SMA constatou cerca de 10 L/s na manhã do dia 21. A água segue rio abaixo. A queda simulada não confirma a recuperação.');
   if(PAR==='mn'&&fluvial()&&!window.coastMode){
@@ -1418,12 +1481,22 @@ function stageReadout(){
    `${stamp(data[last].t)} · Estimates are ${s} in Santiago and ${m} at the Maipo confluence. Samples from December 21–22 are concentrated upstream.`,
    `${stamp(data[last].t)} · O modelo estima ${s} em Santiago e ${m} na confluência com o Maipo. As amostras de 21 e 22 se concentram a montante.`);
  }else hint.open=false;
- const ver=$('#stage-ver'),hay=!line.hidden||!$('#sample-check').hidden||!hint.hidden;
+ const ver=$('#stage-ver'),hay=!!$('#stage-corto').textContent||!line.hidden||!$('#sample-check').hidden||!hint.hidden;
  ver.hidden=!hay;ver.setAttribute('aria-expanded',notaAbierta&&hay);ver.textContent=notaAbierta?tr('Ocultar detalle','Hide details','Ocultar detalhe'):tr('Ver detalle','Show details','Ver detalhe');
  $('#stage-mas').hidden=!(notaAbierta&&hay);
 }
 
+// El aviso depende de la hora elegida: se recalcula en cada paso, no sólo al cambiar de vista.
+function avisoDeSerie(){
+ const etiqueta=$('#explore .supuesto'),mar=vista==='mar',enRed=vista==='red';
+ // Última muestra del río que usa el modelo para el parámetro elegido (SMA, puntos del cauce), desde los datos.
+ const ultima=['mn','cu','so4'].includes(PAR)?window.LBcifras.cifra('ult_muestra_'+PAR):'',dia=String(+ultima.slice(8,10)),forecast=!mar&&!enRed&&PAR!=='ph'&&data[step].t>ultima;
+ etiqueta.dataset.forecast=forecast?'yes':'no';
+ etiqueta.textContent=forecast?({en:'Projection · samples through Dec '+dia,pt:'Projeção · amostras até '+dia+' dez'}[$('#idioma').value]||'Proyección · muestras hasta el '+dia+' dic'):PAR==='ph' &&!mar?'Mediciones de la SMA y la DGA, sin simulación.':mar?'Simulación de deriva con OpenDrift.':enRed?'Escenario con la toma abierta.':'Modelo basado en muestras del río.';
+}
 function update(){
+ window.AtlasCuenca?.reloj('cuenca',Number(data[step].t.slice(11,13)));
+ avisoDeSerie();
  window.GW.sync(false,data[step].h);window.pasoMapa=step;window.diagramaKmT?.hora(step);window.compararRio?.(site().km,data[step].h,PAR,vista);window.Litoral.hora(step);window.actualizarPlanos?.();window.obs24(null,data[step].t);
  marcarDescarga();
  R.actualizar?.(data[step].h,enCanal);
@@ -1497,7 +1570,7 @@ function rangoCobre(){
 const info={
  promedio:['Cómo leer las estimaciones','Ríos. El promedio representa la concentración media a lo largo del tramo a la hora elegida. Cada kilómetro pesa lo mismo. Entre dos puntos del modelo se interpola en escala logarítmica y se descuenta el tiempo que tarda el agua en llegar. El primer valor se prolonga desde el km 0,8 hasta el origen. El mínimo y el máximo se refieren al mismo momento.','Canales. Se supone una captación continua. Se divide la distancia desde la toma por la velocidad estimada para el canal y se busca la concentración que tenía el río cuando habría entrado esa agua. El cálculo omite pérdidas y mezclas. No permite saber qué pasó con el agua retenida tras un cierre.','Mar. Se estima el aporte adicional del Maipo después de la mezcla, en función del tiempo de viaje, la profundidad y la velocidad de la corriente. No hay una medición en el océano.'],
  leyenda:['Cómo leer el mapa','La escala es continua y va de la décima parte del límite de riego a cien veces el límite, en escala logarítmica: el color dice cuántas veces la norma, no una cifra suelta. El verde es agua bajo la referencia; desde el límite pasa por el ocre y el rojo hasta el magenta, cien veces por encima. La marca sobre la barra señala el límite mismo.','La línea continua muestra el parámetro elegido, simulado en el río a la hora que marque el reloj. El color de un parámetro no dice nada de los otros ni permite determinar si el agua es potable o apta para riego.','Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta. El violeta indica que no hay estimación. En la simulación local de Canales la rampa es la misma, aplicada a cuánto queda de la concentración inicial.'],
- simulacion:['Manganeso estimado',`Cada hora, el modelo estima la concentración de manganeso total y el mapa la muestra en ${points.length} puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.`,window.LBcifras.texto('La cifra principal es la mediana de las {{cal_m}} simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: {{val_dentro}} de las {{val_n}} mediciones de manganeso caen dentro.'),'Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance llega hasta las 14:00 del 22 de diciembre y la simulación hasta las '+window.LBcifras.texto('{{fin_hora}} del {{fin_dia}}')+' de diciembre.'],
+ simulacion:['Manganeso estimado',`Cada hora, el modelo estima la concentración de manganeso total y el mapa la muestra en ${points.length} puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.`,window.LBcifras.texto('La cifra principal es la mediana de las {{cal_m}} simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: {{val_dentro}} de las {{val_n}} mediciones de manganeso caen dentro.'),'Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.',window.LBcifras.texto('El balance llega hasta las {{balance_fin_hora}} del {{balance_fin_dia}} de diciembre y la simulación hasta las {{fin_hora}} del {{fin_dia}} de diciembre.')],
  alcance:['¿Cómo se mide la distancia?','El modelo identifica el punto más alejado de la descarga donde la concentración estimada supera los 0,53 mg/L a la hora elegida. La distancia sigue el curso del río.','El cálculo se basa en 13 puntos. La concentración en algunos de ellos ya podía superar los 0,53 mg/L antes del derrame. Esa distancia no permite determinar con exactitud hasta dónde llegó la descarga.']
 };
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{

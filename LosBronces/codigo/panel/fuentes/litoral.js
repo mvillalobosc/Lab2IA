@@ -361,7 +361,20 @@ function construir(el){
  $('.ocn-reset').onclick=()=>{pause();cambiar(indice(global),true)};
  $('.ocn-csv').onclick=()=>document.querySelector('[data-csv=balance_litoral]').click();
  let mode='fit',w=0,h=0,zoom=1,dx=0,dy=0,projection,prevFrame=-5;
- const fondo=svg.append('image').attr('href','assets/litoral.webp').attr('preserveAspectRatio','none'),base=svg.append('g'),cells=svg.append('g'),markers=svg.append('g').attr('pointer-events','none');
+ const fondo=svg.append('image').attr('href','assets/litoral.webp').attr('preserveAspectRatio','none');
+ // El velo queda debajo de los datos de deriva, las líneas y las etiquetas.
+ const velo=svg.append('rect').attr('class','ocn-velo').attr('width','100%').attr('height','100%')
+  .attr('fill','#001d39').attr('opacity',0).attr('pointer-events','none').attr('aria-hidden','true');
+ const base=svg.append('g'),cells=svg.append('g'),markers=svg.append('g').attr('pointer-events','none');
+ function luz(){
+  // En portada se conserva la hora del río, incluso entre dos cuadros de deriva.
+  // La vista detallada tiene una línea de tiempo independiente.
+  const hora=home?D.pluma[global].t:(filas[frameIndex()]?.hora||D.pluma[global].t);
+  const modo=document.documentElement.dataset.atlas;
+  const peso=modo==='auto'?(window.AtlasCuenca?.oscuridad(Number(hora.slice(11,13)))??0):Number(modo==='noche');
+  velo.attr('opacity',.8*peso);
+  svg.classed('ocn-nocturna',peso>=.5);
+ }
  function draw(frame=false){
   const i=frameIndex();
   if(!root.clientWidth)return;
@@ -382,9 +395,9 @@ function construir(el){
   for(let lat=-35;lat<=-30;lat++){
     const yy=projection([0,lat])[1];if(yy<80||yy>h-40)continue;
     base.append('path').attr('d','M0 '+yy+'H'+w).attr('stroke','#97c2d6').attr('stroke-dasharray','3 6');
-    base.append('text').attr('x',12).attr('y',yy-6).attr('font-size',11).attr('fill','#4a768c').text(-lat+'° S')
+    base.append('text').attr('class','ocn-latitud').attr('x',12).attr('y',yy-6).attr('font-size',11).attr('fill','#4a768c').text(-lat+'° S')
   }
-  base.append('path').attr('d',line(costa.map(projection))+'Z').attr('fill','none').attr('stroke','#507b78').attr('stroke-width',.72);
+  base.append('path').attr('class','ocn-borde').attr('d',line(costa.map(projection))+'Z').attr('fill','none').attr('stroke','#507b78').attr('stroke-width',.72);
   base.append('path').attr('d',line(D.mapa_rio.filter((v,k)=>k%3===0||k===D.mapa_rio.length-1).map(v=>projection([v.lon,v.lat])))).attr('stroke','#4899b8').attr('stroke-width',2).attr('fill','none');
   leer(cells,projection,values);
   const seen=[];
@@ -394,7 +407,7 @@ function construir(el){
     markers.append('text').attr('x',px+9).attr('y',py+4).attr('class','ocn-place').text(name)
   }
   const len=[1,2,5,10,20,50,100].filter(k=>k*factor<Math.min(110,w*.27)).pop()||1;
-  markers.append('path').attr('d','M15 '+(h-24)+'v4h'+(len*factor)+'v-4').attr('stroke','#244b5b').attr('stroke-width',1.5).attr('fill','none');
+  markers.append('path').attr('class','ocn-escala').attr('d','M15 '+(h-24)+'v4h'+(len*factor)+'v-4').attr('stroke','#244b5b').attr('stroke-width',1.5).attr('fill','none');
   markers.append('text').attr('class','ocn-dist').attr('x',15).attr('y',h-29).text(len+' km');
   markers.append('text').attr('class','ocn-dist').attr('x',w-30).attr('y',91).text('↑ N');
   panel.hidden=true;
@@ -437,6 +450,7 @@ function construir(el){
  }
  const ob=new ResizeObserver(()=>{if(root.clientWidth)draw(true)});ob.observe(root);
  function update(forzar=false){
+  luz();
   const i=frameIndex(),a=filas[i],empty=!a,b=fila(i);
   $('.ocn-titulo').textContent=title()+unidadCapa();$('.ocn-ley').innerHTML=ley();
   opcionesQ();
@@ -461,7 +475,7 @@ function construir(el){
   $('.ocn-notice').textContent=empty?nulos():aviso();
   timeline(i);draw(forzar)
  }
- return {update,play,el,stop:()=>ob.disconnect()}
+ return {update,play,el,luz,stop:()=>ob.disconnect()}
 }
 function botones(){for(const a of controles){a.play.textContent=timer?'Ⅱ':'▶︎';a.play.setAttribute('aria-label',timer?t('Pausar','Pause','Pausar'):t('Reproducir','Play','Reproduzir'))}}
 function pause(){clearInterval(timer);timer=0;botones()}
@@ -483,6 +497,7 @@ function especie(p){
  document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global));
 }
 window.Litoral={mini,hora,vista,tarjeta,idioma,tieneMar,especie};
+document.addEventListener('atlas-fondo',()=>{for(const a of controles)a.luz()});
 document.addEventListener('leave-map',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-sub],[data-tab]'))pause()});
 idioma();

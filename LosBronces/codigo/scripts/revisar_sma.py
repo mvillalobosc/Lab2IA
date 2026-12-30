@@ -11,7 +11,9 @@ Informa:
 - los documentos nuevos del expediente;
 - la descarga al estero San Francisco del último balance, intervalo por intervalo desde donde llegaba el anterior,
   y si sigue, cambió o paró frente a `evento.json → continuar_descarga`;
-- los días con muestras de laboratorio nuevas en los puntos de control.
+- los días con muestras de laboratorio nuevas en los puntos de control;
+- los informes del Laboratorio Ambiental de la DGA que no están en data/dga_laboratorio (#142). Solo los lista: se
+  importan con scripts/importar_dga_laboratorio.py.
 Sale con 0 si no hay nada nuevo, 2 si hay documentos o muestras nuevas y 3 si la descarga paró o cambió de tasa
 (hay que revisar el supuesto de #114).
 """
@@ -112,6 +114,24 @@ def resumen(antes_desc, ahora_desc, antes_med, ahora_med, docs_antes, docs_ahora
     return codigo
 
 
+CATALOGO_DGA = "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json"
+
+
+def informes_dga_nuevos(catalogo: dict, guardado: dict) -> int:
+    """Lista los informes del catálogo DGA que no están en el guardado. Devuelve 2 si hay alguno."""
+    ya = {i["numero"] for i in guardado["informes"]}
+    nuevos = sorted((i for i in catalogo["informes"] if i["numero"] not in ya), key=lambda i: i["numero"])
+    if not nuevos:
+        print(f"\nSin informes nuevos del Laboratorio DGA ({len(ya)} guardados).")
+        return 0
+    print(f"\nInformes nuevos del Laboratorio DGA: {len(nuevos)} (importar con scripts/importar_dga_laboratorio.py)")
+    for i in nuevos:
+        fechas = sorted({e["fecha"] for e in i["estaciones"]}, key=lambda f: f[6:] + f[3:5] + f[:2])
+        print(f"  {i['numero']:9} emitido {i['fechaEmision']}  {i['tipoMuestra']}  muestras del {', '.join(fechas)}"
+              f"  ({len(i['estaciones'])} estaciones)")
+    return 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sin-red", action="store_true", help="no baja ni extrae: compara lo que ya está en data/sma/")
@@ -125,9 +145,16 @@ def main(argv=None) -> int:
     leer = lambda ruta: (RAIZ / ruta).read_text(encoding="utf-8")
     docs = lambda texto: {d["n"]: d for d in json.loads(texto)["documentos"]} if texto else {}
     cfg = json.loads(leer("data/evento.json"))
-    return resumen(filas(en_head("data/sma/descargas.csv")), filas(leer("data/sma/descargas.csv")),
+    dga = 0
+    if not a.sin_red:
+        import urllib.request
+        req = urllib.request.Request(CATALOGO_DGA, headers={"User-Agent": "riosim (investigacion)"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            dga = informes_dga_nuevos(json.loads(r.read()), json.loads(leer("data/dga_laboratorio/catalogo.json")))
+    codigo = resumen(filas(en_head("data/sma/descargas.csv")), filas(leer("data/sma/descargas.csv")),
                    filas(en_head("data/sma/mediciones.csv")), filas(leer("data/sma/mediciones.csv")),
                    docs(en_head("data/sma/documentos.json")), docs(leer("data/sma/documentos.json")), cfg)
+    return codigo if codigo == 3 or not dga else max(codigo, dga)
 
 
 if __name__ == "__main__":

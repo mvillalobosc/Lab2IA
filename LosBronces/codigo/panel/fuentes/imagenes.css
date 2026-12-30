@@ -1,0 +1,71 @@
+/* Las fichas identifican la imagen y mantienen separados los antecedentes de la cuenca. */
+#contenido .fc-figura{display:block;margin:16px 0 12px;min-width:0;width:100%;padding:0;line-height:1.35;text-align:left}
+#contenido .fc-figura button.fc-abrir{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border:0;cursor:zoom-in;padding:0;margin:0;border-radius:13px;width:100%;height:clamp(220px,24vw,317px);background:#0b2530;box-shadow:none}
+#contenido .fc-abrir::before{content:"";position:absolute;inset:-30px;z-index:-1;background-image:linear-gradient(#082f4147,#082f4147),var(--vista);background-size:cover;background-position:center;filter:blur(19px);opacity:.92}
+#contenido .fc-figura.fc-micro button.fc-abrir{background:white;border:1px solid #d4e5e0}
+#contenido .fc-micro .fc-abrir::before{display:none}
+#contenido .fc-figura button.fc-abrir img.fc-imagen{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;object-position:center;margin:0;border-radius:0}
+#contenido .fc-zoom{display:grid;place-items:center;background:#fff;position:absolute;right:11px;bottom:11px;border:1px solid #163d4927;color:#113f4e;border-radius:50%;width:35px;height:35px;box-shadow:0 3px 9px #002a4144}
+#contenido .fc-zoom svg{display:block;width:18px;height:18px;margin:0}
+#contenido .fc-abrir:is(:focus-visible,:hover) .fc-zoom{background:#006e64;color:white}
+#contenido .fc-figura figcaption,.fc-visor figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:12px;row-gap:3px;color:#3f6064;line-height:1.5;text-align:left;font-size:.79rem;overflow-wrap:anywhere;padding:8px 0 0}
+#contenido .fc-figura figcaption i,.fc-visor figcaption i{font-style:italic;color:#153e42}
+#contenido .fc-figura figcaption a,.lb .fc-visor a{color:#00645d;text-underline-offset:2px;text-decoration:underline;font-weight:550}
+#contenido .fc-autor a:last-child,.fc-visor .fc-autor a:last-child{white-space:nowrap}
+#contenido #mapocho-fauna .fa-list button{grid-template-columns:64px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:11px;row-gap:2px;align-items:center;padding:7px 23px 7px 7px}
+#contenido .fa-list button>span{align-self:end}
+#contenido .fa-list button>small{align-self:start}
+#contenido #mapocho-fauna .fa-list .fc-mini{grid-area:1/1/3/2;width:64px;height:52px;border-radius:7px;display:block;object-fit:cover}
+#contenido .fa-list button:has(.fc-mini.fc-micro) .fc-mini,#contenido .ec-grid button .fc-mini.fc-micro{background:white;object-fit:contain}
+#contenido #mapocho-fauna .fa-list .fc-mini.fc-micro{object-fit:contain}
+#contenido .eco .ec-card{padding:7px 7px 12px;overflow:hidden;border-radius:13px}
+#contenido .eco .ec-card .fc-mini{display:block;width:100%;height:auto;aspect-ratio:1.48;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#e7f2ef}
+#contenido .eco .ec-card[aria-pressed=true]{border-color:#007268;box-shadow:inset 0 0 0 1.5px #007268}
+#contenido .ec-profile:has(.fc-figura){grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.35fr);align-items:start}
+#contenido .ec-profile .fc-figura{margin:0}
+#contenido .ec-profile .fc-figura button.fc-abrir{height:clamp(205px,17vw,255px)}
+#contenido .ec-profile .ec-title svg{display:none}
+#contenido .ec-profile .ec-info,#contenido .ec-profile .ec-water{min-width:0;overflow-wrap:anywhere}
+#contenido .rg-caso .fc-link{display:inline-flex;align-items:center;padding:6px 10px;margin:6px 0 0;min-height:34px;color:#005d56;border-radius:8px;background:#e2f4f0;font-size:13px;font-weight:620;cursor:pointer}
+.lb .fc-visor{width:min(795px,94vw);max-width:100%;max-height:94dvh;padding:0;border:0;border-radius:17px;background:white;color:#133443;box-shadow:0 12px 50px #06273750;overflow:auto;overscroll-behavior:contain}
+.lb .fc-visor::backdrop{background:#061c26c9;backdrop-filter:blur(4px)}
+.lb .fc-visor header{display:flex;align-items:center;justify-content:space-between;font-size:1.1rem;gap:1em;padding:13px 17px;overflow-wrap:anywhere}
+.lb .fc-visor .fc-cerrar{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#e5f1ef;cursor:pointer;font-size:25px;line-height:1;flex-shrink:0;font-weight:500;color:#073b38}
+.lb .fc-visor .fc-cerrar:hover{background:#007167;color:white}
+.lb .fc-visor figure{margin:0;padding:0}
+.fc-visor .fc-ampliada{display:grid;place-items:center;background:#0c232a}
+.fc-visor .fc-ampliada img{width:100%;max-height:62dvh;object-fit:contain}
+.fc-visor .fc-ampliada.fc-micro{background:white}
+.lb .fc-visor figcaption{padding:12px 18px 4px;font-size:.86rem}
+.lb .fc-visor p{padding:0 18px 17px;margin:6px 0 0;font-size:.86rem;color:#45636d;line-height:1.45}
+html:has(.fc-visor[open]){overflow:hidden}
+@media(max-width:1199px){
+ #contenido .ec-profile:has(.fc-figura){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+ #contenido .ec-profile:has(.fc-figura) .ec-water{grid-column:1/-1;border-left:0;padding:10px 0 0;border-top:1px solid #d5e4e5}
+}
+@media(max-width:740px){
+ #contenido .ec-profile:has(.fc-figura){grid-template-columns:minmax(0,1fr)}
+ #contenido .fc-figura button.fc-abrir,#contenido .ec-profile .fc-figura button.fc-abrir{height:clamp(177px,55vw,290px)}
+ #contenido .fc-figura.fc-micro button.fc-abrir{height:265px}
+ #contenido .fc-zoom{right:7px;bottom:7px;width:31px;height:31px}
+ #contenido .fc-figura figcaption{font-size:.78rem}
+}
+@media(max-width:720px){
+ #contenido #mapocho-fauna .fa-detail{grid-row:auto}
+ #contenido #mapocho-fauna .fa-body>div{min-width:0}
+ #contenido #mapocho-fauna .fa-list{display:flex;overflow-x:auto;gap:7px;padding:4px 3px 7px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+ #contenido #mapocho-fauna .fa-list button{display:flex;flex-direction:column;flex:0 0 clamp(106px,34%,146px);padding:5px 5px 7px;gap:4px;align-items:stretch;scroll-snap-align:start;text-align:center}
+ #contenido #mapocho-fauna .fa-list button:after,#contenido #mapocho-fauna .fa-list small{display:none}
+ #contenido #mapocho-fauna .fa-list .fc-mini{width:100%;height:auto;aspect-ratio:1.55}
+ #contenido #mapocho-fauna .fa-list span{align-self:center;font-size:.78rem;line-height:1.2}
+}
+
+#contenido .fc-info,.lb .fc-visor .fc-info{display:block;flex-basis:100%;overflow-wrap:anywhere}
+.lb .fc-visor .fc-ruta{overflow-wrap:anywhere;font-size:.83rem}
+#contenido .fc-fuente{margin-top:16px;border-top:1px solid #ccdedc;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:18px 0 4px;font-size:.93rem;color:#254858}
+#contenido .fc-fuente div{flex:1 1 340px}
+#contenido .fc-fuente p{color:inherit;margin:5px 0 0;line-height:1.5;font-size:.94em}
+#contenido .fc-fuente button{font:inherit;font-weight:700;padding:10px 14px;color:#00574f;background:#eef8f5;cursor:pointer;border:1px solid #9abeb8;border-radius:9px}
+#contenido .fc-fuente button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html[data-tema=oscuro] #contenido .fc-fuente,html[data-tema=oscuro] .lb .fc-visor .fc-ruta{color:#d9f2ed}
+html[data-tema=oscuro] #contenido .fc-fuente button{color:#aaf6e9!important;background:#133942!important;border-color:#629d98}

@@ -921,6 +921,8 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .nota-descarga{margin:0;font-size:12.5px;line-height:1.45;color:#46606c}
 #explore.expanded .nota-descarga,#explore.expanded .clave-descargas{display:none}
 #mn-rango{margin:3px 0 0;font-size:13px;line-height:1.4;color:#3f5a67}
+#aviso-modelo{margin:7px 0 0;padding:6px 9px;font-size:12.5px;line-height:1.42;color:#5f4312;background:#fff8ec;border-left:3px solid #dba14a;border-radius:0 6px 6px 0}
+#aviso-modelo b{color:#4b330a}
 #santiago-mn small{font-size:12px;color:#46606c}
 #nota-maximo{margin-top:6px}
 .franja-conexion .cortes-mn{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1560,19 +1562,53 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 @media(max-width:520px){#clave-red-local small{font-size:10px}#regantes #clave-red-local b{font-size:11px}#clave-red-local i{width:7px;height:7px;margin-right:3px}}
 
 /* diagrama km–tiempo (hovmoller.js) */
-#hovmoller{position:relative;min-height:300px}
+#hovmoller-blq{--hv-ink:#153949;--hv-sec:#3d5e6c;--hv-line:#c9dee1;--hv-soft:#eff7f6;--hv-bg:#fff;--hv-action:#00665d;color:var(--hv-ink)}
+html[data-tema=oscuro] #hovmoller-blq{--hv-ink:#f2fbff;--hv-sec:#c3dae4;--hv-line:#4c6976;--hv-soft:#193e4e;--hv-bg:#102e3d;--hv-action:#99f5e2}
+#hov-contexto h3{display:block;margin:0 0 .55rem;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.18}
+#hovmoller-blq :is(.hov-cortes,.hov-claves,.hov-pasos){display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px}
+#hovmoller-blq .hov-cortes{font-size:.9rem;line-height:1.45;color:var(--hv-sec);margin-bottom:1rem}
+#hovmoller-blq .hov-cortes span:first-child{font-weight:700;color:var(--hv-action);background:var(--hv-soft);padding:4px 9px;border-radius:6px}
+#hovmoller-blq .hov-ctrl{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap;margin:0 0 1rem;padding:0;border:none;background:transparent}
+#hovmoller-blq .hov-ctrl label{display:grid;flex:1 1 185px;min-width:0;gap:4px;font-size:.8rem;font-weight:650}
+#hovmoller-blq :is(.hov-ctrl select,.hov-ctrl button,.hov-pasos button){padding:6px 12px;min-height:40px;font:inherit;font-size:.9rem;color:var(--hv-ink);background-color:var(--hv-bg);border:1px solid var(--hv-line);border-radius:9px;cursor:pointer}
+#hovmoller-blq .hov-ctrl select{width:100%;max-width:100%;min-width:0;font-weight:500;text-overflow:ellipsis;padding-right:26px}
+#hovmoller-blq :is(.hov-ctrl button,.hov-pasos button){font-weight:650;color:var(--hv-action)}
+#hovmoller-blq button:disabled{opacity:.55;cursor:default}
+#hovmoller-blq button:enabled:hover{border-color:var(--hv-action);background-color:var(--hv-soft)}
+#hovmoller-blq :is(select,button,#hovmoller,a,summary):focus-visible{outline:3px solid var(--hv-action);outline-offset:2px}
+#hov-leyenda{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin:10px 0 14px;font-size:.81rem;line-height:1.35}
+#hov-leyenda .hov-rampa{flex:1 0 min(275px,100%)}
+#hov-leyenda .hov-rampa>div:first-of-type{height:9px;border-radius:5px;margin:4px 0}
+#hov-leyenda .hov-rampa>div:last-of-type{position:relative;height:1.4em}
+#hov-leyenda .hov-rampa span{position:absolute;transform:translateX(-50%)}
+#hov-leyenda .hov-rampa span:first-child{transform:none}
+#hov-leyenda .hov-rampa span:last-child{transform:translateX(-100%)}
+#hov-leyenda .hov-claves{flex:2 1 510px;color:var(--hv-sec)}
+#hov-leyenda .hov-claves b{color:var(--hv-ink);font-size:1.05rem}
+#hov-leyenda .hov-claves :is(.hov-sin,.hov-muestra):before{content:"";display:inline-block;width:17px;height:13px;border:1px solid var(--hv-line);vertical-align:middle;margin-right:5px;border-radius:3px;background:repeating-linear-gradient(135deg,transparent 0 4px,#829daa 4px 6px)}
+#hov-leyenda .hov-claves .hov-muestra:before{background:linear-gradient(90deg,#9ade84,#af8f2d,#932567)}
+#hovmoller{position:relative;min-height:300px;isolation:isolate;background:var(--hv-soft);border-radius:11px;font-variant-numeric:tabular-nums}
 #hovmoller canvas,#hovmoller .hov-svg{position:absolute;left:0;top:0}
-#hovmoller .hov-svg text{font-size:11px;fill:#33505e;font-weight:600}
-#hovmoller .hov-puntos text{paint-order:stroke;stroke:#fff;stroke-width:3px}
-#hovmoller .hov-med{stroke:#163547;stroke-width:.8}
-#hovmoller .hov-dga{stroke:#fff;stroke-width:1.2}
-#hovmoller .hov-ahora{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px #0008)}
-#hovmoller .hov-pista{position:absolute;z-index:2;pointer-events:none;background:#fff;border:1px solid #c9d6da;border-radius:6px;padding:4px 7px;font-size:12px;color:#163547;white-space:nowrap;box-shadow:0 2px 6px #0002}
-#hov-leyenda{max-width:520px;margin:4px 0 10px}
-#hov-leyenda .cortes-cont span:first-child{transform:none}
-#hov-leyenda .cortes-cont span:last-child{transform:translateX(-100%)}
-.hov-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
-.hov-ejes{padding-left:20px;margin-bottom:10px}.hov-ejes li{margin:2px 0}
+#hovmoller .hov-svg text{font-size:11px;fill:var(--hv-ink);font-weight:600}
+#hovmoller .hov-med{stroke:#112e41;stroke-width:1.1}
+#hovmoller .hov-dga{stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 0 1px #142937)}
+#hovmoller .hov-sensor{stroke-width:.35}
+#hovmoller .hov-inf{stroke-width:2}
+#hovmoller .hov-foco,#hovmoller .hov-ahora{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px #000e)}
+#hovmoller .hov-foco{stroke:#102631;filter:drop-shadow(0 0 1.5px white)}
+#hovmoller .hov-pista{position:absolute;z-index:2;pointer-events:none;background:var(--hv-bg);border:1px solid var(--hv-line);border-radius:8px;padding:8px 10px;font-size:.8rem;line-height:1.4;color:var(--hv-ink);box-shadow:0 2px 6px #0002;max-width:min(290px,100%);overflow-wrap:anywhere}
+#hovmoller-blq .hov-pie{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--hv-sec);font-size:.85rem;line-height:1.5}
+#hov-dato{flex:1 1 480px;line-height:1.5;border-left:4px solid var(--hv-action);padding:5px 12px;font-size:.93rem;color:var(--hv-ink);overflow-wrap:anywhere}
+#hov-dato a{color:var(--hv-action);text-decoration:underline}
+#hovmoller-blq .hov-pie p{margin:0}
+#hovmoller-blq .hov-pie details{flex:1 0 100%;margin:0;padding:0;border:0;background:none;color:inherit}
+#hovmoller-blq .hov-pie summary{cursor:pointer;color:var(--hv-action);font-weight:650}
+#hovmoller-blq .hov-pie details p{margin-top:7px}
+@media(max-width:620px){
+ #hovmoller-blq .hov-ctrl select{font-size:1rem}
+ #hovmoller-blq .hov-pasos{gap:6px}
+ #hovmoller-blq .hov-pasos button{padding:5px 8px;font-size:.81rem}
+}
 #explore .atajos-entorno [data-go=km-tiempo] span{white-space:nowrap}
 
 /* ficha de una bocatoma de agua potable (mapa.js, fichaCaptacion) */

@@ -21,14 +21,14 @@
  area.onchange=()=>{
   const k=area.value;
   if(k==='red'&&!window.GW.flags.c)$('#gw-main [data-gw=c]').click();
-  if(['mapocho','sf','maipo'].includes(k)&&!window.GW.flags.r)$('#gw-main [data-gw=r]').click();
+  if(['todo','mapocho','sf','maipo'].includes(k)&&!window.GW.flags.r)$('#gw-main [data-gw=r]').click();
   $('.tramo-menu button[data-vista="'+k+'"]').click();
   if(k==='red'||k==='mar')show(true);
  };
  more.onclick=()=>show(more.getAttribute('aria-expanded')!=='true');
  root.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!e.defaultPrevented&&root.classList.contains('ux-open')&&!document.querySelector('dialog[open]')&&!root.classList.contains('expanded')){
-   show(false);more.focus({preventScroll:true})
+  if(e.key==='Escape'&&!e.defaultPrevented&&root.classList.contains('ux-open')&&!document.querySelector('dialog[open]')){
+   e.preventDefault();e.stopPropagation();show(false);more.focus({preventScroll:true})
   }
  });
  $('#idioma').addEventListener('change',update);update();window.addEventListener('load',update)

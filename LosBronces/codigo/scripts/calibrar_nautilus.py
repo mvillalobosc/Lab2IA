@@ -82,6 +82,10 @@ K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
 PENDIENTE = os.environ.get("RIOSIM_PENDIENTE", "0") == "1"
 CORTE = os.environ.get("RIOSIM_CORTE", "1") == "1"
 CANALES = os.environ.get("RIOSIM_CANALES", "1") == "1"
+# Nivel y decaimiento del aporte después del cese del 20-12 dentro de P2 (#114, 28-12). Antes los ajustaba P4
+# (ajuste_cierre.py) sobre el conjunto ya calibrado, y P2 seguía la exponencial de diciembre a nivel completo: con
+# siete días de muestras después del cese, eso sobrestimaba el Mn hasta ×8. RIOSIM_CIERRE=0 vuelve a lo de E1–E6.
+CIERRE = os.environ.get("RIOSIM_CIERRE", "1") == "1"
 RANGO_CORTE_H = (6.0, 24.0)   # desde el 5-12 14:00: entre las 20:00 del 5-12 y el fin del bloque (6-12 14:00)
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
@@ -110,6 +114,9 @@ def rangos_extra(ev):
         r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
     if CORTE:
         r["fin_descarga_h"] = dict(min=RANGO_CORTE_H[0], max=RANGO_CORTE_H[1], nombre="Corte de la descarga del 5-12 (h desde las 14:00)")
+    if CIERRE:    # los mismos rangos que usaba P4 (ajuste_cierre.RANGOS), en escala logarítmica
+        from ajuste_cierre import RANGOS as R_CIERRE
+        r.update({k: dict(v, log=True) for k, v in R_CIERRE.items()})
     if K_ABAJO:   # mismo prior que k_mn, que incluye la pérdida nula (el supuesto de geociencias-sig)
         r["k_mn_abajo"] = dict(ev.cfg["rangos"]["k_mn"], nombre="Pérdida de Mn desde Junta Molina al mar (1/h)")
     return r
@@ -282,7 +289,7 @@ def main():
     meta = dict(completa=bool(SOLO_POSTERIOR is False and (not math.isfinite(LIMITE_S) or termino is not False)),
                 objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
                               abajo=ABAJO, residual_dias=RESIDUAL_DIAS, residual_m=list(RESIDUAL_M), k_abajo=K_ABAJO, pendiente=PENDIENTE,
-                              dga_lab=DGA_LAB, sin_prensa=sorted(SIN_PRENSA), corte=CORTE, canales=CANALES,
+                              dga_lab=DGA_LAB, sin_prensa=sorted(SIN_PRENSA), corte=CORTE, canales=CANALES, cierre=CIERRE,
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)

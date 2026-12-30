@@ -1,8 +1,8 @@
 {
  "fuente": "Laboratorio Ambiental DGA · seguimiento de Los Bronces y de la cuenca del Maipo",
  "sitio": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/",
- "consultado": "2026-12-24",
- "recopilacion": "Los 29 informes del catálogo DGA (2026-12-23), con sus PDF.",
+ "consultado": "2026-12-29",
+ "recopilacion": "Los 38 informes del catálogo DGA (2026-12-28), con sus PDF.",
  "nota": "Los valores se conservan como texto, tal como figuran en el informe, con coma decimal y el indicador «<» del límite de detección. Las muestras de canales no tienen caudal: no indican cuánto metal entró a cada canal. Las muestras «base» son del monitoreo de rutina anterior al evento y dan el nivel de fondo. Estas muestras no se usan en la calibración.",
  "informes": {
   "019/26": {
@@ -104,6 +104,15 @@
    "muestras": 1,
    "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=nrh2xdF11jE=&i=4S19/3v3bI8="
   },
+  "208/24": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20208-24.pdf",
+   "archivo": "informes/208-24.pdf",
+   "sha256": "c82f049ee1e36fef79cb8e274761cffdd77a78d85cb4c58a4be60a64d4ee92f7",
+   "emision": "2025-02-13",
+   "tipo": "NSCA-OBS",
+   "muestras": 6,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=PoKOrO9qkkE=&i=QMtK77mXtK0="
+  },
   "208/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20208-26.pdf",
    "archivo": "informes/208-26.pdf",
@@ -112,6 +121,15 @@
    "tipo": "NSCA",
    "muestras": 2,
    "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=4RJN4usslw4=&i=r6z0CGnHOwE="
+  },
+  "209/25-C": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20209-25-C.pdf",
+   "archivo": "informes/209-25-C.pdf",
+   "sha256": "c82f049ee1e36fef79cb8e274761cffdd77a78d85cb4c58a4be60a64d4ee92f7",
+   "emision": "2026-10-27",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=IhNIhZNDozM=&i=6IcE9z4rqf0="
   },
   "219/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20219-26.pdf",
@@ -166,6 +184,15 @@
    "tipo": "NSCA",
    "muestras": 2,
    "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=jUnnTq4NxT4=&i=hd8Zhbl92h4="
+  },
+  "335/24": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20335-24.pdf",
+   "archivo": "informes/335-24.pdf",
+   "sha256": "c82f049ee1e36fef79cb8e274761cffdd77a78d85cb4c58a4be60a64d4ee92f7",
+   "emision": "2025-04-21",
+   "tipo": "NSCA- OBSERVACION",
+   "muestras": 6,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=xLSV5ZZJi8s=&i=0LtRIO1xjTo="
   },
   "391/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20391-26.pdf",
@@ -270,18 +297,72 @@
    "tipo": "INCIDENCIA AMBIENTAL",
    "muestras": 3,
    "validacion": "https://firmador.mop.gob.cl/validar?d=KOYOFKhGrMEeKBfV37whJw"
+  },
+  "428/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20428-26.pdf",
+   "archivo": "informes/428-26.pdf",
+   "sha256": "67df40cb24df2a9888536441a7b5e0dc80bfd4efd2f3e7041dd73c481d4d155a",
+   "emision": "2026-12-24",
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=_Gf2c7NK7Z42W6df5jLibA"
+  },
+  "429/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20429-26.pdf",
+   "archivo": "informes/429-26.pdf",
+   "sha256": "cc418a65ff171b8300c58f5eda3b29862b1eef6b08774825fafcb1a51c6e42e8",
+   "emision": "2026-12-24",
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 5,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=_4g8Nw5Yo5QMu6PYMufHMg"
+  },
+  "430/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20430-26.pdf",
+   "archivo": "informes/430-26.pdf",
+   "sha256": "ce709747dd9e097dd86a6a2e4f2c916b42fcbb0ea11b96b324b614e65a544e0b",
+   "emision": "2026-12-28",
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=KohUZRl8i0nI_BFMTcDxFg"
+  },
+  "431/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20431-26.pdf",
+   "archivo": "informes/431-26.pdf",
+   "sha256": "3ea2f0f4963a29a6c47967f88db41b095e625db32e3a117ff52844443539dfc2",
+   "emision": "2026-12-28",
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=wLd9LrrayZLGMPGYAseAPQ"
+  },
+  "433/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20433-26.pdf",
+   "archivo": "informes/433-26.pdf",
+   "sha256": "81cff935880c1a39bdb0a0b21b3bf54256c5e33da68ec17bd0854c2a2ec33ce9",
+   "emision": "2026-12-28",
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=Yhg92o-qhS8doa81XqFrVA"
+  },
+  "457/25": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20457-25.pdf",
+   "archivo": "informes/457-25.pdf",
+   "sha256": "c82f049ee1e36fef79cb8e274761cffdd77a78d85cb4c58a4be60a64d4ee92f7",
+   "emision": "2026-02-03",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=KOsnN9364Io=&i=byHEjZHEQck="
   }
  },
  "filas": {
-  "muestras": 90,
-  "parametros": 2489
+  "muestras": 123,
+  "parametros": 3552
  },
  "catalogo": {
   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
   "formato": "LADGA-5.10-01-01",
-  "generado": "2026-12-23T23:59:22+00:00",
+  "generado": "2026-12-28T21:30:36+00:00",
   "archivo": "catalogo.json",
-  "sha256": "951c13f25f64986ae33f296f0c03a5643bcc526616384b6d9b98e5b1c5a7d1c5",
-  "informes": 29
+  "sha256": "ebcf899fbf2a042d84f85041e3c1ac0900b6c436e0cd0364a795da4a53221900",
+  "informes": 38
  }
 }

@@ -27,6 +27,9 @@ comparan por separado el nivel y la rapidez con que baja.
                                                        # muestras, por ejemplo después de agregar caudales nuevos
     uv run python scripts/ajuste_cierre.py --aplicar   # además agrega los parámetros a data/calibracion.json
                                                        # (después: ajuste_abajo.py --aplicar y calibrar.py --rehacer-bandas)
+    uv run python scripts/ajuste_cierre.py --sostenido --salida data/experimentos/ajuste_cierre_sostenido.json
+        # agrega `cierre_s`, un aporte que no decae después del cese (la filtración sigue, #114); con --salida, el
+        # resultado va a otro archivo y data/ajuste_cierre.json no cambia (comparación)
 """
 import json
 import sys
@@ -46,6 +49,10 @@ RANGOS = {   # rangos previos, en escala logarítmica
     "cierre_m": dict(min=0.1, max=3.0, nombre="Aporte residual al cese del 20-12, frente a la exponencial de diciembre"),
     "cierre_tau_h": dict(min=10.0, max=1000.0, nombre="Decaimiento del aporte después del cese del 20-12 (h)"),
 }
+SOSTENIDO = {"cierre_s": dict(min=0.01, max=3.0, nombre="Aporte sostenido después del cese del 20-12, que no decae, frente a la exponencial de diciembre")}
+if "--sostenido" in sys.argv:
+    RANGOS = {**RANGOS, **SOSTENIDO}
+SALIDA = RAIZ / (sys.argv[sys.argv.index("--salida") + 1] if "--salida" in sys.argv else "data/ajuste_cierre.json")
 GRUPOS = ("estero", "junta", "san_enrique")
 SAN_ENRIQUE = "C-ARR"                     # la captación queda en el Mapocho, 0,5 km sobre la junta con el Arrayán
 SISS_EN_AJUSTE = ("2026-12-24", "12:00")  # única lectura de la SISS que entró al ajuste; las demás son de prueba
@@ -178,13 +185,18 @@ def main():
     for f in filas:
         print(f"  {f['grupo']:12}{f['punto']:7} h {f['h']:6.1f}  medido {f['medido']:6.3f}  sin {f['antes'][1]:6.2f}  con {f['despues'][1]:6.3f} ({f['despues'][0]:.3f}–{f['despues'][2]:.3f})")
     print({k: {c: round(v, 2) for c, v in g.items()} for k, g in grupos.items()})
+    print(f"prueba (SISS, no entra en el ajuste): error típico ×{tipico(filas, 'prueba', 'antes'):.2f} sin ajuste → ×{tipico(filas, 'prueba', 'despues'):.2f}")
+    print(json.dumps(comprobacion(filas), ensure_ascii=False))
     salida = dict(metodo="GLUE por rechazo en dos rondas sobre el conjunto ya calibrado; nada anterior al cese del 20-12 cambia", semilla=SEMILLA,
                   por_miembro=list(POR_MIEMBRO), simulaciones=int(M + z.shape[1]), miembros=M, desde=ev.cfg["cierre"]["desde"], grupos=grupos,
                   puntaje=dict(sin_ajuste=float(np.median(puntaje(obs, err(z0)))), con_ajuste=float(np.median(s[el]))), parametros=params,
                   observaciones=filas, comprobacion=comprobacion(filas), caudales_hasta=ev.dga_linea[-1]["fecha_hora"], conjunto={k: [float(f"{v:.6g}") for v in acept[k]] for k in RANGOS})
-    (RAIZ / "data/ajuste_cierre.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Guardado en data/ajuste_cierre.json ({time.time() - t0:.0f} s)")
+    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Guardado en {SALIDA.relative_to(RAIZ)} ({time.time() - t0:.0f} s)")
     if "--aplicar" in sys.argv:
+        for k in set(SOSTENIDO) - set(RANGOS):      # sin --sostenido, no queda un cierre_s de una corrida anterior
+            for b in ("conjunto", "parametros", "mejor"):
+                cal[b].pop(k, None)
         for k in RANGOS:
             cal["conjunto"][k] = salida["conjunto"][k]
             cal["parametros"][k] = {c: params[k][c] for c in ("nombre", "min", "max", "p05", "p50", "p95", "mejor")}

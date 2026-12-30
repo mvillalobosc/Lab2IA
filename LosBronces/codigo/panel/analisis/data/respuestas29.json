@@ -1,0 +1,37 @@
+{
+  "las_mercedes": {
+    "muestra": "2026-12-26T17:00",
+    "laboratorio": "ANAM",
+    "unidad": "mg/L",
+    "mn": 0.21,
+    "cu": 0.254,
+    "fuente": "ACHIPIA · Minuta técnica 15",
+    "url": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf#page=9"
+  },
+  "minsal": {
+    "fecha": "2026-12-26",
+    "url": "https://www.minsal.cl/ministerio-de-salud-restringe-venta-de-lechugas-solo-del-predio-donde-se-detecto-muestra-contaminada/"
+  },
+  "siss": {
+    "fecha": "2026-12-29",
+    "url": "https://www.siss.gob.cl/589/w3-article-24075.html"
+  },
+  "suelo": {
+    "fuente": "ACHIPIA · Minuta técnica 15, sección El estado medido del suelo",
+    "url": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf#page=21",
+    "publicacion": "2026-12-27",
+    "inicio": "2026-12-10",
+    "fin": "2026-12-15",
+    "parametro": "cu",
+    "unidad": "mg/kg",
+    "n": 9,
+    "min": 29.7,
+    "max": 259,
+    "mediana": 120,
+    "regional": 66,
+    "referencia": "Cuenca del Mapocho Bajo",
+    "declaracion": "https://schcs.cl/declaracion-publica-ante-las-descargas-de-la-mina-los-bronces-al-rio-mapocho/",
+    "fecha_declaracion": "2026-12-22",
+    "consultado": "2026-12-30"
+  }
+}

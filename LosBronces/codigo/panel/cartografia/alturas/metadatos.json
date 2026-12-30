@@ -1,0 +1,80 @@
+{
+  "crs": "EPSG:3857",
+  "bbox_m": [
+    -8061966.24729411,
+    -4070118.8821290648,
+    -7748880.1794380285,
+    -3874440.089719014
+  ],
+  "pixel_m": 76.43702828517625,
+  "ancho": 4096,
+  "alto": 2560,
+  "vertical": "EGM2008",
+  "gdal": "GDAL 3.10.3, released 2025/04/01",
+  "origenes": [
+    {
+      "archivo": "Copernicus_DSM_COG_10_S33_00_W070_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S33_00_W070_00_DEM/Copernicus_DSM_COG_10_S33_00_W070_00_DEM.tif",
+      "sha256": "67fa8d1ee0a378aacb091f2afe5badc694da19f9df0e31201afe0cc4669f5643"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S33_00_W071_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S33_00_W071_00_DEM/Copernicus_DSM_COG_10_S33_00_W071_00_DEM.tif",
+      "sha256": "dd4f091f88edef2389204482a792b3c2ad47333e37bad941d29b119744ab75a0"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S33_00_W072_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S33_00_W072_00_DEM/Copernicus_DSM_COG_10_S33_00_W072_00_DEM.tif",
+      "sha256": "48f07f28c59fcd6bef15ba194e2be2b3c72ae52e75ecf33c316d0f083d8183e7"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S34_00_W070_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W070_00_DEM/Copernicus_DSM_COG_10_S34_00_W070_00_DEM.tif",
+      "sha256": "6328b7153ab5a7cb02fa7024b66b1c07fd8f6ac321582c634e283875e7992f1f"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W071_00_DEM/Copernicus_DSM_COG_10_S34_00_W071_00_DEM.tif",
+      "sha256": "a27fc1c1b4ef86047f3d7523c222fdbb322a3e3aff09bb6a7d5d30b6fe2c91c1"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S34_00_W072_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S34_00_W072_00_DEM/Copernicus_DSM_COG_10_S34_00_W072_00_DEM.tif",
+      "sha256": "41d64133c16b5704183212363bf0d2e735f36d1003491e5c28c3a52bd00dbc89"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S35_00_W070_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_W070_00_DEM/Copernicus_DSM_COG_10_S35_00_W070_00_DEM.tif",
+      "sha256": "0900e29f7fb8e2efdb231bbe2cf4123412af12a25312fa7e61925b3562515e88"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S35_00_W071_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_W071_00_DEM/Copernicus_DSM_COG_10_S35_00_W071_00_DEM.tif",
+      "sha256": "fe1be08d426a880525f929cd480e528f4e3a2ef49be942f739a7c30ded80a4d6"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S35_00_W072_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_W072_00_DEM/Copernicus_DSM_COG_10_S35_00_W072_00_DEM.tif",
+      "sha256": "339abdbf8645b6e54adb45f8b47fa1b8a913a08c80b94950c89e82c67c68aed0"
+    },
+    {
+      "archivo": "Copernicus_DSM_COG_10_S35_00_W073_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_W073_00_DEM/Copernicus_DSM_COG_10_S35_00_W073_00_DEM.tif",
+      "sha256": "011f8927917da02b2ef9618a58a26fa5007ebccef4f252c0029bfec330a23f1f"
+    },
+    {
+      "archivo": "NOAA_S30_W075.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_S30W075_surface.tif",
+      "sha256": "cef95374a80807c534b8e1f284b460c9268c48cdfac5c0c9f5feff0ed32f9eec"
+    }
+  ],
+  "costa": {
+    "fuente": "GSHHG f, nivel 1 (Wessel y Smith), simplificada a ~150 m",
+    "sha256": "24100b46645ccd733c98acfa34ef5f79566a4c0896e4c59c1c0d351c490c3068"
+  },
+  "salidas": {
+    "dem": "5a892574fc004d3b31b01904c90e0f3719d94876092539641bd11d3faf00606b",
+    "bathy": "f14131d513e8e0d396fe92f178938b13a834458dae75bed215644c74367d690c",
+    "ocean": "562f7d8d5fd65521e0c472f52846babc741babe04bf8d92beb47ff216c4170db"
+  }
+}

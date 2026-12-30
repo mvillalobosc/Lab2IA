@@ -1,0 +1,84 @@
+/* Búsqueda local sobre el trazado. El diálogo usa una superficie propia en ambos temas. */
+html:has(#ce-dialog[open]){overflow:hidden}
+.lb #ce-dialog{color-scheme:light;position:fixed;inset:0;margin:auto;box-sizing:border-box;max-height:92dvh;width:min(94vw,646px);max-width:96vw;border:0;border-radius:20px;padding:0;background:#fff;color:#103643;box-shadow:0 16px 70px #022d4355;line-height:1.4;text-align:left;overscroll-behavior:contain;overflow-y:auto;overflow-wrap:anywhere}
+#ce-dialog::backdrop{background:#061e2bbf;backdrop-filter:blur(3px)}
+#ce-dialog *{box-sizing:border-box}
+#ce-dialog .ce-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:17px 22px;background:#eff8f6;border-bottom:1px solid #c6dfd9;gap:10px}
+#ce-dialog .ce-head small{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;font-weight:720;color:#006c60}
+#ce-dialog h2{font-size:1.29rem;line-height:1.2;margin:3px 0 0;color:#103643}
+#ce-dialog .ce-wrap{padding:18px 22px 21px}
+#ce-dialog :is(button,select,input[type=search]){display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;border-radius:10px;padding:9px 12px;border:1px solid #9ebdbc;color:#123e4a;background:white;cursor:pointer;min-height:43px;font-weight:660;font-size:.9rem;line-height:1.2;min-width:0;white-space:normal}
+#ce-dialog :is(button,select):hover{background:#eff8f6;border-color:#00685e}
+#ce-dialog :is(button,select,input,a):focus-visible{outline:3px solid #0069a5;outline-offset:2px}
+#ce-dialog button.ce-primary,#ce-dialog .ce-params [aria-pressed=true]{background:#00665d;border-color:#00665d;color:white}
+#ce-dialog button.ce-primary:hover{background:#024941}
+#ce-dialog #ce-close{flex:none;min-height:40px;height:40px;width:40px;border-color:transparent;border-radius:50%;font-size:1.45rem;font-weight:500;padding:0}
+#ce-dialog #ce-close:hover{border-color:#54988f}
+#ce-dialog label{font-weight:650;font-size:.94rem}
+#ce-dialog .ce-row{display:flex;gap:8px;align-items:stretch;margin-top:7px}
+#ce-dialog input[type=search]{font-size:1rem;font-weight:450;flex:1;width:100%;cursor:text}
+#ce-dialog input::placeholder{color:#546870}
+#ce-dialog .ce-controls{flex-wrap:wrap}
+#ce-dialog .ce-controls select{flex:1 0 13em;padding-inline:10px;max-width:100%;text-overflow:ellipsis}
+#ce-dialog #ce-geo{background:#e8f5f1;color:#005850;flex:1 0 auto}
+#ce-dialog #ce-geo svg{flex:none}
+#ce-dialog p,#ce-dialog #ce-notice{font-size:.84rem;margin:11px 0 0;line-height:1.48;color:#405d6a}
+#ce-dialog #ce-notice{font-size:.805rem}
+#ce-dialog a{color:#005f59;text-decoration:underline;text-underline-offset:2px}
+#ce-dialog #ce-status:not(:empty){padding:12px;margin-top:12px;border-radius:9px;background:#eef5f8;font-size:.9rem}
+#ce-dialog .ce-place{width:100%;text-align:left;justify-content:start;margin-top:7px}
+#ce-dialog .ce-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:7px;margin:17px 0 12px;border-top:1px solid #d0dfe0;padding-top:13px}
+#ce-dialog .ce-modes button{align-items:start;flex-direction:column;text-align:left;justify-content:start;line-height:1.25;gap:4px;font-size:1rem}
+#ce-dialog .ce-modes small{font-size:.76rem;color:#3d5b65;font-weight:500}
+#ce-dialog .ce-modes [aria-pressed=true]{border-color:#00665d;background:#e9f7f2;box-shadow:inset 0 0 0 1px #00665d;color:#005148}
+#ce-dialog .ce-params{display:flex;flex-wrap:wrap;gap:6px}
+#ce-dialog .ce-params button{min-height:37px;padding:7px 10px;font-size:.83rem}
+#ce-dialog .ce-chart{background:#f3f8f8;border-radius:13px;margin-top:10px;padding:13px 15px 12px}
+#ce-dialog .ce-stamp{display:flex;align-items:baseline;gap:2px 12px;justify-content:space-between;flex-wrap:wrap;font-size:.8rem;color:#3e5a62;font-variant-numeric:tabular-nums}
+#ce-dialog #ce-val{font-size:1.32rem;color:#005a51}
+#ce-dialog #ce-when{color:#193a4a}
+#ce-dialog .ce-plot{position:relative;cursor:crosshair;padding-top:17px;margin-top:6px}
+#ce-dialog .ce-plot span{position:absolute;top:0;left:0;font-size:.77rem;color:#516975}
+#ce-dialog .ce-plot svg{display:block;width:100%;height:clamp(86px,15vh,143px);overflow:visible}
+#ce-dialog #ce-hour{width:100%;margin:0;display:block;accent-color:#00665d;cursor:pointer;height:31px}
+#ce-dialog #ce-sample{font-size:.86rem;margin-top:12px;border-left:3px solid #23689a;padding-left:11px;line-height:1.47}
+#ce-dialog #ce-sample b{display:block;color:#184f76;margin-bottom:2px}
+#ce-dialog .ce-caution{background:#fff6e3;color:#594625;border-radius:9px;padding:10px 12px}
+#ce-dialog .ce-actions{display:flex;gap:8px;justify-content:space-between;position:sticky;bottom:0;margin:10px 0 -12px;padding:9px 0;background:white;border-top:1px solid #d6e1e4}
+#ce-dialog{scroll-padding:80px 0}
+#ce-dialog .ce-ref+.ce-modes{margin-top:10px;padding-top:9px}
+#ce-dialog #ce-sample summary{cursor:pointer;font-size:.805rem;padding:5px 0 0;color:#005f59}
+#water .ce-pin{cursor:pointer;filter:drop-shadow(0 2px 2px #082e3861)}
+#water .ce-pin:focus-visible{outline:3px solid #052e3e;outline-offset:4px}
+@media(max-width:510px){
+ #ce-dialog .ce-wrap{padding:14px}
+ #ce-dialog .ce-head{padding:12px 14px}
+ #ce-dialog h2{font-size:1.12rem}
+ #ce-dialog .ce-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ce-dialog .ce-modes button{font-size:.88rem;padding:9px}
+ #ce-dialog .ce-controls select{font-size:.81rem;flex-basis:10em;padding-inline:6px}
+ #ce-dialog #ce-geo{font-size:.81rem;padding-inline:8px;gap:4px}
+ #ce-dialog .ce-params button{flex:1;font-size:.8rem;padding:7px 5px}
+ #ce-dialog .ce-stamp{font-size:.77rem}
+ #ce-dialog .ce-actions button{flex:1;font-size:.83rem;padding:7px}
+ #ce-dialog .ce-chart{padding:11px 10px 8px}
+}
+html[data-tema=oscuro] .lb #ce-dialog{background:#102c36;color:#f3fbfc;color-scheme:dark}
+html[data-tema=oscuro] #ce-dialog :is(.ce-head,.ce-chart,#ce-status:not(:empty),.lectura-datos thead){background:#193a47;border-color:#567480}
+html[data-tema=oscuro] #ce-dialog :is(h2,button,select,input[type=search]),html[data-tema=oscuro] #ce-dialog #ce-when{color:#f3fbfc}
+html[data-tema=oscuro] #ce-dialog :is(button,select,input[type=search]),html[data-tema=oscuro] #ce-dialog :is(#ce-close,#ce-geo){background:#183742;border-color:#79949c}
+html[data-tema=oscuro] #ce-dialog :is(button,select):hover{background:#274f5c}
+html[data-tema=oscuro] #ce-dialog :is(.ce-modes button,.ce-params button)[aria-pressed=true],html[data-tema=oscuro] #ce-dialog button.ce-primary{background:#91e3d4;color:#092d36;border-color:#91e3d4;box-shadow:none}
+html[data-tema=oscuro] #ce-dialog :is(.ce-head small,#ce-val,a,#ce-sample summary,.lectura-datos){color:#97ecdf}
+html[data-tema=oscuro] #ce-dialog :is(.ce-plot span,.ce-stamp,.ce-modes small,p),html[data-tema=oscuro] #ce-dialog #ce-notice,html[data-tema=oscuro] #ce-dialog input::placeholder{color:#cfe5ec}
+html[data-tema=oscuro] #ce-dialog .ce-modes [aria-pressed=true] small{color:#113c44}
+html[data-tema=oscuro] #ce-dialog #ce-sample{border-color:#9dd7ff}
+html[data-tema=oscuro] #ce-dialog #ce-sample b{color:#9dd7ff}
+html[data-tema=oscuro] #ce-dialog .ce-caution{background:#3d331c;color:#fff1d6}
+html[data-tema=oscuro] #ce-dialog .ce-actions{background:#102c36;border-color:#567480}
+html[data-tema=oscuro] #ce-dialog :focus-visible{outline-color:#ffe6aa}
+html[data-tema=oscuro] #ce-dialog #ce-hour{accent-color:#91e3d4}
+html[data-tema=oscuro] #ce-dialog .ce-plot path:nth-of-type(1){stroke:#476979}
+html[data-tema=oscuro] #ce-dialog .ce-plot path:nth-of-type(2){fill:#428a88}
+html[data-tema=oscuro] #ce-dialog .ce-plot path:nth-of-type(3){stroke:#95f6df}
+html[data-tema=oscuro] #ce-dialog #ce-time{stroke:#ffca74}

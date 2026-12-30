@@ -35,7 +35,10 @@ def _sig(v: float, n: int = 3) -> float:
 
 
 # Punto del cauce principal de cada estación DGA (las demás son afluentes o canales y no tienen punto del modelo).
-PUNTO_DGA = (("SAN FRANCISCO ANTES", "SF-AYL"), ("FRA NSCA", "SF-AYL"), ("LOS ALMENDROS", "DGA-LA"), ("HUALTATAS", "HUA"))
+# El Monte, la junta con el Zanjón de la Aguada, el Puente Lo Gallardo y «Confluencia / La Disputada» no coinciden con un
+# punto del modelo: quedan en las tablas, sin punto.
+PUNTO_DGA = (("SAN FRANCISCO ANTES", "SF-AYL"), ("FRA NSCA", "SF-AYL"), ("LOS ALMENDROS", "DGA-LA"), ("HUALTATAS", "HUA"),
+             ("JUNTA ESTERO COLINA", "COL"), ("CABIMBAO", "CAB"), ("DESEMBOCADURA RIO MAIPO", "MAR"))
 
 
 def _punto_dga(lugar: str) -> str | None:

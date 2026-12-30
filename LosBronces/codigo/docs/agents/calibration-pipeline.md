@@ -14,7 +14,7 @@ Stages P1–P8 are pipeline steps. They are not experiments: experiments are nam
 | **P1** Data and observation operator | Every series the model is compared with, built from the committed data | `riosim/observaciones.py` (series), `data/evento.json` (time window, sources, priors) | in memory, inside P2 | production |
 | **P2** Parametric posterior | Nested sampling over the parameters of the discharge, the residual source and the river | `scripts/calibrar_nautilus.py` | `data/experimentos/E<n>_<name>.{json,log,npz}` with `RIOSIM_SALIDA`. Without it, `data/calibracion.json` | production |
 | **P3** Promotion | The user chooses which experiment becomes the published calibration | — (user decision) | `data/calibracion.json` | production |
-| **P4** Conditional fits on the ensemble | Rejection fits that add parameters without moving those of P2, in this order: (a) `ajuste_cierre.py` → `cierre_m`, `cierre_tau_h` (after the stop of 20-12); (b) `ajuste_abajo.py` → `fU_bajo`, `k_cu_bajo` (Mapocho below Los Almendros) | `scripts/ajuste_cierre.py`, `scripts/ajuste_abajo.py` | `data/ajuste_cierre.json`, `data/ajuste_abajo.json`, and both blocks inside `data/calibracion.json` | production (#92) |
+| **P4** Conditional fits on the ensemble | Rejection fits that add parameters without moving those of P2, in this order: (a) `ajuste_cierre.py --sostenido` → `cierre_m`, `cierre_tau_h` and `cierre_s`, a sustained input that does not decay (after the stop of 20-12; the seepage continued, #114). Since E7 it overrides the `cierre_*` that P2 samples: with P2's values the model overshot the stream on 21-12 and fell faster than the SISS readings; (b) `ajuste_abajo.py` → `fU_bajo`, `k_cu_bajo` (Mapocho below Los Almendros) | `scripts/ajuste_cierre.py`, `scripts/ajuste_abajo.py` | `data/ajuste_cierre.json`, `data/ajuste_abajo.json`, and both blocks inside `data/calibracion.json` | production (#92) |
 | **P5** Source as a linear inverse problem | Per posterior member, with its hydraulics fixed, estimate the discharge per time block (`x ≥ 0`, TV or smooth regularisation, λ by validation or the L-curve). See `science.md` §5 | `riosim/inversa.py`, `scripts/fuente_inversa.py` (`uv run --group inversa`), `panel/analisis/descarga_reconstruida.py` (export) | `panel/analisis/data/descarga_reconstruida.json` | **required check, diagnostic only**: re-run after every P4 (§2c) and shown in Methodology §04. It does not feed P6–P8 (#45, #77) |
 | **P6** Bands and mass to the sea | Re-runs the published parameter set (P3 + P4) with the current code and data | `scripts/calibrar.py --rehacer-bandas` | bands and mass to the sea in `data/calibracion.json`, `data/mar/flujo_mar.npz` | production |
 | **P7** Sea | Drift with OpenDrift, weighted by the member fluxes of P6 | `scripts/mar/deriva.py`, `scripts/mar/ponderar.py` | `data/mar/respuesta/`, `data/mar/campos.json` | production. **Always** re-run when P2 or P6 changes, with ocean forcing up to the last day of samples (AGENTS.md rule 14) |
@@ -70,7 +70,7 @@ P5 is re-run after every P4, on the members of the promoted experiment (its `.np
 uv run --group inversa --group graficos python scripts/fuente_inversa.py --agua --miembros 200 --lambda-por-miembro 20 \
   --referencia data/experimentos/<promoted E>.json \
   --salida data/experimentos/inversa_mn_cu_so4_agua.json --figura data/experimentos/graficos/inversa_mn_cu_so4_agua.png
-uv run python panel/analisis/descarga_reconstruida.py
+uv run python panel/analisis/descarga_reconstruida.py data/experimentos/inversa_mn_cu_so4_agua.json
 ```
 
 It takes about an hour. Compare the reconstruction with the parametric source of P2 + P4 and write
@@ -112,7 +112,7 @@ Samples are published every morning. The goal is to put them on the page the sam
    - from the stop: an exponential residual (`residual_Q`, `residual_tau_h`) with one factor per day from 5 to 17-12
      (`residual_m05` … `residual_m17`, `riosim/evento.py`);
    - from 18-12: the exponential alone;
-   - from the cessation of 20-12: the level and decay fitted by P4 (`ajuste_cierre.py`).
+   - from the cessation of 20-12: the level, decay and sustained input fitted by P4 (`ajuste_cierre.py --sostenido`).
 
    Compare the new day's samples with the current posterior, point by point and species by species.
    - **No systematic misfit:** the source function holds. Use the incremental update (step 3).

@@ -74,6 +74,6 @@ rotulos('prensa',(r,i)=>({nota:['Se desconoce la hora y si se midió manganeso t
   addEventListener('resize', revisar);
   document.addEventListener('click', revisar);
   document.addEventListener('DOMContentLoaded', () => new MutationObserver(revisar).observe(document.body, {subtree: true, childList: true}));
-  document.addEventListener('toggle', (e) => {if(e.target.tagName==='DETAILS' && e.target.open) todos();},true);
+  document.addEventListener('toggle', (e) => {if(e.target.tagName==='DETAILS' && !e.target.matches('.lectura-datos, .ac-dialog details') && e.target.open) todos();},true);
   window.__redibujar = todos;
 })();

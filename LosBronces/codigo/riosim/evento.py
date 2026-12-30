@@ -127,17 +127,8 @@ class Evento:
         ult = max(int(r["documento"]) for r in filas)
         self.doc_descarga = ult
         self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
-        if ult == 53 and any("20261223_Balance" in r["archivo"] for r in self.descargas):
-            # La nueva hoja dejó en blanco descargas históricas. Conservamos la serie previa
-            # hasta el fin del balance anterior y el horario explícito de la nota P53.
-            # El resumen de 24 h y el de 14 h se conservan en el CSV sin sumarlos dos veces.
-            self.descargas = [r for r in filas if r["documento"]=="49" and r["resumen"]=="0"]
-            ref = next(r for r in filas if r["documento"]=="53" and r["inicio"]=="2026-12-22T14:00" and r["resumen"]=="1")
-            for a,b,h,q in [("22T14:00","23T11:00",21,0),("23T11:00","23T18:18",7.3,1)]:
-                self.descargas.append(dict(ref,inicio="2026-12-"+a,fin="2026-12-"+b,horas=str(h),
-                    resumen="0",descarga_sf=str(q),descarga_pls=str(q),
-                    comentario=ref["comentario"] if q else "Sin descarga informada en este intervalo."))
-
+        # El balance del documento 53 dejó en blanco descargas históricas y necesitaba un parche; desde el 54 cada
+        # balance trae la historia completa (el 64 coincide con el 49), así que se usa siempre el último (#114).
 
     @_memo
     def _muestras_efluente(self, pu):
@@ -413,6 +404,8 @@ class Evento:
         - informada: intervalos del último balance del titular × `factor`.
         - supuesta: tramos sin balance publicado (`descarga_supuesta`), con el caudal supuesto × `factor`, que baja
           hasta la fracción `cierre_frac` al final (calibrada; 1 = constante).
+        - continuada (`continuar_descarga`): desde el fin del último balance hasta `hasta` (o el fin de la ventana),
+          la última tasa informada × `factor`, constante. Es un supuesto: el titular informa cada día que se mantiene.
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
         - factor_pls: factor propio para la descarga informada o supuesta de PLS (19 y 20-12); si falta, se usa factor.
@@ -487,6 +480,13 @@ class Evento:
             agregar("informada", r, cortada if r["inicio"] == corte else (lambda h0, a, b: solape(h0, h0 + 1, a, b)))
         for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
             agregar("supuesta", r, cierre, estimado=True)
+        cont = cfg.get("continuar_descarga")
+        if cont:   # después del último balance, la última tasa informada sigue igual hasta `hasta` (supuesto, 28-12)
+            ult = max((r for r in self.descargas if float(r["descarga_sf"] or 0) > 0), key=lambda r: r["fin"])
+            fin = cont.get("hasta") or (dt.datetime.fromisoformat(cfg["t0"]) + dt.timedelta(hours=H)).isoformat(timespec="minutes")
+            if fin > ult["fin"]:
+                agregar("continuada", dict(ult, inicio=ult["fin"], fin=fin, comentario=cont["nota"]),
+                        lambda h0, a, b: solape(h0, h0 + 1, a, b), estimado=True)
         if "rebalse_Q" in p:
             w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
             ini = np.asarray(p["rebalse_inicio_h"], float)
@@ -518,12 +518,17 @@ class Evento:
 
             # Después del cese informado (evento.json → cierre) lo medido cae en días y no en semanas. `cierre_m` es el
             # nivel del aporte al cese frente a la exponencial de diciembre, y `cierre_tau_h`, su decaimiento desde ahí
-            # (scripts/ajuste_cierre.py). Sin estos parámetros el residual sigue como antes.
+            # (scripts/ajuste_cierre.py). `cierre_s`, opcional, es un aporte sostenido que no decae después del cese
+            # (la filtración sigue activa, #114), en la misma escala que `cierre_m`. Sin estos parámetros el residual
+            # sigue como antes.
             tc = horas(self.t0, *cfg["cierre"]["desde"].split("T")) if "cierre_tau_h" in p else math.inf
 
             def cierre(h0):
                 c = h0 + 0.5
-                return 1.0 if c <= tc else np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
+                if c <= tc:
+                    return 1.0
+                return (np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
+                        + np.asarray(p.get("cierre_s", 0.0), float))
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=self.comp_agua(cr),
                             q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-np.maximum(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))

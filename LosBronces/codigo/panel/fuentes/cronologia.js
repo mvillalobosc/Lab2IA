@@ -1,15 +1,15 @@
-// Actualización editorial del 27 de diciembre. Las mediciones y los balances conservan sus fechas originales.
+// Actualización editorial del 30 de diciembre. Las mediciones y los balances conservan sus fechas originales.
 (()=>{
  const d=window.__DATOS;
  const anteriores=Object.fromEntries(d.cronologia.map(e=>[e.fecha,e.url]));
  const sma='https://portal.sma.gob.cl/index.php/';
  const fuentes={
  reporte24:['Gobierno de Chile · Reporte Mapocho','https://www.gob.cl/reportemapocho/'],anexo23:['SNIFA · 23 dic','https://snifa.sma.gob.cl/General/Descargar/2071400009425'],
-lt:["La Tercera · Pulso", "https://www.latercera.com/pulso/noticia/valen-hasta-45-millones-por-hectarea-los-campos-de-ocho-comunas-de-la-rm-que-podria-complicar-la-crisis-de-los-bronces/"],res:["DGA · Resolución 2425", "https://dga.mop.gob.cl/uploads/sites/13/2026/12/Res-ex-2425-1.pdf"],mall22:["El Maipo · Mallarauco", "https://elmaipo.cl/mallarauco-enfrenta-incertidumbre-por-el-riego-melipilla-se-suma-a-acciones-legales-contra-anglo-american/"],gore:["Gobierno de Santiago", "https://www.gobiernosantiago.cl/2026/12/15/informe-del-gobierno-de-santiago-revela-que-el-manganeso-en-el-rio-mapocho-alcanzo-casi-94-veces-el-limite-para-riego/"],lb:["Municipalidad de Lo Barnechea", "https://lobarnechea.cl/Noticias/nuevo-informe-municipal-revela-que-concentracion-de-manganeso-en-la-cuenca-del-rio-mapocho-aumento-hasta-un-434-cinco-dias-despues-de-la-emergencia-ambiental/"],sn:["SNIFA · documento 44", "https://snifa.sma.gob.cl/General/Descargar/2071300009408"],
+lt:["La Tercera · Pulso", "https://www.latercera.com/pulso/noticia/valen-hasta-45-millones-por-hectarea-los-campos-de-ocho-comunas-de-la-rm-que-podria-complicar-la-crisis-de-los-bronces/"],res:["DGA · Resolución 2425", "https://dga.mop.gob.cl/uploads/sites/13/2026/12/Res-ex-2425-1.pdf"],mall22:["El Maipo · Mallarauco", "https://elmaipo.cl/mallarauco-enfrenta-incertidumbre-por-el-riego-melipilla-se-suma-a-acciones-legales-contra-anglo-american/"],gore:["Gobierno de Santiago", "https://www.gobiernosantiago.cl/2026/12/15/informe-del-gobierno-de-santiago-revela-que-el-manganeso-en-el-rio-mapocho-alcanzo-casi-94-veces-el-limite-para-riego/"],lb:["Municipalidad de Lo Barnechea", "https://lobarnechea.cl/Noticias/nuevo-informe-municipal-revela-que-concentracion-de-manganeso-en-la-cuenca-del-rio-mapocho-aumento-hasta-un-434-cinco-dias-despues-de-la-emergencia-ambiental/"],sn:["SNIFA · documento 46", "https://snifa.sma.gob.cl/General/Descargar/2071300009408"],
 muestra:["ADN Radio", "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/"],cierre:["El Diario de Curacaví", "https://eldiariodecuracavi.cl/actualidad/ministerio-de-agricultura-decreta-emergencia-agricola-para-las-52-comunas-de-la-region-metropolitana-por-restricciones-de-riego/"],armada:["Diario Financiero", "https://www.df.cl/regiones/valparaiso/aguas-de-color-verde-llegan-al-litora-y-encienden-preocupacion-por-los"],maipo:["El Maipo · San Antonio", "https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/"],
 
   costa:['SECOS · Observatorio de la Costa UC','https://adprensa.cl/investigadores-toman-muestras-en-la-desembocadura-del-maipo-tras-contaminacion-del-mapocho/'],
-  sn49:['SNIFA · 49','https://snifa.sma.gob.cl/General/Descargar/2071200009413'],
+  sn49:['SNIFA · 51','https://snifa.sma.gob.cl/General/Descargar/2071200009413'],
   dga:['DGA · Los Almendros','https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm'],
   datos:['Datos de la estación','https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx'],
   monitoreo:['CNN Chile',"https://www.cnnchile.com/pais/gobierno-anuncia-tres-nuevas-medidas-ambientales-crisis-los-bronces-reforzaran-monitoreo-mapocho-tres-meses/"],
@@ -20,7 +20,7 @@ muestra:["ADN Radio", "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapo
   seguimiento:['SMA',sma+'sma-dicta-nuevas-medidas-urgentes-a-anglo-american-por-contingencia-en-los-bronces-y-avanza-con-expediente-de-investigacion/'],
   cargos:['SMA',sma+'sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/'],
   tribunal:['Segundo Tribunal Ambiental','https://tribunalambiental.cl/por-10-dias-corridos-tribunal-autorizo-paralizacion-de-faenas-de-los-bronces/'],
-  balance:['SMA · documentos 42 y 43','https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536'],
+  balance:['SMA · documentos 44 y 45','https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536'],
   empresa:['Cooperativa','https://www.cooperativa.cl/noticias/site/artic/20261221/pags-amp/20261221095703.html'],
   descarga:['T13','https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia'],
   cautelares24:['CNN Chile · 24 dic','https://www.cnnchile.com/pais/segundo-tribunal-ambiental-nuevas-cautelares-anglo-american-declara-admisible-demanda-consejo-defensa-del-estado/'],
@@ -37,6 +37,9 @@ muestra:["ADN Radio", "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapo
   observatorio26:['Observatorio Ciudadano Río Mapocho','https://ocdmapocho.cl/mapa.php'],
   tercera27:['La Tercera · bombeo en Pérez Caldera','https://www.latercera.com/nacional/noticia/los-bronces-inicia-el-bombeo-en-el-tranque-perez-caldera-y-mas-estima-que-el-proceso-podria-tardar-70-dias/'],
   voceria27:['BioBioChile · vocería del 27','https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml'],
+  voceria28:['BioBioChile · vocería del 28','https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/28/gobierno-dice-que-riesgo-de-racionamiento-de-agua-por-los-bronces-ha-bajado-a-su-minima-expresion.shtml'],
+  bbcl28:['BioBioChile · filtración en Trampa de Piedra','https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/28/parche-de-anglo-american-duro-menos-de-16-horas-acido-volvio-a-filtrarse-a-afluente-del-mapocho.shtml'],
+  snifa64:['SNIFA · reportes del 24 al 27 dic','https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536'],
   apertura:['Meganoticias','https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html'],
   sag:['Radio Universidad de Chile','https://radio.uchile.cl/2026/12/25/sag-monitorea-fauna-silvestre-del-rio-mapocho-y-pide-ayuda-para-ubicar-animales-afectados/'],
   citacion:['Radio Bío-Bío','https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/sma-cita-a-declarar-por-tercera-vez-a-maximos-ejecutivos-de-anglo-american-tras-crisis-en-los-bronces.shtml']
@@ -64,11 +67,32 @@ muestra:["ADN Radio", "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapo
  ['12-24','El Gobierno informó la apertura de la bocatoma de Mallarauco a las 08:00 y 18 de 19 bocatomas cerradas. A las 12:00, la SISS reportó 0,795 mg/L de manganeso en el río en la captación San Enrique. El Ministerio de Salud prohibió vender lechugas regadas con agua del Mapocho. El Gobierno anunció una querella contra la empresa por la Ley de Seguridad del Estado. El Segundo Tribunal Ambiental ordenó a la empresa presentar en tres días hábiles un catastro de las zonas fuera del cauce que pudieron recibir contaminantes, y tomar muestras de agua, sedimentos, suelos y cultivos.','reporte24','lechugas','querella','cautelares24'],
  ['12-25','En la captación San Enrique se midieron 0,693 mg/L de manganeso a las 07:00 y 0,601 mg/L a las 19:00. El Gobierno informó que no hay nuevas descargas y que quedan restos de un dique en contacto con el río. También anunció que pedirá al Tribunal Ambiental extender la paralización de la faena. Por la noche ordenó abrir todas las bocatomas de riego que seguían cerradas. El SAG pidió avisar si se encuentran animales desorientados o que no puedan volar.','reporte24','balance25','extension','apertura','sag'],
  ['12-26','El Reporte Mapocho informó 0,601 mg/L de manganeso en la captación San Enrique, sin indicar la hora, y ningún derrame al estero el 24 ni el 25. El Gobierno confirmó que las 19 bocatomas de riego están abiertas. También levantó la prohibición de vender lechugas, salvo en un predio de María Pinto. El tranque Pérez Caldera estaba al 87 % de su capacidad y se probó la extracción de la solución ácida. El Segundo Tribunal Ambiental autorizó mantener la paralización de la faena hasta el 15 de enero de 2027. En El Monte, vecinos reportaron un pez y una culebra muertos en el Mapocho.','reporte24','lechugas26','caldera26','prorroga26','observatorio26'],
- ['12-27','El 27 de diciembre a las 07:00 la SISS midió 0,470 mg/L de manganeso en la captación San Enrique, bajo los 0,6 mg/L que se exigen de forma sostenida para volver a captar agua del río. El Gobierno informó que no hubo nuevas descargas en 24 horas, que las 19 bocatomas de riego siguen abiertas y que las piscinas de la mina están al 39 % y al 95,5 %. Sernageomin dispuso la clausura temporal de la función productiva de Los Bronces. El ministro de Minería informó que comenzó el bombeo permanente del tranque Pérez Caldera, a 36 litros por segundo, y que el tranque está al 87 %.','reporte24','voceria27','tercera27']
+ ['12-27','El 27 de diciembre a las 07:00 la SISS midió 0,470 mg/L de manganeso en la captación San Enrique, bajo los 0,6 mg/L que se exigen de forma sostenida para volver a captar agua del río. El Gobierno informó que no hubo nuevas descargas en 24 horas, que las 19 bocatomas de riego siguen abiertas y que las piscinas de la mina están al 39 % y al 95,5 %. Sernageomin dispuso la clausura temporal de la función productiva de Los Bronces. El ministro de Minería informó que comenzó el bombeo permanente del tranque Pérez Caldera, a 36 litros por segundo, y que el tranque está al 87 %.','reporte24','voceria27','tercera27'],
+ ['12-28','El 28 de diciembre a las 07:00 la SISS midió 0,391 mg/L de manganeso en la captación San Enrique, la primera lectura bajo 0,4 mg/L desde los derrames. El ministro de Minería dijo que el riesgo de racionamiento de agua «ha bajado a su mínima expresión» y que las 19 bocatomas de riego siguen abiertas. Los reportes que la empresa entregó a la SMA del 24 al 27 de diciembre registran, en cambio, 1 litro por segundo de solución ácida sin neutralizar que llega al estero San Francisco desde Trampa de Piedra. Su monitoreo midió hasta 108 mg/L de manganeso en el estero, en el Vertedero 2950, entre el 25 y el 27. El Reporte Mapocho había informado que no hubo derrames al estero entre el 24 y el 27.','voceria28','snifa64','bbcl28']
  ];
  d.cronologia_original=d.cronologia;
  d.cronologia=hitos.map(([fecha,texto,...claves])=>{
     const refs=claves.map(k=>({medio:fuentes[k][0],url:fuentes[k][1]}));
     return {fecha:'2026-'+fecha,texto,medio:refs[0].medio,url:refs[0].url,fuentes:refs};
  });
+ // Parte posterior al cierre del modelo. La observación histórica en «vigente» no cambia.
+ function publicarParte(r){
+   const [gob,mma]=r.fuentes;
+   const n=(x,dec)=>x.toFixed(dec).replace('.',',');
+   const mn=n(r.mn_mg_L,3),umbral=n(r.linea_captacion_mg_L,1);
+   const tomas=r.bocatomas_riego,plan=r.plan_mma;
+   const anio=plan.primera_evaluacion_prevista_fin_de_mes.slice(0,4);
+   const texto=`A las ${r.hora}, Aguas Andinas midió ${mn} mg/L de manganeso en el río, en la captación San Enrique. Para volver a captar agua, el nivel debe permanecer bajo ${umbral} mg/L. Sernageomin informó que persisten filtraciones desde los diques, sin nuevas descargas. Siguen abiertas ${tomas.abiertas} de ${tomas.total} bocatomas de riego. El Ministerio del Medio Ambiente anunció un plan de seguimiento desde el estero San Francisco hasta la desembocadura del Maipo. Ya monitorea ${plan.estaciones_activas} estaciones y prevé sumar ${plan.estaciones_previstas_adicionales}. La primera evaluación de impactos está prevista para fines de marzo de ${anio}.`;
+   const refs=r.fuentes.map(({fuente:medio,url})=>({medio,url}));
+   d.cronologia.push({fecha:r.fecha,texto,medio:gob.fuente,url:gob.url,fuentes:refs});
+   d.fuentes.unshift(gob,mma);
+ }
+ const r=d.estado_oficial?.reporte,anterior=d.estado_oficial?.reporte_anterior;
+ if(anterior)publicarParte(anterior);
+ if(r&&anterior){
+   const gob=r.fuentes[0],n=(x,dec)=>x.toFixed(dec).replace('.',',');
+   const texto=`A las ${r.hora}, Aguas Andinas midió ${n(r.mn_mg_L,3)} mg/L de manganeso en el agua del río en San Enrique. El día anterior midió ${n(anterior.mn_mg_L,3)} mg/L. Para retomar la captación, el nivel debe mantenerse bajo ${n(r.linea_captacion_mg_L,1)} mg/L. Sernageomin no informó nuevas descargas ni filtraciones. Persiste el contacto con agua acumulada en la trampa de piedras. La SMA ordenó vigilar las aguas superficiales y subterráneas, los sedimentos y los suelos. Sigue la clausura temporal de la producción en Los Bronces.`;
+   d.cronologia.push({fecha:r.fecha,texto,medio:gob.fuente,url:gob.url,fuentes:[{medio:gob.fuente,url:gob.url}]});
+   d.fuentes.unshift(gob);
+ }else if(r)publicarParte(r);
 })();

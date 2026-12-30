@@ -5,6 +5,7 @@
 // diccionario reconoce la frase con cualquier número. Una recalibración cambia las cifras sin tocar el texto.
 (() => {
   const filas = Object.fromEntries(((window.__DATOS || {}).resumen || []).map((r) => [r.id, r]));
+  for(const [k,valor] of Object.entries(window.__DATOS?.cifras_publicas||{}))filas[k]={valor};
   const marca = /\{\{([a-z0-9_]+)(?:\.(valor|lo|hi))?(?::(s?\d))?\}\}/g;
   const cifra = (id, campo = 'valor', d = 0) => {
     const v = filas[id]?.[campo];

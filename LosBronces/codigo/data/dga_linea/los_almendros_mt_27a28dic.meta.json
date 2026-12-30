@@ -1,0 +1,12 @@
+{
+ "estacion": "Río Mapocho en Los Almendros",
+ "codigo_bna": "05722002-3",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares), en la recopilación de Minería Transparente",
+ "url": "https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
+ "licencia_recopilacion": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.es",
+ "consultado": "2026-12-28T11:21",
+ "sha256_planilla": "3fe70b84cd3e7726016331ea5a8d634845fa6a6bfccb790c151c8ef0e229cad8",
+ "filas": 51,
+ "nota": "Filas de la hoja «Mediciones» posteriores al 27-12 a las 08:44, más esa lectura para comprobar el empalme. Bajadas con curl desde la URL de la planilla.",
+ "sha256_csv": "ceeac8c3702ba3e90f740967394222c8852273e233bb03543a77dd87934088f9"
+}

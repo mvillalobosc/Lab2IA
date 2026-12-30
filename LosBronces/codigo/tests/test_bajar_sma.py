@@ -62,9 +62,9 @@ def test_el_indice_no_repite_urls_y_cada_sha_es_el_de_su_archivo():
 # Citas de documentos escritas a mano: número citado → texto que debe tener el nombre de ese documento en el índice.
 # Si el SNIFA renumera, este test falla y obliga a corregir la cita (#122).
 CITAS = {
-    "data/evento.json": {49: "Anexos carta del titular de fecha 22"},
-    "panel/analisis/data/observaciones24.json": {45: "Anexos carta 21 de diciembre", 49: "Anexos carta del titular de fecha 22"},
-    "panel/analisis/recalcular.py": {49: "Anexos carta del titular de fecha 22"},
+    "data/evento.json": {50: "Anexos carta del titular de fecha 22"},
+    "panel/analisis/data/observaciones24.json": {46: "Anexos carta 21 de diciembre", 50: "Anexos carta del titular de fecha 22"},
+    "panel/analisis/recalcular.py": {50: "Anexos carta del titular de fecha 22", 53: "ANEXOS CARTA ANGLO AMERICAN SUR S.A 23"},
     "panel/analisis/actualizar22.py": {29: "Reporte del titular"},
 }
 

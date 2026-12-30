@@ -1,0 +1,29 @@
+#contenido .ip{
+ --ip-t:#103b41;--ip-p:#264b51;--ip-m:#076a60;--ip-s:#d0e6df;--ip-bg:#f0f8f5;--ip-cell:#fff;
+ display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:center;
+ column-gap:clamp(18px,2.3vw,32px);row-gap:13px;margin:14px 0 20px;
+ padding:clamp(16px,1.7vw,24px);color:var(--ip-t);border:1px solid var(--ip-s);
+ background:var(--ip-bg);border-radius:17px;overflow-wrap:anywhere;font-size:15px;line-height:1.45
+}
+html[data-tema=oscuro] #contenido .ip{
+ --ip-t:#f4fcfa;--ip-p:#def2ee;--ip-m:#8de7d8;--ip-s:#325a5d;--ip-bg:#12323a;--ip-cell:#0b252d
+}
+#contenido .ip .ip-tag{font-size:.93em;font-weight:750;color:var(--ip-m)}
+#contenido .ip h4{font-size:clamp(1.2em,1.65vw,1.4em);letter-spacing:-.02em;color:var(--ip-t);margin:5px 0;line-height:1.18}
+#contenido .ip p{font-size:1em;line-height:1.48;color:var(--ip-p);margin:0;max-width:80ch}
+#contenido .ip-stats{display:flex;align-items:stretch;gap:9px}
+#contenido .ip-stat{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px;background:var(--ip-cell);border:1px solid var(--ip-s);border-radius:12px}
+#contenido .ip-stat span,#contenido .ip-stat small{font-size:.88em;line-height:1.3;color:var(--ip-p)}
+#contenido .ip-stat span{font-weight:700}
+#contenido .ip-stat strong{display:block;color:var(--ip-m);font-size:clamp(1.32em,1.9vw,1.7em);line-height:1.2;font-variant-numeric:tabular-nums;margin:4px 0;letter-spacing:-.02em}
+#contenido .ip details{padding:0;margin:0;grid-column:1/-1;background:none;border:none;border-top:1px solid var(--ip-s);border-radius:0}
+#contenido .ip summary{color:var(--ip-m);padding:11px 0 0;margin:0;font-size:.92em;font-weight:700;cursor:pointer}
+#contenido .ip details p{max-width:100ch;font-size:.94em;margin:10px 0}
+#contenido .ip-links{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;font-size:.92em}
+#contenido .ip-links a,#contenido .ip-links button{color:var(--ip-m);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#contenido .ip-links button{cursor:pointer;padding:7px 10px;border-radius:8px;background:var(--ip-cell);border:1px solid var(--ip-s)}
+#contenido .ip :focus-visible{outline:3px solid var(--ip-m);outline-offset:3px}
+@media(max-width:930px){#contenido .ip{grid-template-columns:minmax(0,1fr)}#contenido .ip-stat{padding:11px}}
+@media(max-width:360px){#contenido .ip-stats{flex-wrap:wrap}#contenido .ip-stat{flex-basis:125px}}
+
+#contenido #fuentes .lb-p a{overflow-wrap:anywhere;white-space:normal}

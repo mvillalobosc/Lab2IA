@@ -25,8 +25,10 @@
 
   // ---------------------------------------------------------------- datos base
   const T0 = new Date(D.evento.t0);
+  const fechaLocal = (h) => new Date(T0.getTime() + h * 3600e3);
+  const horaLocal = (h) => preset === 'evento' ? fechaLocal(h).getHours() : null;
   const fechaHora = (h) => {
-    const t = new Date(T0.getTime() + h * 3600e3);
+    const t = fechaLocal(h);
     return `${t.getDate()} ${MES[t.getMonth()]} ${String(t.getHours()).padStart(2, '0')}:00`;
   };
   const CAMPOS = [
@@ -274,13 +276,14 @@
   // Etiquetas de los hitos. Junta Molina, Los Almendros y Santiago caen muy juntos a esta escala: para cada una se
   // prueban posiciones a ambos lados y a distinta altura hasta encontrar una que no pise otra etiqueta, otro punto
   // ni el borde del mapa. `sep` es el alto de una línea y `letra`, el ancho medio de un carácter.
-  function etiquetasHitos(enc, pares, k, W, sep, letra = 6.3, libre = null) {
+  function etiquetasHitos(enc, pares, k, W, sep, letra = 6.3, libre = null, luz = null) {
     const es = HITOS.map(([, km, nombre]) => {
       const [x, y] = enc.px(hitoCerca(km));
       const texto = `${nombre} · ${textoValor(valorKm(pares, km, k))}`;
       return {x, y, texto, ancho: texto.length * letra};
     });
     const cajas = es.map((e) => [e.x - sep * .4, e.y - sep * .4, e.x + sep * .4, e.y + sep * .4]).concat(libre ? [libre] : []);
+    if(luz)cajas.push(luz);
     const choca = (c, otras) => otras.filter((o) => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]).length;
     const alturas = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5];
     for (const e of [...es].sort((p, q) => p.y - q.y)) {
@@ -317,6 +320,8 @@
     const img = caja.querySelector('.basemap');
     img.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
 
+    window.AtlasCuenca?.encuadre('sim-cuenca', img.style.transform);
+    window.AtlasCuenca?.reloj('sim-cuenca', horaLocal(S.t_h[ti]));
     const pares = porKm();
     const vAt = (km) => valorKm(pares, km, ti);
     const svg = d3.select('#sim-water').attr('viewBox', `0 0 ${W} ${H}`);
@@ -347,14 +352,21 @@
     marcas.selectAll('*').remove();
     const ley = caja.parentElement.querySelector('.mapkey'), lr = ley && ley.getBoundingClientRect(), cr = caja.getBoundingClientRect();
     const libre = lr && lr.top < cr.bottom && lr.bottom > cr.top ? [lr.left - cr.left, lr.top - cr.top, lr.right - cr.left + 4, lr.bottom - cr.top + 4] : null;
-    for (const e of etiquetasHitos({px}, pares, ti, W, 17, 6.6, libre)) {
+    const esquina=caja.parentElement.querySelector('.at-picker')?.getBoundingClientRect();
+    const luz=esquina?[esquina.left-cr.left-4,esquina.top-cr.top-4,W,H]:null;
+    for (const e of etiquetasHitos({px}, pares, ti, W, 17, 6.6, libre,luz)) {
       marcas.append('circle').attr('cx', e.x).attr('cy', e.y).attr('r', 4.5)
         .attr('fill', '#fff').attr('stroke', '#163547').attr('stroke-width', 1.6);
       if (Math.abs(e.ty - e.y) > 1)
         marcas.append('line').attr('x1', e.x).attr('y1', e.y).attr('x2', e.x + (e.izq ? -6 : 6))
           .attr('y2', e.ty).attr('stroke', '#16354788').attr('stroke-width', 1);
-      marcas.append('text').attr('x', e.x + (e.izq ? -8 : 8)).attr('y', e.ty + 4).attr('class', 'sim-hito')
+      const etiqueta=marcas.append('text').attr('x', e.x + (e.izq ? -8 : 8)).attr('y', e.ty + 4).attr('class', 'sim-hito')
         .attr('text-anchor', e.izq ? 'end' : 'start').text(e.texto);
+      if(W<510){
+        const pos=etiqueta.node().getBBox();
+        const delta=Math.max(4-pos.x,Math.min(0,W-4-pos.x-pos.width));
+        if(delta)etiqueta.attr('transform','translate('+delta+',0)');
+      }
     }
   }
   window.gwSimRepaint=()=>{if(S&&montado)dibujarMapa()};
@@ -510,6 +522,20 @@
     }, 90);
   }
 
+  // Tanto el botón como la barra cambian el índice del evento y todos sus indicadores.
+  window.saltoSolarSim = dia => {
+    if (!S || preset !== 'evento') return null;
+    const actual=fechaLocal(S.t_h[ti]), destino=new Date(actual);
+    destino.setHours(dia ? 12 : 23, 0, 0, 0);
+    const siguiente=d3.bisectCenter(S.t_h,(destino.getTime()-T0.getTime())/3600e3);
+    const fecha=fechaLocal(S.t_h[siguiente]);
+    if (actual.toDateString()!==fecha.toDateString() || (window.AtlasCuenca.oscuridad(fecha.getHours())<.5)!==dia) return null;
+    return {hora:String(fecha.getHours()).padStart(2,'0')+':'+String(fecha.getMinutes()).padStart(2,'0'),ir:()=>{
+      clearInterval(timer); timer=null; botonPlay(false);
+      ti=siguiente; $('#sim-rango').value=ti; dibujar();
+    }};
+  };
+
   function dibujar() { if (!S) return; cifras(); dibujarMapa(); dibujarSerie(); }
 
   // ---------------------------------------------------------------- video
@@ -528,6 +554,7 @@
     g.fillStyle = '#e7f2f2'; g.fillRect(0, 0, W, H);
     g.save(); g.translate(enc.tx, enc.ty); g.scale(enc.s, enc.s);
     try { g.drawImage(img, 0, 0, 4096, 2560); } catch (_) { /* el relieve aún no carga */ }
+    window.AtlasCuenca?.video(g, horaLocal(S.t_h[k]));
     g.restore();
     // cauce
     // Primero el borde oscuro de todo el cauce, en un solo trazo, y después el color de cada tramo. Los tramos

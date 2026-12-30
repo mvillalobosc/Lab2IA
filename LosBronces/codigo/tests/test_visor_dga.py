@@ -72,5 +72,17 @@ def test_la_entrada_del_27_de_la_cronologia_cita_sus_fuentes():
     # BioBioChile (lectura y bocatomas), Reporte Mapocho (piscinas y Sernageomin) y La Tercera (bombeo).
     assert linea.rstrip(",]").endswith("'reporte24','voceria27','tercera27'")
     t = [r for r in filas("data/mediciones_terceros.csv") if r["fecha"] == "2026-12-27"]
-    assert [(r["hora"], float(r["valor"])) for r in t] == [("07:00", 0.47)] and "posterior al fin de la simulación" in t[0]["nota"]
-    assert json.loads(lee("data/evento.json"))["horas"] == 777      # esta versión no cambia la ventana
+    assert [(r["hora"], float(r["valor"])) for r in t] == [("07:00", 0.47)] and "se compara con su cálculo" in t[0]["nota"]
+
+
+def test_la_entrada_del_28_de_la_cronologia_cita_sus_fuentes_y_tiene_traduccion():
+    linea = next(x for x in lee("panel/fuentes/cronologia.js").splitlines() if x.strip().startswith("['12-28'"))
+    assert "0,391 mg/L" in linea and "1 litro por segundo" in linea and "108 mg/L" in linea
+    assert linea.rstrip(",]").endswith("'voceria28','snifa64','bbcl28'")
+    js = lee("panel/fuentes/cronologia.js")
+    assert all(f"  {k}:[" in js for k in ("voceria28", "snifa64", "bbcl28"))
+    texto = linea.split("','")[1]
+    idiomas = lee("panel/fuentes/idiomas.js")
+    assert json.dumps(texto, ensure_ascii=False) in idiomas
+    # el diccionario se llena antes de aplicar el idioma (dentro del bloque que termina en set(...))
+    assert idiomas.index(json.dumps(texto, ensure_ascii=False)) < idiomas.index("let start='es'")

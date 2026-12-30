@@ -78,13 +78,13 @@
 
   // DGA en línea, Los Almendros
   function linea(el, campo, lab, color, banda) {
-    const D = L.need(el,banda?'dga_mn':'dga_lecturas'); if (!D) return;
+    const D = L.need(el,banda?'dga_mn':'dga_publica'); if (!D) return;
     const serie=['ph','ce_uScm'].includes(campo)?D[0].filter(r=>r.t>='2026-12-18'):D[0];
     const rows = serie.map((r) => ({ x: tm(r.t), v: r[campo], lo: r.mn_lo, hi: r.mn_hi })).filter((r) => r.x && r.v != null);
     const f = L.frame(el, { h: 220, label: lab + ' en el río Mapocho, estación Los Almendros (DGA)' });
     const x = d3.scaleTime().domain(d3.extent(serie, (r) => tm(r.t))).range([0, f.w]);
     const y = L.yscale(f, rows.map((r) => r.v).concat(banda ? rows.map((r) => r.hi).concat(rows.map((r) => r.lo)) : []), banda);
-    L.axes(f, x, y, { log: banda, xf: fD, ylab: lab, xticks: serie !== D[0] ? d3.timeDay.every(1) : null });
+    L.axes(f, x, y, { log: banda, xf: fD, ylab: lab, xticks: serie !== D[0] ? d3.timeDay.every(f.w<465?3:2) : null });
     if (banda) f.g.append('path').attr('class', 'lb-area').style('fill', color).attr('d', d3.area().x((r) => x(r.x)).y0((r) => y(r.lo)).y1((r) => y(r.hi))(rows));
     const seg = []; rows.forEach((r, i) => { if (!i || r.x - rows[i - 1].x > 45 * 60e3) seg.push([]); seg[seg.length - 1].push(r); });
     f.g.selectAll('.lb-area').remove();

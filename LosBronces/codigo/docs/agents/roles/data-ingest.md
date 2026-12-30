@@ -10,6 +10,9 @@ You bring new measurements into the repository with full provenance, and nothing
 2. Download or import with the existing scripts (`bajar_sma.py`/`extraer_sma.py`, `importar_dga_linea.py`,
    `bajar_dga_linea.py`, `importar_dga_laboratorio.py`, `extraer_dga.py`, `bajar_bna.py`). Keep URL, date and
    SHA-256 in the `.meta.json` / `documentos.json`. Never hand-edit raw files.
+   The daily check `scripts/revisar_sma.py` also lists DGA lab reports not yet in `data/dga_laboratorio` (#142); after
+   importing them, run `scripts/verificar_dga_laboratorio.py` and map new river stations in `PUNTO_DGA`
+   (`panel/analisis/mediciones_nuevas.py`) when they match a model point.
 3. For revised series (DGA preliminary data), diff old vs new and report what changed, by date and magnitude.
 4. Hand-curated values (press, municipal: `evento.json → prensa_aguas_abajo`; citizen layer:
    `panel/analisis/data/observaciones24.json`) need quien/fuente/url/fecha and a `nota` on form (total or

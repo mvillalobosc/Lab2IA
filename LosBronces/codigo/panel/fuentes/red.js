@@ -16,8 +16,25 @@ const texto=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 const limpieza=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const aviso=r=>!!r?.estado&&(r.estado.startsWith('Cierre')||r.estado.startsWith('Aviso de cierre'));
 const rios=r=>r.rio==='San Francisco'?'Estero San Francisco':'Río '+r.rio;
+// La serie de bocatomas sigue el parámetro activo, aunque conserva la clave histórica red_mn.
+function actualizarRotuloCSV(){
+ const b=$('#exports [data-csv="red_mn"]');
+ if(!b)return;
+ const lang=$('#idioma').value;
+ const key=({mn:'Mn',cu:'Cu',so4:'SO₄'})[active];
+ const disabled=active==='ph';
+ const labels=disabled?
+  {es:'pH sin serie por bocatoma',en:'No pH series by intake',pt:'pH sem série por captação'}:
+  {es:key+' en el río por captación',en:key+' in the river by intake',pt:key+' no rio por captação'};
+ b.disabled=disabled;
+ b.setAttribute('translate','no');
+ const suffix=document.createElement('span');
+ suffix.textContent='CSV';
+ b.replaceChildren(labels[lang]||labels.es,suffix);
+}
+$('#idioma').addEventListener('change',actualizarRotuloCSV);
 function rebuild(p){
-active=p;serie.clear();picos.clear();horasRiego.clear();const lim=normaRiego(p);
+active=p;actualizarRotuloCSV();serie.clear();picos.clear();horasRiego.clear();const lim=normaRiego(p);
 D.red_mn=[];
 D.red_riego=D.canales.map(({trazos,...c})=>{
  if(c.km_rio==null||p==='ph')return {...c,max_antes_19_mg_L:null,fecha_max_antes:null,max_desde_19_mg_L:null,fecha_max_desde:null};
@@ -367,6 +384,9 @@ dash.draw('mapared',el=>{
  const z=Math.min((w-72)/(r-l||1),(h-(general?40:85))/(b-a||1),26);
  const dx=4096*z<w?(w-4096*z)/2:limite(w/2-(l+r)*z/2,w-4096*z,0),dy=2560*z<h?(h-2560*z)/2:limite(h/2-(a+b)*z/2,h-2560*z,0);
  const raster=$('.basemap').cloneNode(false);raster.removeAttribute('style');raster.className='zone-base';raster.alt='';raster.style.transform='translate('+dx+'px,'+dy+'px) scale('+z+')';el.append(raster);
+ // El reloj de la red mueve el del río. Ambas capas comparten su encuadre.
+ const noche=window.AtlasCuenca?.auxiliar(raster);
+ if(noche)raster.after(noche);
  const svg=d3.select(el).append('svg').attr('viewBox','0 0 '+w+' '+h);
  const tr=d3.line().x(q=>dx+q[0]*z).y(q=>dy+q[1]*z);
  function ruta(seg,col,gr,op=1){

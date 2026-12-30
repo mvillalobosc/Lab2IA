@@ -60,3 +60,15 @@ def test_un_documento_renumerado_no_es_nuevo_pero_se_avisa(capsys):
     assert R.resumen(b, b, [], [], antes, ahora, CFG) == 2
     out = capsys.readouterr().out
     assert "Sin documentos nuevos" in out and "renumeró 2 documentos" in out and "32 →  33" in out
+
+
+def test_lista_los_informes_dga_que_faltan(capsys):
+    est = lambda f: {"fecha": f, "hora": "10:00", "nombre": "x", "corto": "x"}
+    guardado = {"informes": [{"numero": "424/26", "estaciones": [est("17-12-2026")]}]}
+    catalogo = {"informes": guardado["informes"] + [
+        {"numero": "431/26", "fechaEmision": "28-12-2026", "tipoMuestra": "INCIDENCIA AMBIENTAL",
+         "estaciones": [est("21-12-2026"), est("21-12-2026")]}]}
+    assert R.informes_dga_nuevos(catalogo, guardado) == 2
+    texto = capsys.readouterr().out
+    assert "431/26" in texto and "21-12-2026" in texto and "424/26" not in texto
+    assert R.informes_dga_nuevos(guardado, guardado) == 0

@@ -58,7 +58,10 @@
     const D = L.need(el, 'inf_exposicion'); if (!D) return;
     el.replaceChildren();
     D[0].forEach((r) => {
+      const actual = window.Respuestas?.via(r.icono);
+      if (actual) r = {...r, ...actual};
       const d = document.createElement('div'); d.className = 'ex-c ex-' + r.estado.replace(/ /g, '-');
+      if (actual) d.setAttribute('translate','no');
       const ic = document.createElement('span'); ic.className = 'ex-ic'; ic.append(L.icono(r.icono));
       const t = document.createElement('div'); t.className = 'ex-t'; t.textContent = r.via;
       const e = document.createElement('span'); e.className = 'ex-e'; e.textContent = r.estado;

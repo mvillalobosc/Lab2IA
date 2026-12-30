@@ -32,7 +32,7 @@ from riosim.evento import Evento  # noqa: E402
 # las opciones del objetivo que cambian la verosimilitud (calibrar_nautilus.py → meta["objetivo"])
 OPCIONES = {"abajo": "ABAJO", "residual_dias": "RESIDUAL_DIAS", "residual_m": "RESIDUAL_M", "k_abajo": "K_ABAJO",
             "pendiente": "PENDIENTE", "dga_lab": "DGA_LAB", "sin_prensa": "SIN_PRENSA", "corte": "CORTE",
-            "canales": "CANALES"}
+            "canales": "CANALES", "cierre": "CIERRE"}
 
 
 def _canon(x):

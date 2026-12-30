@@ -548,7 +548,13 @@ def construir_evento():
     # el cese que usa la simulación: la exponencial sola deja fuera los factores por día (0,16 a 1,4).
     n_c = len(C["factor"])
     q_res = next(x["q"] for x in ev.fuentes_descarga({**{k: np.full(n_c, v) for k, v in cfg["fijos"].items()}, **C}) if x["nombre"] == "residual")
-    vol_res = sum(np.asarray(q_res(h), float) * np.ones(n_c) for h in range(int(cfg["horas"]))) * 3600
+    q_res_h = [np.asarray(q_res(h), float) * np.ones(n_c) for h in range(int(cfg["horas"]))]
+    vol_res = sum(q_res_h) * 3600
+    # Banda del aporte residual por hora (p05–p95 del conjunto, L/s), para la franja de descargas del mapa (#138).
+    for x in no_inf:
+        v = q_res_h[int(x["h"])] * 1000
+        if v.max() > 0:
+            x["residual_p05"], x["residual_p95"] = _f(np.percentile(v, 5), 4), _f(np.percentile(v, 95), 4)
     informado = sum((dt_h(r["inicio"], r["fin"])) * float(r["descarga_sf"] or 0) / 1000 * 3600 for r in ev.descargas)
 
     ce = estimar_mn_desde_ce(ev, [pc["punto_sma"] for pc in cfg["puntos_control"] if pc["punto_sma"] != "DGA-LA"] + [cfg["control_yl"]["punto_sma"]])
