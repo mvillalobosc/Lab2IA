@@ -64,19 +64,24 @@ function render({chem,full,labName,canal}){
  t(`Los índices de la SMA contienen ${D.documentos_sma.length} documentos en la ficha 536 y ${doc.documentos.length} en la 538. La resolución 3562 mantiene la detención hasta el 15 de enero, con excepciones para el control y la seguridad. El archivo DEIS contiene los resultados por muestra desde el ${full(V.desde)}.`,
  `The SMA lists ${D.documentos_sma.length} documents in file 536 and ${doc.documentos.length} in 538. Resolution 3562 keeps the suspension in place until January 15, with exceptions for monitoring and safety. DEIS results start on ${full(V.desde)}.`,
  `A SMA lista ${D.documentos_sma.length} documentos da ficha 536 e ${doc.documentos.length} da 538. A resolução 3562 mantém a paralisação até 15 de janeiro, com exceções de controle e segurança. Os resultados do DEIS começam em ${full(V.desde)}.`),
- sig+' '+link('https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536','SMA · 536')+' '+link('https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx','DGA · Minería Transparente')+' '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' '+fuenteSalud);
+ sig+' '+link('https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm','DGA · DGASAT')+' '+link('https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536','SMA · 536')+' '+link('https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx','DGA · Minería Transparente')+' '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' '+fuenteSalud);
  const agua=series.filter(g=>g.parametro==='Manganeso'&&g.tipo_agua==='Agua potable'&&g.institucion==='SEREMI'&&g.referencia==='DS 735');
  const bajo=rows.filter(o=>o.institucion==='SEREMI'&&o.tipo_agua==='Agua potable'&&o.parametro==='Manganeso'&&o.referencia==='DS 735'&&o.estado==='bajo el límite').length;
  const sinExceso=agua.length&&agua.every(g=>g.dentro===g.n);
  const part=D.estado_oficial.reporte;
  const fuente=link(part.fuentes[0].url,t('Reporte oficial','Official report','Boletim oficial'));
+ const siss=series.find(g=>g.institucion==='SISS'&&g.tipo_agua==='Agua potable'&&g.fraccion==='total'&&g.parametro==='Manganeso'&&g.referencia==='NCh 409');
+ const redSiss=siss?' '+t(
+  `La SISS informó por separado ${siss.n} resultados de manganeso total en ${siss.puntos} puntos hasta el ${full(siss.hasta)}. De ellos, ${siss.n-siss.cuantificados} quedaron bajo el límite de cuantificación.`,
+  `SISS separately reported ${siss.n} total manganese results at ${siss.puntos} sites through ${full(siss.hasta)}. Of these, ${siss.n-siss.cuantificados} were below quantification.`,
+  `A SISS informou separadamente ${siss.n} resultados de manganês total em ${siss.puntos} locais até ${full(siss.hasta)}. Destes, ${siss.n-siss.cuantificados} ficaram abaixo da quantificação.`):'';
  const dates=agua.flatMap(g=>[g.desde,g.hasta]).sort();
- panel('#resp-salud',t('Agua potable','Drinking water','Água potável')+' · '+fechas(dates[0],dates.at(-1)),
+ panel('#resp-salud','Seremi · '+t('Agua potable','Drinking water','Água potável')+' · '+fechas(dates[0],dates.at(-1)),
  agua.map(g=>stat(g.fraccion==='disuelta'?t('Mn disuelto','Dissolved Mn','Mn dissolvido'):t('Fracción sin indicar','Unspecified fraction','Fração não indicada'),ratio(g),t('sobre el límite','above the limit','acima do limite'))).join(''),
  (sinExceso?t('Ningún resultado de manganeso superó','No manganese result exceeded','Nenhum resultado de manganês excedeu'):t('Resultados de manganeso frente al límite de','Manganese relative to the limit of','Resultados de manganês e limite de'))+' '+n(agua[0].maximo)+' mg/L · DS 735',
  t(`El ${full(part.fecha)} a las ${part.hora}, San Enrique registró ${n(part.mn_mg_L)} mg/L en el río, antes del tratamiento. La exposición de una persona depende del agua que efectivamente consumió.`,
  `At San Enrique, untreated river water contained ${n(part.mn_mg_L)} mg/L on ${full(part.fecha)} at ${part.hora}. Individual exposure depends on the water actually consumed.`,
- `Em San Enrique, a água bruta do rio continha ${n(part.mn_mg_L)} mg/L em ${full(part.fecha)} às ${part.hora}. A exposição individual depende da água consumida.`),
+ `Em San Enrique, a água bruta do rio continha ${n(part.mn_mg_L)} mg/L em ${full(part.fecha)} às ${part.hora}. A exposição individual depende da água consumida.`)+redSiss,
  t(`Revisamos por separado las dos series de la SEREMI. En ${bajo} resultados el laboratorio informó un valor bajo el límite de cuantificación. Conservamos esa desigualdad, sin asignarles un cero. La cobertura se limita a los puntos y días muestreados.`,
  `We reviewed the two SEREMI series separately. ${bajo} results below quantification retain their inequality. We did not assign zeros. Coverage is limited to sampled sites and dates.`,
  `Analisamos separadamente as duas séries da SEREMI. Preservamos a desigualdade dos ${bajo} resultados abaixo da quantificação sem atribuir zeros. A cobertura se limita aos locais e datas amostrados.`),fuenteSalud+' '+fuente);
@@ -96,7 +101,7 @@ function render({chem,full,labName,canal}){
  const how=t(`Usamos ${vals.length} mediciones cuantificadas de ${dias} días, entre ${serie}. Se excluyen resultados en conflicto. Los días sin muestra quedan sin valor.`,`We used ${vals.length} quantified measurements on ${dias} days, ${serie}. Conflicting records were excluded. Unsampled days have no value.`,`Usamos ${vals.length} medições quantificadas em ${dias} dias, ${serie}. Excluímos resultados conflitantes. Dias sem amostra ficaram sem valor.`);
  panel('#biodiversidad',titulo+' · Junta Molina',extremos,t('¿A qué estuvieron expuestos los organismos del río?','What were river organisms exposed to?','A que os organismos do rio estiveram expostos?'),
  exp+' '+t('El agua indica una posible exposición. Para atribuir mortalidad hay que contrastar fechas, lugares y análisis de los organismos.','Water measurements indicate possible exposure. Attributing mortality requires matching sites, dates and organism tests.','As medições indicam possível exposição. Atribuir mortalidade exige comparar datas, locais e análises dos organismos.'),
- how+(chem==='mn'?t(' La comparación supone una dureza de 123 mg/L como CaCO₃.',' The comparison assumes a hardness of 123 mg/L as CaCO₃.',' A comparação supõe dureza de 123 mg/L como CaCO₃.') :''),fuentes);
+ how+(chem==='mn'?t(` La comparación supone una dureza de ${window.LBcifras.cifra('vida_dureza')} mg/L como CaCO₃.`,` The comparison assumes a hardness of ${window.LBcifras.cifra('vida_dureza')} mg/L as CaCO₃.`,` A comparação supõe dureza de ${window.LBcifras.cifra('vida_dureza')} mg/L como CaCO₃.`) :''),fuentes);
  const plantas=D.evidencia_ambiental.filter(r=>r.grupo==='flora');
  const casos=D.evidencia_ambiental;
  const cuenta=ls=>stat(t('Registros','Records','Registros'),ls.length)+stat(t('Casos distintos','Distinct cases','Casos distintos'),uniq(ls,'caso'));

@@ -130,7 +130,9 @@ def evaluar():
     M = len(next(iter(base.values())))
     base = {**{k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}, **base}
     puntos = [q for q in ev.cfg["puntos_control"] if q["punto_sma"] != "DGA-LA"] + [q for q in O.puntos_prensa(ev)[1] if q["punto_sma"] == SAN_ENRIQUE]
-    extra = {k: np.asarray(cal["conjunto"][k], float) for k in RANGOS}
+    # todos los cierre_* de la calibración vigente, no los de RANGOS: sin --sostenido, RANGOS no trae cierre_s y la
+    # comparación quedaba sin el aporte sostenido de E7 (la cola salía ~0,7 veces las bandas publicadas)
+    extra = {k: np.asarray(v, float) for k, v in cal["conjunto"].items() if k.startswith("cierre_")}
     z = simular(ev, base, extra, obs, puntos)
     ok = np.ones(M, bool)                     # sin el ajuste, algún miembro puede traer más agua que la medida en Los Almendros
     try:

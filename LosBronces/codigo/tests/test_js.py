@@ -228,3 +228,35 @@ def test_paridad_acidez_mineral():
         assert a_js == pytest.approx(float(alk_mineral_meq(ph, dic, cu, so4, al, fe, 12)), rel=1e-12, abs=1e-12)
         assert ph_js == pytest.approx(float(ph_mineral(alk, dic, cu, so4, al, fe, 12)), abs=1e-12)
         assert est_js == pytest.approx(float(ph_mineral(alk, dic, cu, so4, 0.07 * so4, 0.01 * so4, 12)), abs=1e-12)
+
+
+def test_paridad_con_almacenamiento():
+    """El almacenamiento temporal (#162): el navegador lo aplica igual que Python, con decaimiento en los mismos tramos."""
+    m = modelo(horas=10)
+    m["decaimiento"] = dict(mn=0.02, cu=0.15)
+    mitad = len(m["tramos"]) // 2
+    m["tramos"] = [dict(t, almacenamiento=dict(alfa=0.3, As_A=0.4)) if i >= mitad
+                   else dict(t, almacenamiento=dict(alfa=0.8, As_A=dict(mn=1.5, cu=0.3))) for i, t in enumerate(m["tramos"])]
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+
+
+def test_paridad_con_quimica_aguas_abajo():
+    """Escape del CO₂ en exceso y Cu removido según el pH (#162): el navegador da lo mismo que Python."""
+    m = modelo(horas=10)
+    mitad = len(m["tramos"]) // 2
+    m["quimica"] = dict(al=0.07, fe=0.01)      # con acidez mineral, como la página
+    m["tramos"] = [dict(t, reaccion=dict(k_co2=0.5, k_cu=0.8, ph50_cu=6.5, n_cu=1.5)) if i >= mitad else t
+                   for i, t in enumerate(m["tramos"])]
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo

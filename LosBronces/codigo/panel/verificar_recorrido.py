@@ -52,9 +52,13 @@ with sync_playwright() as pw:
     assert p.locator('.gm-detalle a[href^="https://"]').count()
     p.locator('.gm-celda[aria-pressed=true]').focus()
     p.keyboard.press('ArrowRight')
+    for valor in ('1,78', '2,27'):
+        assert valor in p.locator('.gm-detalle').inner_text()
+        assert p.locator('.gm-detalle a[href^="https://snifa.sma.gob.cl/"]').count()
+        p.keyboard.press('ArrowRight')
     assert 'Sin muestra' in p.locator('.gm-detalle').inner_text()
     grilla = vista()
-    assert 'g.dia=2026-12-29' in grilla
+    assert 'g.dia=2026-12-31' in grilla
     p.evaluate("panelNavigate('mapa-rio')")
     abrir(grilla)
     print('148 · Muestra, fuente y celda vacía', flush=True)

@@ -31,7 +31,9 @@ def serie_sin_saltos(ev, p):
             assert not s or not (h0 + 1 <= s[0] or h0 >= s[1]), (fu["nombre"], h0, s)   # nunca fuera del soporte
             qt = qt + q
             partes[fu["nombre"]] = partes.get(fu["nombre"], 0.0) + q
-            if "comp_h" in fu:
+            if "comp_h" in fu and "inicio_h" not in fu:   # residual después del cese (#166): su propia composición
+                comp = fu["comp_h"](float(h0))
+            elif "comp_h" in fu:
                 a, b = fu["inicio_h"], fu["fin_h"]
                 comp = ev.comp_agua(ev.composicion_interpolada(fu["tipo"], (max(h0, a) + min(h0 + 1, b)) / 2))
             else:

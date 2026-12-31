@@ -29,10 +29,13 @@ from riosim.quimica import alk_dic_desde_ph_pco2      # noqa: E402
 from riosim.red import Red, largo_m                  # noqa: E402
 from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 from riosim.incertidumbre import vista_pagina
+from riosim.fichas import FICHAS, clave_doc, ficha_de, orden_doc, rutas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
             "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/riosim.js", "data/vida_acuatica.json"]
+# índices de las otras fichas del SNIFA (#163), si ya se bajaron
+ENTRADAS += [str(rutas(Path("."), f)[0]) for f in FICHAS[1:] if rutas(RAIZ, f)[0].exists()]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -519,7 +522,7 @@ def construir_evento():
         for par, gr in PARS.items():
             s_ = ev.serie(pu, par, gr, desde="2026-11-20", con_qc=True)
             med[pu][par] = [[f"{x['fecha']}T{x['hora']}" if x["hora"] else x["fecha"], _f(x["valor"], 4),
-                             2 if x.get("qc") else 1 if x["censurado"] else 0, x["documento"]] for x in s_]
+                             2 if x.get("qc") else 1 if x["censurado"] else 0, clave_doc(x["ficha"], x["documento"])] for x in s_]
             b = [x["valor"] for x in ev.serie(pu, par, gr, desde="2026-01-01", hasta="2026-11-24") if not x["censurado"]]
             if b:
                 base[pu][par] = dict(n=len(b), mediana=_f(np.median(b), 4), p95=_f(np.percentile(b, 95), 4), max=_f(max(b), 4))
@@ -527,12 +530,13 @@ def construir_evento():
 
     # ---- caudal descargado: última versión + revisiones
     docs = json.loads((RAIZ / "data/sma/documentos.json").read_text())
-    fecha_doc = {d["n"]: d["fecha"] for d in docs["documentos"]}
+    fecha_doc = {clave_doc(f, d["n"]): d["fecha"] for f in FICHAS if rutas(RAIZ, f)[0].exists()
+                 for d in json.loads(rutas(RAIZ, f)[0].read_text())["documentos"]}
     revisiones = {}
     for r in ev.descargas_todas:
         if r["resumen"] == "1":
             continue
-        revisiones.setdefault(r["documento"], []).append([r["inicio"], r["fin"], _f(float(r["descarga_sf"] or 0), 4) if r["descarga_sf"] != "" else None])
+        revisiones.setdefault((ficha_de(r), int(r["documento"])), []).append([r["inicio"], r["fin"], _f(float(r["descarga_sf"] or 0), 4) if r["descarga_sf"] != "" else None])
     ultima = [dict(inicio=r["inicio"], fin=r["fin"], q_ls=_f(float(r["descarga_sf"] or 0), 4), comentario=r["comentario"])
               for r in ev.descargas]
     # descarga no informada estimada (25–27-11): simulación representativa por hora y volumen del conjunto aceptado
@@ -581,8 +585,8 @@ def construir_evento():
         # atrasar, y así su código queda intacto y no se aplica dos veces.
         hora_derrame_corregida=True,
         segundo=segundo_derrame(ev),
-        mediciones=med, base=base, qc=qc, descarga=dict(ultima=ultima, doc=ev.doc_descarga, fecha_doc=fecha_doc,
-        revisiones={str(k): v for k, v in sorted(revisiones.items(), key=lambda kv: int(kv[0]))},
+        mediciones=med, base=base, qc=qc, descarga=dict(ultima=ultima, doc=ev.doc_descarga, ficha_doc=ev.ficha_descarga, fecha_doc=fecha_doc,
+        revisiones={clave_doc(*k): v for k, v in sorted(revisiones.items(), key=lambda kv: orden_doc(*kv[0]))},
         no_informada=no_inf, vol_no_informada_m3=dict(p05=_f(np.percentile(vol, 5), 3), p50=_f(np.median(vol), 3), p95=_f(np.percentile(vol, 95), 3)),
         vol_pls_m3=dict(p05=_f(np.percentile(vol_pls, 5), 3), p50=_f(np.median(vol_pls), 3), p95=_f(np.percentile(vol_pls, 95), 3)),
         vol_residual_m3=dict(p05=_f(np.percentile(vol_res, 5), 3), p50=_f(np.median(vol_res), 3), p95=_f(np.percentile(vol_res, 95), 3)),

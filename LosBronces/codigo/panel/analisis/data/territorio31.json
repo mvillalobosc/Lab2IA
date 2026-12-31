@@ -1,0 +1,121 @@
+{
+ "inta": {
+  "fuente": "INTA · Universidad de Chile",
+  "fecha": "2026-12-21",
+  "entrega": "2026-12-30",
+  "publicado": "2026-12-31",
+  "url": "https://inta.uchile.cl/noticias/249056/inta-entrega-primeros-resultados-de-analisis-de-agua-suelo-y-hortalizas",
+  "agua_mn_ug_l": [
+   2526,
+   121,
+   172
+  ],
+  "suelo_mg_kg": [
+   [
+    0.294,
+    0.099
+   ],
+   [
+    0.071,
+    0.035
+   ],
+   [
+    0.045,
+    0.025
+   ]
+  ],
+  "lechuga_mn_mg_kg": [
+   1.51,
+   1.11,
+   1.3
+  ],
+  "nota": "Agua de riego en Curacaví y dos sitios de María Pinto sin vincular sus valores a una parcela. En suelo, Mn y Cu solubles en agua en Curacaví, María Pinto con riego y sin riego. Lechuga en peso fresco en Curacaví, María Pinto y control comercial."
+ },
+ "onu": {
+  "fecha": "2026-12-30",
+  "url": "https://chile.un.org/sites/default/files/2026-12/SitRep%20N3%20Los%20Bronces%2030%20Dec%20-am_VF.pdf#page=2"
+ },
+ "fauna": {
+  "fecha": "2026-12-31",
+  "url": "https://www.latercera.com/nacional/noticia/gobierno-descarta-nuevas-filtraciones-en-los-bronces-y-afirma-que-aun-no-se-determina-causa-de-muerte-de-aves-en-laguna-de-club-de-golf/"
+ },
+ "campanas": {
+  "publicado": "2026-12-27",
+  "desde": "2026-12-23",
+  "reapertura": "2026-12-25",
+  "hasta": "2026-12-26",
+  "url": "https://www.achipia.gob.cl/wp-content/uploads/2026/12/Minuta-Tecnica-N%C2%B015-actualizada-27-12.pdf",
+  "acumulado": {
+   "mn": [
+    68,
+    80
+   ],
+   "cu": [
+    58,
+    81
+   ],
+   "so4": [
+    8,
+    81
+   ]
+  },
+  "sectores": [
+   [
+    "Las Mercedes",
+    100,
+    75
+   ],
+   [
+    "Esperanza",
+    90,
+    90
+   ],
+   [
+    "Castillo, Santa Cruz y Romero¹",
+    33,
+    33
+   ],
+   [
+    "Lo Aguirre y tramo final",
+    84,
+    69
+   ],
+   [
+    "Mallarauco",
+    100,
+    88
+   ]
+  ],
+  "nota": "Conteos de resultados cuantificados sobre NCh 1333 en C35–C41. Porcentajes de Mn total y Cu total en C38–C41. ¹ Bocatoma Romero. Las dos ventanas se superponen."
+ },
+ "indap": {
+  "publicado": "2026-12-31",
+  "consultado": "2026-12-31",
+  "fuente": "Gobierno de Chile · Catastro agrícola",
+  "url": "https://www.gob.cl/noticias/actualizacion-los-bronces-anglo-american-anuncia-primer-fondo-de/",
+  "sha256": "2dbf9aedf9486a6925650f242b9fa35d3b21a2859b2ed73941741551e71b3053",
+  "agricultores": 46,
+  "alcance": "Catastro preliminar del Ministerio de Agricultura. Pequeños agricultores de perfil INDAP con daños asociados a la falta de agua de riego.",
+  "revision_prevista": "Primera semana de enero de 2027",
+  "nota": "La revisión corresponde a medidas de compensación. El catastro no acredita pagos, hectáreas afectadas ni contaminación de cultivos.",
+  "ficha": {
+   "nombre": "Ficha de Afectación Silvoagropecuaria (FAS)",
+   "publicado": "2026-12-29",
+   "url": "https://www.gob.cl/noticias/los-bronces-faena-se-mantiene-sin-nuevos-derrames-pese-al-aument/",
+   "sha256": "c8bbf557c60d35ba1950b1249dd2b96481d04e5af0d2306aa08968792af2a9a1",
+   "nota": "Se completa tras verificar los daños. Los antecedentes se presentan en INDAP o en la Seremi de Agricultura."
+  }
+ },
+ "siss": {
+  "fecha": "2026-12-31",
+  "consultado": "2026-12-31",
+  "fuente": "Superintendencia de Servicios Sanitarios",
+  "url": "https://www.siss.gob.cl/589/w3-article-24075.html",
+  "sha256": "49b54be9f66011a69d0863249e1aef9b3115c12fcb2887286b2efd599d3e75cc",
+  "desde_mes": "2026-11",
+  "analisis_rm_mas_de": 2800,
+  "analisis_litoral_mas_de": 1200,
+  "plantas_mapocho_cerradas_desde": "2026-11-25",
+  "alcance": "Agua potable distribuida en Las Condes, Vitacura y Lo Barnechea y en el litoral desde San Antonio hasta Algarrobo Norte. Ambas cantidades son cotas inferiores. No se suman al parte urbano ni a las filas de DEIS."
+ }
+}

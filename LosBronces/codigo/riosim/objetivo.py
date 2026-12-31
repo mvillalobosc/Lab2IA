@@ -11,6 +11,12 @@ Un residuo es log10(modelo) − log10(medido). Para cada serie, `residuos` entre
 
 - rmse_ponderado: media cuadrática con pesos fijos. Cada (parámetro, punto) pesa su peso, tenga 30
   muestras u 800; cada ventana de carga pesa `peso_carga`. Es el puntaje de GLUE.
+- Tolerancia de hora (#167, `tol_h`): en el borde de un pulso el modelo pasa del agua de la descarga al agua limpia
+  en ~3 h, y una muestra tomada en ese paso es muy sensible a la hora exacta (la del cese informado, el tiempo de
+  viaje y la de la muestra son inciertas). Con tol_h > 0, el residuo de una muestra puntual es el de menor valor
+  absoluto dentro de ±tol_h de su hora, por miembro. No agrega parámetros; baja los residuos de todos los modelos
+  por igual. La serie continua de conductividad en Los Almendros (DGA-LA, hora exacta del sensor) no la lleva.
+  Por omisión 0: el residuo de siempre.
 - log_l_sigma: verosimilitud log-normal con una σ por grupo integrada con el prior de Jeffreys,
   log L = −Σ_g (n_g / 2) · log(media de e² en el grupo g), con n_g = días con muestra (unidades
   independientes, no muestras). Es la de nautilus. Las series con error conocido (el cociente de
@@ -37,17 +43,40 @@ def serie_observable(ev, t, y, par_idx, pc, especie, tt):
     return ev.observable(pc, serie(j), None if jb is None else serie(jb))
 
 
-def residuos(ev, obs, t, y, orden=None):
+PASO_TOL_H = 0.25      # paso con que se recorre la ventana de tolerancia (h); el de salida del modelo es 10 min
+
+
+def con_tolerancia(s) -> bool:
+    """Si la serie lleva la tolerancia de hora: las muestras puntuales, no la conductividad continua de DGA-LA."""
+    return s.tipo == "puntual" and not s.nombre.endswith("|DGA-LA")
+
+
+def residuo_tolerante(sim_de, tt, v, tol_h):
+    """Residuos log10 (muestras, miembros) con la menor |e| dentro de ±tol_h de cada hora; sim_de(horas) entrega
+    (miembros, len(horas)). tol_h = 0: el residuo en la hora exacta."""
+    tt = np.asarray(tt, float)
+    if tol_h <= 0:
+        return (np.log10(np.maximum(sim_de(tt), 1e-6)) - np.log10(v)[None, :]).T
+    d = np.linspace(-tol_h, tol_h, 2 * int(math.ceil(tol_h / PASO_TOL_H)) + 1)
+    sim = sim_de((tt[None, :] + d[:, None]).ravel()).reshape(-1, len(d), len(tt))      # (miembros, desfases, muestras)
+    e = np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, None, :]
+    k = np.argmin(np.abs(e), axis=1)                                                    # (miembros, muestras)
+    return np.take_along_axis(e, k[:, None, :], axis=1)[:, 0, :].T
+
+
+def residuos(ev, obs, t, y, orden=None, tol_h=0.0):
     """[(serie, residuos (filas, miembros))] para todas las series de `obs`.
 
     Las columnas de y siguen el orden con que se simuló (`orden`, por defecto obs.puntos), que puede
-    traer más puntos que los observados: los de fuera de muestra van después."""
+    traer más puntos que los observados: los de fuera de muestra van después. tol_h: tolerancia de hora de
+    las muestras puntuales (ver el módulo)."""
     idx = ev.indices_observados(orden or obs.puntos)
     out = []
     for s in obs.series:
         if s.tipo == "puntual":
-            sim = serie_observable(ev, t, y, idx[s.j], obs.puntos[s.j], s.especie, s.t)
-            out.append((s, (np.log10(np.maximum(sim, 1e-6)) - np.log10(s.v)[None, :]).T))
+            tol = tol_h if con_tolerancia(s) else 0.0
+            out.append((s, residuo_tolerante(lambda h: serie_observable(ev, t, y, idx[s.j], obs.puntos[s.j], s.especie, h),
+                                             s.t, s.v, tol)))
         elif s.tipo == "carga":
             r = []
             for (_, tt, qq, _), o in zip(s.filas, s.v):

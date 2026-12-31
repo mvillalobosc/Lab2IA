@@ -4,8 +4,9 @@
     uv run python scripts/extraer_sma.py         # -> data/sma/mediciones.csv, descargas.csv, puntos.json
 
 Lee las planillas dentro de los adjuntos (zip/rar, también anidados) sin escribirlas a disco.
-Una medición se identifica por (punto, fecha, hora, parámetro, grupo). Si varios reportes traen
-la misma medición con el mismo valor se guarda una vez, con el primer documento que la trajo;
+Lee las fichas de riosim.sma.FICHAS cuyo índice existe (536 y 538, #163); cada fila lleva su ficha y el número del
+documento dentro de ella. Una medición se identifica por (punto, fecha, hora, parámetro, grupo). Si varios reportes
+traen la misma medición con el mismo valor se guarda una vez, con el primer documento que la trajo (por ficha y número);
 si traen valores distintos se guardan todas y se marcan como 'conflicto'.
 De los balances diarios se guarda la serie de caudal de descarga al río San Francisco de cada
 reporte (cada reporte puede revisar los días anteriores).
@@ -27,7 +28,6 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from riosim import sma  # noqa: E402
 
-DESC = RAIZ / "data" / "sma" / "descargas"
 OUT = RAIZ / "data" / "sma"
 
 
@@ -54,23 +54,27 @@ def planillas(archivo: Path):
 
 
 def main() -> None:
-    indice = json.loads((OUT / "documentos.json").read_text())
-    docs = {d["n"]: d for d in indice["documentos"]}
-    filas = defaultdict(list)          # clave -> [(valor, ind, doc, ...)]
+    filas = defaultdict(list)          # clave -> [(medición, (ficha, n), archivo interno)]
     puntos, descargas = {}, []
-    for arch in sorted(DESC.glob("[0-9][0-9]_*")):     # descargas/fuera_de_indice/ queda fuera (#122)
-        n = int(arch.name[:2])
-        for interno, b in planillas(arch):
-            with tempfile.NamedTemporaryFile(suffix=".xlsx") as t:
-                t.write(b); t.flush()
-                p = Path(t.name)
-                if sma.es_planilla_sma(p):
-                    meds, pts = sma.lee(p)
-                    puntos.update(pts)
-                    for m in meds:
-                        filas[(m.punto, m.fecha, m.hora, m.parametro, m.grupo)].append((m, n, interno))
-                for d in sma.lee_destinos(p):
-                    descargas.append(dict(d, documento=n, fecha_reporte=docs[n]["fecha"], archivo=Path(interno).name))
+    for ficha in sma.FICHAS:
+        ruta_indice, desc = sma.rutas(RAIZ, ficha)
+        if not ruta_indice.exists():
+            continue
+        docs = {d["n"]: d for d in json.loads(ruta_indice.read_text())["documentos"]}
+        for arch in sorted(desc.glob("[0-9][0-9]_*")):     # descargas/fuera_de_indice/ queda fuera (#122)
+            n = int(arch.name[:2])
+            for interno, b in planillas(arch):
+                with tempfile.NamedTemporaryFile(suffix=".xlsx") as t:
+                    t.write(b); t.flush()
+                    p = Path(t.name)
+                    if sma.es_planilla_sma(p):
+                        meds, pts = sma.lee(p)
+                        puntos.update(pts)
+                        for m in meds:
+                            filas[(m.punto, m.fecha, m.hora, m.parametro, m.grupo)].append((m, (ficha, n), interno))
+                    for d in sma.lee_destinos(p):
+                        descargas.append(dict(d, documento=n, fecha_reporte=docs[n]["fecha"], archivo=Path(interno).name,
+                                              ficha=ficha))
     # sin hora: si existe la misma medición con hora y mismo valor ese día, sobra
     con_hora = defaultdict(set)
     for (pu, f, h, pa, g), v in filas.items():
@@ -81,20 +85,20 @@ def main() -> None:
         if not h and {(m.valor, m.indicador) for m, _, _ in v} <= con_hora.get((pu, f, pa, g), set()):
             continue
         distintos = {}
-        for m, n, interno in sorted(v, key=lambda x: x[1]):
-            distintos.setdefault((m.valor, m.indicador), (m, n, interno))
+        for m, doc, interno in sorted(v, key=lambda x: sma.orden_doc(*x[1])):
+            distintos.setdefault((m.valor, m.indicador), (m, doc, interno))
         conflicto = len(distintos) > 1
         n_conf += conflicto
-        for m, n, interno in distintos.values():
+        for m, (ficha, n), interno in distintos.values():
             salida.append(dict(punto=pu, fecha=f, hora=h, parametro=pa, nombre=m.nombre, grupo=g,
                                valor=m.valor, indicador=m.indicador, unidad=m.unidad, informe=m.informe,
-                               documento=n, archivo=Path(interno).name, conflicto=int(conflicto)))
+                               documento=n, archivo=Path(interno).name, conflicto=int(conflicto), ficha=ficha))
     with open(OUT / "mediciones.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(salida[0]))
         w.writeheader(); w.writerows(salida)
     with open(OUT / "descargas.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(descargas[0]))
-        w.writeheader(); w.writerows(sorted(descargas, key=lambda d: (d["documento"], d["inicio"])))
+        w.writeheader(); w.writerows(sorted(descargas, key=lambda d: (sma.orden_doc(d["ficha"], d["documento"]), d["inicio"])))
     (OUT / "puntos.json").write_text(json.dumps(puntos, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     print(f"{len(salida)} mediciones ({n_conf} claves con valores distintos entre reportes), "

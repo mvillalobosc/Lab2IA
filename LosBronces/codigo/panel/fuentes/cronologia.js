@@ -1,4 +1,4 @@
-// Actualización editorial del 30 de diciembre. Las mediciones y los balances conservan sus fechas originales.
+// Actualización editorial del 31 de diciembre. Las mediciones y los balances conservan sus fechas originales.
 (()=>{
  const d=window.__DATOS;
  const anteriores=Object.fromEntries(d.cronologia.map(e=>[e.fecha,e.url]));
@@ -87,12 +87,26 @@ muestra:["ADN Radio", "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapo
    d.cronologia.push({fecha:r.fecha,texto,medio:gob.fuente,url:gob.url,fuentes:refs});
    d.fuentes.unshift(gob,mma);
  }
- const r=d.estado_oficial?.reporte,anterior=d.estado_oficial?.reporte_anterior;
+ const r=d.estado_oficial?.reporte_anterior,anterior=d.estado_oficial?.reportes_previos?.at(-1);
  if(anterior)publicarParte(anterior);
  if(r&&anterior){
    const gob=r.fuentes[0],n=(x,dec)=>x.toFixed(dec).replace('.',',');
    const texto=`A las ${r.hora}, Aguas Andinas midió ${n(r.mn_mg_L,3)} mg/L de manganeso en el agua del río en San Enrique. El día anterior midió ${n(anterior.mn_mg_L,3)} mg/L. Para retomar la captación, el nivel debe mantenerse bajo ${n(r.linea_captacion_mg_L,1)} mg/L. Sernageomin no informó nuevas descargas ni filtraciones. Persiste el contacto con agua acumulada en la trampa de piedras. La SMA ordenó vigilar las aguas superficiales y subterráneas, los sedimentos y los suelos. Sigue la clausura temporal de la producción en Los Bronces.`;
    d.cronologia.push({fecha:r.fecha,texto,medio:gob.fuente,url:gob.url,fuentes:[{medio:gob.fuente,url:gob.url}]});
    d.fuentes.unshift(gob);
- }else if(r)publicarParte(r);
+  }else if(r)publicarParte(r);
+ const hoy=d.estado_oficial?.reporte;
+ if(hoy){
+   const [gob,,salud]=hoy.fuentes;
+   const {abiertas,total}=hoy.bocatomas_riego,obras=hoy.faena.obras;
+   const texto=`A las ${hoy.hora}, Aguas Andinas midió ${hoy.mn_mg_L.toFixed(3).replace('.',',')} mg/L de manganeso en el río, antes del tratamiento en San Enrique. El Gobierno informó ${abiertas} de ${total} bocatomas de riego abiertas y ${obras.terminadas} de ${obras.total} obras terminadas en Los Bronces. Según el parte, las filtraciones remanentes no llegaron al río. Persiste el contacto con agua acumulada. El Ministerio de Salud activó el día anterior la mesa intersectorial Una Salud.`;
+   const fuentesDia=[gob,salud],indap=d.territorio?.indap;
+   let agro='';
+   if(indap&&hoy.fecha===indap.publicado){
+     agro=` Agricultura registró a ${indap.agricultores} pequeños agricultores de perfil INDAP afectados por falta de riego. El catastro es preliminar. La revisión de las medidas de compensación comenzaría la primera semana de enero de 2027.`;
+     fuentesDia.push({fuente:indap.fuente,url:indap.url,periodo:'31/12/2026',consultado:indap.consultado,tipo:'Informe oficial',registros:null,aporta:indap.alcance,sha256:indap.sha256});
+   }
+   d.cronologia.push({fecha:hoy.fecha,texto:texto+agro,medio:gob.fuente,url:gob.url,fuentes:fuentesDia.map(x=>({medio:x.fuente,url:x.url}))});
+   d.fuentes.unshift(...fuentesDia);
+ }
 })();

@@ -15,6 +15,8 @@ from pathlib import Path
 import openpyxl
 from pyproj import Transformer
 
+from .fichas import FICHA_INICIAL, FICHAS, clave_doc, ficha_de, orden_doc, rutas  # noqa: F401
+
 # ParametroId del catálogo SMA (hoja "Validacion (Uso SMA)") -> clave interna
 PARAMETROS = {
     114: "ph", 88: "mn", 87: "mn_dis", 44: "cu", 43: "cu_dis", 51: "ce",

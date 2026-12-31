@@ -1,6 +1,6 @@
-**Versión 2026.12.29.2 · 29 de diciembre de 2026 a las 14:00 de Chile.**
+**Versión 2026.12.31.3 · 31 de diciembre de 2026 a las 18:27 de Chile.**
 
-Muestras del río hasta el 27-12 a las 10:57, caudales de la DGA hasta el 28-12 a las 09:44 y simulación hasta el 28-12 a las 23:00, con la calibración E7. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
+Observaciones de la SMA hasta el 30 de diciembre, telemetría de Los Almendros hasta el 31 a las 16:44 y planillas SISS del 31, 50 folios ciudadanos desde el 25 de noviembre y monitoreo de Vitacura, Talagante, Curacaví y María Pinto. La simulación E9 conserva su cierre del 28 a las 23:00. Ver [fuentes del 31](panel/analisis/FUENTES31.md), [cambios](CHANGELOG.md) y [validación](INFORME_VALIDACION.md). Las notas anteriores están en `docs/versiones/`.
 
 ---
 
@@ -216,7 +216,7 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
 
 La página cita cada dato con su enlace. Las fuentes de datos son:
 
-- **Superintendencia del Medio Ambiente (SMA)**: [SNIFA, medida provisional MP-016-2026, ficha 536](https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536) (mediciones y balances del titular), y la capa de glaciares y recursos hídricos de su IDE.
+- **Superintendencia del Medio Ambiente (SMA)**: [SNIFA, medidas provisionales MP-016-2026, ficha 536](https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536), y [MP-018-2026, ficha 538](https://snifa.sma.gob.cl/MedidaProvisional/Ficha/538), donde sigue el monitoreo diario desde el 28-12 (mediciones y balances del titular), y la capa de glaciares y recursos hídricos de su IDE.
 - **Dirección General de Aguas (DGA, MOP)**: [Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental), [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm), base nacional de calidad de aguas ([mapas2.mop.gob.cl](https://mapas2.mop.gob.cl/)), BNA ([snia.mop.gob.cl](https://snia.mop.gob.cl/)), registro de derechos de agua y comunicados ([dga.mop.gob.cl](https://dga.mop.gob.cl/)).
 - **Ministerio del Medio Ambiente**: [líneas de base públicas](https://lineasdebasepublicas.mma.gob.cl/datos_abiertos/dataset/mediciones-de-calidad-de-aguas-y-sedimentos), expedientes, clasificación de especies y biodiversidad de la RM.
 - **Riego**: Comisión Nacional de Riego vía [IDE Minagri](https://ide.minagri.gob.cl/descarga-de-capas-shp/aguas-continentales/) (trazados de canales), DIRPLAN-MOP, CIREN, Junta de Vigilancia del río Mapocho, Río Mapocho Tercera Sección, Asociación de Canalistas de Mallarauco y Canal Las Mercedes.
@@ -254,7 +254,7 @@ Los datos de `data/` conservan las condiciones de su fuente y se citan como tale
   conductividad (ver `scripts/importar_dga_linea.py` y `riosim/evento.py`).
 - Cronología del 20 al 22-12-2026: hechos encontrados en la cronología de Minería Transparente y
   verificados en cada fuente original citada en `data/los_bronces.json`.
-- `data/sma/`: Superintendencia del Medio Ambiente, SNIFA, ficha de medida provisional 536.
+- `data/sma/`: Superintendencia del Medio Ambiente, SNIFA, fichas de medida provisional 536 y 538 (`documentos_538.json`).
 - `data/dga_laboratorio/`: Dirección General de Aguas (MOP), Laboratorio Ambiental, informes de ensayo públicos.
 - `panel/analisis/data/observaciones24.json`: cada registro conserva las condiciones de su fuente
   (Observatorio Ciudadano, Alerta Sanitaria, municipios, SMA, DGA) y cita su enlace.

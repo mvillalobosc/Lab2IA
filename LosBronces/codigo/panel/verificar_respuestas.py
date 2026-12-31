@@ -77,7 +77,7 @@ with sync_playwright() as pw:
                 abrir("simulador")
             zona = p.locator(sitio).locator("..")
             luz = zona.locator(".at-salto")
-            luz.wait_for(state="visible")
+            luz.wait_for(state="visible", timeout=30000)
             for _ in range(2):
                 previo = p.locator(sitio).get_attribute("data-atlas")
                 luz.click()

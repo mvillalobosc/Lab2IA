@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta aplicación muestra el derrame de Los Bronces en los ríos Mapocho y Maipo, desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.30.2, que corresponde a la rama [`mejora-mapa-vida`](https://github.com/mvillalobosc/mapocho_sim/tree/mejora-mapa-vida) de [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim). La simulación llega hasta el 28 de diciembre de 2026 a las 23:00, con la calibración vigente del proyecto. Las muestras de la SMA llegan al 28 de diciembre y las lecturas de la DGA en Los Almendros al 30 a las 11:44. La portada simula además otros doce derrames mineros de 2026 en Chile.
+Esta aplicación muestra el derrame de Los Bronces en los ríos Mapocho y Maipo, desde la mina hasta el mar. Reúne las descargas informadas, las mediciones públicas del agua y una simulación que estima cómo cambiaron el manganeso, el cobre, el sulfato y el pH en cada tramo del río y a qué hora. Esta carpeta tiene la versión 2026.12.31.3, que corresponde a la rama [`datos-31dic`](https://github.com/mvillalobosc/mapocho_sim/tree/datos-31dic) de [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim). La simulación llega hasta el 28 de diciembre de 2026 a las 23:00, con la calibración vigente del proyecto. Las muestras de la SMA llegan al 30 de diciembre y las lecturas de la DGA en Los Almendros al 31 a las 16:44. La portada simula además otros doce derrames mineros de 2026 en Chile.
 
 Los autores son Miguel Cárcamo Vásquez y Manuel Villalobos Cid, del Departamento de Ingeniería Informática de la Universidad de Santiago de Chile. La simulación del río y la deriva en el mar vienen del modelo [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) de Miguel Cárcamo Vásquez, con los ajustes que describe [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) hizo el análisis oceanográfico previo.
 
@@ -43,10 +43,10 @@ El detalle de los cálculos y los supuestos está en [`codigo/panel/LEEME.txt`](
 | Ruta | Qué es |
 | --- | --- |
 | `index.html` | La aplicación completa en un solo archivo. |
-| [`FUENTES30.md`](FUENTES30.md) | El corte de datos del 30 de diciembre: qué se incluyó, de dónde viene y con qué limitaciones. |
+| [`FUENTES31.md`](FUENTES31.md) | El corte de datos del 31 de diciembre: qué se incluyó, de dónde viene y con qué limitaciones. |
 | [`IMAGENES.md`](IMAGENES.md) | La revisión de licencias de las 672 imágenes de la guía de campo. Conviene leerla antes de reutilizar una imagen. |
 | `CREDITOS.csv` | El autor, la licencia y el enlace de origen de cada imagen. |
-| `codigo/` | El proyecto completo en la rama `mejora-mapa-vida`: el modelo, los datos, el panel, la documentación y las pruebas. |
+| `codigo/` | El proyecto completo en la rama `datos-31dic`: el modelo, los datos, el panel, la documentación y las pruebas. |
 | [`codigo/panel/LECTURA_Y_DATOS.md`](codigo/panel/LECTURA_Y_DATOS.md) | Las funciones nuevas del panel y el origen de sus datos. |
 | [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) | La revisión científica, numérica y de uso, con el archivo de donde sale cada cifra. |
 | [`codigo/CHANGELOG.md`](codigo/CHANGELOG.md) | Los cambios de cada versión. |
@@ -84,7 +84,7 @@ El código usa la licencia GPL 3.0, que está en [`LICENSE`](LICENSE). Los datos
 
 ## English
 
-This application shows the Los Bronces spill in the Mapocho and Maipo rivers, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulfate and pH changed in each reach of the river and at what time. This folder holds version 2026.12.30.2, which corresponds to the [`mejora-mapa-vida`](https://github.com/mvillalobosc/mapocho_sim/tree/mejora-mapa-vida) branch of [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim). The simulation runs until 28 December 2026 at 23:00, with the project's current calibration. The SMA samples reach 28 December and the DGA readings at Los Almendros reach the 30th at 11:44. The front page also simulates twelve other mining spills of 2026 in Chile.
+This application shows the Los Bronces spill in the Mapocho and Maipo rivers, from the mine to the sea. It brings together the reported discharges, the public water measurements and a simulation that estimates how manganese, copper, sulfate and pH changed in each reach of the river and at what time. This folder holds version 2026.12.31.3, which corresponds to the [`datos-31dic`](https://github.com/mvillalobosc/mapocho_sim/tree/datos-31dic) branch of [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim). The simulation runs until 28 December 2026 at 23:00, with the project's current calibration. The SMA samples reach 30 December and the DGA readings at Los Almendros reach the 31st at 16:44. The front page also simulates twelve other mining spills of 2026 in Chile.
 
 The authors are Miguel Cárcamo Vásquez and Manuel Villalobos Cid, from the Department of Informatics Engineering of the Universidad de Santiago de Chile. The river simulation and the ocean drift come from the model [mapocho_sim](https://github.com/miguelcarcamov/mapocho_sim) by Miguel Cárcamo Vásquez, with the adjustments described in [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) (in Spanish). Jorge Álvarez Ossandón ([@jaossandon](https://github.com/jaossandon)) made the earlier oceanographic analysis.
 
@@ -123,10 +123,10 @@ The details of the calculations and assumptions are in [`codigo/panel/LEEME.txt`
 | Path | What it is |
 | --- | --- |
 | `index.html` | The complete application in a single file. |
-| [`FUENTES30.md`](FUENTES30.md) | The data cut-off of 30 December: what was included, where it comes from and with what limitations, in Spanish. |
+| [`FUENTES31.md`](FUENTES31.md) | The data cut-off of 31 December: what was included, where it comes from and with what limitations, in Spanish. |
 | [`IMAGENES.md`](IMAGENES.md) | The licence review of the 672 images in the field guide, in Spanish. Read it before reusing an image. |
 | `CREDITOS.csv` | The author, licence and source link of each image. |
-| `codigo/` | The complete project on the `mejora-mapa-vida` branch: the model, the data, the dashboard, the documentation and the tests. |
+| `codigo/` | The complete project on the `datos-31dic` branch: the model, the data, the dashboard, the documentation and the tests. |
 | [`codigo/panel/LECTURA_Y_DATOS.md`](codigo/panel/LECTURA_Y_DATOS.md) | The new dashboard features and the origin of their data, in Spanish. |
 | [`codigo/INFORME_VALIDACION.md`](codigo/INFORME_VALIDACION.md) | The scientific, numerical and usability review, with the file behind each figure, in Spanish. |
 | [`codigo/CHANGELOG.md`](codigo/CHANGELOG.md) | The changes in each version, in Spanish. |

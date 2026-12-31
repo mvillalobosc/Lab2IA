@@ -193,3 +193,65 @@ def test_transportar_solo_algunas_especies_da_lo_mismo_bit_a_bit(maipo):
     for v in ("entra", "sale", "descarga", "perdido", "masa0", "masa"):
         assert np.array_equal(i1["balance"][v][sel], i2["balance"][v][sel]), v
         assert np.isnan(i2["balance"][v][fuera]).all(), v
+
+
+def test_almacenamiento_conserva_masa_y_alarga_el_pulso(maipo):
+    """Con zona lenta (#162): entra − sale − perdido = Δmasa (cauce + zona), y en el último tramo el pulso llega más
+    bajo y su masa se reparte en más tiempo; sin descarga, el río no se mueve del fondo."""
+    m = _modelo_serie(maipo)
+    con = dict(m, tramos=[dict(t, almacenamiento=dict(alfa=0.5, As_A=0.5)) for t in m["tramos"]])
+    t, c0, _ = Red(m).simular()
+    _, c1, info = Red(con).simular()
+    b = info["balance"]
+    assert np.allclose(b["entra"] - b["sale"] - b["perdido"], b["masa"] - b["masa0"], rtol=1e-9, atol=1e-6)
+    i = ESPECIES.index("so4")
+    ult = next(t["id"] for t in m["tramos"] if t["de"] == m["descarga"]["nodo"])   # el tramo que recibe la descarga
+    s0, s1 = c0[ult][:, i, -1] - c0[ult][0, i, -1], c1[ult][:, i, -1] - c1[ult][0, i, -1]
+    assert s1.max() < s0.max()
+    ancho = lambda s: np.ptp(t[s >= 0.1 * s.max()])   # noqa: E731
+    assert ancho(s1) > ancho(s0)
+    sin = dict(con, descarga=None)
+    _, cs, _ = Red(sin).simular()
+    for k, v in cs.items():
+        assert np.allclose(v, v[:1], rtol=1e-12, atol=1e-12), k
+
+
+def test_almacenamiento_solo_metales_no_toca_el_sulfato(maipo):
+    """Zona solo para Mn y Cu (sorción reversible): el SO₄ sale igual que sin zona, el Mn no, y la masa se conserva."""
+    m = _modelo_serie(maipo)
+    con = dict(m, tramos=[dict(t, almacenamiento=dict(alfa=0.5, As_A=dict(mn=1.0, cu=1.0))) for t in m["tramos"]])
+    _, c0, _ = Red(m).simular()
+    _, c1, info = Red(con).simular()
+    b = info["balance"]
+    assert np.allclose(b["entra"] - b["sale"] - b["perdido"], b["masa"] - b["masa0"], rtol=1e-9, atol=1e-6)
+    i, j = ESPECIES.index("so4"), ESPECIES.index("mn")
+    for k in c0:
+        assert np.array_equal(c0[k][:, i], c1[k][:, i]), k
+    assert any(not np.allclose(c0[k][:, j], c1[k][:, j]) for k in c0)
+
+
+def test_quimica_aguas_abajo(maipo):
+    """Química aguas abajo (#162): balance con lo perdido (DIC y Cu), sin descarga el río no cambia, el CO₂ que escapa
+    sube el pH respecto de sin química, y el Cu se remueve (más con un ph50 más bajo); el SO₄ no cambia."""
+    from riosim.quimica import ph_desde_alk_dic
+    m = _modelo_serie(maipo)
+    m["decaimiento"] = {}
+    q = lambda **k: dict(m, tramos=[dict(t, reaccion=k) for t in m["tramos"]])   # noqa: E731
+    t, c0, _ = Red(m).simular()
+    _, c1, info = Red(q(k_co2=1.0, k_cu=1.0, ph50_cu=7.5)).simular()
+    _, c2, _ = Red(q(k_co2=1.0, k_cu=1.0, ph50_cu=5.0)).simular()
+    b = info["balance"]
+    assert np.allclose(b["entra"] - b["sale"] - b["perdido"], b["masa"] - b["masa0"], rtol=1e-9, atol=1e-6)
+    iA, iD, iC, iS = (ESPECIES.index(e) for e in ("alk", "dic", "cu", "so4"))
+    assert b["perdido"][iD] > 0 and b["perdido"][iC] > 0 and b["perdido"][iS] == 0
+    ult = next(t_["id"] for t_ in m["tramos"] if t_["de"] == m["descarga"]["nodo"])
+    for k in c0:
+        assert np.array_equal(c0[k][:, iS], c1[k][:, iS]) and np.array_equal(c0[k][:, iA], c1[k][:, iA]), k
+    ph0 = ph_desde_alk_dic(c0[ult][:, iA, -1], c0[ult][:, iD, -1])
+    ph1 = ph_desde_alk_dic(c1[ult][:, iA, -1], c1[ult][:, iD, -1])
+    assert np.all(ph1 >= ph0 - 1e-6) and np.max(ph1 - ph0) > 1e-3   # 1e-6: el limitador de van Leer no es lineal
+    cu0, cu1, cu2 = (x[ult][:, iC, -1].sum() for x in (c0, c1, c2))
+    assert cu2 < cu1 < cu0
+    _, cs, _ = Red(dict(q(k_co2=1.0, k_cu=1.0, ph50_cu=5.0), descarga=None)).simular()
+    for k, v in cs.items():
+        assert np.allclose(v, v[:1], rtol=1e-12, atol=1e-12), k

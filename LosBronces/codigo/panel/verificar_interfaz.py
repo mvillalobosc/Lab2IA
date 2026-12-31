@@ -63,7 +63,8 @@ with sync_playwright() as pw:
         assert p.locator('#cabecera').is_visible()
         assert p.evaluate("document.activeElement.id==='expand'")
         click('.at-parte')
-        assert '0,485' in p.locator('.at-medida').inner_text().replace('.',',')
+        assert float(p.locator('.at-medida').get_attribute('data-promedio')) == p.evaluate(
+            'window.perfilMnCuenca.todo.at(-1).promedio_espacial_mg_L')
         click('.at-crono')
         assert p.locator('#datos-crono').is_visible()
         p.wait_for_timeout(170)

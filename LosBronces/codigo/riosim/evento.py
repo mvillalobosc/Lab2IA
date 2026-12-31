@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .fichas import clave_doc, ficha_de, orden_doc
 from .quimica import alk_dic_desde_ph_pco2, alk_mineral_meq, ph_desde_alk_dic, ph_mineral
 from .red import ESPECIES, comp_descarga, largo_m
 
@@ -94,14 +95,15 @@ class Evento:
             cens = any(r["indicador"] != "=" for r in rs)
             v = st.mean(float(r["valor"]) for r in rs)
             m = dict(punto=pu, fecha=f, hora=h, parametro=pa, grupo=gr, valor=v, censurado=cens,
-                     n=len(rs), documento=rs[0]["documento"], informe=rs[0]["informe"])
+                     n=len(rs), documento=rs[0]["documento"], ficha=ficha_de(rs[0]), informe=rs[0]["informe"])
             motivo = self._control(m)
             # Dos documentos que informan valores distintos para la misma muestra: no se promedian (el promedio
             # no figura en ninguno). Las réplicas de un mismo documento sí se promedian.
-            docs = {r["documento"] for r in rs}
+            docs = {(ficha_de(r), r["documento"]) for r in rs}
             vs = [float(r["valor"]) for r in rs]
             if not motivo and len(docs) > 1 and max(vs) - min(vs) > 0.05 * max(abs(x) for x in vs):
-                motivo = "documentos discrepan: " + ", ".join(f"{float(r['valor']):g} (doc. {r['documento']})" for r in rs)
+                motivo = "documentos discrepan: " + ", ".join(
+                    f"{float(r['valor']):g} (doc. {clave_doc(ficha_de(r), r['documento'])})" for r in rs)
             if motivo:
                 self.qc.append(dict(m, motivo=motivo))
                 m["qc"] = motivo
@@ -124,11 +126,14 @@ class Evento:
         with open(self.raiz / "data" / "sma" / "descargas.csv") as fh:
             filas = list(csv.DictReader(fh))
         self.descargas_todas = filas
-        ult = max(int(r["documento"]) for r in filas)
-        self.doc_descarga = ult
-        self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
-        # El balance del documento 53 dejó en blanco descargas históricas y necesitaba un parche; desde el 54 cada
-        # balance trae la historia completa (el 64 coincide con el 49), así que se usa siempre el último (#114).
+        # el último balance entre fichas: primero la ficha, después el número (#163)
+        orden = lambda r: orden_doc(ficha_de(r), r["documento"])
+        ult = max(filas, key=orden)
+        self.doc_descarga, self.ficha_descarga = int(ult["documento"]), ficha_de(ult)
+        self.descargas = [r for r in filas if orden(r) == orden(ult) and r["resumen"] == "0"]
+        # El balance del 23-12 dejó en blanco descargas históricas y necesitaba un parche; desde el del 24-12 cada
+        # balance trae la historia completa (el del 27-12 coincide con el del 22-12), así que se usa siempre el último
+        # (#114). Se citan por fecha: el SNIFA renumera el expediente cuando inserta documentos (#122).
 
     @_memo
     def _muestras_efluente(self, pu):
@@ -270,6 +275,55 @@ class Evento:
             out[met] = dict(r=r0, p25=por[ref]["p25"], p75=por[ref]["p75"], n=por[ref]["n"], puntos=por,
                             deriva=deriva, deriva_ic=ic, conservativo=all(1 / u <= d <= u for d in deriva.values()))
         return out
+
+    @_memo
+    def fraccion_pls_post_cese(self) -> dict:
+        """φ, la fracción del Mn del aporte residual que viene del PLS después del cese (#166), estimada en cada
+        muestra del punto de `residual_post_cese` con Mn > factor_fondo × el fondo:
+
+            ΔAlk*/ΔMn = (1 − φ)·(Alk*/Mn)_neutralizada + φ·(Alk*/Mn)_PLS
+
+        con Alk* la alcalinidad conservativa de la acidez mineral (#31) y Δ el exceso sobre el fondo. El SO₄ de la
+        muestra sale de la razón SO₄/Mn del agua neutralizada (no se mide en el estero) y el DIC, del fondo.
+        Las composiciones de los extremos son las últimas muestras antes del cese. φ se recorta a [0, 1].
+        Devuelve {t: [horas], phi: [φ], ...} y lo que hace falta para informarlo."""
+        cfg = self.cfg["residual_post_cese"]
+        T = self.cfg["temperatura_c"]
+        tc = horas(self.t0, *self.cfg["cierre"]["desde"].split("T"))
+        f, r = self.fondo("sf"), self.razones_metales()
+        rz = self.razon_so4_mn(**self.cfg["fuentes"]["neutralizada"]["so4_desde_razon"])
+        ext = {}
+        for tipo in ("neutralizada", "pls"):
+            c = self.composicion(tipo, tc)
+            ext[tipo] = dict(alk_mn=self.comp_agua(c)["alk"] / c["mn"], cu_mn=c["cu"] / c["mn"], fuente=c["fuente"])
+        mn = {(x["fecha"], x["hora"]): x["valor"] for x in self.serie(cfg["punto"], "mn", desde=cfg["desde"], hasta=cfg["hasta"])}
+        cu = {(x["fecha"], x["hora"]): x["valor"] for x in self.serie(cfg["punto"], "cu", desde=cfg["desde"], hasta=cfg["hasta"])}
+        ph = {(x["fecha"], x["hora"]): x["valor"]
+              for x in self.serie(cfg["punto"], "ph", cfg["grupo_ph"], desde=cfg["desde"], hasta=cfg["hasta"])}
+        filas = []
+        for k in sorted(set(mn) & set(ph) & set(cu)):
+            if mn[k] <= cfg["factor_fondo"] * f["mn"]:
+                continue
+            dmn = mn[k] - f["mn"]
+            so4d = rz * dmn
+            a = float(alk_mineral_meq(ph[k], f["dic"], cu[k], f["so4"] + so4d, al=r["al"] * so4d, fe=r["fe"] * so4d, T_c=T))
+            q = (a - f["alk"]) / dmn
+            phi = (ext["neutralizada"]["alk_mn"] - q) / (ext["neutralizada"]["alk_mn"] - ext["pls"]["alk_mn"])
+            filas.append(dict(t=horas(self.t0, *k), fecha=" ".join(k), mn=mn[k], ph=ph[k], alk_mn=q,
+                              cu_mn=(cu[k] - f["cu"]) / dmn, phi=float(min(1.0, max(0.0, phi)))))
+        return dict(t=[x["t"] for x in filas], phi=[x["phi"] for x in filas], muestras=filas, extremos=ext)
+
+    def comp_post_cese(self, t_h: float, base: dict) -> dict:
+        """Composición transportada del residual a la hora t_h después del cese: la mezcla de agua neutralizada y PLS
+        con la fracción φ(t) del Mn (interpolada entre muestras, constante fuera) y el mismo Mn de `base` (la
+        composición neutralizada del residual), para que la masa de Mn calibrada no cambie."""
+        fr = self.fraccion_pls_post_cese()
+        phi = float(np.interp(t_h, fr["t"], fr["phi"])) if fr["t"] else 0.0
+        tc = horas(self.t0, *self.cfg["cierre"]["desde"].split("T"))
+        n, pl = (self.comp_agua(self.composicion(tipo, tc)) for tipo in ("neutralizada", "pls"))
+        # por mg de Mn: (1 − φ)·neutralizada + φ·PLS, escalado al Mn de base
+        out = {e: base["mn"] * ((1 - phi) * n[e] / n["mn"] + phi * pl[e] / pl["mn"]) for e in ("alk", "cu", "so4", "so4d")}
+        return dict(out, dic=0.0, mn=base["mn"])
 
     def comp_agua(self, c: dict) -> dict:
         """Composición transportada de un agua de la descarga con pH, Mn, Cu y SO₄ medidos (DIC = 0)."""
@@ -529,8 +583,22 @@ class Evento:
                     return 1.0
                 return (np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
                         + np.asarray(p.get("cierre_s", 0.0), float))
+            comp_r = self.comp_agua(cr)
+            extra_r = {}
+            if self.cfg.get("residual_post_cese", {}).get("activa") and math.isfinite(tc):
+                # después del cese, mezcla de agua neutralizada y PLS estimada desde las muestras (#166)
+                post = {}
+
+                def comp_res(h0):
+                    c = h0 + 0.5
+                    if c <= tc:
+                        return comp_r
+                    if c not in post:
+                        post[c] = self.comp_post_cese(c, comp_r)
+                    return post[c]
+                extra_r = dict(comp_h=comp_res)
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
-                            comp=self.comp_agua(cr),
+                            comp=comp_r, **extra_r,
                             q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-np.maximum(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
@@ -697,6 +765,22 @@ class Evento:
             k = p["k_cu_bajo"]
             tramos = [dict(t, decaimiento=dict(t.get("decaimiento", {}), cu=k),
                            decaimiento_fondo={**t.get("decaimiento_fondo", {}), "cu": k}) if bajo(t) else t for t in tramos]
+        # Almacenamiento temporal (#162): zona de agua lenta que intercambia con el cauce y alarga los pulsos. Dos grupos:
+        # sobre Los Almendros (tramos_fU, donde están las muestras de la SMA) y desde ahí al mar. Sin estos parámetros,
+        # el modelo queda como antes.
+        for grupo, es in (("arriba", lambda t: t["id"] in cfg["tramos_fU"]), ("abajo", lambda t: t["id"] not in cfg["tramos_fU"])):
+            # As_A común (`alm_As_A_<grupo>`: retención del agua) o por metal (`alm_As_A_mn_<grupo>`, `alm_As_A_cu_<grupo>`:
+            # sorción reversible en el lecho; el SO₄ pasa sin retención)
+            if f"alm_alfa_{grupo}" in p:
+                por_metal = {e: p[f"alm_As_A_{e}_{grupo}"] for e in ("mn", "cu") if f"alm_As_A_{e}_{grupo}" in p}
+                z = dict(alfa=p[f"alm_alfa_{grupo}"], As_A=por_metal or p[f"alm_As_A_{grupo}"])
+                tramos = [dict(t, almacenamiento=z) if es(t) else t for t in tramos]
+        # Química aguas abajo de Los Almendros (#162): escape del CO₂ en exceso (`k_co2_abajo`, 1/h) y Cu removido según
+        # el pH (`k_cu_ph_abajo`, 1/h; `ph50_cu_abajo`; `n_cu_abajo`, por omisión 2). Sin ellos, el modelo queda como antes.
+        if "k_co2_abajo" in p or "k_cu_ph_abajo" in p:
+            qz = dict(k_co2=p.get("k_co2_abajo", 0.0), k_cu=p.get("k_cu_ph_abajo", 0.0),
+                      ph50_cu=p.get("ph50_cu_abajo", 7.0), n_cu=p.get("n_cu_abajo", 2.0))
+            tramos = [dict(t, reaccion=qz) if t["id"] not in cfg["tramos_fU"] else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid, **({"Q_hid_t": qhid_t} if "escala_Q_LA" in p else {}),
@@ -706,6 +790,9 @@ class Evento:
                  dx=cfg["dx"], horas=cfg["horas"], salida_min=cfg["salida_min"], temperatura_c=cfg["temperatura_c"])
         if "frac_residual_abajo" in p and "residual_Q" in p and any(t["id"] == "sf-c" for t in m["tramos"]):
             self._residual_abajo(m, p)
+        if self.mineral and any("reaccion" in t for t in m["tramos"]):
+            r = self.razones_metales()       # el pH de las reacciones es el de Evento.ph, con la acidez mineral (#31)
+            m["quimica"] = dict(al=float(r["al"]), fe=float(r["fe"]))
         if lote:
             m["lote"] = lote
         return m

@@ -75,9 +75,9 @@ def recortar_deis(html):
                 R=[[ma[m], sa[z], e, v, l] for m, z, e, v, l in filas])
 
 
-def resumen(datos):
+def resumen(datos, cobertura=(139, 2555)):
     muestras, series, estados, filas = [datos[k] for k in ("M", "S", "E", "R")]
-    comprobar(len(muestras) == 139 and len(filas) == 2555, "Cobertura DEIS")
+    comprobar((len(muestras), len(filas)) == cobertura, "Cobertura DEIS")
     grupos = collections.defaultdict(list)
     for m, z, e, v, l in filas:
         muestra, estado = muestras[m], estados[e]

@@ -1,0 +1,54 @@
+[
+ {
+  "fecha": "2026-12-22",
+  "hora": "17:30",
+  "lugar": "Talagante",
+  "matriz": "Otro",
+  "fuente": "Frente de RIO · Observatorio Ciudadano Río Mapocho",
+  "url": "https://ocdmapocho.cl/mediciones.php",
+  "nota": "Instrumento o sensor. Registro ciudadano.",
+  "folio": "R-9UT29",
+  "aprox": false,
+  "ph": 7.35
+ },
+ {
+  "fecha": "2026-12-22",
+  "hora": "18:30",
+  "lugar": "Talagante",
+  "matriz": "Canal de riego",
+  "fuente": "Frente de RIO · Observatorio Ciudadano Río Mapocho",
+  "url": "https://ocdmapocho.cl/mediciones.php",
+  "nota": "Instrumento o sensor. Registro ciudadano.",
+  "folio": "R-A9M53",
+  "aprox": false,
+  "ph": 7.3
+ },
+ {
+  "fecha": "2026-12-22",
+  "hora": "19:00",
+  "lugar": "Talagante",
+  "matriz": "Río o estero",
+  "fuente": "Frente de RIO · Observatorio Ciudadano Río Mapocho",
+  "url": "https://ocdmapocho.cl/mediciones.php",
+  "nota": "Instrumento o sensor. Registro ciudadano.",
+  "folio": "R-XTKBE",
+  "aprox": false,
+  "ph": 7.5
+ },
+ {
+  "fecha": "2026-12-21",
+  "hora": "18:00",
+  "lugar": "Vitacura",
+  "matriz": "Río o estero",
+  "fuente": "Voluntarios por el Agua, C+ de la UDD y UDLA · Observatorio Ciudadano Río Mapocho",
+  "url": "https://ocdmapocho.cl/mediciones.php",
+  "nota": "Instrumento o sensor. Registro ciudadano.",
+  "folio": "R-R39UZ",
+  "aprox": false,
+  "ph": 7.1,
+  "ce": 237,
+  "sdt": 113,
+  "temp": 13.7,
+  "turb": 41.6
+ }
+]

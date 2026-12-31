@@ -349,7 +349,7 @@
   {
    "desde": "2026-12-22T14:00",
    "hasta": "2026-12-29T00:00",
-   "nota": "Trampa de Piedra: 1 L/s de solución no neutralizada (PLS) que llega al estero San Francisco. Los balances de la SMA del 24 al 27-12 (expediente 536, documentos 58, 61, 62 y 64) la cuentan desde el 22-12 14:00 con criterio conservador y anotan cada día que se mantiene."
+   "nota": "Trampa de Piedra: 1 L/s de solución no neutralizada (PLS) que llega al estero San Francisco. Los balances de la SMA del 24 al 28-12 (expediente 536, documentos 60, 63, 64, 66 y 68) la cuentan desde el 22-12 14:00 con criterio conservador y anotan cada día que se mantiene."
   }
  ],
  "rebalse": {
@@ -499,9 +499,11 @@
   "Q_col": 4.0,
   "Q_zan": 8.0,
   "Q_mai": 234.6,
-  "Q_pua": 14.3
+  "Q_pua": 14.3,
+  "k_co2_abajo": 10.0
  },
  "fijos_notas": {
+  "k_co2_abajo": "Escape del CO₂ en exceso bajo Los Almendros (1/h, #162). Con 10/h el CO₂ queda en equilibrio con el aire; desde ~10/h el pH ya no cambia. Elegido con días fuera sobre E9 (P2b de #170): pH aguas abajo 1,06 → 0,91 sin tocar Mn, Cu ni SO₄. La remoción de Cu según el pH y la zona de metales empeoraron el Cu en días no vistos y no se usan.",
   "Q_mai": "DGA en línea, medianas del 1 al 22-12-2026: Maipo en Cabimbao (280.6) menos Mapocho en Puente Rinconada de Maipú (31.7) menos Estero Puangue en Ruta 78 (14.3) m³/s (data/dga_linea). Antes, 30 m³/s ilustrativos.",
   "Q_pua": "DGA en línea, Estero Puangue en Ruta 78 (05746001-6): mediana 14.3 m³/s del 1 al 22-12-2026. Antes, 2 m³/s ilustrativos."
  },
@@ -619,10 +621,10 @@
  },
  "descarga_supuesta": [],
  "continuar_descarga": {
-  "nota": "Supuesto (28-12): la última tasa del balance (1 L/s de PLS en Trampa de Piedra, hasta el 27-12 14:00) sigue igual hasta el fin de la ventana. El titular informa cada día que se mantiene, el Vertedero 2950 midió 105 mg/L de Mn el 27-12 y BioBioChile informó el 28-12 que la filtración seguía activa."
+  "nota": "Supuesto (29-12): la última tasa del balance (1 L/s de PLS en Trampa de Piedra, hasta el 28-12 14:00) sigue igual hasta el fin de la ventana. El titular informa cada día que se mantiene, el Vertedero 2950 midió 105 mg/L de Mn el 27-12 y BioBioChile informó el 28-12 que la filtración seguía activa."
  },
  "descarga_supuesta_reemplazada": {
-  "nota": "El balance del titular del 22-12 (SNIFA, documento 50, hoja «Destino PLS y Neutralizada», fila 50) informa el tramo que faltaba: 175 L/s hacia el San Francisco entre las 14:00 del 20 y las 00:00 del 21-12, de los que 130 L/s son PLS contenido en diques; el resto (45 L/s) se atribuye a agua neutralizada. Después, 0. Ya no se supone nada; se conserva el supuesto anterior como referencia.",
+  "nota": "El balance del titular del 22-12 (SNIFA, documento 51, hoja «Destino PLS y Neutralizada», fila 50) informa el tramo que faltaba: 175 L/s hacia el San Francisco entre las 14:00 del 20 y las 00:00 del 21-12, de los que 130 L/s son PLS contenido en diques; el resto (45 L/s) se atribuye a agua neutralizada. Después, 0. Ya no se supone nada; se conserva el supuesto anterior como referencia.",
   "antes": [
    {
     "inicio": "2026-12-20T14:00",
@@ -635,6 +637,15 @@
  "cierre": {
   "desde": "2026-12-20T23:51",
   "nota": "Cese informado por la empresa (SMA, expediente 536). Las muestras del 21 al 24-12 en el estero, en Junta Molina y en San Enrique muestran que el aporte que quedó después cae en días. Su nivel y su decaimiento se ajustan en scripts/ajuste_cierre.py."
+ },
+ "residual_post_cese": {
+  "activa": true,
+  "punto": "SF-VTO",
+  "grupo_ph": "terreno",
+  "desde": "2026-12-21",
+  "hasta": "2026-12-29",
+  "factor_fondo": 1.5,
+  "nota": "Después del cese el aporte residual no es agua neutralizada (#166): en Túnel Ortiga el Mn baja ~30 veces en una noche pero el agua sigue ácida por días, con Cu/Mn cercano al del PLS. Su composición es una mezcla de agua neutralizada y PLS (las últimas muestras antes del cese) con la fracción φ del Mn que viene del PLS estimada en cada muestra desde la alcalinidad conservativa (Alk*) en exceso sobre el fondo, con el pH de terreno (el mismo del fondo; el de laboratorio sale 0,5–0,7 más bajo en estas aguas). El Mn del residual no cambia: solo su acidez, Cu y SO₄. Sin 'activa', el residual sigue siendo agua neutralizada."
  },
  "corte_descarga": {"inicio": "2026-12-05T14:00", "nota": "Con el parámetro fin_descarga_h (RIOSIM_CORTE=1), el bloque del balance que empieza a esta hora se detiene antes de su fin, con el mismo volumen, y el residual parte en el corte. Túnel Ortiga midió 13 mg/L de Mn el 6-12 a las 08:20, cuando el bloque, repartido parejo, da 223 en el modelo.", "fuente": "https://github.com/miguelcarcamov/mapocho_sim/issues/86"},
  "residual": {

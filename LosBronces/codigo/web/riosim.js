@@ -206,6 +206,54 @@
     // sumidero del fondo (#84): −k_f·c_fondo, que mantiene el fondo que decae a lo largo del tramo
     const kfondo = {};
     for (const t of R.orden) { const kf = t.decaimiento_fondo || {}; kfondo[t.id] = ESPECIES.map(s => (kf[s] || 0) / 3600); }
+    // almacenamiento temporal (#162), igual que en riosim/red.py: zona lenta As = As_A·A por celda, intercambio exacto
+    const alm = {}, zona = {};
+    for (const t of R.orden) {
+      const z = t.almacenamiento || {}, a = (z.alfa || 0) / 3600, r = z.As_A || 0;
+      // As_A: número (todas las especies) o {especie: valor}, como en riosim/red.py
+      alm[t.id] = ESPECIES.map(sp => { const w = typeof r === "object" ? (r[sp] || 0) : r; return a > 0 && w > 0 ? { w, e: Math.exp(-a * (1 + 1 / w) * dt) } : null; });
+      if (alm[t.id].some(x => x)) zona[t.id] = Float64Array.from(fondo[t.id]);
+    }
+    // química aguas abajo (#162), igual que riosim/red.py: escape del CO₂ en exceso y Cu removido según el pH, por salida
+    const [K1, K2, Kw] = constantes(m.temperatura_c != null ? m.temperatura_c : 15), quim = {};
+    for (const t of R.orden) {
+      const q = t.reaccion || {}, kc = (q.k_co2 || 0) / 3600, kq = (q.k_cu || 0) / 3600;
+      quim[t.id] = kc > 0 || kq > 0 ? { kc, kq, ph50: q.ph50_cu != null ? q.ph50_cu : 7, n: q.n_cu != null ? q.n_cu : 2 } : null;
+    }
+    // pH de la celda como Evento.ph (acidez mineral con m.quimica) y su CO₂ disuelto, como _co2_alk en riosim/red.py
+    const co2De = (ph, dicMmol, so4) => {
+      const h = 10 ** -ph, d = dicMmol * 1e-3;
+      if (!m.quimica) return d * h * h / (h * h + h * K1 + K1 * K2);
+      const I = fuerzaIonica(so4), g1 = gamma(1, I), g2 = gamma(2, I);
+      return d / (1 + K1 / (h * g1) + K1 * K2 / (h * h * g2));
+    };
+    const co2F = {};
+    const quimica = () => {
+      const [iA, iD, iC, iS, iSd] = ["alk", "dic", "cu", "so4", "so4d"].map(e => ESPECIES.indexOf(e));
+      for (const t of R.orden) {
+        const q = quim[t.id]; if (!q) continue;
+        const nx = R.h[t.id].nx, cc = c[t.id], f0 = fondo[t.id], ec = 1 - Math.exp(-q.kc * dtOut);
+        if (q.kc > 0 && (!co2F[t.id] || co2F[t.id].f !== f0))   // CO₂ del fondo: una vez por régimen, como _co2_fondo
+          co2F[t.id] = { f: f0, v: Float64Array.from({ length: nx }, (_, i) => {
+            const vf = e => f0[e * nx + i];
+            return co2De(phEstado(m, vf(iA), vf(iD), vf(iC), vf(iS), vf(iSd)), vf(iD), vf(iS));
+          }) };
+        for (let i = 0; i < nx; i++) {
+          const v = e => cc[e * nx + i], vf = e => f0[e * nx + i];
+          if ([iA, iD, iC, iS, iSd].every(e => v(e) === vf(e))) continue;   // igual al fondo: sin exceso
+          const dic = v(iD), cuv = v(iC);
+          const ph = phEstado(m, v(iA), dic, cuv, v(iS), v(iSd));
+          if (q.kc > 0) {
+            const ex = (co2De(ph, dic, v(iS)) - co2F[t.id].v[i]) * 1e3;
+            if (ex > 0) cc[iD * nx + i] = dic - ex * ec;
+          }
+          if (q.kq > 0) {
+            const f = vf(iC);
+            if (cuv > f) cc[iC * nx + i] = f + (cuv - f) * Math.exp(-q.kq * (1 / (1 + 10 ** (q.n * (q.ph50 - ph)))) * dtOut);
+          }
+        }
+      }
+    };
     const segmento = th => { if (R.sd) for (let i = 0; i < R.sd.s.length; i++) if (R.sd.s[i].t0 <= th && th < R.sd.s[i].t1) return i; return -1; };
     const buf = {};
     for (const t of R.orden) {
@@ -231,15 +279,22 @@
             fl[j] = h.U * cara - h.K * dj / h.dx;
           }
           fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
-          const f0 = fondo[t.id], ds = decae[t.id][s], kf = kfondo[t.id][s];
+          const f0 = fondo[t.id], ds = decae[t.id][s], kf = kfondo[t.id][s], az = alm[t.id][s], zz = zona[t.id];
           for (let i = 0; i < nx; i++) {
             const v = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]);
-            b.nuevo[o + i] = (ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds) - (kf > 0 ? dt * kf * f0[o + i] : 0);
+            let w = (ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds) - (kf > 0 ? dt * kf * f0[o + i] : 0);
+            if (az) {
+              const zv = zz[o + i], ce = (w + az.w * zv) / (1 + az.w);
+              w = ce + (w - ce) * az.e;
+              zz[o + i] = ce + (zv - ce) * az.e;
+            }
+            b.nuevo[o + i] = w;
           }
         }
       }
       for (const t of R.orden) { const tmp = c[t.id]; c[t.id] = buf[t.id].nuevo; buf[t.id].nuevo = tmp; }
       if ((k + 1) % nSub === 0) {
+        quimica();
         const ko = (k + 1) / nSub;
         for (const t of R.orden) salida[t.id].set(c[t.id], ko * NS * R.h[t.id].nx);
       }

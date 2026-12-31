@@ -9,10 +9,10 @@
  "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
  "archivo": "dga.xlsx",
  "sha256_archivo": "b1bffd51f4ffe929afec2694827e9bff20d40f1d8373329bf61da86f84e7c6e0",
- "filas": 2739,
+ "filas": 2839,
  "desde": "01-11-2026 00:14",
- "hasta": "28-12-2026 09:44",
- "sha256_csv": "448b303fda9ff960378b38143bcad8e849921cb7759536632413df74ba3d3551",
+ "hasta": "30-12-2026 11:44",
+ "sha256_csv": "763927587f304da511f7b078517b4eacca4397956fbb8e8cf7c4593e2361f4fb",
  "caudal": "Caudal tomado directamente de la DGA (DGASAT, valores instantáneos, consulta del 24-12-2026). La DGA revisó hacia atrás la serie preliminar: la recopilación de Minería Transparente traía caudales hasta ×2,1 los actuales (×1,1 desde el 18-11, ×1,4 el 9-12, ×2,1 el 22-12). Temperatura, precipitación y turbiedad siguen de la recopilación; conductividad y pH coinciden valor a valor con la DGA actual (2521 lecturas).",
  "agregado_26": {
   "archivo": "los_almendros_dgasat_23a26dic.csv",
@@ -34,7 +34,7 @@
   "fuente": "https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
   "licencia": "CC BY 4.0"
  },
- "agregado": {
+ "agregado_28": {
   "archivo": "los_almendros_mt_27a28dic.csv",
   "desde": "27-12-2026 09:14",
   "hasta": "28-12-2026 09:44",
@@ -42,6 +42,28 @@
   "comprobadas": 1,
   "temperatura_y_turbiedad_hasta": "28-12-2026 09:44",
   "nota": "Caudal, conductividad, pH, temperatura y turbiedad de la recopilación de Minería Transparente (datos preliminares de la DGA), bajada el 28-12-2026 a las 11:21; llegaba al 28-12 a las 09:44. La lectura común del 27-12 a las 08:44 coincide con la serie anterior.",
+  "fuente": "https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
+  "licencia": "CC BY 4.0"
+ },
+ "agregado_29": {
+  "archivo": "los_almendros_mt_28a29dic.csv",
+  "desde": "28-12-2026 10:14",
+  "hasta": "29-12-2026 07:44",
+  "lecturas": 44,
+  "comprobadas": 1,
+  "temperatura_y_turbiedad_hasta": "29-12-2026 07:44",
+  "nota": "Caudal, conductividad, pH, temperatura y turbiedad de la recopilación de Minería Transparente (datos preliminares de la DGA), bajada el 29-12-2026 a las 16:18 (Last-Modified 29-12 a las 15:39); llegaba al 29-12 a las 07:44. La lectura común del 28-12 a las 09:44 coincide con la serie anterior.",
+  "fuente": "https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
+  "licencia": "CC BY 4.0"
+ },
+ "agregado": {
+  "archivo": "los_almendros_mt_29a30dic.csv",
+  "desde": "29-12-2026 08:14",
+  "hasta": "30-12-2026 11:44",
+  "lecturas": 56,
+  "comprobadas": 1,
+  "temperatura_y_turbiedad_hasta": "30-12-2026 11:44",
+  "nota": "Caudal, conductividad, pH, temperatura y turbiedad de la recopilación de Minería Transparente (datos preliminares de la DGA), bajada el 30-12-2026 a las 14:35; llega al 30-12 a las 11:44. La lectura común del 29-12 a las 07:44 coincide con la serie anterior.",
   "fuente": "https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
   "licencia": "CC BY 4.0"
  }

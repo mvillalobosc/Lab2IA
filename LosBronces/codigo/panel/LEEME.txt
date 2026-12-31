@@ -1,6 +1,6 @@
-**Versión 2026.12.29.2 · 29 de diciembre de 2026 a las 14:00 de Chile.**
+**Versión 2026.12.31.3 · 31 de diciembre de 2026 a las 18:27 de Chile.**
 
-Consultar [cambios, fechas de corte e integración](../CHANGELOG.md). Muestras del río hasta el 27 de diciembre a las 10:57, caudales de la DGA hasta el 28 a las 09:44 y simulación hasta el 28 a las 23:00, con la calibración E7.
+Consultar [cambios, fechas de corte e integración](../CHANGELOG.md). Observaciones de la SMA hasta el 30 de diciembre, telemetría de Los Almendros hasta el 31 a las 16:44 y planillas SISS del 31, 50 folios ciudadanos desde el 25 de noviembre y monitoreo de Vitacura, Talagante, Curacaví y María Pinto. La simulación E9 conserva su cierre del 28 a las 23:00. Ver analisis/FUENTES31.md.
 
 ---
 
@@ -50,7 +50,7 @@ La estimación usa el río frente a la toma, con una distancia máxima de 500 me
 
 La DGA comunicó 19 cierres. Ese comunicado no enumera las bocatomas. Las fuentes locales identifican el cierre de Las Mercedes y un cierre preventivo en el sector de Mallarauco. El Gobierno informó la reapertura de Mallarauco el 24 de diciembre y la de todas las bocatomas el 25. Las vocerías del 26 y del 27 informan las 19 abiertas. El estado de cada una está en data/bocatomas_estado.csv. En Impacto > Cultivos y riego se distinguen las superficies de frutales y hortalizas de ocho comunas, las hectáreas regadas por Las Mercedes y la estimación general de la SNA. Estas superficies se superponen y no corresponden a daños comprobados.
 
-En Mediciones se pueden consultar las lecturas de Los Almendros hasta las 09:44 del 28. Incluyen caudal, pH, conductividad, turbiedad y temperatura. El mapa llega a las 23:00 del 28. La misma sección reúne los resultados de otras instituciones (data/mediciones_terceros.csv), con enlace y respaldo de cada uno. La comparación entre fuentes conserva las fechas de las muestras y la unidad de cada dato. El documento 45 del expediente 536 de la SMA es una carta del 21. El conjunto histórico de aguas y sedimentos del Ministerio del Medio Ambiente revisado llega a 2023.
+En Mediciones se pueden consultar las lecturas de Los Almendros hasta las 07:44 del 29. Incluyen caudal, pH, conductividad, turbiedad y temperatura. El mapa llega a las 23:00 del 28. La misma sección reúne los resultados de otras instituciones (data/mediciones_terceros.csv), con enlace y respaldo de cada uno. La comparación entre fuentes conserva las fechas de las muestras y la unidad de cada dato. El documento 46 del expediente 536 de la SMA es una carta del 21. El conjunto histórico de aguas y sedimentos del Ministerio del Medio Ambiente revisado llega a 2023.
 
 En analisis/actualizar22.py se integran las fuentes y los datos del 22. Los enlaces están en analisis/data/referencias22.json. En fuentes/red.js se generan los valores simulados en el río para cada hora de la aplicación y las 35 posiciones vinculadas. Se pueden descargar desde el menú de datos.
 

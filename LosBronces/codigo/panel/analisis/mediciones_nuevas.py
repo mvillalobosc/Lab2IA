@@ -59,8 +59,14 @@ def dga_laboratorio() -> tuple[list[dict], list[dict]]:
 
 
 def san_enrique() -> tuple[list[dict], list[dict]]:
-    docs = {str(x["n"]): x["url"] for x in json.loads((RAIZ / "data/sma/documentos.json").read_text(encoding="utf-8"))["documentos"]}
-    filas = [r for r in csv.DictReader(open(RAIZ / "data/sma/mediciones.csv", encoding="utf-8")) if r["punto"] == "Aguas arriba planta San Enrique"]
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    from riosim.fichas import FICHAS, clave_doc, ficha_de, rutas
+    # un documento se nombra por ficha y número (#163): «64» en la 536, «538-16» en la 538
+    docs = {clave_doc(f, x["n"]): x["url"] for f in FICHAS if rutas(RAIZ, f)[0].exists()
+            for x in json.loads(rutas(RAIZ, f)[0].read_text(encoding="utf-8"))["documentos"]}
+    filas = [dict(r, documento=clave_doc(ficha_de(r), r["documento"]))
+             for r in csv.DictReader(open(RAIZ / "data/sma/mediciones.csv", encoding="utf-8")) if r["punto"] == "Aguas arriba planta San Enrique"]
     val = lambda r: ("< " if r["indicador"] == "<" else "") + _texto(float(r["valor"]))
     todas = [dict(fecha=r["fecha"], hora=r["hora"], lugar=r["punto"], grupo=r["grupo"], parametro=r["nombre"], resultado=val(r),
                   unidad=r["unidad"], informe=r["informe"], documento=r["documento"], url=docs[r["documento"]]) for r in filas]
@@ -111,6 +117,7 @@ def ph_revision(db: dict) -> list[dict]:
     import sys
     sys.path.insert(0, str(RAIZ))
     from riosim.evento import Evento
+    from riosim.fichas import clave_doc, ficha_de
     ev = Evento(RAIZ)
     lugar = {r["punto"]: r["lugar"] for r in db["mediciones"]}
     claves = {(m["punto"], m["fecha"], m["hora"], m["parametro"], m["grupo"]) for m in ev.qc if m["motivo"].startswith("documentos discrepan")}
@@ -119,7 +126,8 @@ def ph_revision(db: dict) -> list[dict]:
         k = (r["punto"], r["fecha"], r["hora"], r["parametro"], r["grupo"])
         if k in claves and r["punto"] in lugar and r["parametro"] in ("mn", "cu", "so4", "ph"):
             out.append(dict(punto=r["punto"], lugar=lugar[r["punto"]], t=f"{r['fecha']}T{r['hora']}", param=r["parametro"], valor=float(r["valor"]),
-                            documento=r["documento"], informe=r["informe"], archivo=r["archivo"], estado="en_revision"))
+                            documento=clave_doc(ficha_de(r), r["documento"]), informe=r["informe"], archivo=r["archivo"],
+                            estado="en_revision"))
     return out
 
 

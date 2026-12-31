@@ -13,9 +13,9 @@ function muestras(key,station){
  const id=station+'|'+key;
  if(memoria.has(id))return memoria.get(id);
  const rows=D.mediciones.filter(r=>r.punto===station&&r.param===key&&Number.isFinite(r.valor)).sort((a,b)=>a.t.localeCompare(b.t));
- const corte=rows.at(-1)?.t||'',fin=D.cortes[0].fin_mapa;
+ const corte=rows.at(-1)?.t||'';
  for(const r of window.Grilla.muestras){
-  if(r.punto!==station||r.param!==key||!r.fuente.startsWith('SNIFA ')||r.t<=corte||r.t>fin||r.marca||!Number.isFinite(r.v))continue;
+  if(r.punto!==station||r.param!==key||!r.fuente.startsWith('SNIFA ')||r.t<=corte||r.marca||!Number.isFinite(r.v))continue;
   if(r.tipo!==(key==='ph'?'campo':'lab'))continue;
   rows.push({punto:station,param:key,t:r.t,valor:r.v,url:r.url,documento:r.fuente});
  }
@@ -32,7 +32,7 @@ function via(id){
  if(id==='gota')return {
   via:t('Agua de la llave','Tap water','Água da torneira'),
   estado:t('Red fiscalizada','Monitored network','Rede fiscalizada'),
-  que:t('El informe de la SISS del 29 de diciembre cubre la red de agua potable de las zonas fiscalizadas. Los pozos particulares requieren un análisis propio.','The December 29 SISS report covers public drinking water in the areas inspected. Private wells need separate testing.','O informe da SISS de 29 de dezembro cobre a rede de água potável nas áreas fiscalizadas. Poços particulares precisam de análise própria.')
+  que:t('El informe de la SISS del 31 de diciembre cubre la red de agua potable de las zonas fiscalizadas. Los pozos particulares requieren un análisis propio.','The December 31 SISS report covers public drinking water in the areas inspected. Private wells need separate testing.','O informe da SISS de 31 de dezembro cobre a rede de água potável nas áreas fiscalizadas. Poços particulares precisam de análise própria.')
  };
 }
 // El suelo de los predios y el lecho del río tienen fuentes y escalas propias.
@@ -117,7 +117,7 @@ function ambiente(full){
 
 function uso(full){
  const gov=link(R.fuentes[0].url,t('Gobierno de Chile','Government of Chile','Governo do Chile'));
- const a=F.las_mercedes,b=R.bocatomas_riego,fechaCorte=full(R.fecha);
+ const a=F.las_mercedes,b=R.bocatomas_riego,fechaCorte=full(R.fecha),indap=D.territorio.indap;
  const limite=k=>D.excedencias.find(r=>r.param===k&&r.umbral_id==='nch1333').limite;
  const num=(v,d)=>v.toLocaleString(t('es-CL','en-GB','pt-BR'),{minimumFractionDigits:d,maximumFractionDigits:d});
  const sitio=t('Las Mercedes · Agua de riego','Las Mercedes · Irrigation water','Las Mercedes · Água de irrigação');
@@ -127,7 +127,13 @@ function uso(full){
  $('#resp-riego').innerHTML=`<div>${intro('leaf',t('Cultivos y riesgo','Crops and risk','Culturas e risco')+' · '+fechaCorte)}
  <h3>${t('¿El riego dañó los cultivos?','Did irrigation harm crops?','A irrigação prejudicou as culturas?')}</h3>
  <p><strong>${t('ACHIPIA evaluó como muy bajo el riesgo agronómico del agua de riego en el escenario estudiado.','ACHIPIA rated the agronomic risk of irrigation water as very low for the scenario studied.','A ACHIPIA classificou como muito baixo o risco agronômico da água de irrigação no cenário avaliado.')}</strong> ${t(`El Gobierno reportó abiertas ${b.abiertas} de ${b.total} bocatomas. Para confirmar daño en un predio se necesitan las fechas de riego y análisis del suelo y la cosecha.`,`The government reported ${b.abiertas} of ${b.total} intakes open. Assessing a harvest requires irrigation dates and soil and produce tests.`,`O governo informou que ${b.abiertas} de ${b.total} captações estavam abertas. Para avaliar a colheita é preciso saber quando houve irrigação e analisar o solo e o produto.`)}</p>
+ ${indap&&R.fecha>=indap.publicado?`<p>${link(indap.url,t('Agricultura','Agriculture','Agricultura')+' · '+full(indap.publicado))} · ${t(
+ `El catastro preliminar registra a ${indap.agricultores} pequeños agricultores de perfil INDAP con daños por falta de riego. La revisión de las medidas de compensación está prevista desde la primera semana de enero de 2027. El catastro no acredita pagos.`,
+ `The preliminary register lists ${indap.agricultores} small farmers in the INDAP target group affected by irrigation shortages. Compensation measures are due for review from the first week of January 2027. The register does not confirm payments.`,
+ `O cadastro preliminar registra ${indap.agricultores} pequenos agricultores com perfil INDAP afetados pela falta de irrigação. A revisão das medidas de compensação está prevista a partir da primeira semana de janeiro de 2027. O cadastro não comprova pagamentos.`)}
+ ${link(indap.ficha.url,t('Ficha de afectación · INDAP o Seremi de Agricultura','Damage assessment form · INDAP or regional agriculture office','Ficha de danos · INDAP ou Secretaria Regional de Agricultura'))}</p>`:''}
  <p>${puesto}</p>
+ <p>${link(D.territorio.inta.url,'INTA · '+full(D.territorio.inta.fecha))} · ${t('Manganeso en agua de riego antes de la reapertura','Irrigation water manganese before reopening','Manganês na água de irrigação antes da reabertura')}. Curacaví ${num(D.territorio.inta.agua_mn_ug_l[0]/1000,3)} mg/L · María Pinto ${D.territorio.inta.agua_mn_ug_l.slice(1).map(v=>num(v/1000,3)).join(' / ')} mg/L.</p>
  ${src(gov,link(F.minsal.url,'Minsal · '+full(F.minsal.fecha)))}
  <button id="ir-suelo" type="button">${t('¿Cuánto puede tardar el suelo en recuperarse?','How long might soil recovery take?','Quanto tempo o solo pode levar para se recuperar?')} →</button></div>
  <div class="resp-panel"><strong>${sitio}</strong><div class="resp-fecha">${a.laboratorio} · ${full(a.muestra.slice(0,10))} · ${a.muestra.slice(11)}</div>
@@ -135,11 +141,20 @@ function uso(full){
  <p>${t('Ambos metales superaron la referencia de riego de la NCh 1333','Both metals exceeded the NCh 1333 irrigation guideline','Os dois metais superaram a referência de irrigação da NCh 1333')} (${num(limite('mn'),2)} mg/L).</p>
  ${src(link(a.url,'ACHIPIA · Nº 15'))}</div>`;
  ambiente(full);
+ const siss=D.territorio.siss,formato=v=>v.toLocaleString(t('es-CL','en-GB','pt-BR'),{useGrouping:'always'});
+ const rm=formato(siss.analisis_rm_mas_de),costa=formato(siss.analisis_litoral_mas_de);
+ const parte=formato(R.agua_potable.analisis_sin_incumplimientos);
  $('#resp-salud').innerHTML=`<div>${intro('gota',t('Salud','Health','Saúde')+' · '+fechaCorte)}
  <h3>${t('¿Puedo tomar agua de la llave?','Can I drink tap water?','Posso beber água da torneira?')}</h3>
- <p><strong>${t('La SISS no detectó incumplimientos en el agua potable que fiscalizó.','SISS found no violations in the drinking water it inspected.','A SISS não detectou irregularidades na água potável que fiscalizou.')}</strong> ${t('Los controles abarcaron Las Condes, Vitacura, Lo Barnechea y el litoral sur de Valparaíso. Este resultado no se extiende al agua cruda del río ni a pozos particulares.','Inspections covered Las Condes, Vitacura, Lo Barnechea and the southern Valparaíso coast. The result does not cover untreated river water or private wells.','A fiscalização abrangeu Las Condes, Vitacura, Lo Barnechea e o litoral sul de Valparaíso. O resultado não se estende à água bruta do rio nem a poços particulares.')}</p>
+ <p><strong>${t('La SISS no detectó incumplimientos en el agua potable que fiscalizó.','SISS found no violations in the drinking water it inspected.','A SISS não detectou irregularidades na água potável que fiscalizou.')}</strong> ${t(
+ `Desde noviembre hubo más de ${rm} análisis de agua potable en Las Condes, Vitacura y Lo Barnechea y más de ${costa} entre San Antonio y Algarrobo Norte. Para evitar duplicaciones, estas cifras se presentan aparte de los ${parte} análisis del parte urbano.`,
+ `Since November, more than ${rm} drinking water tests were conducted in Las Condes, Vitacura and Lo Barnechea, and more than ${costa} from San Antonio to Algarrobo Norte. These figures are kept separate from the ${parte} tests in the urban bulletin to avoid double counting.`,
+ `Desde novembro houve mais de ${rm} análises de água potável em Las Condes, Vitacura e Lo Barnechea e mais de ${costa} de San Antonio a Algarrobo Norte. Esses números são apresentados à parte das ${parte} análises do boletim urbano para evitar duplicações.`)}</p>
+ <p>${t('Según la SISS, las plantas que tratan agua del Mapocho seguían cerradas desde el 25 de noviembre. El monitoreo de la red no permite evaluar el agua cruda ni los pozos particulares.',
+ 'SISS reported that plants treating Mapocho water had remained closed since November 25. Network monitoring does not assess raw water or private wells.',
+ 'Segundo a SISS, as estações que tratam água do Mapocho permaneciam fechadas desde 25 de novembro. O monitoramento da rede não abrange a água bruta nem os poços particulares.')}</p>
  <p>${t('Al 24 de diciembre, el Minsal no había recibido reportes de pacientes con síntomas atribuibles a intoxicación aguda por cobre en alimentos.','As of December 24, the Ministry of Health had received no reports of patients with symptoms linked to acute copper poisoning from food.','Até 24 de dezembro, o Ministério da Saúde não havia recebido relatos de pacientes com sintomas atribuíveis à intoxicação aguda por cobre nos alimentos.')}</p>
- ${src(link(F.siss.url,'SISS · '+full(F.siss.fecha)),link(D.estado_oficial.bocatomas.url,'Minsal · '+full(D.estado_oficial.bocatomas.fecha)),gov)}</div>
+ ${src(link(siss.url,'SISS · '+full(siss.fecha)),link(D.estado_oficial.bocatomas.url,'Minsal · '+full(D.estado_oficial.bocatomas.fecha)),gov)}</div>
  <div class="resp-panel"><strong>${t('¿Qué cuidados debo tener?','What precautions should I take?','Que cuidados devo tomar?')}</strong>
  <p>${t('Usa agua potable para beber, cocinar y lavar alimentos. Evita bañarte o entrar en contacto con el agua del estero San Francisco, el Mapocho y los canales.','Use drinking water to drink, cook and wash food. Avoid bathing in or touching water from San Francisco stream, the Mapocho and irrigation canals.','Use água potável para beber, cozinhar e lavar alimentos. Evite tomar banho ou ter contato com a água do riacho San Francisco, do Mapocho e dos canais.')}</p>
  <a href="tel:6003607777">Salud Responde · 600 360 7777</a></div>`;

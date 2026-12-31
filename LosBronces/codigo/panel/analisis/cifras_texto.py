@@ -10,6 +10,7 @@ Uso: filas(db, E) desde recalcular.py, cuando ya están todas las tablas.
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 import statistics as st
 
@@ -121,6 +122,10 @@ def filas(db: dict, E: dict) -> list[dict]:
 
     # --- Último balance de la empresa: documento, cierre y la descarga de Trampa de Piedra (#114, #122)
     ult = E["descarga"]["ultima"]
+    # el texto cita el balance por su número en la ficha 536; si el último balance viene de otra ficha (#163), hay que
+    # decir cuál en el texto antes de publicar
+    if E["descarga"].get("ficha_doc", 536) != 536:
+        raise SystemExit(f"El último balance es de la ficha {E['descarga']['ficha_doc']}: actualizar el texto que cita balance_doc")
     fila("balance_doc", int(E["descarga"]["doc"]), "documento del SNIFA con el último balance de la empresa")
     fila("balance_fin_dia", _dia(ult[-1]["fin"]), "día en que cierra el último balance")
     fila("balance_fin_hora", ult[-1]["fin"][11:16], "hora en que cierra el último balance")
@@ -251,17 +256,20 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
         fila("err_cu", inc["cu"]["factor"], "factor de error del modelo para el exceso de Cu", "veces")
 
     # --- Calibración (nautilus o GLUE) y simulación representativa
+    fila("vida_dureza", json.loads((RAIZ / "data/vida_acuatica.json").read_text())["dureza_sitio"],
+         "dureza del Mapocho en Los Almendros con que se llevan los valores del CCME (mg/L CaCO₃, DGA 2016–2025)", "mg/L")
     fila("cal_m", C["aceptados"], "simulaciones del conjunto con que se calculan las bandas")
     if C.get("nautilus"):
         N, ob = C["nautilus"], C["objetivo"]
         fila("naut_libres", sum(r["max"] > r["min"] for r in C["rangos_usados"].values()), "parámetros libres de la calibración")
         fila("naut_dias", sum(k.startswith("residual_m") for k in C["rangos_usados"]), "días con su propio factor del residual")
+        fila("naut_tol_h", ob.get("tol_h", 0.0), "tolerancia de hora con que se compara cada muestra (±h, #167)", "h")
         fila("naut_vivos", ob["n_vivos"], "puntos vivos de nautilus")
         fila("naut_flive", 100 * ob["f_live"], "fracción de la evidencia en los puntos vivos al detenerse", "%")
         fila("naut_logz", N["log_z"], "logaritmo de la evidencia (log Z) de la calibración usada")
         fila("naut_neff", N["n_efectivo"], "tamaño efectivo de la muestra del posterior")
-        fila("naut_n", N["n_muestras"], "puntos evaluados por nautilus")
-        fila("naut_horas", N["segundos"] / 3600, "horas de cálculo en 8 núcleos", "h")
+        fila("naut_n", N["n_muestras"], "combinaciones de la muestra ponderada de nautilus (no las evaluadas)")
+        fila("naut_horas", N["segundos"] / 3600, "horas de cálculo de nautilus", "h")
         if "fin_descarga_h" in C["parametros"]:
             fc = C["parametros"]["fin_descarga_h"]
             fila("naut_corte_h", fc["p50"], "horas desde el 5-12 14:00 hasta que se detiene la descarga de ese bloque", "h",

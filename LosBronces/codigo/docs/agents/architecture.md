@@ -8,7 +8,7 @@ How the repository is put together, what feeds what, and which invariants tests 
 ```
  primary sources                       repo inputs (versioned)                   local, heavy (maintainer)                CI (every push to master)
  ───────────────                       ───────────────────────                   ─────────────────────────                ──────────────────────────
- SMA / SNIFA ficha 536 ──bajar_sma.py──► data/sma/ (documentos.json,           ┌─ calibrar_nautilus.py ─┐               scripts/build.py      → web/datos.json
+ SMA / SNIFA 536+538 ──bajar_sma.py──► data/sma/ (documentos.json,           ┌─ calibrar_nautilus.py ─┐               scripts/build.py      → web/datos.json
    (company balances, ETFA lab)  extraer_sma.py   mediciones.csv,              │  (posterior, log Z, σ)  │               scripts/panel_datos.py → simulator engine
  DGA real-time (30 min) ──importar_/bajar_dga_linea.py──► data/dga_linea/      │           │             │               panel/analisis/recalcular.py → tables + text figures
  DGA lab reports ──importar_dga_laboratorio.py──► data/dga_laboratorio/        │           ▼             │               panel/generar.py      → panel/index.html → GitHub Pages

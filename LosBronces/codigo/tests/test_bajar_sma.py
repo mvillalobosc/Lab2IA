@@ -62,9 +62,9 @@ def test_el_indice_no_repite_urls_y_cada_sha_es_el_de_su_archivo():
 # Citas de documentos escritas a mano: número citado → texto que debe tener el nombre de ese documento en el índice.
 # Si el SNIFA renumera, este test falla y obliga a corregir la cita (#122).
 CITAS = {
-    "data/evento.json": {50: "Anexos carta del titular de fecha 22"},
-    "panel/analisis/data/observaciones24.json": {46: "Anexos carta 21 de diciembre", 50: "Anexos carta del titular de fecha 22"},
-    "panel/analisis/recalcular.py": {50: "Anexos carta del titular de fecha 22", 53: "ANEXOS CARTA ANGLO AMERICAN SUR S.A 23"},
+    "data/evento.json": {51: "Anexos carta del titular de fecha 22"},
+    "panel/analisis/data/observaciones24.json": {47: "Anexos carta 21 de diciembre", 51: "Anexos carta del titular de fecha 22"},
+    "panel/analisis/recalcular.py": {51: "Anexos carta del titular de fecha 22", 55: "ANEXOS CARTA ANGLO AMERICAN SUR S.A 23"},
     "panel/analisis/actualizar22.py": {29: "Reporte del titular"},
 }
 
@@ -80,7 +80,7 @@ def test_las_citas_escritas_a_mano_apuntan_al_documento_que_dicen():
 
 
 def test_las_mediciones_de_otras_fuentes_citan_el_numero_de_su_url():
-    """observaciones24.json guarda la cita («SNIFA 49») y la URL del documento: las dos deben ser el mismo documento."""
+    """observaciones24.json guarda la cita («SNIFA 50») y la URL del documento: las dos deben ser el mismo documento."""
     docs = {d["n"]: d["url"] for d in json.loads((RAIZ / "data/sma/documentos.json").read_text())["documentos"]}
     obs = json.loads((RAIZ / "panel/analisis/data/observaciones24.json").read_text(encoding="utf-8"))
     filas = obs if isinstance(obs, list) else next(v for v in obs.values() if isinstance(v, list))

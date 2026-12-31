@@ -2,7 +2,7 @@
 
 Miguel Cárcamo Vásquez y Manuel Villalobos Cid · DIINF, Universidad de Santiago de Chile
 
-> Numeración de los documentos SNIFA actualizada al índice del 28-12: el SNIFA renumeró del 32 al 50 (#122).
+> Numeración de los documentos SNIFA actualizada al índice del 29-12: el SNIFA renumeró del 32 al 50 (#122) y, el 29-12, del 33 al 64 al insertar los documentos 33 y 52.
 
 ## Revisión local
 
@@ -11,7 +11,7 @@ La carpeta de entrega incluye index.html para abrir en el navegador sin conexió
 ## Qué cambió el 24 de diciembre de 2026
 
 - La simulación llega al 24 de diciembre a las 09:00, hora de Chile continental. Incluye 716 instantes horarios desde el 24 de noviembre a las 14:00. El día 24 corresponde a una proyección. No se verificaron muestras de ese día en las fuentes consultadas.
-- Se integraron los documentos 45 a 50 de la ficha 536 de SNIFA y los resultados del titular hasta el día 22. El balance del documento 50 informa 175 L/s en promedio el 20 entre las 14:00 y la medianoche. De estos, 130 L/s son solución ácida. El modelo atribuye los 45 L/s restantes a agua neutralizada. Se mantuvieron los parámetros disponibles y se recalcularon las bandas con 100 conjuntos, sin volver a ajustar el modelo con las nuevas muestras.
+- Se integraron los documentos 46 a 51 de la ficha 536 de SNIFA y los resultados del titular hasta el día 22. El balance del documento 51 informa 175 L/s en promedio el 20 entre las 14:00 y la medianoche. De estos, 130 L/s son solución ácida. El modelo atribuye los 45 L/s restantes a agua neutralizada. Se mantuvieron los parámetros disponibles y se recalcularon las bandas con 100 conjuntos, sin volver a ajustar el modelo con las nuevas muestras.
 - En Junta Molina, el manganeso total medido fue 95,25 mg/L el 20 a las 10:06, 4,80 mg/L el 21 a las 10:59 y 3,30 mg/L el 22 a las 10:13. La mediana previa fue 0,64 mg/L en 74 muestras del 1 de enero al 24 de noviembre. Las muestras puntuales son insuficientes para determinar la recuperación del río.
 - Se agregaron 56 lecturas de la serie preliminar DGA en Los Almendros. La última es del 23 de diciembre a las 20:44. Caudal, pH y conductividad no permiten confirmar por sí solos la concentración de manganeso.
 - Se contrastaron 70 valores de los anexos con Alerta Sanitaria. Se verificaron los datos de laboratorio DGA frente a los diez informes disponibles. La capa adicional se mantiene separada de la calibración.
@@ -19,8 +19,8 @@ La carpeta de entrega incluye index.html para abrir en el navegador sin conexió
 ## Revisión al integrar en el repositorio
 
 - Caudal de Los Almendros: la DGA revisó hacia atrás su serie preliminar. La recopilación traía caudales mayores que los que la DGA publica hoy (×1,1 desde el 18 de noviembre, ×1,4 el 9 de diciembre y ×2,1 el 22 de diciembre). Se reemplazó el caudal por la consulta directa a la DGA del 24 de diciembre. La conductividad y el pH coinciden valor a valor en las 2521 lecturas. La calibración no se rehízo: su rango de caudal en Los Almendros (17,5–24,3 m³/s) se basó en la serie anterior y debe revisarse.
-- Documentos 38 a 40 de la ficha 536: se conserva la numeración de SNIFA (38 notificación de la RESOL 3472, 39 carta del 18 de diciembre, 40 su adjunto).
-- Balance del documento 50: se verificó en el archivo original (hoja «Destino PLS y Neutralizada», fila 50) que de los 175 L/s, 130 L/s son PLS contenido en diques.
+- Documentos 39 a 41 de la ficha 536: se conserva la numeración de SNIFA (38 notificación de la RESOL 3472, 39 carta del 18 de diciembre, 40 su adjunto).
+- Balance del documento 51: se verificó en el archivo original (hoja «Destino PLS y Neutralizada», fila 50) que de los 175 L/s, 130 L/s son PLS contenido en diques.
 - Informes DGA 418, 423 y 424: las huellas SHA-256 coinciden con los PDF publicados por la DGA.
 
 ## Cómo interpretar los puntos

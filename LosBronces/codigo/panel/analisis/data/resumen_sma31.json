@@ -1,0 +1,79 @@
+{
+ "corte": "2026-12-31",
+ "cambios_ficha538": [
+  {
+   "n": 8,
+   "nombre": "CARTA ANGLO AMERICAN 24 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "24-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009463",
+   "id": 2071300009463,
+   "archivo": "08_CARTA ANGLO AMERICAN 24 DE DICIEMBRE.pdf",
+   "sha256": "50995ff92d38c6d06c26d69630151ffdff51ec1c482cd61747fbfaeaa5e16020"
+  },
+  {
+   "n": 16,
+   "nombre": "Adjunto informe carta 29 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "29-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009460",
+   "id": 2071200009460,
+   "archivo": "16_Adjunto informe carta 29 de diciembre.zip",
+   "sha256": "6812ac3c60f2e4cb90c280f6af898e5ece969fde46bc6b9a068c47db88c8934f"
+  },
+  {
+   "n": 17,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A. 30 DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "30-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009461",
+   "id": 2071300009461,
+   "archivo": "17_CARTA ANGLO AMERICAN SUR S.A. 30 DICIEMBRE.pdf",
+   "sha256": "c97e29be6cb94cba5ae57bac877de19b5e348032da55e4724dcc9ece184f047d"
+  },
+  {
+   "n": 18,
+   "nombre": "Adjunto informe carta 30 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "30-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009462",
+   "id": 2071200009462,
+   "archivo": "18_Adjunto informe carta 30 de diciembre.zip",
+   "sha256": "f92ef7a953628cdf19880942e9adb583fa484dfd92df373187c9be0be8b869c9"
+  }
+ ],
+ "base": 34616,
+ "nuevas": 504,
+ "total": 35120,
+ "duplicadas": 0,
+ "conflictos_nuevos": 0,
+ "nuevas_por_dia": {
+  "2026-12-29": 252,
+  "2026-12-30": 252
+ },
+ "grupos": {
+  "laboratorio": 288,
+  "terreno": 216
+ },
+ "nuevas_por_punto": {
+  "Aguas abajo quebrada Los Piches": 28,
+  "Aguas arriba planta San Enrique": 28,
+  "Estero Dolores antes Estero Plomo": 28,
+  "Estero El Plomo antes Estero Dolores": 28,
+  "Estero San Francisco En Vertedero 2950": 28,
+  "Estero San Francisco en Ventana 1 (Entrada Tunel)": 28,
+  "Estero San Francisco en Ventana 4 (Salida Tunel)": 28,
+  "PLS Afluente Planta Neutralización": 28,
+  "Punto 2 Quebrada Valenzuela": 28,
+  "Quebrada Los Piches antes Estero San Francisco": 28,
+  "Quebrada Valenzuela antes Estero San Francisco": 28,
+  "RM-LA": 28,
+  "SF-AYL": 28,
+  "SF-FPN": 28,
+  "SF-PMS": 28,
+  "SF-VTO": 28,
+  "Vega Dolores Km 42": 28,
+  "YL-ASF": 28
+ },
+ "sha256_mediciones": "4bff2a16b5bebf4f47bd3179fbf559206fb5899c1860cc4e95abff996a63f690"
+}

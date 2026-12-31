@@ -1,10 +1,13 @@
 """Descarga los documentos de una medida provisional del SNIFA (SMA).
 
-    uv run python scripts/bajar_sma.py            # ficha 536 (MP-016-2026, Los Bronces)
-    uv run python scripts/bajar_sma.py 536 --solo-adjuntos
+    uv run python scripts/bajar_sma.py            # fichas 536 y 538 (MP-016-2026 y MP-018-2026, Los Bronces)
+    uv run python scripts/bajar_sma.py 538 --solo-adjuntos
 
-Guarda cada documento en data/sma/descargas/NN_<nombre original> y escribe
-data/sma/documentos.json con número, id, nombre, tipo, fecha, URL y SHA-256.
+Guarda cada documento de la ficha 536 en data/sma/descargas/NN_<nombre original> y escribe
+data/sma/documentos.json con número, id, nombre, tipo, fecha, URL y SHA-256. Las otras fichas van en
+data/sma/descargas_<ficha>/ y data/sma/documentos_<ficha>.json (riosim.sma.rutas). El 28-12-2026 la SMA dio por
+terminadas las medidas urgentes de la 536 (Res. Ex. N°3563) y el monitoreo diario siguió en la 538 (Res. Ex.
+N°3562; #163).
 Respeta el límite del sitio (10 descargas por minuto): espera entre archivos y,
 si el sitio responde con la página de límite, espera 65 s y reintenta.
 
@@ -21,12 +24,16 @@ import hashlib
 import html
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+from riosim.fichas import FICHAS, rutas  # noqa: E402
+
 BASE = "https://snifa.sma.gob.cl"
 AGENTE = "riosim (descarga de documentos publicos SNIFA)"
 PAUSA = 7.0
@@ -125,16 +132,11 @@ def nombre_archivo(headers) -> str | None:
     return urllib.parse.unquote(m[-1].strip()).replace("/", "_") if m else None
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("ficha", nargs="?", type=int, default=536)
-    ap.add_argument("--solo-adjuntos", action="store_true", help="solo 'Adjunto informe' (las planillas de monitoreo)")
-    a = ap.parse_args()
-    dest = RAIZ / "data" / "sma" / "descargas"
+def bajar_ficha(ficha: int, solo_adjuntos: bool) -> None:
+    indice, dest = rutas(RAIZ, ficha)
     dest.mkdir(parents=True, exist_ok=True)
-    indice = RAIZ / "data" / "sma" / "documentos.json"
     previos = json.loads(indice.read_text())["documentos"] if indice.exists() else []
-    docs = documentos(a.ficha)
+    docs = documentos(ficha)
     for d in docs:
         d["id"] = id_doc(d["url"])
     reusar, bajar, sobrantes, avisos = asignar(docs, previos, dest)
@@ -154,7 +156,7 @@ def main() -> None:
             tmp[d["n"]].rename(final)
             d.update(archivo=final.name, sha256=sha(final))
     for d in bajar:
-        if a.solo_adjuntos and not d["nombre"].lower().startswith("adjunto"):
+        if solo_adjuntos and not d["nombre"].lower().startswith("adjunto"):
             continue
         for _ in range(4):
             datos, h = pedir(d["url"])
@@ -164,17 +166,27 @@ def main() -> None:
             print(f"  límite del sitio en {d['n']}; espero 65 s", flush=True)
             time.sleep(65)
         else:
-            raise SystemExit(f"no se pudo bajar el documento {d['n']}")
+            raise SystemExit(f"no se pudo bajar el documento {d['n']} de la ficha {ficha}")
         p = dest / f"{d['n']:02d}_{nombre}"
         p.write_bytes(datos)
         d.update(archivo=p.name, sha256=hashlib.sha256(datos).hexdigest())
-        print(f"{d['n']:2d} {d['fecha']} {p.name} ({len(datos) / 1e6:.1f} MB)", flush=True)
+        print(f"{ficha} {d['n']:2d} {d['fecha']} {p.name} ({len(datos) / 1e6:.1f} MB)", flush=True)
         time.sleep(PAUSA)
-    indice.write_text(json.dumps(dict(ficha=a.ficha, url=f"{BASE}/MedidaProvisional/Ficha/{a.ficha}",
+    indice.write_text(json.dumps(dict(ficha=ficha, url=f"{BASE}/MedidaProvisional/Ficha/{ficha}",
                                       consultado=time.strftime("%Y-%m-%d"), documentos=docs),
                                  ensure_ascii=False, indent=1) + "\n")
-    print(f"{len(docs)} documentos en la ficha; índice en {indice.relative_to(RAIZ)}")
+    print(f"ficha {ficha}: {len(docs)} documentos; índice en {indice.relative_to(RAIZ)}")
 
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("fichas", nargs="*", type=int, default=list(FICHAS), help=f"por omisión {' y '.join(map(str, FICHAS))}")
+    ap.add_argument("--solo-adjuntos", action="store_true", help="solo 'Adjunto informe' (las planillas de monitoreo)")
+    a = ap.parse_args()
+    for k, ficha in enumerate(a.fichas):
+        if k:
+            time.sleep(PAUSA)
+        bajar_ficha(ficha, a.solo_adjuntos)
 
 if __name__ == "__main__":
     main()

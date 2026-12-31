@@ -22,3 +22,4 @@ data/mar/respuesta/*/*.nc
 
 # puntos de control de nautilus (#100)
 data/experimentos/*.h5
+data/sma/descargas_*/

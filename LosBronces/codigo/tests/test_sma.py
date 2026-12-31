@@ -88,9 +88,9 @@ def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
 
 
 def test_balance_del_20_sustituye_caudal_supuesto(ev):
-    """SNIFA 50 (hoy, el balance del documento 64), Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
+    """SNIFA 51 (hoy, el balance del documento 68), Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
     ini = horas(ev.t0, "2026-12-20", "14:00")
-    assert ev.doc_descarga == 64 and not ev.cfg["descarga_supuesta"]
+    assert ev.doc_descarga == 68 and not ev.cfg["descarga_supuesta"]
     for fn, fp, expected in [(1., 1., .175), (1., 0., .045), (0., 1., .130)]:
         p = dict(factor=fn, factor_pls=fp, residual_Q=0.0, residual_tau_h=100.0)
         q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
@@ -98,14 +98,14 @@ def test_balance_del_20_sustituye_caudal_supuesto(ev):
         assert tramo == pytest.approx([expected]*10)
         assert sum(tramo)*3600 == pytest.approx(expected*36000)
         assert q.get(ini+10, 0) == 0
-    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340686.499,abs=.01)   # 1 L/s de PLS en Trampa de Piedra del 22-12 14:00 al 27-12 14:00
+    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340772.899,abs=.01)   # 1 L/s de PLS en Trampa de Piedra del 22-12 14:00 al 28-12 14:00
 
 
-def test_muestras_del_21_al_27(ev):
+def test_muestras_del_21_al_28(ev):
     assert [(m['fecha'],m['hora'],m['valor']) for m in ev.serie('RM-LA','mn',desde='2026-12-21')] == [
         ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3), ('2026-12-23','11:35',2.34),
-        ('2026-12-24','09:39',1.84), ('2026-12-25','09:56',1.82), ('2026-12-26','11:55',1.6), ('2026-12-27','10:57',1.45)]
-    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-28T09:44'
+        ('2026-12-24','09:39',1.84), ('2026-12-25','09:56',1.82), ('2026-12-26','11:55',1.6), ('2026-12-27','10:57',1.45), ('2026-12-28','09:23',1.16)]
+    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-30T11:44'
     from datetime import datetime, timedelta
     fin = datetime.fromisoformat(ev.cfg['t0']) + timedelta(hours=ev.cfg['horas'])
     assert fin == datetime(2026, 12, 28, 23)
@@ -172,7 +172,7 @@ def test_calibracion_publicada_es_nautilus_con_el_objetivo_por_defecto(monkeypat
     import sys as _sys
     raiz = Path(__file__).resolve().parents[1]
     for k in ("RIOSIM_ABAJO", "RIOSIM_RESIDUAL_DIAS", "RIOSIM_RESIDUAL_M", "RIOSIM_K_ABAJO", "RIOSIM_VIVOS",
-              "RIOSIM_FLIVE", "RIOSIM_NEF", "RIOSIM_SIN_PRENSA", "RIOSIM_SALIDA", "RIOSIM_PENDIENTE", "RIOSIM_DGA_LAB", "RIOSIM_CORTE", "RIOSIM_CANALES"):
+              "RIOSIM_FLIVE", "RIOSIM_NEF", "RIOSIM_SIN_PRENSA", "RIOSIM_SALIDA", "RIOSIM_PENDIENTE", "RIOSIM_DGA_LAB", "RIOSIM_CORTE", "RIOSIM_CANALES", "RIOSIM_TOL_H"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.syspath_prepend(str(raiz / "scripts"))
     for m in ("calibrar_nautilus", "calibrar"):
@@ -187,6 +187,7 @@ def test_calibracion_publicada_es_nautilus_con_el_objetivo_por_defecto(monkeypat
     assert obj.get("pendiente", False) == CN.PENDIENTE and obj.get("dga_lab", False) == CN.DGA_LAB
     assert obj.get("corte", False) == CN.CORTE and obj.get("canales", False) == CN.CANALES
     assert tuple(obj["residual_m"]) == CN.RESIDUAL_M
+    assert obj.get("tol_h", 0.0) == CN.TOL_H
     assert (obj["n_vivos"], obj["f_live"], obj["n_ef"]) == (CN.N_VIVOS, CN.F_LIVE, CN.N_EF)
     assert C.protegida(rehacer=False, publicar=False, salida=C.PUBLICADA)
     assert not C.protegida(rehacer=True, publicar=False, salida=C.PUBLICADA)
@@ -209,3 +210,35 @@ def test_corte_de_la_descarga_conserva_el_volumen_del_bloque():
     v0, cola0 = vol(base)
     v1, cola1 = vol({**base, "fin_descarga_h": 12.0})
     assert v1 == pytest.approx(v0, rel=1e-9) and cola0 > 0 and cola1 == 0
+
+
+def test_residual_post_cese_mezcla_pls_sin_cambiar_el_mn():
+    """#166: con residual_post_cese activa, después del cese el residual es una mezcla de agua neutralizada y PLS
+    con φ estimada desde las muestras; el Mn del residual (la masa calibrada) no cambia, la acidez y el Cu sí.
+    Antes del cese, nada cambia. Sin `activa`, el residual es agua neutralizada (E9 la activa, #170)."""
+    import numpy as np
+    import json
+    from riosim.evento import Evento, horas
+    raiz = Path(__file__).resolve().parents[1]
+    base = Evento(raiz)
+    base.cfg["residual_post_cese"]["activa"] = False
+    fr = base.fraccion_pls_post_cese()
+    assert fr["phi"] and all(0.0 <= f <= 1.0 for f in fr["phi"])
+    assert fr["phi"][0] > fr["phi"][-1]               # la parte de PLS baja en los días siguientes al cese
+    cal = json.loads((raiz / "data/calibracion.json").read_text())
+    p = {k: np.asarray([float(v)]) for k, v in cal["mejor"].items() if isinstance(v, (int, float))}
+    on = Evento(raiz)
+    on.cfg["residual_post_cese"]["activa"] = True
+    s0, s1 = base.serie_descarga(p), on.serie_descarga(p)
+    tc = horas(base.t0, *base.cfg["cierre"]["desde"].split("T"))
+    assert len(s0) == len(s1)
+    cambia = False
+    for a, b in zip(s0, s1):
+        qa, qb = np.asarray(a["Q"], float), np.asarray(b["Q"], float)
+        assert np.allclose(qa, qb)
+        assert np.allclose(qa * np.asarray(a["comp"]["mn"]), qb * np.asarray(b["comp"]["mn"]), rtol=1e-9)
+        if a["fin_h"] <= tc:
+            assert all(np.allclose(a["comp"][e], b["comp"][e]) for e in a["comp"])
+        elif np.any(qa > 0) and not np.allclose(a["comp"]["alk"], b["comp"]["alk"]):
+            cambia = True
+    assert cambia

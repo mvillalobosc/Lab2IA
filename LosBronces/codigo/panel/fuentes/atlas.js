@@ -163,12 +163,6 @@ const art=crear('p','lb-p at-cartografia',$('#cartografia'));
 const acciones=$('#explore .mc-actions');
 const guia=crear('button','at-guia',acciones);guia.append(icono('pez'),document.createElement('span'));
 guia.onclick=()=>window.panelNavigate('af-guia',true,true);
-const r=window.__DATOS.estado_oficial?.reporte;
-const parte=crear('button','at-parte',acciones);
-const dialogo=crear('dialog','at-boletin',document.querySelector('.lb'));
-dialogo.setAttribute('aria-labelledby','at-titulo');
-parte.onclick=()=>dialogo.showModal();
-dialogo.onclick=e=>{if(e.target===dialogo)dialogo.close()};
 function textos(){
  cambiar(activo);
  guia.lastChild.textContent=t('Seres vivos','Wildlife','Seres vivos');
@@ -182,28 +176,6 @@ function textos(){
    'Las organizaciones a cargo del programa Copernicus por ley o delegación no asumen responsabilidad alguna por el uso de Copernicus WorldDEM-30. La adaptación es independiente y carece de respaldo oficial. Toda redistribución debe conservar estos avisos y respetar el artículo 6 de la licencia.',
    'Organisations in charge of Copernicus by law or by delegation accept no liability for the use of Copernicus WorldDEM-30. This independent adaptation has no official endorsement. Retain these notices and comply with Article 6 of the licence when redistributing.',
    'As organizações responsáveis pelo Copernicus por lei ou por delegação não assumem responsabilidade pelo uso do Copernicus WorldDEM-30. A adaptação é independente e não tem endosso oficial. A redistribuição deve manter os avisos e respeitar o artigo 6 da licença.')+'</small>';
- parte.hidden=!r;if(!r)return;
- const locale=t('es-CL','en-GB','pt-BR');
- const fecha=new Date(r.fecha+'T12:00:00Z').toLocaleDateString(locale,{day:'numeric',month:'short',timeZone:'UTC'}).replace(/\./g,'');
- const mn=r.mn_mg_L.toLocaleString(locale,{minimumFractionDigits:3,maximumFractionDigits:3}),b=r.bocatomas_riego,p=r.plan_mma;
- const fmt=x=>x.toLocaleString(locale),a=fmt(r.agua_potable.analisis_sin_incumplimientos);
- parte.textContent=t('Reporte','Report','Boletim')+' · '+fecha;
- const ant=window.__DATOS.estado_oficial.reporte_anterior;
- const cambio=100*(r.mn_mg_L/ant.mn_mg_L-1);
- const dif=cambio.toLocaleString(locale,{maximumFractionDigits:1,signDisplay:'always'})+' %';
- const umbral=fmt(r.linea_captacion_mg_L)+' mg/L';
- const titulo=t('Reporte oficial','Official report','Boletim oficial');
- dialogo.innerHTML=`<article><header><div><div class="fa-over">${titulo} · ${r.fuentes[0].periodo}</div><h2 id="at-titulo">San Enrique</h2></div><button type="button" aria-label="${t('Cerrar','Close','Fechar')}">×</button></header>
- <div class="at-medida"><span>${t('Manganeso en agua de río','Manganese in river water','Manganês na água do rio')}</span><strong>${mn} <small>mg/L</small></strong>${r.quien} · ${r.hora} · Santiago</div>
- <p>${t('La muestra corresponde al agua antes de su tratamiento. Se tomó después del cierre de la simulación.','This sample of untreated river water was taken after the end of the simulation.','Esta amostra de água bruta foi coletada após o término da simulação.')}</p>
- <p><b>${t('Nuestro análisis','Our analysis','Nossa análise')} · ${dif}</b> ${t('respecto del día anterior a la misma hora. La captación requiere niveles sostenidos bajo','compared to the previous day at the same time. Resuming intake requires sustained levels below','em relação ao dia anterior no mesmo horário. A captação exige níveis mantidos abaixo de')} ${umbral}.</p>
- <dl><dt>${t('Riego','Irrigation','Irrigação')}</dt><dd>${b.abiertas} / ${b.total} ${t('bocatomas abiertas','intakes open','captações abertas')}</dd>
- <dt>${t('Agua potable','Drinking water','Água potável')}</dt><dd>${a} ${t('análisis sin incumplimientos informados','analyses with no reported non-compliance','análises sem descumprimento relatado')}</dd>
- <dt>${t('Monitoreo del MMA','MMA monitoring','Monitoramento do MMA')}</dt><dd>${p.estaciones_activas} ${t('estaciones activas','active stations','estações ativas')} · ${p.estaciones_previstas_adicionales} ${t('previstas','planned','previstas')}</dd></dl>
- <p class="at-refs">${r.fuentes.map(x=>`<a href="${x.url}" target="_blank" rel="noopener noreferrer">${x.fuente} ↗</a>`).join('')}</p>
- <button type="button" class="at-crono">${t('Ver cronología completa','See full timeline','Ver cronologia completa')} →</button></article>`;
- dialogo.querySelector('header button').onclick=()=>dialogo.close();
- dialogo.querySelector('.at-crono').onclick=()=>{dialogo.close();window.panelNavigate('datos-crono',true,true)};
 }
 lang.addEventListener('change',textos);textos();
 })();

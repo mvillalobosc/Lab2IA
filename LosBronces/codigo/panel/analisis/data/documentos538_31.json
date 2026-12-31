@@ -1,0 +1,165 @@
+{
+ "ficha": 538,
+ "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/538",
+ "consultado": "2026-12-31",
+ "documentos": [
+  {
+   "n": 1,
+   "nombre": "Memorándum DSC N°679",
+   "tipo": "Antecedentes Generales-Solicitud de Medida Provisional",
+   "fecha": "19-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071800009402",
+   "id": 2071800009402
+  },
+  {
+   "n": 2,
+   "nombre": "RESOL 3473",
+   "tipo": "Resolución-Medida Provisional",
+   "fecha": "19-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070300009403",
+   "id": 2070300009403
+  },
+  {
+   "n": 3,
+   "nombre": "Certificado de notificación telefónica",
+   "tipo": "Resolución-Autorizatoria Tribunal Ambiental",
+   "fecha": "19-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072600009404",
+   "id": 2072600009404
+  },
+  {
+   "n": 4,
+   "nombre": "Notificación RESOL 3473 al titular",
+   "tipo": "Notificación-Informa al Titular",
+   "fecha": "19-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070100009405",
+   "id": 2070100009405
+  },
+  {
+   "n": 5,
+   "nombre": "Presentación Anglo American. Solicita aclaración de medida provisional",
+   "tipo": "Presentación-Titular",
+   "fecha": "19-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072200009418",
+   "id": 2072200009418
+  },
+  {
+   "n": 6,
+   "nombre": "Presentación Anglo American. Acompaña antecedentes complementarios en relación con presentación de 19 de diciembre",
+   "tipo": "Presentación-Titular",
+   "fecha": "20-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072200009419",
+   "id": 2072200009419
+  },
+  {
+   "n": 7,
+   "nombre": "Resuelve solicitud de aclaración y requiere información",
+   "tipo": "Resolución-Requiere Información",
+   "fecha": "23-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070700009420",
+   "id": 2070700009420
+  },
+  {
+   "n": 8,
+   "nombre": "CARTA ANGLO AMERICAN 24 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "24-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009463",
+   "id": 2071300009463,
+   "archivo": "08_CARTA ANGLO AMERICAN 24 DE DICIEMBRE.pdf",
+   "sha256": "50995ff92d38c6d06c26d69630151ffdff51ec1c482cd61747fbfaeaa5e16020"
+  },
+  {
+   "n": 9,
+   "nombre": "Memorándum DSC 696 solicita renovación de medida de detención",
+   "tipo": "Presentación-Otros",
+   "fecha": "26-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071400009451",
+   "id": 2071400009451
+  },
+  {
+   "n": 10,
+   "nombre": "Solicitud de renovación medida provisional",
+   "tipo": "Resolución-Autorizatoria Tribunal Ambiental",
+   "fecha": "26-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072600009434",
+   "id": 2072600009434
+  },
+  {
+   "n": 11,
+   "nombre": "Certifica autorización de renovación de la medida provisional",
+   "tipo": "Resolución-Autorizatoria Tribunal Ambiental",
+   "fecha": "26-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072600009435",
+   "id": 2072600009435
+  },
+  {
+   "n": 12,
+   "nombre": "Memorándum DSC 700 solicita medidas de control y monitoreo",
+   "tipo": "Presentación-Otros",
+   "fecha": "28-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071400009452",
+   "id": 2071400009452
+  },
+  {
+   "n": 13,
+   "nombre": "RESOL 3562 renueva MUT de detención y ordena nuevas medidas de control y monitoreo",
+   "tipo": "Resolución-Renovación Medida Provisional",
+   "fecha": "28-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070600009450",
+   "id": 2070600009450,
+   "archivo": "13_RESOL 3562 renueva MUT de detención y ordena nuevas medidas de control y monitoreo.pdf",
+   "sha256": "0031bd85a857563e87e38ad1b99d1a0510c13f181b4e86dfcbd40b3397df9064"
+  },
+  {
+   "n": 14,
+   "nombre": "Notificación RESOL 3562 al titular",
+   "tipo": "Notificación-Informa al Titular",
+   "fecha": "28-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070100009453",
+   "id": 2070100009453,
+   "archivo": "14_Notificación RESOL 3562 al titular.pdf",
+   "sha256": "cc63c4d25216b0e3856978d586ff95f1aa6ede2ecc1e7135def40c56aaf160cf"
+  },
+  {
+   "n": 15,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A. 29 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "29-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009456",
+   "id": 2071300009456,
+   "archivo": "15_CARTA ANGLO AMERICAN SUR S.A. 29 DE DICIEMBRE.pdf",
+   "sha256": "5e9eba668707fd6197840675d07f8d723e2cc79fcaaea83854d3845a3143cefa"
+  },
+  {
+   "n": 16,
+   "nombre": "Adjunto informe carta 29 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "29-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009460",
+   "id": 2071200009460,
+   "archivo": "16_Adjunto informe carta 29 de diciembre.zip",
+   "sha256": "6812ac3c60f2e4cb90c280f6af898e5ece969fde46bc6b9a068c47db88c8934f"
+  },
+  {
+   "n": 17,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A. 30 DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "30-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009461",
+   "id": 2071300009461,
+   "archivo": "17_CARTA ANGLO AMERICAN SUR S.A. 30 DICIEMBRE.pdf",
+   "sha256": "c97e29be6cb94cba5ae57bac877de19b5e348032da55e4724dcc9ece184f047d"
+  },
+  {
+   "n": 18,
+   "nombre": "Adjunto informe carta 30 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "30-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009462",
+   "id": 2071200009462,
+   "archivo": "18_Adjunto informe carta 30 de diciembre.zip",
+   "sha256": "f92ef7a953628cdf19880942e9adb583fa484dfd92df373187c9be0be8b869c9"
+  }
+ ]
+}

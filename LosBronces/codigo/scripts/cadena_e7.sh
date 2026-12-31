@@ -29,7 +29,7 @@ case "${1:-}" in
     [ -e "$E7.json" ] && { echo "$E7.json ya existe: los números de experimento no se reutilizan."; exit 1; }
     # punto de control (#100): si la corrida se corta, el mismo comando retoma desde $E7.h5
     paso "P2 nautilus -> $E7.json (punto de control $E7.h5)"
-    RIOSIM_SALIDA="$E7.json" RIOSIM_CONTROL="$E7.h5" py --group calibracion scripts/calibrar_nautilus.py 2>&1 | tee -a "$E7.log"
+    RIOSIM_RESIDUAL_DIAS=1 RIOSIM_TOL_H=0 RIOSIM_SALIDA="$E7.json" RIOSIM_CONTROL="$E7.h5" py --group calibracion scripts/calibrar_nautilus.py 2>&1 | tee -a "$E7.log"
     paso "P2 listo. Falta P3: promover E7 a data/calibracion.json; después, bash scripts/cadena_e7.sh resto"
     ;;
   resto)

@@ -174,3 +174,29 @@ def test_sin_perdida_el_cociente_simulado_es_uno(ev):
     q = s.v[:, None] * 10 ** r                       # cociente simulado (filas, miembros)
     np.testing.assert_allclose(q[:, 0], 1.0, atol=0.03)
     assert np.all(q[:, 1] > q[:, 0] + 0.05)
+
+
+def test_tolerancia_de_hora_toma_el_menor_residuo_de_la_ventana():
+    """#167: con tol_h, el residuo de una muestra es el de menor |e| dentro de ±tol_h; con 0, el de la hora exacta.
+    Un escalón que el modelo pone 1,5 h tarde: con tol_h = 2 la muestra calza, con 1 no."""
+    t = np.arange(0.0, 24.0, 1 / 6)
+    sim = np.where(t < 13.5, 8.0, 1.5)                       # el modelo baja a las 13,5 h
+    sim_de = lambda h: np.interp(h, t, sim)[None, :]         # noqa: E731
+    tt, v = np.array([12.0, 5.0]), np.array([1.5, 8.0])     # medido: ya bajó a las 12 h; lejos del borde, igual
+    e0 = F.residuo_tolerante(sim_de, tt, v, 0.0)[:, 0]
+    e1 = F.residuo_tolerante(sim_de, tt, v, 1.0)[:, 0]
+    e2 = F.residuo_tolerante(sim_de, tt, v, 2.0)[:, 0]
+    assert abs(e0[0] - np.log10(8.0 / 1.5)) < 1e-12 and abs(e0[1]) < 1e-12
+    assert abs(e1[0] - e0[0]) < 1e-12                         # 1 h no alcanza el escalón
+    assert abs(e2[0]) < 1e-12 and abs(e2[1]) < 1e-12
+    # el signo se conserva: un modelo bajo sigue dando residuo negativo
+    assert F.residuo_tolerante(sim_de, np.array([5.0]), np.array([16.0]), 2.0)[0, 0] < 0
+
+
+def test_tolerancia_no_toca_la_conductividad_continua():
+    """La serie continua de DGA-LA (hora exacta del sensor) no lleva la tolerancia; las de laboratorio sí."""
+    from types import SimpleNamespace as NS
+    assert not F.con_tolerancia(NS(tipo="puntual", nombre="mn|DGA-LA"))
+    assert F.con_tolerancia(NS(tipo="puntual", nombre="mn|SF-AYL"))
+    assert F.con_tolerancia(NS(tipo="puntual", nombre="mn|COL·DGA"))
+    assert not F.con_tolerancia(NS(tipo="carga", nombre="carga|DGA-LA"))

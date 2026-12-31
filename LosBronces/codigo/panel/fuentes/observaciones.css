@@ -128,3 +128,25 @@
  #mapa-rio #explore .chemrow [data-chem=ph] b{font-size:10px}
  #mapa-rio #explore .chemrow [data-chem=ph] b:before{display:none}
 }
+
+/* La consulta de muestras posteriores no mueve el reloj del mapa. */
+#obs24 .ob-cut [data-recientes]{padding:5px 9px;gap:4px;color:#075d59;border-color:#a7d8d2;background:#effaf8;min-height:34px}
+#obs24-dialog .ob-days{display:flex;gap:6px;flex-wrap:wrap}
+#obs24-dialog .ob-days button{flex:1 0 auto;justify-content:center;padding-inline:8px}
+#obs24-dialog .ob-days button[aria-pressed=true]{color:#fff;background:#066e69;border-color:#066e69}
+#obs24-dialog .ob-recentes article{display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.35}
+#obs24-dialog .ob-recentes article>div:last-child{text-align:right;flex:none}
+#obs24-dialog .ob-recentes strong{font-size:17px;font-variant-numeric:tabular-nums}
+#obs24-dialog .ob-recentes button{min-height:34px;font-size:12px;gap:5px;padding:5px 8px;margin:4px 0 0 auto}
+#obs24-dialog .ob-recentes small{margin-top:5px}
+@media(max-width:1030px){
+ #obs24 .ob-cut [data-recientes]{justify-self:start;margin-top:4px}
+}
+@media(max-width:750px){
+ #obs24 .ob-cut [data-recientes]{grid-column:1/-1;width:100%;justify-content:center}
+}
+@media(max-width:390px){
+ #obs24-dialog .ob-recentes article{display:block}
+ #obs24-dialog .ob-recentes article>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:5px}
+ #obs24-dialog .ob-days button{padding-inline:5px;gap:4px}
+}

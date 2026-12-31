@@ -72,3 +72,20 @@ def test_lista_los_informes_dga_que_faltan(capsys):
     texto = capsys.readouterr().out
     assert "431/26" in texto and "21-12-2026" in texto and "424/26" not in texto
     assert R.informes_dga_nuevos(guardado, guardado) == 0
+
+
+def test_los_documentos_de_la_ficha_538_se_citan_con_su_ficha(capsys):
+    """#163: el monitoreo diario siguió en la ficha 538; su documento 16 no es el 16 de la 536."""
+    b = balance(64, [1] * 5)
+    antes = {"64": dict(fecha="27-12-2026", nombre="balance", url="u64")}
+    ahora = {**antes, "538-16": dict(fecha="29-12-2026", nombre="Adjunto informe carta 29 de diciembre", url="u538")}
+    assert R.resumen(b, b, [], [], antes, ahora, CFG) == 2
+    assert "538-16 29-12-2026  Adjunto informe" in capsys.readouterr().out
+
+
+def test_el_ultimo_balance_es_el_de_la_ficha_mas_reciente():
+    viejo = balance(68, [1] * 3)
+    nuevo = [dict(r, ficha="538") for r in balance(5, [1] * 4)]
+    clave, filas = R.ultimo_balance(viejo + nuevo)
+    assert clave == "538-5" and len(filas) == 4
+    assert R.ultimo_balance(viejo)[0] == "68"

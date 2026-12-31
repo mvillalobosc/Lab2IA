@@ -8,7 +8,7 @@ carpeta de una calibración en curso: sus datos tienen que quedar como estaban p
 aparte (git worktree) y llevar los datos a una rama solo cuando se decida recalibrar o publicar.
 
 Informa:
-- los documentos nuevos del expediente;
+- los documentos nuevos de las fichas 536 y 538 del SNIFA (#163; los de la 538 se citan «538-N»);
 - la descarga al estero San Francisco del último balance, intervalo por intervalo desde donde llegaba el anterior,
   y si sigue, cambió o paró frente a `evento.json → continuar_descarga`;
 - los días con muestras de laboratorio nuevas en los puntos de control;
@@ -29,6 +29,9 @@ from collections import defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+from riosim.fichas import FICHAS, clave_doc, ficha_de, orden_doc, rutas  # noqa: E402
+
 CONTROL = ("SF-VTO", "SF-AYL", "SF-PMS", "SF-FPN", "RM-LA", "YL-ASF", "Aguas arriba planta San Enrique",
            "Estero San Francisco En Vertedero 2950", "PLS Afluente Planta Neutralización")
 
@@ -43,11 +46,20 @@ def filas(texto: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(texto))) if texto else []
 
 
-def ultimo_balance(descargas: list[dict]) -> tuple[int, list[dict]]:
+def ultimo_balance(descargas: list[dict]) -> tuple[str, list[dict]]:
+    """El último balance entre fichas (primero la ficha, después el número) y sus intervalos."""
     if not descargas:
-        return 0, []
-    ult = max(int(r["documento"]) for r in descargas)
-    return ult, sorted((r for r in descargas if int(r["documento"]) == ult and r["resumen"] == "0"), key=lambda r: r["inicio"])
+        return "0", []
+    orden = lambda r: orden_doc(ficha_de(r), r["documento"])
+    ult = orden(max(descargas, key=orden))
+    filas = sorted((r for r in descargas if orden(r) == ult and r["resumen"] == "0"), key=lambda r: r["inicio"])
+    return clave_doc(FICHAS[ult[0]], ult[1]), filas
+
+
+def _orden_clave(k) -> tuple[int, int]:
+    """Orden de una clave de documento: 64 o «64» (ficha 536), «538-16» (ficha 538)."""
+    f, _, n = str(k).rpartition("-")
+    return orden_doc(f or FICHAS[0], n)
 
 
 def resumen(antes_desc, ahora_desc, antes_med, ahora_med, docs_antes, docs_ahora, cfg) -> int:
@@ -55,20 +67,21 @@ def resumen(antes_desc, ahora_desc, antes_med, ahora_med, docs_antes, docs_ahora
     # un documento se reconoce por su URL (id del SNIFA), no por su número: el SNIFA renumera la ficha (#122)
     clave = lambda n, d: d.get("url", n)
     antes = {clave(n, d): n for n, d in docs_antes.items()}
-    nuevos = sorted(n for n, d in docs_ahora.items() if clave(n, d) not in antes)
+    nuevos = sorted((n for n, d in docs_ahora.items() if clave(n, d) not in antes), key=_orden_clave)
     if nuevos:
         codigo = 2
         print(f"Documentos nuevos en el expediente: {len(nuevos)}")
         for n in nuevos:
-            print(f"  {n:3d} {docs_ahora[n]['fecha']}  {docs_ahora[n]['nombre']}")
+            print(f"  {str(n):>6} {docs_ahora[n]['fecha']}  {docs_ahora[n]['nombre']}")
     else:
         print("Sin documentos nuevos en el expediente.")
-    renumerados = sorted((antes[clave(n, d)], n) for n, d in docs_ahora.items() if antes.get(clave(n, d), n) != n)
+    renumerados = sorted(((antes[clave(n, d)], n) for n, d in docs_ahora.items() if antes.get(clave(n, d), n) != n),
+                         key=lambda an: _orden_clave(an[1]))
     if renumerados:
         codigo = max(codigo, 2)
         print(f"El SNIFA renumeró {len(renumerados)} documentos: revisar las citas por número (#122).")
         for a, n in renumerados:
-            print(f"  {a:3d} → {n:3d}  {docs_ahora[n]['nombre']}")
+            print(f"  {str(a):>3} → {str(n):>3}  {docs_ahora[n]['nombre']}")
 
     d0, b0 = ultimo_balance(antes_desc)
     d1, b1 = ultimo_balance(ahora_desc)
@@ -143,7 +156,14 @@ def main(argv=None) -> int:
                 print(r.stdout[-2000:], r.stderr[-2000:])
                 raise SystemExit(f"{script} falló")
     leer = lambda ruta: (RAIZ / ruta).read_text(encoding="utf-8")
-    docs = lambda texto: {d["n"]: d for d in json.loads(texto)["documentos"]} if texto else {}
+    def docs(leer_indice) -> dict:
+        """Los documentos de todas las fichas, con su clave de cita (#163)."""
+        out = {}
+        for f in FICHAS:
+            texto = leer_indice(str(rutas(Path("."), f)[0]))
+            out.update({clave_doc(f, d["n"]): d for d in json.loads(texto)["documentos"]} if texto else {})
+        return out
+    leer_si = lambda ruta: leer(ruta) if (RAIZ / ruta).exists() else ""
     cfg = json.loads(leer("data/evento.json"))
     dga = 0
     if not a.sin_red:
@@ -153,7 +173,7 @@ def main(argv=None) -> int:
             dga = informes_dga_nuevos(json.loads(r.read()), json.loads(leer("data/dga_laboratorio/catalogo.json")))
     codigo = resumen(filas(en_head("data/sma/descargas.csv")), filas(leer("data/sma/descargas.csv")),
                    filas(en_head("data/sma/mediciones.csv")), filas(leer("data/sma/mediciones.csv")),
-                   docs(en_head("data/sma/documentos.json")), docs(leer("data/sma/documentos.json")), cfg)
+                   docs(en_head), docs(leer_si), cfg)
     return codigo if codigo == 3 or not dga else max(codigo, dga)
 
 

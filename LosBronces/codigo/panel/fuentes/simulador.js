@@ -482,7 +482,7 @@
     $('#sim-serieley').innerHTML = series.map((s, i) =>
       `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
     $('#sim-serienota').textContent = param === 'ph'
-      ? 'pH calculado desde la alcalinidad, el carbono inorgánico disuelto y la acidez del aluminio, el hierro y el cobre de la descarga. Reproduce el pulso ácido, aunque algo más ácido que lo medido; en los días sin pulso queda bajo lo medido, porque el modelo todavía no deja escapar CO₂ al aire. El mapa del Resumen usa solo mediciones.'
+      ? 'pH calculado desde la alcalinidad, el carbono inorgánico disuelto y la acidez del aluminio, el hierro y el cobre de la descarga. Reproduce el pulso ácido, aunque algo más ácido que lo medido; bajo Los Almendros el CO₂ en exceso escapa al aire; más arriba no, y en los días sin pulso puede quedar bajo lo medido. El mapa del Resumen usa solo mediciones.'
       : esMetal(param)
         ? `Estimado como el manganeso que trajo la descarga por el cociente ${NOMBRE_METAL[param].split(' ')[0].toLowerCase()}/manganeso medido en SF-VTO (mediana de ${METALES[param].n} muestras; la mitad central entre ${nf(METALES[param].p25 / METALES[param].r * 100, 0)} % y ${nf(METALES[param].p75 / METALES[param].r * 100, 0)} % de la mediana). En Los Almendros el cociente medido es ${nf(METALES[param].deriva, 2)} veces el de SF-VTO. Es solo lo que aportó la descarga, sin el fondo del río. Escala logarítmica.`
         : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';

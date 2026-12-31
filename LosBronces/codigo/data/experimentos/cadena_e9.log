@@ -1,0 +1,2 @@
+== 2026-12-30 15:11:17 P2 nautilus -> data/experimentos/E9_fisica.json (punto de control data/experimentos/E9_fisica.h5)
+== 2026-12-30 19:16:13 P2 listo. Falta P3: promover E9 a data/calibracion.json; después, bash scripts/cadena_e9.sh resto

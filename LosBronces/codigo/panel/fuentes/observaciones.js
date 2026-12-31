@@ -23,9 +23,13 @@ const date=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const active=new Set(['sensor']);let day='',view,points,filtered=[],group=null;
 const word=n=>n+' '+(n===1?t('registro','record','registro'):t('registros','records','registros'));
 const pendingNote=()=>t('SECOS y el Observatorio de la Costa UC informaron que tomaron muestras en el estuario del Maipo. Al cierre de esta versión, la fuente no incluía resultados de laboratorio. Se desconoce la concentración de metales en esas muestras.','SECOS and the UC Coastal Observatory reported sampling the Maipo estuary. The source provided no laboratory results at the time of this update. Metal concentrations in those samples remain unknown.','O SECOS e o Observatório da Costa UC informaram a coleta no estuário do Maipo. Até esta atualização, a fonte não havia divulgado resultados de laboratório. As concentrações de metais nessas amostras são desconhecidas.');
-const C=k=>window.LBcifras.cifra(k),fin=window.__DATOS.cortes[0].fin_mapa.slice(0,10);
-const cut=()=>day>=fin?
- '<span class="ob-model">'+icon('reloj')+t('Proyección del '+C('fin_dia')+' dic','Dec '+C('fin_dia')+' projection','Projeção de '+C('fin_dia')+' dez')+'</span><span>'+t('Muestras de la empresa · '+C('sma_ult_dia')+' dic','Latest company samples · Dec '+C('sma_ult_dia'),'Amostras da empresa · '+C('sma_ult_dia')+' dez')+'</span><span>'+t('DGA en Los Almendros · '+C('dga_ult_dia')+' dic, '+C('dga_ult_hora'),'DGA at Los Almendros · Dec '+C('dga_ult_dia')+', '+C('dga_ult_hora'),'DGA em Los Almendros · '+C('dga_ult_dia')+' dez, '+C('dga_ult_hora'))+'</span>':
+const C=k=>window.LBcifras.cifra(k),cierre=window.__DATOS.cortes[0].fin_mapa,fin=cierre.slice(0,10);
+let ultimoPaso=false,diaReciente='';
+const cut=()=>ultimoPaso?
+ `<span class="ob-model">${icon('reloj')}${t('Simulación hasta','Simulation through','Simulação até')} ${date(fin)} · ${cierre.slice(11,16)}</span>
+ <span>${t('Muestras SMA','SMA samples','Amostras SMA')} · ${C('sma_obs_dia')}/12</span>
+ <span>DGA · Los Almendros · ${C('dga_obs_dia')}/12 ${C('dga_obs_hora')}</span>
+ <button type="button" data-recientes aria-haspopup="dialog">${t('Ver datos posteriores','View later readings','Ver dados posteriores')}${icon('arrow')}</button>`:
  '<span>'+icon('calendar')+t('Registros acumulados hasta el ','Records through ','Registros até ')+date(day)+'</span>';
 const infra=[]; // [clave, color, nombre, nota, cantidad]
 function armarInfra(){
@@ -49,6 +53,7 @@ function render(){
  <div id="ob-options" role="group" aria-label="${label}" ${wasOpen?'':'hidden'}>
  <div class="ob-top"><b>${t('Mostrar en el mapa','Show on map','Mostrar no mapa')}</b><button type="button" data-hide aria-label="${t('Cerrar','Close','Fechar')}">${icon('close')}</button></div>
  <p>${t('Observatorio Ciudadano y otras fuentes · hasta el ','Citizen Observatory and other sources · through ','Observatório Cidadão e outras fontes · até ')}${date(day)}</p>
+ <button type="button" data-comunidad>${t('Reportes ciudadanos y redes','Community and social media','Relatos e redes sociais')} →</button>
  ${layers.map((k,i)=>`<button type="button" role="switch" aria-checked="${active.has(k)}" data-layer="${k}" ${counts[i]?'':'disabled'}>${dot(k)}<span><b>${title(k)} · ${counts[i]}</b><small>${counts[i]?hints[i]:t('Sin registros a esta fecha','No records yet','Sem registros até esta data')}</small></span><span class="ob-switch"></span></button>`).join('')}
  <p class="ob-sub">${t('Infraestructura','Infrastructure','Infraestrutura')}</p>
  ${infra.map(([k,color,nombre,nota,n])=>`<button type="button" role="switch" aria-checked="${!!window.capasMapa[k]}" data-infra="${k}">${'<i class="ob-'+k+'" style="background:'+color+'"></i>'}<span><b>${nombre} · ${n}</b><small>${nota}</small></span><span class="ob-switch"></span></button>`).join('')}
@@ -75,6 +80,8 @@ function toggle(open,focus=false){
 }
 host.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-recientes')){toggle(false);window.verObservacionesRecientes();return}
+ if(b.hasAttribute('data-comunidad')){toggle(false);return}
  if(b.hasAttribute('data-menu')){toggle(b.getAttribute('aria-expanded')!=='true');return}
  if(b.hasAttribute('data-hide')){toggle(false,true);return}
  if(b.dataset.infra){const q=b.dataset.infra;window.capasMapa[q]=!window.capasMapa[q];update();window.Rutas?.repintar?.();return}
@@ -98,7 +105,7 @@ function article(r){
  <small><a target="_blank" rel="noopener" href="${safe(r.url)}">${safe(r.fuente)}</a>${r.via?' · <a target="_blank" rel="noopener" href="'+safe(r.via)+'">'+(r.via.includes('alertasanitaria')?'Alerta Sanitaria':'Observatorio')+'</a>':''}${r.aprox?' · '+t('Ubicación aproximada','Approximate location','Local aproximado'):''} ${safe(r.id)}</small></article>`;
 }
 function show(set){
- group=set;const list=set||filtered;
+ diaReciente='';group=set;const list=set||filtered;
  const one=list.length===1, label=t('Buscar por lugar o fuente','Search by location or source','Buscar por local ou fonte');
  const name=one?t('Detalle del registro','Record details','Detalhes do registro'):set?t('Registros del punto','Records at this point','Registros do ponto'):t('Registros del mapa','Map records','Registros do mapa');
  dialog.setAttribute('aria-labelledby','ob-title');
@@ -146,7 +153,81 @@ function plot(){
   g.append('title').text(desc);g.on('click',e=>{e.stopPropagation();show(s.rows)}).on('keydown',e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();e.stopPropagation();show(s.rows)}})
  }
 }
-window.obs24=(v,time)=>{const newDay=time.slice(0,10);if(v)view=v;if(day!==newDay){day=newDay;filtered=rows.filter(r=>r.fecha<=day);render();if(dialog.open&&!group)show(null)}else if(!v)return;plot()};
+// Los datos posteriores son una consulta independiente. El mapa y sus capas
+// conservan la hora elegida, incluso si se consulta un día posterior.
+window.verObservacionesRecientes=fecha=>{
+ const lista=(window.Grilla?.muestras||[]).filter(r=>r.t>cierre&&r.t.includes('T')&&(
+  (r.punto==='CAP'&&r.param==='mn_inf'&&r.tipo==='oficial')||
+  (r.tipo==='sensor'&&['ph','ce'].includes(r.param))||
+  (r.sector==='rio'&&r.tipo==='lab'&&r.param==='mn'&&r.fuente.startsWith('SNIFA '))));
+ const dias=[...new Set(lista.map(r=>r.dia))].sort();
+ if(!dias.length)return;
+ // Se puede abrir desde Datos mientras la sección del mapa está oculta.
+ if(!dialog.open&&dialog.parentElement!==document.body)document.body.append(dialog);
+ diaReciente=dias.includes(fecha)?fecha:dias.at(-1);
+ group=null;
+ const nombre=t('Mediciones posteriores a la simulación','Measurements after the simulation','Medições após a simulação');
+ const nota=t('Última lectura del día por punto y parámetro. El mapa conserva su hora.','Last reading of the day by site and parameter. The map time stays unchanged.','Última leitura do dia por local e parâmetro. O mapa conserva o horário.');
+ dialog.setAttribute('aria-labelledby','ob-title');
+ dialog.innerHTML=`<div class="ob-top"><div><b id="ob-title">${nombre}</b>
+ <p>${t('Fin del modelo','Model ends','Fim do modelo')} · ${date(fin)} · ${cierre.slice(11,16)} · Santiago</p></div>
+ <button type="button" data-close aria-label="${t('Cerrar','Close','Fechar')}">${icon('close')}</button></div>
+ <div class="ob-days" role="group" aria-label="${t('Fecha de medición','Measurement date','Data de medição')}">
+ ${dias.map(d=>`<button type="button" data-fecha="${d}">${icon('calendar')}${date(d)}</button>`).join('')}</div>
+ <p>${nota}</p><div class="obs-list ob-recentes" tabindex="0" aria-live="polite"></div>`;
+ const zona=dialog.querySelector('.ob-recentes');
+ const etiquetas={mn:t('Manganeso total','Total manganese','Manganês total'),
+  mn_inf:t('Manganeso sin fracción indicada','Manganese, fraction unspecified','Manganês sem fração indicada'),
+  ph:'pH',ce:t('Conductividad','Conductivity','Condutividade')};
+ const unidades={mn:'mg/L',mn_inf:'mg/L',ph:'',ce:'µS/cm'};
+ const orden=['CAP','DGA-SENSOR','RM-LA','ENR'];
+ const posicion=r=>orden.includes(r.punto)?orden.indexOf(r.punto):orden.length;
+ function cargar(d){
+  diaReciente=d;
+  for(const b of dialog.querySelectorAll('[data-fecha]'))b.setAttribute('aria-pressed',String(b.dataset.fecha===d));
+  const ultimas=new Map();
+  for(const r of lista){
+   const k=r.punto+'|'+r.param;
+   if(r.dia===d&&(!ultimas.has(k)||r.t>ultimas.get(k).t))ultimas.set(k,r);
+  }
+  const valores=[...ultimas.values()].sort((a,b)=>posicion(a)-posicion(b)||a.lugar.localeCompare(b.lugar));
+  const ver=t('Ver en la tabla','View in table','Ver na tabela');
+  zona.innerHTML=valores.map((r,i)=>{
+   const fuente=r.tipo==='sensor'?t('DGA · preliminar','DGA · preliminary','DGA · preliminar'):r.fuente.split(' · ')[0];
+   const valor=safe(r.valor.replace(/[.,]/,t(',','.',',')));
+   return `<article><div><b>${safe(r.lugar)}</b>
+    <small>${etiquetas[r.param]} · ${r.t.slice(11,16)}</small>
+    <small><a href="${safe(r.url)}" target="_blank" rel="noopener noreferrer">${safe(fuente)} ↗</a></small></div>
+    <div><strong>${valor} ${unidades[r.param]}</strong>
+    <button type="button" data-fila="${i}" aria-label="${ver} · ${safe(r.lugar)} · ${etiquetas[r.param]}">${ver} ${icon('arrow')}</button></div></article>`;
+  }).join('');
+  if(!valores.some(r=>r.param==='mn'))zona.innerHTML+=`<p class="ob-note">${t('Para esta fecha no hay muestras de manganeso total de la SMA posteriores al cierre del modelo.','No SMA total manganese samples were reported for this date after the model ended.','Nesta data não há amostras de manganês total da SMA posteriores ao fim do modelo.')}</p>`;
+  zona.scrollTop=0;
+  zona.onclick=e=>{
+   const boton=e.target.closest('[data-fila]');if(!boton)return;
+   const r=valores[boton.dataset.fila];
+   dialog.close();
+   window.abrirMediciones({punto:r.punto,parametro:r.param,dia:r.dia,sector:r.sector,uso:r.param==='mn'?'nch1333':'sin'});
+  }
+ }
+ dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+ for(const b of dialog.querySelectorAll('[data-fecha]'))b.onclick=()=>cargar(b.dataset.fecha);
+ cargar(diaReciente);
+ if(!dialog.open)dialog.showModal();
+};
+dialog.addEventListener('close',()=>{diaReciente=''});
+window.obs24=(v,time)=>{
+ const newDay=time.slice(0,10),final=time===cierre;
+ if(v)view=v;
+ if(day!==newDay||ultimoPaso!==final){
+  day=newDay;ultimoPaso=final;filtered=rows.filter(r=>r.fecha<=day);render();
+  if(dialog.open&&!group&&!diaReciente)show(null)
+ }else if(!v)return;
+ plot()
+};
 window.addEventListener('load',()=>{render();plot()});
-document.querySelector('#idioma').addEventListener('change',()=>{render();plot();if(dialog.open)show(group)});
+document.querySelector('#idioma').addEventListener('change',()=>{
+ render();plot();
+ if(dialog.open)diaReciente?window.verObservacionesRecientes(diaReciente):show(group)
+});
 })();
