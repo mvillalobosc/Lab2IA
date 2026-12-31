@@ -1,0 +1,5 @@
+file,trees,taxa,rf_s,candidates_s,total_s,rss_mb,global_medoid
+F17.nwk,100,66,0.0,0.8,0.9,60,0
+F17_deep.nwk,500,66,0.2,9.0,9.3,139,25
+F17_deep.nwk,1000,66,0.6,48.7,49.4,195,92
+F17_deep.nwk,2000,66,2.1,275.6,277.7,266,0

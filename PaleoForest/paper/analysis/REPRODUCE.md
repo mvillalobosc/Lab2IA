@@ -50,6 +50,9 @@ The calls and candidate order match `runPipelineAsync` in `js/app.js` with every
 | characters.csv, sankoff.csv | Input dimensions and ordered indices, independent scoring table from check.py. The project column uses the Arackar preset there and the native configuration elsewhere |
 | checks.csv, sums.csv, ties.csv | Independent clade counts, mean distances, integer sums in hundredths and unrounded half-RF units, and minimisers with each precision |
 | rarefaction.csv, clades.csv, subsets.csv | Selected Chilesaurus trees, clade counts and exact distributions by subset size. Read subset counts as integers because some exceed spreadsheet precision |
+| polytomy_trees.csv, polytomy_js.csv, polytomy.csv | 49 multifurcating trees (strict and majority-rule consensus of each primary set and five randomly collapsed trees per set), their lengths from the PaleoForest scorer and from the independent dynamic programming, and the agreement flag. Produced by **python polytomy.py build**, **node polytomy.cjs** and **python polytomy.py compare** |
+| bench.csv | Single-thread timing of the RF matrix and the candidate partitions for large tree sets, from **node bench.cjs <trees.nwk> <sizes>** |
+| deep/*.nwk and *.json | Searches of matrix F with 200 replicates, 20 ratchet iterations and archives of 1000 and 2000 trees, from **node deep.cjs F <seed> 200 <hold> 20** |
 | seeds.csv, overlap.csv | Twelve searches and within-matrix comparisons for all pairs of seeds, using unrounded RF. IDs in these files follow each replicate file |
 | published.csv, focal.csv | Post hoc checks of relationships in the three earlier tree files and three replicated searches. Counts refer to the archived trees. Published baselines and citations appear in Tables 7 and 8 |
 | comparison2026.csv | Tree-level comparison of the three Burkesuchus clades and the number of edges separating Trigonosaurus and Tapuiasaurus in Arackar, including the two pendant edges |
