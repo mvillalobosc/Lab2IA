@@ -9,7 +9,10 @@
        'A consulta ao PaleoDB marcava quase todos os gêneros como ambíguos (Camarasaurus, Saltasaurus, Alamosaurus) porque nomes a poucas letras de distância, como Alamosaurus e Camarasaurus, contavam como alternativas. Agora uma coincidência exata única vence, e nomes parecidos só contam quando não há nenhuma exata.'],
       ['En Atacamatitan chilensis, 27 de los 34 taxones reciben ahora su rango de PaleoDB con un clic; antes eran 1.',
        'In Atacamatitan chilensis, 27 of the 34 taxa now receive their PaleoDB range with one click; before it was 1.',
-       'Em Atacamatitan chilensis, 27 dos 34 táxons recebem agora o seu intervalo do PaleoDB com um clique; antes era 1.']
+       'Em Atacamatitan chilensis, 27 dos 34 táxons recebem agora o seu intervalo do PaleoDB com um clique; antes era 1.'],
+      ['Configuración permite elegir distancias RF con 2 decimales (flujo publicado, por defecto) o exactas; la elección se guarda en la exportación.',
+       'Configuration lets you choose RF distances with 2 decimals (published workflow, default) or exact values; the choice is saved in the export.',
+       'Configuração permite escolher distâncias RF com 2 decimais (fluxo publicado, padrão) ou exatas; a escolha fica na exportação.']
     ],
     ['2.6.0','2026-12-28',
       ['Siete animales y dos matrices nuevas','Seven animals and two new matrices','Sete animais e duas novas matrizes'],

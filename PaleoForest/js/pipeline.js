@@ -460,7 +460,8 @@ function canonicalKey(bs, words, n) {
 }
 
 // ---------- Robinson–Foulds (normalized, symmetric difference of clades) ----------
-function rfMatrix(trees, taxa) {
+// round=false deja la distancia normalizada exacta (sin los dos decimales del R)
+function rfMatrix(trees, taxa, round = true) {
   const taxonIndex = Object.create(null); taxa.forEach((t, i) => taxonIndex[t] = i);
   if (Object.keys(taxonIndex).length !== taxa.length) throw new Error('Taxones repetidos');
   const n = taxa.length, words = (n >> 5) + 1;
@@ -485,7 +486,7 @@ function rfMatrix(trees, taxa) {
       const rf = (A.size - shared) + (B.size - shared);
       const denom = A.size + B.size; // normalized RF (Robinson-Foulds / max possible for these)
       const val = denom ? rf / denom : 0;
-      D[a][b] = D[b][a] = Math.round(val * 100) / 100;
+      D[a][b] = D[b][a] = round ? Math.round(val * 100) / 100 : val;
     }
   }
   return D;

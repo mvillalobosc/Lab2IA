@@ -389,6 +389,7 @@
     methods: { 'PAM': true, 'K-Means': true, 'FANNY': true, 'CLARA': true, 'SOM': true, 'DBSCAN': true, 'MST-kNN': true },
     kmin: 2, kmax: 15,          // rango de la tesis
     proj: 'pca',                // 'pca' (como fviz_cluster del R) | 'mds'
+    rfDecimals: 2,              // 2 = redondeo del flujo publicado (round(RF,2) del R) | 0 = distancia exacta
     rows: null, best: null, labels: null, gm: null, cm: null, cur: null,
     computed: false, computing: false, reorder: false, hlCluster: null,
     computeMs: 0, curTreeIdx: null,
@@ -432,7 +433,7 @@
       name:d.name,taxa:d.taxa,source:activeCase()?.doi||activeCase()?.url||null,inputRun:d.run||d._handoff||null,
       trees:d.newicks,ages:d.ages,ageSources:S.ageSrc,
       characterSettings:S.applied||S.parsCfg,matrix:d.matrix,polymorphs:d.polymorphs||{},cnames:d.cnames||[],excludedConsensus:S.consensus,
-      analysis:{methods:Object.keys(S.methods).filter(k=>S.trees.length>=3&&S.methods[k]&&(k!=="DBSCAN"||S.trees.length>=5)),k:[S.kmin,S.kmax],projection:S.proj,rfDecimals:2},
+      analysis:{methods:Object.keys(S.methods).filter(k=>S.trees.length>=3&&S.methods[k]&&(k!=="DBSCAN"||S.trees.length>=5)),k:[S.kmin,S.kmax],projection:S.proj,rfDecimals:S.rfDecimals===0?'exact':2},
       results:{scores:S.pars,medoid:S.gm+1,clusterMedoids:Object.fromEntries(Object.entries(S.cm).map(([k,v])=>[k,v+1])),groups:S.labels,metrics:S.rows.map(({_labels,...r})=>r)}
     };
     download(d.name.replace(/[^a-z0-9_-]+/gi,'_')+'.landscape.json',JSON.stringify(summary),'application/json');
@@ -665,7 +666,7 @@
         S.notMP = S.pars.map((v, i) => v > best ? i : -1).filter(i => i >= 0);
       } else { S.pars = null; S.parsBest = null; S.notMP = []; S.deg = null; S.ordered = []; }
     }]);
-    tasks.push(['rf', () => { D = roundMatrix2(rfMatrix(S.trees, S.data.taxa)); }]);
+    tasks.push(['rf', () => { const exact = S.rfDecimals === 0; D = rfMatrix(S.trees, S.data.taxa, !exact); if (!exact) D = roundMatrix2(D); }]);
     tasks.push(['rf', () => { E = euclideanFromRows(D); }]);
     tasks.push(['proj', () => {
       coords = S.proj === 'pca' ? pcaRows(D, 2) : { scores: classicalMDS(D, 2), pct: null };
@@ -1860,6 +1861,13 @@
             <div class="ktrack" aria-hidden="true"><i id="kspan"></i></div>
           </div>
           <p class="hint" style="margin-top:8px">${ic(SVGI.info)}<span id="cfg-rows"></span></p>
+
+          <label class="field" style="font-size:13.5px;margin-top:22px">${esc(tr('Distancias RF','RF distances','Distâncias RF'))}</label>
+          <div class="lvls" id="cfg-rf" role="group" aria-label="${esc(tr('Precisión de las distancias RF','Precision of the RF distances','Precisão das distâncias RF'))}">
+            <button class="lvl${S.rfDecimals === 2 ? ' on' : ''}" data-d="2" aria-pressed="${S.rfDecimals === 2}">${esc(tr('2 decimales','2 decimals','2 decimais'))}</button>
+            <button class="lvl${S.rfDecimals === 0 ? ' on' : ''}" data-d="0" aria-pressed="${S.rfDecimals === 0}">${esc(tr('Exactas','Exact','Exatas'))}</button>
+          </div>
+          <p class="hint" style="margin-top:8px">${ic(SVGI.info)}<span>${esc(tr('Con 2 decimales se reproduce el flujo publicado (Concha-Toro et al., 2026) y pueden aparecer medoides empatados; con distancias exactas los empates se deshacen y la partición puede cambiar. La elección queda registrada en la exportación.','Two decimals reproduce the published workflow (Concha-Toro et al., 2026) and may give tied medoids; exact distances break those ties and the partition may change. The choice is recorded in the export.','Com 2 decimais reproduz-se o fluxo publicado (Concha-Toro et al., 2026) e podem surgir medoides empatados; com distâncias exatas os empates se desfazem e a partição pode mudar. A escolha fica registrada na exportação.'))}</span></p>
           <div class="notice" style="margin-top:18px">${ic(SVGI.info)}<div>${esc(L.cfg_note)}
             ${(S.parsCfg.ordered.length) ? `<br><br><b>${S.parsCfg.ordered.length}</b> ${esc(L.pars_ordered)}.` : ''}</div></div>
           <button class="btn" id="cfg-run" style="margin-top:18px">${ic(SVGI.arrowR)}${esc(L.cfg_run)}</button>
@@ -1879,6 +1887,10 @@
       area.replaceChildren(warn,$('#cfg-run',p));$('#cfg-run',p).onclick=()=>runThenGo(S.trees.length===1?6:3);return p;
     }
     const hdr=$('.section-top',p);hdr.classList.add('cfg-head');hdr.append($('#cfg-run',p));
+    p.querySelectorAll('#cfg-rf .lvl').forEach(b => b.onclick = () => {
+      S.rfDecimals = Number(b.dataset.d); S.computed = false;
+      p.querySelectorAll('#cfg-rf .lvl').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    });
     const kmin = $('#kmin', p), kmax = $('#kmax', p);
     // nº de filas que se van a calcular + aviso de duración
     function refreshCount() {
