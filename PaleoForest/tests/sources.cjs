@@ -70,10 +70,18 @@ const checkCSV = (src,pattern) => {
   assert.equal((await units({...unit,unit_name:''})).length,0);
   const genus = {...rec,taxon_name:'Prueba',taxon_no:42};
   const other = {...rec,taxon_no:567,reference_no:11};
-  for (const records of [[genus],[{...rec,taxon_name:'Prueba una'}],[rec,other],[genus,rec]]) {
+  for (const records of [[genus],[{...rec,taxon_name:'Prueba una'}],[rec,other]]) {
     const res=await lookup(...records);
     assert.equal(res.status,'ambiguous');
     assert.equal(res.candidates.length,records.length);
+  }
+  // Una coincidencia exacta única gana sobre las parciales (el género, o un
+  // nombre a pocas letras): antes bastaba una parcial para declarar ambiguo y
+  // los géneros terminados en -saurus quedaban casi todos sin edad.
+  for (const records of [[genus,rec],[{...rec,taxon_name:'Prueba dos',taxon_no:9},rec]]) {
+    const res=await lookup(...records);
+    assert.equal(res.status,'found');
+    assert.equal(res.taxon_no,'123');
   }
   assert.equal((await lookup(...Array(10).fill(rec))).candidates.length,10);
   assert.equal((await units(unit,unit,{...unit,unit_id:63})).length,2);

@@ -2,6 +2,15 @@
 (() => {
   'use strict';
   const releases = [
+    ['2.6.1','2027-01-01',
+      ['Edades de géneros desde PaleoDB','Genus ages from PaleoDB','Idades de gêneros do PaleoDB'],
+      ['La consulta a PaleoDB daba por ambiguos casi todos los géneros (Camarasaurus, Saltasaurus, Alamosaurus) porque nombres a pocas letras de distancia, como Alamosaurus frente a Camarasaurus, contaban como alternativas. Ahora una coincidencia exacta única gana y las parecidas solo se consideran cuando no hay ninguna exacta.',
+       'The PaleoDB query marked almost every genus as ambiguous (Camarasaurus, Saltasaurus, Alamosaurus) because names a few letters apart, such as Alamosaurus and Camarasaurus, counted as alternatives. A single exact match now wins, and similar names are considered only when no exact match exists.',
+       'A consulta ao PaleoDB marcava quase todos os gêneros como ambíguos (Camarasaurus, Saltasaurus, Alamosaurus) porque nomes a poucas letras de distância, como Alamosaurus e Camarasaurus, contavam como alternativas. Agora uma coincidência exata única vence, e nomes parecidos só contam quando não há nenhuma exata.'],
+      ['En Atacamatitan chilensis, 27 de los 34 taxones reciben ahora su rango de PaleoDB con un clic; antes eran 1.',
+       'In Atacamatitan chilensis, 27 of the 34 taxa now receive their PaleoDB range with one click; before it was 1.',
+       'Em Atacamatitan chilensis, 27 dos 34 táxons recebem agora o seu intervalo do PaleoDB com um clique; antes era 1.']
+    ],
     ['2.6.0','2026-12-28',
       ['Siete animales y dos matrices nuevas','Seven animals and two new matrices','Sete animais e duas novas matrizes'],
       ['Domeykodactylus y Megatherium medinae tienen matrices propias. En Caraguatypotherium se pueden comparar dos estudios.',

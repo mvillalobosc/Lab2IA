@@ -95,13 +95,19 @@
           const rows = records.map(record).filter(Boolean);
           tipSlice.forEach(tip => {
             const q = norm(tip);
-            const exact = [], partial = [];
+            const exact = []; let partial = [];
             if (q) for (const row of rows) {
               const p = norm(row.name);
               if (p === q) exact.push(row);
               else if (p.includes(q) || q.includes(p) ||
                 (Math.abs(q.length-p.length) <= LV_MAX && lev(q,p) <= LV_MAX)) partial.push(row);
             }
+            // Una coincidencia exacta única gana: las parciales (especies del
+            // mismo género y nombres a <= 4 letras, como Camarasaurus frente a
+            // Alamosaurus) solo se consideran cuando no hay ninguna exacta.
+            // Antes bastaba una parcial para declarar ambiguo, y con géneros
+            // terminados en "-saurus" casi ningún taxón recibía edad.
+            if (exact.length === 1) partial = [];
             // Una coincidencia parcial, incluso única, nunca actualiza la edad.
             if (!exact.length && !partial.length) out.push({tip, status:'notfound'});
             else if (exact.length !== 1 || partial.length) {
