@@ -148,7 +148,7 @@ for (const [name,dir] of Object.entries(files)) {
   let built=null;
   if(name==='Arackar'){
     const text=read('data/arackar/dataset.js');
-    const example=JSON.parse(text.slice(text.indexOf('window.PF_DATA=')+'window.PF_DATA='.length).trim().replace(/;$/,''));
+    const sandbox={window:{}}; vm.runInNewContext(text,sandbox); const example=JSON.parse(JSON.stringify(sandbox.window.PF_DATA)); // the file may append fields after the JSON literal (2.2+)
     assert.deepEqual(example.ordered,m.ordered.map((x,i)=>x+(i<10?1:0)));
     built=run(example.ordered);
   }
