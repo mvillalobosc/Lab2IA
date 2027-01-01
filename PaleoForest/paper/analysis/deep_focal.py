@@ -5,7 +5,7 @@ import json, csv
 from focal import clades as newick, frauenfelder, prune, WILDCARDS
 BASE=Path(__file__).resolve().parent
 rows=[]; sets={}
-for stem in ['F17_deep','F18_deep']:
+for stem in ['F17_deep','F18_deep','F17_r1000','F18_r1000']:
     meta=json.load(open(BASE/'deep'/(stem+'.json')))
     trees=[l for l in (BASE/'deep'/(stem+'.nwk')).read_text().splitlines() if l.strip()]
     keys=set(); cnt=Counter(); strict=None; red=None
@@ -20,7 +20,7 @@ for stem in ['F17_deep','F18_deep']:
 for stem in ['F17','F18','F19']:
     trees=[l for l in (BASE/'replicates'/(stem+'.nwk')).read_text().splitlines() if l.strip()]
     sets[stem]={frozenset(newick(t)[1]) for t in trees}
-ov=[[a,b,len(sets[a]&sets[b])] for a in ['F17_deep','F18_deep'] for b in sets if b!=a]
+ov=[[a,b,len(sets[a]&sets[b])] for a in ['F17_deep','F18_deep','F17_r1000','F18_r1000'] for b in sets if b!=a]
 with open(BASE/'results/deep.csv','w',newline='') as f:
     w=csv.writer(f,lineterminator='\n'); w.writerow('run seed steps trees distinct truncated seconds strict_clades quartet_reduced Stegouros_SAMA Stegouros_Antarctopelta Antarctopelta_SAMA Cedarpelta_group'.split()); w.writerows(rows)
 with open(BASE/'results/deep_overlap.csv','w',newline='') as f:

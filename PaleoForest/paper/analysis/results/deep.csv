@@ -1,3 +1,5 @@
 run,seed,steps,trees,distinct,truncated,seconds,strict_clades,quartet_reduced,Stegouros_SAMA,Stegouros_Antarctopelta,Antarctopelta_SAMA,Cedarpelta_group
 F17_deep,17,696,2000,2000,True,5036,33,2000,52,134,1391,2000
 F18_deep,18,696,1000,1000,True,5314,33,1000,23,619,27,1000
+F17_r1000,17,696,2000,2000,True,24621,33,2000,361,213,636,2000
+F18_r1000,18,696,2000,2000,True,24508,33,2000,316,769,137,2000
