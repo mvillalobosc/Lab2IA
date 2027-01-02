@@ -1,17 +1,46 @@
-import { listCharacters, loadCharacter } from "./characters.js?v=101";
-import { APP_VERSION } from "./config.js?v=101";
-import { CharacterAnimator } from "./animation.js?v=101";
-import { TextureSampler } from "./texture.js?v=101";
+import { listCharacters, loadCharacter } from "./characters.js?v=102";
+import { APP_VERSION } from "./config.js?v=102";
+import { CharacterAnimator } from "./animation.js?v=102";
+import { TextureSampler } from "./texture.js?v=102";
 
 const $ = id => document.getElementById(id);
-export function setupGallery(getText, initialList) {
+export function setupGallery(getText, initialList, editPhoto) {
   const dialog=$("gallery"), canvas=$("galleryArt"), ctx=canvas.getContext("2d");
   const select=$("chooseSpecies"), note=$("galleryNote"), player=new CharacterAnimator();
   let items=[], current=null, sampler=null, serial=0, tick=0, elapsed=0, last=0, index=0;
   const autoPlay=()=>!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let playing=autoPlay(), captured=false, flat=false;
 
+  let original=null, soundState="idle";
+  const hear=$("hearModel");
+  function soundLabels(){
+    const busy=soundState==="playing"||soundState==="loading";
+    hear.disabled=!current;
+    hear.textContent=getText(busy?"stopSound":"sound");
+    hear.setAttribute("aria-pressed",String(busy));
+    $("soundNote").textContent=getText(soundState==="error"?"audioError":"soundNote");
+  }
+  player.voiceBox.onState=state=>{soundState=state;soundLabels();};
+  async function listen(){
+    if(!current)return;
+    if(soundState==="playing"||soundState==="loading"){player.voiceBox.stop();return;}
+    const key=serial;
+    if(!flat && playing) player.react?.(player.startedAt+elapsed);
+    await player.unlockAudio();
+    if(key!==serial||document.hidden)return;
+    if(!player.voiceBox.play())player.voiceBox.onState("error");
+  }
+  hear.onclick=listen;
+  canvas.onclick=listen;
+  $("editPhoto").onclick=()=>{
+    if(!original)return;
+    player.voiceBox.stop();
+    editPhoto(original);
+  };
   function labels(){
+    soundLabels();
+    $("editPhoto").hidden=!captured||!original;
+    $("editPhoto").textContent=getText("adjust");
     $("galleryTitle").textContent=getText(captured?"myDrawing":"outlines");
     $("galleryBack").textContent=getText(captured?"another":"back");
     $("modelPicker").hidden=captured;
@@ -90,6 +119,7 @@ export function setupGallery(getText, initialList) {
     const key=++serial;
     cancelAnimationFrame(tick);
     current=null;
+    player.stop();
     canvas.hidden=true;
     $("galleryState").textContent=getText("loadingCharacter");
     $("openSheet").disabled=true;
@@ -129,7 +159,8 @@ export function setupGallery(getText, initialList) {
     }
     dialog.scrollTop=0;
   }
-  function openCapture(ch,take) {
+  function openCapture(ch,take,photo=null) {
+    original=photo;
     serial++;
     sampler=take;
     reveal(true);
@@ -148,7 +179,8 @@ export function setupGallery(getText, initialList) {
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
     serial++; cancelAnimationFrame(tick); player.stop(); current=null; sampler=null;
-    captured=flat=false;
+    captured=flat=false; original=null;
+    player.audioContext?.suspend().catch(()=>{});
     ctx.clearRect(0,0,canvas.width,canvas.height);
   });
   $("prevModel").onclick=()=>cycle(-1);
@@ -173,6 +205,9 @@ export function setupGallery(getText, initialList) {
     if(current) window.open("plantillas.html?v="+APP_VERSION+"&id="+current.id,"_blank","noopener");
   };
   window.addEventListener("resize",refresh);
-  document.addEventListener("visibilitychange",refresh);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)player.voiceBox.stop();
+    refresh();
+  });
   return {open,openCapture,labels};
 }

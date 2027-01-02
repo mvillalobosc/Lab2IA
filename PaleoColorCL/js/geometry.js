@@ -1,6 +1,6 @@
 // Álgebra de homografías con normalización de Hartley y ajuste por mínimos cuadrados.
 
-function solveLinearSystem(matrix, vector) {
+export function solveLinearSystem(matrix, vector) {
   const size = vector.length;
   const augmented = matrix.map((row, index) => [...row, vector[index]]);
   for (let column = 0; column < size; column += 1) {

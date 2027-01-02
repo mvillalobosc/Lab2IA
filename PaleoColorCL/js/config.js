@@ -1,4 +1,4 @@
-export const APP_VERSION = "101";
+export const APP_VERSION = "102";
 
 export const TEMPLATE = Object.freeze({
   width: 1200,
@@ -55,19 +55,19 @@ export const CAPTURE = Object.freeze({
   qrWarmWidth: 272,
   markerScanIntervalMs: 55,
   // Caducidad de la identidad. La pose tiene un límite separado y más breve.
-  qrHoldMs: 1200,
+  qrHoldMs: 2700,
   // Un salto brusco obliga a alinear desde cero incluso si se repite la especie.
-  maxQrJumpPage: 100,
+  maxQrJumpPage: 180,
   // Tiempo de retención acotado por distancia / velocidad y por la edad de la pose.
   // Si el seguimiento se pierde se limita además a poseGraceMs + poseFadeMs.
-  maxArrastrePage: 88,
-  markerHoldMaxMs: 900,
-  markerHoldMinMs: 110,   // 2 exploraciones: cubre un parpadeo del detector sin desaparecer
+  maxArrastrePage: 165,
+  markerHoldMaxMs: 1100,
+  markerHoldMinMs: 480,   // cubre un parpadeo del detector sin desaparecer
   // El desvanecido necesita una gracia y no es opcional: el tracker explora cada
   // detectionIntervalMs (55 ms), así que con la hoja quieta la pose SIEMPRE tiene algo de
   // edad. Midiendo desde 0, el bicho parpadeaba estando todo bien.
-  poseGraceMs: 110,
-  poseFadeMs: 140,
+  poseGraceMs: 550,
+  poseFadeMs: 250,
   textureRefreshMs: 650,
   maxFrameWidth: 1280,
   supersample: 2,
@@ -75,7 +75,7 @@ export const CAPTURE = Object.freeze({
 
 // Tolerancias de registro. Todo en px de página (1200x1704) salvo indicación.
 export const REGISTRATION = Object.freeze({
-  minMarkers: 4,
+  minMarkers: 3,
   // Radio de búsqueda, en múltiplos del lado del marcador.
   // Frío: se predice con la homografía del QR extrapolada; a 5,5 alturas de QR hacia abajo
   // el error llega a ~3 lados de marca en vistas oblicuas, así que hay que abrir.

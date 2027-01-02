@@ -1,14 +1,11 @@
-import { DISPLAY } from "./config.js?v=101";
-import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=101";
-import { TRANSLATIONS } from "./i18n.js?v=101";
-import { VoiceBox } from "./voice.js?v=101";
-import { AmbientBox } from "./ambient.js?v=101";
+import { DISPLAY } from "./config.js?v=102";
+import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=102";
+import { TRANSLATIONS } from "./i18n.js?v=102";
+import { VoiceBox } from "./voice.js?v=102";
+import { AmbientBox } from "./ambient.js?v=102";
 
-// Nombres de voces que suelen ser femeninas o agudas en cada idioma. No hay una API para
-// pedir "voz linda", así que se elige por nombre y se cae con elegancia a lo que haya.
-const NICE_VOICES = /m[oó]nica|paulina|marisol|sabina|in[eé]s|luciana|joana|catarina|helena|fernanda|samantha|karen|tessa|fiona|moira|victoria|zira|susan|aria|jenny|female|mujer|feminino/i;
-// Nombres típicamente masculinos: no se descartan, sólo se dejan para el final.
-const MALE_VOICES = /david|mark|guy|jorge|diego|carlos|juan|pablo|felipe|ricardo|daniel|thomas|fred|alex|george|james|male|hombre|masculino/i;
+import { ACTIONS, perform } from "./behavior.js?v=102";
+import { TURNS, ProfileTurn } from "./turn.js?v=102";
 
 const TAU = Math.PI * 2;
 
@@ -54,20 +51,14 @@ export class CharacterAnimator {
     this.startedAt = 0;
     this.nativeFacing = 1;
     this.wavePartId = null;
-    // OJO: this.voice es la voz TTS cacheada. Los clips del personaje van en voiceBox.
     this.voiceBox = new VoiceBox();
     this.ambient = new AmbientBox();
-    this.voice = null;
-    this.lineIndex = 0;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      // En Chrome getVoices() llega vacío al principio y se puebla más tarde.
-      const refresh = () => { this.voice = null; };
-      if (window.speechSynthesis.addEventListener) {
-        window.speechSynthesis.addEventListener("voiceschanged", refresh);
-      } else {
-        window.speechSynthesis.onvoiceschanged = refresh;
-      }
-    }
+    this.reactionAt = -Infinity;
+  }
+
+  /** Gesto breve. La galería tiene un reloj propio que se detiene al pausar. */
+  react(now = performance.now()) {
+    this.reactionAt = now;
   }
 
   /** Configura el rig sin alterar los lienzos coloreados del personaje. */
@@ -80,6 +71,10 @@ export class CharacterAnimator {
     this.texture = character.frame.texture;
     this.content = character.content;
     this.animation = rig.animation;
+    this.animation.action = ACTIONS[character.id] ?? ["peek", 5, 22, 16];
+    this.animation.turns = Boolean(this.animation.turns && TURNS[character.id]);
+    this.volume = null;
+    this.volumeKey = "";
     this.groundY = rig.groundY;
     this.nativeFacing = rig.nativeFacing;
     this.wavePartId = rig.wavePartId;
@@ -89,7 +84,7 @@ export class CharacterAnimator {
       this.ambient.attach(this.audioContext);
     }
 
-    this.voiceBox.load(character.voice, character.baseDir ?? "");
+    this.voiceBox.load(character.voice, character.baseDir ?? "", character.id);
   }
 
   stop() {
@@ -98,37 +93,16 @@ export class CharacterAnimator {
     this.celebrateUntil = this.helloUntil = -Infinity;
     this.voiceBox.stop();
     this.ambient.stop();
-    if (this.audioUnlocked) window.speechSynthesis?.cancel();
+    this.reactionAt = -Infinity;
   }
 
   setLanguage(language) {
     if (language === this.language) return;
     this.language = language;
-    this.voice = null;
-    this.lineIndex = 0;
   }
 
   #strings() {
     return TRANSLATIONS[this.language] ?? TRANSLATIONS.es;
-  }
-
-  #pickVoice() {
-    if (this.voice) return this.voice;
-    if (!("speechSynthesis" in window)) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    if (!voices.length) return null;
-    // Si el dispositivo no tiene ninguna voz del idioma, se devuelve null a propósito:
-    // forzar una voz de otro idioma hace que lea el castellano con fonética ajena.
-    // Sin voz, el motor elige según utterance.lang, que siempre se fija.
-    const candidates = voices.filter((v) => (v.lang || "").toLowerCase().startsWith(this.language));
-    if (!candidates.length) return null;
-    this.voice = candidates.find((v) => NICE_VOICES.test(v.name))
-      || candidates.find((v) => !MALE_VOICES.test(v.name) && v.localService)
-      || candidates.find((v) => !MALE_VOICES.test(v.name))
-      || candidates.find((v) => v.localService)
-      || candidates[0]
-      || null;
-    return this.voice;
   }
 
   /** No se espera con await desde startCamera: el arranque no puede depender del audio. */
@@ -142,17 +116,6 @@ export class CharacterAnimator {
       this.ambient.attach(this.audioContext);
     } catch (error) {
       console.warn("AudioContext no disponible.", error);
-    }
-    try {
-      // iOS exige que la primera locución salga de un gesto del usuario, igual que el audio.
-      if ("speechSynthesis" in window) {
-        const warmup = new SpeechSynthesisUtterance(" ");
-        warmup.volume = 0;
-        window.speechSynthesis.speak(warmup);
-        this.#pickVoice();
-      }
-    } catch (error) {
-      /* sin síntesis de voz */
     }
     this.audioUnlocked = true;
   }
@@ -194,6 +157,8 @@ export class CharacterAnimator {
       viewport.width - pose.center[0] - half - edge,
     ));
     const travel = pose.anchored ? 0 : Math.min(pose.width * DISPLAY.walkHalfSpanInFrame, screenRoom);
+    // Acercarse por el eje Z conserva ambas proporciones.
+    const approach = Math.min(state.approach, Math.max(0, screenRoom - travel * Math.abs(state.x)) / half);
     if (pose.anchored) {
       state.direction = this.nativeFacing;
       state.turning = false;
@@ -247,31 +212,35 @@ export class CharacterAnimator {
 
     this.#drawShadow(context, anchorX, anchorY, pose.angle, contentWidth, scale, state, celebrate);
 
-    const drawFacing = (direction, tilt = 0, pop = 1, widthScale = 1) => {
+    const drawFacing = (direction, tilt = 0, pop = 1, volume = null) => {
       context.save();
       context.translate(anchorX, anchorY);
       context.rotate(pose.angle + tilt + celebrate * 0.025 * Math.sin(now / 65));
       const facing = direction * this.nativeFacing;
-      context.scale(scale * facing * pop * widthScale, scale * pop);
+      pop *= 1 + approach;
+      context.scale(scale * facing * pop, scale * pop);
       const requestedLift = state.y - celebrate * 52;
       const lift = Math.max(-requestedLift, 0) > headroom ? -headroom : requestedLift;
       context.translate(-textureWidth / 2, -textureHeight / 2 + lift);
-      this.#drawCharacter(context, parts, state, room, rearScale, rearSpec);
+      this.#drawCharacter(context, parts, state, room, rearScale, rearSpec, volume);
       context.restore();
     };
 
     if (state.turning) {
-      // El giro se hace sobre el eje vertical sin colapsar el ancho de las piezas.
-      const progress = smoother(state.turnProgress);
+      // El mismo sólido gira en ambos sentidos. Al volver se refleja la
+      // orientación de partida, sin intercambiar texturas a mitad del arco.
+      const p = state.turnProgress;
+      const progress = 0.38 * smoother(p) + 0.62 * p;
       const arc = Math.sin(progress * Math.PI);
-      const widthScale = Math.sqrt(0.07 + 0.93 * Math.cos(progress * Math.PI) ** 2);
-      const direction = progress < 0.5 ? state.fromDirection : state.toDirection;
-      const sign = -Math.cos(progress * Math.PI);
-      const tilt = sign * 0.09 * arc * Math.max(0.35, room);
-      context.save();
-      context.translate(0, -arc * Math.min(pose.height * 0.075, headroom * scale));
-      drawFacing(direction, tilt, 1 + arc * 0.045, widthScale);
-      context.restore();
+      this.volume ??= new ProfileTurn(this.character, this.parts);
+      const key = state.cycleIndex + "-" + state.segment;
+      if (key !== this.volumeKey) {
+        this.volume.capture(parts);
+        this.volumeKey = key;
+      }
+      const frame = this.volume.frame(progress);
+      const tilt = Math.sin(2 * Math.PI * progress) * (state.swims ? 0.093 : 0.025);
+      drawFacing(state.fromDirection, tilt, 1 + arc * (state.swims ? 0.105 : 0.049), frame);
     } else {
       drawFacing(state.direction, 0, 1 + celebrate * 0.035);
     }
@@ -394,7 +363,8 @@ export class CharacterAnimator {
 
     if (!segment.walking && segment.waving) y -= gesture * 1.8;
 
-    return {
+    const response = Math.sin(Math.PI * clamp01((now - this.reactionAt) / 1050)) ** 2;
+    return perform({
       rear,
       style,
       segment: segment.name,
@@ -426,10 +396,10 @@ export class CharacterAnimator {
       body,
       shadowAlpha,
       shadowScale,
-    };
+    }, animation, this.nativeFacing, response);
   }
 
-  #drawCharacter(context, parts, state, room = 1, rearScale = 1, rearSpec = null) {
+  #drawCharacter(context, parts, state, room = 1, rearScale = 1, rearSpec = null, volume = null) {
     const body = this.#bodyPivot();
     context.save();
 
@@ -448,11 +418,20 @@ export class CharacterAnimator {
     context.rotate(state.body);
     context.translate(-body[0], -body[1]);
 
+    if (volume) {
+      context.drawImage(volume, 0, 0);
+      context.restore();
+      return;
+    }
     for (const part of this.parts) {
       const canvas = parts[part.id];
       if (!canvas) continue;
       const move = transformFor(part, state.t, state.gait, {
         bodyPivot: body,
+        action: state.action,
+        bend: state.bend,
+        drive: state.drive,
+        tail: state.tail,
         nativeFacing: this.nativeFacing,
         direction: state.direction,
         isWavePart: part.id === this.wavePartId,
@@ -501,8 +480,9 @@ export class CharacterAnimator {
     const lift = Math.max(0, -state.y + celebrate * 52);
     const liftRatio = clamp01(lift / 90);
     const alpha = state.shadowAlpha * (1 - liftRatio * 0.62);
-    const width = contentWidth * 0.31 * state.shadowScale * (1 + liftRatio * 0.18);
-    const height = Math.max(2, contentWidth * 0.028 * (1 - liftRatio * 0.42));
+    const arc = state.turning ? Math.sin(state.turnProgress * Math.PI) : 0;
+    const width = contentWidth * 0.31 * state.shadowScale * (1 - liftRatio * 0.12 - 0.31 * arc);
+    const height = Math.max(2, contentWidth * 0.028 * (1 - liftRatio * 0.42 + 0.92 * arc));
     context.save();
     context.translate(anchorX, anchorY);
     context.rotate(angle);
@@ -590,39 +570,7 @@ export class CharacterAnimator {
     oscillator.start(time); oscillator.stop(time + 0.11);
   }
 
-  #speak() {
-    if (!("speechSynthesis" in window)) return false;
-    try {
-      const lines = this.#strings().voiceLines;
-      const text = lines[this.lineIndex % lines.length];
-      this.lineIndex += 1;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const voice = this.#pickVoice();
-      if (voice) utterance.voice = voice;
-      // El idioma se fija igual aunque no haya voz elegida: si no, el sistema lee
-      // castellano con fonética inglesa.
-      utterance.lang = voice?.lang || { es: "es-ES", en: "en-US", pt: "pt-BR" }[this.language] || "es-ES";
-      utterance.pitch = 1.6;
-      utterance.rate = 0.95;
-      utterance.volume = 1;
-      window.speechSynthesis.speak(utterance);
-      return true;
-    } catch (error) {
-      console.warn("No se pudo reproducir la voz.", error);
-      return false;
-    }
-  }
-
-  /**
-   * Voz del personaje: su rugido o su clip; si no tiene, la síntesis de voz.
-   *
-   * Había un tercer respaldo a un wav genérico. Se fue con el personaje al que pertenecía y
-   * el <audio> vacío que quedó enchufado colgaba el arranque de la cámara: play() sobre un
-   * elemento sin fuente deja la promesa pendiente para siempre.
-   */
   #say() {
-    if (this.voiceBox.play()) return;
-    this.#speak();
+    this.voiceBox.play();
   }
 }

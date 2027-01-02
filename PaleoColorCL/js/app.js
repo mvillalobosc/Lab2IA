@@ -1,20 +1,23 @@
-import { scanPhoto } from "./photo.js?v=101";
-import { APP_VERSION, CAPTURE } from "./config.js?v=101";
-import { planeFor, projectPlane } from "./projection.js?v=101";
-import { setupGallery } from "./gallery.js?v=101";
-import { createTranslator } from "./i18n.js?v=101";
-import { listCharacters, loadCharacter } from "./characters.js?v=101";
-import { renderCover } from "./cover.js?v=101";
-import { BRAND, citationText, contactText } from "./credits.js?v=101";
-import { drawFactCard } from "./facts.js?v=101";
-import { drawPaperPatch } from "./tear.js?v=101";
-import { SheetTracker } from "./tracker.js?v=101";
-import { TextureSampler } from "./texture.js?v=101";
-import { CharacterAnimator } from "./animation.js?v=101";
+import { FirstDrawing } from "./camera-photo.js?v=102";
+import { setupAdjust } from "./adjust.js?v=102";
+import { setupHistory } from "./history.js?v=102";
+import { scanPhoto } from "./photo.js?v=102";
+import { APP_VERSION, CAPTURE } from "./config.js?v=102";
+import { planeFor, projectPlane } from "./projection.js?v=102";
+import { setupGallery } from "./gallery.js?v=102";
+import { createTranslator } from "./i18n.js?v=102";
+import { listCharacters, loadCharacter } from "./characters.js?v=102";
+import { renderCover } from "./cover.js?v=102";
+import { BRAND, citationText, contactText } from "./credits.js?v=102";
+import { drawFactCard } from "./facts.js?v=102";
+import { drawPaperPatch } from "./tear.js?v=102";
+import { SheetTracker } from "./tracker.js?v=102";
+import { TextureSampler } from "./texture.js?v=102";
+import { CharacterAnimator } from "./animation.js?v=102";
 
 // Sellado por tools/sellar_version.py. Debe coincidir con APP_VERSION de config.js:
 // si no coinciden, el navegador mezcló módulos de dos versiones desde su caché.
-const BUILD = "101";
+const BUILD = "102";
 
 const $ = (id) => document.getElementById(id);
 const stage = $("stage");
@@ -42,6 +45,12 @@ if (BUILD !== APP_VERSION) {
 }
 
 const tracker = new SheetTracker(video);
+const firstDrawing=new FirstDrawing();
+let searchToken=0;
+function resetSearch(){
+  searchToken++;firstDrawing.reset();
+  firstDrawing.next=performance.now()+730;
+}
 
 let textureSampler = new TextureSampler();
 const animator = new CharacterAnimator();
@@ -60,9 +69,22 @@ let firstTextureCaptured = false, lastGeometry = null, captureCount = 0, lastCol
 let factIndex = 0, factSince = 0, factHidden = false, factZones = null;
 let activeCharacter = null, loadingCharacter = null, retryAt = 0;
 let viewport = {width: 1, height: 1}, screen = {scale: 1, x: 0, y: 0};
-let previousQR = -Infinity, readingPhoto = false;
+let readingPhoto=false, pendingSheet=null, floating=false, muted=false;
+let lastLocked=-Infinity;
+const cameraSound=$("cameraSound"), snap=$("snapBtn");
 const initialList = listCharacters();
-const gallery = setupGallery(key => translate(key), initialList);
+const adjust=setupAdjust(key=>translate(key),initialList,
+  ({character,sampler,photo})=>gallery.openCapture(character,sampler,photo));
+const gallery=setupGallery(key=>translate(key),initialList,adjust);
+const historyLabels=setupHistory(key=>translate(key));
+const labelSound=state=>{
+  const active=state==="playing"||state==="loading";
+  cameraSound.setAttribute("aria-pressed",String(active));
+  cameraSound.title=translate(active?"stopSound":"sound");
+  cameraSound.setAttribute("aria-label",cameraSound.title);
+  if(state==="error")showToast(translate("audioError"));
+};
+animator.voiceBox.onState=labelSound;
 const debugEnabled = new URLSearchParams(window.location.search).get("debug") === "1";
 const debugImage = debugEnabled ? document.body.appendChild(Object.assign(document.createElement("img"), {
   className: "debug-texture",
@@ -95,7 +117,11 @@ function applyLanguage() {
   $("helpBtn").textContent = translate("help");
   $("gateEyebrow").textContent = translate("gateEyebrow");
   $("gateTitle").textContent = translate("gateTitle");
-  $("gateCopy").textContent = translate("gateCopy");
+  $("gateCopy").textContent = translate("cover");
+  historyLabels();
+  snap.textContent=translate("snapshot");
+  $("muteBtn").textContent=translate(muted?"unmute":"mute");
+  labelSound(cameraSound.getAttribute?.("aria-pressed")==="true"?"playing":"idle");
   $("gateTemplate").textContent = translate("download");
   $("gateVersion").textContent = `v${APP_VERSION}`;
   $("modalCredit").textContent = citationText();
@@ -104,9 +130,9 @@ function applyLanguage() {
   $("modalContact").textContent = contactText();
   $("modalEyebrow").textContent = translate("modalEyebrow");
   $("modalTitle").textContent = translate("modalTitle");
-  $("modalNote").textContent = translate("modalNote");
+  $("modalNote").textContent = translate("helpPhoto");
   $("gateModels").textContent = translate("models");
-  $("photoBtn").textContent = translate("photo");
+  $("photoBtn").textContent = translate(readingPhoto?"photoReading":"photo");
   $("keepDrawing").textContent = translate("keep");
   $("newDrawing").textContent = translate("newDrawing");
   $("creditToggle").textContent = translate("credits");
@@ -118,7 +144,7 @@ function applyLanguage() {
   gallery.labels();
   const steps = $("modalSteps");
   steps.innerHTML = "";
-  for (const text of translate("modalSteps")) {
+  for (const text of [...translate("modalSteps").slice(0,3),translate("helpCamera"),translate("modalSteps")[3]]) {
     const item = document.createElement("li");
     item.textContent = text;
     steps.appendChild(item);
@@ -140,7 +166,10 @@ function setAnimation(enabled, announce = false) {
   toggle.classList.toggle("on", enabled);
   toggle.setAttribute("aria-checked", enabled ? "true" : "false");
   switchText.textContent = enabled ? "ON" : "OFF";
+  cameraSound.hidden=!enabled || !firstTextureCaptured || muted;
+  snap.hidden=!enabled || firstTextureCaptured;
   if (!enabled) {
+    lastGeometry=null;
     arCanvas.hidden = true;
     animator.stop();
   } else lastTextureCapture = -Infinity;
@@ -175,7 +204,7 @@ function strokeQuad(context, points, colour, width) {
 }
 
 function drawQrGuide(now) {
-  if (!tracker.isQrVisible(now)) return;
+  if (!tracker.isQrVisible(now) || now-tracker.lastQrSeen>220) return;
   const corners = tracker.getQrCorners();
   if (!corners) return;
   overlayContext.save();
@@ -204,30 +233,50 @@ function drawQrGuide(now) {
 
 function updateStatus(now) {
   if (!animationEnabled) return setStatus("off",translate("off"));
+  if(firstTextureCaptured && activeCharacter){
+    return setStatus("ready",floating?translate("held"):activeCharacter.name);
+  }
   if (!tracker.isQrVisible(now)) return setStatus("searching",translate("search"));
-  if (!activeCharacter) return setStatus("searching",translate(retryAt > now ? "unknownCharacter" : "loadingCharacter"));
-  if (!lastGeometry || lastGeometry.mode === "held") {
+  if (!activeCharacter && !pendingSheet) return setStatus("searching",translate(retryAt > now ? "unknownCharacter" : "loadingCharacter"));
+  if(lastReason==="low-light")return setStatus("searching",translate("lowLight"));
+  if(lastReason==="sheet-mismatch")return setStatus("searching",translate("sheetMismatch"));
+  if ((!lastGeometry || lastGeometry.mode === "held") && !tracker.getDiagnostics().verified) {
     const {markerCount}=tracker.getDiagnostics();
     return setStatus("searching",translate("markers")+" ("+markerCount+"/4)");
   }
-  const hint = { "sheet-mismatch":"sheetMismatch", "low-light":"lowLight",
-    "unstable-capture":"steady", "character-out-of-frame":"markers" }[lastReason];
-  if (hint) return setStatus("searching",translate(hint));
-  if (!firstTextureCaptured) return setStatus("searching",translate("reading"));
-  setStatus("ready",activeCharacter.name);
+  setStatus("searching",translate(lastReason==="unstable-capture"?"steady":"reading"));
 }
 
+// La identidad, la pintura y el animador se sustituyen juntos, únicamente
+// después de obtener una toma válida de la siguiente especie.
 function captureTexture(now) {
-  if (!activeCharacter || tracker.characterId !== activeCharacter.id) return;
-  const geometry=tracker.getCaptureGeometry(now,activeCharacter.frame);
-  if (!geometry) return;
-  lastTextureCapture=now;
-  const result=textureSampler.capture(video,geometry);
-  lastReason=result.reason || "";
-  if (!result.ok) {
-    if (lastReason === "unstable-capture") lastTextureCapture -= CAPTURE.textureRefreshMs - 145;
+  const candidate=pendingSheet?.character.id===tracker.characterId ? pendingSheet : null;
+  const character=candidate?.character || activeCharacter;
+  if(!character || tracker.characterId!==character.id)return;
+  const geometry=tracker.getCaptureGeometry(now,character.frame);
+  if(!geometry)return;
+  const sampler=candidate?.sampler || textureSampler;
+  const result=sampler.capture(video,geometry);
+  lastReason=result.reason||"";
+  if(!result.ok) {
+    lastTextureCapture=now-CAPTURE.textureRefreshMs+(lastReason==="unstable-capture"?145:235);
     return;
   }
+  acceptCapture(character,sampler,result,now,geometry,!!candidate);
+}
+
+function acceptCapture(character,sampler,result,now,geometry,replace) {
+  if(replace){
+    forgetDrawing();
+    activeCharacter=character;
+    textureSampler=sampler;
+    pendingSheet=null;
+    animator.setCharacter(character);
+    plane=planeFor(character.frame.texture);
+    arCanvas.width=plane.width;
+    arCanvas.height=plane.height;
+  }
+  lastTextureCapture=now;
   captureCount++;
   lastInkRatio=result.inkRatio;
   lastColoured=result.colouredPixels;
@@ -244,11 +293,28 @@ function captureTexture(now) {
     firstTextureCaptured=true;
     factSince=now;
     $("keepDrawing").hidden=false;
+    cameraSound.hidden=muted;
+    snap.hidden=true;
     animator.greet(now);
     lastNotice=now;
   } else if (result.changed && now-lastNotice>6500) {
     showToast(translate("updated"));
     lastNotice=now;
+  }
+}
+
+async function matchWithoutCode(now){
+  if(firstTextureCaptured || loadingCharacter || !firstDrawing.stable(video,now))return;
+  const attempt=searchToken;
+  const current=tracker.isQrVisible(now)?tracker.characterId:null;
+  try {
+    const result=await firstDrawing.find(video,current);
+    if(!result || attempt!==searchToken || firstTextureCaptured || !running ||
+      document.hidden || !animationEnabled || (tracker.isQrVisible(performance.now()) && tracker.characterId!==result.character.id))return;
+    const {sampler,character,markerCount}=result;
+    acceptCapture(character,sampler,{...sampler.quality,mode:"outline",markerCount},performance.now(),{},true);
+  } catch {
+    // Una lectura sin marcas insuficiente no interrumpe la búsqueda ni la cámara.
   }
 }
 
@@ -273,27 +339,51 @@ function drawDebugHud(now) {
   overlayContext.restore();
 }
 
+// Si se pierde la referencia física, conservar la pintura y el reloj de
+// animación. El centro de la pantalla reemplaza temporalmente al papel.
+function screenPose(){
+  const {width,height}=viewport;
+  const {pose}=plane;
+  const k=Math.min(.77*width/pose.width,.52*height/pose.height);
+  return [k,0,0,0, 0,k,0,0, 0,0,1,0,
+    width/2-k*pose.center[0],height*.52-k*pose.center[1],0,1];
+}
+
 function render(now) {
-  const projection = animationEnabled && activeCharacter && lastGeometry && firstTextureCaptured
-    && projectPlane(plane,lastGeometry.transform,screen);
-  if (projection) {
-    arCanvas.style.transform = "matrix3d(" + projection.join(",") + ")";
-    arCanvas.style.opacity = String(tracker.poseFreshness(now));
-    arCanvas.hidden = false;
+  if(animationEnabled && firstTextureCaptured && activeCharacter){
+    let projection=null;
+    if(lastGeometry){
+      const points=lastGeometry.corners.map(p=>videoToStage(...p));
+      const cx=points.reduce((sum,p)=>sum+p[0],0)/4;
+      const cy=points.reduce((sum,p)=>sum+p[1],0)/4;
+      const inView=cx>viewport.width*.08 && cx<viewport.width*.92 && cy>viewport.height*.1 && cy<viewport.height*.92;
+      if(inView && lastGeometry.mode!=="held")lastLocked=now;
+      if(inView && now-lastLocked<450)projection=projectPlane(plane,lastGeometry.transform,screen);
+    }
+    const detached=!projection;
+    if(floating!==detached){
+      floating=detached;
+      arCanvas.classList.toggle("floating",floating);
+    }
+    arCanvas.style.transform="matrix3d("+(projection||screenPose()).join(",")+")";
+    arCanvas.hidden=false;
     arContext.clearRect(0,0,plane.width,plane.height);
-    arContext.save();
-    arContext.translate(plane.left,plane.top);
-    drawPaperPatch(arContext,activeCharacter,textureSampler.paperColour);
-    arContext.restore();
-    plane.pose.anchored = anchored;
+    if(!floating){
+      arContext.save();
+      arContext.translate(plane.left,plane.top);
+      drawPaperPatch(arContext,activeCharacter,textureSampler.paperColour);
+      arContext.restore();
+    }
+    plane.pose.anchored=anchored;
+    plane.pose.silent=muted;
     animator.render(arContext,textureSampler.getParts(),plane.pose,plane,now);
   } else {
-    arCanvas.hidden = true;
-    if (animator.ambient.nodes) animator.stop();
+    arCanvas.hidden=true;
+    if(animator.ambient.nodes)animator.stop();
   }
   // La ficha es independiente del movimiento de las piezas. Redibujar la capa sólo
   // al cambiar la guía, el estado de la tarjeta o durante el fundido de entrada.
-  const key = [animationEnabled, tracker.lastDetection, tracker.isQrVisible(now),
+  const key = [animationEnabled, tracker.lastDetection, tracker.isQrVisible(now), now-tracker.lastQrSeen<=220,
     activeCharacter?.id, firstTextureCaptured, factIndex, factSince, factHidden, language].join("|");
   if (!debugEnabled && now-factSince > 430 && key===overlayKey) return;
   overlayKey = key;
@@ -309,7 +399,11 @@ function forgetDrawing() {
   overlayKey="";
   animator.stop();
   lastGeometry = factZones = null;
-  $("keepDrawing").hidden=true;
+  $("keepDrawing").hidden=cameraSound.hidden=true;
+  snap.hidden=!animationEnabled;
+  lastLocked=-Infinity;
+  floating=false;
+  arCanvas.classList.remove("floating");
   factHidden=true;
   factIndex=0;
   arCanvas.hidden = true;
@@ -325,45 +419,34 @@ function forgetDrawing() {
 }
 
 function clearCharacter() {
+  resetSearch();
   loadingToken++;
   activeCharacter=loadingCharacter=null;
-  previousQR=-Infinity;
+  pendingSheet=null;
   forgetDrawing();
 }
 
 async function syncCharacter(now) {
   const id=tracker.characterId;
   if (!id || !tracker.isQrVisible(now)) return;
-  // Al retirar la hoja queda disponible la última toma. Cuando el QR reaparece
-  // después de una pausa, puede ser otra copia de la misma especie.
-  const changed=tracker.sheetChanged || tracker.lastQrSeen-previousQR>CAPTURE.qrHoldMs;
   tracker.sheetChanged=false;
-  if (changed && id===activeCharacter?.id) {
-    textureSampler.resetCapture();
-    forgetDrawing();
-  }
-  previousQR=tracker.lastQrSeen;
-  if (id===activeCharacter?.id || id===loadingCharacter) return;
-  if (id===syncCharacter.failed && now<retryAt) {
-    if (activeCharacter || loadingCharacter) clearCharacter();
+  // Un movimiento, una pausa o el regreso del mismo QR no borran el dibujo.
+  if(id===activeCharacter?.id || id===pendingSheet?.character.id){
+    if(loadingCharacter){loadingToken++;loadingCharacter=null;}
+    if(id===activeCharacter?.id) pendingSheet=null;
     return;
   }
-  clearCharacter();
-  previousQR=tracker.lastQrSeen;
-  const token=loadingToken;
+  if(id===loadingCharacter || (id===syncCharacter.failed && now<retryAt))return;
+  const token=++loadingToken;
   loadingCharacter=id;
+  pendingSheet=null;
   retryAt=0;
   try {
     const character=await loadCharacter(id);
     if (!running || token!==loadingToken || tracker.characterId!==id) return;
-    textureSampler.load(character);
-    animator.setCharacter(character);
-    plane=planeFor(character.frame.texture);
-    arCanvas.width=plane.width;
-    arCanvas.height=plane.height;
-    activeCharacter=character;
-    factIndex=0;
-    factHidden=true;
+    const sampler=new TextureSampler();
+    sampler.load(character);
+    pendingSheet={character,sampler};
     lastTextureCapture=-Infinity;
     syncCharacter.failed=null;
   } catch (error) {
@@ -404,9 +487,10 @@ function loop(now) {
         tracker.update(now);
         syncCharacter(now);
         if (now-lastTextureCapture>=CAPTURE.textureRefreshMs) captureTexture(now);
+        if (!firstTextureCaptured) matchWithoutCode(now);
       }
     }
-    if(now-lastFrameAt>7000) return stopCamera("ended");
+    if(now-lastFrameAt>7000) return cameraEnded();
     lastGeometry=activeCharacter && tracker.characterId===activeCharacter.id ?
       tracker.getCharacterGeometry(now,activeCharacter.frame) : null;
     render(now);
@@ -420,6 +504,10 @@ function loop(now) {
 
 function releaseTracks(source) {
   for(const track of source?.getTracks() ?? []) track.stop();
+}
+function cameraEnded(){
+  if(running && firstTextureCaptured && textureSampler.ready) return keepCapture();
+  stopCamera("ended");
 }
 function stopCamera(reason="") {
   ++session;
@@ -469,7 +557,7 @@ async function startCamera() {
     stream=acquired;
     const track=stream.getVideoTracks()[0];
     if (!track || track.readyState==="ended") throw new Error("noCamera");
-    track.addEventListener("ended",()=>{ if(epoch===session) stopCamera("ended"); },{once:true});
+    track.addEventListener("ended",()=>{ if(epoch===session) cameraEnded(); },{once:true});
     video.srcObject=stream;
     await video.play();
     if (epoch!==session) return;
@@ -479,7 +567,7 @@ async function startCamera() {
     gateMessage.textContent="";
     gate.hidden=true;
     $("topbar").hidden=status.hidden=false;
-    tracker.reset(); resizeCanvases(); setAnimation(true); schedule();
+    tracker.reset(); resetSearch(); resizeCanvases(); setAnimation(true); schedule();
   } catch (error) {
     if(epoch!==session) return;
     const reason={NotAllowedError:"denied",SecurityError:"denied",NotFoundError:"noCamera",
@@ -547,7 +635,7 @@ function closeHelp() {
 }
 $("closeModal").addEventListener("click",closeHelp);
 modal.addEventListener("click",event=>{if(event.target===modal) closeHelp();});
-toggle.addEventListener("click",()=>{setAnimation(!animationEnabled,true);tracker.reset();});
+toggle.addEventListener("click",()=>{setAnimation(!animationEnabled,true);tracker.reset(); resetSearch();});
 $("stopBtn").onclick=()=>stopCamera();
 $("newDrawing").onclick=()=>{
   if (!running) return;
@@ -557,37 +645,80 @@ $("newDrawing").onclick=()=>{
   setAnimation(true);
   updateStatus(performance.now());
 };
-$("keepDrawing").onclick=()=>{
+function keepCapture(){
   if (!running || !activeCharacter || !firstTextureCaptured || !textureSampler.ready) return;
   const character=activeCharacter, take=textureSampler;
   // Retener sólo la silueta y sus partes para el visor, sin la toma de la cámara.
   take.frameCanvas.width=take.frameCanvas.height=1;
   stopCamera();
   gallery.openCapture(character,take);
+}
+$("keepDrawing").onclick=keepCapture;
+$("muteBtn").onclick=()=>{
+  muted=!muted;
+  animator.voiceBox.muted=muted;
+  cameraSound.hidden=muted || !animationEnabled || !firstTextureCaptured;
+  $("muteBtn").textContent=translate(muted?"unmute":"mute");
+  $("muteBtn").setAttribute("aria-pressed",String(muted));
+  if(muted){animator.voiceBox.stop();animator.ambient.stop();}
+  else animator.unlockAudio();
+};
+cameraSound.onclick=async()=>{
+  if(cameraSound.getAttribute("aria-pressed")==="true")return animator.voiceBox.stop();
+  const key=session, animal=activeCharacter;
+  animator.react?.(performance.now());
+  await animator.unlockAudio();
+  if(key===session && animal===activeCharacter && !muted && !animator.voiceBox.play())labelSound("error");
 };
 const photoInput=$("photoInput");
 $("photoBtn").onclick=()=>photoInput.click();
-photoInput.addEventListener("change",async()=>{
+photoInput.addEventListener("change",()=>{
   const file=photoInput.files?.[0];
   photoInput.value="";
+  return readPhoto(file);
+});
+snap.onclick=()=>{
+  if(!running || video.readyState<2 || !video.videoWidth || !video.videoHeight)return;
+  const shot=document.createElement("canvas");
+  shot.width=video.videoWidth;shot.height=video.videoHeight;
+  shot.getContext("2d").drawImage(video,0,0);
+  const key=session;
+  snap.disabled=true;
+  shot.toBlob(file=>{
+    snap.disabled=false;
+    if(key!==session || !running || !file)return;
+    stopCamera();
+    readPhoto(file);
+  },"image/png");
+};
+async function readPhoto(file){
   if (!file || readingPhoto || starting || running || BUILD!==APP_VERSION) return;
   readingPhoto=true;
   failure="";
   startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=true;
-  gateMessage.textContent=translate("photoReading");
+  $("photoBtn").textContent=translate("photoReading");
+  $("photoBtn").setAttribute("aria-busy","true");
+  gateMessage.textContent="";
   try {
-    const {character,sampler}=await scanPhoto(file);
+    const {character,sampler,photo}=await scanPhoto(file,{keepPhoto:true});
     gateMessage.textContent="";
-    gallery.openCapture(character,sampler);
+    gallery.openCapture(character,sampler,photo);
   } catch (error) {
+    if(error.photo){
+      gateMessage.textContent="";
+      await adjust(error.photo,error.message);
+      return;
+    }
     failure=["photoMissingQR","photoMarkers","photoLighting","photoInvalid"].includes(error.message) ?
       error.message : "photoInvalid";
     gateMessage.textContent=translate(failure);
   } finally {
     readingPhoto=false;
+    $("photoBtn").textContent=translate("photo");
+    $("photoBtn").removeAttribute("aria-busy");
     startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=false;
   }
-});
+}
 $("anchorBtn").onclick=()=>{
   anchored=!anchored;
   $("anchorBtn").setAttribute("aria-pressed",String(anchored));
@@ -601,7 +732,7 @@ video.addEventListener("resize",resizeCanvases);
 window.addEventListener("pagehide",()=>{if(starting || running) stopCamera();});
 document.addEventListener("visibilitychange",()=>{
   if(!running) return;
-  tracker.reset();
+  resetSearch();tracker.reset();
   arCanvas.hidden=true;
   animator.stop();
   if (document.hidden) {
@@ -609,8 +740,8 @@ document.addEventListener("visibilitychange",()=>{
     animator.audioContext?.suspend().catch(()=>{});
   } else {
     const epoch=session;
-    if (stream?.getVideoTracks()[0]?.readyState!=="live") return stopCamera("ended");
-    video.play().catch(()=>{if(epoch===session) stopCamera("ended");});
+    if (stream?.getVideoTracks()[0]?.readyState!=="live") return cameraEnded();
+    video.play().catch(()=>{if(epoch===session) cameraEnded();});
     animator.audioContext?.resume().catch(()=>{});
     lastTextureCapture=-Infinity;
   }

@@ -1,0 +1,41 @@
+import { APP_VERSION } from "./config.js?v=102";
+
+const versions=[
+  [APP_VERSION,"2027-01-01","historyNew","historyCapture","historyLive","historyMove"],
+  ["101",null,"history101","previous101"],
+  ["99",null,"history99","previous99"],
+  ["37",null,"history37","previous37"]
+];
+
+export function setupHistory(t) {
+  const $=id=>document.getElementById(id);
+  const dialog=$("history");
+  $("historyBtn").onclick=()=>{
+    const cards=versions.map(([number,date,title,...lines])=>{
+      const item=document.createElement("article");
+      const version=document.createElement("span"),heading=document.createElement("h3");
+      version.textContent="v"+number;
+      heading.textContent=t(title);
+      const body=document.createElement("div");
+      body.appendChild(heading);
+      if(date) {
+        const day=document.createElement("time");
+        day.dateTime=date;
+        day.textContent=new Date(date+"T12:00:00Z").toLocaleDateString(document.documentElement.lang,
+          {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+        body.appendChild(day);
+      }
+      for(const key of lines){
+        const p=document.createElement("p");p.textContent=t(key);body.appendChild(p);
+      }
+      item.append(version,body);return item;
+    });
+    $("versions").replaceChildren(...cards);
+    dialog.showModal(); dialog.scrollTop=0;
+  };
+  $("historyClose").onclick=()=>dialog.close();
+  return ()=>{
+    $("historyTitle").textContent=$("historyLink").textContent=t("history");
+    $("historyClose").textContent=t("back");
+  };
+}

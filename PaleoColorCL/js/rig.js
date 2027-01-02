@@ -1,4 +1,4 @@
-import { PROFILES } from "./motion-profiles.js?v=101";
+import { PROFILES } from "./motion-profiles.js?v=102";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -415,6 +415,48 @@ export function transformFor(part, t, gait, context = {}) {
   const motion = MOTIONS[part.motion] ?? MOTIONS.fija;
   const move = { angle: 0, dx: 0, dy: 0, scaleX: 1, scaleY: 1, ...motion(t, gait, p) };
   if (!part.radius) return move;
+
+  // Acentos de cada gesto sobre el ritmo de base. Se aplican antes de
+  // limitar el arco a la superficie que realmente solapan las dos máscaras.
+  const direction = p.nativeFacing;
+  const drive = p.drive || 0;
+  const bend = p.bend || 0;
+  const tail = p.tail || 0;
+  const pair = (p.phase ?? 0) > 0.25 ? -1 : 1;
+  switch (part.role) {
+    case "cabeza":
+    case "cuello":
+    case "hocico":
+    case "pico":
+      move.angle -= direction * bend * (part.role === "cuello" ? 0.15 : 0.095);
+      break;
+    case "cola":
+    case "mazo":
+      move.angle += direction * tail * 0.2;
+      break;
+    case "caudal":
+      move.scaleX -= 0.086 * tail * tail;
+      break;
+    case "ala":
+      move.angle -= direction * drive * 0.093;
+      move.scaleY -= 0.062 * Math.max(0, drive);
+      break;
+    case "aleta":
+      move.angle += direction * 0.21 * drive * pair;
+      break;
+    case "aletaLateral":
+      move.angle -= p.side * drive * 0.18;
+      break;
+    case "pata":
+      move.angle += direction * 0.17 * drive * pair;
+      break;
+    case "brazo":
+      move.angle -= direction * 0.2 * drive;
+      break;
+    case "defensa":
+      move.angle -= direction * 0.1 * drive;
+      break;
+  }
 
   // En un borde de radio R, la separación al girar es como máximo R·|ángulo|.
   // Reservamos parte del solape para la elevación y el cambio de escala local.

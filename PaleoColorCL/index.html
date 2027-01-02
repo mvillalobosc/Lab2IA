@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#394049">
   <title>PaleoColor CL · Ingeniería Informática USACH</title>
-  <link rel="stylesheet" href="styles.css?v=101">
+  <link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body>
   <main id="stage" aria-label="Cámara de realidad aumentada">
@@ -29,6 +29,7 @@
         <div id="menu" class="menu" hidden>
           <button type="button" id="stopBtn">Apagar cámara</button>
           <button type="button" id="newDrawing">Escanear otra hoja</button>
+          <button type="button" id="muteBtn" aria-pressed="false"></button>
           <button type="button" id="anchorBtn" aria-pressed="false">Fijar al dibujo</button>
           <button id="templateBtn" type="button">Plantilla</button>
           <button id="helpBtn" type="button">Cómo funciona</button>
@@ -50,6 +51,8 @@
     <div id="status" hidden class="status searching">
       <span class="status-dot"></span>
       <span id="statusText" role="status">Enfoca la hoja completa</span>
+      <button id="snapBtn" type="button"></button>
+      <button id="cameraSound" class="hear" type="button" hidden></button>
       <button id="keepDrawing" type="button" hidden>Ver mi animación</button>
     </div>
 
@@ -80,11 +83,48 @@
             <p id="gateMsg" role="alert"></p>
           </div>
         </div>
-        <details class="credits"><summary><span id="creditToggle">Créditos y contacto</span> <span id="gateVersion"></span></summary>
+        <footer class="gate-footer">
+          <button id="historyBtn" type="button"><span id="historyLink"></span><span id="gateVersion"></span></button>
+          <details class="credits"><summary id="creditToggle">Créditos y contacto</summary>
           <p id="gateCredit"></p><p id="gateContact"></p>
-        </details>
+          </details>
+        </footer>
       </div>
     </section>
+
+    <dialog id="history" class="panel" aria-labelledby="historyTitle">
+      <div class="gallery-top"><h2 id="historyTitle"></h2><button id="historyClose" type="button"></button></div>
+      <div id="versions"></div>
+    </dialog>
+
+    <dialog id="adjust" class="panel" aria-labelledby="adjustTitle">
+      <div class="gallery-top"><h2 id="adjustTitle"></h2><button id="adjustCancel" type="button"></button></div>
+      <p id="adjustWhy" role="status"></p>
+      <label id="animalLabel" for="adjustAnimal"></label>
+      <select id="adjustAnimal"></select>
+      <div class="adjustRow">
+        <div class="adjustMode" role="group">
+          <button id="byMarkers" type="button" aria-pressed="false"></button>
+          <button id="byFrame" type="button" aria-pressed="false"></button>
+        </div>
+        <button id="adjustRotate" type="button"></button>
+      </div>
+      <p id="adjustTip"></p>
+      <div id="adjustBox">
+        <canvas id="adjustImage"></canvas>
+        <canvas id="adjustGuide" aria-hidden="true"></canvas>
+        <button type="button" id="point0" class="point">1</button>
+        <button type="button" id="point1" class="point">2</button>
+        <button type="button" id="point2" class="point">3</button>
+        <button type="button" id="point3" class="point">4</button>
+      </div>
+      <p id="adjustError" role="alert"></p>
+      <div class="adjustRow">
+        <button id="adjustReset" type="button"></button>
+        <button id="adjustFine" type="button"></button>
+        <button id="adjustAccept" class="primary" type="button"></button>
+      </div>
+    </dialog>
 
     <dialog id="gallery" aria-labelledby="galleryTitle">
       <div class="gallery-top"><h2 id="galleryTitle">Dibujos sin pintar</h2>
@@ -97,11 +137,14 @@
       <p id="modelInfo"></p>
       <div id="galleryStage"><canvas id="galleryArt" role="img"></canvas><span id="galleryState" role="status"></span></div>
       <div class="galleryControls">
+        <button id="hearModel" class="hear" type="button"></button>
         <button id="pauseModel" type="button"></button>
         <button id="compareArt" type="button" hidden></button>
+        <button id="editPhoto" type="button" hidden></button>
         <button id="saveArt" type="button" hidden></button>
       </div>
       <p id="galleryNote"></p>
+      <p id="soundNote" role="status"></p>
       <div id="modelFacts">
         <div><strong id="factTitle"></strong><span id="factCount"></span></div>
         <p id="factText"></p>
@@ -116,7 +159,7 @@
   <div id="modal" class="modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button id="closeModal" class="close" type="button" aria-label="Cerrar">×</button>
-      <p class="eyebrow" id="modalEyebrow">Sin 3D ni texturas inventadas</p>
+      <p class="eyebrow" id="modalEyebrow">Realidad aumentada</p>
       <h2 id="modalTitle">Cómo funciona</h2>
       <ol id="modalSteps"></ol>
       <p id="modalNote" class="note"></p>
@@ -127,7 +170,7 @@
 
   <div id="toast" role="status"></div>
 
-  <script src="js/vendor/jsQR.js?v=101"></script>
-  <script type="module" src="js/app.js?v=101"></script>
+  <script src="js/vendor/jsQR.js?v=102"></script>
+  <script type="module" src="js/app.js?v=102"></script>
 </body>
 </html>

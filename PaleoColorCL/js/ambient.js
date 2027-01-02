@@ -1,4 +1,4 @@
-import { BRAND } from "./credits.js?v=101";
+import { BRAND } from "./credits.js?v=102";
 
 /**
  * Ambiente por hábitat, sintetizado. Cero bytes de audio, igual que las voces.

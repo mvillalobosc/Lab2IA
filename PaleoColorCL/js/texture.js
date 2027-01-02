@@ -1,5 +1,5 @@
-import { CAPTURE } from "./config.js?v=101";
-import { isConvexQuad } from "./geometry.js?v=101";
+import { CAPTURE } from "./config.js?v=102";
+import { isConvexQuad } from "./geometry.js?v=102";
 
 function createCanvas(width, height, readFrequently = false) {
   const canvas = document.createElement("canvas");
@@ -238,7 +238,8 @@ export class TextureSampler {
     const corners = geometry?.corners;
     if (!this.character || geometry?.mode === "held" || matrix?.length !== 9 || !matrix.every(Number.isFinite)
       || corners?.length !== 4 || !corners.every((p) => p?.length === 2 && p.every(Number.isFinite))
-      || !isConvexQuad(corners) || (geometry.markerCount != null && geometry.markerCount < 4)) {
+      || !isConvexQuad(corners) || (geometry.markerCount != null && geometry.markerCount < 4
+        && !(geometry.markerCount === 3 && geometry.mode === "qr-plus-three"))) {
       return { ok: false, reason: "assets-or-geometry" };
     }
     const sw = source?.videoWidth ?? source?.naturalWidth ?? source?.width;
