@@ -622,7 +622,7 @@ From the project folder:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-The optional third argument runs a single stage: `preparacion` (section 1), `comparacion` (only sections 1.5 to 1.7, after `preparacion`), `reingreso` (only 1.7), `modelos` (sections 2 to 4), `shap` (section 5) or `todo` (default). The script saves checkpoints in `Resultados_R/modelos/` (per fold in the random forest and XGBoost, per final model, per bootstrap replicate and per stratum), and if a run stops, running it again continues from the last saved checkpoint. The `cv_*.rds` files in the repository summarise each cross-validation; with them, a new run skips the cross-validation and starts with the final models.
+The optional third argument runs a single stage: `preparacion` (section 1), `comparacion` (only sections 1.5 to 1.7, after `preparacion`), `reingreso` (only 1.7), `modelos` (sections 2 to 4), `shap` (section 5), `figuras` (only section 1.8, which draws figures 2 to 4 of the manuscript from the tables) or `todo` (default). The script saves checkpoints in `Resultados_R/modelos/` (per fold in the random forest and XGBoost, per final model, per bootstrap replicate and per stratum), and if a run stops, running it again continues from the last saved checkpoint. The `cv_*.rds` files in the repository summarise each cross-validation; with them, a new run skips the cross-validation and starts with the final models.
 
 With 2 cores, the random forest cross-validation for mortality, which ran without interruption, took 84 minutes; logistic regression took 1.8 minutes and XGBoost 4.4 minutes. For a quick end-to-end test, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` uses a subsample of 4,000 training and 1,500 test episodes.
 
