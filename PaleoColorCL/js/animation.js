@@ -1,11 +1,11 @@
-import { DISPLAY } from "./config.js?v=103";
-import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=103";
-import { TRANSLATIONS } from "./i18n.js?v=103";
-import { VoiceBox } from "./voice.js?v=103";
-import { AmbientBox } from "./ambient.js?v=103";
+import { DISPLAY } from "./config.js?v=105";
+import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=105";
+import { TRANSLATIONS } from "./i18n.js?v=105";
+import { VoiceBox } from "./voice.js?v=105";
+import { AmbientBox } from "./ambient.js?v=105";
 
-import { ACTIONS, perform } from "./behavior.js?v=103";
-import { TURNS, ProfileTurn } from "./turn.js?v=103";
+import { ACTIONS, perform } from "./behavior.js?v=105";
+import { TURNS, ProfileTurn } from "./turn.js?v=105";
 
 const TAU = Math.PI * 2;
 

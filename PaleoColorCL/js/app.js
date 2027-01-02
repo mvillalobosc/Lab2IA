@@ -1,25 +1,25 @@
-import { refineDrawing } from "./recognition.js?v=103";
-import { homographyLS } from "./geometry.js?v=103";
-import { FirstDrawing } from "./camera-photo.js?v=103";
-import { setupAdjust } from "./adjust.js?v=103";
-import { setupHistory } from "./history.js?v=103";
-import { scanPhoto, scanFrame } from "./photo.js?v=103";
-import { APP_VERSION, CAPTURE, UNIT_SQUARE } from "./config.js?v=103";
-import { planeFor, projectPlane } from "./projection.js?v=103";
-import { setupGallery } from "./gallery.js?v=103";
-import { createTranslator } from "./i18n.js?v=103";
-import { listCharacters, loadCharacter } from "./characters.js?v=103";
-import { renderCover } from "./cover.js?v=103";
-import { BRAND, citationText, contactText } from "./credits.js?v=103";
-import { drawFactCard } from "./facts.js?v=103";
-import { drawPaperPatch } from "./tear.js?v=103";
-import { SheetTracker } from "./tracker.js?v=103";
-import { TextureSampler } from "./texture.js?v=103";
-import { CharacterAnimator } from "./animation.js?v=103";
+import { refineDrawing } from "./recognition.js?v=105";
+import { homographyLS } from "./geometry.js?v=105";
+import { FirstDrawing } from "./camera-photo.js?v=105";
+import { setupAdjust } from "./adjust.js?v=105";
+import { setupHistory } from "./history.js?v=105";
+import { scanPhoto, scanFrame } from "./photo.js?v=105";
+import { APP_VERSION, CAPTURE, UNIT_SQUARE } from "./config.js?v=105";
+import { planeFor, projectPlane } from "./projection.js?v=105";
+import { setupGallery } from "./gallery.js?v=105";
+import { createTranslator } from "./i18n.js?v=105";
+import { listCharacters, loadCharacter } from "./characters.js?v=105";
+import { renderCover } from "./cover.js?v=105";
+import { BRAND, citationText, contactText } from "./credits.js?v=105";
+import { drawFactCard } from "./facts.js?v=105";
+import { drawPaperPatch } from "./tear.js?v=105";
+import { SheetTracker } from "./tracker.js?v=105";
+import { TextureSampler } from "./texture.js?v=105";
+import { CharacterAnimator } from "./animation.js?v=105";
 
 // Sellado por tools/sellar_version.py. Debe coincidir con APP_VERSION de config.js:
 // si no coinciden, el navegador mezcló módulos de dos versiones desde su caché.
-const BUILD = "103";
+const BUILD = "105";
 
 const $ = (id) => document.getElementById(id);
 const stage = $("stage");
@@ -63,7 +63,7 @@ let running = false;
 let animationEnabled = true;
 let starting = false, session = 0, animationFrame = 0, startupTimeout = 0;
 let anchored = false, plane = null, frameSerial = 0, lastProcessed = -1;
-let stream = null, videoRequest = null, lastFrameAt = 0, loadingToken = 0;
+let stream = null, videoRequest = null, lastFrameAt = 0, lastMediaTime = -1, loadingToken = 0;
 let lastTextureCapture = -Infinity, lastNotice = -Infinity;
 let overlayKey = "";
 let currentStatusKey = "", failure = "", lastReason = "";
@@ -121,7 +121,7 @@ function applyLanguage() {
   $("gateTitle").textContent = translate("gateTitle");
   $("gateCopy").textContent = translate("cover");
   historyLabels();
-  snap.textContent=translate("snapshot");
+  snap.textContent=menuSnap.textContent=translate("snapshot");
   $("muteBtn").textContent=translate(muted?"unmute":"mute");
   labelSound(cameraSound.getAttribute?.("aria-pressed")==="true"?"playing":"idle");
   $("gateTemplate").textContent = translate("download");
@@ -135,6 +135,10 @@ function applyLanguage() {
   $("modalNote").textContent = translate("helpPhoto");
   $("gateModels").textContent = translate("models");
   $("photoBtn").textContent = translate(readingPhoto?"photoReading":"photo");
+  $("chooseDoc").textContent=translate("chooseDoc");
+  $("retryFile").textContent=translate("retryFile");
+  $("chooseCam").textContent=translate("chooseCam");
+  if(!$("photoFallback").hidden && failure)$("photoIssue").textContent=translate(failure);
   $("keepDrawing").textContent = translate("keep");
   $("newDrawing").textContent = translate("newDrawing");
   $("creditToggle").textContent = translate("credits");
@@ -143,6 +147,7 @@ function applyLanguage() {
   toggle.setAttribute("aria-label", translate("animationLabel"));
   if (!running) startButton.textContent = translate(starting ? "cancel" : "start");
   gateMessage.textContent = failure || starting || readingPhoto ? translate(failure || (readingPhoto ? "photoReading":"starting")) : "";
+  if(!$("photoFallback").hidden)gateMessage.textContent="";
   gallery.labels();
   const steps = $("modalSteps");
   steps.innerHTML = "";
@@ -475,7 +480,14 @@ async function syncCharacter(now) {
 function frameArrived() {
   if (!running || document.hidden) return;
   frameSerial++;
-  videoRequest=video.requestVideoFrameCallback(frameArrived);
+  try {
+    const id=video.requestVideoFrameCallback(()=>{
+      if (videoRequest===id) frameArrived();
+    });
+    videoRequest=id;
+  } catch {
+    videoRequest=null;
+  }
 }
 function schedule() {
   cancelAnimationFrame(animationFrame);
@@ -483,7 +495,7 @@ function schedule() {
   videoRequest=null;
   if (!running || document.hidden) return;
   lastFrameAt=performance.now();
-  lastProcessed=-1;
+  lastProcessed=lastMediaTime=-1;
   if (video.requestVideoFrameCallback) frameArrived();
   animationFrame=requestAnimationFrame(loop);
 }
@@ -491,9 +503,13 @@ function schedule() {
 function loop(now) {
   if (!running || document.hidden) return;
   try {
-    const key=video.requestVideoFrameCallback ? frameSerial : video.currentTime;
-    if (video.readyState>=2 && key!==lastProcessed) {
-      lastProcessed=key;
+    // Algunos móviles dejan de notificar fotogramas tras una pausa aunque
+    // el vídeo siga avanzando. Usar su reloj de respaldo antes de cerrar.
+    const advanced=video.currentTime!==lastMediaTime;
+    const fallback=advanced && (videoRequest==null || now-lastFrameAt>230);
+    if (video.readyState>=2 && (frameSerial!==lastProcessed || fallback)) {
+      lastProcessed=frameSerial;
+      lastMediaTime=video.currentTime;
       lastFrameAt=now;
       if (animationEnabled) {
         tracker.update(now);
@@ -522,6 +538,12 @@ function cameraEnded(){
   if(running && firstTextureCaptured && textureSampler.ready) return keepCapture();
   stopCamera("ended");
 }
+function rememberDrawing() {
+  if(!firstTextureCaptured || !activeCharacter || !textureSampler.ready)return;
+  // Liberar el recorte de trabajo. El visor sólo necesita la pintura y sus piezas.
+  textureSampler.frameCanvas.width=textureSampler.frameCanvas.height=1;
+  gallery.remember(activeCharacter,textureSampler);
+}
 function stopCamera(reason="") {
   ++session;
   running=starting=false;
@@ -529,10 +551,7 @@ function stopCamera(reason="") {
   schedule();
   releaseTracks(stream);
   stream=null;
-  if(firstTextureCaptured && activeCharacter && textureSampler.ready) {
-    textureSampler.frameCanvas.width=textureSampler.frameCanvas.height=1;
-    gallery.remember(activeCharacter,textureSampler);
-  }
+  rememberDrawing();
   textureSampler = new TextureSampler();
   arCanvas.width = arCanvas.height = 1;
   video.pause();
@@ -555,6 +574,7 @@ function stopCamera(reason="") {
 async function startCamera() {
   if (starting) return stopCamera();
   if (running || readingPhoto || BUILD!==APP_VERSION) return;
+  hidePhotoHelp();
   const epoch=++session;
   starting=true;
   failure="";
@@ -630,6 +650,12 @@ stage.addEventListener("pointerdown", (event) => {
 
 /** El menú: se abre, y se cierra al tocar afuera o al elegir algo. */
 const menu = $("menu");
+// El disparador de la barra cede su sitio al sonido y al visor al reconocer
+// la hoja. El menú permite tomar una foto editable también después del acierto.
+const menuSnap=document.createElement("button");
+menuSnap.id="menuSnap";
+menuSnap.type="button";
+menu.prepend(menuSnap);
 const menuBtn = $("menuBtn");
 const cerrarMenu = () => { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); };
 menuBtn.addEventListener("click", (e) => {
@@ -655,6 +681,7 @@ toggle.addEventListener("click",()=>{setAnimation(!animationEnabled,true);tracke
 $("stopBtn").onclick=()=>stopCamera();
 $("newDrawing").onclick=()=>{
   if (!running) return;
+  rememberDrawing();
   clearCharacter();
   tracker.reset();
   textureSampler=new TextureSampler();
@@ -664,8 +691,6 @@ $("newDrawing").onclick=()=>{
 function keepCapture(){
   if (!running || !activeCharacter || !firstTextureCaptured || !textureSampler.ready) return;
   const character=activeCharacter, take=textureSampler;
-  // Retener sólo la silueta y sus partes para el visor, sin la toma de la cámara.
-  take.frameCanvas.width=take.frameCanvas.height=1;
   stopCamera();
   gallery.openCapture(character,take);
 }
@@ -686,44 +711,131 @@ cameraSound.onclick=async()=>{
   await animator.unlockAudio();
   if(key===session && animal===activeCharacter && !muted && !animator.voiceBox.play())labelSound("error");
 };
-const photoInput=$("photoInput");
-$("photoBtn").onclick=()=>photoInput.click();
-photoInput.addEventListener("change",()=>{
-  const file=photoInput.files?.[0];
-  photoInput.value="";
-  return readPhoto(file);
+// Mantener la selección de Android hasta disponer de una copia local completa.
+// El proveedor puede otorgar un solo acceso a un documento temporal.
+const readErrors = {
+  pixelBlock:"F06", fileAccess:"F01", photoInvalid:"F02", fileFormat:"F03", fileMemory:"F04",
+  timeoutPhoto:"F05", photoLighting:"L01", photoMarkers:"L02", photoMissingQR:"L03",
+  photoAnalysis:"L04", modelUnavailable:"M01", photoDisplay:"V01", photoEditor:"V02"
+};
+function hidePhotoHelp(){
+  gateMessage.hidden=false;
+  $("photoFallback").hidden=true;
+  retrySelection=null;
+  $("photoIssue").textContent=$("photoCode").textContent="";
+}
+function failedRead(key){
+  failure=key;
+  gateMessage.textContent=translate(key);
+  $("photoIssue").textContent=gateMessage.textContent;
+  $("photoCode").textContent="PaleoColor CL · v"+APP_VERSION+" · "+readErrors[key];
+  $("photoFallback").hidden=false;
+  // Mostrar la explicación una sola vez, al lado de las opciones de recuperación.
+  gateMessage.hidden=true;
+  $("photoFallback").scrollIntoView?.({block:"nearest"});
+}
+// La acción Archivos es un input nativo, utilizable incluso si el navegador
+// integrado no deja que un botón invoque su selector mediante JavaScript.
+let retrySelection=null;
+function openPicker() {
+  if(readingPhoto || starting || running)return;
+  const input=$("photoInput");
+  try {
+    if(typeof input.showPicker==="function") { input.showPicker(); return; }
+  } catch { /* En iframes puede no estar disponible. */ }
+  try {input.click();} catch {failedRead("fileAccess");}
+}
+$("photoBtn").onclick=openPicker;
+$("retryFile").onclick=()=>{
+  if(retrySelection)readPhoto(retrySelection);
+  else openPicker();
+};
+for(const fieldId of ["photoInput","documentInput","nativeInput"]){
+  const field=$(fieldId);
+  let active=false;
+  const selected=async()=>{
+    if(active || readingPhoto)return;
+    const file=field.files?.[0];
+    if(!file)return;
+    active=true;
+    try {await readPhoto(file);}
+    finally {
+      // El permiso del selector Android sigue vivo hasta que termina la lectura.
+      field.value="";
+      active=false;
+    }
+  };
+  // Algunas galerías emiten sólo input. No procesar dos veces si además llega change.
+  field.addEventListener("input",selected);
+  field.addEventListener("change",selected);
+}
+$("gate").addEventListener("dragover",event=>{event.preventDefault();});
+$("gate").addEventListener("drop",event=>{
+  event.preventDefault();
+  const file=event.dataTransfer?.files?.[0];
+  if(file && !gate.hidden && !$("gallery").open && !$("adjust").open && !$("history").open) readPhoto(file);
 });
-snap.onclick=()=>{
-  if(!running || video.readyState<2 || !video.videoWidth || !video.videoHeight)return;
-  const shot=document.createElement("canvas");
-  const scale=Math.min(1,1920/Math.max(video.videoWidth,video.videoHeight));
-  shot.videoWidth=shot.width=Math.round(video.videoWidth*scale);
-  shot.videoHeight=shot.height=Math.round(video.videoHeight*scale);
-  shot.getContext("2d",{willReadFrequently:true}).drawImage(video,0,0,shot.width,shot.height);
+document.addEventListener("paste",event=>{
+  if(running || starting || readingPhoto || gate.hidden || $("gallery").open || $("adjust").open || $("history").open)return;
+  const file=event.clipboardData?.files?.[0];
+  if(!file?.type?.startsWith("image/"))return;
+  event.preventDefault();
+  readPhoto(file);
+});
+snap.onclick=menuSnap.onclick=()=>{
+  if(!running)return;
+  if(video.readyState<2 || !video.videoWidth || !video.videoHeight)return showToast(translate("starting"));
+  let shot=null;
+  // Congelar sólo cuando la persona lo solicita. Si el teléfono no puede
+  // crear el lienzo grande, reintentar a menor tamaño sin perder la sesión.
+  for(const limit of [1920,1050]){
+    try {
+      shot=document.createElement("canvas");
+      const scale=Math.min(1,limit/Math.max(video.videoWidth,video.videoHeight));
+      shot.videoWidth=shot.width=Math.round(video.videoWidth*scale);
+      shot.videoHeight=shot.height=Math.round(video.videoHeight*scale);
+      const ctx=shot.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(video,0,0,shot.width,shot.height);
+      if(ctx.isContextLost?.())throw new Error("lost");
+      break;
+    } catch {
+      if(shot)shot.width=shot.height=1;
+      shot=null;
+    }
+  }
+  if(!shot)return showToast(translate("fileMemory"));
   stopCamera();
   readPhoto(shot,true);
 };
 async function readPhoto(file, snapshot=false){
   if (!file || readingPhoto || starting || running || BUILD!==APP_VERSION) return;
   readingPhoto=true;
+  retrySelection=null;
   failure="";
+  hidePhotoHelp();
   startButton.disabled=$("resumeArt").disabled=$("gateModels").disabled=$("photoBtn").disabled=true;
-  $("photoBtn").textContent=translate("photoReading");
+  $("photoBtn").textContent=translate("openingPhoto");
   $("photoBtn").setAttribute("aria-busy","true");
   gateMessage.textContent="";
+  let phase=snapshot?"photoAnalysis":"fileAccess";
+  const onOpen=()=>{
+    phase="photoAnalysis";
+    $("photoBtn").textContent=translate("photoReading");
+  };
   try {
-    const {character,sampler,photo}=await (snapshot ? scanFrame(file,{keepPhoto:true}) : scanPhoto(file,{keepPhoto:true}));
+    if(snapshot)onOpen();
+    const {character,sampler,photo}=await (snapshot ? scanFrame(file,{keepPhoto:true}) : scanPhoto(file,{keepPhoto:true,onOpen}));
+    phase="photoDisplay";
     gateMessage.textContent="";
     gallery.openCapture(character,sampler,photo);
   } catch (error) {
-    if(error.photo && error.message!=="modelUnavailable"){
-      gateMessage.textContent="";
-      await adjust(error.photo,error.message);
+    if(error?.photo && phase==="photoAnalysis" && error.message!=="modelUnavailable"){
+      try {await adjust(error.photo,error.message);}
+      catch {failedRead("photoEditor");}
       return;
     }
-    failure=["photoMissingQR","photoMarkers","photoLighting","photoInvalid","modelUnavailable"].includes(error.message) ?
-      error.message : "photoInvalid";
-    gateMessage.textContent=translate(failure);
+    if(!snapshot && !["fileAccess","photoInvalid","fileFormat"].includes(error?.message))retrySelection=file;
+    failedRead(Object.prototype.hasOwnProperty.call(readErrors,error?.message)?error.message:phase);
   } finally {
     readingPhoto=false;
     $("photoBtn").textContent=translate("photo");

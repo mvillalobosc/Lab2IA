@@ -72,11 +72,11 @@ Luego abre:
 http://localhost:8000
 ```
 
-No abras `index.html` directamente con `file://`, porque los módulos JavaScript y la cámara pueden ser bloqueados por el navegador. Para abrir la aplicación sin servidor, genera la edición portátil, que se explica en [Empaquetado](#empaquetado).
+`index.html` incluye en un solo archivo los estilos, los módulos, los sonidos y los 50 personajes, por lo que también abre con doble clic. Para usar la cámara conviene abrirlo desde `localhost` o por HTTPS.
 
 ### Publicación
 
-PaleoColor CL es un sitio estático y no necesita servidor de aplicaciones. Para publicarlo, copia esta carpeta completa en un servidor web con HTTPS (la cámara solo funciona en un contexto seguro) sin cambiar su estructura, porque las tres páginas cargan `assets/` y `js/` con rutas relativas.
+PaleoColor CL es un sitio estático y no necesita servidor de aplicaciones. Para publicarlo, copia `index.html`, `plantillas.html` y `textos.html` en una misma carpeta de un servidor web con HTTPS, porque la cámara solo funciona en un contexto seguro.
 
 Si prefieres GitHub Pages, crea un repositorio con el contenido de esta carpeta en su raíz, abre **Settings → Pages** y, en **Build and deployment**, elige **Deploy from a branch** con la rama `main`. Este repositorio no incluye un flujo de GitHub Actions para la publicación.
 
@@ -84,12 +84,12 @@ Si prefieres GitHub Pages, crea un repositorio con el contenido de esta carpeta 
 
 ```text
 PaleoColorCL/
-├── index.html                  # Visor de realidad aumentada
+├── index.html                  # Aplicación completa en un solo archivo
 ├── plantillas.html             # Galería e impresión de plantillas
 ├── textos.html                 # Editor de contenidos
 ├── styles.css                  # Estilos del visor
 ├── shell.css                   # Estilos de las plantillas y del editor
-├── js/                         # Seguimiento, captura, animación e interfaz
+├── js/                         # Código fuente de los módulos
 │   └── vendor/                 # Lector y generador de códigos QR
 ├── assets/
 │   ├── brand/                  # Identidad visual DIINF-USACH
@@ -126,14 +126,13 @@ Las pruebas necesitan Node 22.12 o superior y una sola dependencia de desarrollo
 
 ### Empaquetado
 
-Para generar la edición portátil, un único HTML que se abre sin servidor, y el zip con la aplicación, ejecuta:
+Para generar el zip con el proyecto, ejecuta:
 
 ```bash
-python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-El segundo script sella la versión antes de empaquetar (salvo que reciba `--no-stamp`) y escribe `PaleoColorCL_v<versión>.zip` en la carpeta que contiene a `PaleoColorCL/`. Dentro de este monorepo esa carpeta es la raíz del repositorio, donde el `.gitignore` ignora el zip y el HTML portátil. Si recibe una ruta como argumento, deja el zip ahí. La opción `--include-tests` agrega la carpeta `tests/`. Las tres herramientas de `tools/` usan solo la biblioteca estándar de Python 3.
+El script sella la versión antes de empaquetar (salvo que reciba `--no-stamp`) y escribe `PaleoColorCL_v<versión>.zip` en la carpeta que contiene a `PaleoColorCL/`. Dentro de este monorepo esa carpeta es la raíz del repositorio, donde el `.gitignore` ignora el zip y el HTML portátil. Si recibe una ruta como argumento, deja el zip ahí. La opción `--include-tests` agrega la carpeta `tests/`. Las tres herramientas de `tools/` usan solo la biblioteca estándar de Python 3.
 
 ### Compatibilidad y privacidad
 
@@ -141,7 +140,7 @@ Se recomienda una versión reciente de Chrome, Edge o Safari con acceso a cámar
 
 ### Cita y licencia
 
-La información para citar el software está disponible en `CITATION.cff`. El código se distribuye bajo licencia MIT, salvo las dos bibliotecas de `js/vendor/`, que conservan las suyas (MIT en `qrcode.js` y Apache 2.0 en `jsQR.js`). Los contenidos paleontológicos deben revisarse periódicamente, ya que las interpretaciones taxonómicas pueden cambiar con nueva evidencia científica. La cita de la memoria de origen que se imprime en cada plantilla y el correo de contacto para avisar errores están en `js/credits.js`.
+La información para citar el software está disponible en `CITATION.cff`. El código se distribuye bajo licencia MIT, salvo las bibliotecas de `js/vendor/`, que conservan las suyas (MIT en `qrcode.js`, Apache 2.0 en `jsQR.js` y LGPL 3.0 en libheif, dentro de `heif-worker.js`). Los contenidos paleontológicos deben revisarse periódicamente, ya que las interpretaciones taxonómicas pueden cambiar con nueva evidencia científica. La cita de la memoria de origen que se imprime en cada plantilla y el correo de contacto para avisar errores están en `js/credits.js`.
 
 ---
 
@@ -200,11 +199,11 @@ Then open:
 http://localhost:8000
 ```
 
-Do not open `index.html` directly through `file://`, because JavaScript modules and camera access may be blocked by the browser. To open the application without a server, generate the portable edition described in [Packaging](#packaging).
+`index.html` holds the styles, modules, sounds and the 50 characters in a single file, so it also opens with a double click. To use the camera, open it from `localhost` or over HTTPS.
 
 ### Deployment
 
-PaleoColor CL is a static site and needs no application server. To publish it, copy this whole folder to a web server with HTTPS (the camera only works in a secure context) without changing its structure, because the three pages load `assets/` and `js/` through relative paths.
+PaleoColor CL is a static site and needs no application server. To publish it, copy `index.html`, `plantillas.html` and `textos.html` to the same folder of a web server with HTTPS, because the camera only works in a secure context.
 
 To use GitHub Pages, create a repository with the contents of this folder at its root, open **Settings → Pages** and, under **Build and deployment**, choose **Deploy from a branch** with the `main` branch. This repository does not include a GitHub Actions workflow for deployment.
 
@@ -212,12 +211,12 @@ To use GitHub Pages, create a repository with the contents of this folder at its
 
 ```text
 PaleoColorCL/
-├── index.html                  # Augmented-reality viewer
+├── index.html                  # Complete application in a single file
 ├── plantillas.html             # Template gallery and printing
 ├── textos.html                 # Content editor
 ├── styles.css                  # Viewer styles
 ├── shell.css                   # Styles of the gallery and the editor
-├── js/                         # Tracking, capture, animation and interface
+├── js/                         # Source code of the modules
 │   └── vendor/                 # QR code reader and generator
 ├── assets/
 │   ├── brand/                  # DIINF-USACH visual identity
@@ -254,14 +253,13 @@ The tests need Node 22.12 or later and a single development dependency. The comm
 
 ### Packaging
 
-To generate the portable edition, a single HTML file that opens without a server, and the zip with the application, run:
+To generate the zip with the project, run:
 
 ```bash
-python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-The second script stamps the version before packaging (unless it receives `--no-stamp`) and writes `PaleoColorCL_v<version>.zip` to the folder that contains `PaleoColorCL/`. Inside this monorepo that folder is the repository root, where `.gitignore` ignores the zip and the portable HTML. If it receives a path as an argument, it writes the zip there. The `--include-tests` option adds the `tests/` folder. The three tools in `tools/` use only the Python 3 standard library.
+The script stamps the version before packaging (unless it receives `--no-stamp`) and writes `PaleoColorCL_v<version>.zip` to the folder that contains `PaleoColorCL/`. Inside this monorepo that folder is the repository root, where `.gitignore` ignores the zip and the portable HTML. If it receives a path as an argument, it writes the zip there. The `--include-tests` option adds the `tests/` folder. The three tools in `tools/` use only the Python 3 standard library.
 
 ### Compatibility and privacy
 
@@ -269,7 +267,7 @@ A recent version of Chrome, Edge or Safari with camera access is recommended. Pe
 
 ### Citation and licence
 
-Citation metadata are provided in `CITATION.cff`. The source code is distributed under the MIT Licence, except for the two libraries in `js/vendor/`, which keep their own (MIT for `qrcode.js` and Apache 2.0 for `jsQR.js`). Palaeontological facts should be reviewed periodically because taxonomic interpretations can change as new scientific evidence becomes available. The citation of the original thesis printed on every template and the contact address for reporting errors live in `js/credits.js`.
+Citation metadata are provided in `CITATION.cff`. The source code is distributed under the MIT Licence, except for the libraries in `js/vendor/`, which keep their own (MIT for `qrcode.js`, Apache 2.0 for `jsQR.js` and LGPL 3.0 for libheif, inside `heif-worker.js`). Palaeontological facts should be reviewed periodically because taxonomic interpretations can change as new scientific evidence becomes available. The citation of the original thesis printed on every template and the contact address for reporting errors live in `js/credits.js`.
 
 ---
 
@@ -328,11 +326,11 @@ Depois, abra:
 http://localhost:8000
 ```
 
-Não abra `index.html` diretamente com `file://`, pois os módulos JavaScript e o acesso à câmera podem ser bloqueados pelo navegador. Para abrir a aplicação sem servidor, gere a edição portátil descrita em [Empacotamento](#empacotamento).
+O `index.html` reúne em um único arquivo os estilos, os módulos, os sons e os 50 personagens, por isso também abre com um duplo clique. Para usar a câmera, convém abri-lo em `localhost` ou por HTTPS.
 
 ### Publicação
 
-O PaleoColor CL é um site estático e não precisa de servidor de aplicação. Para publicá-lo, copie esta pasta inteira para um servidor web com HTTPS (a câmera só funciona em um contexto seguro) sem alterar sua estrutura, pois as três páginas carregam `assets/` e `js/` com caminhos relativos.
+O PaleoColor CL é um site estático e não precisa de servidor de aplicação. Para publicá-lo, copie `index.html`, `plantillas.html` e `textos.html` para uma mesma pasta de um servidor web com HTTPS, pois a câmera só funciona em um contexto seguro.
 
 Para usar o GitHub Pages, crie um repositório com o conteúdo desta pasta na raiz, abra **Settings → Pages** e, em **Build and deployment**, escolha **Deploy from a branch** com a branch `main`. Este repositório não inclui um fluxo do GitHub Actions para a publicação.
 
@@ -340,12 +338,12 @@ Para usar o GitHub Pages, crie um repositório com o conteúdo desta pasta na ra
 
 ```text
 PaleoColorCL/
-├── index.html                  # Visualizador de realidade aumentada
+├── index.html                  # Aplicação completa em um único arquivo
 ├── plantillas.html             # Galeria e impressão de modelos
 ├── textos.html                 # Editor de conteúdo
 ├── styles.css                  # Estilos do visualizador
 ├── shell.css                   # Estilos da galeria e do editor
-├── js/                         # Rastreamento, captura, animação e interface
+├── js/                         # Código-fonte dos módulos
 │   └── vendor/                 # Leitor e gerador de códigos QR
 ├── assets/
 │   ├── brand/                  # Identidade visual DIINF-USACH
@@ -382,14 +380,13 @@ Os testes precisam do Node 22.12 ou superior e de uma única dependência de des
 
 ### Empacotamento
 
-Para gerar a edição portátil, um único HTML que abre sem servidor, e o zip com a aplicação, execute:
+Para gerar o zip com o projeto, execute:
 
 ```bash
-python tools/portatil.py ../PaleoColorCL_v101.html
 python tools/reempacar_proyecto.py
 ```
 
-O segundo script sela a versão antes de empacotar (a menos que receba `--no-stamp`) e grava `PaleoColorCL_v<versão>.zip` na pasta que contém `PaleoColorCL/`. Dentro deste monorepo essa pasta é a raiz do repositório, onde o `.gitignore` ignora o zip e o HTML portátil. Se receber um caminho como argumento, grava o zip ali. A opção `--include-tests` acrescenta a pasta `tests/`. As três ferramentas de `tools/` usam apenas a biblioteca padrão do Python 3.
+O script sela a versão antes de empacotar (a menos que receba `--no-stamp`) e grava `PaleoColorCL_v<versão>.zip` na pasta que contém `PaleoColorCL/`. Dentro deste monorepo essa pasta é a raiz do repositório, onde o `.gitignore` ignora o zip e o HTML portátil. Se receber um caminho como argumento, grava o zip ali. A opção `--include-tests` acrescenta a pasta `tests/`. As três ferramentas de `tools/` usam apenas a biblioteca padrão do Python 3.
 
 ### Compatibilidade e privacidade
 
@@ -397,7 +394,7 @@ Recomenda-se uma versão recente do Chrome, Edge ou Safari com acesso à câmera
 
 ### Citação e licença
 
-Os metadados de citação estão disponíveis em `CITATION.cff`. O código-fonte é distribuído sob a Licença MIT, exceto as duas bibliotecas de `js/vendor/`, que mantêm as suas (MIT em `qrcode.js` e Apache 2.0 em `jsQR.js`). As informações paleontológicas devem ser revisadas periodicamente, pois as interpretações taxonômicas podem mudar com novas evidências científicas. A citação do trabalho de origem impressa em cada modelo e o endereço de contato para avisar erros estão em `js/credits.js`.
+Os metadados de citação estão disponíveis em `CITATION.cff`. O código-fonte é distribuído sob a Licença MIT, exceto as bibliotecas de `js/vendor/`, que mantêm as suas (MIT em `qrcode.js`, Apache 2.0 em `jsQR.js` e LGPL 3.0 na libheif, dentro de `heif-worker.js`). As informações paleontológicas devem ser revisadas periodicamente, pois as interpretações taxonômicas podem mudar com novas evidências científicas. A citação do trabalho de origem impressa em cada modelo e o endereço de contato para avisar erros estão em `js/credits.js`.
 
 ---
 

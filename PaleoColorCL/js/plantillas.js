@@ -1,7 +1,7 @@
-import { APP_VERSION } from "./config.js?v=103";
-import { BRAND, citationText, contactText } from "./credits.js?v=103";
-import { listCharacters, loadTemplate } from "./characters.js?v=103";
-import { loadBrandLogo, renderSheet } from "./template.js?v=103";
+import { APP_VERSION } from "./config.js?v=105";
+import { BRAND, citationText, contactText } from "./credits.js?v=105";
+import { listCharacters, loadTemplate } from "./characters.js?v=105";
+import { loadBrandLogo, renderSheet } from "./template.js?v=105";
 
 const $ = (id) => document.getElementById(id);
 const grid = $("grid");

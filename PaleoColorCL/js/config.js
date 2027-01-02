@@ -1,4 +1,4 @@
-export const APP_VERSION = "103";
+export const APP_VERSION = "105";
 
 export const TEMPLATE = Object.freeze({
   width: 1200,

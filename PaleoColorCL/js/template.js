@@ -1,5 +1,5 @@
-import { FRAMES, TEMPLATE, QR_PREFIX, frameOf, framePagePoints, markerPagePoints, qrPagePoints } from "./config.js?v=103";
-import { BRAND, CONTACT, citationLines } from "./credits.js?v=103";
+import { FRAMES, TEMPLATE, QR_PREFIX, frameOf, framePagePoints, markerPagePoints, qrPagePoints } from "./config.js?v=105";
+import { BRAND, CONTACT, citationLines } from "./credits.js?v=105";
 
 /**
  * Genera la hoja imprimible. La geometría (QR, marcas, rectángulo del personaje) es la misma

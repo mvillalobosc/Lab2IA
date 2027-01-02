@@ -1,6 +1,6 @@
-import { BRAND } from "./credits.js?v=103";
-import { drawIcon, iconFor } from "./icons.js?v=103";
-import { HABITAT_COLOUR, HABITAT_LABEL } from "./ambient.js?v=103";
+import { BRAND } from "./credits.js?v=105";
+import { drawIcon, iconFor } from "./icons.js?v=105";
+import { HABITAT_COLOUR, HABITAT_LABEL } from "./ambient.js?v=105";
 
 /**
  * Datos en realidad aumentada.

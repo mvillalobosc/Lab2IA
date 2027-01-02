@@ -1,68 +1,12 @@
-import { CAPTURE, TEMPLATE, UNIT_SQUARE } from "./config.js?v=103";
-import { loadCharacter } from "./characters.js?v=103";
-import { SheetTracker } from "./tracker.js?v=103";
-import { homographyLS, isConvexQuad } from "./geometry.js?v=103";
-import { detectMarkerQuads } from "./marks.js?v=103";
-import { identifyDrawing, frameFromMarkers, refineDrawing } from "./recognition.js?v=103";
-import { TextureSampler } from "./texture.js?v=103";
+import { CAPTURE, TEMPLATE, UNIT_SQUARE } from "./config.js?v=105";
+import { loadCharacter } from "./characters.js?v=105";
+import { SheetTracker } from "./tracker.js?v=105";
+import { homographyLS, isConvexQuad } from "./geometry.js?v=105";
+import { detectMarkerQuads } from "./marks.js?v=105";
+import { identifyDrawing, frameFromMarkers, refineDrawing } from "./recognition.js?v=105";
+import { TextureSampler } from "./texture.js?v=105";
 
-// Algunas galerías entregan una foto con tipo genérico o extensión cambiada.
-// Comprobar la cabecera antes de pedir al navegador que decodifique el archivo.
-async function decode(file) {
-  if (!file?.size) throw new Error("photoInvalid");
-  const bytes = file.slice ? new Uint8Array(await file.slice(0,32).arrayBuffer()) : [];
-  const head = String.fromCharCode(...bytes);
-  const type = head.startsWith("\xff\xd8\xff") ? "image/jpeg"
-    : head.startsWith("\x89PNG\r\n\x1a\n") ? "image/png"
-    : head.startsWith("RIFF") && head.slice(8,12)==="WEBP" ? "image/webp"
-    : head.startsWith("GIF8") ? "image/gif"
-    : head.startsWith("BM") ? "image/bmp"
-    : head.startsWith("ftyp",4) && /^(avif|avis)/.test(head.slice(8)) ? "image/avif"
-    : head.startsWith("ftyp",4) && /^(heic|heix|hevc|mif1|msf1)/.test(head.slice(8)) ? "image/heic"
-    : "";
-  if (type && file.type!==type) file=file.slice(0,file.size,type);
-  if (!type && (!file.type?.startsWith("image/") || file.type.includes("svg"))) throw new Error("photoInvalid");
-  if (typeof createImageBitmap === "function") {
-    try {
-      return await createImageBitmap(file, { imageOrientation: "from-image" });
-    } catch {
-      // Algunos navegadores decodifican más formatos con una imagen HTML.
-    }
-  }
-  const url = URL.createObjectURL(file);
-  try {
-    return await new Promise((resolve, reject) => {
-      const image = new Image();
-      const timer=setTimeout(()=>reject(new Error("photoInvalid")),15000);
-      image.onload = () => {clearTimeout(timer);resolve(image);};
-      image.onerror = () => {clearTimeout(timer);reject(new Error("photoInvalid"));};
-      image.src = url;
-    });
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-async function drawPhoto(file, canvas) {
-  const image = await decode(file);
-  try {
-    const w = image.naturalWidth || image.width;
-    const h = image.naturalHeight || image.height;
-    if (!w || !h) throw new Error("photoInvalid");
-    // Mismo soporte para retratos y paisajes. El tracker consume una fuente
-    // de video, así que le indicamos las dimensiones efectivas tras reducir.
-    const scale = Math.min(1, 1920 / Math.max(w, h), Math.sqrt(3000000 / (w * h)));
-    canvas.videoWidth = canvas.width = Math.max(1, Math.round(w * scale));
-    canvas.videoHeight = canvas.height = Math.max(1, Math.round(h * scale));
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    ctx.imageSmoothingQuality = "high";
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  } finally {
-    image.close?.();
-  }
-}
+import { drawPhoto } from "./import-photo.js?v=105";
 
 // Medir el rango real de la fotografía, ignorando píxeles aislados. Un
 // fondo casi negro y una hoja tenue aún pueden tener trazos distinguibles.
@@ -166,13 +110,15 @@ const yieldFrame = () => new Promise(resolve => setTimeout(resolve,0));
 
 /** Lee primero el código. Si falta, compara la tinta con las 50 plantillas.
  *  Los casos dudosos entregan al editor la misma foto y el ajuste estimado. */
-export async function scanPhoto(file, {keepPhoto = false} = {}) {
+export async function scanPhoto(file, {keepPhoto = false, onOpen} = {}) {
   const canvas = document.createElement("canvas");
   try {
     await drawPhoto(file, canvas);
-  } catch {
-    throw new Error("photoInvalid");
+  } catch (error) {
+    canvas.width=canvas.height=1;
+    throw error;
   }
+  onOpen?.(canvas);
   return scanFrame(canvas,{keepPhoto});
 }
 
@@ -253,7 +199,7 @@ export async function scanFrame(canvas,{keepPhoto=false}={}) {
     throw new Error(knownId ? "photoMarkers" : "photoMissingQR");
   } catch (error) {
     const known = ["photoMissingQR","photoMarkers","photoLighting","photoInvalid","modelUnavailable"];
-    const reason = new Error(known.includes(error?.message) ? error.message : "photoInvalid");
+    const reason = new Error(known.includes(error?.message) ? error.message : "photoAnalysis");
     if (canvas.width >= 40 && canvas.height >= 40 && reason.message !== "photoLighting" && reason.message !== "modelUnavailable") {
       reason.photo = photo;
       keep = true;

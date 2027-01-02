@@ -1,7 +1,10 @@
-import { APP_VERSION } from "./config.js?v=103";
+import { openPanel, closePanel, replaceContent } from "./panels.js?v=105";
+import { APP_VERSION } from "./config.js?v=105";
 
 const versions=[
-  [APP_VERSION,"2027-01-01","history103","historyRead","historyShow"],
+  [APP_VERSION,"2027-01-01","history105","histOpen","histCard"],
+  ["104","2027-01-01","history104","historyLoad","historyRetry"],
+  ["103","2027-01-01","history103","historyRead","historyShow"],
   ["102","2027-01-01","historyNew","historyCapture","historyLive","historyMove"],
   ["101",null,"history101","previous101"],
   ["99",null,"history99","previous99"],
@@ -31,10 +34,10 @@ export function setupHistory(t) {
       }
       item.append(version,body);return item;
     });
-    $("versions").replaceChildren(...cards);
-    dialog.showModal(); dialog.scrollTop=0;
+    replaceContent($("versions"),...cards);
+    openPanel(dialog); dialog.scrollTop=0;
   };
-  $("historyClose").onclick=()=>dialog.close();
+  $("historyClose").onclick=()=>closePanel(dialog);
   return ()=>{
     $("historyTitle").textContent=$("historyLink").textContent=t("history");
     $("historyClose").textContent=t("back");

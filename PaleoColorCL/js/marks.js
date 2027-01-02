@@ -1,5 +1,5 @@
-import { TEMPLATE, markerPagePoints } from "./config.js?v=103";
-import { homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=103";
+import { TEMPLATE, markerPagePoints } from "./config.js?v=105";
+import { homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=105";
 
 // Escala derivada del área, que se conserva mejor que el promedio de las
 // longitudes de los ejes cuando el teléfono mira la página de costado.

@@ -6,7 +6,7 @@ import {
   framePagePoints,
   markerPagePoints,
   qrPagePoints,
-} from "./config.js?v=103";
+} from "./config.js?v=105";
 import {
   averageSideLength,
   easeInOut,
@@ -17,10 +17,10 @@ import {
   reprojectionError,
   smoothPointSet,
   transformPoint,
-} from "./geometry.js?v=103";
-import { idFromPayload } from "./characters.js?v=103";
+} from "./geometry.js?v=105";
+import { idFromPayload } from "./characters.js?v=105";
 
-import { detectMarkerQuads, projectedSide } from "./marks.js?v=103";
+import { detectMarkerQuads, projectedSide } from "./marks.js?v=105";
 
 function grayscale(r, g, b) {
   return (r * 77 + g * 150 + b * 29) >> 8;

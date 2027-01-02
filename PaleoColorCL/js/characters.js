@@ -1,5 +1,5 @@
-import { APP_VERSION, ASSETS, QR_PREFIX, frameOf, FRAMES } from "./config.js?v=103";
-import { MOTION_NAMES } from "./rig.js?v=103";
+import { APP_VERSION, ASSETS, QR_PREFIX, frameOf, FRAMES } from "./config.js?v=105";
+import { MOTION_NAMES } from "./rig.js?v=105";
 
 /**
  * Un personaje vive en un manifiesto JSON. Los campos de imagen aceptan tanto una ruta
@@ -13,13 +13,13 @@ const MAX_CACHED = 3;
 // La edición portátil incorpora los mismos manifiestos y prescinde del servidor.
 async function readJSON(path) {
   if (window.PALEO_ASSETS) {
-    if (!Object.hasOwn(window.PALEO_ASSETS, path)) throw new Error("Recurso ausente");
+    if (!Object.prototype.hasOwnProperty.call(window.PALEO_ASSETS, path)) throw new Error("Recurso ausente");
     return JSON.parse(window.PALEO_ASSETS[path]);
   }
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const controller = typeof AbortController==="function" ? new AbortController() : null;
+  const timeout = setTimeout(() => controller?.abort(), 12000);
   try {
-    const response = await fetch(path + "?v=" + APP_VERSION, { signal: controller.signal });
+    const response = await fetch(path + "?v=" + APP_VERSION, { signal: controller?.signal });
     if (!response.ok) throw new Error("No se pudo cargar " + path);
     return await response.json();
   } finally { clearTimeout(timeout); }
@@ -50,7 +50,7 @@ function loadImage(source, baseDir) {
 
 function validate(manifest, id) {
   if (manifest.id !== id) throw new Error(`El manifiesto dice id "${manifest.id}" pero se pidió "${id}"`);
-  if (!Object.hasOwn(FRAMES, manifest.frame ?? "vertical")) throw new Error("Marco desconocido");
+  if (!Object.prototype.hasOwnProperty.call(FRAMES, manifest.frame ?? "vertical")) throw new Error("Marco desconocido");
   if (typeof manifest.silhouette !== "string" || !manifest.silhouette) throw new Error("Al manifiesto le falta la silueta");
   if (typeof manifest.lineart !== "string" || !manifest.lineart) throw new Error("Al manifiesto le falta el dibujo");
   if (!Array.isArray(manifest.parts) || !manifest.parts.length) {

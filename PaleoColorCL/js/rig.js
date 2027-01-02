@@ -1,4 +1,4 @@
-import { PROFILES } from "./motion-profiles.js?v=103";
+import { PROFILES } from "./motion-profiles.js?v=105";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));

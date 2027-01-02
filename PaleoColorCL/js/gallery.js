@@ -1,17 +1,51 @@
-import { listCharacters, loadCharacter } from "./characters.js?v=103";
-import { APP_VERSION } from "./config.js?v=103";
-import { CharacterAnimator } from "./animation.js?v=103";
-import { TextureSampler } from "./texture.js?v=103";
+import { openPanel, closePanel, replaceContent } from "./panels.js?v=105";
+import { listCharacters, loadCharacter } from "./characters.js?v=105";
+import { APP_VERSION } from "./config.js?v=105";
+import { CharacterAnimator } from "./animation.js?v=105";
+import { TextureSampler } from "./texture.js?v=105";
 
 const $ = id => document.getElementById(id);
 export function setupGallery(getText, initialList, editPhoto) {
-  const dialog=$("gallery"), canvas=$("galleryArt"), ctx=canvas.getContext("2d");
+  const dialog=$("gallery");
+  let canvas=$("galleryArt"), ctx=canvas.getContext("2d");
+  function recoverContext(){
+    if(ctx && !ctx.isContextLost?.())return true;
+    const next=document.createElement("canvas");
+    const context=next.getContext("2d",{willReadFrequently:true});
+    if(!context)return false;
+    next.id=canvas.id;
+    next.setAttribute("role","img");
+    next.setAttribute("aria-label",current?.name||"");
+    next.onclick=listen;
+    canvas.replaceWith(next);
+    canvas=next;ctx=context;
+    return true;
+  }
   const select=$("chooseSpecies"), note=$("galleryNote"), player=new CharacterAnimator();
   let items=[], current=null, sampler=null, serial=0, tick=0, elapsed=0, last=0, index=0;
   const autoPlay=()=>!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   let playing=autoPlay(), captured=false, flat=false;
 
   let original=null, soundState="idle";
+  // El visor intenta recuperar un lienzo perdido después de volver de la galería.
+  const backup=$("flatBackup");
+  function fallback(){
+    cancelAnimationFrame(tick);tick=0;
+    if(!sampler?.ready)return;
+    try {
+      const png=sampler.sourceCanvas.toDataURL("image/png");
+      if(png && png!=="data:,"){
+        backup.src=png;
+        backup.alt=current?.name||"";
+        backup.hidden=false;
+        canvas.hidden=true;
+        $("pauseModel").hidden=$("compareArt").hidden=true;
+        note.textContent=getText("flatInfo");
+        return;
+      }
+    } catch {}
+    $("galleryState").textContent=getText("photoDisplay");
+  }
   let recent=null, expanded=false;
   const resume=$("resumeArt"), showBig=$("showBig");
   // Sólo se mantiene la pintura recortada en memoria hasta cerrar esta pestaña.
@@ -19,10 +53,15 @@ export function setupGallery(getText, initialList, editPhoto) {
   function remember(ch,take){
     if(!ch || !take?.ready)return;
     recent={ch,take};
-    const mini=$("resumeMini"), c=mini.getContext("2d"), art=take.sourceCanvas;
-    c.clearRect(0,0,mini.width,mini.height);
-    const scale=Math.min(mini.width/art.width,mini.height/art.height);
-    c.drawImage(art,(mini.width-art.width*scale)/2,(mini.height-art.height*scale)/2,art.width*scale,art.height*scale);
+    const mini=$("resumeMini");
+    // Una miniatura es opcional, especialmente en teléfonos con poca memoria.
+    try {
+      const c=mini.getContext("2d"), art=take.sourceCanvas;
+      c.clearRect(0,0,mini.width,mini.height);
+      const scale=Math.min(mini.width/art.width,mini.height/art.height);
+      c.drawImage(art,(mini.width-art.width*scale)/2,(mini.height-art.height*scale)/2,art.width*scale,art.height*scale);
+      mini.hidden=false;
+    } catch {if(mini)mini.hidden=true;}
     resume.hidden=false;
   }
   resume.onclick=()=>{if(recent && !resume.disabled)openCapture(recent.ch,recent.take);};
@@ -59,7 +98,7 @@ export function setupGallery(getText, initialList, editPhoto) {
   $("editPhoto").onclick=()=>{
     if(!original)return;
     player.voiceBox.stop();
-    editPhoto(original);
+    Promise.resolve(editPhoto(original)).catch(()=>{note.textContent=getText("photoEditor");});
   };
   function labels(){
     soundLabels();
@@ -86,6 +125,12 @@ export function setupGallery(getText, initialList, editPhoto) {
   }
 
   function draw(now){
+    try {
+      if(!recoverContext())return fallback();
+      drawFrame(now);
+    } catch {fallback();}
+  }
+  function drawFrame(now){
     tick=0;
     if (!(dialog.open || dialog.hasAttribute("open")) || !current || document.hidden) return;
     if (playing && last) elapsed+=Math.min(90,now-last);
@@ -121,7 +166,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     const item=facts[index%facts.length];
     $("factTitle").textContent=item?.label??"";
     const p=$("factText");
-    p.replaceChildren();
+    replaceContent(p);
     for (const [i,text] of (item?.text??"").split("**").entries()) {
       if (i%2) {
         const strong=document.createElement("strong"); strong.textContent=text; p.append(strong);
@@ -135,6 +180,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     $("galleryState").textContent="";
     const info = captured ? [ch.name] : [entry.group,entry.epoch,ch.facts?.sizeM ? ch.facts.sizeM+" m":null];
     $("modelInfo").textContent=info.filter(Boolean).join("  ·  ");
+    backup.hidden=true;backup.removeAttribute("src");
     canvas.hidden=false;
     canvas.setAttribute("aria-label",ch.name);
     $("modelFacts").hidden=false;
@@ -158,7 +204,7 @@ export function setupGallery(getText, initialList, editPhoto) {
         if(!items.length) items=await listCharacters();
         if(key!==serial) return;
         if(!items.length) throw new Error("index");
-        select.replaceChildren(...items.map(item=>new Option(String(item.number).padStart(2,"0")+" · "+item.name,item.id)));
+        replaceContent(select,...items.map(item=>new Option(String(item.number).padStart(2,"0")+" · "+item.name,item.id)));
       }
       const entry=items.find(c=>c.id===id) || items[0];
       select.value=entry.id;
@@ -180,10 +226,7 @@ export function setupGallery(getText, initialList, editPhoto) {
   function reveal(isCapture) {
     captured=isCapture; flat=false; playing=autoPlay();
     labels();
-    if (!(dialog.open || dialog.hasAttribute("open"))) {
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-    }
+    openPanel(dialog);
     dialog.scrollTop=0;
   }
   function openCapture(ch,take,photo=null) {
@@ -202,15 +245,16 @@ export function setupGallery(getText, initialList, editPhoto) {
   $("gateModels").onclick=()=>open();
   $("galleryBack").onclick=()=>{
     if(expanded){enlarge(false);return;}
-    if (typeof dialog.close === "function") dialog.close();
-    else {dialog.removeAttribute("open"); dialog.dispatchEvent(new Event("close"));}
+    closePanel(dialog);
   };
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
+    dialog.classList.remove("inlineViewer");
     serial++; cancelAnimationFrame(tick); player.stop(); current=null; sampler=null;
     captured=flat=false; original=null;enlarge(false);
     player.audioContext?.suspend().catch(()=>{});
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx?.clearRect(0,0,canvas.width,canvas.height);
+    backup.hidden=true;backup.removeAttribute("src");
   });
   $("prevModel").onclick=()=>cycle(-1);
   $("nextModel").onclick=()=>cycle(1);
@@ -233,6 +277,7 @@ export function setupGallery(getText, initialList, editPhoto) {
   $("openSheet").onclick=()=>{
     if(current) window.open("plantillas.html?v="+APP_VERSION+"&id="+current.id,"_blank","noopener");
   };
+  if(typeof ResizeObserver==="function")new ResizeObserver(refresh).observe($("galleryStage"));
   window.addEventListener("resize",refresh);
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden)player.voiceBox.stop();

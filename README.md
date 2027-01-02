@@ -84,13 +84,13 @@ Lab2IA reúne aplicaciones web, pipelines de análisis y el código de artículo
 
 ### Cómo abrir o correr cada proyecto
 
-Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic, sin servidor; PaleoColorCL necesita un servidor local porque usa módulos ES y la cámara, y PDF2JATS es una app Flask que se levanta con Python. PlataformaREM abre con doble clic, pero necesita internet porque pide los datos al servicio de consultas de OPSIS. Los pipelines en R se corren desde la carpeta del proyecto con el script que indica la tabla. Cada README detalla los requisitos, los paquetes y los datos que hacen falta.
+Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic, sin servidor; PaleoColorCL también, aunque para usar la cámara conviene servirla por HTTPS o desde `localhost`, y PDF2JATS es una app Flask que se levanta con Python. PlataformaREM abre con doble clic, pero necesita internet porque pide los datos al servicio de consultas de OPSIS. Los pipelines en R se corren desde la carpeta del proyecto con el script que indica la tabla. Cada README detalla los requisitos, los paquetes y los datos que hacen falta.
 
 | Proyecto | Punto de entrada |
 | --- | --- |
 | BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` abre la demostración; para guardar datos se publica en Apache con PHP 8.1 o superior |
-| PaleoColorCL | `python -m http.server 8000` dentro de la carpeta y luego `http://localhost:8000` |
+| PaleoColorCL | `index.html`; con cámara, por HTTPS o desde `localhost` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
 | MOPhyloKmer | `Rscript main.R` (un conjunto) o `Rscript run_experiments.R` (experimento completo) |
@@ -239,13 +239,13 @@ Lab2IA gathers web applications, analysis pipelines and the code of papers devel
 
 ### How to open or run each project
 
-The web apps open from their `index.html`. Almost all of them work with a double click, without a server; PaleoColorCL needs a local server because it uses ES modules and the camera, and PDF2JATS is a Flask app started with Python. PlataformaREM opens with a double click, but it needs an internet connection because it requests its data from the OPSIS query service. The R pipelines run from the project folder with the script given in the table. Each README lists the requirements, packages and data needed.
+The web apps open from their `index.html`. Almost all of them work with a double click, without a server; so does PaleoColorCL, although using the camera calls for HTTPS or `localhost`, and PDF2JATS is a Flask app started with Python. PlataformaREM opens with a double click, but it needs an internet connection because it requests its data from the OPSIS query service. The R pipelines run from the project folder with the script given in the table. Each README lists the requirements, packages and data needed.
 
 | Project | Entry point |
 | --- | --- |
 | BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` opens the demonstration; to store data it is published on Apache with PHP 8.1 or later |
-| PaleoColorCL | `python -m http.server 8000` inside the folder, then `http://localhost:8000` |
+| PaleoColorCL | `index.html`; with the camera, over HTTPS or from `localhost` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
 | MOPhyloKmer | `Rscript main.R` (one dataset) or `Rscript run_experiments.R` (full experiment) |

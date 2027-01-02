@@ -1,8 +1,8 @@
 // Comparación local de los trazos impresos. No envía la foto ni descarga las
 // 50 fichas para decidir con qué plantilla se pintó.
-import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=103";
-import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=103";
-import { CONTOURS } from "./contours.js?v=103";
+import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=105";
+import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=105";
+import { CONTOURS } from "./contours.js?v=105";
 
 let patterns;
 
@@ -45,7 +45,7 @@ function interpolate(gray, w, h, x, y) {
 // Contraste normalizado entre un trazo y el papel al lado. Las dos medidas
 // ven casi la misma sombra. Los trazos internos también distinguen dibujos de
 // contorno parecido. En la búsqueda inicial se tolera un desfase de ±4 px.
-function score({gray, width:w, height:h}, samples, m, coarse) {
+function score({gray, width:w, height:h, thumbnail}, samples, m, coarse) {
   if (!m) return -1;
   let sum = 0, n = 0;
   const limit = coarse ? 4*72 : samples.length;
@@ -55,8 +55,15 @@ function score({gray, width:w, height:h}, samples, m, coarse) {
     const x = (m[0]*u + m[1]*v + m[2])*inv;
     const y = (m[3]*u + m[4]*v + m[5])*inv;
     const f = m[6]*s + m[7]*t;
-    const dx = (m[0]*s + m[1]*t - x*f)*inv;
-    const dy = (m[3]*s + m[4]*t - y*f)*inv;
+    let dx = (m[0]*s + m[1]*t - x*f)*inv;
+    let dy = (m[3]*s + m[4]*t - y*f)*inv;
+    // En miniaturas el borde y su referencia pueden caer en el mismo
+    // píxel. Separarlos sin ampliar ni alterar la fotografía de origen.
+    const length2 = dx*dx + dy*dy;
+    if (thumbnail && length2 > 0 && length2 < 4) {
+      const factor = 2 / Math.sqrt(length2);
+      dx *= factor; dy *= factor;
+    }
     const paper = interpolate(gray, w, h, x+dx-0.5, y+dy-0.5);
     let ink = interpolate(gray, w, h, x-0.5, y-0.5);
     if (coarse) {
@@ -467,6 +474,7 @@ export function identifyDrawing(canvas, id, quads = []) {
   const list = templates(id);
   if (!list.length) return null;
   const image = readGray(canvas);
+  image.thumbnail=image.width<=320 && image.height<=320;
   const anchored = decide(image, matchMarkers(image,list,quads));
   if (anchored?.accepted) return anchored;
   const full = UNIT_SQUARE.map(([x,y]) => [x*image.width,y*image.height]);
@@ -477,6 +485,7 @@ export function identifyDrawing(canvas, id, quads = []) {
   // Un trazo tenue en sombra o desenfocado se vuelve a buscar por su
   // contraste local, sin modificar el archivo ni teñir el dibujo capturado.
   const detail=contrastImage(image);
+  detail.thumbnail=image.thumbnail;
   const candidates=[anchored,paper,free];
   if (quads.length) {
     const ink=decide(detail, matchMarkers(detail,list,quads));
@@ -489,6 +498,7 @@ export function identifyDrawing(canvas, id, quads = []) {
   for (const [view,contrast,margin,mirror] of [
     [detail,0.12,0,false], [detail,0.32,0,false], [detail,0.21,0,false], [image,0.45,0,false], [detail,0.45,0,false],
     [image,0.45,1/8,false], [image,0.12,0,true], [detail,0.12,0,true],
+    ...(image.thumbnail ? [[detail,0.32,0,true],[detail,0.45,0,true]] : []),
   ]) {
     const match=decide(view,regionMatches(view,list,contrast,margin,mirror));
     if (match?.accepted && (view===image || match.margin>0.12)) return match;

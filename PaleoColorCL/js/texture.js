@@ -1,5 +1,5 @@
-import { CAPTURE } from "./config.js?v=103";
-import { isConvexQuad } from "./geometry.js?v=103";
+import { CAPTURE } from "./config.js?v=105";
+import { isConvexQuad } from "./geometry.js?v=105";
 
 function createCanvas(width, height, readFrequently = false) {
   const canvas = document.createElement("canvas");
