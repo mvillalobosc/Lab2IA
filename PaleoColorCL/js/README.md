@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta contiene toda la lógica de [PaleoColor CL](../README.md), escrita como módulos ES nativos sin dependencias externas ni empaquetador. Cada página carga un módulo de entrada y ese módulo importa el resto:
+Esta carpeta contiene el código fuente de [PaleoColor CL](../README.md), escrita como módulos ES nativos sin dependencias externas ni empaquetador. `index.html` ya trae estos módulos incorporados, así que un cambio aquí se ve en la aplicación solo al generar de nuevo ese archivo. Módulo de entrada de cada página:
 
 | Página | Scripts que carga |
 |---|---|
@@ -12,7 +12,7 @@ Esta carpeta contiene toda la lógica de [PaleoColor CL](../README.md), escrita 
 | `plantillas.html` | `vendor/qrcode.js` como script clásico y `plantillas.js` como módulo. |
 | `textos.html` | `textos.js` como módulo. |
 
-Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=101`). `tools/sellar_version.py` los reescribe cuando cambia `APP_VERSION` en `config.js`, para que el navegador no mezcle módulos de dos versiones guardados en su caché. Un módulo nuevo debe importarse con ese mismo sufijo.
+Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=105`). `tools/sellar_version.py` los reescribe cuando cambia `APP_VERSION` en `config.js`, para que el navegador no mezcle módulos de dos versiones guardados en su caché. Un módulo nuevo debe importarse con ese mismo sufijo.
 
 ### Módulos
 
@@ -31,7 +31,7 @@ Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=101`). `t
 | `projection.js` | Calcula la proyección de la capa animada con la perspectiva de la hoja. |
 | `photo.js` | Lee una foto local de la hoja: busca el QR y las marcas, revisa la iluminación y captura la pintura. |
 | `gallery.js` | Controla la ventana con los dibujos sin pintar y con la animación ya capturada: pausa, comparación con los trazos, datos y descarga del PNG. |
-| `voice.js` | Sintetiza con WebAudio el gruñido o rugido de cada personaje; si un manifiesto trajera clips de audio, también podría reproducirlos. |
+| `voice.js` | Reproduce la voz de cada personaje con los clips de `assets/sounds/`. |
 | `ambient.js` | Sintetiza el sonido de ambiente según el hábitat (tierra, agua o aire) y exporta las etiquetas y colores de cada hábitat. |
 | `facts.js` | Dibuja la tarjeta de datos en realidad aumentada junto a la hoja, siempre derecha para que se pueda leer. |
 | `icons.js` | Dibuja los íconos vectoriales con trazos, sin archivos de imagen ni fuentes de íconos. |
@@ -41,11 +41,21 @@ Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=101`). `t
 | `template.js` | Genera la hoja imprimible de un personaje: QR, marcas, dibujo y pie con logo, cita y contacto. Comparte la geometría de `config.js`, de modo que el visor reconoce cualquier hoja. |
 | `plantillas.js` | Controla la galería: búsqueda, filtros por hábitat y periodo, miniaturas, impresión y descarga de cada hoja como `plantilla_<id>.png`. |
 | `textos.js` | Controla el editor de fichas: carga un manifiesto, muestra la tarjeta con `drawFactCard` tal como la verá el visor y descarga el manifiesto completo como `<id>.json`. |
+| `adjust.js` | Controla el ajuste manual de una foto: muestra el dibujo guía y permite mover sus cuatro puntos. |
+| `behavior.js` | Define los gestos de cada especie y calcula la pose en cada instante del ciclo. |
+| `camera-photo.js` | Busca en la cámara una hoja sin QR legible antes de la primera captura. |
+| `contours.js` | Guarda los contornos de las 50 láminas que usa el reconocimiento. |
+| `history.js` | Muestra el historial de versiones dentro de la aplicación. |
+| `import-photo.js` | Abre la foto elegida, la reduce si es muy grande y recurre a `vendor/heif-worker.js` para las HEIC. |
+| `marks.js` | Busca las cuatro marcas negras sin depender del QR. |
+| `panels.js` | Abre y cierra las ventanas, también en navegadores sin diálogos modales. |
+| `recognition.js` | Identifica la lámina comparando los trazos impresos con los contornos del catálogo. |
+| `turn.js` | Calcula el giro con volumen de los animales dibujados de perfil. |
 | [`vendor/`](vendor/README.md) | Bibliotecas de terceros para leer y generar códigos QR. |
 
 ## English
 
-This folder holds all the logic of [PaleoColor CL](../README.md), written as native ES modules with no external dependencies and no bundler. Each page loads one entry module, and that module imports the rest:
+This folder holds the source code of [PaleoColor CL](../README.md), written as native ES modules with no external dependencies and no bundler. `index.html` already embeds these modules, so a change here reaches the application only when that file is generated again. Entry module of each page:
 
 | Page | Scripts it loads |
 |---|---|
@@ -53,7 +63,7 @@ This folder holds all the logic of [PaleoColor CL](../README.md), written as nat
 | `plantillas.html` | `vendor/qrcode.js` as a classic script and `plantillas.js` as a module. |
 | `textos.html` | `textos.js` as a module. |
 
-Every relative `import` carries the `?v=<version>` suffix (today `?v=101`). `tools/sellar_version.py` rewrites them when `APP_VERSION` changes in `config.js`, so that the browser does not mix cached modules from two versions. A new module must be imported with the same suffix.
+Every relative `import` carries the `?v=<version>` suffix (today `?v=105`). `tools/sellar_version.py` rewrites them when `APP_VERSION` changes in `config.js`, so that the browser does not mix cached modules from two versions. A new module must be imported with the same suffix.
 
 ### Modules
 
@@ -72,7 +82,7 @@ Every relative `import` carries the `?v=<version>` suffix (today `?v=101`). `too
 | `projection.js` | Computes the projection of the animated layer with the perspective of the sheet. |
 | `photo.js` | Reads a local photo of the sheet: it finds the QR code and the markers, checks the lighting and captures the paint. |
 | `gallery.js` | Runs the window with the unpainted drawings and with the captured animation: pause, comparison with the strokes, facts and PNG download. |
-| `voice.js` | Synthesises each character's growl or roar with WebAudio; if a manifest carried audio clips, it could also play them. |
+| `voice.js` | Plays each character's voice with the clips in `assets/sounds/`. |
 | `ambient.js` | Synthesises the ambient sound for each habitat (land, water or air) and exports the habitat labels and colours. |
 | `facts.js` | Draws the augmented-reality fact card next to the sheet, always upright so that it stays readable. |
 | `icons.js` | Draws vector icons from paths, with no image files or icon fonts. |
@@ -82,4 +92,14 @@ Every relative `import` carries the `?v=<version>` suffix (today `?v=101`). `too
 | `template.js` | Generates the printable sheet of a character: QR code, markers, drawing and a footer with logo, citation and contact. It shares the geometry in `config.js`, so the viewer recognises any sheet. |
 | `plantillas.js` | Runs the gallery: search, habitat and period filters, thumbnails, printing and download of each sheet as `plantilla_<id>.png`. |
 | `textos.js` | Runs the fact editor: it loads a manifest, previews the card with `drawFactCard` exactly as the viewer will show it and downloads the whole manifest as `<id>.json`. |
+| `adjust.js` | Runs the manual adjustment of a photo: it shows the guide drawing and lets the user move its four points. |
+| `behavior.js` | Defines the gestures of each species and computes the pose at each instant of the cycle. |
+| `camera-photo.js` | Looks in the camera feed for a sheet without a readable QR code before the first capture. |
+| `contours.js` | Stores the outlines of the 50 sheets used for recognition. |
+| `history.js` | Shows the version history inside the application. |
+| `import-photo.js` | Opens the chosen photo, scales it down when it is too large and uses `vendor/heif-worker.js` for HEIC files. |
+| `marks.js` | Finds the four black markers without relying on the QR code. |
+| `panels.js` | Opens and closes the windows, also in browsers without modal dialogs. |
+| `recognition.js` | Identifies the sheet by comparing the printed strokes with the catalogue outlines. |
+| `turn.js` | Computes the turn with volume of the animals drawn in profile. |
 | [`vendor/`](vendor/README.md) | Third-party libraries for reading and generating QR codes. |

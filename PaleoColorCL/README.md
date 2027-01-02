@@ -36,7 +36,7 @@ La versión incluida contiene **50 animales prehistóricos**, con especies terre
 - Reconocimiento del personaje mediante QR.
 - Registro geométrico de la hoja con cuatro marcadores negros.
 - Captura de los colores reales del dibujo, sin crear texturas artificiales.
-- Lectura de una foto de la hoja (JPG o PNG) como alternativa a la cámara en vivo.
+- Lectura de una foto de la hoja (JPG, PNG, WebP o HEIC), también sin QR, como alternativa a la cámara en vivo.
 - Animación 2D con movimientos propios de cada una de las 50 especies, voz y globo de diálogo.
 - Vista de la animación sin la hoja a la vista, comparación con los trazos originales y descarga del dibujo como PNG transparente.
 - Actualización de la textura mientras se continúa coloreando.
@@ -52,7 +52,7 @@ La versión incluida contiene **50 animales prehistóricos**, con especies terre
 1. Abre `plantillas.html` y elige un animal.
 2. Imprime la hoja al 100 %, sin recortarla ni alterar su proporción.
 3. Colorea el animal sin cubrir el QR ni los cuatro marcadores negros.
-4. Abre `index.html`, pulsa **Escanear mi dibujo** y enfoca la hoja completa. También puedes elegir **Usar una foto de mi hoja**.
+4. Abre `index.html`, pulsa **Escanear mi dibujo** y enfoca la hoja completa. También puedes elegir **Elegir foto** o **Archivos**.
 5. Mantén visibles el QR, las cuatro marcas y el dibujo hasta que aparezca la animación.
 6. Pulsa **Ver mi animación** para retirar la hoja y **Guardar dibujo** para descargarlo como imagen.
 
@@ -163,7 +163,7 @@ This version includes **50 prehistoric animals**, covering terrestrial, aquatic 
 - Character identification through QR codes.
 - Geometric sheet registration using four black markers.
 - Capture of the real colours from the drawing without invented textures.
-- Reading of a photo of the sheet (JPG or PNG) as an alternative to the live camera.
+- Reading of a photo of the sheet (JPG, PNG, WebP or HEIC), also without the QR code, as an alternative to the live camera.
 - 2D animation with movements specific to each of the 50 species, speech and dialogue bubbles.
 - Animation view that no longer needs the sheet, comparison with the original strokes and download of the drawing as a transparent PNG.
 - Texture updates while the child continues colouring.
@@ -179,7 +179,7 @@ This version includes **50 prehistoric animals**, covering terrestrial, aquatic 
 1. Open `plantillas.html` and choose an animal.
 2. Print the sheet at 100% scale without cropping or changing its proportions.
 3. Colour the animal without covering the QR code or the four black markers.
-4. Open `index.html`, press **Scan my drawing** and frame the complete sheet. You can also choose **Use a photo of my sheet**.
+4. Open `index.html`, press **Scan my drawing** and frame the complete sheet. You can also choose **Choose photo** or **Files**.
 5. Keep the QR code, all four markers and the drawing visible until the animation appears.
 6. Press **View my animation** to put the sheet away and **Save drawing** to download the drawing as an image.
 
@@ -290,7 +290,7 @@ Esta versão inclui **50 animais pré-históricos**, com formas terrestres, aqu�
 - Identificação da personagem por código QR.
 - Registro geométrico da folha com quatro marcadores pretos.
 - Captura das cores reais do desenho, sem criar texturas artificiais.
-- Leitura de uma foto da folha (JPG ou PNG) como alternativa à câmera ao vivo.
+- Leitura de uma foto da folha (JPG, PNG, WebP ou HEIC), também sem o QR, como alternativa à câmera ao vivo.
 - Animação 2D com movimentos próprios de cada uma das 50 espécies, voz e balão de diálogo.
 - Visualização da animação sem a folha, comparação com os traços originais e download do desenho como PNG transparente.
 - Atualização da textura enquanto a criança continua pintando.
@@ -306,7 +306,7 @@ Esta versão inclui **50 animais pré-históricos**, com formas terrestres, aqu�
 1. Abra `plantillas.html` e escolha um animal.
 2. Imprima a folha em escala de 100%, sem recortar nem alterar suas proporções.
 3. Pinte o animal sem cobrir o QR ou os quatro marcadores pretos.
-4. Abra `index.html`, toque em **Escanear meu desenho** e enquadre a folha completa. Você também pode escolher **Usar uma foto da minha folha**.
+4. Abra `index.html`, toque em **Escanear meu desenho** e enquadre a folha completa. Você também pode escolher **Escolher foto** ou **Arquivos**.
 5. Mantenha visíveis o QR, as quatro marcas e o desenho até que a animação apareça.
 6. Toque em **Ver minha animação** para retirar a folha e em **Salvar desenho** para baixá-lo como imagem.
 
