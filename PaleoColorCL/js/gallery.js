@@ -1,7 +1,7 @@
-import { listCharacters, loadCharacter } from "./characters.js?v=102";
-import { APP_VERSION } from "./config.js?v=102";
-import { CharacterAnimator } from "./animation.js?v=102";
-import { TextureSampler } from "./texture.js?v=102";
+import { listCharacters, loadCharacter } from "./characters.js?v=103";
+import { APP_VERSION } from "./config.js?v=103";
+import { CharacterAnimator } from "./animation.js?v=103";
+import { TextureSampler } from "./texture.js?v=103";
 
 const $ = id => document.getElementById(id);
 export function setupGallery(getText, initialList, editPhoto) {
@@ -12,6 +12,30 @@ export function setupGallery(getText, initialList, editPhoto) {
   let playing=autoPlay(), captured=false, flat=false;
 
   let original=null, soundState="idle";
+  let recent=null, expanded=false;
+  const resume=$("resumeArt"), showBig=$("showBig");
+  // Sólo se mantiene la pintura recortada en memoria hasta cerrar esta pestaña.
+  // Se libera la foto completa y no se persiste nada en el navegador.
+  function remember(ch,take){
+    if(!ch || !take?.ready)return;
+    recent={ch,take};
+    const mini=$("resumeMini"), c=mini.getContext("2d"), art=take.sourceCanvas;
+    c.clearRect(0,0,mini.width,mini.height);
+    const scale=Math.min(mini.width/art.width,mini.height/art.height);
+    c.drawImage(art,(mini.width-art.width*scale)/2,(mini.height-art.height*scale)/2,art.width*scale,art.height*scale);
+    resume.hidden=false;
+  }
+  resume.onclick=()=>{if(recent && !resume.disabled)openCapture(recent.ch,recent.take);};
+  function enlarge(on){
+    expanded=on;
+    dialog.classList.toggle("expanded",on);
+    dialog.scrollTop=0;
+    showBig.setAttribute("aria-pressed",String(on));
+    showBig.textContent=getText(on?"shrink":"expand");
+    refresh();
+  }
+  showBig.onclick=()=>enlarge(!expanded);
+  dialog.addEventListener("cancel",e=>{if(expanded){e.preventDefault();enlarge(false);}});
   const hear=$("hearModel");
   function soundLabels(){
     const busy=soundState==="playing"||soundState==="loading";
@@ -39,6 +63,9 @@ export function setupGallery(getText, initialList, editPhoto) {
   };
   function labels(){
     soundLabels();
+    $("resumeLabel").textContent=getText("resume");
+    showBig.disabled=!current;
+    showBig.textContent=getText(expanded?"shrink":"expand");
     $("editPhoto").hidden=!captured||!original;
     $("editPhoto").textContent=getText("adjust");
     $("galleryTitle").textContent=getText(captured?"myDrawing":"outlines");
@@ -77,7 +104,7 @@ export function setupGallery(getText, initialList, editPhoto) {
       return;
     }
     const flying=player.animation.flies || player.animation.swims;
-    const scale=Math.min(width*(captured ? .86 : .76)/w,height*(flying ? .74 : .8)/h);
+    const scale=Math.min(width*(expanded ? .9 : captured ? .86 : .76)/w,height*(flying ? .74 : .8)/h);
     const floor=height*.86;
     const y=flying?height*.51:Math.min(height*.58,floor-(player.groundY-h/2)*scale);
     player.render(ctx, sampler.getParts(), {width:w*scale,height:h*scale,angle:0,
@@ -160,6 +187,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     dialog.scrollTop=0;
   }
   function openCapture(ch,take,photo=null) {
+    remember(ch,take);
     original=photo;
     serial++;
     sampler=take;
@@ -173,13 +201,14 @@ export function setupGallery(getText, initialList, editPhoto) {
   }
   $("gateModels").onclick=()=>open();
   $("galleryBack").onclick=()=>{
+    if(expanded){enlarge(false);return;}
     if (typeof dialog.close === "function") dialog.close();
     else {dialog.removeAttribute("open"); dialog.dispatchEvent(new Event("close"));}
   };
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
     serial++; cancelAnimationFrame(tick); player.stop(); current=null; sampler=null;
-    captured=flat=false; original=null;
+    captured=flat=false; original=null;enlarge(false);
     player.audioContext?.suspend().catch(()=>{});
     ctx.clearRect(0,0,canvas.width,canvas.height);
   });
@@ -209,5 +238,5 @@ export function setupGallery(getText, initialList, editPhoto) {
     if(document.hidden)player.voiceBox.stop();
     refresh();
   });
-  return {open,openCapture,labels};
+  return {open,openCapture,labels,remember};
 }

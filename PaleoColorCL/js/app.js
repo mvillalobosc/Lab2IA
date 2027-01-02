@@ -1,23 +1,25 @@
-import { FirstDrawing } from "./camera-photo.js?v=102";
-import { setupAdjust } from "./adjust.js?v=102";
-import { setupHistory } from "./history.js?v=102";
-import { scanPhoto } from "./photo.js?v=102";
-import { APP_VERSION, CAPTURE } from "./config.js?v=102";
-import { planeFor, projectPlane } from "./projection.js?v=102";
-import { setupGallery } from "./gallery.js?v=102";
-import { createTranslator } from "./i18n.js?v=102";
-import { listCharacters, loadCharacter } from "./characters.js?v=102";
-import { renderCover } from "./cover.js?v=102";
-import { BRAND, citationText, contactText } from "./credits.js?v=102";
-import { drawFactCard } from "./facts.js?v=102";
-import { drawPaperPatch } from "./tear.js?v=102";
-import { SheetTracker } from "./tracker.js?v=102";
-import { TextureSampler } from "./texture.js?v=102";
-import { CharacterAnimator } from "./animation.js?v=102";
+import { refineDrawing } from "./recognition.js?v=103";
+import { homographyLS } from "./geometry.js?v=103";
+import { FirstDrawing } from "./camera-photo.js?v=103";
+import { setupAdjust } from "./adjust.js?v=103";
+import { setupHistory } from "./history.js?v=103";
+import { scanPhoto, scanFrame } from "./photo.js?v=103";
+import { APP_VERSION, CAPTURE, UNIT_SQUARE } from "./config.js?v=103";
+import { planeFor, projectPlane } from "./projection.js?v=103";
+import { setupGallery } from "./gallery.js?v=103";
+import { createTranslator } from "./i18n.js?v=103";
+import { listCharacters, loadCharacter } from "./characters.js?v=103";
+import { renderCover } from "./cover.js?v=103";
+import { BRAND, citationText, contactText } from "./credits.js?v=103";
+import { drawFactCard } from "./facts.js?v=103";
+import { drawPaperPatch } from "./tear.js?v=103";
+import { SheetTracker } from "./tracker.js?v=103";
+import { TextureSampler } from "./texture.js?v=103";
+import { CharacterAnimator } from "./animation.js?v=103";
 
 // Sellado por tools/sellar_version.py. Debe coincidir con APP_VERSION de config.js:
 // si no coinciden, el navegador mezcló módulos de dos versiones desde su caché.
-const BUILD = "102";
+const BUILD = "103";
 
 const $ = (id) => document.getElementById(id);
 const stage = $("stage");
@@ -49,7 +51,7 @@ const firstDrawing=new FirstDrawing();
 let searchToken=0;
 function resetSearch(){
   searchToken++;firstDrawing.reset();
-  firstDrawing.next=performance.now()+730;
+  firstDrawing.next=performance.now()+240;
 }
 
 let textureSampler = new TextureSampler();
@@ -236,13 +238,14 @@ function updateStatus(now) {
   if(firstTextureCaptured && activeCharacter){
     return setStatus("ready",floating?translate("held"):activeCharacter.name);
   }
-  if (!tracker.isQrVisible(now)) return setStatus("searching",translate("search"));
+  if (!tracker.isQrVisible(now)) return setStatus("searching",translate(firstDrawing.pending?"photoReading":"search"));
   if (!activeCharacter && !pendingSheet) return setStatus("searching",translate(retryAt > now ? "unknownCharacter" : "loadingCharacter"));
   if(lastReason==="low-light")return setStatus("searching",translate("lowLight"));
   if(lastReason==="sheet-mismatch")return setStatus("searching",translate("sheetMismatch"));
   if ((!lastGeometry || lastGeometry.mode === "held") && !tracker.getDiagnostics().verified) {
     const {markerCount}=tracker.getDiagnostics();
-    return setStatus("searching",translate("markers")+" ("+markerCount+"/4)");
+    const label=pendingSheet?.character.name;
+    return setStatus("searching",(label?label+" · ":"")+translate("markers")+" ("+markerCount+"/4)");
   }
   setStatus("searching",translate(lastReason==="unstable-capture"?"steady":"reading"));
 }
@@ -253,9 +256,15 @@ function captureTexture(now) {
   const candidate=pendingSheet?.character.id===tracker.characterId ? pendingSheet : null;
   const character=candidate?.character || activeCharacter;
   if(!character || tracker.characterId!==character.id)return;
-  const geometry=tracker.getCaptureGeometry(now,character.frame);
+  let geometry=tracker.getCaptureGeometry(now,character.frame);
   if(!geometry)return;
   const sampler=candidate?.sampler || textureSampler;
+  // Afinar la captura contra la tinta real sin tocar la pose del rastreador.
+  const corners=refineDrawing(video,character.id,geometry.corners);
+  if(corners!==geometry.corners){
+    const transform=homographyLS(UNIT_SQUARE,corners);
+    if(transform) geometry={...geometry,corners,transform};
+  }
   const result=sampler.capture(video,geometry);
   lastReason=result.reason||"";
   if(!result.ok) {
@@ -356,7 +365,10 @@ function render(now) {
       const points=lastGeometry.corners.map(p=>videoToStage(...p));
       const cx=points.reduce((sum,p)=>sum+p[0],0)/4;
       const cy=points.reduce((sum,p)=>sum+p[1],0)/4;
-      const inView=cx>viewport.width*.08 && cx<viewport.width*.92 && cy>viewport.height*.1 && cy<viewport.height*.92;
+      const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
+      const reachX=(Math.max(...xs)-Math.min(...xs))*.34;
+      const reachY=(Math.max(...ys)-Math.min(...ys))*.35;
+      const inView=cx>reachX && cx<viewport.width-reachX && cy>reachY+viewport.height*.08 && cy<viewport.height-reachY;
       if(inView && lastGeometry.mode!=="held")lastLocked=now;
       if(inView && now-lastLocked<450)projection=projectPlane(plane,lastGeometry.transform,screen);
     }
@@ -498,7 +510,8 @@ function loop(now) {
     animationFrame=requestAnimationFrame(loop);
   } catch(error) {
     console.error(error);
-    stopCamera("genericError");
+    if(firstTextureCaptured && textureSampler.ready)keepCapture();
+    else stopCamera("genericError");
   }
 }
 
@@ -516,7 +529,10 @@ function stopCamera(reason="") {
   schedule();
   releaseTracks(stream);
   stream=null;
-  // Descartar la captura anterior y los lienzos temporales de lectura al salir.
+  if(firstTextureCaptured && activeCharacter && textureSampler.ready) {
+    textureSampler.frameCanvas.width=textureSampler.frameCanvas.height=1;
+    gallery.remember(activeCharacter,textureSampler);
+  }
   textureSampler = new TextureSampler();
   arCanvas.width = arCanvas.height = 1;
   video.pause();
@@ -531,7 +547,7 @@ function stopCamera(reason="") {
   failure=reason;
   gateMessage.textContent=reason ? translate(reason) : "";
   startButton.textContent=translate("start");
-  $("photoBtn").disabled=$("gateModels").disabled=false;
+  $("resumeArt").disabled=$("photoBtn").disabled=$("gateModels").disabled=false;
   toastElement.classList.remove("show");
   overlayContext.clearRect(0,0,viewport.width,viewport.height);
 }
@@ -544,7 +560,7 @@ async function startCamera() {
   failure="";
   gateMessage.textContent=translate("starting");
   startButton.textContent=translate("cancel");
-  $("photoBtn").disabled=$("gateModels").disabled=true;
+  $("resumeArt").disabled=$("photoBtn").disabled=$("gateModels").disabled=true;
   startupTimeout=setTimeout(()=>{if(epoch===session) stopCamera("timeout");},30000);
   try {
     if (!window.isSecureContext) throw new Error("insecure");
@@ -680,43 +696,39 @@ photoInput.addEventListener("change",()=>{
 snap.onclick=()=>{
   if(!running || video.readyState<2 || !video.videoWidth || !video.videoHeight)return;
   const shot=document.createElement("canvas");
-  shot.width=video.videoWidth;shot.height=video.videoHeight;
-  shot.getContext("2d").drawImage(video,0,0);
-  const key=session;
-  snap.disabled=true;
-  shot.toBlob(file=>{
-    snap.disabled=false;
-    if(key!==session || !running || !file)return;
-    stopCamera();
-    readPhoto(file);
-  },"image/png");
+  const scale=Math.min(1,1920/Math.max(video.videoWidth,video.videoHeight));
+  shot.videoWidth=shot.width=Math.round(video.videoWidth*scale);
+  shot.videoHeight=shot.height=Math.round(video.videoHeight*scale);
+  shot.getContext("2d",{willReadFrequently:true}).drawImage(video,0,0,shot.width,shot.height);
+  stopCamera();
+  readPhoto(shot,true);
 };
-async function readPhoto(file){
+async function readPhoto(file, snapshot=false){
   if (!file || readingPhoto || starting || running || BUILD!==APP_VERSION) return;
   readingPhoto=true;
   failure="";
-  startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=true;
+  startButton.disabled=$("resumeArt").disabled=$("gateModels").disabled=$("photoBtn").disabled=true;
   $("photoBtn").textContent=translate("photoReading");
   $("photoBtn").setAttribute("aria-busy","true");
   gateMessage.textContent="";
   try {
-    const {character,sampler,photo}=await scanPhoto(file,{keepPhoto:true});
+    const {character,sampler,photo}=await (snapshot ? scanFrame(file,{keepPhoto:true}) : scanPhoto(file,{keepPhoto:true}));
     gateMessage.textContent="";
     gallery.openCapture(character,sampler,photo);
   } catch (error) {
-    if(error.photo){
+    if(error.photo && error.message!=="modelUnavailable"){
       gateMessage.textContent="";
       await adjust(error.photo,error.message);
       return;
     }
-    failure=["photoMissingQR","photoMarkers","photoLighting","photoInvalid"].includes(error.message) ?
+    failure=["photoMissingQR","photoMarkers","photoLighting","photoInvalid","modelUnavailable"].includes(error.message) ?
       error.message : "photoInvalid";
     gateMessage.textContent=translate(failure);
   } finally {
     readingPhoto=false;
     $("photoBtn").textContent=translate("photo");
     $("photoBtn").removeAttribute("aria-busy");
-    startButton.disabled=$("gateModels").disabled=$("photoBtn").disabled=false;
+    startButton.disabled=$("resumeArt").disabled=$("gateModels").disabled=$("photoBtn").disabled=false;
   }
 }
 $("anchorBtn").onclick=()=>{

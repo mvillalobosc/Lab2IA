@@ -1,8 +1,8 @@
 // Comparación local de los trazos impresos. No envía la foto ni descarga las
 // 50 fichas para decidir con qué plantilla se pintó.
-import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=102";
-import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=102";
-import { CONTOURS } from "./contours.js?v=102";
+import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=103";
+import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=103";
+import { CONTOURS } from "./contours.js?v=103";
 
 let patterns;
 
@@ -221,7 +221,7 @@ function candidateRegions({gray, width, height}, contrast, margin) {
 
 // Para una orientación dada, pasar de los extremos de la tinta a las
 // esquinas del marco (el animal puede tener bastante margen en la lámina).
-function fitRegion(xy, turn) {
+function fitRegion(xy, turn, mirror = false) {
   const c = Math.cos(turn*Math.PI/180), s = Math.sin(turn*Math.PI/180);
   let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
   for (let i = 0; i < xy.length; i += 2) {
@@ -233,22 +233,23 @@ function fitRegion(xy, turn) {
     const [x0,y0,x1,y1] = item.bounds, [w,h] = item.frame.texture;
     const sx = (r-l+1)/(x1-x0), sy = (b-t+1)/(y1-y0);
     if (sx/sy < 0.67 || sx/sy > 1.5) return null;
-    const u = l-x0*sx-0.5, v = t-y0*sy-0.5;
-    return [c*sx*w,-s*sy*h, c*u-s*v, s*sx*w,c*sy*h, s*u+c*v, 0,0,1];
+    const u = mirror ? r+x0*sx+0.5 : l-x0*sx-0.5, v = t-y0*sy-0.5;
+    const scaleX = mirror ? -sx : sx;
+    return [c*scaleX*w,-s*sy*h, c*u-s*v, s*scaleX*w,c*sy*h, s*u+c*v, 0,0,1];
   };
 }
 
-function regionMatches(image, list, contrast, margin = 0) {
+function regionMatches(image, list, contrast, margin = 0, mirror = false) {
   const matches = [];
   for (const {xy} of candidateRegions(image,contrast,margin)) {
     for (let turn = 0; turn < 360; turn += 3) {
-      const fit = fitRegion(xy,turn);
+      const fit = fitRegion(xy,turn,mirror);
       for (const item of list) {
         const m = fit(item);
         const strength = score(image, item.samples, m, true);
         if (strength > 0.11) {
           const corners = UNIT_SQUARE.map(([x,y]) => transformPoint(m,x,y));
-          matches.push({item, markers:null, corners, strength, turn, xy});
+          matches.push({item, markers:null, corners, strength, turn, xy, mirror});
         }
       }
     }
@@ -266,7 +267,7 @@ function refine(image, match) {
   if (match.xy) {
     for (let i=-6; i<=6; i++) {
       if (i === 0) continue;
-      const m=fitRegion(match.xy, match.turn+i*0.25)(item);
+      const m=fitRegion(match.xy, match.turn+i*0.25,match.mirror)(item);
       const q=score(image,item.samples,m,false);
       if (q>quality) { best=UNIT_SQUARE.map(([x,y]) => transformPoint(m,x,y)); quality=q; }
     }
@@ -283,7 +284,7 @@ function refine(image, match) {
       if (q > quality) { best = corners; quality = q; }
     }
   }
-  return {id:item.id, corners:best, markers, quality};
+  return {id:item.id, corners:best, markers, quality, origin:match};
 }
 
 // Registro punto a recta. Cada muestra mide sólo el desplazamiento hacia
@@ -347,11 +348,39 @@ function fineFit(image, item, corners) {
   return {corners:best,quality};
 }
 
-export function refineDrawing(canvas,id,corners) {
+// No desplazar una captura correcta por variaciones de luz, trazos o ruido.
+// Mantener la geometría inicial salvo que la coincidencia mejore claramente.
+function adjustPrint(image,item,corners) {
+  const initial=score(image,item.samples,homographyLS(UNIT_SQUARE,corners),false);
+  if (initial>0.71) return null;
+  const fit=fineFit(image,item,corners);
+  if (fit.quality<0.27 || fit.quality<initial+0.045) return null;
+  const span=Math.hypot(corners[2][0]-corners[0][0],corners[2][1]-corners[0][1]);
+  if (fit.corners.some(([x,y],i)=>Math.hypot(x-corners[i][0],y-corners[i][1])>span*0.06)) return null;
+  return fit;
+}
+
+export function refineDrawing(source,id,corners) {
   const item=templates(id)[0];
   if (!item || !isConvexQuad(corners)) return corners;
-  const fit=fineFit(readGray(canvas),item,corners);
-  return fit.quality>0.24 ? fit.corners : corners;
+  const sw=source.videoWidth || source.width, sh=source.videoHeight || source.height;
+  const xs=corners.map(p=>p[0]), ys=corners.map(p=>p[1]);
+  const pad=Math.ceil(Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*0.09);
+  const x=Math.max(0,Math.floor(Math.min(...xs))-pad), y=Math.max(0,Math.floor(Math.min(...ys))-pad);
+  const w=Math.min(sw,Math.ceil(Math.max(...xs))+pad)-x;
+  const h=Math.min(sh,Math.ceil(Math.max(...ys))+pad)-y;
+  if (!(w>24 && h>24)) return corners;
+  // En video leer sólo el animal. No conservar el fotograma tras la toma.
+  const canvas=document.createElement("canvas"), scale=Math.min(1,1080/Math.max(w,h));
+  canvas.width=Math.round(w*scale); canvas.height=Math.round(h*scale);
+  const sx=canvas.width/w, sy=canvas.height/h;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(source,x,y,w,h,0,0,canvas.width,canvas.height);
+  const image=readGray(canvas);
+  canvas.width=canvas.height=1;
+  const crop=corners.map(([u,v])=>[(u-x)*sx,(v-y)*sy]);
+  const fit=adjustPrint(image,item,crop);
+  return fit ? fit.corners.map(([u,v])=>[u/sx+x,v/sy+y]) : corners;
 }
 
 function decide(image, matches) {
@@ -364,15 +393,20 @@ function decide(image, matches) {
   const ordered = shortlist.map(m => refine(image,m)).sort((a,b) => b.quality-a.quality);
   const best = ordered[0];
   if (!best) return null;
-  if (!best.markers && best.quality>0.19) {
-    const origin = shortlist.find(m=>m.item.id===best.id);
+  if (best.markers && best.quality>0.11) {
+    const item = best.origin.item;
+    const fit = adjustPrint(image,item,best.corners);
+    if (fit) Object.assign(best,fit);
+  }
+  if (!best.markers && best.quality>0.175) {
+    const origin = best.origin;
     const {item,xy,turn}=origin;
     Object.assign(best,fineFit(image,item,best.corners));
     // Un escorzo fuerte puede desplazar los extremos del cuerpo y sesgar
     // el giro inicial. Probar orientaciones vecinas sólo en casos ambiguos.
     if (xy && best.quality < 0.45) {
       for (const offset of [0,3,-3,6,-6]) {
-        const matrix=fitRegion(xy,turn+offset)(item);
+        const matrix=fitRegion(xy,turn+offset,origin.mirror)(item);
         if (!matrix) continue;
         const seed=UNIT_SQUARE.map(([u,v])=>transformPoint(matrix,u,v));
         const alternative=fineFit(image,item,seed);
@@ -380,12 +414,53 @@ function decide(image, matches) {
         if (best.quality>=0.55) break;
       }
     }
-    if (best.quality>0.32 && best.quality<0.58) Object.assign(best,fineFit(image,item,best.corners));
+    // Con escorzo y bordes borrosos, corregir primero las cuatro esquinas
+    // de la hipótesis vecina. Sólo se intenta si ya hay un trazo plausible.
+    if (xy && best.quality>0.23 && best.quality<0.41) {
+      for (const offset of [-6,6,-3,3]) {
+        const matrix=fitRegion(xy,turn+offset,origin.mirror)(item);
+        if (!matrix) continue;
+        const seed=UNIT_SQUARE.map(([u,v])=>transformPoint(matrix,u,v));
+        const aligned=refine(image,{...origin,corners:seed,turn:turn+offset});
+        const alternative=fineFit(image,item,aligned.corners);
+        if (alternative.quality > best.quality) Object.assign(best,alternative);
+        if (best.quality>=0.48) break;
+      }
+    }
+    if (best.quality>0.30 && best.quality<0.58) Object.assign(best,fineFit(image,item,best.corners));
   }
   const other = ordered.find(m => m.id !== best.id);
   const margin = best.quality - (other?.quality || 0);
   const accepted = best.quality >= (best.markers ? 0.23 : 0.36) && margin >= 0.08;
-  return {...best, accepted, margin};
+  const {id,corners,markers,quality}=best;
+  return {id,corners,markers,quality,accepted,margin};
+}
+
+// La comparación se hace en una copia de luminancia. Una media local de
+// papel permite localizar trazos finos que cruzan una sombra o una foto
+// comprimida. Esta copia nunca se utiliza como pintura del animal.
+function contrastImage({gray,width:w,height:h}) {
+  const stride=w+1, integral=new Int32Array((h+1)*stride);
+  const normalized=new Uint8Array(w*h);
+  for (let y=0;y<h;y++) {
+    let row=0;
+    for (let x=0;x<w;x++) {
+      row+=gray[y*w+x];
+      integral[(y+1)*stride+x+1]=row+integral[y*stride+x+1];
+    }
+  }
+  const r=Math.max(5,Math.min(16,Math.round(Math.min(w,h)*0.016)));
+  for (let y=0;y<h;y++) {
+    const top=Math.max(0,y-r)*stride, bottom=Math.min(h,y+r+1)*stride;
+    const rows=(bottom-top)/stride;
+    for (let x=0;x<w;x++) {
+      const l=Math.max(0,x-r), right=Math.min(w,x+r+1);
+      const mean=(integral[bottom+right]-integral[top+right]-integral[bottom+l]+integral[top+l])/(rows*(right-l));
+      const tone=(mean-gray[y*w+x]-1.2)/Math.max(mean,42);
+      normalized[y*w+x]=Math.max(0,Math.min(240,215-920*tone));
+    }
+  }
+  return {gray:normalized,width:w,height:h};
 }
 
 export function identifyDrawing(canvas, id, quads = []) {
@@ -397,16 +472,29 @@ export function identifyDrawing(canvas, id, quads = []) {
   const full = UNIT_SQUARE.map(([x,y]) => [x*image.width,y*image.height]);
   const paper = decide(image, matchMarkers(image,list,[full,pageBorder(image)].filter(Boolean),true));
   if (paper?.accepted) return paper;
-  // El primer umbral retiene trazos claros o de baja resolución. El segundo
-  // despega del animal el texto claro impreso justo encima de algunas figuras.
   const free = decide(image, regionMatches(image,list,0.12));
   if (free?.accepted) return free;
-  const strong = decide(image, regionMatches(image,list,0.45));
-  if (strong?.accepted) return strong;
-  // Si hay un lápiz pegado al dibujo, excluir el perímetro al localizar la
-  // figura. El registro final y la captura sí usan la fotografía completa.
-  const center = decide(image, regionMatches(image,list,0.45,1/8));
-  if (center?.accepted) return center;
-  const best = [anchored,paper,free,strong,center].filter(Boolean).sort((a,b)=>b.quality-a.quality)[0];
-  return best?.quality > (best?.markers ? 0.15 : 0.26) && best.margin > 0.055 ? best : null;
+  // Un trazo tenue en sombra o desenfocado se vuelve a buscar por su
+  // contraste local, sin modificar el archivo ni teñir el dibujo capturado.
+  const detail=contrastImage(image);
+  const candidates=[anchored,paper,free];
+  if (quads.length) {
+    const ink=decide(detail, matchMarkers(detail,list,quads));
+    if (ink?.accepted && ink.margin>0.12) return ink;
+    candidates.push(ink);
+  }
+  // El segundo umbral separa del animal el texto impreso justo encima.
+  // Si hay un lápiz pegado al dibujo, excluir por un momento el perímetro.
+  // Algunas aplicaciones guardan la foto en espejo. Invertir sólo el marco.
+  for (const [view,contrast,margin,mirror] of [
+    [detail,0.12,0,false], [detail,0.32,0,false], [detail,0.21,0,false], [image,0.45,0,false], [detail,0.45,0,false],
+    [image,0.45,1/8,false], [image,0.12,0,true], [detail,0.12,0,true],
+  ]) {
+    const match=decide(view,regionMatches(view,list,contrast,margin,mirror));
+    if (match?.accepted && (view===image || match.margin>0.12)) return match;
+    candidates.push(match);
+  }
+  const best=candidates.filter(Boolean).sort((a,b)=>b.quality-a.quality)[0];
+  if (!best || best.quality <= (best.markers ? 0.15 : 0.26) || best.margin<=0.055) return null;
+  return {...best,accepted:false};
 }

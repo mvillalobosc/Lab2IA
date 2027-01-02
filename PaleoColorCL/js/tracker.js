@@ -6,7 +6,7 @@ import {
   framePagePoints,
   markerPagePoints,
   qrPagePoints,
-} from "./config.js?v=102";
+} from "./config.js?v=103";
 import {
   averageSideLength,
   easeInOut,
@@ -17,10 +17,10 @@ import {
   reprojectionError,
   smoothPointSet,
   transformPoint,
-} from "./geometry.js?v=102";
-import { idFromPayload } from "./characters.js?v=102";
+} from "./geometry.js?v=103";
+import { idFromPayload } from "./characters.js?v=103";
 
-import { detectMarkerQuads, projectedSide } from "./marks.js?v=102";
+import { detectMarkerQuads, projectedSide } from "./marks.js?v=103";
 
 function grayscale(r, g, b) {
   return (r * 77 + g * 150 + b * 29) >> 8;
@@ -98,7 +98,7 @@ function polygonArea(points) {
  * paralelogramo girado, y medirlo con un bounding box alineado a los ejes lo rechaza en
  * cuanto la hoja se inclina.
  */
-function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers) {
+function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers, edges) {
   const total = width * height;
   const { histogram, labels, stack } = buffers;
   histogram.fill(0);
@@ -164,8 +164,20 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers
 
     // Área proyectada: invariante a rotación, sólo la reduce el escorzo.
     if (count < minArea || count > maxArea) continue;
-    // Un marcador cortado por el borde del recorte no sirve para centrar.
-    if (minX === 0 || minY === 0 || maxX === width - 1 || maxY === height - 1) continue;
+    // Sólo se admite un lado recortado por el sensor, nunca por el
+    // recorte local de búsqueda. Los otros tres lados deben estar presentes.
+    const left = minX === 0, right = maxX === width - 1;
+    const top = minY === 0, bottom = maxY === height - 1;
+    const clipped = left || right || top || bottom;
+    if (clipped) {
+      if (left + right + top + bottom !== 1 || (left && !edges.left) || (right && !edges.right)
+          || (top && !edges.top) || (bottom && !edges.bottom)) continue;
+      const visible = left || right ? maxX - minX + 1 : maxY - minY + 1;
+      const across = top || bottom ? maxX - minX + 1 : maxY - minY + 1;
+      if (visible < expectedSide * 0.34 || visible > expectedSide * 1.45
+        || across < expectedSide * 0.76 || across > expectedSide * 1.48
+        || count < expectedArea * 0.33 || count / (visible * across) < 0.64) continue;
+    }
 
     // Elongación desde los momentos centrales: 1 para un cuadrado en cualquier giro.
     const meanX = sumX / count;
@@ -179,7 +191,7 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers
     const lambda2 = (trace - root) / 2;
     if (!(lambda2 > 1e-6)) continue;
     const elongation = Math.sqrt(lambda1 / lambda2);
-    if (elongation > REGISTRATION.maxElongation) continue;
+    if (elongation > (clipped ? 3.15 : REGISTRATION.maxElongation)) continue;
 
     // Solidez contra la envolvente convexa: separa un paralelogramo de una letra o un trazo.
     const hullPoints = [];
@@ -207,7 +219,7 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers
       + (1 - solidity) * 2
       + (elongation - 1) * 0.5;
     if (!best || score < best.score) {
-      best = { score, label: seed, minX, minY, maxX, maxY, side: equivalentSide, solidity, elongation };
+      best = { score, label: seed, minX, minY, maxX, maxY, side: equivalentSide, solidity, elongation, clipped };
     }
   }
   if (!best) return null;
@@ -235,7 +247,21 @@ function findSquare(gray, width, height, expectedSide, targetX, targetY, buffers
     }
   }
   if (weightSum < 1) return null;
-  return { point: [sumX / weightSum + 0.5, sumY / weightSum + 0.5], side: best.side, score: best.score };
+  const point = [sumX / weightSum + 0.5, sumY / weightSum + 0.5];
+  if (best.clipped) {
+    // Recuperar el centro desde el borde opuesto y el ancho proyectado.
+    // La coordenada transversal procede del centroide real de la tinta.
+    const [halfX, halfY] = edges.halfExtent();
+    if (best.minX === 0) point[0] = best.maxX + 1 - halfX;
+    if (best.maxX === width - 1) point[0] = best.minX + halfX;
+    if (best.minY === 0) point[1] = best.maxY + 1 - halfY;
+    if (best.maxY === height - 1) point[1] = best.minY + halfY;
+    const span = best.minX === 0 || best.maxX === width - 1 ?
+      (best.maxY - best.minY + 1) / (2 * halfY) : (best.maxX - best.minX + 1) / (2 * halfX);
+    if (!(span >= 0.79 && span <= 1.22)) return null;
+    best.side = expectedSide * span;
+  }
+  return { point, side: best.side, score: best.score, clipped: best.clipped };
 }
 
 export class SheetTracker {
@@ -283,6 +309,7 @@ export class SheetTracker {
     this.speed = 0;
     this.diagnostics = null;
     this.previousMarkers = null;
+    this.reference = null;
     this.lastMarkersSeen = Number.NEGATIVE_INFINITY;
     this.lastMarkerScan = Number.NEGATIVE_INFINITY;
     this.verifiedAt = Number.NEGATIVE_INFINITY;
@@ -328,14 +355,67 @@ export class SheetTracker {
     this.lastQrSeen = now;
     if (now - this.lastMarkerScan >= CAPTURE.markerScanIntervalMs) {
       this.#scanMarkers(now, true, qr.page);
-      if (this.verifiedAt !== now && !qr.page && now - this.lastGlobalScan >= CAPTURE.qrColdIntervalMs) {
+      if (this.verifiedAt !== now && !qr.page && !this.reference && now - this.lastGlobalScan >= CAPTURE.qrColdIntervalMs) {
         // La extrapolación de unos pocos píxeles del QR hasta las marcas
         // inferiores puede desviarse mucho. Volver a buscar desde el papel.
         this.lastGlobalScan = now;
         const candidate = this.#fromMarkers(qr.corners);
         if (candidate) this.#scanMarkers(now, true, candidate.page);
       }
+      if (this.verifiedAt !== now) this.#followQr(now);
     }
+  }
+
+  // Si al acercarse desaparece una esquina de la hoja, todavía es posible
+  // trasladar, girar y escalar la última pose a partir del QR actual. Toda
+  // estimación parte de una toma validada, sin acumular error de un cuadro
+  // al siguiente. Nunca se extrae pintura de esta aproximación.
+  #followQr(now) {
+    const ref = this.reference;
+    if (!ref || !this.qrFinders || now - ref.time > CAPTURE.qrHoldMs) return;
+    const from = ref.qr.slice(), to = this.qrFinders.slice();
+    const fit = () => {
+      let a = 0, b = 0, c = 0, d = 0;
+      for (let i = 0; i < from.length; i++) {
+        a += from[i][0]; b += from[i][1]; c += to[i][0]; d += to[i][1];
+      }
+      a /= from.length; b /= from.length; c /= from.length; d /= from.length;
+      let scale = 0, cos = 0, sin = 0;
+      for (let i = 0; i < from.length; i++) {
+        const x = from[i][0] - a, y = from[i][1] - b, u = to[i][0] - c, v = to[i][1] - d;
+        scale += x*x + y*y;
+        cos += x*u + y*v;
+        sin += x*v - y*u;
+      }
+      if (scale < 1) return null;
+      cos /= scale; sin /= scale;
+      if (!(Math.hypot(cos, sin) > 0.65 && Math.hypot(cos, sin) < 1.55)) return null;
+      return ([x, y]) => [c + cos*(x-a) - sin*(y-b), d + sin*(x-a) + cos*(y-b)];
+    };
+    let project = fit();
+    if (!project) return;
+    const side = averageSideLength(this.qrCornersRaw);
+    const error = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    for (let i = 0; i < 4; i++) {
+      const p = this.markersRaw?.[i];
+      if (p && error(project(ref.points[i]), p) < side * 0.16) {
+        from.push(ref.points[i]); to.push(p);
+      }
+    }
+    if (from.length > 3) project = fit();
+    if (!project || from.some((p,i) => error(project(p), to[i]) > Math.max(2.2, side*0.05))) return;
+    const moved = ref.points.map(project);
+    // Este seguimiento auxiliar está reservado a una hoja que se sale
+    // parcialmente de cuadro. No prolongar la pose con sólo un QR aislado.
+    const guard = side * 0.33;
+    if (!moved.some(([x,y]) => x < guard || x > this.video.videoWidth - guard ||
+      y < guard || y > this.video.videoHeight - guard)) return;
+    const matrix = homographyLS(markerPagePoints(), moved);
+    if (!matrix || !isConvexQuad(moved)) return;
+    this.displayTransform = matrix;
+    this.filteredMarkers = moved;
+    this.lastMarkersSeen = now;
+    this.diagnostics.trackedByQr = true;
   }
 
   isQrVisible(now) {
@@ -392,7 +472,7 @@ export class SheetTracker {
   /** Pose visual. Puede usar unos instantes la última lectura fiable. */
   getCharacterGeometry(now, frame) {
     if (!this.hasMarkers(now)) return null;
-    return this.#geometry(this.displayTransform, frame, this.lastDetection > this.lastMarkersSeen ? "held" : "markers");
+    return this.#geometry(this.displayTransform, frame, this.lastDetection > this.lastMarkersSeen || this.diagnostics?.trackedByQr ? "held" : "markers");
   }
 
   /** Sólo el fotograma actual, con QR y 3 o 4 marcas físicas verificadas. */
@@ -509,7 +589,7 @@ export class SheetTracker {
   // el código. Ni las marcas ni sus predicciones identifican una especie.
   #fromMarkers(knownQr = null) {
     const qrPoints = qrPagePoints();
-    for (const quad of detectMarkerQuads(this.video, this.search)) {
+    for (const quad of detectMarkerQuads(this.video, this.search, true)) {
       for (let start = 0; start < 4; start++) {
         const markers = quad.slice(start).concat(quad.slice(0, start));
         const page = homographyLS(markerPagePoints(), markers);
@@ -541,21 +621,23 @@ export class SheetTracker {
           return (gray[i] * (1 - dx) + gray[i + 1] * dx) * (1 - dy)
             + (gray[i + size] * (1 - dx) + gray[i + size + 1] * dx) * dy;
         };
-        const result = this.#decodeGrid(sample, side, code / 21, margin);
+        const step = code / 21;
+        const result = this.#decodeGrid(sample, side, step, margin);
         if (!result?.location || !idFromPayload(result.data)) continue;
+        const readPoint = result.adjust ? p => at(...result.adjust(p.x, p.y)) : p => at(p.x, p.y);
         const loc = result.location;
         const corners = [loc.topLeftCorner, loc.topRightCorner, loc.bottomRightCorner, loc.bottomLeftCorner]
-          .map(p => at(p.x, p.y));
+          .map(readPoint);
         if (pointSetMovement(projected, corners) > averageSideLength(projected) * 0.15) continue;
         const finders = [loc.topLeftFinderPattern, loc.topRightFinderPattern, loc.bottomLeftFinderPattern]
-          .map(p => at(p.x, p.y));
+          .map(readPoint);
         return { data: result.data, corners, finders, page };
       }
     }
     return null;
   }
 
-  #decodeGrid(sample, side, step, margin) {
+  #decodeGrid(sample, side, step, margin, aligned = false) {
     // Primero comprobar la presencia de tinta. Evita ejecutar jsQR sobre
     // los otros tres bordes de una lámina girada. Al alejarse de la cámara
     // las transiciones se difuminan, pero el centro de cada módulo aún
@@ -568,6 +650,19 @@ export class SheetTracker {
         const value = Math.round(sample(margin + (x + 0.5) * step, margin + (y + 0.5) * step));
         cells[i] = value;
         histogram[value]++;
+      }
+    }
+    if (aligned) {
+      // Reducir la mezcla entre módulos vecinos por desenfoque o
+      // compresión. El exterior inmediato del código es papel sin tinta.
+      const raw = cells.slice();
+      const paper = otsu(histogram, cells.length).lightMean;
+      histogram.fill(0);
+      for (let i = 0; i < cells.length; i++) {
+        const mean = ((i % 21 ? raw[i-1] : paper) + (i % 21 < 20 ? raw[i+1] : paper)
+          + (raw[i-21] ?? paper) + (raw[i+21] ?? paper)) / 4;
+        cells[i] = Math.min(255, Math.max(0, Math.round(raw[i] + (raw[i] - mean) * 0.72)));
+        histogram[cells[i]]++;
       }
     }
     const levels = otsu(histogram, cells.length);
@@ -593,7 +688,39 @@ export class SheetTracker {
         if (qr) return qr;
       } catch { /* reintentar con la fotografía sin umbralizar */ }
     }
-    return null;
+    if (aligned) return null;
+
+    // Una esquina no observada o una impresión imperfecta pueden apartar
+    // la rejilla prevista uno o dos módulos. Ajustarla con los tres patrones
+    // buscadores de 7×7. Se miden sólo desplazamientos, no se reconstruye
+    // ningún dato del código. La decodificación siempre la valida jsQR.
+    const offsets = [];
+    for (const [col, row] of [[0, 0], [14, 0], [0, 14]]) {
+      let best = 0, shift;
+      const evaluate = (dx, dy) => {
+        let black = 0, white = 0;
+        for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) {
+          const value = sample(margin + (col + x + 3.5) * step + dx, margin + (row + y + 3.5) * step + dy);
+          if (Math.max(Math.abs(x), Math.abs(y)) === 2) white += value; else black += value;
+        }
+        const merit = white / 16 - black / 33;
+        if (merit > best) { best = merit; shift = [dx, dy]; }
+      };
+      for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) evaluate(i * step / 3, j * step / 3);
+      if (best < Math.max(21, (levels.lightMean - levels.darkMean) * 0.42)) return null;
+      const [dx, dy] = shift;
+      for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) evaluate(dx + i * step / 12, dy + j * step / 12);
+      offsets.push(shift);
+    }
+    const [a, b, c] = offsets;
+    const adjust = (u, v) => {
+      const x = ((u - margin) / step - 3.5) / 14;
+      const y = ((v - margin) / step - 3.5) / 14;
+      return [u + a[0] + x*(b[0]-a[0]) + y*(c[0]-a[0]),
+        v + a[1] + x*(b[1]-a[1]) + y*(c[1]-a[1])];
+    };
+    const qr = this.#decodeGrid((u, v) => sample(...adjust(u, v)), side, step, margin, true);
+    return qr ? { ...qr, adjust } : null;
   }
 
   /**
@@ -606,8 +733,8 @@ export class SheetTracker {
     const videoHeight = this.video.videoHeight;
     const size = Math.round(radius * 2);
     if (!Number.isFinite(size) || size < 12 || size > videoWidth || size > videoHeight) return null;
-    // Se desplaza el recorte para que quepa en el frame; si la marca queda pegada al borde,
-    // findSquare la descarta porque el blob toca el límite.
+    // Se desplaza el recorte para que quepa en el sensor. Es importante
+    // distinguir ese límite de uno impuesto por el recorte de búsqueda.
     const x0 = Math.max(0, Math.min(Math.round(centerX - radius), videoWidth - size));
     const y0 = Math.max(0, Math.min(Math.round(centerY - radius), videoHeight - size));
     const raster = Math.min(size, REGISTRATION.roiRaster);
@@ -648,13 +775,31 @@ export class SheetTracker {
       const square = findSquare(
         roi.gray, roi.size, roi.size, expectedSide * roi.scale,
         (prediction[0] - roi.x0) * roi.scale, (prediction[1] - roi.y0) * roi.scale, this.buffers,
+        {
+          left: roi.x0 === 0, top: roi.y0 === 0,
+          right: roi.x0 + roi.size / roi.scale >= this.video.videoWidth - 0.01,
+          bottom: roi.y0 + roi.size / roi.scale >= this.video.videoHeight - 0.01,
+          halfExtent: () => {
+            const d = TEMPLATE.markerSize / 2;
+            const a = transformPoint(baseTransform, pageX - d, pageY);
+            const b = transformPoint(baseTransform, pageX + d, pageY);
+            const c = transformPoint(baseTransform, pageX, pageY - d);
+            const e = transformPoint(baseTransform, pageX, pageY + d);
+            return [0, 1].map(i => (Math.abs(b[i] - a[i]) + Math.abs(e[i] - c[i])) * roi.scale / 2);
+          },
+        },
       );
       if (!square) continue;
+      const point = [roi.x0 + square.point[0] / roi.scale, roi.y0 + square.point[1] / roi.scale];
+      // El recorte se desplaza al borde del video. Evitar que un patrón
+      // del QR ocupe por error la posición de una marca fuera de campo.
+      if (Math.hypot(point[0] - prediction[0], point[1] - prediction[1]) > expectedSide * factor) continue;
       found[index] = {
-        point: [roi.x0 + square.point[0] / roi.scale, roi.y0 + square.point[1] / roi.scale],
+        point,
         side: square.side / roi.scale,
         expectedSide,
         score: square.score,
+        clipped: square.clipped,
       };
     }
     return found;
@@ -716,6 +861,15 @@ export class SheetTracker {
       found = merged;
     }
 
+    // Corregir la escala de una marca cortada con el ajuste del resto.
+    if (hasQr && found.some(m => m?.clipped)) {
+      const solid = found.map(m => m?.clipped ? null : m);
+      const provisional = this.#fitForPrediction(solid);
+      if (provisional) {
+        const refined = this.#locateMarkers(provisional.matrix, found.map(m => m?.clipped ? R.searchRadiusMedium : 0));
+        found = found.map((m, i) => refined[i] || m);
+      }
+    }
     const points = found.map((entry) => entry?.point ?? null);
     this.markerCount = countOf(points);
     this.markersRaw = points.slice();
@@ -792,6 +946,7 @@ export class SheetTracker {
     this.lastMarkersSeen = now;
     if (!hasQr) return;
     this.verifiedAt = now;
+    if (this.qrFinders) this.reference = { time: now, qr: this.qrFinders, points };
     this.diagnostics.verified = true;
   }
 

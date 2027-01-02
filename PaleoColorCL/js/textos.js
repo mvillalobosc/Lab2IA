@@ -1,7 +1,7 @@
-import { APP_VERSION } from "./config.js?v=102";
-import { BRAND, citationText, contactText } from "./credits.js?v=102";
-import { listCharacters, readManifest } from "./characters.js?v=102";
-import { drawFactCard, factCardHeight } from "./facts.js?v=102";
+import { APP_VERSION } from "./config.js?v=103";
+import { BRAND, citationText, contactText } from "./credits.js?v=103";
+import { listCharacters, readManifest } from "./characters.js?v=103";
+import { drawFactCard, factCardHeight } from "./facts.js?v=103";
 
 const $ = (id) => document.getElementById(id);
 const state = { id: null, manifest: null, facts: null, index: 0, request: 0 };

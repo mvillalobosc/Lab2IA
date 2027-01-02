@@ -1,6 +1,6 @@
-import { detectMarkerQuads } from "./marks.js?v=102";
-import { identifyDrawing } from "./recognition.js?v=102";
-import { manualPhoto } from "./photo.js?v=102";
+import { detectMarkerQuads } from "./marks.js?v=103";
+import { identifyDrawing } from "./recognition.js?v=103";
+import { manualPhoto, prepareExposure } from "./photo.js?v=103";
 
 // Un plano sin código también puede iniciar una animación. Buscar sólo
 // antes de tener pintura, con la cámara estable y una copia de tamaño limitado.
@@ -25,15 +25,16 @@ export class FirstDrawing {
     const prev=this.previous;
     this.previous=data;
     if(!prev)return false;
-    let bright=0,dark=0,delta=0,change=0;
+    let bright=0,dark=0,delta=0,change=0, min=255, max=0;
     for(let i=1;i<data.length;i+=4){
-      bright+=data[i]>108;
-      dark+=data[i]<132;
+      bright+=data[i]>44;
+      min=Math.min(min,data[i]);max=Math.max(max,data[i]);
+      dark+=data[i]<220;
       delta+=Math.abs(data[i]-prev[i]);
       if(this.attempt)change+=Math.abs(data[i]-this.attempt[i]);
     }
     const n=data.length/4;
-    if(bright<n*.18 || dark<6 || delta/n>17)return false;
+    if(bright<n*.09 || dark<4 || max-min<20 || delta/n>30)return false;
     if(this.attempt && change/n<2.5 && now<this.next+3200)return false;
     this.attempt=data;this.next=now+1450;
     return true;
@@ -47,6 +48,7 @@ export class FirstDrawing {
       canvas.videoWidth=canvas.width=Math.round(source.videoWidth*k);
       canvas.videoHeight=canvas.height=Math.round(source.videoHeight*k);
       canvas.getContext("2d",{willReadFrequently:true}).drawImage(source,0,0,canvas.width,canvas.height);
+      prepareExposure(canvas);
       const match=identifyDrawing(canvas,id,detectMarkerQuads(canvas));
       if(!match?.accepted || match.quality<(match.markers?.length===4 ? .28 : .39) || match.margin<.11)return null;
       const result=await manualPhoto({canvas},match.id,match.corners,"frame");

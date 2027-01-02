@@ -1,5 +1,5 @@
-import { APP_VERSION, ASSETS, QR_PREFIX, frameOf, FRAMES } from "./config.js?v=102";
-import { MOTION_NAMES } from "./rig.js?v=102";
+import { APP_VERSION, ASSETS, QR_PREFIX, frameOf, FRAMES } from "./config.js?v=103";
+import { MOTION_NAMES } from "./rig.js?v=103";
 
 /**
  * Un personaje vive en un manifiesto JSON. Los campos de imagen aceptan tanto una ruta

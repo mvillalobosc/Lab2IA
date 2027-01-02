@@ -1,9 +1,9 @@
-import { listCharacters, loadCharacter } from "./characters.js?v=102";
-import { manualPhoto, suggestCorners } from "./photo.js?v=102";
-import { frameFromMarkers, identifyDrawing, refineDrawing } from "./recognition.js?v=102";
-import { homographyLS, isConvexQuad } from "./geometry.js?v=102";
-import { projectPlane } from "./projection.js?v=102";
-import { UNIT_SQUARE } from "./config.js?v=102";
+import { listCharacters, loadCharacter } from "./characters.js?v=103";
+import { manualPhoto, suggestCorners } from "./photo.js?v=103";
+import { frameFromMarkers, identifyDrawing, refineDrawing } from "./recognition.js?v=103";
+import { homographyLS, isConvexQuad } from "./geometry.js?v=103";
+import { projectPlane } from "./projection.js?v=103";
+import { UNIT_SQUARE } from "./config.js?v=103";
 
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -180,7 +180,7 @@ export function setupAdjust(t, initialList, onDone) {
     const items=list.length?list:await listCharacters();
     if(key!==sequence)return;
     photo=source;
-    mode=photo.markers?"markers":"frame";
+    mode=photo.markers&&!photo.refined?"markers":"frame";
     const labels={adjustTitle:"adjust",adjustFine:"adjFine",adjustCancel:"cancel",animalLabel:"adjAnimal",byMarkers:"adjMarkers",
       byFrame:"adjFrame",adjustRotate:"adjRotate",adjustReset:"adjReset",adjustAccept:"adjAccept"};
     for(const [el,word] of Object.entries(labels))$(el).textContent=t(word);

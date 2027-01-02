@@ -1,5 +1,5 @@
-import { TEMPLATE, markerPagePoints } from "./config.js?v=102";
-import { homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=102";
+import { TEMPLATE, markerPagePoints } from "./config.js?v=103";
+import { homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=103";
 
 // Escala derivada del área, que se conserva mejor que el promedio de las
 // longitudes de los ejes cuando el teléfono mira la página de costado.
@@ -110,7 +110,7 @@ function components(source, work) {
  * Orden horario a partir de la esquina más próxima al extremo superior
  * izquierdo. El QR o la silueta deben confirmar cuál de los cuatro giros es.
  */
-export function detectMarkerQuads(source, work = {}) {
+export function detectMarkerQuads(source, work = {}, predict = false) {
   const candidates = components(source, work), result = [];
   const markers = markerPagePoints();
   const adjacent = (a, b) => {
@@ -123,6 +123,11 @@ export function detectMarkerQuads(source, work = {}) {
       for (let k = j + 1; k < candidates.length - 1; k++) {
         for (let l = k + 1; l < candidates.length; l++) {
           const group = [candidates[i], candidates[j], candidates[k], candidates[l]];
+          // Las celdas del QR pueden parecer marcas pequeñas justo encima
+          // de las dos marcas superiores. Una variación extrema de escala
+          // entre esquinas no corresponde a la hoja dentro del encuadre.
+          const sizes = group.map(m => m.side);
+          if (Math.max(...sizes) > 2.6 * Math.min(...sizes)) continue;
           let x = 0, y = 0;
           for (const m of group) { x += m.point[0] / 4; y += m.point[1] / 4; }
           const angle = m => Math.atan2(m.point[1] - y, m.point[0] - x);
@@ -142,5 +147,35 @@ export function detectMarkerQuads(source, work = {}) {
       }
     }
   }
+  if (predict && !result.length) return predictFourth(candidates);
   return result.sort((a, b) => a.score - b.score).slice(0, 3).map(r => r.quad);
+}
+
+// Una marca ausente impide el ajuste completo. La escala local de área
+// varía según 1/z³ en una homografía, y las cuatro marcas tienen el mismo
+// tamaño impreso. Estimar la profundidad relativa de tres centros permite
+// completar su paralelogramo en coordenadas homogéneas. Estas hipótesis
+// sólo orientan la lectura del QR. Nunca sustituyen una medida física.
+function predictFourth(candidates) {
+  const items = candidates.slice(0, 9), result = [];
+  const target = (TEMPLATE.markers[1][0] - TEMPLATE.markers[0][0]) / TEMPLATE.markerSize;
+  for (const b of items) for (const a of items) for (const c of items) {
+    if (a === b || b === c || c === a) continue;
+    const x = a.point[0] - b.point[0], y = a.point[1] - b.point[1];
+    const u = c.point[0] - b.point[0], v = c.point[1] - b.point[1];
+    if (x*v - y*u >= 0) continue;
+    const first = Math.hypot(x, y), second = Math.hypot(u, v);
+    const cosine = Math.abs(x*u + y*v) / (first * second);
+    const r1 = first / (Math.sqrt(a.side*b.side) * target);
+    const r2 = second / (Math.sqrt(c.side*b.side) * target);
+    if (cosine > 0.5 || Math.abs(r1 - 1) > 0.31 || Math.abs(r2 - 1) > 0.31) continue;
+    const z1 = Math.pow(b.side / a.side, 2/3), z2 = Math.pow(b.side / c.side, 2/3);
+    const z3 = z1 + z2 - 1;
+    if (Math.min(z1,z2,z3) < 0.59 || Math.max(z1,z2,z3) > 1.56) continue;
+    const fourth = [(z1*x + z2*u)/z3 + b.point[0], (z1*y + z2*v)/z3 + b.point[1]];
+    const quad = [a.point,b.point,c.point,fourth];
+    if (!isConvexQuad(quad)) continue;
+    result.push({ quad, score: cosine + Math.abs(r1-1) + Math.abs(r2-1) });
+  }
+  return result.sort((a,b) => a.score - b.score).slice(0, 2).map(r => r.quad);
 }

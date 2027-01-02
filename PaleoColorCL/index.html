@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#394049">
   <title>PaleoColor CL · Ingeniería Informática USACH</title>
-  <link rel="stylesheet" href="styles.css?v=102">
+  <link rel="stylesheet" href="styles.css?v=103">
 </head>
 <body>
   <main id="stage" aria-label="Cámara de realidad aumentada">
@@ -79,6 +79,7 @@
             <button id="startBtn" type="button">Escanear mi dibujo</button>
             <button id="photoBtn" type="button">Usar una foto de mi hoja</button>
             <input id="photoInput" type="file" accept="image/*" hidden>
+            <button id="resumeArt" type="button" hidden><canvas id="resumeMini" width="112" height="72" aria-hidden="true"></canvas><span id="resumeLabel"></span></button>
             <button id="gateModels" type="button">Ver dibujos sin pintar</button>
             <p id="gateMsg" role="alert"></p>
           </div>
@@ -134,11 +135,12 @@
         <select id="chooseSpecies" aria-label="Especie"></select>
         <button id="nextModel" type="button" aria-label="Siguiente">›</button>
       </div>
-      <p id="modelInfo"></p>
+      <p id="modelInfo" role="status"></p>
       <div id="galleryStage"><canvas id="galleryArt" role="img"></canvas><span id="galleryState" role="status"></span></div>
       <div class="galleryControls">
         <button id="hearModel" class="hear" type="button"></button>
         <button id="pauseModel" type="button"></button>
+        <button id="showBig" type="button"></button>
         <button id="compareArt" type="button" hidden></button>
         <button id="editPhoto" type="button" hidden></button>
         <button id="saveArt" type="button" hidden></button>
@@ -170,7 +172,7 @@
 
   <div id="toast" role="status"></div>
 
-  <script src="js/vendor/jsQR.js?v=102"></script>
-  <script type="module" src="js/app.js?v=102"></script>
+  <script src="js/vendor/jsQR.js?v=103"></script>
+  <script type="module" src="js/app.js?v=103"></script>
 </body>
 </html>

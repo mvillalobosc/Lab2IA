@@ -1,7 +1,8 @@
-import { APP_VERSION } from "./config.js?v=102";
+import { APP_VERSION } from "./config.js?v=103";
 
 const versions=[
-  [APP_VERSION,"2027-01-01","historyNew","historyCapture","historyLive","historyMove"],
+  [APP_VERSION,"2027-01-01","history103","historyRead","historyShow"],
+  ["102","2027-01-01","historyNew","historyCapture","historyLive","historyMove"],
   ["101",null,"history101","previous101"],
   ["99",null,"history99","previous99"],
   ["37",null,"history37","previous37"]

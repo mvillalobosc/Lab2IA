@@ -1,5 +1,5 @@
-import { CAPTURE } from "./config.js?v=102";
-import { isConvexQuad } from "./geometry.js?v=102";
+import { CAPTURE } from "./config.js?v=103";
+import { isConvexQuad } from "./geometry.js?v=103";
 
 function createCanvas(width, height, readFrequently = false) {
   const canvas = document.createElement("canvas");
@@ -119,6 +119,45 @@ function estimatePaper(raw, spots) {
     }
     return 255;
   });
+}
+
+// Medir la luz sólo en el papel que rodea el dibujo. Una sombra amplia puede
+// cubrir media hoja. El color de un lápiz oscuro nunca sirve como punto blanco.
+// Celdas sin papel (dentro del animal) se interpolan desde sus vecinas.
+function paperField(raw, spots, width, height, paper) {
+  const cols=12, rows=10, n=cols*rows;
+  const tiles=Array.from({length:n},()=>[]);
+  for(const p of spots){
+    const x=Math.floor(p%width*cols/width), y=Math.floor(Math.floor(p/width)*rows/height);
+    const i=p*4;
+    const value=(raw[i]+raw[i+1]*2+raw[i+2])/4;
+    if(value>=18)tiles[x+y*cols].push(value);
+  }
+  const fixed=new Float32Array(n);
+  const levels=[];
+  tiles.forEach((tile,i)=>{
+    if(tile.length<8)return;
+    tile.sort((a,b)=>a-b);
+    fixed[i]=tile[Math.floor(tile.length*.68)];
+    levels.push(fixed[i]);
+  });
+  if(levels.length<20)return null;
+  levels.sort((a,b)=>a-b);
+  const low=levels[Math.floor(levels.length*.16)],high=levels[Math.floor(levels.length*.84)];
+  if(high-low<Math.max(14,high*.14))return null;
+  const base=(paper[0]+paper[1]*2+paper[2])/4;
+  const grid=Float32Array.from(fixed,v=>v||base);
+  for(let k=0;k<16;k++)for(let i=0;i<n;i++){
+    if(fixed[i])continue;
+    grid[i]=(grid[i%cols?i-1:i]+grid[(i+1)%cols?i+1:i]+grid[i>=cols?i-cols:i]+grid[i<n-cols?i+cols:i])*.25;
+  }
+  return p=>{
+    const x=Math.max(0,Math.min(cols-1.001,(p%width+.5)*cols/width-.5));
+    const y=Math.max(0,Math.min(rows-1.001,(Math.floor(p/width)+.5)*rows/height-.5));
+    const i=(x|0)+(y|0)*cols, u=x-(x|0), v=y-(y|0);
+    const local=((1-u)*grid[i]+u*grid[i+1])*(1-v)+((1-u)*grid[i+cols]+u*grid[i+cols+1])*v;
+    return Math.max(.45,Math.min(2.8,base/Math.max(30,local)));
+  };
 }
 
 // Atenuar únicamente fluctuaciones aisladas de baja amplitud del fotograma actual.
@@ -271,13 +310,21 @@ export class TextureSampler {
       return { ok: false, reason: "character-out-of-frame" };
     }
     const paper = estimatePaper(raw, this.paperSpots);
-    if (Math.max(...paper) < 64) return { ok: false, reason: "low-light" };
+    if (Math.max(...paper) < 36) return { ok: false, reason: "low-light" };
     if (!rectify(frame, rect, matrix, this.visible, this.width, this.height, raw, steps)) {
       return { ok: false, reason: "character-out-of-frame" };
     }
 
     const result = this.#process(paper);
     if (!result.ok) return result;
+    // Un código aún visible no garantiza que el animal esté descubierto.
+    // Exigir concordancia entre trazos y relleno antes de publicar una toma
+    // guiada sólo por marcas. Conservar la anterior mientras haya oclusión.
+    if ((geometry.mode==="markers" || geometry.mode==="qr-plus-three")
+        && result.contrast!==null && result.contrast<2.5) {
+      this.pending=null;
+      return {ok:false,reason:"sheet-mismatch"};
+    }
     this.paperColour = paper;
     this.quality = result;
     this.pending = null;
@@ -289,8 +336,9 @@ export class TextureSampler {
   #process(paper) {
     // El blanco de referencia se mide fuera de la figura. Una hoja blanca a plena
     // luz conserva el RGB original. La corrección de poca luz tiene ganancia acotada.
-    const [sr, sg, sb] = paper.map((v) => 255 / Math.max(85, v));
+    const [sr, sg, sb] = paper.map((v) => 255 / Math.max(45, v));
     const raw = this.rectified, target = this.next.data, old = this.current.data;
+    const light=paperField(raw,this.paperSpots,this.width,this.height,paper);
     const stride = this.width * 4;
     const visiblePixels = this.visible.length;
     let colouredPixels = 0, darkPixels = 0, changed = 0, jumps = 0;
@@ -298,9 +346,10 @@ export class TextureSampler {
     for (let n = 0; n < visiblePixels; n++) {
       const p = this.visible[n], i = p * 4;
       const interior = this.interior[p];
-      const r = Math.min(255, (interior ? quietPixel(raw, i, stride) : raw[i]) * sr);
-      const g = Math.min(255, (interior ? quietPixel(raw, i + 1, stride) : raw[i + 1]) * sg);
-      const b = Math.min(255, (interior ? quietPixel(raw, i + 2, stride) : raw[i + 2]) * sb);
+      const gain = light ? light(p) : 1;
+      const r = Math.min(255, (interior ? quietPixel(raw, i, stride) : raw[i]) * sr * gain);
+      const g = Math.min(255, (interior ? quietPixel(raw, i + 1, stride) : raw[i + 1]) * sg * gain);
+      const b = Math.min(255, (interior ? quietPixel(raw, i + 2, stride) : raw[i + 2]) * sb * gain);
       const peak = Math.max(r, g, b), low = Math.min(r, g, b);
       const line = this.line[p];
       // Las líneas de la plantilla ayudan a validar la posición. Nunca se superponen a la captura.

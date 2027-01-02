@@ -1,4 +1,4 @@
-import { APP_VERSION } from "./config.js?v=102";
+import { APP_VERSION } from "./config.js?v=103";
 
 // Recreaciones sonoras para la actividad. En los tiburones se oye el paso por el agua.
 // La velocidad varía el registro y la duración, sin cambiar la grabación original.
