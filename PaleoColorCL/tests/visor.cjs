@@ -133,8 +133,9 @@ async function main(){
   $("anchorBtn").onclick();await step();assert.equal($("anchorBtn")["aria-pressed"],"true");
   document.hidden=true; await document.fire("visibilitychange");assert.equal(frames.size,0);
   document.hidden=false; await document.fire("visibilitychange");await step();
-  await track.fire("ended");assert.equal(ending,2);assert.equal(frames.size,0);
+  await track.fire("ended");assert.equal(ending,2);await step();
   assert.equal($("gate").hidden,false);assert.equal(video.srcObject,null);
+  assert.equal($("gallery").open,true);$("galleryBack").onclick();
   await $("startBtn").fire("click");await scan("arackar");
   assert.equal($("keepDrawing").hidden,false);
   $("newDrawing").onclick();
@@ -143,8 +144,9 @@ async function main(){
   await scan("arackar");
   const original=window.__COLOREA_DEBUG__.textureDataUrl;
   video.getContext("2d").fillStyle="#888";video.getContext("2d").fillRect(0,0,720,1280);
-  for(let i=0;i<13;i++) await step();
-  assert.equal($("arCanvas").hidden,true);
+  for(let i=0;i<36;i++) {await step(); assert.equal($("arCanvas").hidden,false);}
+  assert.equal($("statusText").textContent,"Dibujo en pantalla");
+  assert.equal(window.__COLOREA_DEBUG__.textureDataUrl,original);
   assert.equal($("keepDrawing").hidden,false);
   $("keepDrawing").onclick();await step();
   assert.equal(ending,3);assert.equal(video.srcObject,null);
@@ -157,6 +159,31 @@ async function main(){
   $("compareArt").onclick();await step();assert.equal(frames.size,1);
   $("galleryBack").onclick();assert.equal(frames.size,0);
   assert.equal($("keepDrawing").hidden,true);
+  // Al faltar el QR, la cámara estable recurre al contorno. La misma
+  // toma sigue visible al retirar la hoja y al regresar el QR al encuadre.
+  await $("startBtn").fire("click");
+  const echo=await loadCharacter("stegouros");
+  const bare=renderSheet({...echo,frame:echo.frameId}).canvas;
+  const cx=bare.getContext("2d");
+  cx.fillStyle="white";cx.fillRect(425,100,370,300);
+  const live=video.getContext("2d");live.drawImage(bare,60,214,600,852);
+  for(let i=0;i<35&&!window.__COLOREA_DEBUG__;i++)await step();
+  assert.equal(window.__COLOREA_DEBUG__?.characterId,"stegouros");
+  assert.equal(window.__COLOREA_DEBUG__?.geometryMode,"outline");
+  await step();
+  assert.equal($("arCanvas").hidden,false);
+  const full=renderSheet({...echo,frame:echo.frameId}).canvas;
+  live.drawImage(full,60,214,600,852);
+  for(let i=0;i<17;i++){await step();assert.equal($("arCanvas").hidden,false);}
+  assert.equal($("statusText").textContent,echo.name);
+  assert.equal(window.__COLOREA_DEBUG__?.markerCount,4);
+  live.fillStyle="#fff";live.fillRect(0,0,720,1280);
+  for(let i=0;i<31;i++){await step();assert.equal($("arCanvas").hidden,false);}
+  assert.equal($("statusText").textContent,"Dibujo en pantalla");
+  live.drawImage(full,12,140,675,959);
+  for(let i=0;i<15;i++){await step();assert.equal($("arCanvas").hidden,false);}
+  assert.equal($("statusText").textContent,echo.name);
+  $("stopBtn").onclick();
   // Una foto inválida permite reintentar sin abrir la cámara.
   navigator.mediaDevices.getUserMedia=async()=>{assert.fail("No se debe iniciar la cámara para leer fotos");};
   const input=$("photoInput");

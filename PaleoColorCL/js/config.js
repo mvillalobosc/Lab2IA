@@ -1,4 +1,4 @@
-export const APP_VERSION = "105";
+export const APP_VERSION = "106";
 
 export const TEMPLATE = Object.freeze({
   width: 1200,
@@ -115,7 +115,7 @@ export const DISPLAY = Object.freeze({
   // QR y lo plantaba sobre el código, en la mitad opuesta de la hoja al dibujo.
   characterHeightInFrame: 1,
   // Amplitud máxima de recorrido en fracciones del ancho del dibujo.
-  walkHalfSpanInFrame: 0.12,
+  walkHalfSpanInFrame: 0.20,
 });
 
 export function qrPagePoints() {

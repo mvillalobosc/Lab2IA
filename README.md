@@ -90,7 +90,7 @@ Las apps web se abren desde su `index.html`. Casi todas funcionan con doble clic
 | --- | --- |
 | BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` abre la demostración; para guardar datos se publica en Apache con PHP 8.1 o superior |
-| PaleoColorCL | `index.html`; con cámara, por HTTPS o desde `localhost` |
+| PaleoColorCL | `index.html` por HTTPS o desde `localhost`; sin servidor, `portatil/PaleoColorCL.html` |
 | PDF2JATS | `pip install -r requirements.txt` y `python3 app.py`, luego `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
 | MOPhyloKmer | `Rscript main.R` (un conjunto) o `Rscript run_experiments.R` (experimento completo) |
@@ -245,7 +245,7 @@ The web apps open from their `index.html`. Almost all of them work with a double
 | --- | --- |
 | BACPPlanner, LosBronces, PaleoForest, panel-eficiencia-hospitalaria, Phyli, PhyloGEOYeast, PlataformaREM, ResearchAnalyser, RheumaCL, SolarOptimizerCL, StrokeAccessCL, StrokeAccessRM, YeastForest | `index.html` |
 | ActasConsejoDIINF | `index.html` opens the demonstration; to store data it is published on Apache with PHP 8.1 or later |
-| PaleoColorCL | `index.html`; with the camera, over HTTPS or from `localhost` |
+| PaleoColorCL | `index.html` over HTTPS or from `localhost`; without a server, `portatil/PaleoColorCL.html` |
 | PDF2JATS | `pip install -r requirements.txt` and `python3 app.py`, then `http://127.0.0.1:5000` |
 | BookAnalyses, Papelucho, PichintunNLP, RheumaCL_code, StrokeGRDCL, TE_worldwide_code | `Rscript run_all.R` |
 | MOPhyloKmer | `Rscript main.R` (one dataset) or `Rscript run_experiments.R` (full experiment) |

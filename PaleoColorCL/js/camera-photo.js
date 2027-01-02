@@ -1,6 +1,6 @@
-import { detectMarkerQuads } from "./marks.js?v=105";
-import { identifyDrawing } from "./recognition.js?v=105";
-import { manualPhoto, prepareExposure } from "./photo.js?v=105";
+import { detectMarkerQuads } from "./marks.js?v=106";
+import { identifyDrawing } from "./recognition.js?v=106";
+import { manualPhoto, prepareExposure } from "./photo.js?v=106";
 
 // Un plano sin código también puede iniciar una animación. Buscar sólo
 // antes de tener pintura, con la cámara estable y una copia de tamaño limitado.

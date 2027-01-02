@@ -1,8 +1,8 @@
 // Comparación local de los trazos impresos. No envía la foto ni descarga las
 // 50 fichas para decidir con qué plantilla se pintó.
-import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=105";
-import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=105";
-import { CONTOURS } from "./contours.js?v=105";
+import { TEMPLATE, frameOf, framePagePoints, markerPagePoints, UNIT_SQUARE } from "./config.js?v=106";
+import { solveLinearSystem, homographyLS, isConvexQuad, transformPoint } from "./geometry.js?v=106";
+import { CONTOURS } from "./contours.js?v=106";
 
 let patterns;
 

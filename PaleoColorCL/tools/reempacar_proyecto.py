@@ -17,7 +17,7 @@ def build_zip(project: Path, output: Path, include_tests: bool = False) -> Path:
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for path in sorted(project.rglob("*")):
-            if not path.is_file() or any(part in EXCLUDED for part in path.parts):
+            if not path.is_file() or path.suffix in {".orig", ".bak", ".pyc"} or any(part in EXCLUDED for part in path.parts):
                 continue
             relative = path.relative_to(project)
             if not include_tests and "tests" in relative.parts:
@@ -49,6 +49,7 @@ def main() -> None:
     if not args.no_stamp:
         subprocess.run([sys.executable, str(project / "tools" / "sellar_version.py")], check=True)
 
+    subprocess.run([sys.executable, str(project / "tools/portatil.py"), str(project / "portatil/PaleoColorCL.html")], check=True)
     output = Path(args.output) if args.output else project.parent / f"PaleoColorCL_v{version}.zip"
     print(build_zip(project, output, args.include_tests))
 

@@ -56,7 +56,14 @@ function measure(animator, character, canvases, seams, viewport) {
   const names = new Map(Object.entries(canvases).map(([name, canvas]) => [canvas, name]));
   const matrices = new Map();
   ctx.drawImage = (image, ...args) => {
-    matrices.set(names.get(image), ctx.getTransform());
+    const name=names.get(image);
+    // La pieza se puede componer de varias bandas. Ignorar los detalles
+    // de los párpados, que no se usan para comprobar las articulaciones.
+    if(name && (args.length===2 || (args[0]===args[4] && args[1]===args[5]))) {
+      const [l,t,w,h]=args.length===2?[0,0,image.width,image.height]:args;
+      if(!matrices.has(name))matrices.set(name,[]);
+      matrices.get(name).push({l,t,w,h,m:ctx.getTransform()});
+    }
     return draw(image, ...args);
   };
   // La sombra y el globo de diálogo no forman parte del animal.
@@ -70,10 +77,18 @@ function measure(animator, character, canvases, seams, viewport) {
     const now = animator.startedAt + (frame / samples) * animator.animation.cycleMs;
     animator.render(ctx, canvases, pose, viewport, now);
     const data = ctx.getImageData(0, 0, width, height).data;
+    // Durante el giro las máscaras se integran en una sola textura de volumen.
+    if (!matrices.has("cuerpo") && animator.animation.turns && animator.animation.segments.some((seg,j,all)=>
+        seg.turning && frame/samples>=(all[j-1]?.until||0) && frame/samples<seg.until)) {
+      assert.ok(data.some((v,i)=>i%4===3 && v>128),character.id+" desapareció en el giro");
+      continue;
+    }
     for (const { id, points } of seams) {
-      const a = matrices.get(id), b = matrices.get("cuerpo");
-      assert.ok(a && b, character.id + "/" + id + " no se dibujó");
+      const bands=matrices.get(id), b=matrices.get("cuerpo")?.[0].m;
+      assert.ok(bands && b, character.id + "/" + id + " no se dibujó");
       for (const [x, y] of points) {
+        const a=bands.findLast(r=>x>=r.l&&x<r.l+r.w&&y>=r.t&&y<r.t+r.h)?.m;
+        assert.ok(a,character.id+"/"+id+" sin cobertura de la pieza");
         // Trasladamos un punto de unión con las dos transformaciones. En la
         // posición media debería seguir habiendo color pese al movimiento.
         const sx = Math.floor(((a.a + b.a) * x + (a.c + b.c) * y + a.e + b.e) / 2);

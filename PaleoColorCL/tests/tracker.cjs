@@ -81,7 +81,7 @@ function project(cam, source, pitch, tilt, roll) {
 async function verify(directory, current) {
   const file = (relative) => path.join(directory, relative);
   const moduleOf = (name) => import(pathToFileURL(file("js/" + name + ".js")).href);
-  const { APP_VERSION, TEMPLATE, frameOf, framePagePoints } = await moduleOf("config");
+  const { APP_VERSION, CAPTURE, TEMPLATE, frameOf, framePagePoints } = await moduleOf("config");
   const { SheetTracker } = await moduleOf("tracker");
   const { isConvexQuad } = await moduleOf("geometry");
   const { renderSheet } = await moduleOf("template");
@@ -152,15 +152,15 @@ async function verify(directory, current) {
   }
   console.log("PaleoColor CL v" + APP_VERSION);
   console.log("Movimiento, fotogramas visibles", motion.visible + "/" + motion.total,
-    "con lectura completa", motion.verified, "promedio del error máximo por fotograma visible",
+    "con lectura verificada", motion.verified, "promedio del error máximo por fotograma visible",
     (motion.sumError / motion.visible).toFixed(3), "px de video, píxeles enviados a jsQR", pixels);
   console.log("Perspectiva, escenas encontradas", scenes.found + "/" + scenes.total,
     "error máximo entre las encontradas", scenes.maxError.toFixed(3), "px de video");
   if (!current) return;
 
-  assert.ok(motion.visible >= 205 && motion.verified >= 180, "Cobertura baja con movimiento");
+  assert.ok(motion.visible >= 220 && motion.verified >= 205, "Cobertura baja con movimiento");
   assert.ok(motion.sumError / motion.visible < 2, "Desalineación con movimiento");
-  assert.ok(scenes.found >= 60 && scenes.maxError < 3, "Registro inestable en perspectiva");
+  assert.ok(scenes.found >= 80 && scenes.maxError < 3, "Registro inestable en perspectiva");
   assert.equal(isConvexQuad([[0, 0], [1, 0], [2, 0], [0, 1]]), false);
   assert.equal(isConvexQuad([[0, 0], [1, 0], [1, Number.NaN], [0, 1]]), false);
 
@@ -199,21 +199,55 @@ async function verify(directory, current) {
   }
   assert.ok(now < 500, "Debe reconocer la hoja frontal");
   assert.equal(tracker.getCaptureGeometry(now + 1, frame), null, "Una pose anterior no puede capturar");
-  for (const cover of [[114.5, 486.5, 48], [600, 246, 130]]) {
-    cam.draw(sheet, 0.5, 0, 0, 0, [cover]);
-    tracker.update(now += 66);
-    assert.ok(tracker.getCharacterGeometry(now, frame), "Conservar brevemente la pose");
-    assert.equal(tracker.getCaptureGeometry(now, frame), null, "Nunca muestrear con información incompleta");
-    tracker.update(now += 300);
-    assert.equal(tracker.getCharacterGeometry(now, frame), null, "Retirar la pose caducada");
-    assert.equal(tracker.poseFreshness(now), 0);
-    cam.draw(sheet, 0.5);
-    tracker.update(now += 125);
-    assert.ok(tracker.getCaptureGeometry(now, frame), "Recuperar el registro al destapar");
+  const hide = TEMPLATE.markers.map(([x, y]) => [x, y, 48]);
+  for (const cover of hide) {
+    const fresh = new SheetTracker(cam.video);
+    const map = cam.draw(sheet, 0.47, 6, 0, 0, [cover]);
+    let result = null;
+    for (let t = 0; t < 500; t += 125) {
+      fresh.update(t);
+      result = fresh.getCaptureGeometry(t, frame);
+      if (result) break;
+    }
+    assert.equal(result?.mode, "qr-plus-three", "Recuperar el primer registro con una marca tapada");
+    assert.equal(result.markerCount, 3);
+    assert.equal(fresh.getMarkers().filter(Boolean).length, 3, "No presentar la cuarta marca como medida");
+    assert.ok(error(result, map) < 3, "La marca extrapolada debe conservar la posición del dibujo");
   }
+  console.log("OK · cuatro posiciones distintas de la esquina tapada, con QR visible");
+
+  // Aun cuando el QR deja de verse, las marcas siguen a la cámara. La
+  // posición puede actualizarse, pero el recorte conserva su última pintura.
+  let worst = 0;
+  for (let i = 1; i <= 18; i++) {
+    const map = cam.draw(sheet, 0.50, Math.sin(i * 0.18) * 5, 20 * Math.sin(i * 0.28),
+      10 * Math.cos(i * 0.25), [[600, 246, 146]]);
+    tracker.update(now += 66);
+    const pose = tracker.getCharacterGeometry(now, frame);
+    assert.ok(pose, "Mantener el seguimiento al tapar el QR");
+    assert.equal(tracker.getCaptureGeometry(now, frame), null, "Nunca cambiar la pintura sin QR");
+    worst = Math.max(worst, error(pose, map));
+  }
+  assert.ok(worst < 2, "Seguir la hoja, sin congelar su posición anterior");
+  console.log("QR oculto en 18 cuadros consecutivos, error máximo", worst.toFixed(3), "px de video");
+  tracker.update(now += CAPTURE.qrHoldMs);
+  assert.equal(tracker.getCharacterGeometry(now, frame), null, "No perpetuar una identidad sin QR");
+  assert.equal(tracker.poseFreshness(now), 0);
+  cam.draw(sheet, 0.5);
+  tracker.update(now += 125);
+  assert.ok(tracker.getCaptureGeometry(now, frame), "Recuperar el registro al destapar");
+  cam.draw(sheet, 0.5, 0, 0, 0, hide.slice(0, 2));
+  tracker.update(now += 66);
+  assert.ok(tracker.getCharacterGeometry(now, frame), "Mantener la última posición durante un parpadeo");
+  assert.equal(tracker.getCaptureGeometry(now, frame), null, "Dos esquinas no bastan para tomar el color");
+  tracker.update(now += CAPTURE.markerHoldMaxMs + 1);
+  assert.equal(tracker.getCharacterGeometry(now, frame), null, "Caducar la posición, sin aceptar una toma incompleta");
   const other = await species("arackar");
   tracker.sheetChanged = false;
-  cam.draw(other.sheet, 0.5, 0, 0, 0, [[114.5, 486.5, 48]]);
+  cam.draw(other.sheet, 0.5, 0, 0, 0, [[600, 246, 140]]);
+  tracker.update(now += 125);
+  assert.equal(tracker.getCaptureGeometry(now, frame), null, "No pintar la especie anterior con otra hoja sin código");
+  cam.draw(other.sheet, 0.5, 0, 0, 0, hide.slice(0, 2));
   tracker.update(now += 125);
   assert.equal(tracker.characterId, "arackar", "Distinguir otra hoja en el mismo lugar");
   assert.equal(tracker.sheetChanged, true);
@@ -221,6 +255,23 @@ async function verify(directory, current) {
   tracker.reset();
   assert.equal(tracker.characterId, null);
   assert.equal(tracker.isQrVisible(now), false);
+  // Un código ajeno rodeado por marcas válidas no identifica un dibujo.
+  const foreign = window.qrcode(1, "M");
+  foreign.addData("otro:arackar");
+  foreign.make();
+  const ctx = other.sheet.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(480, 126, 240, 240);
+  ctx.fillStyle = "#000";
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    if (foreign.isDark(y, x)) ctx.fillRect(480 + Math.round(x * 240 / 21), 126 + Math.round(y * 240 / 21), 12, 12);
+  }
+  cam.draw(other.sheet, 0.5);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    tracker.update(now += 125);
+    assert.equal(tracker.characterId, null, "Descartar un QR que no pertenece a la aplicación");
+    assert.equal(tracker.getCaptureGeometry(now, other.frame), null);
+  }
   console.log("OK · oclusión, recuperación, cambio de hoja, reinicio y geometría degenerada");
 }
 

@@ -1,5 +1,9 @@
 export const TRANSLATIONS = {
   es: {
+    moveLabel: "Elige un movimiento",
+    history106: "Movimientos y regreso al catálogo",
+    histMotion: "Cada animal tiene tres acciones. Toca sus botones o el dibujo para probarlas. Las secuencias también se alternan solas.",
+    histCatalog: "Desde una lámina o una búsqueda, Volver recupera el catálogo completo. Al cerrar la animación vuelves al animal que elegiste.",
     flatInfo: "Tu dibujo se recuperó. No se pudo iniciar la animación en esta pantalla.",
     pixelBlock: "El navegador bloqueó la lectura del dibujo. Abre la página en otra pestaña de tu navegador.",
     retryFile: "Reintentar",
@@ -146,6 +150,10 @@ export const TRANSLATIONS = {
     ],
   },
   en: {
+    moveLabel: "Choose a movement",
+    history106: "Movement and navigation",
+    histMotion: "Each animal has three actions. Tap its buttons or the drawing to try them. The actions also play automatically.",
+    histCatalog: "Back restores the full list from a single sheet or a search. Close the animation to return to your animal.",
     flatInfo: "Your drawing was recovered. The animation could not start on this screen.",
     pixelBlock: "The browser blocked pixel access. Open the page in another browser tab.",
     retryFile: "Try again",
@@ -292,6 +300,10 @@ export const TRANSLATIONS = {
     ],
   },
   pt: {
+    moveLabel: "Escolha um movimento",
+    history106: "Movimentos e retorno ao catálogo",
+    histMotion: "Cada animal tem três ações. Toque nos botões ou no desenho para testá-las. As ações também se alternam automaticamente.",
+    histCatalog: "Voltar recupera a lista completa a partir de uma folha ou busca. Ao fechar a animação você volta ao animal escolhido.",
     flatInfo: "Seu desenho foi recuperado. A animação não pôde iniciar nesta tela.",
     pixelBlock: "O navegador bloqueou a leitura do desenho. Abra a página em outra aba.",
     retryFile: "Tentar de novo",

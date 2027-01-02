@@ -72,11 +72,11 @@ Luego abre:
 http://localhost:8000
 ```
 
-`index.html` incluye en un solo archivo los estilos, los módulos, los sonidos y los 50 personajes, por lo que también abre con doble clic. Para usar la cámara conviene abrirlo desde `localhost` o por HTTPS.
+Para abrir la aplicación sin servidor, usa `portatil/PaleoColorCL.html`, que la trae completa en un solo archivo. Si abres `index.html` con doble clic, el navegador carga esa misma edición.
 
 ### Publicación
 
-PaleoColor CL es un sitio estático y no necesita servidor de aplicaciones. Para publicarlo, copia `index.html`, `plantillas.html` y `textos.html` en una misma carpeta de un servidor web con HTTPS, porque la cámara solo funciona en un contexto seguro.
+PaleoColor CL es un sitio estático y no necesita servidor de aplicaciones. Para publicarlo, copia `index.html`, `plantillas.html`, `textos.html`, los dos CSS y las carpetas `js/` y `assets/` al mismo nivel en un servidor web con HTTPS, porque la cámara solo funciona en un contexto seguro.
 
 Si prefieres GitHub Pages, crea un repositorio con el contenido de esta carpeta en su raíz, abre **Settings → Pages** y, en **Build and deployment**, elige **Deploy from a branch** con la rama `main`. Este repositorio no incluye un flujo de GitHub Actions para la publicación.
 
@@ -84,16 +84,17 @@ Si prefieres GitHub Pages, crea un repositorio con el contenido de esta carpeta 
 
 ```text
 PaleoColorCL/
-├── index.html                  # Aplicación completa en un solo archivo
+├── index.html                  # Visor de realidad aumentada
 ├── plantillas.html             # Galería e impresión de plantillas
 ├── textos.html                 # Editor de contenidos
 ├── styles.css                  # Estilos del visor
 ├── shell.css                   # Estilos de las plantillas y del editor
-├── js/                         # Código fuente de los módulos
+├── js/                         # Seguimiento, captura, animación e interfaz
 │   └── vendor/                 # Lector y generador de códigos QR
 ├── assets/
 │   ├── brand/                  # Identidad visual DIINF-USACH
 │   └── characters/             # Catálogo y 50 manifiestos de personajes
+├── portatil/                   # Edición en un solo archivo HTML
 ├── tests/                      # Pruebas automáticas con Node
 ├── tools/                      # Sellado de versión, edición portátil y empaquetado
 ├── docs/screenshots/           # Capturas usadas en este README
@@ -126,7 +127,7 @@ Las pruebas necesitan Node 22.12 o superior y una sola dependencia de desarrollo
 
 ### Empaquetado
 
-Para generar el zip con el proyecto, ejecuta:
+Para generar la edición portátil y el zip con el proyecto, ejecuta:
 
 ```bash
 python tools/reempacar_proyecto.py
@@ -199,11 +200,11 @@ Then open:
 http://localhost:8000
 ```
 
-`index.html` holds the styles, modules, sounds and the 50 characters in a single file, so it also opens with a double click. To use the camera, open it from `localhost` or over HTTPS.
+To open the application without a server, use `portatil/PaleoColorCL.html`, which holds all of it in a single file. If you open `index.html` with a double click, the browser loads that same edition.
 
 ### Deployment
 
-PaleoColor CL is a static site and needs no application server. To publish it, copy `index.html`, `plantillas.html` and `textos.html` to the same folder of a web server with HTTPS, because the camera only works in a secure context.
+PaleoColor CL is a static site and needs no application server. To publish it, copy `index.html`, `plantillas.html`, `textos.html`, the two CSS files and the `js/` and `assets/` folders to the same level of a web server with HTTPS, because the camera only works in a secure context.
 
 To use GitHub Pages, create a repository with the contents of this folder at its root, open **Settings → Pages** and, under **Build and deployment**, choose **Deploy from a branch** with the `main` branch. This repository does not include a GitHub Actions workflow for deployment.
 
@@ -211,16 +212,17 @@ To use GitHub Pages, create a repository with the contents of this folder at its
 
 ```text
 PaleoColorCL/
-├── index.html                  # Complete application in a single file
+├── index.html                  # Augmented-reality viewer
 ├── plantillas.html             # Template gallery and printing
 ├── textos.html                 # Content editor
 ├── styles.css                  # Viewer styles
 ├── shell.css                   # Styles of the gallery and the editor
-├── js/                         # Source code of the modules
+├── js/                         # Tracking, capture, animation and interface
 │   └── vendor/                 # QR code reader and generator
 ├── assets/
 │   ├── brand/                  # DIINF-USACH visual identity
 │   └── characters/             # Catalogue and 50 character manifests
+├── portatil/                   # Single-file HTML edition
 ├── tests/                      # Automated tests with Node
 ├── tools/                      # Version stamping, portable edition and packaging
 ├── docs/screenshots/           # README screenshots
@@ -253,7 +255,7 @@ The tests need Node 22.12 or later and a single development dependency. The comm
 
 ### Packaging
 
-To generate the zip with the project, run:
+To generate the portable edition and the zip with the project, run:
 
 ```bash
 python tools/reempacar_proyecto.py
@@ -326,11 +328,11 @@ Depois, abra:
 http://localhost:8000
 ```
 
-O `index.html` reúne em um único arquivo os estilos, os módulos, os sons e os 50 personagens, por isso também abre com um duplo clique. Para usar a câmera, convém abri-lo em `localhost` ou por HTTPS.
+Para abrir a aplicação sem servidor, use `portatil/PaleoColorCL.html`, que a traz completa em um único arquivo. Se você abrir `index.html` com um duplo clique, o navegador carrega essa mesma edição.
 
 ### Publicação
 
-O PaleoColor CL é um site estático e não precisa de servidor de aplicação. Para publicá-lo, copie `index.html`, `plantillas.html` e `textos.html` para uma mesma pasta de um servidor web com HTTPS, pois a câmera só funciona em um contexto seguro.
+O PaleoColor CL é um site estático e não precisa de servidor de aplicação. Para publicá-lo, copie `index.html`, `plantillas.html`, `textos.html`, os dois CSS e as pastas `js/` e `assets/` para o mesmo nível em um servidor web com HTTPS, pois a câmera só funciona em um contexto seguro.
 
 Para usar o GitHub Pages, crie um repositório com o conteúdo desta pasta na raiz, abra **Settings → Pages** e, em **Build and deployment**, escolha **Deploy from a branch** com a branch `main`. Este repositório não inclui um fluxo do GitHub Actions para a publicação.
 
@@ -338,16 +340,17 @@ Para usar o GitHub Pages, crie um repositório com o conteúdo desta pasta na ra
 
 ```text
 PaleoColorCL/
-├── index.html                  # Aplicação completa em um único arquivo
+├── index.html                  # Visualizador de realidade aumentada
 ├── plantillas.html             # Galeria e impressão de modelos
 ├── textos.html                 # Editor de conteúdo
 ├── styles.css                  # Estilos do visualizador
 ├── shell.css                   # Estilos da galeria e do editor
-├── js/                         # Código-fonte dos módulos
+├── js/                         # Rastreamento, captura, animação e interface
 │   └── vendor/                 # Leitor e gerador de códigos QR
 ├── assets/
 │   ├── brand/                  # Identidade visual DIINF-USACH
 │   └── characters/             # Catálogo e 50 manifestos de personagens
+├── portatil/                   # Edição em um único arquivo HTML
 ├── tests/                      # Testes automáticos com Node
 ├── tools/                      # Versionamento, edição portátil e empacotamento
 ├── docs/screenshots/           # Capturas usadas neste README
@@ -380,7 +383,7 @@ Os testes precisam do Node 22.12 ou superior e de uma única dependência de des
 
 ### Empacotamento
 
-Para gerar o zip com o projeto, execute:
+Para gerar a edição portátil e o zip com o projeto, execute:
 
 ```bash
 python tools/reempacar_proyecto.py

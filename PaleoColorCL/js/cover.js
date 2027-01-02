@@ -1,4 +1,4 @@
-import { loadCharacter } from "./characters.js?v=105";
+import { loadCharacter } from "./characters.js?v=106";
 
 /** La portada sólo necesita el dibujo protagonista. No solicita los 50 paquetes. */
 export async function renderCover(canvas, list) {

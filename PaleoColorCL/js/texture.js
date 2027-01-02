@@ -1,5 +1,5 @@
-import { CAPTURE } from "./config.js?v=105";
-import { isConvexQuad } from "./geometry.js?v=105";
+import { CAPTURE } from "./config.js?v=106";
+import { isConvexQuad } from "./geometry.js?v=106";
 
 function createCanvas(width, height, readFrequently = false) {
   const canvas = document.createElement("canvas");
@@ -215,6 +215,10 @@ export class TextureSampler {
       const pixels = jointPixels(read(character.masks[id]).data, silhouette, this.visible, width, height);
       const { canvas, context } = createCanvas(width, height);
       this.partCanvases[id] = canvas;
+      if (pixels) canvas.inkBounds = {
+        x0: pixels.x0, y0: pixels.y0,
+        x1: pixels.x0 + pixels.buffer.width, y1: pixels.y0 + pixels.buffer.height
+      };
       return pixels && { ...pixels, context };
     }).filter(Boolean);
     // No tomar el papel exterior como vecino para estimar el ruido del lápiz.

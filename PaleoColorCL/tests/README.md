@@ -16,6 +16,7 @@ node tests/photo.cjs
 node tests/trazos.cjs
 node tests/tracker.cjs
 node tests/visor.cjs
+node tests/movimientos.mjs
 ```
 
 | Archivo | Qué comprueba |
@@ -28,6 +29,7 @@ node tests/visor.cjs
 | `trazos.cjs` | Sigue la pintura de tres láminas desde el escaneo hasta los píxeles de la animación. |
 | `tracker.cjs` | Mide el seguimiento de la hoja con movimiento, perspectiva y marcas perturbadas. |
 | `visor.cjs` | Recorre el visor completo con un DOM simulado; acepta también la ruta del HTML portátil. |
+| `movimientos.mjs` | Revisa los tres movimientos de las 50 especies y sus nombres en los tres idiomas. |
 
 [VERIFICACION.md](../VERIFICACION.md) describe los resultados y lo que estas pruebas no cubren.
 
@@ -45,6 +47,7 @@ node tests/photo.cjs
 node tests/trazos.cjs
 node tests/tracker.cjs
 node tests/visor.cjs
+node tests/movimientos.mjs
 ```
 
 | File | What it checks |
@@ -57,5 +60,6 @@ node tests/visor.cjs
 | `trazos.cjs` | Follows the paint of three templates from the scan to the pixels of the animation. |
 | `tracker.cjs` | Measures sheet tracking with movement, perspective and perturbed markers. |
 | `visor.cjs` | Walks through the whole viewer with a simulated DOM; it also accepts the path of the portable HTML. |
+| `movimientos.mjs` | Checks the three movements of the 50 species and their names in the three languages. |
 
 [VERIFICACION.md](../VERIFICACION.md) (in Spanish) describes the results and what these tests do not cover.

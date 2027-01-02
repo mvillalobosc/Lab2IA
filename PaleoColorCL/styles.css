@@ -349,7 +349,7 @@ button:focus-visible, select:focus-visible { outline:3px solid #ef913d; outline-
 .gate-actions #resumeArt { display:flex; justify-content:center; align-items:center; gap:10px; padding:5px 10px; background:#f5faf8 }
 #resumeMini { width:48px; height:31px }
 #gallery #showBig { color:#006c65; background:#eaf7f4 }
-#gallery.expanded[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; width:100vw; height:100vh;
+#gallery.expanded[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; width:100vw; height:100vh;
  width:100dvw; height:100dvh; max-height:none; max-width:none; margin:0; border:0; border-radius:0;
  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
  overflow:hidden; background:#f6fcf9 }
@@ -384,3 +384,35 @@ button:focus-visible, select:focus-visible { outline:3px solid #ef913d; outline-
 dialog.inlineViewer[open] { position:fixed; z-index:101; inset:0; display:block; margin:auto; box-shadow:0 0 0 125vmax #183d42c9 }
 dialog:not([open]) { display:none }
 #gallery.inlineViewer[open] { position:fixed; z-index:100; inset:0; margin:auto; box-shadow:0 0 0 125vmax #183d42c9 }
+
+/* Movimientos de la especie. Los controles de reproducción van debajo. */
+#moveStrip:not([hidden]) {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,520px); margin:10px auto 0; gap:7px;
+}
+#gallery #moveStrip button {
+  position:relative; overflow:hidden; min-height:44px; padding:6px 3px;
+  border-radius:12px; background:#e3f6f1; border:1px solid #b9e2d8;
+  color:#005b56; font-size:clamp(.8rem,2.6vw,.92rem); line-height:1.14;
+  font-weight:760; touch-action:manipulation; transition:background .14s, color .14s;
+}
+#gallery #moveStrip button:hover {background:#c9eee3}
+#gallery #moveStrip button[aria-pressed=true] {background:#006d63;color:white;border-color:#00594f}
+#gallery #moveStrip button:focus-visible {outline:3px solid #c86513;outline-offset:2px}
+@media(orientation:landscape) and (max-height:500px) {
+  #gallery.expanded[open] {grid-template-columns:minmax(0,1fr) clamp(140px,25vw,195px);
+    grid-template-rows:auto 1fr auto; column-gap:12px}
+  #gallery.expanded #modelInfo {grid-area:1/1}
+  #gallery.expanded #galleryStage {grid-area:2/1/4/2}
+  #gallery.expanded #moveStrip {grid-area:1/2/3/3;grid-template-columns:1fr;margin:0;align-self:center}
+  #gallery.expanded .galleryControls {grid-area:3/2;flex-direction:column;margin:7px 0 0}
+  #gallery.expanded #moveStrip button,#gallery.expanded .galleryControls button {min-height:clamp(30px,11dvh,48px);font-size:.8rem}
+}
+
+@media(max-width:520px) {
+  #gallery.outlineView:not(.expanded) .galleryControls {
+    grid-template-columns:repeat(3,minmax(0,1fr));margin-top:7px;
+  }
+  #gallery.outlineView .galleryControls button {padding:5px 2px;line-height:1.15}
+  #gallery.outlineView .galleryControls .hear {gap:4px}
+}

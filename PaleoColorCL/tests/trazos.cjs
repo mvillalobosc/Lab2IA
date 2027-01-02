@@ -135,7 +135,16 @@ function verifyRender(animator, parts, character, points) {
   // Observamos dónde aterriza cada recorte, pero leemos el RGB en el lienzo
   // terminado. También detectamos si otra pieza tapa por error el pigmento.
   ctx.drawImage = (layer, ...args) => {
-    if (names.has(layer)) matrices.set(names.get(layer), ctx.getTransform());
+    // Una extremidad flexible se dibuja en bandas con matrices diferentes.
+    // Conservar la matriz que efectivamente pintó cada muestra.
+    if (names.has(layer)) {
+      const id=names.get(layer);
+      const [left,top,w,h]=args.length===8 ? args : [0,0,layer.width,layer.height];
+      for (const point of points) {
+        if (point.part===id && point.x>=left && point.y>=top &&
+            point.x<left+w && point.y<top+h) matrices.set(point,ctx.getTransform());
+      }
+    }
     return draw(layer, ...args);
   };
   for (const fraction of [0, 0.135, 0.56]) {
@@ -143,8 +152,9 @@ function verifyRender(animator, parts, character, points) {
     matrices.clear();
     animator.render(ctx, parts, pose, viewport, animator.startedAt + fraction * animator.animation.cycleMs);
     let movement = 0;
-    for (const { part, x, y, color } of points) {
-      const m = matrices.get(part);
+    for (const point of points) {
+      const { part, x, y, color }=point;
+      const m = matrices.get(point);
       assert.ok(m, character.id + " no dibujó " + part);
       const sx = m.a * x + m.c * y + m.e;
       const sy = m.b * x + m.d * y + m.f;

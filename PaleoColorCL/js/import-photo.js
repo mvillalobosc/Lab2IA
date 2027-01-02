@@ -192,7 +192,7 @@ export async function drawPhoto(file,canvas) {
     } finally {if(url)URL.revokeObjectURL(url);}
   }
   const {blob,source,options}=local;
-  let timedOut=false;
+  let timedOut=false, uniform=false;
   if(typeof createImageBitmap==="function") {
     let bitmap;
     try {
@@ -205,7 +205,7 @@ export async function drawPhoto(file,canvas) {
         const row=check.getImageData(0,Math.floor(canvas.height/2),canvas.width,1).data;
         let min=255,max=0;
         for(let i=0;i<row.length;i+=4){const y=row[i+1];min=Math.min(y,min);max=Math.max(y,max);}
-        if(max-min<2)throw new Error("flatBitmap");
+        if(max-min<2){uniform=true;throw new Error("flatBitmap");}
       }
       return;
     } catch (error) {
@@ -249,6 +249,9 @@ export async function drawPhoto(file,canvas) {
       if (error?.message==="timeoutPhoto") throw error;
     }
   }
+  // Si el bitmap se pudo leer y el segundo decodificador no está disponible,
+  // dejar que la detección distinga una foto plana de una lámina oscura.
+  if(uniform && canvas.width>1 && canvas.height>1) return;
   throw new Error(timedOut ? "timeoutPhoto" : "fileFormat");
 }
 
@@ -258,7 +261,7 @@ async function decodeHeif(file,canvas) {
   let src,worker;
   try {
     if(window.PALEO_HEIF)src=URL.createObjectURL(new Blob([window.PALEO_HEIF],{type:"text/javascript"}));
-    worker=new Worker(src||"js/vendor/heif-worker.js?v=105");
+    worker=new Worker(src||"js/vendor/heif-worker.js?v=106");
     const data=await limited(new Promise((resolve,reject)=>{
       worker.onmessage=e=>e.data?.image?resolve(e.data.image):reject(new Error(e.data?.error||"fileFormat"));
       worker.onerror=()=>reject(new Error("fileFormat"));

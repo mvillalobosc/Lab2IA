@@ -1,25 +1,25 @@
-import { refineDrawing } from "./recognition.js?v=105";
-import { homographyLS } from "./geometry.js?v=105";
-import { FirstDrawing } from "./camera-photo.js?v=105";
-import { setupAdjust } from "./adjust.js?v=105";
-import { setupHistory } from "./history.js?v=105";
-import { scanPhoto, scanFrame } from "./photo.js?v=105";
-import { APP_VERSION, CAPTURE, UNIT_SQUARE } from "./config.js?v=105";
-import { planeFor, projectPlane } from "./projection.js?v=105";
-import { setupGallery } from "./gallery.js?v=105";
-import { createTranslator } from "./i18n.js?v=105";
-import { listCharacters, loadCharacter } from "./characters.js?v=105";
-import { renderCover } from "./cover.js?v=105";
-import { BRAND, citationText, contactText } from "./credits.js?v=105";
-import { drawFactCard } from "./facts.js?v=105";
-import { drawPaperPatch } from "./tear.js?v=105";
-import { SheetTracker } from "./tracker.js?v=105";
-import { TextureSampler } from "./texture.js?v=105";
-import { CharacterAnimator } from "./animation.js?v=105";
+import { refineDrawing } from "./recognition.js?v=106";
+import { homographyLS } from "./geometry.js?v=106";
+import { FirstDrawing } from "./camera-photo.js?v=106";
+import { setupAdjust } from "./adjust.js?v=106";
+import { setupHistory } from "./history.js?v=106";
+import { scanPhoto, scanFrame } from "./photo.js?v=106";
+import { APP_VERSION, CAPTURE, UNIT_SQUARE } from "./config.js?v=106";
+import { planeFor, projectPlane } from "./projection.js?v=106";
+import { setupGallery } from "./gallery.js?v=106";
+import { createTranslator } from "./i18n.js?v=106";
+import { listCharacters, loadCharacter } from "./characters.js?v=106";
+import { renderCover } from "./cover.js?v=106";
+import { BRAND, citationText, contactText } from "./credits.js?v=106";
+import { drawFactCard } from "./facts.js?v=106";
+import { drawPaperPatch } from "./tear.js?v=106";
+import { SheetTracker } from "./tracker.js?v=106";
+import { TextureSampler } from "./texture.js?v=106";
+import { CharacterAnimator } from "./animation.js?v=106";
 
 // Sellado por tools/sellar_version.py. Debe coincidir con APP_VERSION de config.js:
 // si no coinciden, el navegador mezcló módulos de dos versiones desde su caché.
-const BUILD = "105";
+const BUILD = "106";
 
 const $ = (id) => document.getElementById(id);
 const stage = $("stage");
@@ -669,7 +669,7 @@ document.addEventListener("click", (e) => {
 menu.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON" && e.target.id !== "animToggle") cerrarMenu(); });
 
 $("templateBtn").addEventListener("click", () => window.open(`plantillas.html?v=${APP_VERSION}`, "_blank", "noopener"));
-$("gateTemplate").addEventListener("click", () => window.open(`plantillas.html?v=${APP_VERSION}`, "_blank", "noopener"));
+$("gateTemplate").addEventListener("click", () => location.assign(`plantillas.html?v=${APP_VERSION}`));
 $("helpBtn").addEventListener("click", () => { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); });
 function closeHelp() {
   modal.classList.remove("open");
@@ -707,6 +707,7 @@ $("muteBtn").onclick=()=>{
 cameraSound.onclick=async()=>{
   if(cameraSound.getAttribute("aria-pressed")==="true")return animator.voiceBox.stop();
   const key=session, animal=activeCharacter;
+  animator.playMove(null);
   animator.react?.(performance.now());
   await animator.unlockAudio();
   if(key===session && animal===activeCharacter && !muted && !animator.voiceBox.play())labelSound("error");

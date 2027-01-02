@@ -1,11 +1,15 @@
-import { DISPLAY } from "./config.js?v=105";
-import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=105";
-import { TRANSLATIONS } from "./i18n.js?v=105";
-import { VoiceBox } from "./voice.js?v=105";
-import { AmbientBox } from "./ambient.js?v=105";
+import { DISPLAY } from "./config.js?v=106";
+import { prepareRig, gaitAt, segmentAt, transformFor } from "./rig.js?v=106";
+import { TRANSLATIONS } from "./i18n.js?v=106";
+import { VoiceBox } from "./voice.js?v=106";
+import { AmbientBox } from "./ambient.js?v=106";
 
-import { ACTIONS, perform } from "./behavior.js?v=105";
-import { TURNS, ProfileTurn } from "./turn.js?v=105";
+import { ACTIONS, perform } from "./behavior.js?v=106";
+import { TURNS, ProfileTurn } from "./turn.js?v=106";
+
+import { MovementTrack } from "./routines.js?v=106";
+import { drawLimb } from "./flex.js?v=106";
+import { blink } from "./eyes.js?v=106";
 
 const TAU = Math.PI * 2;
 
@@ -73,6 +77,7 @@ export class CharacterAnimator {
     this.animation = rig.animation;
     this.animation.action = ACTIONS[character.id] ?? ["peek", 5, 22, 16];
     this.animation.turns = Boolean(this.animation.turns && TURNS[character.id]);
+    this.moves = new MovementTrack(character);
     this.volume = null;
     this.volumeKey = "";
     this.groundY = rig.groundY;
@@ -87,7 +92,12 @@ export class CharacterAnimator {
     this.voiceBox.load(character.voice, character.baseDir ?? "", character.id);
   }
 
+  playMove(index, now = performance.now()) {
+    this.moves?.start(index, now);
+  }
+
   stop() {
+    this.moves?.clear();
     this.lastStepBucket = -1;
     this.lastSpeechKey = "";
     this.celebrateUntil = this.helloUntil = -Infinity;
@@ -150,8 +160,10 @@ export class CharacterAnimator {
     const scale = displayHeight / textureHeight;
     const box = this.content ?? { x0: 0, y0: 0, x1: textureWidth, y1: textureHeight };
     const contentWidth = (box.x1 - box.x0) * scale;
-    const half = contentWidth / 2;
-    const edge = 24;
+    const half = Math.max(textureWidth/2 - box.x0,box.x1-textureWidth/2)*scale;
+    // Reservar el arco lateral de cuellos y orejas en los formatos altos.
+    const edge = Math.min(17, viewport.width * .042) +
+      Math.max(0,(textureHeight-textureWidth*.72)*scale)*.091;
     const screenRoom = Math.max(0, Math.min(
       pose.center[0] - half - edge,
       viewport.width - pose.center[0] - half - edge,
@@ -167,18 +179,21 @@ export class CharacterAnimator {
     const margin = Math.max(0, screenRoom - travel);
     const anchorX = pose.center[0] + state.x * travel;
     const anchorY = pose.center[1];
+    const contentTop = anchorY - (textureHeight / 2 - box.y0) * scale;
 
     // El alzado y el vuelo se limitan por el borde real de la pantalla. La medida está en
     // píxeles de la textura porque se aplica después de la escala del personaje.
-    const contentTop = pose.center[1] - (textureHeight / 2 - box.y0) * scale;
-    const headroom = Math.max(0, (contentTop - 12) / Math.max(scale, 1e-6));
+    const edgeY = Math.min(22, viewport.height * .072);
+    const heightRoom = Math.max(1,Math.min(anchorY, viewport.height-anchorY)-edgeY);
+    const pad = Math.abs(Math.sin(state.body)) * contentWidth * .44;
     const room = Math.min(1, margin / Math.max(1, pose.width * 0.06));
     const rearSpec = this.#rearSpec();
 
     // Busca cuánto del alzado cabe sin sacar una esquina del personaje de la pantalla.
     let rearScale = 1;
     if (rearSpec && state.rear > 0) {
-      const boundary = 10;
+      // El cuello continúa girando con el torso después de alzarse.
+      const boundary = Math.max(12, Math.min(30, viewport.height * .082));
       const fits = (amount) => {
         const angle = rearSpec.angle * amount;
         const cos = Math.cos(angle);
@@ -218,9 +233,22 @@ export class CharacterAnimator {
       context.rotate(pose.angle + tilt + celebrate * 0.025 * Math.sin(now / 65));
       const facing = direction * this.nativeFacing;
       pop *= 1 + approach;
+      // Dejar sitio para la inclinación y el impulso en pantallas horizontales.
+      const reach = Math.max(textureHeight/2 - box.y0,box.y1-textureHeight/2) * scale;
+      const padding = pad + Math.abs(tilt)*contentWidth*.35;
+      const fit = heightRoom / Math.max(1, reach + padding);
+      if (!pose.anchored) {
+        const handSpace = textureHeight>textureWidth ? Math.min(24, .055*textureHeight*scale) : 6;
+        const side = Math.max(1, Math.min(anchorX,viewport.width-anchorX)-handSpace);
+        const radius = half + Math.abs(Math.sin(state.body))*reach;
+        const sideFit = side / Math.max(1,radius);
+        pop = Math.min(pop, Math.max(.76,Math.min(fit,sideFit)));
+      }
       context.scale(scale * facing * pop, scale * pop);
       const requestedLift = state.y - celebrate * 52;
-      const lift = Math.max(-requestedLift, 0) > headroom ? -headroom : requestedLift;
+      const top = Math.max(0,(anchorY-edgeY)/(scale*pop) - padding/scale - (textureHeight/2 - box.y0));
+      const bottom = Math.max(0,(viewport.height-anchorY-edgeY)/(scale*pop) - padding/scale - (box.y1-textureHeight/2));
+      const lift = Math.min(bottom, Math.max(-top, requestedLift));
       context.translate(-textureWidth / 2, -textureHeight / 2 + lift);
       this.#drawCharacter(context, parts, state, room, rearScale, rearSpec, volume);
       context.restore();
@@ -231,6 +259,8 @@ export class CharacterAnimator {
       // orientación de partida, sin intercambiar texturas a mitad del arco.
       const p = state.turnProgress;
       const progress = 0.38 * smoother(p) + 0.62 * p;
+      state.profile = Math.cos(progress * Math.PI);
+      state.body *= state.profile;
       const arc = Math.sin(progress * Math.PI);
       this.volume ??= new ProfileTurn(this.character, this.parts);
       const key = state.cycleIndex + "-" + state.segment;
@@ -364,7 +394,7 @@ export class CharacterAnimator {
     if (!segment.walking && segment.waving) y -= gesture * 1.8;
 
     const response = Math.sin(Math.PI * clamp01((now - this.reactionAt) / 1050)) ** 2;
-    return perform({
+    const state = perform({
       rear,
       style,
       segment: segment.name,
@@ -397,10 +427,13 @@ export class CharacterAnimator {
       shadowAlpha,
       shadowScale,
     }, animation, this.nativeFacing, response);
+    return this.moves.compose(state, animation, this.nativeFacing, elapsed, now);
   }
 
   #drawCharacter(context, parts, state, room = 1, rearScale = 1, rearSpec = null, volume = null) {
-    const body = this.#bodyPivot();
+    const pivot = this.#bodyPivot();
+    const mid = this.texture[0] / 2;
+    const body = volume ? [mid + (pivot[0]-mid) * state.profile, pivot[1]] : pivot;
     context.save();
 
     if (state.rear > 0 && rearSpec) {
@@ -428,6 +461,7 @@ export class CharacterAnimator {
       if (!canvas) continue;
       const move = transformFor(part, state.t, state.gait, {
         bodyPivot: body,
+        gesture: state,
         action: state.action,
         bend: state.bend,
         drive: state.drive,
@@ -449,11 +483,13 @@ export class CharacterAnimator {
         rear: state.rear,
       });
       context.save();
-      context.translate(part.pivot[0] + move.dx, part.pivot[1] + move.dy);
-      context.rotate(move.angle);
-      context.scale(move.scaleX, move.scaleY);
+      const k = state.articulation;
+      context.translate(part.pivot[0] + k*move.dx, part.pivot[1] + k*move.dy);
+      context.rotate(k*move.angle);
+      context.scale(lerp(1,move.scaleX,k), lerp(1,move.scaleY,k));
       context.translate(-part.pivot[0], -part.pivot[1]);
-      context.drawImage(canvas, 0, 0);
+      drawLimb(context, canvas, part, state, this.nativeFacing);
+      blink(context, this.character, part, state.blink, canvas);
       context.restore();
     }
     context.restore();

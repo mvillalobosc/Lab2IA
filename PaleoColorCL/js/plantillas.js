@@ -1,13 +1,14 @@
-import { APP_VERSION } from "./config.js?v=105";
-import { BRAND, citationText, contactText } from "./credits.js?v=105";
-import { listCharacters, loadTemplate } from "./characters.js?v=105";
-import { loadBrandLogo, renderSheet } from "./template.js?v=105";
+import { APP_VERSION } from "./config.js?v=106";
+import { BRAND, citationText, contactText } from "./credits.js?v=106";
+import { listCharacters, loadTemplate } from "./characters.js?v=106";
+import { loadBrandLogo, renderSheet } from "./template.js?v=106";
 
 const $ = (id) => document.getElementById(id);
 const grid = $("grid");
 const logoReady = loadBrandLogo();
 const HABITAT = { agua: "🌊 En el mar", tierra: "🌋 En la tierra", aire: "💨 Por el aire" };
-const filtro = { habitat: null, epoch: null, texto: "", id: null };
+const sinFiltros = { habitat: null, epoch: null, texto: "", id: null };
+const filtro = { ...sinFiltros };
 let indice = [];
 
 // Sólo hay una hoja de alta resolución en memoria durante una operación.
@@ -35,6 +36,7 @@ function finishPrint() {
   }
 }
 window.addEventListener("afterprint", finishPrint);
+window.addEventListener("pagehide", finishPrint);
 
 async function exportSheet(box, button) {
   if (exporting) return;
@@ -163,8 +165,18 @@ function card(entry) {
   box.querySelector("strong").textContent = entry.name;
   box.querySelector("small").textContent = entry.habitat ?? "";
   const link = box.querySelector(".model");
-  link.href = `index.html?model=${encodeURIComponent(entry.id)}`;
+  link.href = `index.html?model=${encodeURIComponent(entry.id)}&from=plantillas`;
   link.setAttribute("aria-label", `Ver animación de ${entry.name}`);
+  link.addEventListener("click", (event) => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const point = { id: entry.id, top: box.getBoundingClientRect().top };
+    pendingModel = { href: link.href, point };
+    // La animación parte del catálogo completo para que Volver no lleve
+    // a una lista de una sola especie ni se acumulen filtros en el historial.
+    if (filtered()) showAll();
+    else openModel();
+  });
   for (const button of box.querySelectorAll(".acts button")) {
     button.setAttribute("aria-label", `${button.textContent} · ${entry.name}`);
     button.onclick = () => exportSheet(box, button);
@@ -204,7 +216,7 @@ function chips(box, campo, valores, etiqueta) {
     button.textContent = `${value === null ? "Todos" : etiqueta(value)} (${count})`;
     button.onclick = () => {
       filtro[campo] = active ? null : value;
-      refresh();
+      changeFilter();
       box.querySelector(".on")?.focus({ preventScroll: true });
     };
     box.appendChild(button);
@@ -212,6 +224,11 @@ function chips(box, campo, valores, etiqueta) {
 }
 
 function refresh() {
+  $("heading").textContent = filtro.id ? "Tu lámina para imprimir" : "Elige un personaje e imprímelo";
+  $("filters").hidden = !!filtro.id;
+  grid.parentElement.classList.toggle("single", !!filtro.id);
+  $("clear").hidden = !filtered();
+  $("resultsBar").classList.toggle("filtered", filtered());
   const habitats = [...new Set(indice.map((e) => e.habitat))];
   const epocas = [...new Set(indice.map((e) => e.epoch))].sort();
   chips($("fHabitat"), "habitat", habitats, (v) => HABITAT[v] ?? v);
@@ -230,12 +247,100 @@ function refresh() {
   if (!observer) checkViewport();
 }
 
-function clearSelection() {
-  filtro.id = null;
+// Hay una entrada para el catálogo y, como máximo, otra para la selección.
+// Buscar por letra o combinar filtros modifica la misma entrada.
+function filtered() {
+  return !!(filtro.id || filtro.texto || filtro.habitat || filtro.epoch);
+}
+
+function saveView(push = false, point = null) {
+  const view = { filtro: { ...filtro }, filtered: filtered(), search: $("search").value, point };
+  const method = push ? "pushState" : "replaceState";
   const url = new URL(location.href);
-  if (!url.searchParams.has("id")) return;
-  url.searchParams.delete("id");
-  try { history.replaceState(history.state, "", url.href); } catch { /* Archivo local */ }
+  if (url.protocol === "file:") {
+    // Un archivo local puede cambiar de fragmento sin cambiar la consulta.
+    const direct = url.searchParams.get("id");
+    if (filtro.id) url.hash = filtro.id === direct ? "" : "lamina=" + filtro.id;
+    else url.hash = filtered() ? "filtros" : direct ? "todas" : "";
+  } else {
+    if (filtro.id) url.searchParams.set("id", filtro.id);
+    else url.searchParams.delete("id");
+    url.hash = filtered() && !filtro.id ? "filtros" : "";
+  }
+  try { history[method]({ sheets: view }, "", url.href); }
+  catch {
+    try { history[method]({ sheets: view }, ""); }
+    catch { /* Si el navegador restringe el historial, el botón sigue funcionando. */ }
+  }
+}
+
+function changeFilter() {
+  const wasFiltered = history.state?.sheets?.filtered;
+  if (!filtered() && wasFiltered) return showAll();
+  saveView(filtered() && !wasFiltered);
+  refresh();
+}
+
+let returning = false, pendingModel = null;
+
+function openModel() {
+  const { href, point } = pendingModel;
+  pendingModel = null;
+  saveView(false, point);
+  try { sessionStorage.setItem("paleoCatalogHop", point.id); }
+  catch {
+    // El archivo portátil sin almacenamiento puede regresar a la misma
+    // altura. El fragmento sólo lleva una coordenada de la lista.
+    return location.assign(href + "#top=" + Math.round(point.top));
+  }
+  location.assign(href);
+}
+
+function restorePosition(point) {
+  const box = point && [...grid.children].find((item) => item.dataset.id === point.id);
+  if (box && !box.hidden) window.scrollBy(0, box.getBoundingClientRect().top - point.top);
+  else window.scrollTo(0, 0);
+}
+
+function selectSheet(id) {
+  filtro.id = id;
+  saveView(true);
+  refresh();
+  window.scrollTo(0, 0);
+}
+
+function restoreView(view) {
+  returning = false;
+  finishPrint();
+  Object.assign(filtro, sinFiltros, view?.filtro);
+  $("search").value = view?.search ?? "";
+  refresh();
+  if (pendingModel) return openModel();
+  if (view?.point) {
+    // El visor puede pedir la lámina de la especie que se está animando.
+    // Consumir el pedido una sola vez, también al volver desde la caché.
+    let printId;
+    try {
+      printId = sessionStorage.getItem("paleoPrintSheet");
+      sessionStorage.removeItem("paleoPrintSheet");
+    } catch { /* Archivo local */ }
+    if (printId && indice.some((entry) => entry.id === printId)) {
+      saveView(false, { ...view.point, id: printId });
+      return selectSheet(printId);
+    }
+  }
+  restorePosition(view?.point);
+  if (!view || view.point) saveView();
+}
+
+function showAll() {
+  if (returning) return;
+  if (history.state?.sheets?.filtered && history.length > 1) {
+    returning = true;
+    history.back();
+  } else {
+    restoreView(null);
+  }
 }
 
 (async () => {
@@ -249,28 +354,33 @@ function clearSelection() {
     grid.innerHTML = '<p class="empty">No se pudo leer la lista de personajes. <a href="">Reintentar</a></p>';
     return;
   }
-  const id = new URLSearchParams(location.search).get("id");
-  const choice = indice.find((entry) => entry.id === id);
-  if (choice) {
-    filtro.id = choice.id;
-    $("search").value = choice.name;
-  }
+  for (const entry of indice) card(entry);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("popstate", (event) => restoreView(event.state?.sheets));
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreView(history.state?.sheets);
+  });
   $("search").addEventListener("input", (e) => {
-    clearSelection();
     filtro.texto = normal(e.target.value.trim());
-    refresh();
+    changeFilter();
   });
-  $("clear").addEventListener("click", () => {
-    clearSelection();
-    filtro.habitat = filtro.epoch = null;
-    filtro.texto = "";
-    $("search").value = "";
-    refresh();
-  });
+  $("clear").addEventListener("click", showAll);
   if (!observer) {
     window.addEventListener("scroll", checkViewport, { passive: true });
     window.addEventListener("resize", checkViewport);
   }
-  for (const entry of indice) card(entry);
-  refresh();
+  // Al volver del visor o recargar, la entrada ya existe. Un enlace directo
+  // a una especie necesita primero una página anterior con todas las láminas.
+  if (history.state?.sheets) return restoreView(history.state.sheets);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const id = fragment.get("lamina") || new URLSearchParams(location.search).get("id");
+  const choice = !["#todas", "#filtros"].includes(location.hash) && indice.find((entry) => entry.id === id);
+  const point = fragment.has("item") && /^-?\d{1,5}$/.test(fragment.get("top"))
+    ? { id: fragment.get("item"), top: Number(fragment.get("top")) } : null;
+  saveView(false, choice ? point : null);
+  if (choice) selectSheet(choice.id);
+  else {
+    refresh();
+    if (point) restorePosition(point);
+  }
 })();

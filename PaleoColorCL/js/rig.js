@@ -1,4 +1,4 @@
-import { PROFILES } from "./motion-profiles.js?v=105";
+import { PROFILES } from "./motion-profiles.js?v=106";
 
 const TAU = Math.PI * 2;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -456,6 +456,34 @@ export function transformFor(part, t, gait, context = {}) {
     case "defensa":
       move.angle -= direction * 0.1 * drive;
       break;
+  }
+
+  const gesture = p.gesture;
+  if (gesture) {
+    const beat = gesture.actionPhase + (p.phase || 0)*Math.PI*2;
+    const stride = gesture.step * Math.sin(beat);
+    const up = Math.max(0, Math.cos(beat)) * gesture.step;
+    switch (part.role) {
+      case "pata": case "pie":
+        move.angle += direction * (.27*stride + pair*.24*gesture.feet);
+        move.dy -= 3*up + 1.8*gesture.feet;
+        break;
+      case "brazo": case "defensa":
+        move.angle -= direction * (.31*gesture.arm + .14*stride);
+        break;
+      case "aleta": case "aletaLateral":
+        move.angle += (p.side || pair*direction) * (.31*gesture.fins-.16*gesture.fluke);
+        break;
+      case "ala":
+        move.angle -= direction*(.23*gesture.wing + .15*gesture.roll + .21*gesture.arm);
+        break;
+      case "pico": case "mandibula":
+        move.angle += direction * .13*gesture.chin;
+        break;
+      case "oreja":
+        move.angle += pair*.15*gesture.chin;
+        break;
+    }
   }
 
   // En un borde de radio R, la separación al girar es como máximo R·|ángulo|.

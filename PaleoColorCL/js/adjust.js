@@ -1,10 +1,10 @@
-import { openPanel, closePanel, replaceContent } from "./panels.js?v=105";
-import { listCharacters, loadCharacter } from "./characters.js?v=105";
-import { manualPhoto, suggestCorners } from "./photo.js?v=105";
-import { frameFromMarkers, identifyDrawing, refineDrawing } from "./recognition.js?v=105";
-import { homographyLS, isConvexQuad } from "./geometry.js?v=105";
-import { projectPlane } from "./projection.js?v=105";
-import { UNIT_SQUARE } from "./config.js?v=105";
+import { openPanel, closePanel, replaceContent } from "./panels.js?v=106";
+import { listCharacters, loadCharacter } from "./characters.js?v=106";
+import { manualPhoto, suggestCorners } from "./photo.js?v=106";
+import { frameFromMarkers, identifyDrawing, refineDrawing } from "./recognition.js?v=106";
+import { homographyLS, isConvexQuad } from "./geometry.js?v=106";
+import { projectPlane } from "./projection.js?v=106";
+import { UNIT_SQUARE } from "./config.js?v=106";
 
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));

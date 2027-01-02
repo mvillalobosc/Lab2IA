@@ -1,8 +1,9 @@
-import { openPanel, closePanel, replaceContent } from "./panels.js?v=105";
-import { APP_VERSION } from "./config.js?v=105";
+import { openPanel, closePanel, replaceContent } from "./panels.js?v=106";
+import { APP_VERSION } from "./config.js?v=106";
 
 const versions=[
-  [APP_VERSION,"2027-01-01","history105","histOpen","histCard"],
+  [APP_VERSION,"2027-01-01","history106","histMotion","histCatalog"],
+  ["105","2027-01-01","history105","histOpen","histCard"],
   ["104","2027-01-01","history104","historyLoad","historyRetry"],
   ["103","2027-01-01","history103","historyRead","historyShow"],
   ["102","2027-01-01","historyNew","historyCapture","historyLive","historyMove"],

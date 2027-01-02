@@ -4,7 +4,7 @@
 
 ## Español
 
-Esta carpeta contiene el código fuente de [PaleoColor CL](../README.md), escrita como módulos ES nativos sin dependencias externas ni empaquetador. `index.html` ya trae estos módulos incorporados, así que un cambio aquí se ve en la aplicación solo al generar de nuevo ese archivo. Módulo de entrada de cada página:
+Esta carpeta contiene el código fuente de [PaleoColor CL](../README.md), escrita como módulos ES nativos sin dependencias externas ni empaquetador. Cada página carga un módulo de entrada y ese módulo importa el resto:
 
 | Página | Scripts que carga |
 |---|---|
@@ -12,7 +12,7 @@ Esta carpeta contiene el código fuente de [PaleoColor CL](../README.md), escrit
 | `plantillas.html` | `vendor/qrcode.js` como script clásico y `plantillas.js` como módulo. |
 | `textos.html` | `textos.js` como módulo. |
 
-Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=105`). `tools/sellar_version.py` los reescribe cuando cambia `APP_VERSION` en `config.js`, para que el navegador no mezcle módulos de dos versiones guardados en su caché. Un módulo nuevo debe importarse con ese mismo sufijo.
+Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=106`). `tools/sellar_version.py` los reescribe cuando cambia `APP_VERSION` en `config.js`, para que el navegador no mezcle módulos de dos versiones guardados en su caché. Un módulo nuevo debe importarse con ese mismo sufijo.
 
 ### Módulos
 
@@ -51,11 +51,14 @@ Todos los `import` relativos llevan el sufijo `?v=<versión>` (hoy `?v=105`). `t
 | `panels.js` | Abre y cierra las ventanas, también en navegadores sin diálogos modales. |
 | `recognition.js` | Identifica la lámina comparando los trazos impresos con los contornos del catálogo. |
 | `turn.js` | Calcula el giro con volumen de los animales dibujados de perfil. |
+| `routines.js` | Define los tres movimientos de cada especie, sus nombres y sus tiempos. |
+| `flex.js` | Flexiona las piezas articuladas desde su unión. |
+| `eyes.js` | Dibuja los parpadeos según la posición de los ojos de cada lámina. |
 | [`vendor/`](vendor/README.md) | Bibliotecas de terceros para leer y generar códigos QR. |
 
 ## English
 
-This folder holds the source code of [PaleoColor CL](../README.md), written as native ES modules with no external dependencies and no bundler. `index.html` already embeds these modules, so a change here reaches the application only when that file is generated again. Entry module of each page:
+This folder holds the source code of [PaleoColor CL](../README.md), written as native ES modules with no external dependencies and no bundler. Each page loads one entry module, and that module imports the rest:
 
 | Page | Scripts it loads |
 |---|---|
@@ -63,7 +66,7 @@ This folder holds the source code of [PaleoColor CL](../README.md), written as n
 | `plantillas.html` | `vendor/qrcode.js` as a classic script and `plantillas.js` as a module. |
 | `textos.html` | `textos.js` as a module. |
 
-Every relative `import` carries the `?v=<version>` suffix (today `?v=105`). `tools/sellar_version.py` rewrites them when `APP_VERSION` changes in `config.js`, so that the browser does not mix cached modules from two versions. A new module must be imported with the same suffix.
+Every relative `import` carries the `?v=<version>` suffix (today `?v=106`). `tools/sellar_version.py` rewrites them when `APP_VERSION` changes in `config.js`, so that the browser does not mix cached modules from two versions. A new module must be imported with the same suffix.
 
 ### Modules
 
@@ -102,4 +105,7 @@ Every relative `import` carries the `?v=<version>` suffix (today `?v=105`). `too
 | `panels.js` | Opens and closes the windows, also in browsers without modal dialogs. |
 | `recognition.js` | Identifies the sheet by comparing the printed strokes with the catalogue outlines. |
 | `turn.js` | Computes the turn with volume of the animals drawn in profile. |
+| `routines.js` | Defines the three movements of each species, with their names and timing. |
+| `flex.js` | Bends the jointed parts from their joint. |
+| `eyes.js` | Draws the blinks from the position of the eyes on each sheet. |
 | [`vendor/`](vendor/README.md) | Third-party libraries for reading and generating QR codes. |

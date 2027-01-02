@@ -1,8 +1,10 @@
-import { openPanel, closePanel, replaceContent } from "./panels.js?v=105";
-import { listCharacters, loadCharacter } from "./characters.js?v=105";
-import { APP_VERSION } from "./config.js?v=105";
-import { CharacterAnimator } from "./animation.js?v=105";
-import { TextureSampler } from "./texture.js?v=105";
+import { openPanel, closePanel, replaceContent } from "./panels.js?v=106";
+import { listCharacters, loadCharacter } from "./characters.js?v=106";
+import { APP_VERSION } from "./config.js?v=106";
+import { CharacterAnimator } from "./animation.js?v=106";
+import { TextureSampler } from "./texture.js?v=106";
+
+import { moveName } from "./routines.js?v=106";
 
 const $ = id => document.getElementById(id);
 export function setupGallery(getText, initialList, editPhoto) {
@@ -16,7 +18,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     next.id=canvas.id;
     next.setAttribute("role","img");
     next.setAttribute("aria-label",current?.name||"");
-    next.onclick=listen;
+    next.onclick=interact;
     canvas.replaceWith(next);
     canvas=next;ctx=context;
     return true;
@@ -27,6 +29,27 @@ export function setupGallery(getText, initialList, editPhoto) {
   let playing=autoPlay(), captured=false, flat=false;
 
   let original=null, soundState="idle";
+  const strip=$("moveStrip");
+  const motions=[$("motion0"),$("motion1"),$("motion2")];
+  let active=-1;
+  function highlight(){
+    const selected=player.moves?.manual?.index??-1;
+    if(active===selected)return;
+    active=selected;
+    motions.forEach((button,i)=>button.setAttribute("aria-pressed",String(active===i)));
+  }
+  function cue(index) {
+    if(!current || flat || canvas.hidden)return;
+    playing=true;
+    player.playMove(index,player.startedAt+elapsed);
+    labels();
+    refresh();
+  }
+  motions.forEach((button,i)=>{button.onclick=()=>cue(i);});
+  function interact(){
+    if(playing && !flat)cue(null);
+    listen();
+  }
   // El visor intenta recuperar un lienzo perdido después de volver de la galería.
   const backup=$("flatBackup");
   function fallback(){
@@ -38,6 +61,7 @@ export function setupGallery(getText, initialList, editPhoto) {
         backup.src=png;
         backup.alt=current?.name||"";
         backup.hidden=false;
+        strip.hidden=true;
         canvas.hidden=true;
         $("pauseModel").hidden=$("compareArt").hidden=true;
         note.textContent=getText("flatInfo");
@@ -74,7 +98,58 @@ export function setupGallery(getText, initialList, editPhoto) {
     refresh();
   }
   showBig.onclick=()=>enlarge(!expanded);
-  dialog.addEventListener("cancel",e=>{if(expanded){e.preventDefault();enlarge(false);}});
+  // Un enlace compartido también puede incluir from=plantillas. Sólo volver
+  // por el historial cuando el catálogo abrió realmente este visor.
+  const route=new URLSearchParams(location.search);
+  const fromSheets=route.get("from")==="plantillas" && !!route.get("model");
+  const sheetsUrl="plantillas.html?v="+APP_VERSION;
+  let hasCatalog=false, leaving=false;
+  if(fromSheets && history.length>1){
+    const model=route.get("model");
+    hasCatalog=history.state?.paleoCatalogHop===model;
+    try {
+      if(sessionStorage.getItem("paleoCatalogHop")===model){
+        hasCatalog=true;
+        sessionStorage.removeItem("paleoCatalogHop");
+        history.replaceState({...history.state,paleoCatalogHop:model},"");
+      }
+    } catch { /* El archivo portátil puede no tener almacenamiento. */ }
+    if(!hasCatalog && document.referrer){
+      const ref=new URL(document.referrer), catalog=new URL(sheetsUrl,location.href);
+      hasCatalog=ref.origin===catalog.origin && ref.pathname===catalog.pathname &&
+        ref.searchParams.get("page")===catalog.searchParams.get("page");
+    }
+  }
+  window.addEventListener("pageshow",()=>{leaving=false;});
+  function returnToSheets(id){
+    if(leaving)return;
+    leaving=true;
+    if(hasCatalog){
+      // Imprimir desde la animación reutiliza el listado anterior. Así,
+      // volver desde la ficha no abre otra vez la misma animación.
+      if(!id)return history.back();
+      try {
+        sessionStorage.setItem("paleoPrintSheet",id);
+        return history.back();
+      } catch { /* Abrir la lámina directamente. */ }
+    }
+    const point=/^#top=-?\d{1,5}$/.test(location.hash)
+      ? location.hash+"&item="+encodeURIComponent(id || route.get("model")) : "";
+    location.replace(sheetsUrl+(id?"&id="+encodeURIComponent(id):"")+point);
+  }
+  function back(){
+    if(expanded)return enlarge(false);
+    if(fromSheets && !captured)return returnToSheets();
+    closePanel(dialog);
+  }
+  dialog.addEventListener("cancel",event=>{
+    if(expanded || (fromSheets && !captured)){event.preventDefault();back();}
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && dialog.open && dialog.classList.contains?.("inlineViewer")){
+      event.preventDefault();back();
+    }
+  });
   const hear=$("hearModel");
   function soundLabels(){
     const busy=soundState==="playing"||soundState==="loading";
@@ -94,13 +169,22 @@ export function setupGallery(getText, initialList, editPhoto) {
     if(!player.voiceBox.play())player.voiceBox.onState("error");
   }
   hear.onclick=listen;
-  canvas.onclick=listen;
+  canvas.onclick=interact;
   $("editPhoto").onclick=()=>{
     if(!original)return;
     player.voiceBox.stop();
     Promise.resolve(editPhoto(original)).catch(()=>{note.textContent=getText("photoEditor");});
   };
   function labels(){
+    dialog.classList.toggle("outlineView",!captured);
+    strip.hidden=flat || !current || canvas.hidden;
+    if (current){
+      strip.setAttribute("aria-label",getText("moveLabel"));
+      motions.forEach((button,i)=>{
+        button.textContent=moveName(player.moves.keys[i],document.documentElement.lang);
+      });
+    }
+    highlight();
     soundLabels();
     $("resumeLabel").textContent=getText("resume");
     showBig.disabled=!current;
@@ -154,6 +238,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     const y=flying?height*.51:Math.min(height*.58,floor-(player.groundY-h/2)*scale);
     player.render(ctx, sampler.getParts(), {width:w*scale,height:h*scale,angle:0,
       center:[width/2,y],silent:true,hideBubble:true}, {width,height},player.startedAt+elapsed);
+    highlight();
     if(playing) tick=requestAnimationFrame(draw);
   }
   function refresh(){
@@ -192,6 +277,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     const key=++serial;
     cancelAnimationFrame(tick);
     current=null;
+    strip.hidden=true;
     player.stop();
     canvas.hidden=true;
     $("galleryState").textContent=getText("loadingCharacter");
@@ -243,10 +329,7 @@ export function setupGallery(getText, initialList, editPhoto) {
     pick(id || select.value || "stegouros");
   }
   $("gateModels").onclick=()=>open();
-  $("galleryBack").onclick=()=>{
-    if(expanded){enlarge(false);return;}
-    closePanel(dialog);
-  };
+  $("galleryBack").onclick=back;
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
     dialog.classList.remove("inlineViewer");
@@ -275,7 +358,9 @@ export function setupGallery(getText, initialList, editPhoto) {
     a.click();
   };
   $("openSheet").onclick=()=>{
-    if(current) window.open("plantillas.html?v="+APP_VERSION+"&id="+current.id,"_blank","noopener");
+    if(!current)return;
+    if(fromSheets)return returnToSheets(current.id);
+    location.assign(sheetsUrl+"&id="+encodeURIComponent(current.id));
   };
   if(typeof ResizeObserver==="function")new ResizeObserver(refresh).observe($("galleryStage"));
   window.addEventListener("resize",refresh);

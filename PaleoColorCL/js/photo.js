@@ -1,12 +1,12 @@
-import { CAPTURE, TEMPLATE, UNIT_SQUARE } from "./config.js?v=105";
-import { loadCharacter } from "./characters.js?v=105";
-import { SheetTracker } from "./tracker.js?v=105";
-import { homographyLS, isConvexQuad } from "./geometry.js?v=105";
-import { detectMarkerQuads } from "./marks.js?v=105";
-import { identifyDrawing, frameFromMarkers, refineDrawing } from "./recognition.js?v=105";
-import { TextureSampler } from "./texture.js?v=105";
+import { CAPTURE, TEMPLATE, UNIT_SQUARE } from "./config.js?v=106";
+import { loadCharacter } from "./characters.js?v=106";
+import { SheetTracker } from "./tracker.js?v=106";
+import { homographyLS, isConvexQuad } from "./geometry.js?v=106";
+import { detectMarkerQuads } from "./marks.js?v=106";
+import { identifyDrawing, frameFromMarkers, refineDrawing } from "./recognition.js?v=106";
+import { TextureSampler } from "./texture.js?v=106";
 
-import { drawPhoto } from "./import-photo.js?v=105";
+import { drawPhoto } from "./import-photo.js?v=106";
 
 // Medir el rango real de la fotografía, ignorando píxeles aislados. Un
 // fondo casi negro y una hoja tenue aún pueden tener trazos distinguibles.

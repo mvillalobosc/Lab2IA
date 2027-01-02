@@ -56,13 +56,16 @@ def main():
         templates.append(f'<template id="page-{name}"><style>{css}</style>{links(body)}</template>')
     assets = {p.relative_to(ROOT).as_posix():p.read_text(encoding="utf-8") for p in sorted((ROOT / "assets/characters").glob("*.json"))}
     raw = json.dumps(assets, ensure_ascii=False, separators=(",",":")).replace("<", r"\u003c")
+    sounds = {p.stem:base64.b64encode(p.read_bytes()).decode("ascii") for p in sorted((ROOT / "assets/sounds").glob("*.mp3"))}
+    sound_data = json.dumps(sounds, separators=(",",":"))
     deps = "\n".join((ROOT / "js/vendor" / file).read_text(encoding="utf-8")+"\n;" for file in ("jsQR.js","qrcode.js"))
+    deps += "\nwindow.PALEO_HEIF="+json.dumps((ROOT / "js/vendor/heif-worker.js").read_text(),ensure_ascii=False)+";\n"
     mainjs = """
     (() => {
       "use strict";
       const pages = {index:"app", plantillas:"plantillas", textos:"textos"};
       const query = new URLSearchParams(location.search);
-      const page = Object.hasOwn(pages,query.get("page")) ? query.get("page") : "index";
+      const page = Object.prototype.hasOwnProperty.call(pages,query.get("page")) ? query.get("page") : "index";
       document.body.prepend(document.getElementById("page-"+page).content.cloneNode(true));
       const factories = Object.create(null);
       const loaded = Object.create(null);
@@ -75,7 +78,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#007f77"><title>PaleoColor CL · DIINF USACH</title></head><body>
 <noscript>Activa JavaScript para usar PaleoColor CL.</noscript>""" + "\n".join(templates)
-    for section in (deps, "window.PALEO_ASSETS=" + raw + ";", mainjs):
+    for section in (deps, "window.PALEO_ASSETS=" + raw + ";window.PALEO_SOUNDS=" + sound_data + ";", mainjs):
         result += "\n<script>\n" + section.replace("</script",r"<\/script") + "\n</script>"
     target.parent.mkdir(exist_ok=True,parents=True)
     target.write_text(result + "\n</body></html>",encoding="utf-8")
