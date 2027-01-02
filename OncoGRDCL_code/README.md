@@ -22,7 +22,7 @@ OncoGRDCL_code/
 ├── README.md
 ├── grd_oncologia.R          pipeline completo: cohorte, modelos, prueba en 2024 y SHAP
 └── Resultados_R/
-    ├── tablas/              tablas 01 a 13 de la corrida descrita en Resultados
+    ├── tablas/              tablas 01 a 19 de la corrida descrita en Resultados
     ├── figuras/             figuras 01 a 06 de esa corrida
     └── modelos/             resumen de cada validación cruzada (cv_*.rds)
 ```
@@ -33,8 +33,8 @@ OncoGRDCL_code/
 2. **Atributos y variables proxy.** Arma un one-hot completo, sin categoría de referencia, para que ningún nivel quede fuera del SHAP por estrato. Descarta un atributo si su V de Cramér o su Spearman con el desenlace supera 0,8, o si su AUC univariado supera 0,90 (criterios de la propuesta).
 3. **Validación cruzada.** Usa cinco pliegues agrupados por paciente y el espacio de búsqueda de la Tabla 7 de la propuesta para regresión logística (glmnet), Random Forest (ranger) y XGBoost. Dentro de cada modelo elige la configuración con mayor F1 medio, descartando las que tienen una desviación estándar sobre 0,10. Entre modelos, si la diferencia de F1 es menor a 0,03, decide el menor Brier, luego el mayor AUPRC y luego el mayor AUC.
 4. **Modelos finales y prueba en 2024.** Reajusta cada modelo con todo el entrenamiento, lo evalúa en 2024 con intervalos bootstrap de 500 remuestreos y revisa los criterios de éxito de la propuesta.
-5. **Explicabilidad.** Calcula la importancia global SHAP promediada sobre todas las clases de cada desenlace y selecciona las variables que quedan entre las cinco primeras con al menos 5 % de la importancia. Calcula además los perfiles por nivel de cada variable (para la clase más alta), las cinco interacciones más fuertes, 50 casos locales, la estabilidad de la selección en 20 réplicas bootstrap, submodelos por grupo de cáncer y por estrato cuando una variable concentra más del 30 % de la importancia, y una sensibilidad que entrena sin 2020 y 2021.
-6. **Análisis complementarios (secciones 1.5 a 1.7 del script).** Compara los egresos de adultos con y sin cáncer, estima el odds ratio del ingreso de urgencia para la muerte hospitalaria con una regresión sin penalización, y mide el reingreso por urgencia a 30 y 90 días entre 2022 y 2024.
+5. **Explicabilidad.** Calcula la importancia global SHAP promediada sobre todas las clases de cada desenlace y selecciona las variables que quedan entre las cinco primeras con al menos 5 % de la importancia. Calcula además los perfiles por nivel de cada variable (para la clase más alta), las cinco interacciones más fuertes, 50 casos locales, la estabilidad de la selección en 20 réplicas bootstrap, submodelos por grupo de cáncer y por estrato cuando una variable concentra más del 30 % de la importancia, y una sensibilidad que entrena sin 2020 y 2021. La selección se contrasta con variantes de la cohorte y de los atributos (todos los egresos de 2024, solo adultos, sin el grupo de cáncer, con el hospital como atributo y severidad sin el código 0) y con la importancia por permutación en los tres modelos finales.
+6. **Análisis complementarios (secciones 1.5 a 1.7 del script).** Compara los egresos de adultos con y sin cáncer, estima el odds ratio del ingreso de urgencia para la muerte hospitalaria con una regresión sin penalización, y mide el reingreso por urgencia a 30 y 90 días entre 2022 y 2024. Estos análisis usan los diagnósticos secundarios para marcar metástasis, cuidados paliativos y condiciones crónicas, y reportan intervalos robustos por hospital o por paciente.
 
 El código se aparta de la propuesta en tres puntos, y cada uno está justificado en los comentarios del script:
 
@@ -46,13 +46,13 @@ El código se aparta de la propuesta en tres puntos, y cada uno está justificad
 
 ### Requisitos
 
-R 4.2 o superior y cinco paquetes de CRAN:
+R 4.2 o superior y seis paquetes de CRAN:
 
 ```r
-install.packages(c("data.table", "glmnet", "ranger", "xgboost", "ggplot2"))
+install.packages(c("data.table", "glmnet", "ranger", "xgboost", "ggplot2", "sandwich"))
 ```
 
-El script usa `iconv` y `awk` del sistema para convertir la codificación de cada año y descartar filas mal formadas, así que está pensado para Linux o macOS. El código se probó con R 4.4 y xgboost 3.4.2 en Linux.
+El script usa `iconv` y `awk` del sistema para convertir la codificación de cada año y descartar filas mal formadas, así que está pensado para Linux o macOS. El código se probó con R 4.4 y R 4.5, con xgboost 3.4.2, en Linux.
 
 ---
 
@@ -82,7 +82,7 @@ Con 2 núcleos, la validación cruzada del Random Forest de mortalidad, que corr
 
 ### Resultados
 
-Esta sección muestra la corrida del 6 y 7 de diciembre de 2026, con los archivos GRD descargados por Manuel Villalobos Cid. Cada cifra sale de un archivo de `Resultados_R/tablas/`, que se indica en cada tabla. La validación cruzada de mortalidad corrió con una versión anterior del script que solo difería en cómo guarda los puntos de control; los cálculos son los mismos.
+Esta sección muestra la corrida del 2 de enero de 2027, con los archivos GRD descargados por Manuel Villalobos Cid. Cada cifra sale de un archivo de `Resultados_R/tablas/`, que se indica en cada tabla. La validación cruzada se toma de los resúmenes `cv_*.rds` (corrida del 6 y 7 de diciembre de 2026) y los modelos finales se reajustan con la configuración elegida.
 
 #### Cohorte
 
@@ -113,6 +113,19 @@ Distribución de los desenlaces por año (`02_desenlaces_por_anio.csv`):
 | Consumo | 0 | 37,4 % | 31,6 % | 31,9 % | 33,1 % | 33,5 % | 33,6 % |
 | Consumo | 1 | 32,9 % | 34,2 % | 34,0 % | 33,3 % | 32,5 % | 30,9 % |
 | Consumo | 2 | 29,8 % | 34,2 % | 34,0 % | 33,6 % | 34,1 % | 35,5 % |
+
+#### Codificación por año
+
+El agrupador asigna la severidad con los diagnósticos codificados, así que la tendencia de la severidad se lee junto con la de la codificación (`02_codificacion_por_anio.csv`). Los diagnósticos secundarios no son atributos de los modelos.
+
+| Año | Egresos | Hospitales | Severidad 3 (%) | Severidad 0 (%) | Diagnósticos secundarios (media) | Sin secundarios (%) | Metástasis (%) | Código paliativo (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 46.240 | 65 | 19,1 | 12,4 | 4,14 | 14,1 | 14,8 | 3,8 |
+| 2020 | 35.293 | 65 | 22,4 | 7,9 | 4,43 | 12,9 | 16,1 | 3,8 |
+| 2021 | 38.835 | 65 | 21,4 | 11,7 | 4,52 | 12,5 | 15,5 | 3,0 |
+| 2022 | 44.826 | 65 | 22,4 | 14,1 | 4,73 | 12,4 | 15,1 | 2,3 |
+| 2023 | 51.784 | 68 | 22,9 | 15,9 | 5,07 | 11,4 | 15,5 | 2,5 |
+| 2024 | 55.108 | 72 | 24,2 | 16,0 | 5,46 | 9,9 | 16,1 | 2,8 |
 
 #### Variables proxy
 
@@ -304,15 +317,53 @@ La sección 1.5 del script vuelve a leer los seis archivos completos, aplica las
 | Consumo alto (%) | 32,8 | 21,0 | 33,6 | 16,2 |
 | Estadía mediana (días) | 4 | 3 | 4 | 3 |
 
-| Desenlace | OR ajustado | IC 95 % |
-|---|---|---|
-| Muerte | 1,31 | 1,29 a 1,34 |
-| Severidad 3 | 0,94 | 0,93 a 0,95 |
-| Consumo alto | 1,76 | 1,75 a 1,78 |
+| Ajuste | Desenlace | Egresos | Cáncer (%) | Sin cáncer (%) | OR ajustado | IC 95 % |
+|---|---|---:|---:|---:|---:|---|
+| Edad, sexo y previsión | Muerte | 3.918.953 | 5,7 | 4,1 | 1,31 | 1,29 a 1,34 |
+| Edad, sexo y previsión | Severidad 3 | 3.918.953 | 21,4 | 21,6 | 0,94 | 0,93 a 0,95 |
+| Edad, sexo y previsión | Consumo alto | 3.918.953 | 32,8 | 21,0 | 1,76 | 1,75 a 1,78 |
+| Lo anterior más el año | Muerte | 3.918.953 | 5,7 | 4,1 | 1,32 | 1,30 a 1,34 |
+| Lo anterior más el año | Severidad 3 | 3.918.953 | 21,4 | 21,6 | 0,93 | 0,92 a 0,94 |
+| Lo anterior más el año | Consumo alto | 3.918.953 | 32,8 | 21,0 | 1,76 | 1,74 a 1,77 |
+| Lo anterior más el tipo de ingreso | Muerte | 3.918.953 | 5,7 | 4,1 | 2,28 | 2,24 a 2,33 |
+| Lo anterior más el tipo de ingreso | Severidad 3 | 3.918.953 | 21,4 | 21,6 | 1,75 | 1,73 a 1,77 |
+| Lo anterior más el tipo de ingreso | Consumo alto | 3.918.953 | 32,8 | 21,0 | 2,26 | 2,24 a 2,28 |
+| Edad, sexo, previsión y año, solo ingresos electivos | Muerte | 1.607.814 | 0,9 | 0,2 | 3,72 | 3,50 a 3,96 |
+| Edad, sexo, previsión y año, solo ingresos electivos | Severidad 3 | 1.607.814 | 9,2 | 3,6 | 2,58 | 2,53 a 2,63 |
+| Edad, sexo, previsión y año, solo ingresos electivos | Consumo alto | 1.607.814 | 23,8 | 12,5 | 2,05 | 2,03 a 2,08 |
+| Edad, sexo, previsión y año, solo ingresos de urgencia | Muerte | 2.295.315 | 14,9 | 6,7 | 2,18 | 2,14 a 2,22 |
+| Edad, sexo, previsión y año, solo ingresos de urgencia | Severidad 3 | 2.295.315 | 45,4 | 33,4 | 1,47 | 1,45 a 1,49 |
+| Edad, sexo, previsión y año, solo ingresos de urgencia | Consumo alto | 2.295.315 | 50,5 | 26,7 | 2,64 | 2,61 a 2,68 |
+
+Al ajustar por el tipo de ingreso, el odds ratio de la severidad 3 pasa de menor que 1 a mayor que 1: los egresos con cáncer tienen menos ingresos de urgencia que el resto, y los ingresos de urgencia tienen más severidad en ambos grupos.
+
+Egresos válidos de todas las edades con cáncer solo entre los diagnósticos secundarios (`15_cancer_secundario.csv`):
+
+| Grupo | Egresos | Muertes | Muerte (%) |
+|---|---:|---:|---:|
+| Cáncer como diagnóstico principal (la cohorte) | 272.086 | 14.882 | 5,5 |
+| Cáncer solo entre los diagnósticos secundarios | 226.517 | 15.493 | 6,8 |
+| ... con diagnóstico principal distinto de una sesión de tratamiento (Z51) | 149.584 | 15.451 | 10,3 |
+| ... con una sesión de tratamiento (Z51) como diagnóstico principal | 76.933 | 42 | 0,1 |
 
 #### Ingreso de urgencia y muerte hospitalaria
 
-La sección 1.6 ajusta una regresión logística sin penalización sobre la cohorte completa, con los once atributos, para reportar el odds ratio del ingreso de urgencia frente al electivo con su intervalo de confianza (`16_or_urgencia_muerte.csv`). La mortalidad es 14,4 % en los ingresos de urgencia y 0,9 % en los electivos, y el odds ratio ajustado es 8,72 (IC 95 %: 8,04 a 9,45). Los coeficientes de la regresión penalizada (`06_odds_ratios_LR.csv`) están encogidos y no tienen intervalo, por lo que no se usan para este odds ratio.
+La sección 1.6 ajusta una regresión logística sin penalización sobre la cohorte, con los once atributos, para reportar el odds ratio del ingreso de urgencia frente al electivo (`16_or_urgencia_muerte.csv`). La tabla `16_or_urgencia_muerte_variantes.csv` repite la estimación en subconjuntos de la cohorte y en un modelo sin la procedencia ni la sala de ingreso, que están muy asociadas al tipo de ingreso, con el intervalo de Wald y el intervalo robusto por hospital (paquete sandwich), porque los egresos de un mismo hospital no son independientes. Los coeficientes de la regresión penalizada (`06_odds_ratios_LR.csv`) están encogidos y no tienen intervalo, por lo que no se usan para este odds ratio.
+
+| Variante | Egresos | Muerte en urgencia (%) | Muerte en electivos (%) | OR ajustado | IC 95 % | IC 95 % robusto por hospital |
+|---|---:|---:|---:|---:|---|---|
+| Cohorte completa, once atributos | 272.086 | 14,4 | 0,9 | 8,72 | 8,04 a 9,45 | 7,09 a 10,72 |
+| Egresos sin metástasis (C77-C79) | 229.876 | 11,9 | 0,7 | 7,42 | 6,72 a 8,19 | 5,92 a 9,30 |
+| Egresos sin metástasis ni código de cuidados paliativos (Z51.5) | 225.539 | 11,4 | 0,7 | 7,42 | 6,70 a 8,22 | 5,94 a 9,27 |
+| Cohorte completa, sin procedencia ni sala de ingreso en el modelo | 272.086 | 14,4 | 0,9 | 14,92 | 14,12 a 15,78 | 12,20 a 18,26 |
+| Adultos (18 años o más) | 258.373 | 14,9 | 0,9 | 9,03 | 8,32 a 9,80 | 7,33 a 11,12 |
+
+Marcadores de enfermedad avanzada entre los diagnósticos secundarios (`16_marcadores_enfermedad_avanzada.csv`):
+
+| Marcador | Egresos con el marcador (%) | Muertes con el marcador (%) | Muerte entre los egresos con el marcador (%) |
+|---|---:|---:|---:|
+| Metástasis (C77-C79) | 15,5 | 38,0 | 13,4 |
+| Código de cuidados paliativos (Z51.5) | 3,0 | 10,7 | 19,7 |
 
 #### Reingreso por urgencia (2022-2024)
 
@@ -370,18 +421,32 @@ Reingreso por tipo de ingreso del egreso índice, grupo de cáncer, número de c
 
 El porcentaje acumulado de egresos índice con reingreso por urgencia, día a día hasta los 90 días, está en `17_reingreso_curva.csv` (todos los egresos, por tipo de ingreso del egreso índice y por número de condiciones crónicas; solo egresos con 90 días de seguimiento).
 
-Odds ratios del reingreso por urgencia a 30 días, ajustados por grupo de edad, sexo, tipo de ingreso, grupo de cáncer y cada condición (`17_reingreso_urgencia_or.csv`, que trae también los de edad, sexo y grupo de cáncer). Los intervalos no corrigen por los pacientes con varios egresos índice.
+Odds ratios del reingreso por urgencia a 30 días, ajustados por grupo de edad, sexo, tipo de ingreso, grupo de cáncer y cada condición (`17_reingreso_urgencia_or.csv`, que trae también los de edad, sexo y grupo de cáncer). Como un paciente aporta varios egresos índice, la tabla trae el intervalo de Wald y el intervalo robusto por paciente.
 
-| Término | OR ajustado | IC 95 % |
-|---|---:|---|
-| `TIPOEMERGENCY` | 2,42 | 2,32 a 2,52 |
-| `DIABETESTRUE` | 1,10 | 1,04 a 1,16 |
-| `HYPERTENSIONTRUE` | 1,01 | 0,96 a 1,06 |
-| `HEART_FAILURETRUE` | 1,09 | 0,97 a 1,24 |
-| `CHRONIC_KIDNEY_DISEASETRUE` | 1,33 | 1,22 a 1,45 |
-| `COPDTRUE` | 1,07 | 0,95 a 1,19 |
-| `OBESITYTRUE` | 1,01 | 0,94 a 1,08 |
-| `METASTASISTRUE` | 1,25 | 1,19 a 1,32 |
+| Término | OR ajustado | IC 95 % | IC 95 % robusto por paciente |
+|---|---:|---|---|
+| `TIPOEMERGENCY` | 2,42 | 2,32 a 2,52 | 2,31 a 2,53 |
+| `DIABETESTRUE` | 1,10 | 1,04 a 1,16 | 1,04 a 1,16 |
+| `HYPERTENSIONTRUE` | 1,01 | 0,96 a 1,06 | 0,96 a 1,06 |
+| `HEART_FAILURETRUE` | 1,09 | 0,97 a 1,24 | 0,96 a 1,25 |
+| `CHRONIC_KIDNEY_DISEASETRUE` | 1,33 | 1,22 a 1,45 | 1,22 a 1,45 |
+| `COPDTRUE` | 1,07 | 0,95 a 1,19 | 0,95 a 1,20 |
+| `OBESITYTRUE` | 1,01 | 0,94 a 1,08 | 0,94 a 1,09 |
+| `METASTASISTRUE` | 1,25 | 1,19 a 1,32 | 1,18 a 1,33 |
+
+El mismo modelo ajustado por separado en adultos y en menores de 18 años (`17_reingreso_urgencia_or_edad.csv`; las filas `edad` y `edad_y_tipo_ingreso_indice` de `17_reingreso_urgencia.csv` traen los porcentajes de cada grupo):
+
+| Edad | Egresos índice | Pacientes | Reingreso 30 días (%) | Tras ingreso electivo (%) | Tras ingreso de urgencia (%) | OR del ingreso de urgencia | IC 95 % robusto por paciente |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 18 años o más | 132.319 | 98.750 | 7,5 | 4,7 | 14,5 | 2,62 | 2,49 a 2,75 |
+| Menores de 18 años | 6.674 | 2.363 | 24,0 | 21,6 | 28,9 | 1,43 | 1,26 a 1,62 |
+
+Ingresos de urgencia por cáncer con fecha de ingreso en 2023 o 2024 (34.505 ingresos de 28.757 pacientes, con 5.065 muertes) según si el paciente tuvo un egreso anterior en los 365 días previos (`17_urgencia_hospitalizacion_previa.csv`). Un egreso anterior es el que tiene fecha de alta previa al día del ingreso. La segunda definición incluye los episodios ambulatorios y las sesiones de tratamiento que registran los archivos. El odds ratio de muerte hospitalaria compara a los pacientes con egreso previo con los que no lo tienen, ajustado por grupo de edad, sexo, grupo de cáncer y metástasis.
+
+| Egreso previo | Sin egreso previo (%) | Muertes sin egreso previo (%) | Muerte sin egreso previo (%) | Muerte con egreso previo (%) | OR con egreso previo | IC 95 % robusto por paciente |
+|---|---:|---:|---:|---:|---:|---|
+| Con cáncer como diagnóstico principal | 76,0 | 71,0 | 13,7 | 17,7 | 1,49 | 1,39 a 1,60 |
+| Con un código de cáncer en cualquier diagnóstico | 70,1 | 62,9 | 13,2 | 18,2 | 1,59 | 1,49 a 1,70 |
 
 #### Sensibilidad sin pandemia
 
@@ -392,6 +457,84 @@ El modelo elegido, reentrenado sin 2020 ni 2021 y evaluado en 2024 (`13_sensibil
 | Mortalidad | 142.850 | 0,322 | 0,866 | 0,232 | 0,0458 | 0,322 |
 | Severidad | 142.850 | 0,559 | 0,786 | 0,580 | 0,1417 | 0,554 |
 | Consumo | 142.850 | 0,589 | 0,775 | 0,645 | 0,1726 | 0,583 |
+
+#### Comprobaciones de la selección
+
+Cada comprobación usa la configuración elegida del XGBoost y la misma regla de selección (entre las cinco primeras y al menos 5 % de la importancia). Las dos primeras usan el modelo final; las demás reajustan el modelo. Entre paréntesis va el porcentaje de la importancia SHAP de cada atributo seleccionado (`18_comprobaciones_seleccion_*.csv`); el AUC es el de los egresos de 2024 de cada comprobación (`18_comprobaciones_metricas_*.csv`).
+
+| Desenlace | Comprobación | Episodios de entrenamiento | Episodios de 2024 | AUC | Atributos seleccionados |
+|---|---|---:|---:|---:|---|
+| Mortalidad | Selección principal (5.000 egresos de 2024) | -- | -- | -- | ADMISSION_TYPE (54,4), ADMISSION_WARD (13,0), CANCER_GROUP (12,3), AGE (8,3), ADMISSION_SOURCE (7,8) |
+| Mortalidad | SHAP sobre todos los egresos de 2024 | 216.978 | 55.108 | 0,866 | ADMISSION_TYPE (54,5), ADMISSION_WARD (12,9), CANCER_GROUP (12,3), AGE (8,2), ADMISSION_SOURCE (8,0) |
+| Mortalidad | Sin pacientes con egresos en 2022 o 2023 | 216.978 | 46.057 | 0,870 | ADMISSION_TYPE (54,5), ADMISSION_WARD (12,9), CANCER_GROUP (12,5), ADMISSION_SOURCE (8,0), AGE (8,0) |
+| Mortalidad | Solo adultos (18 años o más) | 205.756 | 52.617 | 0,865 | ADMISSION_TYPE (55,5), ADMISSION_WARD (13,3), CANCER_GROUP (12,9), ADMISSION_SOURCE (7,4), AGE (6,8) |
+| Mortalidad | Sin el grupo de cáncer como atributo | 216.978 | 55.108 | 0,856 | ADMISSION_TYPE (57,8), ADMISSION_WARD (16,5), AGE (10,7), ADMISSION_SOURCE (7,4) |
+| Mortalidad | Con el hospital como atributo adicional | 216.978 | 55.108 | 0,868 | ADMISSION_TYPE (55,7), ADMISSION_WARD (12,3), CANCER_GROUP (10,9), ADMISSION_SOURCE (8,1), AGE (7,8) |
+| Severidad | Selección principal (5.000 egresos de 2024) | -- | -- | -- | ADMISSION_TYPE (29,5), ADMISSION_WARD (23,3), CANCER_GROUP (17,3), ADMISSION_SOURCE (8,5), REGION (8,2) |
+| Severidad | SHAP sobre todos los egresos de 2024 | 216.978 | 55.108 | 0,785 | ADMISSION_TYPE (29,4), ADMISSION_WARD (23,4), CANCER_GROUP (17,4), ADMISSION_SOURCE (8,5), REGION (7,9) |
+| Severidad | Sin pacientes con egresos en 2022 o 2023 | 216.978 | 46.057 | 0,789 | ADMISSION_TYPE (29,6), ADMISSION_WARD (23,1), CANCER_GROUP (17,4), ADMISSION_SOURCE (8,6), REGION (7,9) |
+| Severidad | Solo adultos (18 años o más) | 205.756 | 52.617 | 0,786 | ADMISSION_TYPE (30,7), ADMISSION_WARD (22,5), CANCER_GROUP (17,5), ADMISSION_SOURCE (8,6), REGION (8,0) |
+| Severidad | Sin el grupo de cáncer como atributo | 216.978 | 55.108 | 0,753 | ADMISSION_TYPE (36,7), ADMISSION_WARD (28,1), REGION (8,6), ADMISSION_SOURCE (8,2), AGE (6,3) |
+| Severidad | Con el hospital como atributo adicional | 216.978 | 55.108 | 0,801 | ADMISSION_TYPE (27,5), ADMISSION_WARD (21,8), CANCER_GROUP (16,1), HOSPITAL (13,6), ADMISSION_SOURCE (9,1) |
+| Severidad | Sin los episodios de severidad 0 (tres clases) | 189.386 | 46.303 | 0,742 | ADMISSION_TYPE (31,2), CANCER_GROUP (19,5), ADMISSION_WARD (17,6), AGE (8,2), REGION (8,0) |
+| Consumo | Selección principal (5.000 egresos de 2024) | -- | -- | -- | CANCER_GROUP (49,4), ADMISSION_WARD (13,5), ADMISSION_TYPE (12,1), AGE (7,7), REGION (5,7) |
+| Consumo | SHAP sobre todos los egresos de 2024 | 216.978 | 55.108 | 0,774 | CANCER_GROUP (49,7), ADMISSION_WARD (13,5), ADMISSION_TYPE (12,0), AGE (7,6), REGION (5,7) |
+| Consumo | Sin pacientes con egresos en 2022 o 2023 | 216.978 | 46.057 | 0,775 | CANCER_GROUP (50,0), ADMISSION_WARD (13,2), ADMISSION_TYPE (11,9), AGE (7,6), REGION (5,7) |
+| Consumo | Solo adultos (18 años o más) | 205.756 | 52.617 | 0,772 | CANCER_GROUP (49,8), ADMISSION_WARD (12,9), ADMISSION_TYPE (12,0), AGE (7,1), REGION (5,8) |
+| Consumo | Sin el grupo de cáncer como atributo | 216.978 | 55.108 | 0,700 | ADMISSION_WARD (26,8), ADMISSION_TYPE (26,2), AGE (12,9), SEX (10,6), REGION (8,2) |
+| Consumo | Con el hospital como atributo adicional | 216.978 | 55.108 | 0,792 | CANCER_GROUP (47,2), HOSPITAL (12,8), ADMISSION_WARD (11,8), ADMISSION_TYPE (11,2), AGE (6,4) |
+
+#### Comparación con la importancia por permutación
+
+La importancia por permutación de cada atributo es el aumento medio de la pérdida logarítmica en 10.000 egresos de 2024 al permutar juntas todas sus columnas (cinco permutaciones), en los tres modelos finales. La tabla muestra el lugar de cada atributo según SHAP (XGBoost) y según la permutación en cada modelo (`19_comparacion_metodos_*.csv`); el resumen con la correlación de Spearman está en `19_comparacion_metodos_resumen_*.csv`.
+
+| Desenlace | Atributo | SHAP (%) | Seleccionado | Lugar SHAP | Lugar permutación LR | Lugar permutación RF | Lugar permutación XGBoost |
+|---|---|---:|---|---:|---:|---:|---:|
+| Mortalidad | `ADMISSION_TYPE` | 54,4 | sí | 1 | 1 | 1 | 1 |
+| Mortalidad | `ADMISSION_WARD` | 13,0 | sí | 2 | 2 | 2 | 2 |
+| Mortalidad | `CANCER_GROUP` | 12,3 | sí | 3 | 4 | 4 | 4 |
+| Mortalidad | `AGE` | 8,3 | sí | 4 | 3 | 5 | 3 |
+| Mortalidad | `ADMISSION_SOURCE` | 7,8 | sí | 5 | 5 | 3 | 5 |
+| Mortalidad | `REGION` | 1,7 | no | 6 | 6 | 6 | 6 |
+| Mortalidad | `HEALTH_SERVICE_ZONE` | 1,1 | no | 7 | 8 | 9 | 8 |
+| Mortalidad | `INSURANCE` | 0,5 | no | 8 | 7 | 8 | 7 |
+| Mortalidad | `SEX` | 0,5 | no | 9 | 10 | 7 | 11 |
+| Mortalidad | `FOREIGN` | 0,2 | no | 10 | 9 | 10 | 9 |
+| Mortalidad | `INDIGENOUS` | 0,1 | no | 11 | 11 | 11 | 10 |
+| Severidad | `ADMISSION_TYPE` | 29,5 | sí | 1 | 1 | 1 | 2 |
+| Severidad | `ADMISSION_WARD` | 23,3 | sí | 2 | 2 | 2 | 1 |
+| Severidad | `CANCER_GROUP` | 17,3 | sí | 3 | 3 | 3 | 3 |
+| Severidad | `ADMISSION_SOURCE` | 8,5 | sí | 4 | 4 | 4 | 4 |
+| Severidad | `REGION` | 8,2 | sí | 5 | 5 | 5 | 5 |
+| Severidad | `AGE` | 5,3 | no | 6 | 7 | 6 | 6 |
+| Severidad | `HEALTH_SERVICE_ZONE` | 4,7 | no | 7 | 6 | 7 | 7 |
+| Severidad | `INSURANCE` | 1,7 | no | 8 | 8 | 9 | 8 |
+| Severidad | `SEX` | 1,2 | no | 9 | 9 | 8 | 9 |
+| Severidad | `FOREIGN` | 0,2 | no | 10 | 11 | 11 | 11 |
+| Severidad | `INDIGENOUS` | 0,2 | no | 11 | 10 | 10 | 10 |
+| Consumo | `CANCER_GROUP` | 49,4 | sí | 1 | 1 | 1 | 1 |
+| Consumo | `ADMISSION_WARD` | 13,5 | sí | 2 | 2 | 2 | 2 |
+| Consumo | `ADMISSION_TYPE` | 12,1 | sí | 3 | 3 | 3 | 3 |
+| Consumo | `AGE` | 7,7 | sí | 4 | 9 | 4 | 4 |
+| Consumo | `REGION` | 5,7 | sí | 5 | 4 | 6 | 5 |
+| Consumo | `HEALTH_SERVICE_ZONE` | 3,8 | no | 6 | 6 | 8 | 7 |
+| Consumo | `ADMISSION_SOURCE` | 3,3 | no | 7 | 5 | 5 | 6 |
+| Consumo | `SEX` | 2,2 | no | 8 | 7 | 7 | 8 |
+| Consumo | `INSURANCE` | 1,8 | no | 9 | 8 | 9 | 9 |
+| Consumo | `FOREIGN` | 0,4 | no | 10 | 11 | 11 | 11 |
+| Consumo | `INDIGENOUS` | 0,1 | no | 11 | 10 | 10 | 10 |
+
+| Desenlace | Modelo | Spearman con SHAP | Seleccionados por SHAP entre los cinco primeros por permutación |
+|---|---|---:|---:|
+| Mortalidad | LR | 0,97 | 5 de 5 |
+| Mortalidad | RF | 0,94 | 5 de 5 |
+| Mortalidad | XGB | 0,95 | 5 de 5 |
+| Severidad | LR | 0,98 | 5 de 5 |
+| Severidad | RF | 0,98 | 5 de 5 |
+| Severidad | XGB | 0,98 | 5 de 5 |
+| Consumo | LR | 0,85 | 4 de 5 |
+| Consumo | RF | 0,95 | 4 de 5 |
+| Consumo | XGB | 0,98 | 5 de 5 |
 
 ---
 
@@ -423,7 +566,7 @@ OncoGRDCL_code/
 ├── README.md
 ├── grd_oncologia.R          full pipeline: cohort, models, 2024 test and SHAP
 └── Resultados_R/
-    ├── tablas/              tables 01 to 13 of the run described in Results
+    ├── tablas/              tables 01 to 19 of the run described in Results
     ├── figuras/             figures 01 to 06 of that run
     └── modelos/             summary of each cross-validation (cv_*.rds)
 ```
@@ -434,8 +577,8 @@ OncoGRDCL_code/
 2. **Attributes and proxy variables.** Builds a full one-hot encoding, without a reference category, so that no level is left out of the stratified SHAP analysis. An attribute is dropped if its Cramér's V or Spearman correlation with the outcome is above 0.8, or if its univariate AUC is above 0.90 (proposal criteria).
 3. **Cross-validation.** Uses five folds grouped by patient and the search space of Table 7 of the proposal for logistic regression (glmnet), random forest (ranger) and XGBoost. Within each model it keeps the configuration with the highest mean F1, discarding those with a standard deviation above 0.10. Between models, if the F1 difference is below 0.03, the lowest Brier score decides, then the highest AUPRC and then the highest AUC.
 4. **Final models and 2024 test.** Refits each model on the full training set, evaluates it on 2024 with bootstrap intervals from 500 resamples and checks the success criteria of the proposal.
-5. **Explainability.** Computes the global SHAP importance averaged over all the classes of each outcome and selects the variables that rank among the first five with at least 5% of the importance. It also computes the profile of each variable by level (for the highest class), the five strongest interactions, 50 local cases, the stability of the selection over 20 bootstrap replicates, submodels by cancer group and by stratum when one variable holds more than 30% of the importance, and a sensitivity analysis that trains without 2020 and 2021.
-6. **Complementary analyses (sections 1.5 to 1.7 of the script).** Compares adult discharges with and without cancer, estimates the odds ratio of emergency admission for in-hospital death with an unpenalised regression, and measures emergency readmission at 30 and 90 days between 2022 and 2024.
+5. **Explainability.** Computes the global SHAP importance averaged over all the classes of each outcome and selects the variables that rank among the first five with at least 5% of the importance. It also computes the profile of each variable by level (for the highest class), the five strongest interactions, 50 local cases, the stability of the selection over 20 bootstrap replicates, submodels by cancer group and by stratum when one variable holds more than 30% of the importance, and a sensitivity analysis that trains without 2020 and 2021. The selection is contrasted with variants of the cohort and of the attributes (all the 2024 discharges, adults only, without the cancer group, with the hospital as an attribute, and severity without code 0) and with the permutation importance in the three final models.
+6. **Complementary analyses (sections 1.5 to 1.7 of the script).** Compares adult discharges with and without cancer, estimates the odds ratio of emergency admission for in-hospital death with an unpenalised regression, and measures emergency readmission at 30 and 90 days between 2022 and 2024. These analyses use the secondary diagnoses to flag metastasis, palliative care and chronic conditions, and report intervals with standard errors clustered by hospital or by patient.
 
 The code departs from the proposal in three points, each justified in the script comments:
 
@@ -447,13 +590,13 @@ The code departs from the proposal in three points, each justified in the script
 
 ### Requirements
 
-R 4.2 or later and five CRAN packages:
+R 4.2 or later and six CRAN packages:
 
 ```r
-install.packages(c("data.table", "glmnet", "ranger", "xgboost", "ggplot2"))
+install.packages(c("data.table", "glmnet", "ranger", "xgboost", "ggplot2", "sandwich"))
 ```
 
-The script calls the system tools `iconv` and `awk` to convert the encoding of each year and to drop malformed rows, so it targets Linux or macOS. The code was tested with R 4.4 and xgboost 3.4.2 on Linux.
+The script calls the system tools `iconv` and `awk` to convert the encoding of each year and to drop malformed rows, so it targets Linux or macOS. The code was tested with R 4.4 and R 4.5, with xgboost 3.4.2, on Linux.
 
 ---
 
@@ -483,7 +626,7 @@ With 2 cores, the random forest cross-validation for mortality, which ran withou
 
 ### Results
 
-This section reports the run of 6 and 7 December 2026, with the DRG files downloaded by Manuel Villalobos Cid. Every figure comes from a file in `Resultados_R/tablas/`, named in each table. The mortality cross-validation ran with an earlier version of the script that differed only in how it saves checkpoints; the computations are the same.
+This section reports the run of 2 January 2027, with the DRG files downloaded by Manuel Villalobos Cid. Every figure comes from a file in `Resultados_R/tablas/`, named in each table. The cross-validation is taken from the `cv_*.rds` summaries (run of 6 and 7 December 2026) and the final models are refitted with the selected configuration.
 
 #### Cohort
 
@@ -514,6 +657,19 @@ Outcome distribution by year (`02_desenlaces_por_anio.csv`):
 | Resource use | 0 | 37.4% | 31.6% | 31.9% | 33.1% | 33.5% | 33.6% |
 | Resource use | 1 | 32.9% | 34.2% | 34.0% | 33.3% | 32.5% | 30.9% |
 | Resource use | 2 | 29.8% | 34.2% | 34.0% | 33.6% | 34.1% | 35.5% |
+
+#### Coding by year
+
+The grouper assigns the severity level from the coded diagnoses, so the trend of severity is read together with the trend of coding (`02_codificacion_por_anio.csv`). The secondary diagnoses are not attributes of the models.
+
+| Year | Discharges | Hospitals | Severity 3 (%) | Severity 0 (%) | Secondary diagnoses (mean) | No secondary diagnoses (%) | Metastasis (%) | Palliative code (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 46,240 | 65 | 19.1 | 12.4 | 4.14 | 14.1 | 14.8 | 3.8 |
+| 2020 | 35,293 | 65 | 22.4 | 7.9 | 4.43 | 12.9 | 16.1 | 3.8 |
+| 2021 | 38,835 | 65 | 21.4 | 11.7 | 4.52 | 12.5 | 15.5 | 3.0 |
+| 2022 | 44,826 | 65 | 22.4 | 14.1 | 4.73 | 12.4 | 15.1 | 2.3 |
+| 2023 | 51,784 | 68 | 22.9 | 15.9 | 5.07 | 11.4 | 15.5 | 2.5 |
+| 2024 | 55,108 | 72 | 24.2 | 16.0 | 5.46 | 9.9 | 16.1 | 2.8 |
 
 #### Proxy variables
 
@@ -705,15 +861,53 @@ Section 1.5 of the script reads the six complete files again, applies the same v
 | High use (%) | 32.8 | 21.0 | 33.6 | 16.2 |
 | Median stay (days) | 4 | 3 | 4 | 3 |
 
-| Outcome | Adjusted OR | 95% CI |
-|---|---|---|
-| Death | 1.31 | 1.29 to 1.34 |
-| Severity 3 | 0.94 | 0.93 to 0.95 |
-| High resource use | 1.76 | 1.75 to 1.78 |
+| Adjustment | Outcome | Discharges | Cancer (%) | Without cancer (%) | Adjusted OR | 95% CI |
+|---|---|---:|---:|---:|---:|---|
+| Age, sex and insurance | Death | 3,918,953 | 5.7 | 4.1 | 1.31 | 1.29 to 1.34 |
+| Age, sex and insurance | Severity 3 | 3,918,953 | 21.4 | 21.6 | 0.94 | 0.93 to 0.95 |
+| Age, sex and insurance | High resource use | 3,918,953 | 32.8 | 21.0 | 1.76 | 1.75 to 1.78 |
+| The above plus year | Death | 3,918,953 | 5.7 | 4.1 | 1.32 | 1.30 to 1.34 |
+| The above plus year | Severity 3 | 3,918,953 | 21.4 | 21.6 | 0.93 | 0.92 to 0.94 |
+| The above plus year | High resource use | 3,918,953 | 32.8 | 21.0 | 1.76 | 1.74 to 1.77 |
+| The above plus admission type | Death | 3,918,953 | 5.7 | 4.1 | 2.28 | 2.24 to 2.33 |
+| The above plus admission type | Severity 3 | 3,918,953 | 21.4 | 21.6 | 1.75 | 1.73 to 1.77 |
+| The above plus admission type | High resource use | 3,918,953 | 32.8 | 21.0 | 2.26 | 2.24 to 2.28 |
+| Age, sex, insurance and year, elective admissions only | Death | 1,607,814 | 0.9 | 0.2 | 3.72 | 3.50 to 3.96 |
+| Age, sex, insurance and year, elective admissions only | Severity 3 | 1,607,814 | 9.2 | 3.6 | 2.58 | 2.53 to 2.63 |
+| Age, sex, insurance and year, elective admissions only | High resource use | 1,607,814 | 23.8 | 12.5 | 2.05 | 2.03 to 2.08 |
+| Age, sex, insurance and year, emergency admissions only | Death | 2,295,315 | 14.9 | 6.7 | 2.18 | 2.14 to 2.22 |
+| Age, sex, insurance and year, emergency admissions only | Severity 3 | 2,295,315 | 45.4 | 33.4 | 1.47 | 1.45 to 1.49 |
+| Age, sex, insurance and year, emergency admissions only | High resource use | 2,295,315 | 50.5 | 26.7 | 2.64 | 2.61 to 2.68 |
+
+When the admission type is included, the odds ratio of severity 3 changes from below 1 to above 1: cancer discharges have fewer emergency admissions than the rest, and emergency admissions have higher severity in both groups.
+
+Valid discharges of all ages with cancer only among the secondary diagnoses (`15_cancer_secundario.csv`):
+
+| Group | Discharges | Deaths | Death (%) |
+|---|---:|---:|---:|
+| Cancer as the main diagnosis (the cohort) | 272,086 | 14,882 | 5.5 |
+| Cancer only among the secondary diagnoses | 226,517 | 15,493 | 6.8 |
+| ... with a main diagnosis other than a treatment session (Z51) | 149,584 | 15,451 | 10.3 |
+| ... with a treatment session (Z51) as the main diagnosis | 76,933 | 42 | 0.1 |
 
 #### Emergency admission and in-hospital death
 
-Section 1.6 fits an unpenalised logistic regression on the whole cohort, with the eleven attributes, to report the odds ratio of emergency versus elective admission with its confidence interval (`16_or_urgencia_muerte.csv`). Mortality is 14.4% for emergency admissions and 0.9% for elective ones, and the adjusted odds ratio is 8.72 (95% CI: 8.04 to 9.45). The coefficients of the penalised regression (`06_odds_ratios_LR.csv`) are shrunk and have no interval, so they are not used for this odds ratio.
+Section 1.6 fits an unpenalised logistic regression on the cohort, with the eleven attributes, to report the odds ratio of emergency versus elective admission (`16_or_urgencia_muerte.csv`). The table `16_or_urgencia_muerte_variantes.csv` repeats the estimation in subsets of the cohort and in a model without admission source and admission ward, which are strongly associated with admission type, with the Wald interval and the interval with standard errors clustered by hospital (sandwich package), because the discharges of a hospital are not independent. The coefficients of the penalised regression (`06_odds_ratios_LR.csv`) are shrunk and have no interval, so they are not used for this odds ratio.
+
+| Variant | Discharges | Death, emergency (%) | Death, elective (%) | Adjusted OR | 95% CI | 95% CI clustered by hospital |
+|---|---:|---:|---:|---:|---|---|
+| Whole cohort, eleven attributes | 272,086 | 14.4 | 0.9 | 8.72 | 8.04 to 9.45 | 7.09 to 10.72 |
+| Discharges without metastasis (C77-C79) | 229,876 | 11.9 | 0.7 | 7.42 | 6.72 to 8.19 | 5.92 to 9.30 |
+| Discharges without metastasis or palliative care code (Z51.5) | 225,539 | 11.4 | 0.7 | 7.42 | 6.70 to 8.22 | 5.94 to 9.27 |
+| Whole cohort, without admission source and ward in the model | 272,086 | 14.4 | 0.9 | 14.92 | 14.12 to 15.78 | 12.20 to 18.26 |
+| Adults (18 years or older) | 258,373 | 14.9 | 0.9 | 9.03 | 8.32 to 9.80 | 7.33 to 11.12 |
+
+Markers of advanced disease among the secondary diagnoses (`16_marcadores_enfermedad_avanzada.csv`):
+
+| Marker | Discharges with the marker (%) | Deaths with the marker (%) | Death among discharges with the marker (%) |
+|---|---:|---:|---:|
+| Metastasis (C77-C79) | 15.5 | 38.0 | 13.4 |
+| Palliative care code (Z51.5) | 3.0 | 10.7 | 19.7 |
 
 #### Emergency readmission (2022-2024)
 
@@ -771,18 +965,32 @@ Readmission by admission type of the index discharge, cancer group, number of ch
 
 The cumulative percentage of index discharges with an emergency readmission, day by day up to 90 days, is in `17_reingreso_curva.csv` (all discharges, by admission type of the index discharge and by number of chronic conditions; only discharges with 90 days of follow-up).
 
-Odds ratios of 30-day emergency readmission, adjusted for age group, sex, admission type, cancer group and each condition (`17_reingreso_urgencia_or.csv`, which also holds those of age, sex and cancer group). The intervals do not account for patients with several index discharges.
+Odds ratios of emergency readmission within 30 days, adjusted for age group, sex, admission type, cancer group and each condition (`17_reingreso_urgencia_or.csv`, which also holds those of age, sex and cancer group). Since a patient contributes several index discharges, the table gives the Wald interval and the interval with standard errors clustered by patient.
 
-| Term | Adjusted OR | 95% CI |
-|---|---:|---|
-| `TIPOEMERGENCY` | 2.42 | 2.32 to 2.52 |
-| `DIABETESTRUE` | 1.10 | 1.04 to 1.16 |
-| `HYPERTENSIONTRUE` | 1.01 | 0.96 to 1.06 |
-| `HEART_FAILURETRUE` | 1.09 | 0.97 to 1.24 |
-| `CHRONIC_KIDNEY_DISEASETRUE` | 1.33 | 1.22 to 1.45 |
-| `COPDTRUE` | 1.07 | 0.95 to 1.19 |
-| `OBESITYTRUE` | 1.01 | 0.94 to 1.08 |
-| `METASTASISTRUE` | 1.25 | 1.19 to 1.32 |
+| Term | Adjusted OR | 95% CI | 95% CI clustered by patient |
+|---|---:|---|---|
+| `TIPOEMERGENCY` | 2.42 | 2.32 to 2.52 | 2.31 to 2.53 |
+| `DIABETESTRUE` | 1.10 | 1.04 to 1.16 | 1.04 to 1.16 |
+| `HYPERTENSIONTRUE` | 1.01 | 0.96 to 1.06 | 0.96 to 1.06 |
+| `HEART_FAILURETRUE` | 1.09 | 0.97 to 1.24 | 0.96 to 1.25 |
+| `CHRONIC_KIDNEY_DISEASETRUE` | 1.33 | 1.22 to 1.45 | 1.22 to 1.45 |
+| `COPDTRUE` | 1.07 | 0.95 to 1.19 | 0.95 to 1.20 |
+| `OBESITYTRUE` | 1.01 | 0.94 to 1.08 | 0.94 to 1.09 |
+| `METASTASISTRUE` | 1.25 | 1.19 to 1.32 | 1.18 to 1.33 |
+
+The same model fitted separately in adults and in patients younger than 18 years (`17_reingreso_urgencia_or_edad.csv`; the rows `edad` and `edad_y_tipo_ingreso_indice` of `17_reingreso_urgencia.csv` hold the percentages of each group):
+
+| Age | Index discharges | Patients | 30-day readmission (%) | After elective admission (%) | After emergency admission (%) | OR of emergency admission | 95% CI clustered by patient |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 18 years or older | 132,319 | 98,750 | 7.5 | 4.7 | 14.5 | 2.62 | 2.49 to 2.75 |
+| Younger than 18 years | 6,674 | 2,363 | 24.0 | 21.6 | 28.9 | 1.43 | 1.26 to 1.62 |
+
+Emergency admissions for cancer with an admission date in 2023 or 2024 (34,505 admissions of 28,757 patients, with 5,065 deaths) according to whether the patient had a previous discharge in the preceding 365 days (`17_urgencia_hospitalizacion_previa.csv`). A previous discharge is one with a discharge date before the admission day. The second definition includes the ambulatory episodes and treatment sessions registered in the files. The odds ratio of in-hospital death compares patients with a previous discharge against those without one, adjusted for age group, sex, cancer group and metastasis.
+
+| Previous discharge | Without previous discharge (%) | Deaths without previous discharge (%) | Death without previous discharge (%) | Death with previous discharge (%) | OR with previous discharge | 95% CI clustered by patient |
+|---|---:|---:|---:|---:|---:|---|
+| With cancer as the main diagnosis | 76.0 | 71.0 | 13.7 | 17.7 | 1.49 | 1.39 to 1.60 |
+| With a cancer code in any diagnosis field | 70.1 | 62.9 | 13.2 | 18.2 | 1.59 | 1.49 to 1.70 |
 
 #### Sensitivity without the pandemic years
 
@@ -793,6 +1001,84 @@ The chosen model, retrained without 2020 and 2021 and evaluated on 2024 (`13_sen
 | Mortality | 142,850 | 0.322 | 0.866 | 0.232 | 0.0458 | 0.322 |
 | Severity | 142,850 | 0.559 | 0.786 | 0.580 | 0.1417 | 0.554 |
 | Resource use | 142,850 | 0.589 | 0.775 | 0.645 | 0.1726 | 0.583 |
+
+#### Verification of the selection
+
+Every verification uses the selected XGBoost configuration and the same selection rule (among the first five and at least 5% of the importance). The first two use the final model; the others refit the model. The share of the SHAP importance of each selected attribute is shown in parentheses (`18_comprobaciones_seleccion_*.csv`); the AUC is that of the 2024 discharges of each verification (`18_comprobaciones_metricas_*.csv`).
+
+| Outcome | Verification | Training episodes | 2024 episodes | AUC | Selected attributes |
+|---|---|---:|---:|---:|---|
+| Death | Main selection (5,000 discharges of 2024) | -- | -- | -- | ADMISSION_TYPE (54.4), ADMISSION_WARD (13.0), CANCER_GROUP (12.3), AGE (8.3), ADMISSION_SOURCE (7.8) |
+| Death | SHAP on all the discharges of 2024 | 216,978 | 55,108 | 0.866 | ADMISSION_TYPE (54.5), ADMISSION_WARD (12.9), CANCER_GROUP (12.3), AGE (8.2), ADMISSION_SOURCE (8.0) |
+| Death | Without patients with discharges in 2022 or 2023 | 216,978 | 46,057 | 0.870 | ADMISSION_TYPE (54.5), ADMISSION_WARD (12.9), CANCER_GROUP (12.5), ADMISSION_SOURCE (8.0), AGE (8.0) |
+| Death | Adults only (18 years or older) | 205,756 | 52,617 | 0.865 | ADMISSION_TYPE (55.5), ADMISSION_WARD (13.3), CANCER_GROUP (12.9), ADMISSION_SOURCE (7.4), AGE (6.8) |
+| Death | Without the cancer group as an attribute | 216,978 | 55,108 | 0.856 | ADMISSION_TYPE (57.8), ADMISSION_WARD (16.5), AGE (10.7), ADMISSION_SOURCE (7.4) |
+| Death | With the hospital as an additional attribute | 216,978 | 55,108 | 0.868 | ADMISSION_TYPE (55.7), ADMISSION_WARD (12.3), CANCER_GROUP (10.9), ADMISSION_SOURCE (8.1), AGE (7.8) |
+| Severity | Main selection (5,000 discharges of 2024) | -- | -- | -- | ADMISSION_TYPE (29.5), ADMISSION_WARD (23.3), CANCER_GROUP (17.3), ADMISSION_SOURCE (8.5), REGION (8.2) |
+| Severity | SHAP on all the discharges of 2024 | 216,978 | 55,108 | 0.785 | ADMISSION_TYPE (29.4), ADMISSION_WARD (23.4), CANCER_GROUP (17.4), ADMISSION_SOURCE (8.5), REGION (7.9) |
+| Severity | Without patients with discharges in 2022 or 2023 | 216,978 | 46,057 | 0.789 | ADMISSION_TYPE (29.6), ADMISSION_WARD (23.1), CANCER_GROUP (17.4), ADMISSION_SOURCE (8.6), REGION (7.9) |
+| Severity | Adults only (18 years or older) | 205,756 | 52,617 | 0.786 | ADMISSION_TYPE (30.7), ADMISSION_WARD (22.5), CANCER_GROUP (17.5), ADMISSION_SOURCE (8.6), REGION (8.0) |
+| Severity | Without the cancer group as an attribute | 216,978 | 55,108 | 0.753 | ADMISSION_TYPE (36.7), ADMISSION_WARD (28.1), REGION (8.6), ADMISSION_SOURCE (8.2), AGE (6.3) |
+| Severity | With the hospital as an additional attribute | 216,978 | 55,108 | 0.801 | ADMISSION_TYPE (27.5), ADMISSION_WARD (21.8), CANCER_GROUP (16.1), HOSPITAL (13.6), ADMISSION_SOURCE (9.1) |
+| Severity | Without the episodes of severity 0 (three classes) | 189,386 | 46,303 | 0.742 | ADMISSION_TYPE (31.2), CANCER_GROUP (19.5), ADMISSION_WARD (17.6), AGE (8.2), REGION (8.0) |
+| Resource use | Main selection (5,000 discharges of 2024) | -- | -- | -- | CANCER_GROUP (49.4), ADMISSION_WARD (13.5), ADMISSION_TYPE (12.1), AGE (7.7), REGION (5.7) |
+| Resource use | SHAP on all the discharges of 2024 | 216,978 | 55,108 | 0.774 | CANCER_GROUP (49.7), ADMISSION_WARD (13.5), ADMISSION_TYPE (12.0), AGE (7.6), REGION (5.7) |
+| Resource use | Without patients with discharges in 2022 or 2023 | 216,978 | 46,057 | 0.775 | CANCER_GROUP (50.0), ADMISSION_WARD (13.2), ADMISSION_TYPE (11.9), AGE (7.6), REGION (5.7) |
+| Resource use | Adults only (18 years or older) | 205,756 | 52,617 | 0.772 | CANCER_GROUP (49.8), ADMISSION_WARD (12.9), ADMISSION_TYPE (12.0), AGE (7.1), REGION (5.8) |
+| Resource use | Without the cancer group as an attribute | 216,978 | 55,108 | 0.700 | ADMISSION_WARD (26.8), ADMISSION_TYPE (26.2), AGE (12.9), SEX (10.6), REGION (8.2) |
+| Resource use | With the hospital as an additional attribute | 216,978 | 55,108 | 0.792 | CANCER_GROUP (47.2), HOSPITAL (12.8), ADMISSION_WARD (11.8), ADMISSION_TYPE (11.2), AGE (6.4) |
+
+#### Comparison with permutation importance
+
+The permutation importance of each attribute is the mean increase in the logarithmic loss on 10,000 discharges of 2024 when all its columns are permuted together (five permutations), in the three final models. The table shows the rank of each attribute according to SHAP (XGBoost) and to the permutation in each model (`19_comparacion_metodos_*.csv`); the summary with the Spearman correlation is in `19_comparacion_metodos_resumen_*.csv`.
+
+| Outcome | Attribute | SHAP (%) | Selected | SHAP rank | Permutation rank LR | Permutation rank RF | Permutation rank XGBoost |
+|---|---|---:|---|---:|---:|---:|---:|
+| Death | `ADMISSION_TYPE` | 54.4 | yes | 1 | 1 | 1 | 1 |
+| Death | `ADMISSION_WARD` | 13.0 | yes | 2 | 2 | 2 | 2 |
+| Death | `CANCER_GROUP` | 12.3 | yes | 3 | 4 | 4 | 4 |
+| Death | `AGE` | 8.3 | yes | 4 | 3 | 5 | 3 |
+| Death | `ADMISSION_SOURCE` | 7.8 | yes | 5 | 5 | 3 | 5 |
+| Death | `REGION` | 1.7 | no | 6 | 6 | 6 | 6 |
+| Death | `HEALTH_SERVICE_ZONE` | 1.1 | no | 7 | 8 | 9 | 8 |
+| Death | `INSURANCE` | 0.5 | no | 8 | 7 | 8 | 7 |
+| Death | `SEX` | 0.5 | no | 9 | 10 | 7 | 11 |
+| Death | `FOREIGN` | 0.2 | no | 10 | 9 | 10 | 9 |
+| Death | `INDIGENOUS` | 0.1 | no | 11 | 11 | 11 | 10 |
+| Severity | `ADMISSION_TYPE` | 29.5 | yes | 1 | 1 | 1 | 2 |
+| Severity | `ADMISSION_WARD` | 23.3 | yes | 2 | 2 | 2 | 1 |
+| Severity | `CANCER_GROUP` | 17.3 | yes | 3 | 3 | 3 | 3 |
+| Severity | `ADMISSION_SOURCE` | 8.5 | yes | 4 | 4 | 4 | 4 |
+| Severity | `REGION` | 8.2 | yes | 5 | 5 | 5 | 5 |
+| Severity | `AGE` | 5.3 | no | 6 | 7 | 6 | 6 |
+| Severity | `HEALTH_SERVICE_ZONE` | 4.7 | no | 7 | 6 | 7 | 7 |
+| Severity | `INSURANCE` | 1.7 | no | 8 | 8 | 9 | 8 |
+| Severity | `SEX` | 1.2 | no | 9 | 9 | 8 | 9 |
+| Severity | `FOREIGN` | 0.2 | no | 10 | 11 | 11 | 11 |
+| Severity | `INDIGENOUS` | 0.2 | no | 11 | 10 | 10 | 10 |
+| Resource use | `CANCER_GROUP` | 49.4 | yes | 1 | 1 | 1 | 1 |
+| Resource use | `ADMISSION_WARD` | 13.5 | yes | 2 | 2 | 2 | 2 |
+| Resource use | `ADMISSION_TYPE` | 12.1 | yes | 3 | 3 | 3 | 3 |
+| Resource use | `AGE` | 7.7 | yes | 4 | 9 | 4 | 4 |
+| Resource use | `REGION` | 5.7 | yes | 5 | 4 | 6 | 5 |
+| Resource use | `HEALTH_SERVICE_ZONE` | 3.8 | no | 6 | 6 | 8 | 7 |
+| Resource use | `ADMISSION_SOURCE` | 3.3 | no | 7 | 5 | 5 | 6 |
+| Resource use | `SEX` | 2.2 | no | 8 | 7 | 7 | 8 |
+| Resource use | `INSURANCE` | 1.8 | no | 9 | 8 | 9 | 9 |
+| Resource use | `FOREIGN` | 0.4 | no | 10 | 11 | 11 | 11 |
+| Resource use | `INDIGENOUS` | 0.1 | no | 11 | 10 | 10 | 10 |
+
+| Outcome | Model | Spearman with SHAP | SHAP-selected attributes among the first five by permutation |
+|---|---|---:|---:|
+| Death | LR | 0.97 | 5 of 5 |
+| Death | RF | 0.94 | 5 of 5 |
+| Death | XGB | 0.95 | 5 of 5 |
+| Severity | LR | 0.98 | 5 of 5 |
+| Severity | RF | 0.98 | 5 of 5 |
+| Severity | XGB | 0.98 | 5 of 5 |
+| Resource use | LR | 0.85 | 4 of 5 |
+| Resource use | RF | 0.95 | 4 of 5 |
+| Resource use | XGB | 0.98 | 5 of 5 |
 
 ---
 

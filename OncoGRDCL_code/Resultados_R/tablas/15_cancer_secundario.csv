@@ -1,0 +1,5 @@
+grupo,egresos,muertes,pct_muerte
+cancer_diagnostico_principal,272086,14882,5.46959417243078
+cancer_solo_secundario,226517,15493,6.83966324823302
+cancer_solo_secundario_principal_no_Z51,149584,15451,10.3293132955396
+cancer_solo_secundario_principal_Z51,76933,42,0.0545929575084814
