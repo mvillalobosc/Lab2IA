@@ -42,7 +42,8 @@ Data:
   comunas-chile-mjt-promesa 1.0.1 (MIT License). The BCN states that this
   material is for reference only and that maps of Chilean limits do not bind
   the State of Chile.
-- Climate: NASA POWER climatology 2001-2025, compiled by municipality in the
+- Climate: NASA POWER 2025 hourly data (embedded); archive of monthly
+  averages, 2001-2025, compiled by municipality in the
   energia-chile project (ISC License).
 - Tariffs: official schedules of each distribution company in force since
   1 November 2026, as read by energia-chile and tarifa-electrica-chile and

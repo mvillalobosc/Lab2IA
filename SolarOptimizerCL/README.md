@@ -21,10 +21,15 @@ SolarOptimizerCL/
 ├── index.html               la app completa en un solo archivo (la arma scripts/construir.sh)
 ├── src/                     código fuente, ver src/README.md
 │   ├── index.template.html  plantilla de la página
-│   ├── app.css              estilos
+│   ├── app.css, interfaz.css estilos generales y de navegación
 │   ├── i18n.js              textos en castellano, inglés y portugués
+│   ├── *.i18n.js            textos de la interfaz, del mapa, del paso 4 y de la cuadrícula de tamaños
 │   ├── motor.js             motor de cálculo
-│   └── app.js               interfaz, mapa, archivos y reporte
+│   ├── app.js               interfaz, archivos y reporte
+│   ├── mapa.js, mapa.css    mapa del modo avanzado
+│   ├── sistema.js, sistema.css brújula de orientación y vista de producción del paso 4
+│   └── matriz.js, matriz.css cuadrícula de VAN de la pestaña «Otros tamaños»
+├── vendor/                  Chart.js 4.6.3, Leaflet 1.9.4 y la fuente Lexend (en base64) que se incrustan
 ├── data/                    datos de entrada, ver data/README.md
 │   ├── comunas.json         comunas, clima y distribuidoras
 │   ├── tarifas.json         precios de los pliegos tarifarios
@@ -48,9 +53,9 @@ La app avanza en cinco pasos, marcados en el arco de arriba. Cada paso tiene a l
 |---|---|
 | 1. Ubicación | Modo simple: región, comuna y distribuidora. Modo avanzado: además se busca la dirección de la empresa, se marca en un mapa satelital y se dibuja el techo o el terreno para calcular sus m². |
 | 2. Consumo | Un perfil típico (38 formas de curva según la jornada de días hábiles y de fin de semana) escalado a los kWh de cada mes, o el archivo de mediciones de la empresa (CSV de 15 minutos o de una hora). |
-| 3. Tarifa | La opción tarifaria de la boleta (BT1 a AT4.3) con los precios del pliego tarifario vigente de la distribuidora. Cada precio se puede cambiar y lleva su origen: oficial, estimado o escrito por el usuario. |
-| 4. Sistema | Superficie, empalme, inclinación y orientación; paneles, baterías o ambos; duración de la batería; costos por tamaño y parámetros económicos (tasa, horizonte, mantención, recambios y otros). |
-| 5. Resultado | El sistema recomendado con sus cinco cifras y un gráfico a la vez, que se elige con pestañas: energía usada, inyección, un día típico, boleta, flujo de caja y otros tamaños. El explorador para probar otros tamaños, la comparación con no hacer nada, solo paneles, solo baterías y ambos, y los supuestos y fuentes son secciones que se abren. El reporte para imprimir lleva todo. |
+| 3. Tarifa | La opción tarifaria de la boleta (BT1 a AT4.3) con los precios del pliego tarifario vigente de la distribuidora. Los precios quedan en la sección «Ver y editar precios»; cada uno se puede cambiar y lleva su origen: oficial, estimado o escrito por el usuario. |
+| 4. Sistema | Superficie, empalme, inclinación y orientación, esta con una brújula de ocho rumbos; paneles, baterías o ambos; duración de la batería; costos por tamaño y parámetros económicos (tasa, horizonte, mantención, recambios y otros). |
+| 5. Resultado | El sistema recomendado con sus cinco cifras y un gráfico a la vez, que se elige con pestañas: energía usada, inyección, un día típico, boleta, flujo de caja y otros tamaños. Esta última pestaña muestra una cuadrícula con el VAN de cada combinación de paneles y baterías; al elegir una celda se ve su detalle. El explorador para probar otros tamaños, la comparación con no hacer nada, solo paneles, solo baterías y ambos, y los supuestos y fuentes son secciones que se abren. El reporte para imprimir lleva todo. |
 
 ### Modo simple y modo avanzado
 
@@ -112,7 +117,7 @@ Todos los textos están en `src/i18n.js`, con las mismas claves en castellano, i
 sh scripts/construir.sh
 ```
 
-Necesita Python 3 y, la primera vez, npm para bajar Chart.js 4.6.3, Leaflet 1.9.4 y la fuente Lexend 5.3.1 en `vendor/` (el `.gitignore` la ignora). Los detalles, y cómo rehacer los datos de `build/`, están en [`scripts/README.md`](scripts/README.md).
+Necesita solo Python 3, sin internet ni npm: las bibliotecas vienen en `vendor/`. Los detalles, y cómo rehacer los datos de `build/`, están en [`scripts/README.md`](scripts/README.md).
 
 ### Pruebas
 
@@ -151,10 +156,15 @@ SolarOptimizerCL/
 ├── index.html               the whole app in one file (built by scripts/construir.sh)
 ├── src/                     source code, see src/README.md
 │   ├── index.template.html  page template
-│   ├── app.css              styles
+│   ├── app.css, interfaz.css general and navigation styles
 │   ├── i18n.js              texts in Spanish, English and Portuguese
+│   ├── *.i18n.js            texts of the interface, the map, step 4 and the size grid
 │   ├── motor.js             calculation engine
-│   └── app.js               interface, map, files and report
+│   ├── app.js               interface, files and report
+│   ├── mapa.js, mapa.css    advanced-mode map
+│   ├── sistema.js, sistema.css orientation compass and production view of step 4
+│   └── matriz.js, matriz.css NPV grid of the "Other sizes" tab
+├── vendor/                  Chart.js 4.6.3, Leaflet 1.9.4 and the Lexend font (base64) that are embedded
 ├── data/                    input data, see data/README.md
 │   ├── comunas.json         municipalities, climate and distribution companies
 │   ├── tarifas.json         tariff schedule prices
@@ -178,9 +188,9 @@ The app moves through five steps, shown on the arc at the top. Each step has a b
 |---|---|
 | 1. Location | Simple mode: region, municipality and distribution company. Advanced mode: you also search for the business address, mark it on a satellite map and draw the roof or plot to compute its m². |
 | 2. Consumption | A typical profile (38 curve shapes by weekday and weekend schedule) scaled to the kWh of each month, or the business's meter readings (15-minute or hourly CSV). |
-| 3. Tariff | The tariff option on the bill (BT1 to AT4.3) with the prices of the distribution company's current tariff schedule. Each price can be changed and shows its origin: official, estimated or typed by the user. |
-| 4. System | Area, grid connection, tilt and orientation; panels, batteries or both; battery duration; costs by size and economic parameters (rate, horizon, maintenance, replacements and others). |
-| 5. Results | The recommended system with its five figures and one chart at a time, chosen with tabs: energy used, export, a typical day, bill, cash flow and other sizes. The explorer to try other sizes, the comparison with doing nothing, panels only, batteries only and both, and the assumptions and sources are sections that open. The printable report includes everything. |
+| 3. Tariff | The tariff option on the bill (BT1 to AT4.3) with the prices of the distribution company's current tariff schedule. The prices are in the "View and edit rates" section; each one can be changed and shows its origin: official, estimated or typed by the user. |
+| 4. System | Area, grid connection, tilt and orientation, the latter with an eight-point compass; panels, batteries or both; battery duration; costs by size and economic parameters (rate, horizon, maintenance, replacements and others). |
+| 5. Results | The recommended system with its five figures and one chart at a time, chosen with tabs: energy used, export, a typical day, bill, cash flow and other sizes. This last tab shows a grid with the NPV of each combination of panels and batteries; selecting a cell shows its detail. The explorer to try other sizes, the comparison with doing nothing, panels only, batteries only and both, and the assumptions and sources are sections that open. The printable report includes everything. |
 
 ### Simple and advanced mode
 
@@ -242,7 +252,7 @@ All texts are in `src/i18n.js`, with the same keys in Spanish, English and Portu
 sh scripts/construir.sh
 ```
 
-It needs Python 3 and, the first time, npm to download Chart.js 4.6.3, Leaflet 1.9.4 and the Lexend 5.3.1 font into `vendor/` (ignored by `.gitignore`). The details, and how to rebuild the data in `build/`, are in [`scripts/README.md`](scripts/README.md).
+It needs only Python 3, with no internet or npm: the libraries come in `vendor/`. The details, and how to rebuild the data in `build/`, are in [`scripts/README.md`](scripts/README.md).
 
 ### Tests
 

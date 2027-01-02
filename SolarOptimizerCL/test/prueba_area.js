@@ -1,4 +1,4 @@
-// Comprueba la superficie que calcula la app (areaAnillo de src/app.js) con un método independiente:
+// Comprueba la superficie que calcula la app (areaAnillo de src/mapa.js) con un método independiente:
 // integración numérica por franjas del elemento de área del elipsoide WGS84, M(φ)·N(φ)·cos φ dφ dλ,
 // sobre el mismo polígono (lados rectos en latitud y longitud). Cada franja mide el ancho del polígono
 // en longitud con la regla par-impar; con 20.000 franjas el error de la propia referencia ronda 1e-4 %.
@@ -6,7 +6,7 @@
 // Uso: node test/prueba_area.js
 const fs = require('fs');
 const path = require('path');
-const fuente = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8');
+const fuente = fs.readFileSync(path.join(__dirname, '..', 'src', 'mapa.js'), 'utf8');
 function extraer(nombre, cierre) {
   const ini = fuente.indexOf('  function ' + nombre + '(pts) {');
   const fin = fuente.indexOf(cierre, ini) + cierre.length;

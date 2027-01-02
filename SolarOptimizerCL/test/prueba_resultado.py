@@ -40,7 +40,7 @@ with sync_playwright() as p:
         for g in GRAFS[1:]:
             pg.click(f'#pes-{g}'); pg.wait_for_timeout(350)
             ok = visibles(pg) == [f'pg-{g}'] and pg.get_attribute(f'#pes-{g}', 'aria-selected') == 'true'
-            con_dato = pg.evaluate(f"!!document.querySelector('#pg-{g} canvas, #pg-{g} .mapa button, #pg-{g} .aviso')")
+            con_dato = pg.evaluate(f"!!document.querySelector('#pg-{g} canvas, #pg-{g} .matriz-van button, #pg-{g} .aviso')")
             revisar(ok and con_dato, f'la pestaña «{pg.inner_text("#pes-" + g)}» muestra su gráfico y oculta los demás')
         revisar(pg.evaluate("document.querySelectorAll('.pestanas [tabindex=\"0\"]').length") == 1, 'las pestañas son una sola parada de tabulación')
         if not movil:

@@ -1,0 +1,70 @@
+/* Orientación geográfica y vista de producción */
+#paso-3 .sis-wrap {
+  background: #f3f8f9; margin: 0 0 1.1rem; padding: .9rem;
+  border-radius: 14px; border: 1px solid #d9e6e8; container-type: inline-size;
+}
+.sis-posicion { display: grid; align-items: center; gap: 1rem; grid-template-columns: minmax(192px, .96fr) minmax(0, 1fr); }
+#paso-3 .sis-rosa {
+  position: relative; aspect-ratio: 1; width: 100%; max-width: 224px; justify-self: center;
+  border-radius: 50%; background: radial-gradient(circle, #fff 37%, #e9f4f3 38%, #f3f8f9 69%);
+}
+.sis-rosa svg { width: 100%; height: 100%; display: block; }
+#paso-3 .sis-punto {
+  position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px;
+  display: grid; place-items: center; color: #132e43; cursor: pointer; margin: 0; padding: 0;
+  touch-action: manipulation; font-size: .8rem; font-weight: 700; line-height: 1;
+}
+#paso-3 .sis-punto input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+#paso-3 .sis-punto span {
+  width: 35px; height: 35px; display: grid; place-items: center;
+  border: 1px solid #c4d6dd; background: white; border-radius: 50%; color: inherit;
+}
+#paso-3 .sis-punto:hover span { border-color: #00786e; background: #e1f4f1; }
+#paso-3 .sis-punto input:checked + span { background: #00786e; border-color: #00786e; color: white; box-shadow: 0 0 0 3px #cae9e6; }
+#paso-3 .sis-punto input:focus-visible + span { outline: 3px solid #132e43; outline-offset: 3px; }
+#paso-3 .sis-angulos .campo { margin: 0; }
+#paso-3 .sis-angulos .campo + .campo { margin-top: .55rem; }
+#paso-3 .sis-angulos label { font-size: .9rem; }
+#paso-3 .sis-angulos select { font-size: .92rem; padding-left: .55rem; }
+#paso-3 .sis-angulos .ayuda, #paso-3 #sis-rumbo-nota { font-size: .8rem; line-height: 1.45; color: #476272; }
+#paso-3 #sis-rumbo-nota { margin: .5rem 0 0; }
+#paso-3 .sis-sugerencia { display: flex; margin-top: .2rem; gap: .45rem; align-items: center; }
+#sis-incl {
+  display: inline-flex; align-items: center; min-height: 32px; padding: .2rem .5rem; border-radius: 7px;
+  border: 1px solid #afd6d2; background: #e2f3f1; color: #006158; cursor: pointer; font: 700 .8rem var(--fuente);
+}
+#sis-incl:hover { background: #c7e7e4; }
+.sis-tablas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 243px),1fr)); gap: 1.2rem; }
+#paso-3 .sis-tablas > div { min-width:0; }
+#sis-costos .ayuda { color: var(--ink-2); font-size: .85rem; }
+#vista-3 .sis-anual { margin: .3rem 0 .9rem; font-size: .88rem; color: #456070; }
+#vista-3 .sis-anual strong { font-size: 1.75rem; line-height: 1.27; color: #132e43; letter-spacing: -.035em; margin-right: .25rem; }
+#vista-3 .sis-anual span { display: block; color: #006f67; margin-top: .15rem; font-size: .81rem; }
+#vista-3 .sis-divider { border: 0; border-top: 1px solid var(--linea-suave); margin: 1.1rem 0; }
+#vista-3 .limites { grid-template-columns: minmax(0,auto) minmax(18px,1fr) auto; gap: .5rem; font-size: .85rem; }
+#vista-3 .limites .pista { height: 8px; border-radius: 4px; }
+#vista-3 .limites .pista i { border-radius: 4px; background: #9ab4bf; }
+#vista-3 .limites .pista.manda i { background: #00786e; }
+#vista-3 .limites .manda { color: #00685f; }
+@container (max-width: 385px) {
+  #paso-3 .sis-posicion { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  #paso-3 .sis-angulos select { font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  #paso-3 .sis-wrap { padding: .65rem; }
+  #paso-3 .segmento span { font-size: .81rem; padding: .45rem .22rem; overflow-wrap: anywhere; }
+  #vista-3 .limites { font-size: .78rem; }
+}
+@media (forced-colors: active) {
+  #paso-3 .sis-punto input:checked + span { outline: 4px double Highlight; }
+}
+#paso-3 .sis-dur .segmento span { min-width: 50px; }
+#sis-resumen { display: none; }
+@media (max-width: 980px) {
+  #sis-resumen:not([hidden]) {
+    display: block; text-align: left; color: #006158; background: transparent;
+    font: 700 .84rem/1.45 var(--fuente); text-decoration: underline;
+    text-underline-offset: 3px; border: 0; cursor: pointer; padding: .45rem 0 0;
+  }
+  #vista-3 { scroll-margin-top: 5rem; }
+}

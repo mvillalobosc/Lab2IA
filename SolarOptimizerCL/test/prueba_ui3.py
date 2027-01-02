@@ -35,6 +35,7 @@ with sync_playwright() as p:
     print('precio energía con IVA:', v(), '| boleta:', total(), '| inyección (sin IVA):', pg.input_value('#f-p-iny_bt'))
     pg.uncheck('#f-iva'); pg.wait_for_timeout(400)
     # editar un precio: sello cambia a "Tu valor" y aparece "Volver a los precios del pliego tarifario"
+    pg.click('#ed-precios > summary'); pg.wait_for_timeout(300)
     pg.fill('#f-p-e_bt', '160,5'); pg.wait_for_timeout(500)
     print('sello tras editar:', pg.inner_text('#s-e_bt'), '| restaurar visible:', pg.is_visible('#f-restaurar'), '| boleta:', total())
     pg.click('#f-restaurar'); pg.wait_for_timeout(400)

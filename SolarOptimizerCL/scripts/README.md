@@ -8,8 +8,8 @@ Scripts que arman los datos y la app. Todos se corren con Python 3 (`python3 -I`
 
 | Script | Qué hace | Entradas | Salida |
 |---|---|---|---|
-| `construir.sh` | Reconstruye `index.html`. La primera vez baja con npm Chart.js 4.6.3, Leaflet 1.9.4 y la fuente Lexend 5.3.1 en `vendor/`. Si se da la variable `COMUNAS_GEO`, rehace también `build/limites.js`. Las variables `CHART`, `LEXEND` y `LEAFLET` permiten usar copias propias de las bibliotecas. | `src/`, `build/` | `index.html` |
-| `build_app.py` | Junta en un solo archivo la plantilla, los estilos con la fuente en base64, Chart.js, Leaflet (con sus imágenes en base64), los límites comunales, los datos, el motor, los textos y la interfaz. Conserva los avisos de licencia de cada biblioteca y revisa que ningún bloque rompa la etiqueta `<script>`. | `src/`, `build/`, bibliotecas | `index.html` |
+| `construir.sh` | Reconstruye `index.html` llamando a `build_app.py`. No usa internet ni npm. | `src/`, `build/`, `vendor/` | `index.html` |
+| `build_app.py` | Junta en un solo archivo la plantilla, las hojas de estilo con la fuente Lexend en base64, Chart.js 4.6.3 y Leaflet 1.9.4 (de `vendor/`, con sus avisos de licencia), los límites comunales, los datos, el motor, los textos y la interfaz con sus módulos (mapa, sistema y cuadrícula de tamaños). Escapa `</script` dentro de cada bloque. | `src/`, `build/`, `vendor/` | `index.html` |
 | `build_limites.py` | Simplifica los límites comunales con Douglas-Peucker, con una tolerancia que crece con el tamaño de la comuna (de 5 a 400 m), y los codifica como polilíneas. Al terminar comprueba la codificación y compara, en puntos al azar, la comuna que asigna la app con la de los límites originales. | `comunasGeo.json` del paquete npm `comunas-chile-mjt-promesa` 1.0.1 (capa de comunas de la BCN), `data/comunas.json` | `build/limites.js` |
 | `build_datos.py` | Junta comunas, tarifas, perfiles y parámetros en un solo objeto. Usa las coordenadas de la localidad de cada comuna con que se calculó el clima. | `data/*.json`, `src/data/generated.json` del proyecto energia-chile | `build/datos.js` |
 | `build_horario.py` | Descarga de NASA POWER las series horarias reales de 2025 (radiación global y difusa, temperatura a 2 m) en las coordenadas de cada comuna y las codifica en base64. Las comunas con la misma serie la comparten. | API horaria de NASA POWER, `build/datos.js` | `build/horario.js` |
@@ -19,10 +19,11 @@ Scripts que arman los datos y la app. Todos se corren con Python 3 (`python3 -I`
 
 Los insumos de `build_datos.py`, `build_comunas.py`, `build_tarifas.py` y `build_perfiles.py` no vienen en el repositorio: energia-chile (licencia ISC) y tarifa-electrica-chile son repositorios públicos, y los perfiles originales son de empresas reales. Por eso `data/` y `build/` se versionan ya procesados.
 
-Ejemplo, con los límites:
+Ejemplo, para rehacer los límites y después la app:
 
 ```
-COMUNAS_GEO=ruta/a/comunasGeo.json sh scripts/construir.sh
+python3 -I scripts/build_limites.py ruta/a/comunasGeo.json data/comunas.json build/limites.js
+sh scripts/construir.sh
 ```
 
 ## English
@@ -31,8 +32,8 @@ Scripts that build the data and the app. All of them run with Python 3 (`python3
 
 | Script | What it does | Inputs | Output |
 |---|---|---|---|
-| `construir.sh` | Rebuilds `index.html`. The first time it downloads Chart.js 4.6.3, Leaflet 1.9.4 and the Lexend 5.3.1 font into `vendor/` with npm. If the `COMUNAS_GEO` variable is given, it also rebuilds `build/limites.js`. The `CHART`, `LEXEND` and `LEAFLET` variables allow using your own copies of the libraries. | `src/`, `build/` | `index.html` |
-| `build_app.py` | Joins into one file the template, the styles with the base64 font, Chart.js, Leaflet (with its images in base64), the municipal boundaries, the data, the engine, the texts and the interface. It keeps the licence notice of each library and checks that no block breaks the `<script>` tag. | `src/`, `build/`, libraries | `index.html` |
+| `construir.sh` | Rebuilds `index.html` by calling `build_app.py`. It uses no internet or npm. | `src/`, `build/`, `vendor/` | `index.html` |
+| `build_app.py` | Joins into one file the template, the style sheets with the Lexend font in base64, Chart.js 4.6.3 and Leaflet 1.9.4 (from `vendor/`, with their licence notices), the municipal boundaries, the data, the engine, the texts and the interface with its modules (map, system and size grid). It escapes `</script` inside each block. | `src/`, `build/`, `vendor/` | `index.html` |
 | `build_limites.py` | Simplifies the municipal boundaries with Douglas-Peucker, with a tolerance that grows with the size of the municipality (from 5 to 400 m), and encodes them as polylines. At the end it checks the encoding and compares, on random points, the municipality assigned by the app with the one from the original boundaries. | `comunasGeo.json` from the npm package `comunas-chile-mjt-promesa` 1.0.1 (BCN municipal layer), `data/comunas.json` | `build/limites.js` |
 | `build_datos.py` | Joins municipalities, tariffs, profiles and parameters into one object. It uses the coordinates of the locality of each municipality for which the climate was computed. | `data/*.json`, `src/data/generated.json` from the energia-chile project | `build/datos.js` |
 | `build_horario.py` | Downloads the real hourly 2025 series (global and diffuse irradiance, temperature at 2 m) from NASA POWER at the coordinates of each municipality and encodes them in base64. Municipalities with the same series share it. | NASA POWER hourly API, `build/datos.js` | `build/horario.js` |
@@ -42,8 +43,9 @@ Scripts that build the data and the app. All of them run with Python 3 (`python3
 
 The inputs of `build_datos.py`, `build_comunas.py`, `build_tarifas.py` and `build_perfiles.py` are not in the repository: energia-chile (ISC licence) and tarifa-electrica-chile are public repositories, and the original profiles belong to real companies. That is why `data/` and `build/` are versioned already processed.
 
-Example, with the boundaries:
+Example, to rebuild the boundaries and then the app:
 
 ```
-COMUNAS_GEO=path/to/comunasGeo.json sh scripts/construir.sh
+python3 -I scripts/build_limites.py path/to/comunasGeo.json data/comunas.json build/limites.js
+sh scripts/construir.sh
 ```

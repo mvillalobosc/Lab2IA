@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Evalúa paneles solares y baterías para empresas en Chile con net billing y las tarifas vigentes.">
+<meta name="description" content="Evalúa paneles solares y baterías para empresas en Chile con net billing y tarifas de referencia.">
+<meta name="application-version" content="2.0.0">
 <title>Optimizador solar para empresas</title>
 <!-- Plantilla: scripts/build_app.py reemplaza los marcadores con los estilos, la fuente,
      Chart.js, Leaflet, los límites comunales, los datos, el motor de cálculo, los textos y la interfaz. -->
@@ -12,30 +13,30 @@
 <body>
 <header class="barra">
   <div class="marca">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <circle cx="17" cy="17" r="7" fill="#EA7600"/>
-      <g stroke="#EA7600" stroke-width="2.4" stroke-linecap="round">
-        <line x1="17" y1="2.5" x2="17" y2="6.5"/><line x1="17" y1="27.5" x2="17" y2="31.5"/>
-        <line x1="2.5" y1="17" x2="6.5" y2="17"/><line x1="27.5" y1="17" x2="31.5" y2="17"/>
-        <line x1="6.7" y1="6.7" x2="9.6" y2="9.6"/><line x1="24.4" y1="24.4" x2="27.3" y2="27.3"/>
-        <line x1="6.7" y1="27.3" x2="9.6" y2="24.4"/><line x1="24.4" y1="9.6" x2="27.3" y2="6.7"/>
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="#ee8b17" stroke-width="2.8" stroke-linecap="round">
+        <path d="M24 3v4m-11-1 2 3.5m-10 4 3.5 2m30.9 0 3.6-2m-10-4L35 6"/>
+        <path d="M13 23a11 11 0 0 1 22 0Z" fill="#ffb031" stroke="none"/>
       </g>
+      <path d="m9 25 30 0 5 16H4z" fill="#08776e"/>
+      <path d="M18.7 25 17 42M29.3 25 31 42M6 32.3h36" stroke="#fff" stroke-width="2"/>
     </svg>
-    <div><span data-t="app_titulo"></span><small data-t="app_sub"></small></div>
+    <div><h1>Solar<span>USACH</span></h1><small data-t="app_sub"></small></div>
   </div>
   <div class="barra-acciones">
-    <button type="button" class="boton-texto" id="btn-metodo" data-t="metodologia_btn" aria-haspopup="dialog"></button>
-    <button type="button" class="boton-texto" id="btn-abrir" data-t="abrir_escenario"></button>
-    <button type="button" class="boton-texto" id="btn-guardar" data-t="guardar"></button>
+    <button type="button" class="boton-texto" id="btn-metodo" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.2 2.8c-1.2.5-1.2 1.3-1.2 1.8M12 17h.01"/></svg><span data-t="metodologia_btn"></span></button>
+    <button type="button" class="boton-texto" id="btn-abrir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V5h7l2 2h8v3M3 19l2-8h17l-2 8Z"/></svg><span data-t="abrir_escenario"></span></button>
+    <button type="button" class="boton-texto" id="btn-guardar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-t="guardar"></span></button>
     <input type="file" id="archivo-escenario" accept=".json,application/json" hidden>
   </div>
   <div class="idiomas" role="group" id="idiomas">
-    <button type="button" data-idioma="es" lang="es">ES</button><button type="button" data-idioma="en" lang="en">EN</button><button type="button" data-idioma="pt" lang="pt">PT</button>
+    <button type="button" data-idioma="es" lang="es" aria-label="Español" title="Español">ES</button><button type="button" data-idioma="en" lang="en" aria-label="English" title="English">EN</button><button type="button" data-idioma="pt" lang="pt" aria-label="Português" title="Português">PT</button>
   </div>
 </header>
-
 <nav class="recorrido" id="recorrido"></nav>
-
 <main id="principal">
   <div class="solo-imprimir reporte-cabecera" id="reporte-cabecera"></div>
   <section class="paso" id="paso-0"></section>
@@ -44,28 +45,19 @@
   <section class="paso" id="paso-3"></section>
   <section class="paso ancho" id="paso-4"></section>
 </main>
-
-<footer class="pie-app" id="pie" data-t="pie"></footer>
-
+<footer class="pie-app" id="pie">
+  <span data-t="pie"></span>
+  <button type="button" id="historial" aria-haspopup="dialog"><span data-t="novedades"></span> · v2.0.0</button>
+</footer>
 <div class="espera" id="espera" role="status" aria-live="polite">
   <div class="caja"><div class="giro" aria-hidden="true"></div><div><span id="espera-texto"></span> <b id="espera-pct"></b></div></div>
 </div>
-
 <dialog id="dialogo-metodo" aria-labelledby="metodo-titulo">
   <div class="cuerpo" id="metodo-cuerpo"></div>
   <div class="pie"><button type="button" class="boton" id="cerrar-metodo" data-t="cerrar"></button></div>
 </dialog>
-
 <div id="anuncio" class="oculto-visual" aria-live="polite"></div>
 <div id="aviso-flotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
-
-<script>//__CHARTJS__</script>
-<script>//__LEAFLET__</script>
-<script>//__LIMITES__</script>
-<script>//__DATOS__</script>
-<script>//__HORARIO__</script>
-<script>//__MOTOR__</script>
-<script>//__I18N__</script>
-<script>//__APP__</script>
+<!--BLOQUES-->
 </body>
 </html>

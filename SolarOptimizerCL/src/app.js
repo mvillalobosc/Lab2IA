@@ -17,8 +17,9 @@
   var DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var AZIM = { N: 180, NE: -135, NO: 135, E: -90, O: 90 }; // convención de Duffie: 180 = mirando al norte
   var PANEL_W = 600, PANEL_M2 = 2.6;     // módulo de referencia para contar paneles
-  var C = { sol: '#EA7600', red: '#498BCA', bat: '#8C4799', iny: '#EAAA00', ahorro: '#00A499', ahorroOsc: '#00756D',
-            ink: '#394049', ink2: '#5b636c', ink3: '#848c94', linea: '#E8EBED', rojo: '#C8102E' };
+  var VERSION = '2.0.0';
+  var C = { sol: '#ed8a1a', red: '#3e80bd', bat: '#8656ae', iny: '#eab529', ahorro: '#078e81', ahorroOsc: '#006d64',
+            ink: '#15364b', ink2: '#486174', ink3: '#65899e', linea: '#e5ecef', rojo: '#b7394c' };
   var BT = ['BT1', 'BT2', 'BT3', 'BT4.1', 'BT4.2', 'BT4.3'], AT = ['AT2', 'AT3', 'AT4.1', 'AT4.2', 'AT4.3'];
   var FORMAS = ['Diurno', 'Nocturno', 'Plano', 'Nulo'];
   var CLAVES_PRECIO = ['fijo', 'e_bt', 'bt1_extra', 'punta', 'general', 'presente', 'parcial', 'iny_bt',
@@ -103,7 +104,7 @@
       modo: 'perfil', semana: 'Diurno', finde: 'Nulo', perfil: null,
       kwhMes: 10000, usa12: false, kwh12: null, mesSemana: 6, archivo: null,
       opcion: 'BT4.3', precios: null, sellos: null, iva: false, remanentes: false, punta: null,
-      componentes: 'ambos', area: 1500, empalme: null, incl: null, orient: 'N', dur: 2,
+      componentes: 'ambos', area: 1500, areaManual: 1500, empalme: null, incl: null, orient: 'N', dur: 2,
       costosFV: p.fv_usd_kwp.map(function (x) { return [x[0], redondear(x[1] * usd, 1000)]; }),
       costosBat: bat.map(function (x) { return [x[0], redondear(x[1] * usd, 1000)]; }),
       eco: { tasa: 0.08, anios: 25, escal: 0, degr: 0.005, m2kwp: 6, omFV: 0.01, omBat: 0.015, invAnio: 12, invFrac: 0.12,
@@ -185,7 +186,7 @@
     return cache.hor[i];
   }
   function inclOptima(c) {
-    var s = sitio(c), k = [c.c, s.lat.toFixed(3), s.lon.toFixed(3)].join('|');
+    var s = sitio(c), k = [c.c, s.lat.toFixed(3), s.lon.toFixed(3),E.eco.perdidas].join('|');
     if (cache.incl[k] == null) {
       cache.incl[k] = M.inclinacionOptima({ lat: s.lat, lon: s.lon, hor: horarioComuna(c), anio: ANIO, azim: 180, husoFijo: c.r === '12', perdidas: E.eco.perdidas }).incl;
     }
@@ -339,7 +340,7 @@
   function acciones(anterior, siguienteHTML) {
     return '<div class="acciones">' + (anterior != null ? '<button type="button" class="boton" data-ir="' + anterior + '">' + t('anterior') + '</button>' : '<span></span>') + siguienteHTML + '</div>';
   }
-  function botonContinuar(paso) { return '<button type="button" class="boton primario" data-ir="' + paso + '">' + t('continuar') + '</button>'; }
+  function botonContinuar(paso) { return '<button type="button" class="boton primario" data-ir="' + paso + '">' + t('siguiente',{paso:tx().pasos[paso]}) + '</button>'; }
   /** Valor numérico para un campo de texto, con el separador decimal y de miles del idioma */
   function fmtEntrada(v, dec) {
     if (v == null || !isFinite(v)) return '';
@@ -395,6 +396,7 @@
   function nombreMes(m) { var n = tx().meses[m]; return n; }
   function textoPunta() {
     var p = E.punta, ord = p.meses.slice().sort(function (a, b) { return a - b; });
+    if (!ord.length) return t('punta_vacia');
     var seguidos = ord.length > 1 && ord.every(function (m, i) { return i === 0 || m === ord[i - 1] + 1; });
     var txt = seguidos ? t('punta_txt_rango', { desde: p.desde, hasta: p.hasta, mi: nombreMes(ord[0] - 1), mf: nombreMes(ord[ord.length - 1] - 1) })
       : t('punta_txt', { desde: p.desde, hasta: p.hasta, meses: ord.map(function (m) { return tx().meses_cortos[m - 1]; }).join(', ') });
@@ -430,7 +432,7 @@
     if (!window.Chart) return;
     var Ch = window.Chart;
     Ch.defaults.font.family = '"Lexend", "Segoe UI", Roboto, Arial, sans-serif';
-    Ch.defaults.font.size = 13;
+    Ch.defaults.font.size = 12;
     Ch.defaults.color = C.ink2;
     Ch.defaults.borderColor = C.linea;
     Ch.defaults.maintainAspectRatio = false;
@@ -476,49 +478,24 @@
   }
 
   // =================================================================
-  // Recorrido del sol (indicador de pasos)
-  // =================================================================
-  var ARCO = { p0: [60, 72], p1: [500, -8], p2: [940, 72] };
-  function puntoArco(u) {
-    var a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
-    return [a * ARCO.p0[0] + b * ARCO.p1[0] + c * ARCO.p2[0], a * ARCO.p0[1] + b * ARCO.p1[1] + c * ARCO.p2[1]];
-  }
-  function largoArco(u) {
-    var n = 80, L = 0, prev = puntoArco(0);
-    for (var i = 1; i <= n; i++) { var q = puntoArco(u * i / n); L += Math.hypot(q[0] - prev[0], q[1] - prev[1]); prev = q; }
-    return L;
-  }
+  // Indicador de progreso. Un paso ya visitado se puede volver a editar.
   function renderRecorrido() {
     var nav = document.getElementById('recorrido');
     if (!nav.firstChild) {
-      var d = 'M' + ARCO.p0.join(',') + ' Q' + ARCO.p1.join(',') + ' ' + ARCO.p2.join(',');
-      var rayos = '';
-      for (var r = 0; r < 8; r++) {
-        var ang = r * Math.PI / 4, c = Math.cos(ang), s = Math.sin(ang);
-        rayos += '<line x1="' + (29 + 22 * c).toFixed(1) + '" y1="' + (29 + 22 * s).toFixed(1) + '" x2="' + (29 + 27 * c).toFixed(1) + '" y2="' + (29 + 27 * s).toFixed(1) + '"/>';
-      }
-      var lis = '';
-      for (var i = 0; i < 5; i++) {
-        var p = puntoArco(i / 4);
-        lis += '<li style="left:' + (p[0] / 10).toFixed(2) + '%;top:' + p[1].toFixed(1) + 'px"><button type="button" class="nodo" data-paso="' + i + '">' +
-          '<span class="disco"><svg class="rayos" viewBox="0 0 58 58" aria-hidden="true"><g stroke="#EA7600" stroke-width="2.5" stroke-linecap="round">' + rayos + '</g></svg>' +
-          '<span class="num">' + (i + 1) + '</span></span><span class="etq"></span></button></li>';
-      }
-      nav.innerHTML = '<div class="recorrido-lienzo"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">' +
-        '<path class="arco" d="' + d + '"/><path class="arco-hecho" d="' + d + '" pathLength="100" stroke-dasharray="0 100"/></svg><ol></ol></div>';
-      nav.querySelector('ol').innerHTML = lis;
+      nav.innerHTML = '<ol>' + tx().pasos.map(function (p,i) {
+        return '<li><button type="button" class="nodo" data-paso="'+i+'"><span class="disco" aria-hidden="true">' +
+        '<span class="num">'+(i+1)+'</span><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="etq"></span></button></li>';
+      }).join('') + '</ol>';
       nav.addEventListener('click', function (ev) {
         var b = ev.target.closest('.nodo');
-        if (b && !b.disabled) irA(+b.getAttribute('data-paso'));
+        if (b && !b.disabled && !b.classList.contains('actual')) irA(+b.getAttribute('data-paso'));
       });
     }
     nav.setAttribute('aria-label', t('paso_aria', { n: E.paso + 1, x: tx().pasos[E.paso] }));
-    var f = largoArco(E.paso / 4) / largoArco(1) * 100;
-    nav.querySelector('.arco-hecho').setAttribute('stroke-dasharray', f.toFixed(2) + ' 100');
-    Array.prototype.forEach.call(nav.querySelectorAll('.nodo'), function (b, i) {
+    nav.querySelectorAll('.nodo').forEach(function (b,i) {
       b.classList.toggle('actual', i === E.paso);
-      b.classList.toggle('visitado', i !== E.paso && i <= E.visitado);
-      b.disabled = i > E.visitado;
+      b.classList.toggle('visitado', i < E.paso);
+      b.disabled = i > Math.max(E.visitado, E.paso + 1);
       if (i === E.paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.setAttribute('aria-label', t('paso_aria', { n: i + 1, x: tx().pasos[i] }));
       b.querySelector('.etq').textContent = tx().pasos[i];
@@ -530,6 +507,7 @@
   // =================================================================
   var RENDER = [renderUbicacion, renderConsumo, renderTarifa, renderSistema, renderResultado];
   function renderPaso(enfocar) {
+    Object.keys(temporizador).forEach(function(k){if(k!=="aviso") clearTimeout(temporizador[k]);});
     destruirGraficos();
     destruirMapa();
     for (var i = 0; i < 5; i++) {
@@ -545,16 +523,20 @@
   }
   function aplicarTextos() {
     document.documentElement.lang = E.idioma;
-    document.title = t('app_titulo');
+    document.title = 'Solar USACH · ' + t('app_titulo') + ' · v' + VERSION;
+    document.querySelector('meta[name="description"]').content=t('desc');
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = t(el.getAttribute('data-t')); });
     var g = document.getElementById('idiomas');
     g.setAttribute('aria-label', t('idioma_aria'));
     Array.prototype.forEach.call(g.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-idioma') === E.idioma)); });
     var metodo = t('metodo_html').replace(/<h3>/g, '<h4>').replace(/<\/h3>/g, '</h4>').replace('<h2>', '<h3>').replace('</h2>', '</h3>');
-    document.getElementById('metodo-cuerpo').innerHTML = '<h2 id="metodo-titulo">' + t('ayuda_titulo') + '</h2>' +
+    var apartado = function(titulo,cuerpo,id) { return '<details class="avanzado" id="'+id+'"><summary>'+titulo+'</summary><div class="contenido">'+cuerpo+'</div></details>'; };
+    document.getElementById('metodo-cuerpo').innerHTML = '<h2 id="metodo-titulo">' + t('ayuda_titulo') + ' · Solar USACH</h2>' +
       '<h3>' + t('uso_titulo') + '</h3><ol class="uso">' + t('uso_html') + '</ol><p>' + esc(t('uso_nota')) + '</p>' +
-      '<h3>' + t('glosario_titulo') + '</h3><dl class="glosario">' + t('glosario_html') + '</dl>' + metodo +
-      '<h3>' + t('fuentes_titulo') + '</h3><ul>' + t('fuentes_html') + '</ul>';
+      apartado(t('glosario_titulo'),'<dl class="glosario">'+t('glosario_html')+'</dl>','glosario')+
+      apartado(t('detalle_ayuda'),metodo,'metodo-tecnico')+
+      apartado(t('fuentes_titulo'),'<ul>'+t('fuentes_html')+'</ul>','referencias')+
+      apartado(t('novedades')+' · v'+VERSION,'<p><b>'+fechaLarga('2027-01-01')+'</b></p><p>'+t('cambios')+'</p>','versiones');
     document.getElementById('btn-abrir').title = t('abrir_ayuda');
     document.getElementById('btn-guardar').title = t('guardar_ayuda');
   }
@@ -567,47 +549,45 @@
     if (paso === 1) {
       if (E.modo === 'archivo') { if (!E.archivo) return { id: 'f-csv', msj: t('error_archivo') }; }
       else if (E.usa12) {
-        if (!E.kwh12 || E.kwh12.some(function (v) { return !(v >= 0); }) || suma(E.kwh12) <= 0) return { id: 'f-mes-0', msj: t('error_kwh') };
+        var malo = E.kwh12 ? E.kwh12.findIndex(function(v){return !Number.isFinite(v) || v<0;}) : 0;
+        if (malo>=0 || suma(E.kwh12)<=0) return {id:'f-mes-'+Math.max(0,malo), msj:t('err_meses')};
       } else if (!(E.kwhMes > 0)) return { id: 'f-kwh', msj: t('error_kwh') };
     }
     if (paso === 2) {
-      var malos = clavesOpcion(E.opcion).filter(function (k) { return !(E.precios[k[0]] >= 0); });
+      var malos = clavesOpcion(E.opcion).filter(function (k) { return !Number.isFinite(E.precios[k[0]]) || E.precios[k[0]] < 0; });
       if (malos.length) return { id: 'f-p-' + malos[0][0], msj: t('error_precio') };
     }
-    if (paso === 3) {
-      if (E.componentes !== 'bat') {
-        if (!(E.area > 0)) return { id: 'f-area', msj: t('error_area') };
-        if (E.empalme != null && !(E.empalme > 0)) return { id: 'f-empalme', msj: t('error_empalme') };
-        if (E.incl != null && !(E.incl >= 0 && E.incl <= 90)) return { id: 'f-incl', msj: t('error_incl') };
-      }
-      var mal = function (lista, pre) { for (var i = 0; i < lista.length; i++) if (!(lista[i][1] >= 0)) return pre + i; return null; };
-      var c1 = E.componentes !== 'bat' ? mal(E.costosFV, 'f-cfv-') : null, c2 = E.componentes !== 'fv' ? mal(E.costosBat, 'f-cbat-') : null;
-      if (c1 || c2) return { id: c1 || c2, msj: t('error_precio') };
-      var malEco = ECO.filter(function (e) { return !(E.eco[e[0]] >= 0); })[0];
-      if (malEco) { var det = document.querySelector('#paso-3 details.avanzado'); if (det) det.open = true; return { id: 'f-e-' + malEco[0], msj: t('error_precio') }; }
-    }
+    if (paso === 3) return validarSistema();
     return null;
   }
   function limpiarErrores() {
     Array.prototype.forEach.call(document.querySelectorAll('.error-campo'), function (e) { e.remove(); });
-    Array.prototype.forEach.call(document.querySelectorAll('[aria-invalid="true"]'), function (e) { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[aria-invalid="true"]'), function (e) {
+      e.removeAttribute('aria-invalid');
+      if(e.dataset.descripcion) e.setAttribute('aria-describedby',e.dataset.descripcion);
+      else e.removeAttribute('aria-describedby');
+      delete e.dataset.descripcion;
+    });
   }
   function mostrarError(err) {
     limpiarErrores();
     var el = document.getElementById(err.id);
     if (!el) { anunciar(err.msj); return; }
-    var cont = el.closest('.campo') || el.parentNode;
+    for (var d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    var cont = el.closest('td') || el.closest('.campo') || el.parentNode;
     var span = document.createElement('span');
-    span.className = 'error-campo'; span.id = 'err-' + err.id; span.textContent = err.msj;
+    span.className = 'error-campo'; span.setAttribute('role','alert'); span.id = 'err-' + err.id; span.textContent = err.msj;
     cont.appendChild(span);
+    el.dataset.descripcion=el.getAttribute('aria-describedby')||'';
     el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', span.id);
-    el.focus();
+    el.focus(); el.scrollIntoView({block:'center'});
   }
   function anunciar(msj) { var a = document.getElementById('anuncio'); a.textContent = ''; setTimeout(function () { a.textContent = msj; }, 30); }
-  function irA(n) {
+  function irA(n, disenoGuardado) {
+    if (document.querySelector('#espera.visible')) return;
     limpiarErrores();
     if (n > E.paso) {
-      for (var p = E.paso; p < n; p++) {
+      for (var p = 0; p < n; p++) {
         var err = validar(p);
         if (err) {
           if (p !== E.paso) { E.paso = p; renderRecorrido(); renderPaso(false); }
@@ -616,7 +596,7 @@
         }
       }
     }
-    if (n === 4 && !E.res) { calcular(); return; }
+    if (n === 4 && !E.res) { calcular(disenoGuardado); return; }
     E.paso = n; E.visitado = Math.max(E.visitado, n);
     renderRecorrido(); renderPaso(true);
     window.scrollTo(0, 0);
@@ -649,22 +629,24 @@
     destruirMapa(); // al cambiar de modo el paso se rehace sin pasar por renderPaso
     var sec = document.getElementById('paso-0'), avanzado = enModoAvanzado();
     var regs = D.regiones.map(function (r) { return opt(r.c, r.n, r.c === E.region); }).join('');
-    sec.innerHTML = '<div class="formulario"><h2 tabindex="-1">' + t('p1_titulo') + '</h2><p class="bajada">' + t('p1_bajada') + '</p>' +
-      '<fieldset class="campo"><legend class="etiqueta">' + t('ubic_modo') + '</legend>' +
-      segmento('modoUbic', [['simple', t('ubic_simple')], ['mapa', t('ubic_mapa')]], E.modoUbic, t('ubic_modo')) +
-      '<span class="ayuda">' + t('ubic_modo_ayuda') + '</span></fieldset>' +
-      (avanzado ? bloqueMapa() : '') +
+    var pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>';
+    var techo = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-8 10 8M5 9v11h14V9M10 20v-6h4v6"/></svg>';
+    sec.classList.toggle('modo-techo',avanzado);
+    sec.innerHTML = '<div class="formulario"><div class="ubic-inner"><h2 tabindex="-1">' + t('p1_titulo') + '</h2><p class="bajada">' + t(avanzado?'con_mapa':'p1_bajada') + '</p>' +
+      '<div class="campo elige-modo">' +
+      segmento('modoUbic', [['simple',pin + t('ubic_simple')], ['mapa',techo + t('ubic_mapa')]], E.modoUbic, t('ubic_modo')) + '</div>' +
       '<div class="fila"><div class="campo"><label for="f-region">' + t('region') + '</label><select id="f-region">' + regs + '</select></div>' +
       '<div class="campo"><label for="f-comuna">' + t('comuna') + '</label><select id="f-comuna">' + opcionesComuna() + '</select></div></div>' +
       '<div id="p1-dist">' + bloqueDistribuidora() + '</div>' +
-      acciones(null, botonContinuar(1)) + '</div><div class="vista" id="vista-0"></div>';
+      (avanzado ? '<p class="privacidad">' + t('privacidad') + '</p>':'')+'</div>' +
+      acciones(null, botonContinuar(1)) + '</div>' + bloqueMapa() + '<div class="vista" id="vista-0"></div>';
     enlazarNavegacion(sec);
     escuchar(sec, 'modo-ubicacion', 'change', function (ev) {
       if (ev.target.name !== 'modoUbic') return;
       E.modoUbic = ev.target.value === 'mapa' ? 'mapa' : 'simple';
       // al volver al modo avanzado, el marcador guardado solo sirve si sigue dentro de la comuna elegida
       if (E.ubicacion) { var r = comunaEnPunto(E.ubicacion.lat, E.ubicacion.lon); if (!r || r.c !== E.comuna) E.ubicacion = null; }
-      if (enModoAvanzado()) actualizarArea();
+      if (enModoAvanzado()) actualizarArea(); else restaurarAreaManual();
       invalidar();
       renderUbicacion();
       focoRadio('modoUbic');
@@ -684,7 +666,7 @@
   }
   /** La comuna cambió en las listas: el marcador se quita si queda fuera de ella y el mapa muestra la comuna nueva */
   function cambiarComunaDesdeLista(cut) {
-    cambiarComuna(cut);
+    if (cut !== E.comuna) cambiarComuna(cut);
     var msj = '';
     if (E.ubicacion) {
       var r = comunaEnPunto(E.ubicacion.lat, E.ubicacion.lon);
@@ -698,13 +680,15 @@
   /** Listas, distribuidora y datos de la comuna, sin rehacer el paso (el mapa sigue igual) */
   function refrescarUbicacion() {
     var r = document.getElementById('f-region'), c = document.getElementById('f-comuna'), d = document.getElementById('p1-dist');
+    var rotulo = document.getElementById('geo-ampliado-titulo');
+    if (rotulo) rotulo.textContent = comunaActual().n;
     if (r) r.value = E.region;
     if (c) c.innerHTML = opcionesComuna();
     if (d) d.innerHTML = bloqueDistribuidora();
     renderVistaUbicacion();
   }
   function cambiarComuna(cut) {
-    E.comuna = cut; E.dist = null; E.incl = null;
+    E.region = comunaPorCodigo(cut).r; E.comuna = cut; E.dist = null; E.incl = null;
     var c = comunaActual();
     E.punta = puntaDefecto(c);
     cargarTarifa(true);
@@ -721,10 +705,13 @@
         od.sets.map(function (i) { return opt(i, nombreDist(D.tarifas.sets[i].dist), i === E.dist); }).join('') +
         '</select><span class="ayuda">' + t('distribuidora_varias') + '</span></div>';
     } else if (od.sets.length === 1) {
-      html += '<div class="campo"><span class="etiqueta">' + t('distribuidora') + '</span><p class="valor-fijo">' +
-        esc(nombreDist(D.tarifas.sets[od.sets[0]].dist)) + '</p><span class="ayuda">' + t('distribuidora_ayuda') + '</span></div>';
+      html += '<div class="campo dist-auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></svg><span class="etiqueta">' + t('dist_unica') + '</span><p class="valor-fijo">' +
+        esc(nombreDist(D.tarifas.sets[od.sets[0]].dist)) + '</p></div>';
     }
-    if (c.cd) { var v = comunaPorCodigo(c.cd); html += aviso('info', esc(t('clima_aprox', { x: v ? v.n : c.cd }))); }
+    // cd describe el respaldo de tarifas. El motor usa la serie HORARIO de cada comuna.
+    if (c.cd && window.HORARIO.comuna[c.c] === window.HORARIO.comuna[c.cd]) {
+      var v = comunaPorCodigo(c.cd); html += aviso('info', esc(t('clima_aprox', { x: v ? v.n : c.cd })));
+    }
     return html;
   }
   /** Radiación media diaria (kWh/m2/día) y temperatura media de cada mes, calculadas de las series horarias
@@ -740,23 +727,38 @@
   function renderVistaUbicacion() {
     var c = comunaActual(), v = document.getElementById('vista-0');
     if (!v) return;
-    var cm = climaMensual(c), ghiAnual = cm.g.reduce(function (s, x, m) { return s + x * DIAS_MES[m]; }, 0), tmed = suma(cm.t) / 12;
-    var pv = pvBase(), p = E.punta, ms = p.meses.slice().sort(function (a, b) { return a - b; });
-    v.innerHTML = '<h3>' + esc(t('v1_titulo', { x: c.n })) + '</h3>' +
-      datos([dato(num(ghiAnual), t('dato_radiacion'), 'ay_radiacion'), dato(num(tmed, 1) + ' °C', t('dato_temp'), 'ay_temp'),
-      dato(num(pv.kwhKwp), t('dato_rend'), 'ay_rend'), dato(inclOptima(c) + '°', t('dato_incl'), 'ay_incl')]) +
-      (enModoAvanzado() && E.ubicacion ? '<p class="nota">' + esc(t('v1_sitio', { x: textoCoord(E.ubicacion) })) + '</p>' : '') +
-      lienzo('g-ghi', 'bajo', t('v1_nota')) + '<p class="nota">' + t('v1_nota') + '</p>' +
-      (function () {
-        var a = ayuda('ay_punta', t('punta_titulo'));
-        return '<p class="nota">' + esc(t('punta_zona', { desde: p.desde, hasta: p.hasta, mi: nombreMes(ms[0] - 1), mf: nombreMes(ms[ms.length - 1] - 1) })) + a.btn + '</p>' + a.pop;
-      })() +
-      tablaDatos([t('mes_label'), 'kWh/m²/día', '°C'], cm.g.map(function (x, m) { return [tx().meses_cortos[m], num(x, 2), num(cm.t[m], 1)]; }));
+    document.getElementById('f-comuna').classList.toggle('amplio',c.n.length>14 || nombreRegion(c.r).length>14);
+    var cm = climaMensual(c), ghiAnual = cm.g.reduce(function (s, x, m) { return s + x * DIAS_MES[m]; }, 0);
+    var tmed = cm.t.reduce(function (s, x, m) { return s + x * DIAS_MES[m]; }, 0)/365;
+    var pv = pvBase();
+    var glifos = [
+      '<circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/>',
+      '<path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 9v9m6-13h2m-2 4h2"/><circle cx="12" cy="17.8" r="1"/>',
+      '<path d="M5 4h14l3 12H2zM12 17v3m-4 0h8M10 4 9 16m5-12 1 12M4 10h16"/>',
+      '<path d="M3 19h18M3 19 19 4M10 13a9 9 0 0 1 3 6M17 10v4m-2-2h4"/>'
+    ];
+    function solar(i,key,help,val,unit){
+      var a=ayuda(help,t(key));
+      return '<div class="solar-stat"><svg class="si'+i+'" aria-hidden="true" viewBox="0 0 24 24">'+glifos[i]+'</svg><div><span>'+t(key)+a.btn+'</span><strong>'+val+' <small>'+unit+'</small></strong></div>'+a.pop+'</div>';
+    }
+    var datosDetalle=v.querySelector('details[open]');
+    v.innerHTML = '<div class="solar-local"><h3 id="sol-local">'+esc(t('v1_titulo',{x:c.n}))+'</h3><div class="solar-stats">'+
+      solar(0,'rad_anual','ay_radiacion',num(ghiAnual),'kWh/m²')+solar(1,'temp_media','ay_temp',num(tmed,1),'°C')+
+      solar(2,'rend_anual','ay_rend',num(pv.kwhKwp),'kWh/kWp')+solar(3,'incl_norte','ay_incl',inclOptima(c)+'°','')+'</div>'+
+      (E.orient!=='N'||inclUsada()!==inclOptima(c) ? '<p class="nota">'+esc(t('v1_config',{rumbo:t('o_'+E.orient).toLowerCase(),incl:fmtEntrada(inclUsada(),2)}))+'</p>':'')+
+      '<p class="nota">'+t('datos_sol')+'</p>' +
+      (enModoAvanzado() && E.ubicacion ? '<p class="nota">' + esc(t('v1_sitio', { x: textoCoord(E.ubicacion) })) + '</p>' : '') + '</div>'+
+      '<div class="solar-chart"><div class="graf-cab"><h4>'+t('v1_chart')+'</h4><span>'+t('eje_kwh_m2')+'</span></div>'+
+      lienzo('g-ghi','bajo',t('v1_nota'))+
+      tablaDatos([t('mes_label'),t('eje_kwh_m2'),'°C'], cm.g.map(function(x,m){return [tx().meses_cortos[m],num(x,2),num(cm.t[m],1)];}))+'</div>';
+    if (datosDetalle) v.querySelector('details').open = true;
     grafico('g-ghi', {
       type: 'bar',
-      data: { labels: tx().meses_cortos, datasets: [barra(C.sol, { label: t('s_radiacion'), data: cm.g })] },
-      options: { scales: { x: ejeX(), y: ejeY(t('eje_kwh_m2'), function (x) { return num(x, 0); }) },
-        plugins: { tooltip: tooltipValor(function (y) { return num(y, 2) + ' kWh/m²'; }) } }
+      data: { labels: tx().meses_cortos, datasets: [barra(C.sol, { label: t('s_radiacion'), data: cm.g,
+        backgroundColor:function(ctx){var a=ctx.chart.chartArea;if(!a)return C.sol;var g=ctx.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'#ed8218');g.addColorStop(1,'#ffc257');return g;}
+      })]},
+      options:{scales:{x:ejeX(),y:ejeY('',null,{ticks:{maxTicksLimit:5}})},
+        plugins:{tooltip:tooltipValor(function(y){return num(y,2)+' '+t('eje_kwh_m2');})}}
     });
   }
 
@@ -770,596 +772,8 @@
   // El punto marcado elige la comuna (y con ella el clima y la tarifa) y se usa para la posición del sol.
   // Los polígonos dibujados suman la superficie que el paso 4 usa para limitar los kWp.
   // =================================================================
-  var LF = window.L, LIM = window.LIMITES;
-  var TESELAS = {
-    sat: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-          'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
-          'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
-    calles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}']
-  };
-  var ATRIBUCION = {
-    sat: '© <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community',
-    calles: '© <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, METI, © OpenStreetMap contributors, and the GIS User Community'
-  };
-  var ICONO_MAPA = {
-    marcar: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s5.6-5.6 5.6-9.7a5.6 5.6 0 1 0-11.2 0C4.4 12.4 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="8.3" r="2.1" fill="currentColor"/></svg>',
-    dibujar: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6.2 13 4l3 9-8.2 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g fill="currentColor"><circle cx="4" cy="6.2" r="2"/><circle cx="13" cy="4" r="2"/><circle cx="16" cy="13" r="2"/><circle cx="7.8" cy="16" r="2"/></g></svg>',
-    borrar: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M8 6V3.8h4V6M5.6 6l.9 10.2h7l.9-10.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  };
-  var PIN_EMPRESA = '<svg viewBox="0 0 32 42" width="32" height="42" aria-hidden="true"><path d="M16 1.5C8.3 1.5 2 7.6 2 15.2 2 25.6 16 40.5 16 40.5S30 25.6 30 15.2C30 7.6 23.7 1.5 16 1.5z" fill="#394049" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="15" r="6.2" fill="#EA7600"/></svg>';
-  var mapa = null, capasBase = [], capaComuna = null, marcador = null, grupoTechos = null;
-  var modoMapa = null, modoPrevio = null, dibujo = null, msgMapa = '', papelera = null, redMapa = { ok: 0, err: 0 }, retardoZoom = null;
+  /*__MAPA__*/
 
-  // ---------- límites comunales ----------
-  /** Algoritmo de polilíneas: pares (latitud, longitud) en diferencias enteras, con 10^e unidades por grado */
-  function decodificarPolilinea(s, e) {
-    var f = Math.pow(10, e), pts = [], i = 0, lat = 0, lon = 0;
-    while (i < s.length) {
-      for (var k = 0; k < 2; k++) {
-        var res = 0, sh = 0, b;
-        do { b = s.charCodeAt(i++) - 63; res |= (b & 31) << sh; sh += 5; } while (b >= 32);
-        var v = res & 1 ? ~(res >> 1) : res >> 1;
-        if (k === 0) lat += v; else lon += v;
-      }
-      pts.push([lat / f, lon / f]);
-    }
-    return pts;
-  }
-  function anillosComuna(cod) {
-    if (!cache.anillos) cache.anillos = {};
-    if (!cache.anillos[cod]) {
-      var d = LIM && LIM.c[cod];
-      cache.anillos[cod] = d ? d.p.map(function (s) { return decodificarPolilinea(s, d.e); }) : [];
-    }
-    return cache.anillos[cod];
-  }
-  function cajaComuna(cod) {
-    if (!cache.cajas) cache.cajas = {};
-    if (cache.cajas[cod] === undefined) {
-      var b = [90, 180, -90, -180];
-      anillosComuna(cod).forEach(function (r) {
-        r.forEach(function (p) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); });
-      });
-      cache.cajas[cod] = b[0] <= b[2] ? b : null;
-    }
-    return cache.cajas[cod];
-  }
-  /** Regla par-impar sobre todos los anillos: así los huecos y las islas quedan bien sin distinguirlos */
-  function dentroAnillos(lat, lon, anillos) {
-    var c = false;
-    anillos.forEach(function (r) {
-      for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
-        if ((r[i][0] > lat) !== (r[j][0] > lat) && lon < (r[j][1] - r[i][1]) * (lat - r[i][0]) / (r[j][0] - r[i][0]) + r[i][1]) c = !c;
-      }
-    });
-    return c;
-  }
-  /** Distancia en metros desde el punto al borde más cercano de los anillos (proyección local) */
-  function distBorde(lat, lon, anillos) {
-    var R = 6371008.8, rad = Math.PI / 180, k = Math.cos(lat * rad), best = Infinity;
-    anillos.forEach(function (r) {
-      for (var i = 1; i < r.length; i++) {
-        var ax = (r[i - 1][1] - lon) * rad * R * k, ay = (r[i - 1][0] - lat) * rad * R;
-        var bx = (r[i][1] - lon) * rad * R * k, by = (r[i][0] - lat) * rad * R;
-        var dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-        var u = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
-        best = Math.min(best, Math.hypot(ax + u * dx, ay + u * dy));
-      }
-    });
-    return best;
-  }
-  /** Comuna donde cae el punto. Si cae en dos (traslape de bordes simplificados), gana la de menor
-   *  tolerancia, que es la más fiel; si no cae en ninguna (por ejemplo, en el mar junto a la costa),
-   *  la del borde más cercano a menos de 5 km. Devuelve null fuera de las comunas disponibles. */
-  function comunaEnPunto(lat, lon) {
-    if (!LIM) return null;
-    var dentro = [], cerca = [];
-    Object.keys(LIM.c).forEach(function (cod) {
-      var b = cajaComuna(cod);
-      if (!b || !comunaPorCodigo(cod)) return;
-      if (lat >= b[0] && lat <= b[2] && lon >= b[1] && lon <= b[3] && dentroAnillos(lat, lon, anillosComuna(cod))) dentro.push(cod);
-      else if (lat >= b[0] - 0.05 && lat <= b[2] + 0.05 && lon >= b[1] - 0.05 && lon <= b[3] + 0.05) cerca.push(cod);
-    });
-    if (dentro.length) {
-      dentro.sort(function (a, b) { return LIM.c[a].t - LIM.c[b].t || (a < b ? -1 : 1); });
-      return { c: dentro[0], tipo: 'dentro' };
-    }
-    var mejor = null, dmin = Infinity;
-    cerca.forEach(function (cod) { var d = distBorde(lat, lon, anillosComuna(cod)); if (d < dmin) { dmin = d; mejor = cod; } });
-    return mejor && dmin <= 5000 ? { c: mejor, tipo: 'cerca' } : null;
-  }
-
-  // ---------- superficie ----------
-  /** Superficie de un anillo en m² sobre el elipsoide WGS84, con lados rectos en latitud y longitud.
-   *  Teorema de Green con la integral exacta del elemento de área M·N·cos φ: A = |Σ Δλ·F(φ)|, con
-   *  F(φ) = a²(1−e²)[u/(2(1−e²u²)) + atanh(e·u)/(2e)] y u = sen φ; en cada lado, F se promedia con la
-   *  regla de Simpson. test/prueba_area.js lo compara con una integración numérica independiente. */
-  function areaAnillo(pts) {
-    var n = pts.length;
-    if (n < 3) return 0;
-    var a = 6378137, fl = 1 / 298.257223563, e2 = fl * (2 - fl), e = Math.sqrt(e2), rad = Math.PI / 180;
-    var F = function (lat) { var u = Math.sin(lat * rad); return a * a * (1 - e2) * (u / (2 * (1 - e2 * u * u)) + Math.atanh(e * u) / (2 * e)); };
-    var F0 = F(pts[0][0]), A = 0;
-    for (var i = 0; i < n; i++) {
-      var p = pts[i], q = pts[(i + 1) % n];
-      A += (q[1] - p[1]) * rad * ((F(p[0]) + 4 * F((p[0] + q[0]) / 2) + F(q[0])) / 6 - F0);
-    }
-    return Math.abs(A);
-  }
-  /** true si dos lados no vecinos del polígono se cruzan (un dibujo así no tiene una superficie clara) */
-  function seCruza(pts) {
-    var n = pts.length;
-    function lado(a, b, c) { var v = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]); return v > 0 ? 1 : v < 0 ? -1 : 0; }
-    for (var i = 0; i < n; i++) {
-      for (var j = i + 2; j < n; j++) {
-        if (i === 0 && j === n - 1) continue;
-        var a = pts[i], b = pts[(i + 1) % n], c = pts[j], d = pts[(j + 1) % n];
-        if (lado(a, b, c) * lado(a, b, d) < 0 && lado(c, d, a) * lado(c, d, b) < 0) return true;
-      }
-    }
-    return false;
-  }
-  function areaTechos() {
-    var tot = 0, malos = 0;
-    E.techos.forEach(function (r) { if (seCruza(r)) malos++; else tot += areaAnillo(r); });
-    return { tot: tot, malos: malos, n: E.techos.length };
-  }
-  function textoCoord(u) { return u ? u.lat.toFixed(5) + ', ' + u.lon.toFixed(5) : ''; }
-  function redondear7(x) { return Math.round(x * 1e7) / 1e7; }
-
-  // ---------- interfaz ----------
-  function bloqueMapa() {
-    var a = ayuda('geo_ayuda', t('geo_titulo'));
-    return '<div class="campo mapa-campo"><span class="etiqueta" id="mapa-etq">' + t('geo_titulo') + a.btn + '</span>' + a.pop +
-      '<form class="buscador" id="buscador" role="search" novalidate><label class="oculto-visual" for="f-direccion">' + t('geo_buscar_label') + '</label>' +
-      '<input type="search" id="f-direccion" autocomplete="street-address" spellcheck="false" enterkeyhint="search" aria-describedby="ayuda-direccion" placeholder="' + esc(t('geo_buscar_ph')) + '">' +
-      '<button type="submit" class="boton" id="btn-buscar">' + t('geo_buscar_btn') + '</button></form>' +
-      '<span class="ayuda" id="ayuda-direccion">' + t('geo_buscar_ayuda') + '</span>' +
-      '<div class="resultados-dir" id="dir-resultados" aria-live="polite"></div>' +
-      '<div class="mapa-barra" role="toolbar" aria-label="' + esc(t('geo_herramientas')) + '">' +
-      '<button type="button" class="boton-mapa" id="mapa-marcar" aria-pressed="false">' + ICONO_MAPA.marcar + '<span>' + t('geo_marcar') + '</span></button>' +
-      '<button type="button" class="boton-mapa" id="mapa-dibujar" aria-pressed="false">' + ICONO_MAPA.dibujar + '<span>' + t('geo_dibujar') + '</span></button>' +
-      '<button type="button" class="boton-mapa" id="mapa-borrar">' + ICONO_MAPA.borrar + '<span>' + t('geo_borrar') + '</span></button></div>' +
-      '<div class="mapa" id="mapa" aria-labelledby="mapa-etq"></div>' +
-      '<div class="mapa-estado"><p id="mapa-texto" aria-live="polite"></p><div class="mapa-acciones" id="mapa-botones"></div>' +
-      '<p class="mapa-msj" id="mapa-msj" aria-live="polite"></p></div></div>';
-  }
-  function enlazarMapa(sec) {
-    escuchar(sec, 'buscador', 'submit', function (ev) {
-      if (ev.target.id !== 'buscador') return;
-      ev.preventDefault();
-      buscarDireccion(document.getElementById('f-direccion').value);
-    });
-    escuchar(sec, 'mapa', 'click', function (ev) {
-      var b = ev.target.closest('button');
-      if (!b) return;
-      if (b.hasAttribute('data-dir')) { elegirDireccion(+b.getAttribute('data-dir')); return; }
-      if (!mapa) return;
-      var accion = b.getAttribute('data-mapa');
-      if (b.id === 'mapa-marcar') { if (modoMapa === 'marcar') salirModo(); else iniciarModo('marcar'); }
-      else if (b.id === 'mapa-dibujar') { if (modoMapa === 'dibujar') salirModo(); else iniciarModo('dibujar'); }
-      else if (b.id === 'mapa-borrar') borrarTechos();
-      else if (accion === 'terminar') terminarDibujo();
-      else if (accion === 'deshacer') deshacerPunto();
-      else if (accion === 'cancelar') salirModo();
-      else if (accion === 'recuperar') recuperarTechos();
-    });
-    escuchar(sec, 'mapa', 'change', function (ev) {
-      if (ev.target.name === 'capa') { E.capa = ev.target.value === 'calles' ? 'calles' : 'sat'; ponerCapa(); }
-    });
-  }
-  function crearMapa() {
-    var el = document.getElementById('mapa');
-    if (!el) return;
-    if (!LF) { el.closest('.mapa-campo').hidden = true; return; }
-    mapa = LF.map(el, { zoomControl: false, attributionControl: false, minZoom: 4, maxZoom: 21, scrollWheelZoom: false });
-    LF.control.zoom({ zoomInTitle: t('geo_acercar'), zoomOutTitle: t('geo_alejar') }).addTo(mapa);
-    LF.control.scale({ imperial: false, position: 'topleft' }).addTo(mapa); // arriba: en el celular, abajo la tapa el crédito de las imágenes
-    LF.control.attribution({ prefix: '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>' }).addTo(mapa);
-    // satélite o calles, en la esquina del mapa; los clics en el control no llegan al mapa (no marcan ni dibujan)
-    var Capas = LF.Control.extend({
-      options: { position: 'topright' },
-      onAdd: function () {
-        var div = LF.DomUtil.create('div', 'leaflet-control control-capas');
-        div.innerHTML = segmento('capa', [['sat', t('geo_satelite')], ['calles', t('geo_calles')]], E.capa, t('geo_capas'));
-        LF.DomEvent.disableClickPropagation(div);
-        LF.DomEvent.disableScrollPropagation(div);
-        return div;
-      }
-    });
-    new Capas().addTo(mapa);
-    redMapa = { ok: 0, err: 0 };
-    ponerCapa();
-    grupoTechos = LF.layerGroup().addTo(mapa);
-    pintarComuna(false);
-    redibujarTechos();
-    ponerMarcador();
-    // vista inicial: el dibujo y el marcador completos; si solo hay marcador, a nivel de techos; si no, la comuna
-    if (E.techos.length) {
-      var todos = [].concat.apply([], E.techos);
-      if (E.ubicacion) todos.push([E.ubicacion.lat, E.ubicacion.lon]);
-      mapa.fitBounds(LF.latLngBounds(todos), { padding: [36, 36], maxZoom: 19 });
-    } else if (E.ubicacion) mapa.setView([E.ubicacion.lat, E.ubicacion.lon], 18);
-    else encuadrarComuna();
-    mapa.on('click', clicMapa);
-    mapa.on('dblclick', dobleClicMapa);
-    mapa.on('mousemove', moverGuia);
-    // la rueda del mouse acerca el mapa solo después de hacer clic en él: así no atrapa el desplazamiento de la página
-    mapa.on('focus', function () { mapa.scrollWheelZoom.enable(); });
-    mapa.on('blur', function () { mapa.scrollWheelZoom.disable(); });
-    mapa.on('popupopen', function (ev) {
-      var x = ev.popup.getElement() && ev.popup.getElement().querySelector('.leaflet-popup-close-button');
-      if (x) x.setAttribute('aria-label', t('cerrar'));
-    });
-    actualizarEstadoMapa();
-  }
-  function destruirMapa() {
-    document.removeEventListener('keydown', teclaMapa);
-    clearTimeout(retardoZoom);
-    if (mapa) mapa.remove();
-    mapa = null; capasBase = []; capaComuna = null; marcador = null; grupoTechos = null;
-    modoMapa = null; dibujo = null; msgMapa = ''; papelera = null;
-  }
-  function encuadrarComuna() {
-    var b = cajaComuna(E.comuna), c = comunaActual();
-    if (b) mapa.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: [12, 12] });
-    else mapa.setView([c.lat, c.lon], 12);
-  }
-  function ponerCapa() {
-    if (!mapa) return;
-    capasBase.forEach(function (l) { mapa.removeLayer(l); });
-    capasBase = TESELAS[E.capa].map(function (url, i) {
-      var l = LF.tileLayer(url, { maxNativeZoom: 19, maxZoom: 21, attribution: i ? '' : ATRIBUCION[E.capa] });
-      if (!i) { l.on('tileload', teselaOk); l.on('tileerror', teselaError); }
-      return l.addTo(mapa);
-    });
-    if (capaComuna) capaComuna.eachLayer(function (x) { x.bringToBack(); });
-  }
-  function teselaOk() {
-    redMapa.ok++;
-    var x = document.getElementById('mapa-sin-red');
-    if (x) x.remove();
-  }
-  function teselaError() {
-    redMapa.err++;
-    var el = document.getElementById('mapa');
-    if (el && !redMapa.ok && redMapa.err >= 2 && !document.getElementById('mapa-sin-red')) {
-      el.insertAdjacentHTML('beforeend', '<div class="mapa-sin-red" id="mapa-sin-red" role="note">' + esc(t('geo_sin_red')) + '</div>');
-    }
-  }
-  function reintentarTeselas() {
-    if (!mapa) return;
-    redMapa = { ok: 0, err: 0 };
-    capasBase.forEach(function (l) { l.redraw(); });
-  }
-  function pintarComuna(encuadra) {
-    if (!mapa) return;
-    if (capaComuna) capaComuna.remove();
-    var an = anillosComuna(E.comuna);
-    capaComuna = LF.layerGroup([
-      LF.polygon(an, { color: '#1f2328', opacity: 0.5, weight: 5, fill: false, interactive: false }),
-      LF.polygon(an, { color: '#ffffff', opacity: 0.95, weight: 2, dashArray: '6 6', fill: false, interactive: false })
-    ]).addTo(mapa);
-    capaComuna.eachLayer(function (x) { x.bringToBack(); });
-    if (encuadra) encuadrarComuna();
-  }
-  function ponerMarcador() {
-    if (!mapa) return;
-    if (!E.ubicacion) { if (marcador) { marcador.remove(); marcador = null; } return; }
-    var ll = [E.ubicacion.lat, E.ubicacion.lon];
-    if (marcador) { marcador.setLatLng(ll); return; }
-    marcador = LF.marker(ll, { draggable: true, autoPan: true, keyboard: true, title: t('geo_empresa'),
-      icon: LF.divIcon({ className: 'pin-empresa', html: PIN_EMPRESA, iconSize: [32, 42], iconAnchor: [16, 41] }) }).addTo(mapa);
-    marcador.on('dragend', function () { var p = marcador.getLatLng(); fijarUbicacion(p.lat, p.lng); });
-  }
-  /** Fija la empresa en el punto: elige la comuna que corresponde y recalcula el sol de ese sitio */
-  function fijarUbicacion(lat, lon) {
-    var r = comunaEnPunto(lat, lon);
-    if (!r) {
-      mensajeMapa(esc(t('geo_fuera')));
-      ponerMarcador(); // vuelve a la ubicación anterior, si había una
-      return false;
-    }
-    E.ubicacion = { lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6 };
-    if (r.c !== E.comuna) {
-      E.region = comunaPorCodigo(r.c).r;
-      cambiarComuna(r.c);
-      pintarComuna(false);
-    } else { cache.pv = null; invalidar(); }
-    ponerMarcador();
-    refrescarUbicacion();
-    var c = comunaPorCodigo(r.c);
-    mensajeMapa(esc(t(r.tipo === 'cerca' ? 'geo_cerca' : 'geo_empresa_en', { x: t('geo_lugar', { comuna: c.n, region: nombreRegion(c.r) }) })));
-    return true;
-  }
-  // ---------- búsqueda de direcciones ----------
-  // Primero Photon (Komoot) y, si falla o no encuentra nada, Nominatim; ambos usan datos de OpenStreetMap,
-  // no piden clave y aceptan búsquedas puntuales como estas (una por clic, nunca mientras se escribe).
-  // La búsqueda se sesga hacia la comuna elegida y se limita a Chile continental.
-  var CAJA_CHILE = [-76.0, -56.2, -66.2, -17.4]; // oeste, sur, este, norte
-  var BUSCADORES = [
-    { nombre: 'Photon',
-      url: function (q, c) {
-        return 'https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=8&lang=default&bbox=' + CAJA_CHILE.join(',') +
-          '&lat=' + c.lat.toFixed(4) + '&lon=' + c.lon.toFixed(4);
-      },
-      leer: function (j) {
-        return (j && j.features || []).filter(function (f) { return f.geometry && (!f.properties.countrycode || f.properties.countrycode === 'CL'); })
-          .map(function (f) { return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], partes: partesPhoton(f.properties) }; });
-      } },
-    { nombre: 'Nominatim',
-      url: function (q, c) {
-        return 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=0&limit=8&countrycodes=cl&accept-language=es&q=' + encodeURIComponent(q) +
-          '&viewbox=' + [c.lon - 0.3, c.lat + 0.3, c.lon + 0.3, c.lat - 0.3].map(function (x) { return x.toFixed(4); }).join(',');
-      },
-      leer: function (j) {
-        return (Array.isArray(j) ? j : []).map(function (r) {
-          var p = String(r.display_name || '').split(', ');
-          return { lat: +r.lat, lon: +r.lon, partes: [p[0], p.slice(1, 4).join(', ')] };
-        });
-      } }
-  ];
-  var busqueda = { n: 0, lista: [] };
-  /** Título y detalle de un resultado de Photon: "Universidad de Santiago de Chile" y "Avenida Libertador Bernardo O'Higgins 3363, Estación Central, ..." */
-  function partesPhoton(p) {
-    var calle = p.street ? p.street + (p.housenumber ? ' ' + p.housenumber : '') : '';
-    var lugar = [p.district, p.city || p.county, p.state].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
-    if (p.name && p.name !== calle) return [p.name, [calle].concat(lugar).filter(Boolean).join(', ')];
-    return [calle || lugar.shift() || '', lugar.join(', ')];
-  }
-  /** Coordenadas escritas en el buscador ("-33.4489, -70.6693", con S y O/W o con coma decimal): se usan tal cual */
-  function coordEscritas(s) {
-    var m = s.replace(/[−–]/g, '-').match(/-?\d+(?:[.,]\d+)?/g);
-    if (!m || m.length !== 2 || /[a-zñ]{3,}/i.test(s)) return null;
-    var lat = parseFloat(m[0].replace(',', '.')), lon = parseFloat(m[1].replace(',', '.'));
-    if (/\bS\b/i.test(s) && lat > 0) lat = -lat;
-    if (/\b[WO]\b/i.test(s) && lon > 0) lon = -lon;
-    return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat: lat, lon: lon } : null;
-  }
-  function pintarResultados(html) {
-    var el = document.getElementById('dir-resultados');
-    if (el) el.innerHTML = html;
-  }
-  function buscarDireccion(texto) {
-    var q = String(texto || '').trim(), boton = document.getElementById('btn-buscar');
-    limpiarErrores();
-    if (!q) { mostrarError({ id: 'f-direccion', msj: t('geo_vacio') }); return; }
-    var coord = coordEscritas(q);
-    if (coord) {
-      pintarResultados('');
-      if (fijarUbicacion(coord.lat, coord.lon) && mapa) mapa.setView([coord.lat, coord.lon], 18);
-      return;
-    }
-    var n = ++busqueda.n, c = sitio(comunaActual()), hubo = { respuesta: false };
-    pintarResultados('<p class="buscando">' + esc(t('geo_buscando')) + '</p>');
-    if (boton) boton.disabled = true;
-    var fin = function (lista, fuente) {
-      if (n !== busqueda.n) return; // llegó la respuesta de una búsqueda anterior
-      if (boton) boton.disabled = false;
-      if (!lista) {
-        // si algún buscador respondió, la dirección no existe para él; si ninguno respondió, falta conexión
-        pintarResultados(aviso(hubo.respuesta ? 'info' : 'alerta', esc(t(hubo.respuesta ? 'geo_sin_resultados' : 'geo_error_busqueda'))));
-        return;
-      }
-      busqueda.lista = lista;
-      if (lista.length === 1) { elegirDireccion(0); return; }
-      pintarResultados('<p class="resultados-titulo">' + esc(t('geo_elige')) + '</p><ul>' + lista.map(function (r, k) {
-        return '<li><button type="button" class="resultado-dir" data-dir="' + k + '"><b>' + esc(r.partes[0]) + '</b>' +
-          (r.partes[1] ? '<span>' + esc(r.partes[1]) + '</span>' : '') + '<small>' + esc(r.comuna) + '</small></button></li>';
-      }).join('') + '</ul><p class="fuente-dir">' + esc(t('geo_fuente', { x: fuente })) + '</p>');
-    };
-    var intentar = function (k) {
-      if (k >= BUSCADORES.length) { fin(null); return; }
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var reloj = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
-      fetch(BUSCADORES[k].url(q, c), { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (j) {
-          clearTimeout(reloj);
-          hubo.respuesta = true;
-          // solo puntos que caen en una comuna disponible; se descartan repetidos (mismo lugar a menos de 30 m)
-          var lista = [];
-          BUSCADORES[k].leer(j).forEach(function (r) {
-            if (!isFinite(r.lat) || !isFinite(r.lon) || !r.partes[0]) return;
-            var en = comunaEnPunto(r.lat, r.lon);
-            if (!en || lista.some(function (x) { return Math.abs(x.lat - r.lat) < 3e-4 && Math.abs(x.lon - r.lon) < 3e-4 && x.partes[0] === r.partes[0]; })) return;
-            var cm = comunaPorCodigo(en.c);
-            r.comuna = t('geo_lugar', { comuna: cm.n, region: nombreRegion(cm.r) });
-            lista.push(r);
-          });
-          if (lista.length) fin(lista.slice(0, 6), BUSCADORES[k].nombre); else intentar(k + 1);
-        })
-        .catch(function () { clearTimeout(reloj); intentar(k + 1); });
-    };
-    intentar(0);
-  }
-  function elegirDireccion(k) {
-    var r = busqueda.lista[k];
-    if (!r) return;
-    pintarResultados('');
-    var campo = document.getElementById('f-direccion');
-    if (campo) campo.value = r.partes[0] + (r.partes[1] ? ', ' + r.partes[1] : '');
-    if (fijarUbicacion(r.lat, r.lon) && mapa) mapa.setView([r.lat, r.lon], 18);
-    mensajeMapa(msgMapa + (msgMapa ? ' ' : '') + esc(t('geo_ajusta')));
-  }
-  function iniciarModo(modo) {
-    salirModo(true);
-    modoMapa = modo;
-    mensajeMapa('');
-    mapa.getContainer().classList.add(modo === 'marcar' ? 'modo-marcar' : 'modo-dibujo');
-    if (modo === 'dibujar') { dibujo = { pts: [], capa: LF.layerGroup().addTo(mapa), guia: null }; mapa.doubleClickZoom.disable(); clearTimeout(retardoZoom); }
-    document.addEventListener('keydown', teclaMapa);
-    actualizarEstadoMapa();
-  }
-  function salirModo(silencioso) {
-    if (!mapa) return;
-    mapa.getContainer().classList.remove('modo-marcar', 'modo-dibujo');
-    if (dibujo) { dibujo.capa.remove(); dibujo = null; }
-    // el acercamiento con doble clic vuelve un momento después: así el clic que cierra un dibujo no acerca el mapa
-    clearTimeout(retardoZoom);
-    retardoZoom = setTimeout(function () { if (mapa && modoMapa !== 'dibujar') mapa.doubleClickZoom.enable(); }, 400);
-    if (modoMapa) modoPrevio = modoMapa;
-    modoMapa = null;
-    document.removeEventListener('keydown', teclaMapa);
-    if (!silencioso) actualizarEstadoMapa();
-  }
-  function teclaMapa(ev) {
-    if (!modoMapa) return;
-    var tag = (ev.target.tagName || '').toLowerCase(), campo = tag === 'input' || tag === 'select' || tag === 'textarea';
-    if (ev.key === 'Escape') { salirModo(); ev.preventDefault(); }
-    else if (modoMapa === 'dibujar' && ev.key === 'Enter' && !campo && tag !== 'button') { terminarDibujo(); ev.preventDefault(); }
-    else if (modoMapa === 'dibujar' && ev.key === 'Backspace' && !campo) { deshacerPunto(); ev.preventDefault(); }
-  }
-  function clicMapa(ev) {
-    if (modoMapa === 'marcar') { salirModo(true); fijarUbicacion(ev.latlng.lat, ev.latlng.lng); actualizarEstadoMapa(); return; }
-    if (modoMapa !== 'dibujar') return;
-    var pts = dibujo.pts;
-    if (pts.length >= 3 && mapa.latLngToContainerPoint(pts[0]).distanceTo(ev.containerPoint) < 14) { terminarDibujo(); return; }
-    pts.push([ev.latlng.lat, ev.latlng.lng]);
-    pintarDibujo();
-    actualizarEstadoMapa();
-  }
-  function dobleClicMapa() {
-    if (modoMapa !== 'dibujar') return;
-    var pts = dibujo.pts, px = function (p) { return mapa.latLngToContainerPoint(p); };
-    // los dos clics del doble clic sumaron dos puntos casi iguales: queda uno
-    while (pts.length > 1 && px(pts[pts.length - 1]).distanceTo(px(pts[pts.length - 2])) < 8) pts.pop();
-    terminarDibujo();
-  }
-  function pintarDibujo() {
-    var d = dibujo;
-    d.capa.clearLayers();
-    d.guia = null;
-    if (!d.pts.length) return;
-    LF.polyline(d.pts, { color: C.sol, weight: 3, interactive: false }).addTo(d.capa);
-    d.pts.forEach(function (p, i) {
-      LF.circleMarker(p, { radius: i === 0 && d.pts.length >= 3 ? 8 : 5, color: '#fff', weight: 2, fillColor: C.sol, fillOpacity: 1, interactive: false }).addTo(d.capa);
-    });
-    var u = d.pts[d.pts.length - 1];
-    d.guia = LF.polyline([u, u], { color: C.sol, weight: 2, dashArray: '5 6', interactive: false }).addTo(d.capa);
-  }
-  function moverGuia(ev) {
-    if (modoMapa === 'dibujar' && dibujo && dibujo.guia) dibujo.guia.setLatLngs([dibujo.pts[dibujo.pts.length - 1], ev.latlng]);
-  }
-  function deshacerPunto() {
-    if (!dibujo || !dibujo.pts.length) return;
-    dibujo.pts.pop();
-    pintarDibujo();
-    actualizarEstadoMapa();
-  }
-  function terminarDibujo() {
-    if (!dibujo) return;
-    if (dibujo.pts.length < 3) { mensajeMapa(esc(t('geo_pocos'))); return; }
-    E.techos.push(dibujo.pts.map(function (p) { return [redondear7(p[0]), redondear7(p[1])]; }));
-    salirModo(true);
-    redibujarTechos();
-    actualizarArea();
-  }
-  function redibujarTechos() {
-    if (!grupoTechos) return;
-    grupoTechos.clearLayers();
-    E.techos.forEach(function (r, i) {
-      var etiqueta = function () { return seCruza(r) ? '!' : num(Math.round(areaAnillo(r))) + ' m²'; };
-      var color = seCruza(r) ? C.rojo : C.sol;
-      var pol = LF.polygon(r, { color: color, weight: 2, fillColor: color, fillOpacity: 0.3 }).addTo(grupoTechos);
-      pol.bindTooltip(etiqueta(), { permanent: true, direction: 'center', className: 'etiqueta-area', interactive: false });
-      pol.on('click', function (ev) {
-        if (modoMapa) return; // en modo marcar o dibujar, el clic sigue al mapa
-        LF.DomEvent.stopPropagation(ev);
-        menuTecho(i, ev.latlng);
-      });
-      r.forEach(function (p, k) {
-        var v = LF.marker(p, { draggable: true, keyboard: false, title: t('geo_vertice'), icon: LF.divIcon({ className: 'vertice', iconSize: [16, 16] }) }).addTo(grupoTechos);
-        v.on('drag', function (e) { var ll = e.target.getLatLng(); r[k] = [ll.lat, ll.lng]; pol.setLatLngs(r); pol.setTooltipContent(etiqueta()); });
-        v.on('dragend', function () { r[k] = [redondear7(r[k][0]), redondear7(r[k][1])]; redibujarTechos(); actualizarArea(); });
-      });
-    });
-  }
-  function menuTecho(i, ll) {
-    var div = document.createElement('div');
-    div.className = 'menu-techo';
-    div.innerHTML = '<p>' + esc(num(Math.round(areaAnillo(E.techos[i]))) + ' m²') + '</p><button type="button" class="boton chico">' + esc(t('geo_borrar_una')) + '</button>';
-    div.querySelector('button').addEventListener('click', function () {
-      mapa.closePopup();
-      papelera = [E.techos[i]];
-      E.techos.splice(i, 1);
-      redibujarTechos();
-      actualizarArea();
-      mensajeMapa(esc(t('geo_borrada')) + ' <button type="button" class="boton-enlace" data-mapa="recuperar">' + t('geo_recuperar') + '</button>');
-    });
-    LF.popup({ autoPan: true }).setLatLng(ll).setContent(div).openOn(mapa);
-  }
-  function borrarTechos() {
-    if (!E.techos.length) return;
-    salirModo(true);
-    papelera = E.techos;
-    E.techos = [];
-    redibujarTechos();
-    actualizarArea();
-    mensajeMapa(esc(t('geo_borradas')) + ' <button type="button" class="boton-enlace" data-mapa="recuperar">' + t('geo_recuperar') + '</button>');
-  }
-  function recuperarTechos() {
-    if (!papelera) return;
-    E.techos = papelera.concat(E.techos);
-    papelera = null;
-    redibujarTechos();
-    actualizarArea();
-    mensajeMapa('');
-  }
-  /** La suma de las superficies dibujadas pasa al paso 4 (las que tienen lados cruzados no se suman) */
-  function actualizarArea() {
-    if (!enModoAvanzado()) return;
-    var a = areaTechos();
-    if (a.tot > 0) {
-      var v = Math.round(a.tot);
-      E.areaDibujo = v;
-      if (E.area !== v) { E.area = v; invalidar(); }
-    } else E.areaDibujo = null;
-    actualizarEstadoMapa();
-  }
-  function mensajeMapa(html) {
-    msgMapa = html || '';
-    var el = document.getElementById('mapa-msj');
-    if (el && el.innerHTML !== msgMapa) el.innerHTML = msgMapa;
-  }
-  function actualizarEstadoMapa() {
-    var texto = document.getElementById('mapa-texto'), bots = document.getElementById('mapa-botones');
-    if (!texto || !bots) return;
-    var bM = document.getElementById('mapa-marcar'), bD = document.getElementById('mapa-dibujar'), bB = document.getElementById('mapa-borrar');
-    bM.setAttribute('aria-pressed', String(modoMapa === 'marcar'));
-    bD.setAttribute('aria-pressed', String(modoMapa === 'dibujar'));
-    bB.disabled = !E.techos.length || modoMapa === 'dibujar';
-    var msj, botones = '';
-    if (modoMapa === 'marcar') {
-      msj = t('geo_modo_marcar');
-      botones = '<button type="button" class="boton chico" data-mapa="cancelar">' + t('geo_cancelar') + '</button>';
-    } else if (modoMapa === 'dibujar') {
-      var n = dibujo.pts.length;
-      msj = t(n >= 3 ? 'geo_modo_cerrar' : 'geo_modo_dibujar');
-      botones = '<button type="button" class="boton chico primario" data-mapa="terminar"' + (n < 3 ? ' disabled' : '') + '>' + t('geo_terminar') + '</button>' +
-        '<button type="button" class="boton chico" data-mapa="deshacer"' + (n < 1 ? ' disabled' : '') + '>' + t('geo_deshacer') + '</button>' +
-        '<button type="button" class="boton chico" data-mapa="cancelar">' + t('geo_cancelar') + '</button>';
-    } else {
-      var a = areaTechos(), validas = a.n - a.malos;
-      msj = !a.n ? t('geo_inicio') : (validas ? t(validas === 1 ? 'geo_total_1' : 'geo_total_n', { x: num(Math.round(a.tot)), n: validas }) + ' ' : '') + (a.malos ? t('geo_cruza') : '');
-    }
-    if (texto.textContent !== msj) texto.textContent = msj;
-    if (bots.innerHTML !== botones) {
-      // si el foco estaba en uno de estos botones, vuelve al botón equivalente (o al de su modo)
-      var foco = document.activeElement && bots.contains(document.activeElement) ? document.activeElement.getAttribute('data-mapa') : null;
-      bots.innerHTML = botones;
-      if (foco) {
-        var destino = bots.querySelector('[data-mapa="' + foco + '"]:not([disabled])') ||
-          (modoMapa ? bots.querySelector('[data-mapa="cancelar"]') : (modoPrevio === 'marcar' ? bM : bD));
-        if (destino) destino.focus();
-      }
-    }
-    mensajeMapa(msgMapa);
-  }
-
-  // =================================================================
-  // Paso 2: consumo
-  // =================================================================
   function renderConsumo() {
     var sec = document.getElementById('paso-1');
     sec.innerHTML = '<div class="formulario"><h2 tabindex="-1">' + t('p2_titulo') + '</h2><p class="bajada">' + t('p2_bajada') + '</p>' +
@@ -1379,7 +793,7 @@
     if (!cont) return;
     if (E.modo === 'archivo') {
       var estado = '';
-      if (E.archivoError) estado = aviso('alerta', esc(t('archivo_err', { x: E.archivoError })));
+      if (E.archivoError) estado = aviso('alerta', esc(t('archivo_err', { x: t(E.archivoError) })));
       else if (E.archivo) {
         var a = E.archivo;
         estado = aviso('ok', esc(t('archivo_ok', { n: num(a.n), paso: t(a.dt === 1 ? 'paso_60' : 'paso_15'), anio: a.anios, kwh: fKwh(a.kwhAnual), kw: fKw(a.kwMax) })) +
@@ -1400,23 +814,26 @@
           '<span' + (dis ? ' class="inactiva"' : '') + '>' + FORMA_ICONO[f] + t('forma_' + f) + '</span></label>';
       }).join('') + '</div>';
     };
-    var lista = perfilesCategoria(), actual = perfilActual(), nReal = 0;
+    var lista = perfilesCategoria(), actual = perfilActual(), nReal = 0, actualTexto='';
     var perfiles = lista.length ? '<div class="perfiles">' + lista.map(function (p) {
-      var nombre = p.sint ? t('perfil_sint') : t('perfil_real', { n: ++nReal });
+      var nombre = p.sint ? t('perfil_sint') : t('perfil_corto', { n: ++nReal });
+      if(p.id===actual.id) actualTexto=nombre;
       return '<label class="perfil"><input type="radio" name="perfil" value="' + p.id + '"' + (p.id === actual.id ? ' checked' : '') + '>' +
         '<span>' + miniSemana(p) + esc(nombre) + '</span></label>';
     }).join('') + '</div>' : aviso('info', t('perfiles_vacio'));
     var meses = kwhMensual();
     var doce = E.usa12 ? '<div class="meses12" id="f-meses">' + tx().meses_cortos.map(function (n, m) {
-      return '<div><label for="f-mes-' + m + '">' + n + '</label>' + entradaNum('f-mes-' + m, Math.round(E.kwh12 ? E.kwh12[m] : meses[m]), 0) + '</div>';
+      return '<div><label for="f-mes-' + m + '">' + n + '</label>' + entradaNum('f-mes-' + m, E.kwh12 ? E.kwh12[m] : meses[m], 3) + '</div>';
     }).join('') + '</div>' : '';
-    cont.innerHTML = '<fieldset class="campo"><legend class="etiqueta">' + t('semana_preg') + '</legend>' + formas('semana', E.semana) + '</fieldset>' +
-      '<fieldset class="campo"><legend class="etiqueta">' + t('finde_preg') + '</legend>' + formas('finde', E.finde, validos) + '</fieldset>' +
-      '<fieldset class="campo"><legend class="etiqueta">' + t('perfiles_titulo') + '</legend>' + perfiles + '<span class="ayuda">' + t('perfiles_nota') + '</span></fieldset>' +
-      '<div class="campo"><label for="f-kwh">' + t('energia_preg') + '</label><div class="con-unidad">' + entradaNum('f-kwh', E.kwhMes, 0, E.usa12 ? ' disabled' : '') +
-      '<span class="unidad">kWh/' + esc(t('mes_label').toLowerCase()) + '</span></div><span class="ayuda">' + t('energia_ayuda') + '</span></div>' +
+    cont.innerHTML =
+      (!E.usa12 ? '<div class="campo bloque-kwh"><label for="f-kwh">' + t('energia_preg') + '</label><div class="con-unidad">' + entradaNum('f-kwh', E.kwhMes, 3) +
+      '<span class="unidad">kWh/' + esc(t('mes_label').toLowerCase()) + '</span></div><span class="ayuda">' + t('energia_ayuda') + '</span></div>' : '') +
       '<div class="campo"><label class="check"><input type="checkbox" id="f-12"' + (E.usa12 ? ' checked' : '') + '><span>' + t('energia_12') + '</span></label>' +
-      '<span class="ayuda">' + t('ayuda_12') + '</span>' + doce + '</div>';
+      (E.usa12?'<span class="ayuda">'+t('ayuda_12')+'</span>'+doce:'')+'</div>'+
+      '<fieldset class="campo"><legend class="etiqueta">' + t('semana_preg') + '</legend>' + formas('semana', E.semana) + '</fieldset>' +
+      '<fieldset class="campo"><legend class="etiqueta">' + t('finde_preg') + '</legend>' + formas('finde', E.finde, validos) + '</fieldset>' +
+      '<details class="avanzado" id="otras-curvas"><summary>'+t('perfiles_titulo')+'<span class="chip-valor" id="perfil-activo">'+esc(actualTexto)+'</span></summary>' +
+      '<fieldset class="campo contenido"><legend class="oculto-visual">' + t('perfiles_titulo') + '</legend><p class="ayuda">'+t('perfiles_nota')+'</p>'+perfiles+'</fieldset></details>';
   }
   /** Miniatura de una semana del perfil (promedio anual), con el fin de semana sombreado */
   function miniSemana(p) {
@@ -1435,7 +852,7 @@
     if (n === 'modo') { E.modo = el.value; E.archivoError = null; invalidar(); renderModoConsumo(); renderVistaConsumo(); return; }
     if (n === 'semana') { E.semana = el.value; E.perfil = null; invalidar(); renderModoConsumo(); renderVistaConsumo(); focoRadio('semana'); return; }
     if (n === 'finde') { E.finde = el.value; E.perfil = null; invalidar(); renderModoConsumo(); renderVistaConsumo(); focoRadio('finde'); return; }
-    if (n === 'perfil') { E.perfil = el.value; invalidar(); if (E.usa12) E.kwh12 = null; renderVistaConsumo(); return; }
+    if (n === 'perfil') { E.perfil = el.value; invalidar(); var cap=document.getElementById('perfil-activo'); if (cap) cap.textContent=el.nextElementSibling.textContent; renderVistaConsumo(); return; }
     if (id === 'f-12') {
       E.usa12 = el.checked;
       if (E.usa12 && !E.kwh12) { E.usa12 = false; E.kwh12 = kwhMensual().map(function (x) { return Math.round(x); }); E.usa12 = true; }
@@ -1463,17 +880,17 @@
     var v = document.getElementById('vista-1');
     if (!v) return;
     var cs = serieCarga();
-    var valido = cs && (E.modo === 'archivo' || (E.usa12 ? E.kwh12 && suma(E.kwh12.map(function (x) { return +x || 0; })) > 0 : E.kwhMes > 0));
+    var valido = cs && !validar(1);
     if (!valido) {
-      v.innerHTML = '<h3>' + t('v2_titulo') + '</h3>' + aviso('info', E.modo === 'archivo' ? t('error_archivo') : t('error_kwh'));
+      v.innerHTML = '<h3>' + t('v2_titulo') + '</h3>' + aviso('info', validar(1).msj);
       destruirGraficos();
       return;
     }
     var rc = resumenCarga(cs), m = E.mesSemana, sem = semanaTipica(cs, m);
-    v.innerHTML = '<h3>' + t('v2_titulo') + '</h3>' + datos([dato(num(rc.anual), t('dato_anual'), 'ay_anual'), dato(num(rc.max, dec1(rc.max)), t('dato_max'), 'ay_max'),
+    v.innerHTML = '<h3>' + t(E.modo==='archivo'?'v2_medido':'v2_titulo') + '</h3>' + datos([dato(num(rc.anual), t('dato_anual'), 'ay_anual'), dato(num(rc.max, dec1(rc.max)), t('dato_max'), 'ay_max'),
       dato(pct(rc.fracPunta), t('dato_punta'), 'ay_fpunta')]) +
-      '<div class="cabecera-grafico"><h4>' + esc(t('v2_semana', { mes: nombreMes(m) })) + '</h4>' + selectMes('f-mes-vista', m) + '</div>' +
-      lienzo('g-semana', '', t('v2_semana', { mes: nombreMes(m) })) +
+      '<div class="cabecera-grafico"><h4>' + esc(t('perfil_graf', { mes: nombreMes(m) })) + '</h4>' + selectMes('f-mes-vista', m) + '</div>' +
+      lienzo('g-semana', '', t('perfil_graf', { mes: nombreMes(m) })) +
       '<h4>' + t('v2_meses') + '</h4>' + lienzo('g-meses', 'bajo', t('v2_meses')) +
       tablaDatos([t('mes_label'), 'kWh'], rc.mes.map(function (x, i) { return [tx().meses_cortos[i], num(x)]; }));
     var enPuntaMes = E.punta.meses.indexOf(m + 1) >= 0, bandas = [];
@@ -1512,14 +929,14 @@
         r.nombre = file.name;
         E.archivo = r; E.archivoError = null;
       } catch (e) {
-        E.archivo = null; E.archivoError = e && e.message ? e.message : String(e);
+        E.archivo = null; E.archivoError = e.clave || 'archivo_err_vacio';
       }
       invalidar(); renderModoConsumo(); renderVistaConsumo();
     };
-    fr.onerror = function () { E.archivo = null; E.archivoError = t('archivo_err_vacio'); renderModoConsumo(); };
+    fr.onerror = function () { E.archivo = null; E.archivoError = 'archivo_err_vacio'; invalidar();renderModoConsumo();renderVistaConsumo(); };
     fr.readAsText(file);
   }
-  function errorArchivo(k) { return new Error(t(k)); }
+  function errorArchivo(k) { var e = new Error(t(k)); e.clave=k; return e; }
   function partir(linea, sep) {
     var out = [], cur = '', q = false;
     for (var i = 0; i < linea.length; i++) {
@@ -1693,12 +1110,12 @@
     E.modo = 'perfil';
     var cs = serieCarga();
     E.modo = modoPrev;
-    var out = ['fecha_hora;potencia_kw'];
+    var out = [t('csv_col')];
     for (var i = 0; i < cal.n; i++) {
       var f = new Date(Date.UTC(ANIO, 0, 1 + cal.dia[i])), h = cal.hora[i];
-      out.push(f.toISOString().slice(0, 10) + ' ' + (h < 10 ? '0' : '') + h + ':00;' + cs.carga[i].toFixed(2).replace('.', ','));
+      out.push(f.toISOString().slice(0, 10) + ' ' + (h < 10 ? '0' : '') + h + ':00;' + cs.carga[i].toFixed(2).replace('.', E.idioma === 'en' ? '.' : ','));
     }
-    descargar('﻿' + out.join('\r\n'), 'plantilla-consumo-' + ANIO + '.csv', 'text/csv;charset=utf-8');
+    descargar('﻿' + out.join('\r\n'), t('csv_file') + '-' + ANIO + '.csv', 'text/csv;charset=utf-8');
   }
 
   // =================================================================
@@ -1707,7 +1124,7 @@
   function renderTarifa() {
     var sec = document.getElementById('paso-2');
     var item = function (op) {
-      return '<label class="tarifa-item"><input type="radio" name="opcion" value="' + op + '"' + (op === E.opcion ? ' checked' : '') + '><b>' + op + '</b><small>' + t('t_' + op) + '</small></label>';
+      return '<label class="tarifa-item"><input type="radio" name="opcion" value="' + op + '"' + (op === E.opcion ? ' checked' : '') + ' aria-describedby="tarifa-actual"><b>' + op + '</b></label>';
     };
     var chips = tx().meses_cortos.map(function (n, m) {
       return '<label><input type="checkbox" name="punta-mes" value="' + (m + 1) + '"' + (E.punta.meses.indexOf(m + 1) >= 0 ? ' checked' : '') + '><span>' + n + '</span></label>';
@@ -1721,16 +1138,17 @@
       return '<tr><th scope="row">' + etq + '</th><td class="unidad">' + num(f[1] * (E.iva ? 1.19 : 1), 3) + ' $/kWh</td></tr>';
     }).join('');
     sec.innerHTML = '<div class="formulario"><h2 tabindex="-1">' + t('p3_titulo') + '</h2><p class="bajada">' + t('p3_bajada') + '</p>' +
-      '<fieldset class="campo"><legend class="oculto-visual">' + t('p3_titulo') + '</legend>' +
+      '<fieldset class="campo selector-tarifa"><legend class="oculto-visual">' + t('tarifa_codigo') + '</legend>' +
       '<div class="grupo-tarifa">' + t('grupo_bt') + '</div><div class="tarifas-lista">' + BT.map(item).join('') + '</div>' +
       '<div class="grupo-tarifa">' + t('grupo_at') + '</div><div class="tarifas-lista">' + AT.map(item).join('') + '</div>' +
-      '<span class="ayuda">' + t('ayuda_tarifa') + '</span></fieldset>' +
-      '<div id="p3-alerta"></div>' +
-      '<div class="campo" id="p3-precios"></div>' +
+      '<p id="tarifa-actual" aria-live="polite"></p></fieldset><div id="p3-alerta"></div>' +
+      '<details class="avanzado ed-precios" id="ed-precios"><summary>' + t('tarifa_detalle') + '<span id="tarifa-tipo" class="chip-valor"></span></summary>'+
+      '<div class="campo contenido" id="p3-precios"></div></details>' +
       '<div class="campo"><label class="check"><input type="checkbox" id="f-iva"' + (E.iva ? ' checked' : '') + '><span>' + t('iva_label') + '</span></label><span class="ayuda">' + t('iva_ayuda') + '</span></div>' +
+      '<details class="avanzado"><summary>'+t('tarifa_extra')+'</summary><div class="contenido">'+
       '<fieldset class="campo"><legend class="etiqueta">' + t('rem_label') + '</legend>' + segmento('rem', [['0', t('rem_pierde')], ['1', t('rem_paga')]], E.remanentes ? '1' : '0', t('rem_label')) +
       '<span class="ayuda">' + t('rem_ayuda') + '</span></fieldset>' +
-      '<details class="avanzado"><summary>' + t('punta_titulo') + '</summary><div class="contenido">' +
+      '<h4>' + t('punta_titulo') + '</h4>' +
       '<fieldset class="campo"><legend class="etiqueta">' + t('punta_meses') + '</legend><div class="chips">' + chips + '</div></fieldset>' +
       '<div class="fila"><div class="campo"><label for="f-p-desde">' + t('punta_desde') + '</label>' + horas('f-p-desde', 0, 23, E.punta.desde) + '</div>' +
       '<div class="campo"><label for="f-p-hasta">' + t('punta_hasta') + '</label>' + horas('f-p-hasta', 1, 24, E.punta.hasta) + '</div></div>' +
@@ -1762,6 +1180,10 @@
         '<td class="col-sello"><span class="sello ' + sello + '" id="s-' + clave + '">' + t('sello_' + sello) + '</span></td></tr>' + a.fila;
     }).join('');
     var nota = s ? t('precios_nota', { dist: nombreDist(s.dist) + (od.ref ? ' (' + od.ref.n + ')' : ''), fecha: fechaLarga(D.tarifas.vig) }) : t('precios_nota_sin');
+    document.getElementById('tarifa-actual').innerHTML = '<b>'+esc(E.opcion)+'</b> '+esc(t('t_'+E.opcion));
+    var estadoTarifa=document.getElementById('tarifa-tipo');
+    estadoTarifa.textContent = hayEst?t('tarifa_est'):hayUsr?t('tarifa_edit'):s?nombreDist(s.dist):'';
+    estadoTarifa.classList.toggle('advertencia',hayEst);
     cont.innerHTML = '<h3>' + t(E.iva ? 'precios_titulo_iva' : 'precios_titulo') + '</h3><p class="ayuda">' + esc(nota) + '</p>' +
       '<table class="precios">' + filas + '</table>' +
       (hayEst ? '<p class="ayuda">' + t('sellos_explica') + '</p>' : '') +
@@ -1794,6 +1216,9 @@
       var clave = el.id.slice(4), v = leerEntrada(el.value);
       E.precios[clave] = v / factorIVA(clave);
       E.sellos[clave] = 'u';
+      var etiqueta = document.getElementById('tarifa-tipo');
+      var estima = clavesOpcion(E.opcion).some(function(k){return E.sellos[k[0]]==='e';});
+      etiqueta.textContent = t(estima?'tarifa_est':'tarifa_edit'); etiqueta.classList.toggle('advertencia',estima);
       var s = document.getElementById('s-' + clave);
       if (s) { s.className = 'sello u'; s.textContent = t('sello_u'); }
       if (!document.getElementById('f-restaurar') && E.dist != null) {
@@ -1807,6 +1232,11 @@
   function renderVistaTarifa() {
     var v = document.getElementById('vista-2');
     if (!v) return;
+    if(validar(2)){
+      destruirGraficos();
+      v.innerHTML='<h3>'+t('v3_titulo')+'</h3>'+aviso('info',t('error_precio'));
+      return;
+    }
     var b = boletaSinSistema();
     if (!b) { v.innerHTML = '<h3>' + t('v3_titulo') + '</h3>' + aviso('info', t('vista_sin_datos')); return; }
     var tipo = E.opcion.slice(2), horaria = tipo.charAt(0) === '4';
@@ -1816,13 +1246,15 @@
     var esc_ = escalaPesos(Math.max.apply(null, meses));
     var partes = [[t('s_energia'), b.energia], [t('s_potencia'), b.potencia], [t('s_otros'), b.fijo + b.fet]];
     var totP = suma(partes.map(function (p) { return p[1]; })) || 1;
-    v.innerHTML = '<h3>' + t('v3_titulo') + '</h3><p class="nota">' + t('v3_nota') + '</p>' +
+    var servicio = E.dist != null ? nombreDist(D.tarifas.sets[E.dist].dist) : '';
+    v.innerHTML = '<h3>' + t('v3_titulo') + '</h3><p class="nota">' + esc([comunaActual().n,servicio,E.opcion,t(E.iva?'k_con_iva':'k_sin_iva')].filter(Boolean).join(' · ')) + '</p>' +
       datos([dato(pesosCorto(b.total), t('dato_boleta'), 'ay_boleta'), dato(pesosCorto(b.total / 12), t('dato_boleta_mes')),
       horaria ? dato(num(b.maxPunta, dec1(b.maxPunta)), t('dato_dem_punta'), 'ay_dem_punta') : '', dato(num(b.maxAnual, dec1(b.maxAnual)), t('dato_dem'), 'ay_dem')]) +
       '<h4>' + t('g_boleta0') + '</h4>' + lienzo('g-boleta0', 'bajo', t('g_boleta0')) +
       '<h4>' + t('composicion') + '</h4><div class="barras-lista">' + partes.map(function (p) {
         return '<span>' + p[0] + '</span><span class="pista"><i style="width:' + (100 * p[1] / totP).toFixed(1) + '%"></i></span><b>' + pct(p[1] / totP) + '</b>';
       }).join('') + '</div>' +
+      '<p class="nota subt-punta"><b>'+t('punta_titulo')+'</b> · '+esc(textoPunta())+'</p>'+
       tablaDatos([t('mes_label'), t('s_energia'), t('s_potencia'), t('s_otros'), 'Total'], b.filas.map(function (f, m) {
         var fi = E.iva ? 1.19 : 1;
         return [tx().meses_cortos[m], pesos(f.energia * fi), pesos(f.potencia * fi), pesos((f.fijo + f.fet) * fi), pesos(f.total)];
@@ -1847,104 +1279,16 @@
     ['repos', 'repos_label', '%', 100, 1, 'repos_ayuda', 'bat'], ['eta', 'eta_label', '%', 100, 1, 'eta_ayuda', 'bat'],
     ['usd', 'usd_label', '$/USD', 1, 2, 'usd_ayuda'], ['emision', 'emision_label', 'tCO₂e/MWh', 1, 4, 'emision_ayuda']
   ];
-  function renderSistema() {
-    var sec = document.getElementById('paso-3'), lim = limites();
-    var compFV = E.componentes !== 'bat', compBat = E.componentes !== 'fv';
-    var tablaCostos = function (clase, puntos, unidad, titulo) {
-      return '<table class="tabla-costos"><caption>' + titulo + '</caption><thead><tr><th scope="col">' + t('col_tamano') + '</th><th scope="col">' + t('col_precio') + '</th></tr></thead><tbody>' +
-        puntos.map(function (p, i) {
-          return '<tr><th scope="row"><label for="f-c' + clase + '-' + i + '">' + num(p[0]) + ' ' + unidad + '</label></th><td><div class="con-unidad">' + entradaNum('f-c' + clase + '-' + i, Math.round(p[1]), 0) + '<span class="unidad">$/' + unidad + '</span></div></td></tr>';
-        }).join('') + '</tbody></table>';
-    };
-    var eco = ECO.filter(function (e) { return !e[6] || (e[6] === 'fv' ? compFV : compBat); }).map(function (e) {
-      var v = E.eco[e[0]] * e[3], unidad = e[2] === 'anios_u' ? t('anios_u') : e[2] === 'anio' ? t('anio') : e[2];
-      return campoNumero('f-e-' + e[0], t(e[1]), v, esc(unidad), e[5] ? t(e[5]) : '', e[4]);
-    }).join('');
-    sec.innerHTML = '<div class="formulario"><h2 tabindex="-1">' + t('p4_titulo') + '</h2><p class="bajada">' + t('p4_bajada') + '</p>' +
-      '<fieldset class="campo"><legend class="etiqueta">' + t('comp_label') + '</legend>' +
-      segmento('comp', [['ambos', t('comp_ambos')], ['fv', t('comp_fv')], ['bat', t('comp_bat')]], E.componentes, t('comp_label')) +
-      '<span class="ayuda">' + t('ayuda_comp') + '</span></fieldset>' +
-      (compFV ? '<div class="fila">' +
-        campoNumero('f-area', t('area_label'), E.area, 'm²', esc(enModoAvanzado() && E.areaDibujo != null ? t('area_ayuda_dibujo', { a: num(E.areaDibujo), x: num(E.eco.m2kwp, 1) }) : t('area_ayuda', { x: num(E.eco.m2kwp, 1) })), 0) +
-        campoNumero('f-empalme', t('empalme_label'), E.empalme > 0 ? E.empalme : empalmeSugerido(lim.kwMax), 'kW', t('empalme_ayuda'), 1) + '</div>' +
-        '<div class="fila">' + campoNumero('f-incl', t('incl_label'), inclUsada(), '°', esc(t('incl_ayuda', { x: inclOptima(comunaActual()) })), 0) +
-        '<div class="campo"><label for="f-orient">' + t('orient_label') + '</label><select id="f-orient">' +
-        ['N', 'NE', 'NO', 'E', 'O'].map(function (o) { return opt(o, t('o_' + o), o === E.orient); }).join('') + '</select>' +
-        '<span class="ayuda">' + t('ayuda_orient') + '</span></div></div>' : '') +
-      (compBat ? '<fieldset class="campo"><legend class="etiqueta">' + t('dur_label') + '</legend>' +
-        segmento('dur', [1, 2, 4].map(function (h) { return [h, t('horas', { x: h })]; }), E.dur, t('dur_label')) + '<span class="ayuda">' + t('dur_ayuda') + '</span></fieldset>' : '') +
-      '<div class="campo"><h3>' + t('costos_titulo') + '</h3><p class="ayuda">' + t('ayuda_costos') + '</p><div class="fila">' +
-      (compFV ? '<div>' + tablaCostos('fv', E.costosFV, 'kWp', t('costo_fv_label')) + '</div>' : '') +
-      (compBat ? '<div>' + tablaCostos('bat', E.costosBat, 'kWh', t('costo_bat_label')) + '</div>' : '') + '</div>' +
-      '<p class="ayuda">' + t('costos_interp') + ' ' + esc(t('costos_fuente', { x: pesos(E.eco.usd) })) + '</p></div>' +
-      '<details class="avanzado"><summary>' + t('eco_titulo') + '</summary><div class="contenido"><div class="fila">' + eco + '</div>' +
-      '</div></details>' +
-      acciones(2, '<button type="button" class="boton primario" data-ir="4">' + t('calcular') + '</button>') + '</div><div class="vista" id="vista-3"></div>';
-    enlazarNavegacion(sec);
-    sec.addEventListener('change', cambioSistema);
-    sec.addEventListener('input', entradaSistema);
-    renderVistaSistema();
-  }
-  function cambioSistema(ev) {
-    var el = ev.target;
-    if (el.name === 'comp') { E.componentes = el.value; invalidar(); renderSistema(); focoRadio('comp'); return; }
-    if (el.id === 'f-orient') { E.orient = el.value; invalidar(); renderVistaSistema(); return; }
-    if (el.name === 'dur') { E.dur = +el.value; invalidar(); renderVistaSistema(); return; }
-  }
-  function entradaSistema(ev) {
-    var el = ev.target, v = leerEntrada(el.value), id = el.id || '';
-    if (id === 'f-area') E.area = v;
-    else if (id === 'f-empalme') E.empalme = v;
-    else if (id === 'f-incl') E.incl = el.value.trim() === '' ? null : Math.min(90, v);
-    else if (/^f-cfv-\d+$/.test(id)) E.costosFV[+id.slice(6)][1] = v;
-    else if (/^f-cbat-\d+$/.test(id)) E.costosBat[+id.slice(7)][1] = v;
-    else if (id.indexOf('f-e-') === 0) {
-      var clave = id.slice(4), def = ECO.filter(function (e) { return e[0] === clave; })[0];
-      if (!def || !(v >= 0)) return;
-      if (clave === 'usd' && E.eco.usd > 0 && v > 0) {
-        // los costos de equipos importados siguen al dólar
-        var f = v / E.eco.usd;
-        E.costosFV.forEach(function (p) { p[1] = redondear(p[1] * f, 1000); });
-        E.costosBat.forEach(function (p) { p[1] = redondear(p[1] * f, 1000); });
-        E.eco.usd = v;
-        invalidar();
-        demorar('usd', function () { renderSistema(); var c = document.getElementById('f-e-usd'); if (c) { c.closest('details').open = true; c.focus(); } }, 600);
-        return;
-      }
-      E.eco[clave] = v / def[3];
-      if (clave === 'm2kwp' || clave === 'perdidas') { cache.incl = {}; }
-    } else return;
-    invalidar(); demorar('sistema', renderVistaSistema);
-  }
-  function renderVistaSistema() {
-    var v = document.getElementById('vista-3');
-    if (!v) return;
-    var lim = limites(), html = '<h3>' + t('v4_titulo') + '</h3>';
-    if (E.componentes !== 'bat') {
-      var filas = [['lim_area', lim.porArea], ['lim_empalme', lim.porEmpalme], ['lim_ley', lim.porLey]];
-      var max = Math.max.apply(null, filas.map(function (f) { return f[1]; })) || 1;
-      var manda = filas.reduce(function (a, b) { return b[1] < a[1] ? b : a; });
-      html += '<p class="nota">' + t('v4_nota') + '</p><div class="limites">' + filas.map(function (f) {
-        var cls = f === manda ? ' class="manda"' : '';
-        return '<span' + cls + '>' + t(f[0]) + '</span><span class="pista' + (f === manda ? ' manda' : '') + '"><i style="width:' + Math.max(1, 100 * f[1] / max).toFixed(1) + '%"></i></span><b' + cls + '>' + fKwp(f[1]) + '</b>';
-      }).join('') + '</div>';
-    }
-    html += datos([E.componentes !== 'bat' ? dato(num(lim.kwpMax, dec1(lim.kwpMax)), t('dato_kwpmax'), 'ay_kwpmax') : '',
-      E.componentes !== 'fv' ? dato(num(lim.kwhMax), t('dato_kwhmax'), 'ay_kwhmax') : '']);
-    if (E.componentes !== 'bat') html += '<p class="nota">' + esc(t('panel_w', { w: PANEL_W, a: num(PANEL_M2, 1) })) + '</p>';
-    v.innerHTML = html;
-  }
+  /*__SISTEMA__*/
 
-  // =================================================================
-  // Cálculo (por partes, para que la página siga respondiendo)
-  // =================================================================
   function espera(visible, avance) {
+    document.querySelectorAll('.barra,.recorrido,main,footer').forEach(function(x){x.inert=visible;});
     var e = document.getElementById('espera');
     e.classList.toggle('visible', visible);
     document.getElementById('espera-texto').textContent = t('calculando');
     document.getElementById('espera-pct').textContent = visible && avance != null ? pct(avance) : '';
   }
-  function calcular() {
+  function calcular(disenoGuardado) {
     var caso, lim;
     try {
       lim = limites();
@@ -1959,6 +1303,11 @@
         espera(true, opt.progreso());
         if (!fin) { setTimeout(tramo, 0); return; }
         E.res = armarResultado(caso, opt.resultado(), lim);
+        // Un escenario conserva el diseño explorado. El óptimo se calcula de nuevo.
+        var sel = disenoGuardado;
+        if (sel && Number.isFinite(sel.kwp) && Number.isFinite(sel.kwh) &&
+            sel.kwp >= 0 && sel.kwp <= lim.kwpMax && sel.kwh >= 0 && sel.kwh <= lim.kwhMax &&
+            !mismoDiseno(sel, E.res.optimo)) E.res.actual = M.evaluarDiseno(caso, sel.kwp, sel.kwh, true);
         espera(false);
         E.paso = 4; E.visitado = 4;
         renderRecorrido(); renderPaso(true); window.scrollTo(0, 0);
@@ -2005,11 +1354,11 @@
       var sel = g === grafRes, txt = esc(t('pes_' + g));
       return '<button type="button" role="tab" id="pes-' + g + '" data-graf="' + g + '" data-txt="' + txt + '" aria-controls="pg-' + g + '" aria-selected="' + sel + '" tabindex="' + (sel ? 0 : -1) + '">' + txt + '</button>';
     }).join('') + '</div>';
-    document.getElementById('reporte-cabecera').innerHTML = '<h1>' + t('reporte_titulo') + '</h1><p>' +
+    document.getElementById('reporte-cabecera').innerHTML = '<h1>' + t('reporte_titulo') + ' · v' + VERSION + '</h1><p>' +
       esc(t('reporte_fecha', { x: new Intl.DateTimeFormat(tx().locale, { dateStyle: 'long' }).format(new Date()) })) + '. ' +
       esc(c.n + ', ' + nombreRegion(c.r) + (enModoAvanzado() && E.ubicacion ? ' (' + textoCoord(E.ubicacion) + ')' : '') + (s ? ', ' + nombreDist(s.dist) : '') + ', ' + E.opcion) + '.</p>';
-    sec.innerHTML = '<div class="veredicto"><h2 tabindex="-1" id="res-titulo"></h2><p class="sub" id="res-sub"></p><div class="cifras" id="res-cifras"></div>' +
-      explorarHTML() + '</div>' +
+    sec.innerHTML = '<div class="veredicto"><div class="res-preambulo"><strong id="res-tipo"></strong><span>'+esc([c.n,E.opcion,fKwh(R.actual.consumoAnual)].join(' · '))+'</span></div><h2 tabindex="-1" id="res-titulo"></h2><p class="sub" id="res-sub"></p><div class="cifras" id="res-cifras"></div>' +
+      explorarHTML() + '<p class="nota-modelo">'+t('aviso_ref')+'</p></div>' +
       pestanas +
       '<div class="rejilla-res">' +
       panelGraf('fuentes', t('g_fuentes'), t('g_fuentes_nota'), '<div id="ley-fuentes"></div>' + lienzo('g-fuentes', '', t('g_fuentes')) + '<div id="tab-fuentes"></div>') +
@@ -2029,7 +1378,7 @@
     enlazarNavegacion(sec);
     escuchar(sec, 'resultado', 'click', function (ev) {
       var id = ev.target.id;
-      if (id === 'btn-imprimir') imprimir();
+      if (ev.target.closest('#btn-imprimir')) imprimir();
       else if (id === 'ex-volver') verDiseno(R.optimo.kwp, R.optimo.kwh, true);
       var pes = ev.target.closest('[data-graf]');
       if (pes) verGrafico(pes.getAttribute('data-graf'), false);
@@ -2086,6 +1435,7 @@
       '<button type="button" class="boton chico" id="ex-volver"' + (mismoDiseno(a, R.optimo) ? ' hidden' : '') + '>' + t('volver_optimo') + '</button></div></details>';
   }
   function verDiseno(kwp, kwh, moverControles) {
+    clearTimeout(temporizador.explorar);
     var R = E.res;
     if (!R) return;
     var alts = ['sin', 'fv', 'bat', 'ambos'].map(function (k) { return R.alt[k]; }).filter(Boolean);
@@ -2130,7 +1480,7 @@
     else if (o.kwp > 0) titulo = t('res_fv', { kwp: fKwp(o.kwp) });
     else titulo = t('res_bat', { kwh: fKwh(o.kwh) });
     var partes = [];
-    if (a.kwp <= 0 && a.kwh <= 0) partes.push(t('res_sub_no', { anios: E.eco.anios, tasa: pct(E.eco.tasa, 1) }));
+    if (a.kwp <= 0 && a.kwh <= 0) partes.push(!mismoDiseno(a,o)?t('res_sin'):t('res_sub_no', { anios: E.eco.anios, tasa: pct(E.eco.tasa, 1) }));
     else {
       if (a.kwp > 0) partes.push(t('res_paneles', { n: num(Math.max(1, Math.round(a.kwp * 1000 / PANEL_W))), w: PANEL_W, m2: num(Math.round(a.kwp * E.eco.m2kwp)) + ' m²' }));
       if (a.kwh > 0) partes.push(fraseBateria(a));
@@ -2141,6 +1491,7 @@
         partes.push(t('res_limite', { x: t(manda) }));
       }
     }
+    document.getElementById('res-tipo').textContent = t(mismoDiseno(a,o)?'res_top':'res_test');
     document.getElementById('res-titulo').textContent = titulo;
     document.getElementById('res-sub').textContent = partes.join(' ');
     var inv = inversion(a);
@@ -2298,61 +1649,8 @@
     document.getElementById('tab-flujo').innerHTML = tablaDatos([t('anio'), t('s_flujo')], cum.map(function (x, y) { return [String(y), pesos(x)]; }));
   }
   function mezcla(a, b, f) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * f); }).join(',') + ')'; }
-  function colorVAN(v, minNeg, maxPos) {
-    var neutro = [232, 235, 237];
-    if (v >= 0) return mezcla(neutro, [0, 117, 109], maxPos > 0 ? Math.pow(v / maxPos, 0.8) : 0);
-    return mezcla(neutro, [200, 16, 46], minNeg < 0 ? Math.pow(v / minNeg, 0.8) : 0);
-  }
-  function pintarMapa() {
-    var R = E.res, r = R.r, a = R.actual, cont = document.getElementById('res-mapa');
-    var nF = r.valoresF.length, nB = r.valoresB.length, vans = [];
-    r.malla.forEach(function (fila) { fila.forEach(function (x) { vans.push(x.van); }); });
-    var minNeg = Math.min(0, Math.min.apply(null, vans)), maxPos = Math.max(0, Math.max.apply(null, vans));
-    var nota = document.getElementById('nota-mapa');
-    if (nF > 1 && nB > 1) {
-      nota.textContent = t('mapa_nota');
-      var iSel = 0, jSel = 0;
-      r.valoresF.forEach(function (v, i) { if (Math.abs(v - a.kwp) < Math.abs(r.valoresF[iSel] - a.kwp)) iSel = i; });
-      r.valoresB.forEach(function (v, j) { if (Math.abs(v - a.kwh) < Math.abs(r.valoresB[jSel] - a.kwh)) jSel = j; });
-      var html = '<div class="mapa-ejes"><span class="eje-y-titulo">' + t('explorar_fv') + ' (kWp)</span><div class="mapa" style="grid-template-columns:auto repeat(' + nB + ',1fr)">';
-      for (var i = nF - 1; i >= 0; i--) {
-        html += '<span class="eje">' + num(r.valoresF[i], dec1(r.valoresF[i])) + '</span>';
-        for (var j = 0; j < nB; j++) {
-          var d = r.malla[i][j];
-          html += '<button type="button" data-kwp="' + d.kwp + '" data-kwh="' + d.kwh + '" style="background:' + colorVAN(d.van, minNeg, maxPos) + '"' +
-            (i === iSel && j === jSel ? ' class="marcado"' : '') + ' aria-label="' + esc(fKwp(d.kwp) + ', ' + fKwh(d.kwh) + ': ' + t('f_van') + ' ' + pesosCorto(d.van)) + '" title="' +
-            esc(fKwp(d.kwp) + ', ' + fKwh(d.kwh) + ': ' + pesosCorto(d.van)) + '"></button>';
-        }
-      }
-      html += '<span></span>' + r.valoresB.map(function (v, j) { return '<span class="eje-x">' + (j % 2 === 0 ? num(v) : '') + '</span>'; }).join('') + '</div>' +
-        '<span class="eje-x-titulo">' + t('explorar_bat') + ' (kWh)</span></div>' +
-        '<div class="escala"><span>' + t('mapa_neg') + ' ' + pesosCorto(minNeg) + '</span><span class="barra-color" style="background:linear-gradient(90deg,' +
-        colorVAN(minNeg, minNeg, maxPos) + ',' + colorVAN(0, minNeg, maxPos) + ',' + colorVAN(maxPos, minNeg, maxPos) + ')"></span><span>' + t('mapa_pos') + ' ' + pesosCorto(maxPos) + '</span></div>';
-      cont.innerHTML = html;
-      return;
-    }
-    // una sola dimensión: línea del VAN según el tamaño
-    nota.textContent = t('mapa_nota_1d');
-    var esFV = nF > 1, xs = esFV ? r.valoresF : r.valoresB;
-    var ys = esFV ? r.malla.map(function (f) { return f[0].van; }) : r.malla[0].map(function (d) { return d.van; });
-    var e = escalaPesos(Math.max.apply(null, ys.map(Math.abs)));
-    if (!document.getElementById('g-mapa')) cont.innerHTML = lienzo('g-mapa', '', t('mapa_titulo'));
-    var sel = esFV ? a.kwp : a.kwh;
-    if (!document.getElementById('ley-mapa')) cont.insertAdjacentHTML('afterbegin', '<div id="ley-mapa"></div>');
-    document.getElementById('ley-mapa').innerHTML = leyenda([[C.ahorroOsc, t('f_van'), 'linea'], [C.sol, t('diseno_actual'), 'punto']]);
-    grafico('g-mapa', {
-      type: 'line',
-      data: { datasets: [
-        linea(C.ahorroOsc, { label: t('f_van'), data: xs.map(function (x, i) { return { x: x, y: ys[i] / e.div }; }), pointRadius: 4, pointHoverRadius: 6, tension: 0 }),
-        { label: t('diseno_actual'), data: [{ x: sel, y: a.van / e.div }], showLine: false, pointRadius: 7, pointHoverRadius: 8, pointBackgroundColor: C.sol, pointBorderColor: '#fff', pointBorderWidth: 2, borderColor: C.sol, backgroundColor: C.sol }] },
-      options: {
-        onClick: function (ev, els) { var el = els.filter(function (x) { return x.datasetIndex === 0; })[0]; if (el) { var x = xs[el.index]; verDiseno(esFV ? x : 0, esFV ? 0 : x, true); } },
-        scales: { x: ejeX({ type: 'linear', title: { display: true, text: esFV ? 'kWp' : 'kWh' } }),
-          y: ejeY(e.titulo, function (x) { return num(x, e.dec); }, { beginAtZero: false, grid: { color: function (c) { return c.tick.value === 0 ? C.ink3 : C.linea; } } }) },
-        plugins: { tooltip: { callbacks: { title: function (it) { return esFV ? fKwp(it[0].parsed.x) : fKwh(it[0].parsed.x); }, label: function (c) { return ' ' + (c.datasetIndex ? t('diseno_actual') + ', ' : '') + t('f_van') + ': ' + pesosCorto(c.parsed.y * e.div); } } } }
-      }
-    });
-  }
+  /*__MATRIZ__*/
+
   function supuestos() {
     var c = comunaActual(), s = E.dist != null ? D.tarifas.sets[E.dist] : null, cs = serieCarga(), rc = resumenCarga(cs), fi = E.iva ? 1.19 : 1;
     var rango = function (puntos) {
@@ -2381,10 +1679,13 @@
   // =================================================================
   function limpiarNombre(s) { return String(s).replace(/[^\p{L}\p{N} ._-]/gu, '').trim().replace(/\s+/g, '-'); }
   function guardarEscenario() {
+    if(E.paso>0 && E.paso<4) {var error=validar(E.paso);if(error){mostrarError(error);return;}}
     var est = JSON.parse(JSON.stringify(E, function (k, v) { return k === 'res' || k === 'archivo' || k === 'archivoError' ? undefined : v; }));
-    var datos = { app: 'optimizador-solar-usach', version: 1, guardado: new Date().toISOString(), estado: est,
-      archivo: E.archivo ? Object.assign({}, E.archivo, { serie: Array.prototype.map.call(E.archivo.serie, function (v) { return Math.round(v * 1000) / 1000; }) }) : null };
-    var nombre = 'evaluacion-solar-' + limpiarNombre(comunaActual().n) + '-' + new Date().toISOString().slice(0, 10) + '.json';
+    var datos = { app: 'optimizador-solar-usach', version: 1, versionApp: VERSION, guardado: new Date().toISOString(), estado: est,
+      diseno: E.res && !mismoDiseno(E.res.actual,E.res.optimo) ? { kwp:E.res.actual.kwp,kwh:E.res.actual.kwh } : null,
+      archivo: E.archivo ? Object.assign({}, E.archivo, { serie: Array.from(E.archivo.serie) }) : null };
+    var fecha=new Date();
+    var nombre = t('guard_nombre') + '-' + limpiarNombre(comunaActual().n) + '-' + [fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,'0'),String(fecha.getDate()).padStart(2,'0')].join('-') + '.json';
     descargar(JSON.stringify(datos), nombre, 'application/json');
     avisoFlotante(t('guardar_ok', { x: nombre }));
   }
@@ -2396,14 +1697,33 @@
         if (!d || d.app !== 'optimizador-solar-usach' || !d.estado || !comunaPorCodigo(d.estado.comuna)) throw new Error('formato');
         var base = estadoInicial(), est = d.estado;
         Object.keys(base).forEach(function (k) { if (est[k] !== undefined && k !== 'res' && k !== 'idioma' && k !== 'paso' && k !== 'visitado') base[k] = est[k]; });
-        base.eco = Object.assign(estadoInicial().eco, est.eco || {});
+        var parametros=estadoInicial().eco;
+        Object.keys(parametros).forEach(function(k){
+          if (est.eco && Object.prototype.hasOwnProperty.call(est.eco,k)){
+            if (typeof est.eco[k]!=='number' || errorEco(k,est.eco[k])) throw new Error('formato');
+            parametros[k]=est.eco[k];
+          }
+        });
+        base.eco=parametros;
         // mapa: solo coordenadas válidas; el marcador se descarta si no cae en la comuna guardada
         var esPunto = function (p) { return Array.isArray(p) && isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180; };
         base.techos = Array.isArray(est.techos) ? est.techos.filter(function (r) { return Array.isArray(r) && r.length >= 3 && r.every(esPunto); })
           .map(function (r) { return r.map(function (p) { return [+p[0], +p[1]]; }); }) : [];
         var u = est.ubicacion, ru = u && esPunto([u.lat, u.lon]) ? comunaEnPunto(+u.lat, +u.lon) : null;
         base.ubicacion = ru && ru.c === base.comuna ? { lat: +u.lat, lon: +u.lon } : null;
-        base.capa = est.capa === 'calles' ? 'calles' : 'sat';
+        base.capa = ['calles','local'].includes(est.capa) ? est.capa : 'sat';
+        base.region = comunaPorCodigo(base.comuna).r;
+        if (!RUMBOS.includes(base.orient) || !BT.concat(AT).includes(base.opcion) || !['fv','bat','ambos'].includes(base.componentes) ||
+           ![1,2,4].includes(base.dur) || !['perfil','archivo'].includes(base.modo) || !FORMAS.includes(base.semana) ||
+           !FORMAS.includes(base.finde) || (base.usa12 && (!Array.isArray(base.kwh12) || base.kwh12.length!==12))) throw new Error('formato');
+        if(base.punta && (!Array.isArray(base.punta.meses) || !base.punta.meses.every(function(m){return Number.isInteger(m)&&m>=1&&m<=12;}) ||
+           !Number.isInteger(base.punta.desde) || !Number.isInteger(base.punta.hasta) || base.punta.desde<0 || base.punta.hasta>24 || base.punta.hasta<=base.punta.desde)) throw new Error('formato');
+        if(![base.costosFV,base.costosBat].every(function(tabla){return Array.isArray(tabla)&&tabla.length>=2&&tabla.every(function(par){return Array.isArray(par)&&par.length===2&&Number.isFinite(par[0])&&par[0]>0;});})) throw new Error('formato');
+        if(base.dist!=null && !opcionesDist(comunaPorCodigo(base.comuna)).sets.includes(base.dist)) throw new Error('formato');
+        if (base.precios && !CLAVES_PRECIO.every(function(k){return base.sellos && ['p','e','u'].includes(base.sellos[k]) && (base.precios[k]===null||Number.isFinite(base.precios[k]));})) throw new Error('formato');
+        if (!(base.areaManual>=0 && Number.isFinite(base.areaManual))) base.areaManual=1500;
+        if(base.kwh12&&!Array.isArray(base.kwh12))throw new Error('formato');
+        if(![base.mesSemana,base.mesDia].every(function(m){return Number.isInteger(m)&&m>=0&&m<12;}))throw new Error('formato');
         base.modoUbic = est.modoUbic === 'mapa' || (est.modoUbic === undefined && (base.ubicacion || base.techos.length)) ? 'mapa' : 'simple';
         var at = 0;
         base.techos.forEach(function (r) { if (!seCruza(r)) at += areaAnillo(r); });
@@ -2411,16 +1731,19 @@
         base.archivo = null;
         if (d.archivo && d.archivo.serie) {
           var a = Object.assign({}, d.archivo, { serie: Float64Array.from(d.archivo.serie) });
-          if (a.serie.length === Math.round(365 * 24 / a.dt)) base.archivo = a;
+          if (![0.25,1].includes(a.dt) || a.serie.length !== Math.round(365*24/a.dt) || !a.serie.every(function(k){return Number.isFinite(k)&&k>=0;})) throw new Error('formato');
+          base.archivo = a;
         }
         if (base.modo === 'archivo' && !base.archivo) base.modo = 'perfil';
-        E = base; cache.carga = null; cache.pv = null;
+        var fechaGuardado=new Intl.DateTimeFormat(tx().locale,{dateStyle:'long'}).format(new Date(d.guardado));
+        E = base; cache.carga = null; cache.pv = null; cache.incl={};
+        if (enModoAvanzado() && E.techos.length) sincronizarAreaImportada();
         if (!E.precios) cargarTarifa(true);
         if (!E.punta) E.punta = puntaDefecto(comunaActual());
         E.paso = 0; E.visitado = 3;
         render(false);
-        avisoFlotante(t('abrir_ok', { x: new Intl.DateTimeFormat(tx().locale, { dateStyle: 'long' }).format(new Date(d.guardado)) }));
-        irA(4); // revisa cada paso; si falta un dato, se detiene ahí y lo marca
+        avisoFlotante(t('abrir_ok', { x: fechaGuardado }));
+        irA(4, d.diseno); // revisa cada paso; si falta un dato, se detiene ahí y lo marca
       } catch (e) {
         var main = document.getElementById('principal');
         var viejo = document.getElementById('aviso-global');
@@ -2461,9 +1784,11 @@
   function despuesDeImprimir() { prepararImpresion(false); Object.keys(graficos).forEach(function (k) { graficos[k].resize(); }); }
   function cambiarIdioma(l) {
     if (!TX[l] || l === E.idioma) return;
+    var abiertos = Array.from(document.querySelectorAll('.paso.activo details')).map(function(det){return det.open;});
     E.idioma = l;
     try { localStorage.setItem('solar-usach-idioma', l); } catch (e) { /* sin almacenamiento */ }
     render(false);
+    document.querySelectorAll('.paso.activo details').forEach(function(det,i){if(abiertos[i])det.open=true;});
   }
   function enlazarBarra() {
     document.getElementById('idiomas').addEventListener('click', function (ev) {
@@ -2471,9 +1796,14 @@
       if (b) cambiarIdioma(b.getAttribute('data-idioma'));
     });
     var dlg = document.getElementById('dialogo-metodo');
-    document.getElementById('btn-metodo').addEventListener('click', function () {
+    function verAyuda(version) {
+      var cuerpo = document.getElementById('metodo-cuerpo');
+      cuerpo.querySelectorAll('details').forEach(function(d){d.open=version && d.id==='versiones';});
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    });
+      cuerpo.scrollTop=version?cuerpo.scrollHeight:0;
+    }
+    document.getElementById('btn-metodo').addEventListener('click',function(){verAyuda(false);});
+    document.getElementById('historial').addEventListener('click',function(){verAyuda(true);});
     document.getElementById('cerrar-metodo').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg && dlg.close) dlg.close(); });
     document.getElementById('btn-guardar').addEventListener('click', guardarEscenario);
@@ -2491,6 +1821,9 @@
         var p = document.getElementById(b.getAttribute('aria-controls'));
         if (p) p.hidden = true;
       });
+    });
+    document.addEventListener('input',function(ev){
+      if(ev.target.getAttribute('aria-invalid')==='true')limpiarErrores();
     });
     var inp = document.getElementById('archivo-escenario');
     document.getElementById('btn-abrir').addEventListener('click', function () { inp.value = ''; inp.click(); });
@@ -2515,6 +1848,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Object.keys(graficos).forEach(function (k) { graficos[k].update('none'); }); });
   }
   // acceso para pruebas automáticas desde la consola
-  window.SolarApp = { estado: function () { return E; }, irA: function (n) { irA(n); }, procesarCSV: function (s) { return procesarCSV(s); } };
+  window.SolarApp = { version: VERSION, estado: function () { return E; }, irA: function (n) { irA(n); }, procesarCSV: function (s) { return procesarCSV(s); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

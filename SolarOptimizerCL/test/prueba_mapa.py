@@ -127,7 +127,7 @@ with sync_playwright() as p:
     # 0. por omisión el paso 1 está en modo simple, como antes: sin mapa
     res['modo_inicial'] = pg.eval_on_selector('input[name="modoUbic"]:checked', 'e => e.value')
     res['mapa_en_simple'] = pg.locator('#mapa').count()
-    pg.click('input[name="modoUbic"][value="mapa"] + span')
+    pg.click('input[name="modoUbic"][value="mapa"]')
     pg.wait_for_timeout(1200)
     res['teselas_cargadas'] = pg.locator('#mapa img.leaflet-tile-loaded').count()
     res['contorno_comuna'] = pg.locator('#mapa .leaflet-overlay-pane path').count()
@@ -209,7 +209,7 @@ with sync_playwright() as p:
 
     # 6. borrar la corbata con su menú y deshacer el borrado; después borrarla de nuevo
     def clic_corbata():
-        c = pg.locator('#mapa path[stroke="#C8102E"]').first.bounding_box()
+        c = pg.locator('#mapa path[stroke="#b7394c"]').first.bounding_box()
         pg.mouse.click(c['x'] + c['width'] * 0.17, c['y'] + c['height'] * 0.5)
 
     centro()
@@ -272,7 +272,7 @@ with sync_playwright() as p:
     res['pin_tras_region'] = pg.locator('#mapa .pin-empresa').count()
 
     # 9b. modo simple: sin mapa, sin nota del punto marcado y con la ayuda de siempre en el paso 4
-    pg.click('input[name="modoUbic"][value="simple"] + span')
+    pg.click('input[name="modoUbic"][value="simple"]')
     pg.wait_for_timeout(500)
     res['simple_mapa'] = pg.locator('#mapa').count()
     res['simple_nota_sitio'] = 'La posición del sol se calcula en el punto que marcaste' in pg.inner_text('#vista-0')
@@ -355,7 +355,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     pg.click('[data-idioma="en"]')
     pg.wait_for_timeout(500)
-    pg.click('input[name="modoUbic"][value="mapa"] + span')
+    pg.click('input[name="modoUbic"][value="mapa"]')
     pg.wait_for_timeout(800)
     res['ingles'] = pg.inner_text('.mapa-campo .etiqueta') + ' | ' + pg.inner_text('#mapa-texto')
     pg.screenshot(path=f'{OUT}/mapa_5_ingles.png', full_page=False)
@@ -369,7 +369,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errores.append('pageerror: ' + str(e)))
     pg.goto(URL)
     pg.wait_for_timeout(600)
-    pg.click('input[name="modoUbic"][value="mapa"] + span')
+    pg.click('input[name="modoUbic"][value="mapa"]')
     pg.wait_for_timeout(1500)
     res['sin_red_aviso'] = pg.inner_text('#mapa-sin-red') if pg.locator('#mapa-sin-red').count() else None
     res['sin_red_contorno'] = pg.locator('#mapa .leaflet-overlay-pane path').count()
