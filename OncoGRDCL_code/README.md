@@ -23,7 +23,7 @@ OncoGRDCL_code/
 ├── grd_oncologia.R          pipeline completo: cohorte, modelos, prueba en 2024 y SHAP
 └── Resultados_R/
     ├── tablas/              tablas 01 a 19 de la corrida descrita en Resultados
-    ├── figuras/             figuras 01 a 06 de esa corrida
+    ├── figuras/             figuras 01 a 06 de esa corrida y figuras 2 a 4 del manuscrito (EPS y PNG)
     └── modelos/             resumen de cada validación cruzada (cv_*.rds)
 ```
 
@@ -74,7 +74,7 @@ Desde la carpeta del proyecto:
 Rscript grd_oncologia.R datos_grd Resultados_R
 ```
 
-El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `comparacion` (solo las secciones 1.5 a 1.7, después de `preparacion`), `reingreso` (solo la 1.7), `modelos` (secciones 2 a 4), `shap` (sección 5) o `todo` (por defecto). El script guarda puntos de control en `Resultados_R/modelos/` (por pliegue en Random Forest y XGBoost, por modelo final, por réplica bootstrap y por estrato), y si la corrida se corta, al relanzarla sigue desde el último punto guardado. Los `cv_*.rds` del repositorio resumen cada validación cruzada; con ellos, una corrida nueva se salta la validación cruzada y parte por los modelos finales.
+El tercer argumento opcional corre una sola etapa: `preparacion` (sección 1), `comparacion` (solo las secciones 1.5 a 1.7, después de `preparacion`), `reingreso` (solo la 1.7), `modelos` (secciones 2 a 4), `shap` (sección 5), `figuras` (solo la sección 1.8, que dibuja las figuras 2 a 4 del manuscrito desde las tablas) o `todo` (por defecto). El script guarda puntos de control en `Resultados_R/modelos/` (por pliegue en Random Forest y XGBoost, por modelo final, por réplica bootstrap y por estrato), y si la corrida se corta, al relanzarla sigue desde el último punto guardado. Los `cv_*.rds` del repositorio resumen cada validación cruzada; con ellos, una corrida nueva se salta la validación cruzada y parte por los modelos finales.
 
 Con 2 núcleos, la validación cruzada del Random Forest de mortalidad, que corrió de una vez, tardó 84 minutos; la de regresión logística, 1,8 minutos, y la de XGBoost, 4,4 minutos. Para hacer una prueba rápida de punta a punta, `GRD_PRUEBA=1 Rscript grd_oncologia.R datos_grd salida_prueba` usa una submuestra de 4.000 episodios de entrenamiento y 1.500 de prueba.
 
@@ -458,6 +458,10 @@ El modelo elegido, reentrenado sin 2020 ni 2021 y evaluado en 2024 (`13_sensibil
 | Severidad | 142.850 | 0,559 | 0,786 | 0,580 | 0,1417 | 0,554 |
 | Consumo | 142.850 | 0,589 | 0,775 | 0,645 | 0,1726 | 0,583 |
 
+#### Figuras del manuscrito
+
+La sección 1.8 del script dibuja las tres figuras de resultados del manuscrito solo a partir de las tablas, en EPS y PNG (`Resultados_R/figuras/`): `fig2_shap_importance` (porcentaje de la importancia SHAP de cada atributo en cada desenlace, tablas `07_*`), `fig3_shap_profiles` (contribución SHAP media a la clase más alta de cada desenlace por categoría de los atributos seleccionados, tablas `08_*`; los valores dibujados quedan en `08_perfiles_figura.csv`) y `fig4_readmission_curve` (porcentaje acumulado de egresos índice con reingreso por urgencia, `17_reingreso_curva.csv`). Se puede correr sola con `Rscript grd_oncologia.R datos_grd Resultados_R figuras`.
+
 #### Comprobaciones de la selección
 
 Cada comprobación usa la configuración elegida del XGBoost y la misma regla de selección (entre las cinco primeras y al menos 5 % de la importancia). Las dos primeras usan el modelo final; las demás reajustan el modelo. Entre paréntesis va el porcentaje de la importancia SHAP de cada atributo seleccionado (`18_comprobaciones_seleccion_*.csv`); el AUC es el de los egresos de 2024 de cada comprobación (`18_comprobaciones_metricas_*.csv`).
@@ -567,7 +571,7 @@ OncoGRDCL_code/
 ├── grd_oncologia.R          full pipeline: cohort, models, 2024 test and SHAP
 └── Resultados_R/
     ├── tablas/              tables 01 to 19 of the run described in Results
-    ├── figuras/             figures 01 to 06 of that run
+    ├── figuras/             figures 01 to 06 of that run and figures 2 to 4 of the manuscript (EPS and PNG)
     └── modelos/             summary of each cross-validation (cv_*.rds)
 ```
 
@@ -1001,6 +1005,10 @@ The chosen model, retrained without 2020 and 2021 and evaluated on 2024 (`13_sen
 | Mortality | 142,850 | 0.322 | 0.866 | 0.232 | 0.0458 | 0.322 |
 | Severity | 142,850 | 0.559 | 0.786 | 0.580 | 0.1417 | 0.554 |
 | Resource use | 142,850 | 0.589 | 0.775 | 0.645 | 0.1726 | 0.583 |
+
+#### Figures of the manuscript
+
+Section 1.8 of the script draws the three result figures of the manuscript from the tables only, as EPS and PNG (`Resultados_R/figuras/`): `fig2_shap_importance` (share of the SHAP importance of each attribute for each outcome, tables `07_*`), `fig3_shap_profiles` (mean SHAP contribution to the highest class of each outcome by category of the selected attributes, tables `08_*`; the plotted values are in `08_perfiles_figura.csv`) and `fig4_readmission_curve` (cumulative percentage of index discharges with an emergency readmission, `17_reingreso_curva.csv`). It can be run alone with `Rscript grd_oncologia.R datos_grd Resultados_R figuras`.
 
 #### Verification of the selection
 

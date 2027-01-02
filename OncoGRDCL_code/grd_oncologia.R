@@ -6,7 +6,7 @@
 ##   Rscript grd_oncologia.R <carpeta_con_GRD_PUBLICO_20XX.txt> <carpeta_salida> [etapa]
 ##   etapa = "preparacion" (sección 1), "comparacion" (solo las secciones 1.5 a
 ##   1.7, que necesitan la cohorte y los cortes de "preparacion"), "reingreso" (solo la 1.7), "modelos" (secciones 2 a 4),
-##   "shap" (sección 5) o "todo" (por defecto). Las etapas "modelos" y "shap" usan la cohorte que deja
+##   "shap" (sección 5), "figuras" (solo la 1.8, que dibuja las figuras del manuscrito desde las tablas) o "todo" (por defecto). Las etapas "modelos" y "shap" usan la cohorte que deja
 ##   "preparacion" en <carpeta_salida>/modelos. Cada validación cruzada guarda un
 ##   punto de control en <carpeta_salida>/modelos; si la corrida se corta, al
 ##   relanzarla sigue desde el último punto guardado.
@@ -777,6 +777,92 @@ reingreso_urgencia <- function() {
   invisible(NULL)
 }
 
+## -----------------------------------------------------------------------------
+## 1.8 Figuras del manuscrito
+## -----------------------------------------------------------------------------
+## Dibuja, solo a partir de las tablas de <carpeta_salida>/tablas, las tres figuras
+## de resultados del manuscrito, en EPS y PNG, en <carpeta_salida>/figuras:
+##   fig2_shap_importance    porcentaje de la importancia SHAP de cada atributo en
+##       cada desenlace (tablas 07), con la línea del umbral de 5 %.
+##   fig3_shap_profiles      contribución SHAP media a la clase más alta de cada
+##       desenlace por categoría de los atributos seleccionados (tablas 08); las
+##       celdas con menos de 20 egresos quedan sin color.
+##   fig4_readmission_curve  porcentaje acumulado de egresos índice con reingreso
+##       por urgencia, por tipo de ingreso y por número de condiciones crónicas
+##       (tabla 17_reingreso_curva.csv).
+## Necesita las tablas de las etapas "preparacion" y "shap".
+ETIQUETA_ATRIBUTO <- c(AGE = "Age", SEX = "Sex", INDIGENOUS = "Indigenous identity", FOREIGN = "Foreign nationality",
+                       INSURANCE = "Insurance", REGION = "Region of residence", HEALTH_SERVICE_ZONE = "Health service macrozone",
+                       ADMISSION_SOURCE = "Admission source", ADMISSION_TYPE = "Admission type",
+                       ADMISSION_WARD = "Admission ward", CANCER_GROUP = "Cancer group")
+ETIQUETA_DESENLACE <- c(MORTALIDAD = "In-hospital death", SEVERIDAD = "Severity level", CONSUMO = "Resource use")
+figuras_manuscrito <- function() {
+  suppressPackageStartupMessages(library(ggplot2))
+  tabla <- function(f) fread(file.path(DIR_SALIDA, "tablas", f))
+  guardar_doble <- function(g, nombre, w, h) {
+    ggsave(file.path(DIR_SALIDA, "figuras", paste0(nombre, ".eps")), g, width = w, height = h, device = "eps")
+    ggsave(file.path(DIR_SALIDA, "figuras", paste0(nombre, ".png")), g, width = w, height = h, dpi = 300)
+  }
+  nombres <- names(ETIQUETA_DESENLACE)
+  imp <- rbindlist(lapply(nombres, function(nm) tabla(sprintf("07_shap_importancia_%s.csv", nm))))
+  imp[, desenlace := factor(ETIQUETA_DESENLACE[desenlace], levels = ETIQUETA_DESENLACE)]
+  orden <- imp[, .(m = mean(pct)), by = variable][order(m), variable]
+  imp[, atributo := factor(ETIQUETA_ATRIBUTO[variable], levels = ETIQUETA_ATRIBUTO[orden])]
+  g <- ggplot(imp, aes(pct, atributo, fill = seleccionada)) + geom_col(width = 0.7) +
+    geom_vline(xintercept = 5, linetype = 2, colour = "grey40") +
+    geom_text(data = imp[pct >= 5], aes(label = sprintf("%.1f", pct)), hjust = -0.15, size = 3) +
+    facet_wrap(~desenlace) + scale_fill_manual(values = c(`TRUE` = "#B5C7E8", `FALSE` = "#E3E3E3"), labels = c(`TRUE` = "Selected", `FALSE` = "Not selected")) +
+    scale_x_continuous(limits = c(0, 65), expand = c(0, 0)) +
+    labs(x = "Share of the mean absolute SHAP importance (%)", y = NULL, fill = NULL) +
+    theme_minimal(base_size = 11) + theme(legend.position = "bottom", panel.grid.major.y = element_blank())
+  guardar_doble(g, "fig2_shap_importance", 10, 4.2)
+
+  ## Perfiles: atributos seleccionados en al menos un desenlace
+  sel <- unique(imp[seleccionada == TRUE, variable])
+  per <- rbindlist(lapply(nombres, function(nm) cbind(desenlace = nm, tabla(sprintf("08_perfiles_shap_%s.csv", nm)))))
+  per <- per[variable %in% sel]
+  per <- merge(per, imp[, .(desenlace = nombres[as.integer(desenlace)], variable, pct, seleccionada)], by = c("desenlace", "variable"))
+  per[, desenlace_f := factor(ETIQUETA_DESENLACE[desenlace], levels = ETIQUETA_DESENLACE)]
+  per[, atributo := factor(ETIQUETA_ATRIBUTO[variable], levels = ETIQUETA_ATRIBUTO[sel])]
+  ## La edad va en deciles de cada muestra; se ordena por el límite inferior del intervalo
+  per[, orden_nivel := fifelse(variable == "AGE", suppressWarnings(as.numeric(gsub("^[\\[(]([0-9.]+),.*$", "\\1", nivel))), NA_real_)]
+  per[variable != "AGE", orden_nivel := mean(shap_medio), by = .(variable, nivel)]
+  per[, nivel_f := reorder(paste(variable, nivel, sep = "|"), orden_nivel)]
+  per[n < 20, shap_medio := NA_real_]
+  lim <- max(abs(per$shap_medio), na.rm = TRUE)
+  g <- ggplot(per, aes(desenlace_f, nivel_f, fill = shap_medio)) + geom_tile(colour = "white") +
+    geom_text(aes(label = fifelse(is.na(shap_medio), "", sprintf("%.2f", shap_medio))), size = 2.4) +
+    facet_grid(atributo ~ ., scales = "free_y", space = "free_y") +
+    scale_y_discrete(labels = function(x) {
+      x <- sub("^[^|]*\\|", "", x)                                   # quita el prefijo del atributo
+      cie <- grepl("^C[0-9]", x)                                      # grupos de cáncer: C30_C39 -> C30-C39
+      x[cie] <- gsub("_", "-", x[cie])
+      txt <- !cie & grepl("^[A-Z_]+$", x)                             # categorías: EMERGENCY_HOME -> Emergency home
+      x[txt] <- paste0(substr(x[txt], 1, 1), tolower(gsub("_", " ", substring(x[txt], 2))))
+      x
+    }) +
+    scale_fill_gradient2(low = "#9DB9E0", mid = "white", high = "#F2A7A0", midpoint = 0, limits = c(-lim, lim), na.value = "white") +
+    labs(x = NULL, y = NULL, fill = "Mean SHAP\ncontribution") + theme_minimal(base_size = 9) +
+    theme(strip.text.y = element_text(angle = 0, hjust = 0), panel.grid = element_blank())
+  guardar_doble(g, "fig3_shap_profiles", 8, 12)
+  guardar(per[, .(desenlace, variable, nivel, n, shap_medio, pct_importancia = pct, seleccionada)], "08_perfiles_figura.csv")
+
+  cur <- tabla("17_reingreso_curva.csv")[estrato != "todos"]
+  cur[, panel := fifelse(estrato == "tipo_ingreso_indice", "Index admission type", "Chronic conditions at the index discharge")]
+  cur[, panel := factor(panel, levels = c("Index admission type", "Chronic conditions at the index discharge"))]
+  cur[, grupo := fifelse(nivel == "ELECTIVE", "Elective", fifelse(nivel == "EMERGENCY", "Emergency",
+                 fifelse(nivel == "0", "None", fifelse(nivel == "1", "One", "Two or more"))))]
+  g <- ggplot(cur, aes(dia, pct_acumulado, colour = grupo)) + geom_line(linewidth = 0.9) + facet_wrap(~panel) +
+    scale_colour_manual(values = c(Elective = "#8FB8DE", Emergency = "#F2A07B", None = "#A8D5BA", One = "#D7B9E3", `Two or more` = "#E6CBA8")) +
+    scale_x_continuous(breaks = c(0, 30, 60, 90)) +
+    labs(x = "Days after the index discharge", y = "Index discharges with an\nemergency readmission (%)", colour = NULL) +
+    theme_minimal(base_size = 11) + theme(legend.position = "bottom")
+  guardar_doble(g, "fig4_readmission_curve", 9, 4.5)
+  log_msg("Figuras del manuscrito en", file.path(DIR_SALIDA, "figuras"))
+  invisible(NULL)
+}
+
+if (ETAPA == "figuras") { figuras_manuscrito(); quit(save = "no") }
 if (ETAPA %in% c("preparacion", "todo")) {
   set.seed(SEMILLA)
   coh <- preparar_cohorte()
@@ -1571,5 +1657,6 @@ if (ETAPA %in% c("shap", "todo")) {
                   pct_muerte = 100 * mean(MORTALIDAD == 1), pct_severidad3 = 100 * mean(SEVERIDAD == 3),
                   pct_consumo_alto = 100 * mean(CONSUMO == 2)), by = CANCER_GROUP][order(-egresos)]
   guardar(desc, "14_descriptivo_por_cancer.csv")
+  figuras_manuscrito()
   log_msg("Pipeline terminado")
 }

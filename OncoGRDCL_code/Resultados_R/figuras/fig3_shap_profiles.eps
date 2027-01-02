@@ -1,0 +1,1039 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%DocumentNeededResources: font Helvetica
+%%+ font Helvetica-Bold
+%%+ font Helvetica-Oblique
+%%+ font Helvetica-BoldOblique
+%%+ font Symbol
+%%Title: R Graphics Output
+%%Creator: R Software
+%%Pages: (atend)
+%%BoundingBox: 0 0 576 864
+%%EndComments
+%%BeginProlog
+/bp  { gs sRGB gs } def
+% begin .ps.prolog
+/gs  { gsave } bind def
+/gr  { grestore } bind def
+/ep  { showpage gr gr } bind def
+/m   { moveto } bind def
+/l  { rlineto } bind def
+/np  { newpath } bind def
+/cp  { closepath } bind def
+/f   { fill } bind def
+/o   { stroke } bind def
+/c   { newpath 0 360 arc } bind def
+/r   { 4 2 roll moveto 1 copy 3 -1 roll exch 0 exch rlineto 0 rlineto -1 mul 0 exch rlineto closepath } bind def
+/p1  { stroke } bind def
+/p2  { gsave bg fill grestore newpath } bind def
+/p3  { gsave bg fill grestore stroke } bind def
+/p6  { gsave bg eofill grestore newpath } bind def
+/p7  { gsave bg eofill grestore stroke } bind def
+/t   { 5 -2 roll moveto gsave rotate
+       1 index stringwidth pop
+       mul neg 0 rmoveto show grestore } bind def
+/ta  { 4 -2 roll moveto gsave rotate show } bind def
+/tb  { 2 -1 roll 0 rmoveto show } bind def
+/cl  { grestore gsave newpath 3 index 3 index moveto 1 index
+       4 -1 roll lineto  exch 1 index lineto lineto
+       closepath clip newpath } bind def
+/rgb { setrgbcolor } bind def
+/s   { scalefont setfont } bind def
+% end   .ps.prolog
+/sRGB { [ /CIEBasedABC
+          << /DecodeLMN
+               [ { dup 0.03928 le
+                        {12.92321 div}
+                        {0.055 add 1.055 div 2.4 exp }
+                     ifelse
+                 } bind dup dup
+               ]
+             /MatrixLMN [0.412457 0.212673 0.019334
+                         0.357576 0.715152 0.119192
+                         0.180437 0.072175 0.950301]
+             /WhitePoint [0.9505 1.0 1.0890]
+           >>
+         ] setcolorspace } bind def
+/srgb { setcolor } bind def
+%%IncludeResource: font Helvetica
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding ISOLatin1Encoding def
+  currentdict
+  end
+/Font1 exch definefont pop
+%%IncludeResource: font Helvetica-Bold
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding ISOLatin1Encoding def
+  currentdict
+  end
+/Font2 exch definefont pop
+%%IncludeResource: font Helvetica-Oblique
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding ISOLatin1Encoding def
+  currentdict
+  end
+/Font3 exch definefont pop
+%%IncludeResource: font Helvetica-BoldOblique
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding ISOLatin1Encoding def
+  currentdict
+  end
+/Font4 exch definefont pop
+%%IncludeResource: font Symbol
+/Symbol findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  currentdict
+  end
+/Font5 exch definefont pop
+%%EndProlog
+%%Page: 1 1
+bp
+/bg { 1 1 1 srgb } def
+0.00 0.00 576.00 864.00 r p2
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/bg { 1 1 1 srgb } def
+0.00 0.00 576.00 864.00 r p2
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 803.10 434.64 859.52 cl
+/bg { 1 1 1 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 831.31 109.24 13.43 r p3
+/bg { 0.9961 0.9490 0.9412 srgb } def
+314.48 844.74 109.24 13.43 r p3
+/bg { 0.9608 0.9725 0.9882 srgb } def
+314.48 804.45 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 817.88 109.24 13.43 r p3
+/bg { 0.9843 0.8196 0.8039 srgb } def
+95.99 844.74 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+95.99 831.31 109.24 13.43 r p3
+95.99 817.88 109.24 13.43 r p3
+/bg { 0.6353 0.7412 0.8863 srgb } def
+95.99 804.45 109.24 13.43 r p3
+/bg { 0.9922 0.8706 0.8549 srgb } def
+205.24 844.74 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 831.31 109.24 13.43 r p3
+205.24 817.88 109.24 13.43 r p3
+/bg { 0.8706 0.9020 0.9569 srgb } def
+205.24 804.45 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 848.94 (0.27) .5 0 t
+369.10 808.65 (-0.18) .5 0 t
+150.61 848.94 (0.92) .5 0 t
+150.61 808.65 (-1.68) .5 0 t
+259.86 848.94 (0.67) .5 0 t
+259.86 808.65 (-0.61) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 688.48 434.64 798.62 cl
+/bg { 0.9961 0.9176 0.9098 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 783.85 109.24 13.43 r p3
+/bg { 0.9961 0.9294 0.9216 srgb } def
+314.48 770.41 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 743.55 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+314.48 689.82 109.24 13.43 r p3
+/bg { 0.9961 0.9961 1 srgb } def
+314.48 716.69 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+314.48 756.98 109.24 13.43 r p3
+/bg { 0.9804 0.9843 0.9922 srgb } def
+314.48 703.26 109.24 13.43 r p3
+/bg { 0.9569 0.9647 0.9843 srgb } def
+314.48 730.12 109.24 13.43 r p3
+/bg { 0.9922 0.8941 0.8824 srgb } def
+95.99 783.85 109.24 13.43 r p3
+/bg { 0.9961 0.9333 0.9255 srgb } def
+95.99 756.98 109.24 13.43 r p3
+/bg { 1 0.9529 0.9490 srgb } def
+95.99 770.41 109.24 13.43 r p3
+/bg { 1 0.9804 0.9765 srgb } def
+95.99 730.12 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+95.99 743.55 109.24 13.43 r p3
+/bg { 0.9882 0.9922 0.9961 srgb } def
+95.99 716.69 109.24 13.43 r p3
+/bg { 0.9412 0.9569 0.9804 srgb } def
+95.99 703.26 109.24 13.43 r p3
+/bg { 0.8824 0.9098 0.9608 srgb } def
+95.99 689.82 109.24 13.43 r p3
+/bg { 0.9961 0.9059 0.8980 srgb } def
+205.24 783.85 109.24 13.43 r p3
+/bg { 0.9961 0.9176 0.9098 srgb } def
+205.24 770.41 109.24 13.43 r p3
+/bg { 0.9961 0.9373 0.9294 srgb } def
+205.24 756.98 109.24 13.43 r p3
+/bg { 1 0.9647 0.9608 srgb } def
+205.24 730.12 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 743.55 109.24 13.43 r p3
+/bg { 1 0.9922 0.9922 srgb } def
+205.24 716.69 109.24 13.43 r p3
+/bg { 0.9373 0.9529 0.9804 srgb } def
+205.24 689.82 109.24 13.43 r p3
+205.24 703.26 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 788.05 (0.42) .5 0 t
+369.10 774.62 (0.36) .5 0 t
+369.10 694.03 (0.01) .5 0 t
+369.10 720.89 (-0.02) .5 0 t
+369.10 761.19 (-0.07) .5 0 t
+369.10 707.46 (-0.10) .5 0 t
+369.10 734.32 (-0.21) .5 0 t
+150.61 788.05 (0.55) .5 0 t
+150.61 761.19 (0.34) .5 0 t
+150.61 774.62 (0.23) .5 0 t
+150.61 734.32 (0.11) .5 0 t
+150.61 720.89 (-0.05) .5 0 t
+150.61 707.46 (-0.28) .5 0 t
+150.61 694.03 (-0.56) .5 0 t
+259.86 788.05 (0.48) .5 0 t
+259.86 774.62 (0.42) .5 0 t
+259.86 761.19 (0.32) .5 0 t
+259.86 734.32 (0.17) .5 0 t
+259.86 720.89 (0.04) .5 0 t
+259.86 694.03 (-0.29) .5 0 t
+259.86 707.46 (-0.30) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 493.27 434.64 684.00 cl
+/bg { 0.9922 0.9020 0.8902 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 602.06 109.24 13.43 r p3
+/bg { 0.9961 0.9098 0.8980 srgb } def
+314.48 655.79 109.24 13.43 r p3
+/bg { 0.9961 0.9137 0.9059 srgb } def
+314.48 669.22 109.24 13.43 r p3
+/bg { 0.9961 0.9255 0.9176 srgb } def
+314.48 628.93 109.24 13.43 r p3
+/bg { 0.9961 0.9294 0.9216 srgb } def
+314.48 615.50 109.24 13.43 r p3
+314.48 588.63 109.24 13.43 r p3
+314.48 642.36 109.24 13.43 r p3
+/bg { 0.9961 0.9333 0.9255 srgb } def
+314.48 575.20 109.24 13.43 r p3
+/bg { 0.9961 0.9373 0.9294 srgb } def
+314.48 534.91 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 561.77 109.24 13.43 r p3
+/bg { 0.8431 0.8863 0.9490 srgb } def
+314.48 548.34 109.24 13.43 r p3
+/bg { 0.7569 0.8235 0.9216 srgb } def
+314.48 508.04 109.24 13.43 r p3
+/bg { 0.7412 0.8118 0.9176 srgb } def
+314.48 521.48 109.24 13.43 r p3
+/bg { 0.6157 0.7255 0.8784 srgb } def
+314.48 494.61 109.24 13.43 r p3
+/bg { 0.9922 0.8784 0.8667 srgb } def
+95.99 669.22 109.24 13.43 r p3
+/bg { 0.9961 0.9451 0.9373 srgb } def
+95.99 642.36 109.24 13.43 r p3
+/bg { 1 0.9686 0.9647 srgb } def
+95.99 615.50 109.24 13.43 r p3
+95.99 628.93 109.24 13.43 r p3
+/bg { 1 0.9804 0.9804 srgb } def
+95.99 588.63 109.24 13.43 r p3
+/bg { 1 0.9843 0.9843 srgb } def
+95.99 655.79 109.24 13.43 r p3
+95.99 602.06 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+95.99 575.20 109.24 13.43 r p3
+95.99 548.34 109.24 13.43 r p3
+/bg { 0.9608 0.9725 0.9882 srgb } def
+95.99 508.04 109.24 13.43 r p3
+/bg { 0.9412 0.9569 0.9804 srgb } def
+95.99 561.77 109.24 13.43 r p3
+/bg { 0.9137 0.9373 0.9725 srgb } def
+95.99 521.48 109.24 13.43 r p3
+/bg { 0.8784 0.9098 0.9608 srgb } def
+95.99 534.91 109.24 13.43 r p3
+/bg { 0.7765 0.8353 0.9294 srgb } def
+95.99 494.61 109.24 13.43 r p3
+/bg { 0.9882 0.8627 0.8471 srgb } def
+205.24 655.79 109.24 13.43 r p3
+/bg { 0.9922 0.9020 0.8941 srgb } def
+205.24 669.22 109.24 13.43 r p3
+/bg { 1 0.9686 0.9647 srgb } def
+205.24 642.36 109.24 13.43 r p3
+/bg { 1 0.9804 0.9765 srgb } def
+205.24 615.50 109.24 13.43 r p3
+205.24 588.63 109.24 13.43 r p3
+205.24 628.93 109.24 13.43 r p3
+/bg { 1 0.9961 0.9922 srgb } def
+205.24 602.06 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 548.34 109.24 13.43 r p3
+/bg { 0.9922 0.9922 0.9961 srgb } def
+205.24 575.20 109.24 13.43 r p3
+/bg { 0.9725 0.9804 0.9922 srgb } def
+205.24 561.77 109.24 13.43 r p3
+/bg { 0.9176 0.9373 0.9725 srgb } def
+205.24 521.48 109.24 13.43 r p3
+/bg { 0.8196 0.8667 0.9412 srgb } def
+205.24 508.04 109.24 13.43 r p3
+/bg { 0.7216 0.7961 0.9098 srgb } def
+205.24 534.91 109.24 13.43 r p3
+/bg { 0.6824 0.7686 0.8980 srgb } def
+205.24 494.61 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 606.27 (0.51) .5 0 t
+369.10 659.99 (0.47) .5 0 t
+369.10 673.43 (0.44) .5 0 t
+369.10 633.13 (0.39) .5 0 t
+369.10 619.70 (0.36) .5 0 t
+369.10 592.84 (0.36) .5 0 t
+369.10 646.56 (0.36) .5 0 t
+369.10 579.40 (0.34) .5 0 t
+369.10 539.11 (0.33) .5 0 t
+369.10 565.97 (-0.01) .5 0 t
+369.10 552.54 (-0.73) .5 0 t
+369.10 512.25 (-1.13) .5 0 t
+369.10 525.68 (-1.21) .5 0 t
+369.10 498.81 (-1.78) .5 0 t
+150.61 673.43 (0.62) .5 0 t
+150.61 646.56 (0.28) .5 0 t
+150.61 619.70 (0.16) .5 0 t
+150.61 633.13 (0.16) .5 0 t
+150.61 592.84 (0.09) .5 0 t
+150.61 659.99 (0.08) .5 0 t
+150.61 606.27 (0.07) .5 0 t
+150.61 579.40 (0.02) .5 0 t
+150.61 552.54 (0.02) .5 0 t
+150.61 512.25 (-0.18) .5 0 t
+150.61 565.97 (-0.28) .5 0 t
+150.61 525.68 (-0.40) .5 0 t
+150.61 539.11 (-0.58) .5 0 t
+150.61 498.81 (-1.05) .5 0 t
+259.86 659.99 (0.71) .5 0 t
+259.86 673.43 (0.50) .5 0 t
+259.86 646.56 (0.16) .5 0 t
+259.86 619.70 (0.11) .5 0 t
+259.86 592.84 (0.10) .5 0 t
+259.86 633.13 (0.10) .5 0 t
+259.86 606.27 (0.03) .5 0 t
+259.86 552.54 (-0.00) .5 0 t
+259.86 579.40 (-0.05) .5 0 t
+259.86 565.97 (-0.12) .5 0 t
+259.86 525.68 (-0.39) .5 0 t
+259.86 512.25 (-0.85) .5 0 t
+259.86 539.11 (-1.30) .5 0 t
+259.86 498.81 (-1.49) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 351.78 434.64 488.79 cl
+/bg { 1 0.9882 0.9882 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 433.72 109.24 13.43 r p3
+/bg { 1 0.9922 0.9922 srgb } def
+314.48 447.15 109.24 13.43 r p3
+314.48 420.28 109.24 13.43 r p3
+314.48 406.85 109.24 13.43 r p3
+/bg { 1 0.9961 0.9922 srgb } def
+314.48 460.58 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+314.48 393.42 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 474.01 109.24 13.43 r p3
+314.48 379.99 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+314.48 353.13 109.24 13.43 r p3
+/bg { 0.9804 0.9843 0.9961 srgb } def
+314.48 366.56 109.24 13.43 r p3
+/bg { 0.9961 0.9451 0.9373 srgb } def
+95.99 474.01 109.24 13.43 r p3
+/bg { 1 0.9529 0.9490 srgb } def
+95.99 460.58 109.24 13.43 r p3
+/bg { 1 0.9647 0.9608 srgb } def
+95.99 447.15 109.24 13.43 r p3
+/bg { 1 0.9804 0.9804 srgb } def
+95.99 433.72 109.24 13.43 r p3
+/bg { 1 0.9922 0.9922 srgb } def
+95.99 420.28 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+95.99 406.85 109.24 13.43 r p3
+/bg { 0.9765 0.9843 0.9922 srgb } def
+95.99 393.42 109.24 13.43 r p3
+/bg { 0.9451 0.9608 0.9843 srgb } def
+95.99 379.99 109.24 13.43 r p3
+/bg { 0.9373 0.9529 0.9804 srgb } def
+95.99 366.56 109.24 13.43 r p3
+/bg { 0.8627 0.8980 0.9569 srgb } def
+95.99 353.13 109.24 13.43 r p3
+/bg { 1 0.9647 0.9608 srgb } def
+205.24 474.01 109.24 13.43 r p3
+/bg { 1 0.9725 0.9686 srgb } def
+205.24 460.58 109.24 13.43 r p3
+/bg { 1 0.9804 0.9765 srgb } def
+205.24 447.15 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+205.24 433.72 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 420.28 109.24 13.43 r p3
+/bg { 0.9922 0.9961 0.9961 srgb } def
+205.24 406.85 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+205.24 393.42 109.24 13.43 r p3
+/bg { 0.9765 0.9843 0.9922 srgb } def
+205.24 379.99 109.24 13.43 r p3
+/bg { 0.9725 0.9804 0.9922 srgb } def
+205.24 353.13 109.24 13.43 r p3
+/bg { 0.9686 0.9765 0.9882 srgb } def
+205.24 366.56 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 437.92 (0.06) .5 0 t
+369.10 451.35 (0.04) .5 0 t
+369.10 424.49 (0.04) .5 0 t
+369.10 411.06 (0.04) .5 0 t
+369.10 464.78 (0.03) .5 0 t
+369.10 397.62 (0.03) .5 0 t
+369.10 478.21 (0.00) .5 0 t
+369.10 384.19 (-0.00) .5 0 t
+369.10 357.33 (-0.08) .5 0 t
+369.10 370.76 (-0.09) .5 0 t
+150.61 478.21 (0.28) .5 0 t
+150.61 464.78 (0.23) .5 0 t
+150.61 451.35 (0.19) .5 0 t
+150.61 437.92 (0.10) .5 0 t
+150.61 424.49 (0.04) .5 0 t
+150.61 411.06 (-0.00) .5 0 t
+150.61 397.62 (-0.11) .5 0 t
+150.61 384.19 (-0.26) .5 0 t
+150.61 370.76 (-0.29) .5 0 t
+150.61 357.33 (-0.64) .5 0 t
+259.86 478.21 (0.19) .5 0 t
+259.86 464.78 (0.14) .5 0 t
+259.86 451.35 (0.10) .5 0 t
+259.86 437.92 (0.05) .5 0 t
+259.86 424.49 (0.01) .5 0 t
+259.86 411.06 (-0.03) .5 0 t
+259.86 397.62 (-0.08) .5 0 t
+259.86 384.19 (-0.11) .5 0 t
+259.86 357.33 (-0.12) .5 0 t
+259.86 370.76 (-0.16) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 250.59 434.64 347.30 cl
+/bg { 0.9961 0.9451 0.9373 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 332.52 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+314.48 319.09 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+314.48 305.66 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 292.23 109.24 13.43 r p3
+314.48 265.37 109.24 13.43 r p3
+/bg { 0.9961 1 1 srgb } def
+314.48 251.93 109.24 13.43 r p3
+/bg { 0.9922 0.9961 0.9961 srgb } def
+314.48 278.80 109.24 13.43 r p3
+/bg { 0.9961 0.9294 0.9216 srgb } def
+95.99 332.52 109.24 13.43 r p3
+/bg { 1 0.9647 0.9608 srgb } def
+95.99 319.09 109.24 13.43 r p3
+/bg { 1 0.9725 0.9725 srgb } def
+95.99 305.66 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+95.99 278.80 109.24 13.43 r p3
+/bg { 1 0.9922 0.9882 srgb } def
+95.99 292.23 109.24 13.43 r p3
+/bg { 0.9765 0.9804 0.9922 srgb } def
+95.99 265.37 109.24 13.43 r p3
+/bg { 0.9451 0.9608 0.9843 srgb } def
+95.99 251.93 109.24 13.43 r p3
+/bg { 0.9922 0.8980 0.8863 srgb } def
+205.24 332.52 109.24 13.43 r p3
+/bg { 1 0.9569 0.9529 srgb } def
+205.24 319.09 109.24 13.43 r p3
+/bg { 1 0.9686 0.9647 srgb } def
+205.24 305.66 109.24 13.43 r p3
+/bg { 1 0.9765 0.9765 srgb } def
+205.24 292.23 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+205.24 265.37 109.24 13.43 r p3
+/bg { 1 0.9922 0.9922 srgb } def
+205.24 278.80 109.24 13.43 r p3
+/bg { 0.9725 0.9804 0.9922 srgb } def
+205.24 251.93 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 336.73 (0.28) .5 0 t
+369.10 323.30 (0.06) .5 0 t
+369.10 309.86 (0.02) .5 0 t
+369.10 296.43 (0.01) .5 0 t
+369.10 269.57 (-0.01) .5 0 t
+369.10 256.14 (-0.01) .5 0 t
+369.10 283.00 (-0.03) .5 0 t
+150.61 336.73 (0.37) .5 0 t
+150.61 323.30 (0.18) .5 0 t
+150.61 309.86 (0.13) .5 0 t
+150.61 283.00 (0.05) .5 0 t
+150.61 296.43 (0.05) .5 0 t
+150.61 269.57 (-0.11) .5 0 t
+150.61 256.14 (-0.25) .5 0 t
+259.86 336.73 (0.52) .5 0 t
+259.86 323.30 (0.22) .5 0 t
+259.86 309.86 (0.16) .5 0 t
+259.86 296.43 (0.11) .5 0 t
+259.86 269.57 (0.05) .5 0 t
+259.86 283.00 (0.04) .5 0 t
+259.86 256.14 (-0.13) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+85.07 15.08 434.64 246.11 cl
+/bg { 0.9961 0.9333 0.9255 srgb } def
+1 1 1 srgb
+0.35 setlinewidth
+[] 0 setdash
+0 setlinecap
+0 setlinejoin
+10.00 setmiterlimit
+314.48 123.88 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 217.90 109.24 13.43 r p3
+/bg { 1 0.9647 0.9608 srgb } def
+314.48 231.33 109.24 13.43 r p3
+/bg { 1 0.9804 0.9765 srgb } def
+314.48 137.31 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+314.48 204.47 109.24 13.43 r p3
+/bg { 1 0.9961 0.9922 srgb } def
+314.48 29.86 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+314.48 150.74 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+314.48 97.02 109.24 13.43 r p3
+314.48 164.18 109.24 13.43 r p3
+/bg { 0.9961 0.9961 1 srgb } def
+314.48 43.29 109.24 13.43 r p3
+314.48 177.61 109.24 13.43 r p3
+/bg { 0.9922 0.9961 0.9961 srgb } def
+314.48 83.59 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+314.48 70.15 109.24 13.43 r p3
+314.48 110.45 109.24 13.43 r p3
+/bg { 0.9804 0.9843 0.9922 srgb } def
+314.48 16.43 109.24 13.43 r p3
+/bg { 0.9765 0.9804 0.9922 srgb } def
+314.48 56.72 109.24 13.43 r p3
+/bg { 0.9725 0.9804 0.9922 srgb } def
+314.48 191.04 109.24 13.43 r p3
+/bg { 1 0.9569 0.9490 srgb } def
+95.99 191.04 109.24 13.43 r p3
+/bg { 1 0.9686 0.9647 srgb } def
+95.99 231.33 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+95.99 177.61 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+95.99 164.18 109.24 13.43 r p3
+/bg { 1 1 0.9961 srgb } def
+95.99 110.45 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+95.99 137.31 109.24 13.43 r p3
+95.99 204.47 109.24 13.43 r p3
+/bg { 0.9961 1 1 srgb } def
+95.99 70.15 109.24 13.43 r p3
+/bg { 0.9961 0.9961 1 srgb } def
+95.99 56.72 109.24 13.43 r p3
+95.99 83.59 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+95.99 217.90 109.24 13.43 r p3
+/bg { 0.9922 0.9922 0.9961 srgb } def
+95.99 97.02 109.24 13.43 r p3
+/bg { 0.9882 0.9922 0.9961 srgb } def
+95.99 43.29 109.24 13.43 r p3
+95.99 150.74 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+95.99 16.43 109.24 13.43 r p3
+/bg { 0.9569 0.9686 0.9882 srgb } def
+95.99 29.86 109.24 13.43 r p3
+/bg { 0.9255 0.9451 0.9765 srgb } def
+95.99 123.88 109.24 13.43 r p3
+/bg { 1 0.9569 0.9529 srgb } def
+205.24 231.33 109.24 13.43 r p3
+/bg { 1 0.9725 0.9725 srgb } def
+205.24 204.47 109.24 13.43 r p3
+/bg { 1 0.9843 0.9843 srgb } def
+205.24 150.74 109.24 13.43 r p3
+/bg { 1 0.9882 0.9882 srgb } def
+205.24 110.45 109.24 13.43 r p3
+/bg { 1 0.9922 0.9882 srgb } def
+205.24 177.61 109.24 13.43 r p3
+/bg { 1 0.9922 0.9922 srgb } def
+205.24 164.18 109.24 13.43 r p3
+/bg { 1 0.9961 0.9961 srgb } def
+205.24 191.04 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 123.88 109.24 13.43 r p3
+/bg { 0.9922 0.9922 0.9961 srgb } def
+205.24 97.02 109.24 13.43 r p3
+/bg { 1 1 1 srgb } def
+205.24 217.90 109.24 13.43 r p3
+/bg { 0.9882 0.9882 0.9961 srgb } def
+205.24 70.15 109.24 13.43 r p3
+/bg { 0.9843 0.9882 0.9961 srgb } def
+205.24 56.72 109.24 13.43 r p3
+205.24 29.86 109.24 13.43 r p3
+/bg { 0.9804 0.9882 0.9961 srgb } def
+205.24 137.31 109.24 13.43 r p3
+205.24 83.59 109.24 13.43 r p3
+/bg { 0.9686 0.9765 0.9922 srgb } def
+205.24 43.29 109.24 13.43 r p3
+/bg { 0.9608 0.9725 0.9882 srgb } def
+205.24 16.43 109.24 13.43 r p3
+/Font1 findfont 7 s
+0 0 0 srgb
+369.10 128.08 (0.34) .5 0 t
+369.10 235.54 (0.17) .5 0 t
+369.10 141.51 (0.11) .5 0 t
+369.10 208.67 (0.05) .5 0 t
+369.10 34.06 (0.03) .5 0 t
+369.10 154.95 (0.02) .5 0 t
+369.10 101.22 (0.00) .5 0 t
+369.10 168.38 (-0.00) .5 0 t
+369.10 47.49 (-0.02) .5 0 t
+369.10 181.81 (-0.02) .5 0 t
+369.10 87.79 (-0.03) .5 0 t
+369.10 74.36 (-0.07) .5 0 t
+369.10 114.65 (-0.08) .5 0 t
+369.10 20.63 (-0.10) .5 0 t
+369.10 60.92 (-0.12) .5 0 t
+369.10 195.24 (-0.13) .5 0 t
+150.61 195.24 (0.23) .5 0 t
+150.61 235.54 (0.17) .5 0 t
+150.61 181.81 (0.06) .5 0 t
+150.61 168.38 (0.01) .5 0 t
+150.61 114.65 (0.01) .5 0 t
+150.61 141.51 (-0.00) .5 0 t
+150.61 208.67 (-0.00) .5 0 t
+150.61 74.36 (-0.01) .5 0 t
+150.61 60.92 (-0.01) .5 0 t
+150.61 87.79 (-0.02) .5 0 t
+150.61 101.22 (-0.04) .5 0 t
+150.61 47.49 (-0.05) .5 0 t
+150.61 154.95 (-0.05) .5 0 t
+150.61 20.63 (-0.07) .5 0 t
+150.61 34.06 (-0.20) .5 0 t
+150.61 128.08 (-0.35) .5 0 t
+259.86 235.54 (0.23) .5 0 t
+259.86 208.67 (0.13) .5 0 t
+259.86 154.95 (0.07) .5 0 t
+259.86 114.65 (0.06) .5 0 t
+259.86 181.81 (0.05) .5 0 t
+259.86 168.38 (0.03) .5 0 t
+259.86 195.24 (0.02) .5 0 t
+259.86 128.08 (0.00) .5 0 t
+259.86 101.22 (-0.04) .5 0 t
+259.86 74.36 (-0.06) .5 0 t
+259.86 60.92 (-0.07) .5 0 t
+259.86 34.06 (-0.08) .5 0 t
+259.86 141.51 (-0.08) .5 0 t
+259.86 87.79 (-0.09) .5 0 t
+259.86 47.49 (-0.14) .5 0 t
+259.86 20.63 (-0.18) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 803.10 504.07 859.52 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 828.80 (Admission type) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 688.48 504.07 798.62 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 741.04 (Admission w) 0 ta
+-0.105 (ard) tb gr
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 493.27 504.07 684.00 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 586.12 (Cancer group) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 351.78 504.07 488.79 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 417.77 (Age) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 250.59 504.07 347.30 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 296.43 (Admission source) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+434.64 15.08 504.07 246.11 cl
+/Font1 findfont 7 s
+0.1020 0.1020 0.1020 srgb
+438.23 128.08 (Region of residence) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+150.61 6.02 (In-hospital death) .5 0 t
+239.05 6.02 (Se) 0 ta
+-0.210 (v) tb
+-0.175 (er) tb
+0.105 (ity le) tb
+-0.210 (v) tb
+-0.175 (el) tb gr
+369.10 6.02 (Resource use) .5 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+56.53 808.65 (Electiv) 0 ta
+-0.175 (e) tb gr
+53.03 822.08 (Obstetr) 0 ta
+0.105 (ic) tb gr
+51.86 835.51 (Unkno) 0 ta
+-0.105 (wn) tb gr
+81.04 848.94 (Emergency) 1 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+36.30 694.03 (Obstetr) 0 ta
+0.105 (ics gyn) tb gr
+81.04 707.46 (Surgical) 1 0 t
+46.41 720.89 (P) 0 ta
+-0.280 (aediatr) tb
+0.105 (ics) tb gr
+81.04 734.32 (Oncology) 1 0 t
+81.04 747.75 (Neuro psych) 1 0 t
+42.13 761.19 (Inter) 0 ta
+0.175 (nal med) tb gr
+51.86 774.62 (Unkno) 0 ta
+-0.105 (wn) tb gr
+44.09 788.05 (Cr) 0 ta
+0.105 (itical care) tb gr
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+81.04 498.81 (C50) 1 0 t
+81.04 512.25 (C73-C75) 1 0 t
+81.04 525.68 (C60-C63) 1 0 t
+81.04 539.11 (C43-C44) 1 0 t
+81.04 552.54 (C51-C58) 1 0 t
+81.04 565.97 (C64-C68) 1 0 t
+81.04 579.40 (C69-C72) 1 0 t
+81.04 592.84 (C15-C26) 1 0 t
+81.04 606.27 (C40-C41) 1 0 t
+81.04 619.70 (C45-C49) 1 0 t
+81.04 633.13 (C76-C80) 1 0 t
+81.04 646.56 (C00-C14) 1 0 t
+81.04 659.99 (C81-C96) 1 0 t
+81.04 673.43 (C30-C39) 1 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+81.04 357.33 ([0.323,34]) 1 0 t
+81.04 370.76 (\(34,46.8]) 1 0 t
+81.04 384.19 (\(46.8,54.5]) 1 0 t
+81.04 397.62 (\(54.5,59.6]) 1 0 t
+81.04 411.06 (\(59.6,63.9]) 1 0 t
+81.04 424.49 (\(63.9,67.5]) 1 0 t
+81.04 437.92 (\(67.5,71.2]) 1 0 t
+81.04 451.35 (\(71.2,75.1]) 1 0 t
+81.04 464.78 (\(75.1,80]) 1 0 t
+81.04 478.21 (\(80,101]) 1 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+81.04 256.14 (Outpatient specialist) 1 0 t
+32.02 269.57 (T) 0 ta
+-0.840 (r) tb
+-0.070 (ansf) tb
+-0.210 (er pr) tb
+0.105 (iv) tb
+-0.175 (ate) tb gr
+81.04 283.00 (Emergency home) 1 0 t
+7.90 296.43 (Outpatient pr) 0 ta
+0.105 (imar) tb
+0.210 (y care) tb gr
+4.80 309.86 (Emergency pr) 0 ta
+0.105 (imar) tb
+0.210 (y care) tb gr
+81.04 323.30 (Closed institution) 1 0 t
+34.74 336.73 (T) 0 ta
+-0.840 (r) tb
+-0.070 (ansf) tb
+-0.210 (er pub) tb
+-0.140 (lic) tb gr
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0.3020 0.3020 0.3020 srgb
+62.75 20.63 (Nub) 0 ta
+-0.140 (le) tb gr
+30.46 34.06 (Ar) 0 ta
+0.105 (ica par) tb
+0.105 (inacota) tb gr
+81.04 47.49 (Los lagos) 1 0 t
+81.04 60.92 (Ohiggins) 1 0 t
+81.04 74.36 (Atacama) 1 0 t
+81.04 87.79 (Maule) 1 0 t
+81.04 101.22 (Biobio) 1 0 t
+51.47 114.65 (T) 0 ta
+-0.840 (ar) tb
+-0.070 (apaca) tb gr
+61.58 128.08 (A) 0 ta
+-0.280 (ysen) tb gr
+81.04 141.51 (Coquimbo) 1 0 t
+56.53 154.95 (Los r) 0 ta
+0.105 (ios) tb gr
+81.04 168.38 (Metropolitana) 1 0 t
+49.52 181.81 (Ar) 0 ta
+-0.070 (aucania) tb gr
+43.68 195.24 (Antof) 0 ta
+-0.210 (agasta) tb gr
+47.97 208.67 (V) 0 ta
+-0.490 (alpar) tb
+-0.070 (aiso) tb gr
+51.86 222.10 (Unkno) 0 ta
+-0.105 (wn) tb gr
+81.04 235.54 (Magallanes) 1 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 9 s
+0 0 0 srgb
+517.52 484.37 (Mean SHAP) 0 0 t
+517.52 474.65 (contr) 0 ta
+0.135 (ib) tb
+-0.180 (ution) tb gr
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+gsave
+517.52 382.78 translate
+17.28 86.40 scale
+8 dict dup begin
+  /ImageType 1 def
+  /Width 17 def
+  /Height 86 def
+  /BitsPerComponent 8 def
+  /Decode [0 1 0 1 0 1] def
+  /DataSource currentfile /ASCIIHexDecode filter def
+  /ImageMatrix [17 0 0 -86 0 86] def
+end
+image
+f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a7a0f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f2a9a2f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3aba4f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f3ada6f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4afa8f4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf4b1aaf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b3acf5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff5b5aff6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b7b1f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f6b9b3f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bbb5f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f7bdb7f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8bfb9f8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c1bcf8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef8c3bef9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c6c0f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2f9c7c2facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facac5facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facbc6facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9facec9fbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbcfcbfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd2cdfbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffbd4cffcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd6d2fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcd8d4fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdad6fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fcdcd8fddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfddedbfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde0ddfde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde2dffde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fde4e1fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee6e4fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6fee8e6feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feebe8feeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeeceafeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfeefedfef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef0effef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fef3f2fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff5f3fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff7f6fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fff9f8fffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffbfbfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffdfdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefdfdfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfefbfcfef8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf8fafdf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf6f8fcf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf4f7fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbf2f5fbeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faeff3faedf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9edf2f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9ebf0f9e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e9eef8e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e6edf7e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e4ebf6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e2e9f6e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5e0e8f5dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dde6f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4dbe4f4d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d9e3f3d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d7e1f2d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d4dff1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1d2def1cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cfdcf0cedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcedbefcbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eecbd9eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec9d7eec6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc6d5edc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc4d4ecc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc2d2ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebc0d1ebbdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabdcfeabbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9bbcee9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b9cce9b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b7cae8b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b4c8e7b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6b2c7e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6afc5e6adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5adc4e5abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4abc2e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a9c1e4a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a7bfe3a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a4bee2a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce1a2bce19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae19fbae1>
+grestore
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+1 1 1 srgb
+0.37 setlinewidth
+[] 0 setdash
+0 setlinecap
+1 setlinejoin
+10.00 setmiterlimit
+np
+531.34 401.77 m
+3.46 0 l
+o
+np
+531.34 425.98 m
+3.46 0 l
+o
+np
+531.34 450.19 m
+3.46 0 l
+o
+np
+520.97 401.77 m
+-3.45 0 l
+o
+np
+520.97 425.98 m
+-3.45 0 l
+o
+np
+520.97 450.19 m
+-3.45 0 l
+o
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+/Font1 findfont 7 s
+0 0 0 srgb
+539.28 399.25 (-1) 0 0 t
+539.28 423.46 (0) 0 0 t
+539.28 447.67 (1) 0 0 t
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+0.00 0.00 576.00 864.00 cl
+ep
+%%Trailer
+%%Pages: 1
+%%EOF
